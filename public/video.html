@@ -5,48 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>实机核验 · 提瓦特演算室</title>
   <link rel="icon" href="/star.svg">
-  <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/video.css">
-  <script type="module" src="/video.mjs"></script>
+  <link rel="stylesheet" href="/shadcn.css">
+  <script type="module" src="/video-ui.mjs"></script>
 </head>
 <body>
-<header><div class="wrap flex">
-  <a class="brand" href="/"><img src="/star.svg" width="34" height="34" alt="">提瓦特演算室</a>
-  <a class="end back" href="/">返回计算器</a>
-</div></header>
-<main class="wrap">
-  <div class="flex title">
-    <h1>实机核验</h1>
-    <nav class="end flex" id="links"></nav>
-  </div>
-  <div id="teams" aria-label="切换实测队伍"></div>
-  <div id="hit-audit" hidden></div>
-  <details id="ice-history" hidden>
-    <summary>手法优化实验（旧版基线）</summary>
-    <div class="flex hint">
-      <span>以下实验沿用旧引擎和旧版录像读数。多场平均 DPS 只用于比较手法，命中时间和伤害以上方原片标注为准。</span>
-      <a class="end" href="/video-ice.txt" download>下载固定轴</a>
-    </div>
-  </details>
-  <div id="baseline">
-    <div id="summary" aria-live="polite"><p class="loading">正在读取实测数据…</p></div>
-    <section class="panel lower" id="replay" hidden>
-      <div id="views" class="tabs flex" aria-label="重放数据">
-        <button data-view="hits">逐击对照</button>
-        <button data-view="actions">动作时间表</button>
-        <button data-view="initial">初始面板</button>
-        <button data-view="energy" id="energy-tab" hidden>逐帧充能</button>
-      </div>
-      <div id="tools" class="flex">
-        <select id="person" aria-label="按角色筛选"></select>
-        <label class="flex"><input type="checkbox" id="outliers">仅看误差 ≥ 5% 或未匹配</label>
-        <span id="count" class="hint end" aria-live="polite"></span>
-      </div>
-      <div id="content"></div>
-      <div id="ice-energy" hidden></div>
-    </section>
-  </div>
-  <footer>非官方模拟工具 · 基于公开录像复现，配装与按键时机可能存在误差 · <a href="/video-results.json" download>下载录像对照数据</a></footer>
-</main>
+  <div id="root"></div>
 </body>
 </html>
