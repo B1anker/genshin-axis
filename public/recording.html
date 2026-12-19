@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>木桩原片核验 · 提瓦特演算室</title>
+  <link rel="icon" href="/star.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/recording.css">
+  <script type="module" src="/recording.mjs"></script>
+</head>
+<body>
+<header><div class="wrap flex">
+  <a class="brand" href="/"><img src="/star.svg" width="34" height="34" alt="">提瓦特演算室</a>
+  <nav class="end flex"><a href="/">返回计算器</a><a href="/?preset=recording" class="primary">载入录像配装</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="flex title">
+    <h1>木桩原片核验</h1>
+    <nav class="end flex"><a href="/recording-equipment.md" download>配装记录</a><a href="/recording-frames.tsv" download>逐帧表</a><a id="config-download" href="/recording-team.txt" download>复跑配置</a></nav>
+  </div>
+  <div id="overview-note" class="panel loading" role="status">正在读取原片核验数据…</div>
+  <div id="report" hidden>
+    <section id="scenarios" hidden aria-label="模拟口径">
+      <div id="scenario-options" role="group" aria-label="切换模拟口径"></div>
+      <p class="hint" id="scenario-note" aria-live="polite"></p>
+    </section>
+    <section id="critical" class="panel" hidden></section>
+    <div id="comparison"></div>
+    <section class="panel findings">
+      <div class="flex rowtitle"><h2>关键命中</h2><button type="button" class="border end" id="key-hits">查看画面对照</button></div>
+      <div id="findings"></div>
+      <div id="event-evidence"></div>
+      <details id="field-proof">
+        <summary>如何检查极星辉域层数的影响？</summary>
+        <p id="field-example"></p>
+      </details>
+      <details id="reaction-proof">
+        <summary>查看第二轮的冻结与攻击力变化</summary>
+        <p>画面先后出现冻结、星超导与潮湿、再次冻结。仅凭这些标记，无法还原同帧冰、雷、水的附着顺序。</p>
+        <img src="/recording-reactions.jpg" alt="原片局部，左为冻结，中间显示星超导与潮湿，右为再次冻结" loading="lazy" width="1740" height="720">
+        <div class="captions"><span>第 1,531 帧 · 冻结</span><span>第 1,625 帧 · 潮湿</span><span>第 1,699 帧 · 冻结</span></div>
+        <p>从第 1,690 帧到第 1,707 帧，冰神面板攻击从 5,002.65 降至 4,792.02，再到 4,786.03，暴伤从 320.04% 降到 273.24%。面板刷新有延迟，增益失效帧仍有不确定性。</p>
+      </details>
+    </section>
+    <section class="panel findings" id="cross" hidden aria-label="交叉验证"></section>
+    <details class="panel findings" id="gaps" hidden>
+      <summary>历史实验　交叉验证前的 5 次漏击、2 次额外命中与辉域中断</summary>
+      <div id="gap-results"></div>
+      <button id="gap-csv" type="button" class="border">导出独立实验逐击对照</button>
+      <details>
+        <summary>查看原片战报和图标变化</summary>
+        <p>战报按从左到右、从上到下排列。原片帧依次为 917、938、1,001、1,087、1,666、1,834、1,877、2,408。右栏是反应记录，同一击可以出现两条反应。</p>
+        <img src="/recording-combat-log.jpg" alt="八个时刻的伤害和反应战报" loading="lazy">
+        <p>第 1,802、1,803、1,806、1,807、1,825、1,842 帧。星形图标先从 4 变 5，面板随后变为 33%。</p>
+        <img src="/recording-clock.jpg" alt="六帧辉域图标与增伤面板" loading="lazy">
+        <p>53.40 秒冰命中有 1 单位附着。54.24 秒仅有一次雷伤，反应栏出现两条星超导。</p>
+        <img src="/recording-element-log.jpg" alt="原片冰附着和星超导记录" loading="lazy">
+      </details>
+    </details>
+    <details class="panel" id="rotation">
+      <summary>复现手法与动作帧 <span id="action-count" class="hint"></span></summary>
+      <p class="hint">按木桩时间排列。每项列出估计起手、原片帧、单场实际执行时间与判断依据。</p>
+      <div id="actions"></div>
+    </details>
+    <section class="panel" aria-labelledby="hits-heading">
+      <div class="flex rowtitle">
+        <h2 id="hits-heading">逐击对照</h2>
+        <div class="flex" id="basis" role="group" aria-label="逐击对照口径">
+          <button type="button" aria-pressed="true" id="tier">同档诊断</button>
+          <button type="button" aria-pressed="false" id="avg">逐击自然均值</button>
+          <button type="button" aria-pressed="false" id="c6">三击全暴组</button>
+        </div>
+        <button type="button" id="csv" class="border end">导出筛选结果 CSV</button>
+      </div>
+      <p id="legend" class="hint"></p>
+      <form id="filters">
+        <label>伤害来源<select id="person"></select></label>
+        <label>对照结果<select id="difference">
+          <option value="all">全部结果</option>
+          <option value="hud">原片辉域图标已核对</option>
+          <option value="paired" data-before>两版单场均配对</option>
+          <option value="inferred" data-before>均配对且档位固定</option>
+          <option value="improved" data-before>偏差缩小</option>
+          <option value="worse" data-before>偏差扩大</option>
+          <option value="fixed" data-before>修后恢复配对</option>
+          <option value="lost" data-before>修后失去配对</option>
+          <option value="beforeOnly" data-before>仅修前模拟额外</option>
+          <option value="flagged">偏差 ≥ 5% 或未配对</option>
+          <option value="matched">已配对</option>
+          <option value="missing">模拟缺失</option>
+          <option value="extra">模拟额外</option>
+          <option value="unresolved">配对后仍无法判暴</option>
+          <option value="changed">推断与单场暴击不同</option>
+          <option value="low">偏低 ≥ 5%</option>
+          <option value="high">偏高 ≥ 5%</option>
+        </select></label>
+        <label>最低单击伤害<input id="minimum" type="number" inputmode="numeric" step="any" min="0" placeholder="不限"></label>
+        <label>排列顺序<select id="sort">
+          <option value="time">按时间</option>
+          <option value="damage">伤害从高到低</option>
+          <option value="gap">伤害差值绝对值</option>
+          <option value="rate">偏差百分比绝对值</option>
+          <option value="impact" data-before>伤害改变量绝对值</option>
+        </select></label>
+        <button type="button" class="border" id="reset-filters">重置</button>
+      </form>
+      <div class="summary-line flex" id="count" aria-live="polite"></div>
+      <div class="hitgrid column-labels" id="columns"></div>
+      <div id="entries"></div>
+    </section>
+    <footer>本地录像复现 · <a href="/recording.json" download>下载完整核验数据</a></footer>
+  </div>
+  <noscript>请启用浏览器脚本以读取本地核验数据。</noscript>
+</main>
+</body>
+</html>

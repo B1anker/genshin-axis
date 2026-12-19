@@ -19,9 +19,9 @@ const jobs=new Map([
 ])
 const server=createServer(async (req,res)=>{
   function respond(status,body,type='application/json') {
-    const png=type==='image/png'
-    res.writeHead(status,{'Content-Type':png?type:type+'; charset=utf-8',
-      'Cache-Control':png?'private, max-age=86400':'no-store','Referrer-Policy':'no-referrer',
+    const image=type.startsWith('image/')
+    res.writeHead(status,{'Content-Type':image?type:type+'; charset=utf-8',
+      'Cache-Control':image?'private, max-age=86400':'no-store','Referrer-Policy':'no-referrer',
       'X-Content-Type-Options':'nosniff',
       'Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'"})
     res.end(Buffer.isBuffer(body)?body:JSON.stringify(body))
@@ -31,6 +31,16 @@ const server=createServer(async (req,res)=>{
     return respond(403,{error:'仅允许从本机页面访问'})
   const path=req.url.split('?')[0]
   if(req.method==='GET') {
+    const clip=path.match(/^\/recording-(team\.txt|calibrated\.txt|revised\.txt|frames\.tsv|equipment\.md|checks\.json|(?:reactions|clock|combat-log|element-log)\.jpg)$/)
+    if(clip){
+      try{
+        const data=await readFile(new URL('./examples/validation/recording/'+clip[1],import.meta.url))
+        if(clip[1].endsWith('.jpg'))return respond(200,data,'image/jpeg')
+        if(clip[1]==='checks.json')return respond(200,data)
+        res.setHeader('Content-Disposition','attachment; filename="'+clip[1]+'"')
+        return respond(200,data,'text/plain')
+      }catch{return respond(404,{error:'未找到录像核验文件。'})}
+    }
     if(path==='/video-policy.json'||path==='/video-ice-adaptive.txt'){
       try{
         const data=await readFile(new URL('./examples/validation/policy.json',import.meta.url))

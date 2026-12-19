@@ -2,7 +2,7 @@ import {linkCrits} from './linked-crits.mjs'
 
 // Timing estimates are in simulation frames (60 Hz). The measurements and
 // transfer limits are documented in examples/validation/hits.md.
-export function patchPrecision(overlay,{guard=true,dance=true,coord=true,linked=true,snapshot=true,contacts=true}={}){
+export function patchPrecision(overlay,{guard=true,dance=true,coord=true,linked=true,snapshot=true,contacts=true,handoff=true}={}){
   // Allow cancelling the two physical contacts of N4 into Q. As with N5,
   // a cut must be explicit. Full strings and default rotations are unchanged.
   overlay('internal/characters/anastasya/attack.go',[
@@ -60,6 +60,7 @@ export function patchPrecision(overlay,{guard=true,dance=true,coord=true,linked=
   ])
   if(linked)linkCrits(overlay)
   if(snapshot)snapshotAlyosha(overlay)
+  if(snapshot&&handoff)replaceHuntingGround(overlay)
   // Explicit whiff: the cast still starts the dance and weapon effects.
   // No enemy application, on-hit effect or particle on the initial strike.
   overlay('internal/characters/odette/skill.go',[
@@ -88,5 +89,29 @@ function snapshotAlyosha(overlay){
     ['c.Core.QueueAttack(aiDog, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 39, 39, c.c2MakeBurstCB())',
       'c.Core.QueueAttackWithSnap(aiDog, snap, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 39, c.c2MakeBurstCB())'],
     ['c.burstTicker(src) }, 119)', 'c.burstTicker(src, snap) }, 120)']
+  ])
+}
+
+// Recasting replaces both parts of the hunting ground together. Three
+// overlapping casts bracket the handoff at +8..26f. Use their midpoint,
+// independent of skill level, roster, damage, and the start of the ICD.
+function replaceHuntingGround(overlay){
+  overlay('internal/characters/alyosha/burst.go',[
+    ['c.burstSrc = src',`const handoff = 17
+    duration := 14*60+c.c2BurstDur()
+    c.Core.Tasks.Add(func() {
+        c.burstSrc = src
+        c.AddStatus(burstKey, duration-handoff, true)
+    }, handoff)`],
+    ['c.AddStatus(burstKey, 14*60+c.c2BurstDur(), true)',''],
+    ['c.Core.QueueAttackWithSnap(aiDog, snap, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 39, c.c2MakeBurstCB())',
+      `ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5)
+    c.Core.Tasks.Add(func() {
+        // A bite queued by the outgoing field may still be in flight.
+        // Only a valid bite can deal damage and apply the mark.
+        if c.burstSrc == src && c.StatusIsActive(burstKey) {
+            c.Core.QueueAttackWithSnap(aiDog, snap, ap, 0, c.c2MakeBurstCB())
+        }
+    }, 39)`]
   ])
 }

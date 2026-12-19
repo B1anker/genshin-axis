@@ -13,10 +13,11 @@ import {recorded} from './recorded.mjs'
 
 const root=fileURLToPath(new URL('../../.engine/kqm/kqmsim-'+revision,import.meta.url))
 export const ids=Object.keys(recorded.actual)
-export const prior={guard:false,dance:false,coord:false,linked:false,snapshot:false,contacts:false}
+export const prior={honorTiming:false,applicationTimer:false,handoff:false,guard:false,dance:false,coord:false,linked:false,snapshot:false,contacts:false}
 
-export function compileObserver(dir,precision){
+export function compileObserver(dir,precision,experiment){
   const overlay=combatOverlay(dir,{precision})
+  experiment?.(overlay,root)
   // The clip opens with two residual Hunter's Precision stacks. This
   // is an initial CONDITION of the clip, not a change to team stats.
   const character=join(root,'internal/characters/alyosha/alyosha.go')
@@ -69,10 +70,10 @@ export function readRun(trace){
 }
 
 const key=h=>[h.frame,h.index,h.ability].join('/')
-export function replay(precision={},config=recorded){
+export function replay(precision={},config=recorded,experiment){
   const dir=mkdtempSync(join(tmpdir(),'teyvat-hits-'))
   try{
-    return conditioned(compileObserver(dir,precision),config)
+    return conditioned(compileObserver(dir,precision,experiment),config)
   }finally{rmSync(dir,{recursive:true,force:true})}
 }
 

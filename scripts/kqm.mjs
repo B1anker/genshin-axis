@@ -13,7 +13,11 @@ import {patchSpring} from './roster/spring.mjs'
 import {patchSeal} from './roster/seal.mjs'
 import {patchPrecision} from './roster/precision.mjs'
 import {calibrate} from './roster/calibration.mjs'
+import {patchApplicationTimer} from './roster/application.mjs'
 import {patchEnergy} from './roster/energy.mjs'
+import {patchFreeze} from './roster/freeze-fix.mjs'
+import {patchHonor} from './roster/honor-fix.mjs'
+import {patchFieldClock,patchExpiry} from './roster/field-clock.mjs'
 import {patchThreshold} from './roster/threshold.mjs'
 
 // KQMSim is a fork. Keep it fully separate from the original engine and
@@ -100,7 +104,7 @@ async function build(){
 
 // Separate directories for each experimental build. The production runner
 // and its observer always receive the same default set of patches.
-export function combatOverlay(dir,{vortex=patchVodyanitsa,wind,seal=true,danica,calibration=true,energy=true,precision=true}={}){
+export function combatOverlay(dir,{vortex=patchVodyanitsa,wind,seal=true,danica,calibration=true,energy=true,precision=true,timing=true}={}){
   const replace={[join(root,'cmd/run/main.go')]:join(source,'run.go')}
   function overlay(path,changes){
     const input=join(root,path),output=join(dir,'local_'+path.replaceAll('/','_'))
@@ -114,6 +118,7 @@ export function combatOverlay(dir,{vortex=patchVodyanitsa,wind,seal=true,danica,
   }
   includeWeapons(overlay,replace)
   if(energy)patchEnergy(overlay)
+  if(timing && precision?.applicationTimer!==false)patchApplicationTimer(overlay,root,true)
   patchThreshold(overlay)
   patchSpring(overlay,replace,root)
   // This fork enables a preview mechanic for seven older characters by
@@ -178,6 +183,12 @@ export function combatOverlay(dir,{vortex=patchVodyanitsa,wind,seal=true,danica,
   if(calibration)calibrate(overlay)
   if(calibration && precision && danica!==false && danica?.mechanics!==false)
     patchPrecision(overlay,precision===true?{}:precision)
+  if(timing && calibration && precision){
+    patchExpiry(overlay)
+    patchFieldClock(overlay,true)
+    if(seal)patchHonor(overlay,precision===true?{}:precision)
+    if(danica!==false && danica?.mechanics!==false && precision?.coord!==false)patchFreeze(overlay)
+  }
   return replace
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){

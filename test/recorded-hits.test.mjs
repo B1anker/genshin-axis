@@ -41,7 +41,8 @@ test('matching is one-to-one, ordered, and blind to damage and crit',()=>{
 test('published totals separate signed and absolute errors and keep unresolved damage',()=>{
   const common=audit.rows.filter(r=>r.common)
   assert.equal(common.length,audit.comparedCount)
-  assert.ok(common.length>=485)
+  assert.equal(common.length,490)
+  assert.equal(audit.matchedCount,491)
   for(const r of common)assert.equal(r.crit,r.simCrit)
   assert.equal(sum(common,r=>r.damage),audit.matchedTotal)
   for(const key of ['before','compared']){
@@ -50,16 +51,23 @@ test('published totals separate signed and absolute errors and keep unresolved d
     near(100*sum(common,r=>Math.abs(r[key]-r.damage))/base,key==='before'?audit.beforeWape:audit.wape)
   }
   assert.ok(audit.wape<audit.beforeWape)
-  assert.equal(audit.rows.filter(r=>r.status==='missing').length,2)
+  assert.ok(audit.wape<2.01)
+  assert.deepEqual(audit.rows.filter(r=>r.status==='missing').map(r=>[r.t,r.id,r.ability,r.damage]),[
+    [99.9,'anastasya','Unknown',122769],
+    [119.76,'danica','Skill (Coordinated)',1159]
+  ])
+  assert.equal(audit.extraCount,3)
   assert.equal(audit.rows.filter(r=>r.status==='extra').length,audit.extraCount)
   near(sum(audit.rows,r=>r.compared??0),audit.stages.at(-1).total)
-  const shots=common.filter(r=>r.id==='alyosha'&&['Burst','Tugarin'].includes(r.ability))
+  const shots=audit.rows.filter(r=>r.id==='alyosha'&&['Burst','Tugarin'].includes(r.ability)&&r.status!=='extra')
   assert.equal(shots.length,113)
-  assert.ok(shots.every(r=>Math.abs(r.damage-r.compared)<3))
+  assert.equal(shots.filter(r=>r.common).length,113)
+  assert.ok(shots.every(r=>r.common&&Math.abs(r.damage-r.compared)<3))
   assert.ok(audit.bursts.every(q=>Math.abs((q.adjacent??q).verified/q.damage-1)<.0001))
   assert.ok(audit.bursts[2].verified/audit.bursts[2].damage>1.049)
   assert.equal(audit.fieldReadings.length,29)
   assert.equal(audit.fieldReadings.filter(r=>r.transition).length,27)
+  assert.equal(audit.fieldReadings.filter(r=>r.observed===r.simulated).length,20)
 })
 
 test('the production observer reproduces three clips, including independent held-out contacts',()=>{
@@ -87,6 +95,15 @@ test('fixed replay keeps gear, CDs, energy, and all matched crits and regenerate
   const run=replay()
   near(run.dps,audit.stages.at(-1).dps)
   near(run.raw.dps,audit.stages[0].dps)
+  // The delayed fourth normal changes the order of RNG draws. Check
+  // the energy gates independently of the conditioned replay.
+  const natural=run.raw.trace.decisions.filter(d=>d.cast&&d.index===0)
+  assert.deepEqual(natural.map(d=>d.frame),[874,2130,3320,4484,5666,6797])
+  assert.ok(natural.every(d=>d.ready&&d.value>=d.need&&d.need===50&&d.until<=d.frame))
+  const oldField=audit.rows.find(r=>r.id==='alyosha'&&r.t===64.86)
+  assert.equal(oldField.frame,3892)
+  assert.equal(Math.round(oldField.compared),4716)
+  assert.deepEqual(audit.bursts.map(q=>Math.round(q.compared)),[572035,572035,604771,651698,620686,651698])
   const shots=audit.rows.filter(r=>r.status!=='extra')
   assert.equal(shots.length,observations.length)
   for(const [i,h] of run.pairs.entries()){

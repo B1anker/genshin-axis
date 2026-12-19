@@ -7,6 +7,7 @@ const moonsign = new Set(['flins','ineffa','aino','lauma','columbina','jahoda','
 const stellar = ['odette','sandrone','aethercryo','luminecryo','anastasya']
 const conduct = [...stellar,'mitya','danica']
 const swirl = [...stellar,'vesna']
+export const enablesStellarConduct=team=>team.some(c=>conduct.includes(c.id))
 export const enablesStellarSwirl=team=>team.some(c=>swirl.includes(c.id))
 const conversions = [
   ['lunarcharged', ['flins','ineffa','columbina'], 'hydro','electro'],
