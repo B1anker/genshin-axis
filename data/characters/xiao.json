@@ -1,0 +1,4143 @@
+{
+  "id": "xiao",
+  "yattaId": "10000026",
+  "catalogId": "xiao",
+  "inCatalog": true,
+  "name": "魈",
+  "originalName": "魈",
+  "route": "Xiao",
+  "title": "护法夜叉",
+  "detail": "守护璃月的仙人，「夜叉」。美号「降魔大圣」，妙称「护法夜叉大将」。",
+  "rarity": 5,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "LIYUE",
+  "regionName": "璃月",
+  "native": "璃月仙人",
+  "constellationName": "金翅鹏王座",
+  "bodyType": "BOY",
+  "birthday": [
+    4,
+    17
+  ],
+  "release": 1612216800,
+  "cv": {
+    "EN": "莱拉·贝尔津什",
+    "CHS": "kinsen",
+    "JP": "松冈祯丞",
+    "KR": "沈揆赫"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Xiao",
+    "path": "icons/characters/UI_AvatarIcon_Xiao.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Xiao.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 991.4528,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 27.1852,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 62.2232,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 850.0811,
+            "displayValue": 850.08,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 53.352,
+            "displayValue": 53.35,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.307148,
+            "displayValue": 23.31,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100031,
+            "name": "清心",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100031"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112002,
+            "name": "史莱姆凝液",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112002"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1454.0862,
+            "displayValue": 1454.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 91.26,
+            "displayValue": 91.26,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 39.86749,
+            "displayValue": 39.87,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100031,
+            "name": "清心",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100031"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112002,
+            "name": "史莱姆凝液",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112002"
+          },
+          {
+            "id": 113016,
+            "name": "未熟之玉",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113016"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2259.4263,
+            "displayValue": 2259.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 141.804,
+            "displayValue": 141.8,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 61.947945,
+            "displayValue": 61.95,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100031,
+            "name": "清心",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100031"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112003,
+            "name": "史莱姆清",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112003"
+          },
+          {
+            "id": 113016,
+            "name": "未熟之玉",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113016"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2863.4312,
+            "displayValue": 2863.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 179.712,
+            "displayValue": 179.71,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 78.508286,
+            "displayValue": 78.51,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100031,
+            "name": "清心",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100031"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112003,
+            "name": "史莱姆清",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112003"
+          },
+          {
+            "id": 113016,
+            "name": "未熟之玉",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113016"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3467.4363,
+            "displayValue": 3467.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 217.62,
+            "displayValue": 217.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 95.06863,
+            "displayValue": 95.07,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100031,
+            "name": "清心",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100031"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112004,
+            "name": "史莱姆原浆",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112004"
+          },
+          {
+            "id": 113016,
+            "name": "未熟之玉",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113016"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4071.4412,
+            "displayValue": 4071.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 255.528,
+            "displayValue": 255.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 111.628975,
+            "displayValue": 111.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100031,
+            "name": "清心",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100031"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112004,
+            "name": "史莱姆原浆",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112004"
+          },
+          {
+            "id": 113016,
+            "name": "未熟之玉",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113016"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 991.45,
+      "atk": 27.19,
+      "def": 62.22
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2571.83,
+      "atk": 70.52,
+      "def": 161.41
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3421.91,
+      "atk": 93.83,
+      "def": 214.76
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5120.27,
+      "atk": 140.39,
+      "def": 321.35
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5724.27,
+      "atk": 156.95,
+      "def": 359.26,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6585.85,
+      "atk": 180.58,
+      "def": 413.33,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7391.19,
+      "atk": 202.66,
+      "def": 463.87,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8261.68,
+      "atk": 226.53,
+      "def": 518.5,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8865.69,
+      "atk": 243.09,
+      "def": 556.41,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9744.11,
+      "atk": 267.17,
+      "def": 611.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10348.12,
+      "atk": 283.73,
+      "def": 649.45,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11236.46,
+      "atk": 308.09,
+      "def": 705.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11840.47,
+      "atk": 324.65,
+      "def": 743.11,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12735.75,
+      "atk": 349.2,
+      "def": 799.3,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13187.85,
+      "atk": 388.48,
+      "def": 827.67,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13640.94,
+      "atk": 427.77,
+      "def": 856.11,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10261,
+      "kind": "normal",
+      "name": "卷积微尘",
+      "description": "普通攻击\n进行至多六段的连续枪击。\n\n重击\n消耗一定体力，进行上挑攻击。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。\n魈进行下落攻击时，不会承受坠落伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多六段的连续枪击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，进行上挑攻击。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。\\n魈进行下落攻击时，不会承受坠落伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "27.5%+27.5%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.9%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "68.6%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "37.7%+37.7%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "71.5%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "95.8%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "121%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.27544,
+            0.27544,
+            0.56936,
+            0.68552,
+            0.37664,
+            0.37664,
+            0.71544,
+            0.95832,
+            1.21088,
+            25,
+            0.818335,
+            1.636323,
+            2.043855,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104310,
+              "name": "「繁荣」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104310"
+            },
+            {
+              "id": 112002,
+              "name": "史莱姆凝液",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112002"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "29.4%+29.4%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.8%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "73.2%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "40.2%+40.2%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "76.4%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "102.4%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "129%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "88%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "177%/221%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.29422,
+            0.29422,
+            0.60818,
+            0.73226,
+            0.40232,
+            0.40232,
+            0.76422,
+            1.02366,
+            1.29344,
+            25,
+            0.884943,
+            1.769512,
+            2.210216,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "31.3%+31.3%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "64.7%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "77.9%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "42.8%+42.8%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "81.3%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "108.9%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "138%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "95%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "190%/238%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.313,
+            0.313,
+            0.647,
+            0.779,
+            0.428,
+            0.428,
+            0.813,
+            1.089,
+            1.376,
+            25,
+            0.951552,
+            1.902701,
+            2.376576,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "33.8%+33.8%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.9%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "84.1%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "46.2%+46.2%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "87.8%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "117.6%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "149%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "105%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.33804,
+            0.33804,
+            0.69876,
+            0.84132,
+            0.46224,
+            0.46224,
+            0.87804,
+            1.17612,
+            1.48608,
+            25,
+            1.046707,
+            2.092971,
+            2.614234,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "35.7%+35.7%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.8%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "88.8%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "48.8%+48.8%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "92.7%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "124.1%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "157%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "111%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "223%/278%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.35682,
+            0.35682,
+            0.73758,
+            0.88806,
+            0.48792,
+            0.48792,
+            0.92682,
+            1.24146,
+            1.56864,
+            25,
+            1.113316,
+            2.22616,
+            2.780594,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "37.9%+37.9%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.3%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "94.3%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "51.8%+51.8%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "98.4%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "131.8%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "166%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "119%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "238%/297%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.37873,
+            0.37873,
+            0.78287,
+            0.94259,
+            0.51788,
+            0.51788,
+            0.98373,
+            1.31769,
+            1.66496,
+            25,
+            1.18944,
+            2.378376,
+            2.97072,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "40.7%+40.7%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "84.1%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "101.3%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "55.6%+55.6%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "105.7%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "141.6%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "179%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "129%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "259%/323%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.4069,
+            0.4069,
+            0.8411,
+            1.0127,
+            0.5564,
+            0.5564,
+            1.0569,
+            1.4157,
+            1.7888,
+            25,
+            1.294111,
+            2.587673,
+            3.232143,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "43.5%+43.5%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.9%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "108.3%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "59.5%+59.5%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "113.0%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "151.4%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "191%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "140%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "280%/349%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.43507,
+            0.43507,
+            0.89933,
+            1.08281,
+            0.59492,
+            0.59492,
+            1.13007,
+            1.51371,
+            1.91264,
+            25,
+            1.398781,
+            2.79697,
+            3.493567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "46.3%+46.3%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "95.8%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "115.3%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "63.3%+63.3%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "120.3%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "161.2%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "204%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "150%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "301%/375%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.46324,
+            0.46324,
+            0.95756,
+            1.15292,
+            0.63344,
+            0.63344,
+            1.20324,
+            1.61172,
+            2.03648,
+            25,
+            1.503452,
+            3.006267,
+            3.75499,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "49.1%+49.1%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101.6%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "122.3%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "67.2%+67.2%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "127.6%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "171.0%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "216%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "323%/404%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.49141,
+            0.49141,
+            1.01579,
+            1.22303,
+            0.67196,
+            0.67196,
+            1.27641,
+            1.70973,
+            2.16032,
+            25,
+            1.617638,
+            3.234591,
+            4.040179,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.0%+52.0%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "107.4%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "129.3%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "71.0%+71.0%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "135.0%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "180.8%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "228%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "173%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "346%/433%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.51958,
+            0.51958,
+            1.07402,
+            1.29314,
+            0.71048,
+            0.71048,
+            1.34958,
+            1.80774,
+            2.28416,
+            25,
+            1.731825,
+            3.462915,
+            4.325368,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "54.8%+54.8%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "113.2%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "136.3%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "74.9%+74.9%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "142.3%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "190.6%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "241%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "185%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "369%/461%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.54775,
+            0.54775,
+            1.13225,
+            1.36325,
+            0.749,
+            0.749,
+            1.42275,
+            1.90575,
+            2.408,
+            25,
+            1.846011,
+            3.69124,
+            4.610557,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "57.6%+57.6%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "119.0%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "143.3%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "78.8%+78.8%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "149.6%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "200.4%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "253%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "196%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "392%/490%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.57592,
+            0.57592,
+            1.19048,
+            1.43336,
+            0.78752,
+            0.78752,
+            1.49592,
+            2.00376,
+            2.53184,
+            25,
+            1.960197,
+            3.919564,
+            4.895747,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.4%+60.4%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "124.9%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "150.3%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "82.6%+82.6%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "156.9%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "210.2%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "266%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "207%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "415%/518%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.60409,
+            0.60409,
+            1.24871,
+            1.50347,
+            0.82604,
+            0.82604,
+            1.56909,
+            2.10177,
+            2.65568,
+            25,
+            2.074383,
+            4.147888,
+            5.180936,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "63.2%+63.2%",
+              "template": "一段伤害|{param1:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "130.7%",
+              "template": "二段伤害|{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "157.4%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "86.5%+86.5%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "164.2%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "220.0%",
+              "template": "六段伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "278%",
+              "template": "重击伤害|{param9:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param10:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "219%",
+              "template": "下坠期间伤害|{param11:P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "438%/547%",
+              "template": "低空/高空坠地冲击伤害|{param12:P}/{param13:P}"
+            }
+          ],
+          "params": [
+            0.63226,
+            0.63226,
+            1.30694,
+            1.57358,
+            0.86456,
+            0.86456,
+            1.64226,
+            2.19978,
+            2.77952,
+            25,
+            2.18857,
+            4.376212,
+            5.466125,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10262,
+      "kind": "skill",
+      "name": "风轮两立",
+      "description": "疾速突进，对路径上的敌人造成风元素伤害。\n可以在空中施放。\n初始拥有2次可使用次数。\n\n在他乡的传说里，世界会被两大风轮碾碎。魈的枪术已臻化境，来回之间仿佛两座风轮同时撕裂敌人。",
+      "descriptionRaw": "疾速突进，对路径上的敌人造成<color=#80FFD7FF>风元素伤害</color>。\\n可以在空中施放。\\n初始拥有2次可使用次数。\\n\\n<i>在他乡的传说里，世界会被两大风轮碾碎。魈的枪术已臻化境，来回之间仿佛两座风轮同时撕裂敌人。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Xiao_01",
+        "path": "icons/skills/Skill_S_Xiao_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Xiao_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "253%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.528,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104310,
+              "name": "「繁荣」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104310"
+            },
+            {
+              "id": 112002,
+              "name": "史莱姆凝液",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112002"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "272%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.7176,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "291%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.9072,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "316%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.16,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "335%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.3496,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "354%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.5392,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "379%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.792,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "404%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.0448,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "430%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.2976,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "455%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.5504,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "480%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.8032,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "506%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            5.056,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "537%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            5.372,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "569%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            5.688,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "600%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            6.004,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10265,
+      "kind": "burst",
+      "name": "靖妖傩舞",
+      "description": "展现数千年前令神魔精妖睹之胆颤的夜叉傩面。\n\n夜叉傩面\n·大幅提升魈的跳跃能力；\n·提高攻击范围与攻击伤害；\n·将攻击伤害转为风元素伤害，该元素转化无法被附魔覆盖。\n\n在这个状态下，魈会持续损失生命值。\n效果将在魈退场时解除。\n\n戴上降魔的傩面，现出令诸恶胆寒，除尽妖魔奸邪的「护法夜叉」之姿。获得强大的力量，也会引导出巨大的痛苦。其式即名「靖妖傩舞」。",
+      "descriptionRaw": "展现数千年前令神魔精妖睹之胆颤的夜叉傩面。\\n\\n<color=#FFD780FF>夜叉傩面</color>\\n·大幅提升魈的跳跃能力；\\n·提高攻击范围与攻击伤害；\\n·将攻击伤害转为<color=#80FFD7FF>风元素伤害</color>，该元素转化无法被附魔覆盖。\\n\\n在这个状态下，魈会持续损失生命值。\\n效果将在魈退场时解除。\\n\\n<i>戴上降魔的傩面，现出令诸恶胆寒，除尽妖魔奸邪的「护法夜叉」之姿。获得强大的力量，也会引导出巨大的痛苦。其式即名「靖妖傩舞」。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Xiao_01",
+        "path": "icons/skills/Skill_E_Xiao_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Xiao_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "58.5%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒3.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.5845,
+            0.03,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104310,
+              "name": "「繁荣」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104310"
+            },
+            {
+              "id": 112002,
+              "name": "史莱姆凝液",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112002"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "62.0%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒3.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.6195,
+            0.03,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "65.5%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒3.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.6545,
+            0.03,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "70.0%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.5%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.7,
+            0.025,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "73.5%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.5%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.735,
+            0.025,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "77.0%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.5%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.77,
+            0.025,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "81.5%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.8155,
+            0.02,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "86.1%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.861,
+            0.02,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "90.6%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.9065,
+            0.02,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "95.2%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.952,
+            0.02,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "99.8%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.9975,
+            0.02,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "104.3%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.043,
+            0.02,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "108.9%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.0885,
+            0.02,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "113.4%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.134,
+            0.02,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "普通攻击/重击/下落攻击伤害提升",
+              "value": "118.0%",
+              "template": "普通攻击/重击/下落攻击伤害提升|{param1:F1P}"
+            },
+            {
+              "label": "生命流失",
+              "value": "每秒2.0%当前生命值",
+              "template": "生命流失|每秒{param2:F1P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.1795,
+            0.02,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 2621,
+      "name": "降魔·平妖大圣",
+      "description": "在靖妖傩舞状态下，魈造成的所有伤害提高5%。此后，在技能持续时间内，每经过3秒，造成的伤害再额外提高5%。\n至多获得25%伤害加成。",
+      "descriptionRaw": "在<color=#FFD780FF>靖妖傩舞</color>状态下，魈造成的所有伤害提高5%。此后，在技能持续时间内，每经过3秒，造成的伤害再额外提高5%。\\n至多获得25%伤害加成。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Xiao_05",
+        "path": "icons/talents/UI_Talent_S_Xiao_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Xiao_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 2622,
+      "name": "坏劫·国土碾尘",
+      "description": "施放风轮两立会使之后7秒内的风轮两立造成的伤害提高15%。\n该效果持续7秒，最多叠加3次，叠加时刷新持续时间。",
+      "descriptionRaw": "施放<color=#FFD780FF>风轮两立</color>会使之后7秒内的风轮两立造成的伤害提高15%。\\n该效果持续7秒，最多叠加3次，叠加时刷新持续时间。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Xiao_06",
+        "path": "icons/talents/UI_Talent_S_Xiao_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Xiao_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 2623,
+      "name": "神通·空中自在法",
+      "description": "队伍中自己的角色攀爬消耗的体力降低20%。\n无法与效果完全相同的固有天赋叠加。",
+      "descriptionRaw": "队伍中自己的角色攀爬消耗的体力降低20%。\\n无法与效果完全相同的固有天赋叠加。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Explosion_Climb",
+        "path": "icons/talents/UI_Talent_Explosion_Climb.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Explosion_Climb.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 261,
+      "name": "坏劫·毁坏三界",
+      "description": "风轮两立的可使用次数增加1次。",
+      "descriptionRaw": "<color=#FFD780FF>风轮两立</color>的可使用次数增加1次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Xiao_01",
+        "path": "icons/constellations/UI_Talent_S_Xiao_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Xiao_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 262,
+      "name": "空劫·虚空华开敷变",
+      "description": "处于队伍后台时，魈自己的元素充能效率提高25%。",
+      "descriptionRaw": "处于队伍后台时，魈自己的元素充能效率提高25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Xiao_02",
+        "path": "icons/constellations/UI_Talent_S_Xiao_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Xiao_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 263,
+      "name": "降魔·忿怒显相",
+      "description": "风轮两立的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>风轮两立</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Xiao_01",
+        "path": "icons/constellations/UI_Talent_U_Xiao_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Xiao_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 264,
+      "name": "神通·诸苦灭尽",
+      "description": "魈的生命值低于50%时，获得100%防御力提升。",
+      "descriptionRaw": "魈的生命值低于50%时，获得100%防御力提升。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Xiao_03",
+        "path": "icons/constellations/UI_Talent_S_Xiao_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Xiao_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 265,
+      "name": "成劫·无明增长",
+      "description": "靖妖傩舞的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>靖妖傩舞</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Xiao_02",
+        "path": "icons/constellations/UI_Talent_U_Xiao_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Xiao_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 266,
+      "name": "降魔·护法夜叉",
+      "description": "在靖妖傩舞状态下，下落攻击命中至少2个敌人时，风轮两立立刻获得1次可使用次数，并且在接下来1秒内，可以无视冷却时间施放风轮两立。",
+      "descriptionRaw": "在<color=#FFD780FF>靖妖傩舞</color>状态下，下落攻击命中至少2个敌人时，<color=#FFD780FF>风轮两立</color>立刻获得1次可使用次数，并且在接下来1秒内，可以无视冷却时间施放风轮两立。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Xiao_04",
+        "path": "icons/constellations/UI_Talent_S_Xiao_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Xiao_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

@@ -1,0 +1,4475 @@
+{
+  "id": "vodyanitsa",
+  "yattaId": "10000140",
+  "catalogId": "vodyanitsa",
+  "inCatalog": true,
+  "name": "沃雅妮莎",
+  "originalName": "沃雅妮莎",
+  "route": "Vodyanitsa",
+  "title": "幽歌萦渊",
+  "detail": "科洛列夫茨基剧团的首席女高音，离群的水妖。",
+  "rarity": 5,
+  "element": "hydro",
+  "elementName": "水",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "SNEZHNAYA",
+  "regionName": "至冬",
+  "native": "科洛列夫茨基剧团",
+  "constellationName": "金鳍座",
+  "bodyType": "GIRL",
+  "birthday": [
+    3,
+    29
+  ],
+  "release": 1790024400,
+  "cv": {
+    "EN": "杨素汐",
+    "CHS": "苏婉",
+    "JP": "伊藤加奈惠",
+    "KR": "金艺玲"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Vodyanitsa",
+    "path": "icons/characters/UI_AvatarIcon_Vodyanitsa.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Vodyanitsa.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_HP_PERCENT",
+    "name": "生命值"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1153.5172,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 8.379,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 37.6929,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 989.0367,
+            "displayValue": 989.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 32.319,
+            "displayValue": 32.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 7.18371,
+            "displayValue": 7.18,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104121,
+            "name": "涤净青金碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104121"
+          },
+          {
+            "id": 112149,
+            "name": "嵌合种",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112149"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1691.7733,
+            "displayValue": 1691.77,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 55.2825,
+            "displayValue": 55.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 12.287925,
+            "displayValue": 12.29,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.072,
+            "displayValue": 7.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112149,
+            "name": "嵌合种",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112149"
+          },
+          {
+            "id": 113090,
+            "name": "焰中不灭花枝",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113090"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2628.7554,
+            "displayValue": 2628.76,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 85.9005,
+            "displayValue": 85.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 19.093546,
+            "displayValue": 19.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112150,
+            "name": "并生嵌合胞",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112150"
+          },
+          {
+            "id": 113090,
+            "name": "焰中不灭花枝",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113090"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3331.492,
+            "displayValue": 3331.49,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 108.864,
+            "displayValue": 108.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 24.19776,
+            "displayValue": 24.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112150,
+            "name": "并生嵌合胞",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112150"
+          },
+          {
+            "id": 113090,
+            "name": "焰中不灭花枝",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113090"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4034.2285,
+            "displayValue": 4034.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 131.8275,
+            "displayValue": 131.83,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 29.301975,
+            "displayValue": 29.3,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.216,
+            "displayValue": 21.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112151,
+            "name": "源生嵌合体",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112151"
+          },
+          {
+            "id": 113090,
+            "name": "焰中不灭花枝",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113090"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4736.9653,
+            "displayValue": 4736.97,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 154.791,
+            "displayValue": 154.79,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 34.40619,
+            "displayValue": 34.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104124,
+            "name": "涤净青金",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104124"
+          },
+          {
+            "id": 112151,
+            "name": "源生嵌合体",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112151"
+          },
+          {
+            "id": 113090,
+            "name": "焰中不灭花枝",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113090"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1153.52,
+      "atk": 8.38,
+      "def": 37.69
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2992.22,
+      "atk": 21.74,
+      "def": 97.78
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3981.26,
+      "atk": 28.92,
+      "def": 130.09
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5957.24,
+      "atk": 43.27,
+      "def": 194.66
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 6659.97,
+      "atk": 48.38,
+      "def": 217.63,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 7662.38,
+      "atk": 55.66,
+      "def": 250.38,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 8599.36,
+      "atk": 62.46,
+      "def": 281.0,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 9612.15,
+      "atk": 69.82,
+      "def": 314.09,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 10314.89,
+      "atk": 74.92,
+      "def": 337.06,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 11336.9,
+      "atk": 82.35,
+      "def": 370.45,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 12039.64,
+      "atk": 87.45,
+      "def": 393.42,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 13073.19,
+      "atk": 94.96,
+      "def": 427.19,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 13775.93,
+      "atk": 100.06,
+      "def": 450.15,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 14817.55,
+      "atk": 107.63,
+      "def": 484.19,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 15343.56,
+      "atk": 119.74,
+      "def": 501.38,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 15870.71,
+      "atk": 131.85,
+      "def": 518.6,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11401,
+      "kind": "normal",
+      "name": "水色咏叹",
+      "description": "普通攻击\n吟咏古老的水妖之歌，进行至多四段的攻击，造成水元素伤害。\n\n重击\n消耗一定体力，向前方掷出水球，造成水元素伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成水元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n吟咏古老的水妖之歌，进行至多四段的攻击，造成<color=#80C0FFFF>水元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方掷出水球，造成<color=#80C0FFFF>水元素伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#80C0FFFF>水元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "43.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "40.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "49.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "65.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "123.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.433848,
+            0.40232,
+            0.493016,
+            0.655632,
+            1.2376,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104368,
+              "name": "「坚忍」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104368"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "46.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "43.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "70.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "133.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.466387,
+            0.432494,
+            0.529992,
+            0.704804,
+            1.33042,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "49.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "46.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "56.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "75.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "142.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.498925,
+            0.462668,
+            0.566968,
+            0.753977,
+            1.42324,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "54.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "61.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "82.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "154.7%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.54231,
+            0.5029,
+            0.61627,
+            0.81954,
+            1.547,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "57.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "53.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "65.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "86.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "164.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.574849,
+            0.533074,
+            0.653246,
+            0.868712,
+            1.63982,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "91.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "173.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.607387,
+            0.563248,
+            0.690222,
+            0.917885,
+            1.73264,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "98.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "185.6%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.650772,
+            0.60348,
+            0.739524,
+            0.983448,
+            1.8564,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "64.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "78.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "104.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "198.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.694157,
+            0.643712,
+            0.788826,
+            1.049011,
+            1.98016,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "73.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "68.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "83.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "111.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "210.4%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.737542,
+            0.683944,
+            0.838127,
+            1.114574,
+            2.10392,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "78.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "72.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "88.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "118.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "222.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.780926,
+            0.724176,
+            0.887429,
+            1.180138,
+            2.22768,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "76.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "93.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "124.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "235.1%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.824311,
+            0.764408,
+            0.93673,
+            1.245701,
+            2.35144,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "86.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "80.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "98.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "131.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "247.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.867696,
+            0.80464,
+            0.986032,
+            1.311264,
+            2.4752,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "92.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "85.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "104.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "139.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "263.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.921927,
+            0.85493,
+            1.047659,
+            1.393218,
+            2.6299,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "97.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "90.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "110.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "147.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "278.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.976158,
+            0.90522,
+            1.109286,
+            1.475172,
+            2.7846,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "103.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "95.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "117.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "155.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "293.9%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.030389,
+            0.95551,
+            1.170913,
+            1.557126,
+            2.9393,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11402,
+      "kind": "skill",
+      "name": "宣叙·晨声纷流",
+      "description": "显现出水妖原本的姿态，造成水元素范围伤害，并获得遥久之歌效果：持续期间，沃雅妮莎将召唤出古老的唤春角笛，间歇性快速移动至一名敌人附近，对其进行攻击，造成水元素伤害。\n上述两种攻击命中时将会使敌人的水元素抗性与冰元素抗性降低。此外，遥久之歌效果持续期间，还会提升队伍中自己的当前场上角色的抗打断能力，并间歇性为其恢复生命值，恢复量受益于沃雅妮莎的生命值上限。",
+      "descriptionRaw": "显现出水妖原本的姿态，造成<color=#80C0FFFF>水元素范围伤害</color>，并获得<color=#FFD780FF>遥久之歌</color>效果：持续期间，沃雅妮莎将召唤出古老的<color=#FFD780FF>唤春角笛</color>，间歇性快速移动至一名敌人附近，对其进行攻击，造成<color=#80C0FFFF>水元素伤害</color>。\\n上述两种攻击命中时将会使敌人的<color=#80C0FFFF>水元素抗性</color>与<color=#99FFFFFF>冰元素抗性</color>降低。此外，<color=#FFD780FF>遥久之歌</color>效果持续期间，还会提升队伍中自己的当前场上角色的抗打断能力，并间歇性为其恢复生命值，恢复量受益于沃雅妮莎的生命值上限。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Vodyanitsa_01",
+        "path": "icons/skills/Skill_S_Vodyanitsa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Vodyanitsa_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "3.27%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "3.27%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "270+2.80%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "16.5%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.03272,
+            16,
+            3,
+            0.03272,
+            269.62854,
+            0.028,
+            1.5,
+            0.165,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104368,
+              "name": "「坚忍」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104368"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "3.52%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "3.52%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "297+3.01%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "18.0%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.035174,
+            16,
+            3,
+            0.035174,
+            296.59515,
+            0.0301,
+            1.5,
+            0.18,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "3.76%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "3.76%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "326+3.22%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "19.5%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.037628,
+            16,
+            3,
+            0.037628,
+            325.80896,
+            0.0322,
+            1.5,
+            0.195,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "4.09%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "4.09%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "357+3.50%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "21.0%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.0409,
+            16,
+            3,
+            0.0409,
+            357.27,
+            0.035,
+            1.5,
+            0.21,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "4.34%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "4.34%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "391+3.71%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "22.5%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.043354,
+            16,
+            3,
+            0.043354,
+            390.97824,
+            0.0371,
+            1.5,
+            0.225,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "4.58%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "4.58%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "427+3.92%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "24.0%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.045808,
+            16,
+            3,
+            0.045808,
+            426.93372,
+            0.0392,
+            1.5,
+            0.24,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "4.91%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "4.91%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "465+4.20%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "25.5%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.04908,
+            16,
+            3,
+            0.04908,
+            465.1364,
+            0.042,
+            1.5,
+            0.255,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "5.24%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "5.24%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "506+4.48%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "27.0%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.052352,
+            16,
+            3,
+            0.052352,
+            505.5863,
+            0.0448,
+            1.5,
+            0.27,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "5.56%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "5.56%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "548+4.76%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "28.5%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.055624,
+            16,
+            3,
+            0.055624,
+            548.28345,
+            0.0476,
+            1.5,
+            0.285,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "5.89%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "5.89%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "593+5.04%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "30.0%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.058896,
+            16,
+            3,
+            0.058896,
+            593.2278,
+            0.0504,
+            1.5,
+            0.3,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "6.22%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "6.22%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "640+5.32%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "31.8%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.062168,
+            16,
+            3,
+            0.062168,
+            640.4193,
+            0.0532,
+            1.5,
+            0.318,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "6.54%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "6.54%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "690+5.60%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "33.6%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.06544,
+            16,
+            3,
+            0.06544,
+            689.8581,
+            0.056,
+            1.5,
+            0.336,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "6.95%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "6.95%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "742+5.95%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "35.4%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.06953,
+            16,
+            3,
+            0.06953,
+            741.54407,
+            0.0595,
+            1.5,
+            0.354,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "7.36%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "7.36%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "795+6.30%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "37.2%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.07362,
+            16,
+            3,
+            0.07362,
+            795.4773,
+            0.063,
+            1.5,
+            0.372,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "7.77%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "16.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "唤春角笛攻击间隔",
+              "value": "3.0秒",
+              "template": "唤春角笛攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "唤春角笛伤害",
+              "value": "7.77%生命值上限",
+              "template": "唤春角笛伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗量",
+              "value": "852+6.65%生命值上限",
+              "template": "遥久之歌治疗量|{param5:I}+{param6:F2P}生命值上限"
+            },
+            {
+              "label": "遥久之歌治疗间隔",
+              "value": "1.5秒",
+              "template": "遥久之歌治疗间隔|{param7:F1}秒"
+            },
+            {
+              "label": "水元素/冰元素抗性降低",
+              "value": "39.0%",
+              "template": "水元素/冰元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "抗性降低持续时间",
+              "value": "6.0秒",
+              "template": "抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.07771,
+            16,
+            3,
+            0.07771,
+            851.6577,
+            0.0665,
+            1.5,
+            0.39,
+            6,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11405,
+      "kind": "burst",
+      "name": "终奏·伴尔沉沦",
+      "description": "领唱引诱沉沦的水妖之歌，造成水元素范围伤害。\n处于遥久之歌状态下时，造成的伤害还会进一步提升。",
+      "descriptionRaw": "领唱引诱沉沦的水妖之歌，造成<color=#80C0FFFF>水元素范围伤害</color>。\\n处于<color=#FFD780FF>{LINK#S11402}遥久之歌{/LINK}</color>状态下时，造成的伤害还会进一步提升。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Vodyanitsa_01",
+        "path": "icons/skills/Skill_E_Vodyanitsa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Vodyanitsa_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "45.7%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "48.0%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.456768,
+            0.48,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104368,
+              "name": "「坚忍」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104368"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "49.1%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "51.6%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.491026,
+            0.516,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "52.5%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "55.2%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.525283,
+            0.552,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "57.1%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "60.0%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.57096,
+            0.6,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "60.5%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "63.6%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.605218,
+            0.636,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "63.9%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "67.2%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.639475,
+            0.672,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "68.5%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "72.0%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.685152,
+            0.72,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "73.1%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "76.8%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.730829,
+            0.768,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "77.7%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "81.6%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.776506,
+            0.816,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113082,
+              "name": "狂人的约束",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113082"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "82.2%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "86.4%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.822182,
+            0.864,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "86.8%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "91.2%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.867859,
+            0.912,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "91.4%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "96.0%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.913536,
+            0.96,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "97.1%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "102.0%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.970632,
+            1.02,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "102.8%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "108.0%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            1.027728,
+            1.08,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "108.5%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "遥久之歌伤害加成",
+              "value": "114.0%",
+              "template": "遥久之歌伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            1.084824,
+            1.14,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 14021,
+      "name": "最后的塑诗者",
+      "description": "施放元素战技宣叙·晨声纷流时，将使当前场上的星辉风旋转化为「流荡风旋」，且队伍中附近的角色在遥久之歌效果持续期间触发星扩散反应时，将取代星辉风旋创造流荡风旋。\n创造或引爆流荡风旋时，还会使附近敌人的风元素抗性降低35%，持续6秒。\n此外，遥久之歌持续期间，队伍中附近的角色进入辉映·星扩散状态时，辉映·星扩散的持续时间延长4秒。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>宣叙·晨声纷流</color>时，将使当前场上的星辉风旋转化为「流荡风旋」，且队伍中附近的角色在<color=#FFD780FF>{LINK#S11402}遥久之歌{/LINK}</color>效果持续期间触发星扩散反应时，将取代星辉风旋创造流荡风旋。\\n创造或引爆流荡风旋时，还会使附近敌人的<color=#80FFD7FF>风元素抗性</color>降低35%，持续6秒。\\n此外，<color=#FFD780FF>遥久之歌</color>持续期间，队伍中附近的角色进入<color=#FFD780FF>辉映·星扩散</color>状态时，<color=#FFD780FF>辉映·星扩散</color>的持续时间延长4秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vodyanitsa_06",
+        "path": "icons/talents/UI_Talent_S_Vodyanitsa_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vodyanitsa_06.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 14022,
+      "name": "十二弦的泪歌",
+      "description": "施放元素战技宣叙·晨声纷流时，沃雅妮莎还会获得25层「领唱」与10层「重唱」。\n上述两种效果分别持续30秒，并会在施放元素战技时刷新层数。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>宣叙·晨声纷流</color>时，沃雅妮莎还会获得25层{LINK#N11400001}<color=#FFD780FF>「领唱」</color>{/LINK}与10层{LINK#N11400002}<color=#FFD780FF>「重唱」</color>{/LINK}。\\n上述两种效果分别持续30秒，并会在施放元素战技时刷新层数。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vodyanitsa_05",
+        "path": "icons/talents/UI_Talent_S_Vodyanitsa_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vodyanitsa_05.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 14023,
+      "name": "余声绕冰湖",
+      "description": "不处于战斗状态下时，长按元素战技，沃雅妮莎将显现出水妖的本貌，以消耗体力为代价，进行至多10秒的游动；因为是水妖，所以当然也可以在水面上移动。再次施放元素战技、持续时间结束或体力耗尽时，沃雅妮莎将不再维持水妖的本貌。\n此外，沃雅妮莎的游泳速度提升，但消耗体力的速度也更快。",
+      "descriptionRaw": "不处于战斗状态下时，长按元素战技，沃雅妮莎将显现出水妖的本貌，以消耗体力为代价，进行至多10秒的游动；因为是水妖，所以当然也可以在水面上移动。再次施放元素战技、持续时间结束或体力耗尽时，沃雅妮莎将不再维持水妖的本貌。\\n此外，沃雅妮莎的游泳速度提升，但消耗体力的速度也更快。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vodyanitsa_07",
+        "path": "icons/talents/UI_Talent_S_Vodyanitsa_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vodyanitsa_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 14025,
+      "name": "无琴的诱音",
+      "description": "身为科洛列夫茨基剧团首席女高音，沃雅妮莎在演奏乐器时，将改为亲自献唱。",
+      "descriptionRaw": "身为科洛列夫茨基剧团首席女高音，沃雅妮莎在演奏乐器时，将改为亲自献唱。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vodyanitsa_08",
+        "path": "icons/talents/UI_Talent_S_Vodyanitsa_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vodyanitsa_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1401,
+      "name": "聚光灯下的水华",
+      "description": "沃雅妮莎触发遥久之歌的治疗效果时，还会使队伍中附近的所有角色攻击力提升，提升值相当于沃雅妮莎生命值上限的0.8%，持续5秒。",
+      "descriptionRaw": "沃雅妮莎触发<color=#FFD780FF>{LINK#S11402}遥久之歌{/LINK}</color>的治疗效果时，还会使队伍中附近的所有角色攻击力提升，提升值相当于沃雅妮莎生命值上限的0.8%，持续5秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vodyanitsa_01",
+        "path": "icons/constellations/UI_Talent_S_Vodyanitsa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vodyanitsa_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1402,
+      "name": "穿彻风雪的余响",
+      "description": "元素战技宣叙·晨声纷流中的唤春角笛攻击敌人时，沃雅妮莎将获得「黑与白的双音」效果，使队伍中自己的当前场上角色造成的水元素伤害与冰元素伤害的暴击伤害提升50%，持续5秒。\n若当前场上存在流荡风旋，或处于流荡风旋引爆后的5秒内，则改为使队伍中自己的当前场上角色造成的星扩散反应伤害的暴击伤害提升60%，持续5秒。\n此外，元素战技宣叙·晨声纷流获得强化：遥久之歌效果的持续时间延长9秒。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>宣叙·晨声纷流</color>中的<color=#FFD780FF>唤春角笛</color>攻击敌人时，沃雅妮莎将获得「黑与白的双音」效果，使队伍中自己的当前场上角色造成的<color=#80C0FFFF>水元素伤害</color>与<color=#99FFFFFF>冰元素伤害</color>的暴击伤害提升50%，持续5秒。\\n若当前场上存在流荡风旋，或处于流荡风旋引爆后的5秒内，则改为使队伍中自己的当前场上角色造成的星扩散反应伤害的暴击伤害提升60%，持续5秒。\\n此外，元素战技<color=#FFD780FF>宣叙·晨声纷流</color>获得强化：<color=#FFD780FF>{LINK#S11402}遥久之歌{/LINK}</color>效果的持续时间延长9秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vodyanitsa_02",
+        "path": "icons/constellations/UI_Talent_S_Vodyanitsa_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vodyanitsa_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1403,
+      "name": "空音犹响的春晨",
+      "description": "元素战技宣叙·晨声纷流的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11402}宣叙·晨声纷流{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Vodyanitsa_01",
+        "path": "icons/constellations/UI_Talent_U_Vodyanitsa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Vodyanitsa_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1404,
+      "name": "柔波摇漾的低诉",
+      "description": "沃雅妮莎触发遥久之歌的治疗效果时，将基于受治疗角色的生命值，触发不同效果。若受治疗角色的生命值：\n·低于40%：本次治疗量提升50%；\n·不低于40%：沃雅妮莎的生命值上限提升20%，持续6秒，该效果至多叠加3层，每层独立计算持续时间。",
+      "descriptionRaw": "沃雅妮莎触发<color=#FFD780FF>{LINK#S11402}遥久之歌{/LINK}</color>的治疗效果时，将基于受治疗角色的生命值，触发不同效果。若受治疗角色的生命值：\\n·低于40%：本次治疗量提升50%；\\n·不低于40%：沃雅妮莎的生命值上限提升20%，持续6秒，该效果至多叠加3层，每层独立计算持续时间。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vodyanitsa_03",
+        "path": "icons/constellations/UI_Talent_S_Vodyanitsa_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vodyanitsa_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1405,
+      "name": "沉往深湖的共沦",
+      "description": "元素爆发终奏·伴尔沉沦的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11405}终奏·伴尔沉沦{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Vodyanitsa_02",
+        "path": "icons/constellations/UI_Talent_U_Vodyanitsa_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Vodyanitsa_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1406,
+      "name": "永不落幕的盛歌",
+      "description": "命之座「穿彻风雪的余响」的效果获得强化：「黑与白的双音」改为对队伍中附近的所有角色生效。\n此外，遥久之歌效果持续期间，队伍中附近的角色造成的星扩散反应伤害擢升25%，造成的水元素伤害与冰元素伤害提升60%。",
+      "descriptionRaw": "命之座<color=#FFD780FF>「穿彻风雪的余响」</color>的效果获得强化：「黑与白的双音」改为对队伍中附近的所有角色生效。\\n此外，<color=#FFD780FF>{LINK#S11402}遥久之歌{/LINK}</color>效果持续期间，队伍中附近的角色造成的星扩散反应伤害{LINK#N11190007}<color=#FFD780FF>擢升</color>{/LINK}25%，造成的<color=#80C0FFFF>水元素伤害</color>与<color=#99FFFFFF>冰元素伤害</color>提升60%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vodyanitsa_04",
+        "path": "icons/constellations/UI_Talent_S_Vodyanitsa_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vodyanitsa_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11400001": {
+      "id": 11400001,
+      "name": "领唱",
+      "description": "队伍中自己的当前场上角色的普通攻击、重击、下落攻击、元素战技或元素爆发造成水元素伤害或冰元素伤害时，将消耗一层「领唱」，提升造成的伤害；若当前场上存在流荡风旋，或处于流荡风旋引爆后的5秒内，则改为角色造成星扩散反应伤害时才会触发上述效果。\n基于沃雅妮莎生命值上限超过40000的部分，每1000点生命值上限都会使上述效果中的星扩散反应伤害提升260点，水元素伤害与冰元素伤害提升140点；通过这种方式，至多使星扩散反应伤害提升6500点，水元素伤害与冰元素伤害提升3500点。",
+      "descriptionRaw": "队伍中自己的当前场上角色的普通攻击、重击、下落攻击、元素战技或元素爆发造成<color=#80C0FFFF>水元素伤害</color>或<color=#99FFFFFF>冰元素伤害</color>时，将消耗一层「领唱」，提升造成的伤害；若当前场上存在流荡风旋，或处于流荡风旋引爆后的5秒内，则改为角色造成星扩散反应伤害时才会触发上述效果。\\n基于沃雅妮莎生命值上限超过{PARAM#P1402201|3S1:I}的部分，每1000点生命值上限都会使上述效果中的星扩散反应伤害提升{PARAM#P1402201|4S1}点，<color=#80C0FFFF>水元素伤害</color>与<color=#99FFFFFF>冰元素伤害</color>提升{PARAM#P1402201|5S1}点；通过这种方式，至多使星扩散反应伤害提升{PARAM#P1402201|6S1:I}点，<color=#80C0FFFF>水元素伤害</color>与<color=#99FFFFFF>冰元素伤害</color>提升{PARAM#P1402201|7S1:I}点。"
+    },
+    "N11400002": {
+      "id": 11400002,
+      "name": "重唱",
+      "description": "由队伍中后台角色或队伍中附近的其他角色（而非队伍中自己的当前场上角色）触发，效果与「领唱」一致。",
+      "descriptionRaw": "由队伍中后台角色或队伍中附近的其他角色（而非队伍中自己的当前场上角色）触发，效果与「领唱」一致。"
+    },
+    "N11190007": {
+      "id": 11190007,
+      "name": "擢升",
+      "description": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。",
+      "descriptionRaw": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。"
+    }
+  }
+}

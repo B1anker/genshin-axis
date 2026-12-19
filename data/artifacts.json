@@ -1,0 +1,5582 @@
+[
+  {
+    "id": "adaycarvedfromrisingwinds",
+    "yattaId": 15044,
+    "catalogId": "adaycarvedfromrisingwinds",
+    "inCatalog": true,
+    "name": "风起之日",
+    "route": "A Day Carved From Rising Winds",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15044_4",
+      "path": "icons/artifacts/UI_RelicIcon_15044_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15044_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "普通攻击、重击、元素战技或元素爆发命中敌人后，将获得持续6秒的「风与牧歌的眷怜」：攻击力提高25%。若装备者已经完成了「魔女的课业」，则「风与牧歌的眷怜」将会升级为「风与牧歌的决意」，额外使通过考验的装备者的暴击率提升20%。装备者处于队伍后台时，也能触发上述效果。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 44442,
+        "name": "风花的箴铭",
+        "description": "永不凋落的苍色晶花，据说在遥远的过去曾属于某位祈唤千风与繁花的流民少女。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15044_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15044_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 44422,
+        "name": "晨光的明誓",
+        "description": "如晨曦般明净的苍色羽饰，据说在遥远的过去曾属于某位抛弃了姓名的侍卫。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15044_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15044_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 44452,
+        "name": "春律的片刻",
+        "description": "装着苍色细砂的沙漏，不知为何，无论怎样颠倒，也无法让其中的砂砾流动分毫。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15044_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15044_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 44412,
+        "name": "未言的宴话",
+        "description": "形制古老的苍色酒杯，据说在遥远的过去曾属于某位无名的吟游诗人。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15044_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15044_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 44432,
+        "name": "哀慕的恋歌",
+        "description": "点缀着青玉与苍水晶的华贵发饰，据说在遥远的过去曾是烈风之主赐予眷宠之人的信物。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15044_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15044_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "archaicpetra",
+    "yattaId": 15014,
+    "catalogId": "archaicpetra",
+    "inCatalog": true,
+    "name": "悠古的磐岩",
+    "route": "Archaic Petra",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15014_4",
+      "path": "icons/artifacts/UI_RelicIcon_15014_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15014_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "获得15%岩元素伤害加成。"
+      },
+      {
+        "count": 4,
+        "description": "获得结晶反应形成的晶片或触发月结晶反应时，队伍中所有角色获得35%对应元素伤害加成，持续10秒。同时只能通过该效果获得一种元素伤害加成。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 88340,
+        "name": "磐陀裂生之花",
+        "description": "盛开于磐陀巨岩的金石之花。花瓣随风轻摇，似有生机。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15014_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15014_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 88320,
+        "name": "嵯峨群峰之翼",
+        "description": "来自矶岩巨鸢的刚羽，玄石的羽尖有时会凝结有清冷的露珠。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15014_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15014_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 88350,
+        "name": "星罗圭璧之晷",
+        "description": "以整块圭璧雕琢而成的日晷，纹路层叠星罗，沉默地记录着失去的时间。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15014_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15014_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 88310,
+        "name": "巉岩琢塑之樽",
+        "description": "华丽而不失庄重的酒樽，千年前曾满盛玉露。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15014_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15014_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 88330,
+        "name": "不动玄石之相",
+        "description": "玄岩精雕而成的庄严面具，空洞的双眼永远冰冷地凝视着前方。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15014_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15014_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "aubadeofmorningstarandmoon",
+    "yattaId": 15043,
+    "catalogId": "aubadeofmorningstarandmoon",
+    "inCatalog": true,
+    "name": "晨星与月的晓歌",
+    "route": "Aubade of Morningstar and Moon",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15043_4",
+      "path": "icons/artifacts/UI_RelicIcon_15043_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15043_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素精通提高80点。"
+      },
+      {
+        "count": 4,
+        "description": "装备者处于队伍后台时，造成的月曜反应伤害提升20%；队伍的月兆等级至少为满辉时，造成的月曜反应伤害进一步提升40%。上述效果将在装备者位于场上3秒后移除。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 43442,
+        "name": "献与月的华梦",
+        "description": "古时为空月女神塑像的工匠，为彰显神明华美的容姿而精心雕琢的花饰。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15043_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15043_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 43422,
+        "name": "献与月的离光",
+        "description": "古时为空月书写祷文的司祭，从这支羽笔中汲取了无数的灵感。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15043_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15043_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 43452,
+        "name": "献与月的终时",
+        "description": "古时向空月求索真相的贤者，为铭记终末之时而准备的沙漏。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15043_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15043_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 43412,
+        "name": "献与月的酹祭",
+        "description": "古时向空月奉献祭祀的信徒，在仪式最后的狂欢宴上遗失的酒杯。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15043_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15043_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 43432,
+        "name": "献与月的银冕",
+        "description": "古时为空月献上赞美诗的诗人，在念诵出最后一个音节时摘下的银冠。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15043_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15043_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "blizzardstrayer",
+    "yattaId": 14001,
+    "catalogId": "blizzardstrayer",
+    "inCatalog": true,
+    "name": "冰风迷途的勇士",
+    "route": "Blizzard Strayer",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_14001_4",
+      "path": "icons/artifacts/UI_RelicIcon_14001_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14001_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "获得15%冰元素伤害加成。"
+      },
+      {
+        "count": 4,
+        "description": "攻击处于冰元素影响下的敌人时，暴击率提高20%；若敌人处于冻结状态下，则暴击率额外提高20%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 71340,
+        "name": "历经风雪的思念",
+        "description": "早已绝迹的冰川之花，霜结着点点冰露。孤高的勇士也曾为这朵鲜花折腰。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14001_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14001_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 71320,
+        "name": "摧冰而行的执望",
+        "description": "散布寒冬的鸟羽，仿佛能感受到猛禽在雪原与冰峰之上呼号翱翔的振翅之风。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14001_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14001_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 71350,
+        "name": "冰雪故园的终期",
+        "description": "等待勇士归来的故国人民所用的时计。其中流淌的并不是沙，而是不化的冰屑。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14001_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14001_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 71310,
+        "name": "遍结寒霜的傲骨",
+        "description": "用寒冰雕制成的杯盏，如冬天一般坚利。曾经的主人从中啜饮过不冻之酒。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14001_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14001_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 71330,
+        "name": "破冰踏雪的回音",
+        "description": "梦想征服冰雪的古代英雄冠冕，是驱使它的故主直面刻骨寒冬的勇气之证。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14001_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14001_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bloodstainedchivalry",
+    "yattaId": 15008,
+    "catalogId": "bloodstainedchivalry",
+    "inCatalog": true,
+    "name": "染血的骑士道",
+    "route": "Bloodstained Chivalry",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15008_4",
+      "path": "icons/artifacts/UI_RelicIcon_15008_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15008_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "造成的物理伤害提高25%。"
+      },
+      {
+        "count": 4,
+        "description": "击败敌人后的10秒内，施放重击时不消耗体力，且重击造成的伤害提升50%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 82340,
+        "name": "染血的铁之心",
+        "description": "被血染黑，变得如钢铁一般坚硬的干花。对故主而言，是某种纪念品吧。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15008_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15008_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 82320,
+        "name": "染血的黑之羽",
+        "description": "黏在骑士斗篷上的鸦羽。因为反复沾染大量的黑血已经被彻底染成墨色。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15008_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15008_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 82350,
+        "name": "骑士染血之时",
+        "description": "骑士曾经使用过的时计。其中的液体已经完全凝结了，失去了计时功能。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15008_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15008_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 82310,
+        "name": "染血骑士之杯",
+        "description": "染血骑士持有的黯淡金属杯皿。外壁因为烟熏与凝结的血变得漆黑如夜。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15008_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15008_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 82330,
+        "name": "染血的铁假面",
+        "description": "骑士用来遮掩自己面目的铁面具，关于面具下的容貌几何曾有无数猜想。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15008_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15008_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "celestialgift",
+    "yattaId": 15045,
+    "catalogId": "celestialgift",
+    "inCatalog": true,
+    "name": "天之美赐",
+    "route": "Celestial Gift",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15045_4",
+      "path": "icons/artifacts/UI_RelicIcon_15045_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15045_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素充能效率提高20%。"
+      },
+      {
+        "count": 4,
+        "description": "若装备者已经完成了魔女的课业，则施放元素战技后，会获得「天光之引」效果：依据装备者的元素类型，使队伍中附近的所有角色获得20%对应元素伤害加成，持续20秒。装备者处于后台时也能触发上述效果，同名圣遗物套装产生的伤害加成效果无法叠加。\n·队伍拥有「魔导·秘仪」效果时，「天光之引」效果将会升级为「凡世颂歌」，除装备者的元素类型外，还会依据队伍中自己的当前场上角色的元素类型，使队伍中附近的所有角色获得对应元素伤害加成，且上述两种元素伤害加成提升至40%，同元素类型的元素伤害加成效果无法叠加。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 45442,
+        "name": "天授之馨",
+        "description": "高天赐予御使的不凋之花，没有尽头的生命滋生了贪婪。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15045_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15045_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 45422,
+        "name": "天授之殁",
+        "description": "高天赐予御使的往生之羽，一切罪愆都将在命运的尽头得到赦免。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15045_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15045_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 45452,
+        "name": "天授之令",
+        "description": "高天赐予御使的逆时之晷，不可逾越的禁制成为了愤怒的渊薮。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15045_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15045_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 45412,
+        "name": "天授之禄",
+        "description": "高天赐予御使的甘美之醴，永不止歇的欢宴开启了欲念之门。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15045_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15045_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 45432,
+        "name": "天授之冕",
+        "description": "高天赐予御使的华贵冠冕，无人辖制的权势助长了傲慢。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15045_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15045_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "crimsonwitchofflames",
+    "yattaId": 15006,
+    "catalogId": "crimsonwitchofflames",
+    "inCatalog": true,
+    "name": "炽烈的炎之魔女",
+    "route": "Crimson Witch of Flames",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15006_4",
+      "path": "icons/artifacts/UI_RelicIcon_15006_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15006_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "获得15%火元素伤害加成。"
+      },
+      {
+        "count": 4,
+        "description": "超载、燃烧、烈绽放反应造成的伤害提升40%，蒸发、融化反应的加成系数提高15%。施放元素战技后的10秒内，2件套的效果提高50%，该效果最多叠加3次。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 80340,
+        "name": "魔女的炎之花",
+        "description": "曾经梦想烧尽世间魔物的魔女触碰过的花朵。无名的火舌温暖地舔舐触碰它的人。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15006_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15006_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 80320,
+        "name": "魔女常燃之羽",
+        "description": "曾经梦想烧尽世间魔物的魔女触碰过的鸟羽，在恒常的燃烧中挥发着烈焰的温度。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15006_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15006_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 80350,
+        "name": "魔女破灭之时",
+        "description": "曾经梦想烧尽世间魔物的魔女佩戴的时计。其中流淌着的是魔女献给火焰的岁月。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15006_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15006_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 80310,
+        "name": "魔女的心之火",
+        "description": "曾经梦想烧尽世间魔物的炎之魔女留下的流火之甕。瓶中火永不熄灭，一如其人。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15006_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15006_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 80330,
+        "name": "焦灼的魔女帽",
+        "description": "曾经梦想烧尽世间魔物的炎之魔女曾经戴过的帽子。宽大的帽檐能遮挡她的视线。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15006_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15006_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "deepwoodmemories",
+    "yattaId": 15025,
+    "catalogId": "deepwoodmemories",
+    "inCatalog": true,
+    "name": "深林的记忆",
+    "route": "Deepwood Memories",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15025_4",
+      "path": "icons/artifacts/UI_RelicIcon_15025_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15025_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "获得15%草元素伤害加成。"
+      },
+      {
+        "count": 4,
+        "description": "元素战技或元素爆发命中敌人后，使命中目标的草元素抗性降低30%，持续8秒。装备者处于队伍后台时，依然能触发该效果。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 20442,
+        "name": "迷宫的游人",
+        "description": "从森林王的宝冠上摘下的饰金之花。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15025_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15025_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 20422,
+        "name": "翠蔓的智者",
+        "description": "飘逸如羽的翠色叶片，取自林中智者的衣衫。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15025_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15025_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 20452,
+        "name": "贤智的定期",
+        "description": "投身贤睿之道者所用的时计，其中盛装的并非无生命的砂砾，而是细小的芥子。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15025_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15025_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 20412,
+        "name": "迷误者之灯",
+        "description": "本是沙漠形制的油灯，但其上生出了苍翠荧光的绿叶。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15025_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15025_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 20432,
+        "name": "月桂的宝冠",
+        "description": "草木的主神赠送的冠冕，曾在迷宫的王之间代代相传，最终由王的侍者继承。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15025_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15025_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "desertpavilionchronicle",
+    "yattaId": 15027,
+    "catalogId": "desertpavilionchronicle",
+    "inCatalog": true,
+    "name": "沙上楼阁史话",
+    "route": "Desert Pavilion Chronicle",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15027_4",
+      "path": "icons/artifacts/UI_RelicIcon_15027_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15027_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "获得15%风元素伤害加成。"
+      },
+      {
+        "count": 4,
+        "description": "重击命中敌人后，该角色的普通攻击速度提升10%，普通攻击、重击与下落攻击造成的伤害提升40%，持续15秒。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 27442,
+        "name": "众王之都的开端",
+        "description": "闪烁着奇异光彩的人造之花，侧耳倾听，似有巧笑之声隐隐传来。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15027_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15027_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 27422,
+        "name": "黄金邦国的结末",
+        "description": "晶莹剔透的人造之羽，古老人类邦国的遗物之一，飞鹰的啸鸣似乎也被封存其中。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15027_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15027_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 27452,
+        "name": "失落迷途的机芯",
+        "description": "一台古老的机芯，镇灵的碎片在其中央熠熠生光，隐隐振动，似乎在诉说着什么…",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15027_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15027_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 27412,
+        "name": "迷醉长梦的守护",
+        "description": "一尊古老的金杯，形制奇妙华丽，空空如也的腹内回响着呢喃之声。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15027_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15027_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 27432,
+        "name": "流沙贵嗣的遗宝",
+        "description": "琥珀金打造的耳饰，其上镶嵌着宝石，闪烁着奇妙的光芒。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15027_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15027_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "disenchantmentindeepshadow",
+    "yattaId": 15046,
+    "catalogId": "disenchantmentindeepshadow",
+    "inCatalog": true,
+    "name": "影中沉凝的幻灭",
+    "route": "Disenchantment in Deep Shadow",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15046_4",
+      "path": "icons/artifacts/UI_RelicIcon_15046_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15046_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "超导反应造成的伤害提升80%，星超导反应造成的伤害提升40%；装备者攻击受到超导或星超导反应影响的敌人时，本次攻击的暴击率提高16%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 46442,
+        "name": "止于荣礼的缎彩",
+        "description": "那是她从有着冰冷双手的友人手中取得，作为礼物的缎带之花。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15046_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15046_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 46422,
+        "name": "止于妙想成型的锋毫",
+        "description": "那是她赠予跟随自己者，一度书写荒诞之梦的羽笔。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15046_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15046_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 46452,
+        "name": "止于宏伟梦醒的时刻",
+        "description": "那是她赠予那缄默的炼金术士，提醒一切日程的时刻。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15046_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15046_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 46412,
+        "name": "止于祝庆的喝礼",
+        "description": "那是她从自己的同僚手中取得，作为庆礼的漫酒之杯。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15046_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15046_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 46432,
+        "name": "止于阔步跌坠的灵摆",
+        "description": "那是她从自己唯一的主人那里取得，作为嘉奖的饰品。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15046_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15046_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "echoesofanoffering",
+    "yattaId": 15024,
+    "catalogId": "echoesofanoffering",
+    "inCatalog": true,
+    "name": "来歆余响",
+    "route": "Echoes of an Offering",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15024_4",
+      "path": "icons/artifacts/UI_RelicIcon_15024_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15024_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "普通攻击命中敌人时，有36%概率触发「幽谷祝祀」：普通攻击造成的伤害提高，伤害提高值为攻击力的70%，该效果将在普通攻击造成伤害后的0.05秒后清除。普通攻击未触发「幽谷祝祀」时，会使下次触发概率提升20%；0.2秒内至多判定1次触发与否。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 98442,
+        "name": "魂香之花",
+        "description": "花型的玉雕。魂香幽幽的气息似有似无地萦绕其中。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15024_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15024_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 98422,
+        "name": "垂玉之叶",
+        "description": "宛如叶片的玉佩。过去在特定的友人之间，似乎有着特殊的含义。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15024_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15024_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 98452,
+        "name": "祝祀之凭",
+        "description": "圆形的玉佩。在某个传说中，它是何地之祭祀肇始的凭证。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15024_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15024_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 98412,
+        "name": "涌泉之盏",
+        "description": "能够源源不断涌出清泉的茶盏。或许是仙家的赠礼、遗物或是失物吧。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15024_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15024_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 98432,
+        "name": "浮溯之珏",
+        "description": "由一块美玉制成的对耳环。有着无比温润的感觉。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15024_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15024_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "emblemofseveredfate",
+    "yattaId": 15020,
+    "catalogId": "emblemofseveredfate",
+    "inCatalog": true,
+    "name": "绝缘之旗印",
+    "route": "Emblem of Severed Fate",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15020_4",
+      "path": "icons/artifacts/UI_RelicIcon_15020_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15020_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素充能效率提高20%。"
+      },
+      {
+        "count": 4,
+        "description": "基于元素充能效率的25%，提高元素爆发造成的伤害。至多通过这种方式获得75%提升。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 94442,
+        "name": "明威之镡",
+        "description": "传说中背叛了将军的鬼人，曾经获赐的刀上的华美宝镡。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15020_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15020_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 94422,
+        "name": "切落之羽",
+        "description": "原本属于某名天狗的黑羽，是过去的剑豪珍惜的纪念品。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15020_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15020_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 94452,
+        "name": "雷云之笼",
+        "description": "黑地堇漆的考究印笼，其上装饰着发亮的螺钿与精致的金具。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15020_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15020_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 94412,
+        "name": "绯花之壶",
+        "description": "精致的酒壶，曾经是名震天下的武人载酒的容器。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15020_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15020_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 94432,
+        "name": "华饰之兜",
+        "description": "坚实牢固的兜盔，是身份尊贵的武人的护身之物。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15020_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15020_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "empyreansojourn",
+    "yattaId": 15050,
+    "catalogId": "empyreansojourn",
+    "inCatalog": true,
+    "name": "遥天奉翠华引",
+    "route": "Empyrean Sojourn",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15050_4",
+      "path": "icons/artifacts/UI_RelicIcon_15050_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15050_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素充能效率提高20%。"
+      },
+      {
+        "count": 4,
+        "description": "装备者的元素战技与元素爆发造成的伤害提升25%。\n霄灯再度升起时，或许还会得到全新的加护…"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 50442,
+        "name": "尘露一捻",
+        "description": "翠玉仿刻的花卉，曾是某位乐师赠予友人的信物。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15050_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15050_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 50422,
+        "name": "清溪拾羽",
+        "description": "翠玉装饰的鸟羽，曾被某位乐师置于琴轸。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15050_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15050_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 50452,
+        "name": "玉漏眠迟",
+        "description": "翠玉打制的日晷，在夜中当然没办法计时。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15050_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15050_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 50412,
+        "name": "韶景倾杯",
+        "description": "翠玉锻造的杯盏，曾被某位乐师置于琴边。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15050_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15050_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 50432,
+        "name": "晴云选冠",
+        "description": "翠玉雕琢的步摇，曾被某位乐师珍重地收于妆匣。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15050_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15050_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "epochaladvent",
+    "yattaId": 15049,
+    "catalogId": "epochaladvent",
+    "inCatalog": true,
+    "name": "肇史之遗",
+    "route": "Epochal Advent",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15049_4",
+      "path": "icons/artifacts/UI_RelicIcon_15049_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15049_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "装备者施放元素战技、元素爆发或进行普通攻击时，将获得一枚「星火」，至多持有两枚。持有「星火」时，装备者获得「不灭明光」：造成的冰元素伤害的暴击率提升20%，若该伤害为星烁反应伤害，则暴击率额外提升20%。装备者处于场上时，每3秒将会移除一枚「星火」；「星火」全部熄灭后，将移除「不灭明光」。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 49442,
+        "name": "恩典之华",
+        "description": "永不凋谢的花朵象征着既定的繁荣，也证明了高天对大地毫无保留的爱。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15049_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15049_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 49422,
+        "name": "承命之翎",
+        "description": "永不褪色的翎羽象征着对高天的忠诚，而对忠诚最好的回报便是忠诚本身。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15049_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15049_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 49452,
+        "name": "含信之晷",
+        "description": "永不停滞的时晷象征着坚定的信仰，为了守护「永恒」可以付出任何代价。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15049_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15049_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 49412,
+        "name": "坚贞之盏",
+        "description": "盛满坚忍泪滴的杯盏象征着不渝的忠贞，你必要爱所有人超过任何一人。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15049_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15049_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 49432,
+        "name": "公义之冕",
+        "description": "永不朽坏的冠冕象征着永恒的公义，在公义面前需要的是服从而非理解。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15049_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15049_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "finaleofthedeepgalleries",
+    "yattaId": 15040,
+    "catalogId": "finaleofthedeepgalleries",
+    "inCatalog": true,
+    "name": "深廊终曲",
+    "route": "Finale of the Deep Galleries",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15040_4",
+      "path": "icons/artifacts/UI_RelicIcon_15040_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15040_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "获得15%冰元素伤害加成。"
+      },
+      {
+        "count": 4,
+        "description": "装备者的元素能量为0时，普通攻击造成的伤害提升60%，元素爆发造成的伤害提升60%。装备者的普通攻击造成伤害后，上述元素爆发伤害提升效果将失效6秒；装备者的元素爆发造成伤害后，上述普通攻击伤害提升效果将失效6秒。角色处于队伍后台也能触发。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 40442,
+        "name": "深廊的回奏之歌",
+        "description": "由北国的玉石打造而成的冰之花，花瓣已然在漫长的岁月中湮落成尘。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15040_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15040_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 40422,
+        "name": "深廊的漫远之约",
+        "description": "由北国的玉石打造而成的羽饰，折射出的幽光仿佛不应属于这个世界。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15040_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15040_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 40452,
+        "name": "深廊的湮落之刻",
+        "description": "由北国的玉石打造而成的怀表，指针已永久停驻于湮灭的那一刻。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15040_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15040_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 40412,
+        "name": "深廊的饫赐之宴",
+        "description": "由北国的玉石打造而成的杯盏，据说曾是古老的文明用以向高天奉献的礼器。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15040_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15040_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 40432,
+        "name": "深廊的遂失之冕",
+        "description": "如同其旧主的心神一般，为「执念」所浸染的盔面。其上装饰的玉石似乎来自更古老的时代。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15040_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15040_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "flowerofparadiselost",
+    "yattaId": 15028,
+    "catalogId": "flowerofparadiselost",
+    "inCatalog": true,
+    "name": "乐园遗落之花",
+    "route": "Flower of Paradise Lost",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15028_4",
+      "path": "icons/artifacts/UI_RelicIcon_15028_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15028_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素精通提高80点。"
+      },
+      {
+        "count": 4,
+        "description": "装备者绽放、超绽放、烈绽放反应造成的伤害提升40%，造成的月绽放反应伤害提升10%。此外，装备者触发绽放、超绽放、烈绽放、月绽放后，上述效果带来的加成提升25%，该效果持续10秒，至多叠加4次，每1秒至多触发一次。装备者处于队伍后台时依然能触发该效果。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 28442,
+        "name": "月女的华彩",
+        "description": "精雕细琢的紫水晶之花，其形态描摹了一种近乎绝迹的古代花朵。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15028_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15028_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 28422,
+        "name": "谢落的筵席",
+        "description": "早已绝迹的鸟类留下的羽毛，被古代花神的信徒镶嵌了亮丽的黄金与宝石。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15028_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15028_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 28452,
+        "name": "凝结的时刻",
+        "description": "不再流动的沙漏，无论如何颠倒，都不再回应时间的流动。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15028_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15028_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 28412,
+        "name": "守秘的魔瓶",
+        "description": "紫色水晶雕成的小瓶，被祖母绿的瓶盖紧紧封装着。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15028_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15028_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 28432,
+        "name": "紫晶的花冠",
+        "description": "镶嵌着紫水晶与祖母绿的冠冕，似乎是古代花神祭司的头饰。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15028_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15028_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fragmentofharmonicwhimsy",
+    "yattaId": 15035,
+    "catalogId": "fragmentofharmonicwhimsy",
+    "inCatalog": true,
+    "name": "谐律异想断章",
+    "route": "Fragment of Harmonic Whimsy",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15035_4",
+      "path": "icons/artifacts/UI_RelicIcon_15035_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15035_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "生命之契的数值提升或降低时，角色造成的伤害提升18%，该效果持续6秒，至多叠加3次。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 35442,
+        "name": "谐律交响的前奏",
+        "description": "以黄金与青石点缀的怒放之花，曾是赐予不朽之人的荣章。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15035_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15035_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 35422,
+        "name": "古海玄幽的夜想",
+        "description": "模仿传说中的金蜂翅翼雕琢而成的羽饰，似乎会随着微风震颤。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15035_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15035_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 35452,
+        "name": "命途轮转的谐谑",
+        "description": "仿照命运之轮的样子打造的时计，如今早已无法转动。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15035_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15035_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 35412,
+        "name": "灵露倾洒的狂诗",
+        "description": "使用铜胎为底烧制的来通杯，过去曾灌满乐园的美酒。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15035_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15035_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 35432,
+        "name": "异想零落的圆舞",
+        "description": "曾经覆以金箔的面具，或许是古时统帅军团之人的遗物。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15035_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15035_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gildeddreams",
+    "yattaId": 15026,
+    "catalogId": "gildeddreams",
+    "inCatalog": true,
+    "name": "饰金之梦",
+    "route": "Gilded Dreams",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15026_4",
+      "path": "icons/artifacts/UI_RelicIcon_15026_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15026_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素精通提高80点。"
+      },
+      {
+        "count": 4,
+        "description": "触发元素反应后的8秒内，会根据队伍内其他角色的元素类型，使装备者获得强化：队伍中每存在1个和装备者同类元素的角色，攻击力提升14%；每存在1个和装备者不同元素类型的角色，元素精通提升50点。上述每类效果至多计算3个角色。该效果每8秒至多触发一次。装备者处于队伍后台时，依然能触发该效果。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 21442,
+        "name": "梦中的铁花",
+        "description": "暗金打造的蓓蕾，再无机会开放的花瓣包裹着赤红的花芯。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15026_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15026_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 21422,
+        "name": "裁断的翎羽",
+        "description": "曾用来衡量罪人心脏重量的特制翎羽，如今失去了原本的功能。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15026_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15026_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 21452,
+        "name": "沉金的岁月",
+        "description": "暗金光泽的古老日晷，似乎在诉说着沙漠的旧日。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15026_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15026_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 21412,
+        "name": "如蜜的终宴",
+        "description": "曾在古老盛大的宴会上使用的酒杯，褪去了往日华丽的颜色。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15026_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15026_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 21432,
+        "name": "沙王的投影",
+        "description": "旧日沙漠祭司的镶金头巾，其形制乃是为了效仿传说中的沙民之王。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15026_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15026_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gladiatorsfinale",
+    "yattaId": 15001,
+    "catalogId": "gladiatorsfinale",
+    "inCatalog": true,
+    "name": "角斗士的终幕礼",
+    "route": "Gladiator's Finale",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15001_4",
+      "path": "icons/artifacts/UI_RelicIcon_15001_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15001_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "装备该圣遗物套装的角色为单手剑、双手剑、长柄武器角色时，角色普通攻击造成的伤害提高35%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 75340,
+        "name": "角斗士的留恋",
+        "description": "无人知晓传奇的斗士为何始终将这朵小花戴在胸口，这是残酷的战士身上唯一的弱点。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15001_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15001_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 75320,
+        "name": "角斗士的归宿",
+        "description": "如隼般自在的梦想之羽。在传奇生涯的终点，无羁的飞鸟在他的心口覆上了这根羽毛。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15001_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15001_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 75350,
+        "name": "角斗士的希冀",
+        "description": "记录了角斗士血染剧场的年月的时计。之于其人，则象征着去往终获自由之日的道路。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15001_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15001_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 75310,
+        "name": "角斗士的酣醉",
+        "description": "古代的角斗士痛饮胜利之酒的金杯。直到他倒下的那一刻，酒杯被他自己的岁月灌满。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15001_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15001_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 75330,
+        "name": "角斗士的凯旋",
+        "description": "古代传奇角斗士的头盔，曾沾染了无数敌手的鲜血，也曾骄傲地接受无数观众的欢呼。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15001_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15001_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "goldentroupe",
+    "yattaId": 15032,
+    "catalogId": "goldentroupe",
+    "inCatalog": true,
+    "name": "黄金剧团",
+    "route": "Golden Troupe",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15032_4",
+      "path": "icons/artifacts/UI_RelicIcon_15032_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15032_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素战技造成的伤害提升20%。"
+      },
+      {
+        "count": 4,
+        "description": "元素战技造成的伤害提升25%；此外，处于队伍后台时，元素战技造成的伤害还将进一步提升25%，该效果将在登场后2秒移除。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 32442,
+        "name": "黄金乐曲的变奏",
+        "description": "由砗磲、贝母和金箔精心制成的花朵，正骄傲地盛放着。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15032_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15032_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 32422,
+        "name": "黄金飞鸟的落羽",
+        "description": "黄金与白银掐丝打造的鸟羽，其上一颗蓝宝石晶莹剔透。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15032_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15032_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 32452,
+        "name": "黄金时代的先声",
+        "description": "黄金与白银镶嵌而成的美妙日晷，似乎晷盘之上时间早已停止了流动。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15032_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15032_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 32412,
+        "name": "黄金之夜的喧嚣",
+        "description": "形制古老的银瓮，曾经满盛着红宝石般的美酒，如今其中却是苦涩的海水。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15032_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15032_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 32432,
+        "name": "黄金剧团的奖赏",
+        "description": "形制古老的王冠，相比起君主的头饰，不如说更像是舞台道具。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15032_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15032_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "heartofdepth",
+    "yattaId": 15016,
+    "catalogId": "heartofdepth",
+    "inCatalog": true,
+    "name": "沉沦之心",
+    "route": "Heart of Depth",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15016_4",
+      "path": "icons/artifacts/UI_RelicIcon_15016_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15016_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "获得15%水元素伤害加成。"
+      },
+      {
+        "count": 4,
+        "description": "施放元素战技后的15秒内，普通攻击与重击造成的伤害提高30%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 90340,
+        "name": "饰金胸花",
+        "description": "色泽暗淡的斗篷别针。原本镀上的金色已经被海风磨去。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15016_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15016_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 90320,
+        "name": "追忆之风",
+        "description": "随呜咽的海风、腥红的海浪而来的飞羽，年岁改变了它的形状与颜色。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15016_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15016_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 90350,
+        "name": "坚铜罗盘",
+        "description": "古旧的铜制罗盘，指针始终朝向遥不可及的彼岸，不存在的港湾。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15016_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15016_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 90310,
+        "name": "沉波之盏",
+        "description": "无心打捞上来的褪色酒盏，暗淡的外观呢喃着海波之底的往日。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15016_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15016_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 90330,
+        "name": "酒渍船帽",
+        "description": "古旧的船帽，缭绕着不散的酒气、浸渍了斑驳的酒痕。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15016_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15016_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "heartofthefurnace",
+    "yattaId": 15048,
+    "catalogId": "heartofthefurnace",
+    "inCatalog": true,
+    "name": "炉火融炼之心",
+    "route": "Heart of the Furnace",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15048_4",
+      "path": "icons/artifacts/UI_RelicIcon_15048_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15048_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "装备者触发星烁反应或造成星烁反应伤害后的12秒内，攻击力提升12%，队伍中附近的所有角色造成的星烁反应伤害提升50%。装备者处于后台时也能触发上述效果。同名圣遗物套装产生的伤害加成效果无法叠加。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 48442,
+        "name": "熔铸者的揣度",
+        "description": "他知晓人心的冷暖不似炉心的温度，可通过计量明晰变化。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15048_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15048_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 48422,
+        "name": "熔铸者的观测",
+        "description": "他知晓世事的流迁不似炉心的颜色，可通过观察明白结果。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15048_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15048_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 48452,
+        "name": "熔铸者的计算",
+        "description": "他知晓权势的运转不似炉心的能量，可通过开关控制移涌。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15048_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15048_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 48412,
+        "name": "熔铸者的雅量",
+        "description": "他知晓友谊之短暂不似炉心的火焰，供给源料便可长燃不熄。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15048_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15048_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 48432,
+        "name": "熔铸者的继志",
+        "description": "他知晓梦想之坚定不似炉心的光亮，无法如炬传至后继者的手中。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15048_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15048_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "huskofopulentdreams",
+    "yattaId": 15021,
+    "catalogId": "huskofopulentdreams",
+    "inCatalog": true,
+    "name": "华馆梦醒形骸记",
+    "route": "Husk of Opulent Dreams",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15021_4",
+      "path": "icons/artifacts/UI_RelicIcon_15021_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15021_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "防御力提高30%。"
+      },
+      {
+        "count": 4,
+        "description": "装备此圣遗物套装的角色在以下情况下，将获得「问答」效果：在场上用岩元素攻击命中敌人后获得一层，每0.3秒至多触发一次；在队伍后台中，每3秒获得一层。问答至多叠加4层，每层能提供6%防御力与6%岩元素伤害加成。每6秒，若未获得问答效果，将损失一层。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 95442,
+        "name": "荣花之期",
+        "description": "六瓣花形状的小型金饰，以永不凋零之姿，阅遍俗世易逝的荣华。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15021_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15021_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 95422,
+        "name": "华馆之羽",
+        "description": "于避世之幽馆中一同带出的箭羽状的凭证，因创造者的怜悯之情，而与某具沉睡之躯一同置于馆中。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15021_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15021_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 95452,
+        "name": "众生之谣",
+        "description": "于稻妻而言乃是舶来品的小物件。名为机芯的零件已被卸下，指针也不再转动。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15021_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15021_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 95412,
+        "name": "梦醒之瓢",
+        "description": "以黑漆与金粉装饰过的葫芦，已看不出本来的颜色，好像主要作用是演出的道具。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15021_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15021_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 95432,
+        "name": "形骸之笠",
+        "description": "流浪者在旅途中遮光避雨的斗笠，但后来却成为了遮挡面目、隐藏表情的便利道具。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15021_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15021_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lavawalker",
+    "yattaId": 14003,
+    "catalogId": "lavawalker",
+    "inCatalog": true,
+    "name": "渡过烈火的贤人",
+    "route": "Lavawalker",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_14003_4",
+      "path": "icons/artifacts/UI_RelicIcon_14003_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14003_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "火元素抗性提高40%。"
+      },
+      {
+        "count": 4,
+        "description": "对处于火元素影响下的敌人造成的伤害提升35%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 73340,
+        "name": "渡火者的决绝",
+        "description": "在烈焰的簇拥下盛开的花朵，传说古代智者佩着它走进了火海。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14003_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14003_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 73320,
+        "name": "渡火者的解脱",
+        "description": "浴火的孤高之鸟的羽毛，似乎能从中听到野火里的振翅之声。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14003_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14003_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 73350,
+        "name": "渡火者的煎熬",
+        "description": "流淌着闪烁热砂的沙漏。流沙匆匆而去，从不留下任何烙印。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14003_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14003_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 73310,
+        "name": "渡火者的醒悟",
+        "description": "传说中是能耐流火高热的杯盏，如今其中空无一物仅有余温。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14003_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14003_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 73330,
+        "name": "渡火者的智慧",
+        "description": "渡过火海的智者之冠，曾经映照着在热浪中挺立的古老身影。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14003_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14003_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "longnightsoath",
+    "yattaId": 15039,
+    "catalogId": "longnightsoath",
+    "inCatalog": true,
+    "name": "长夜之誓",
+    "route": "Long Night's Oath",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15039_4",
+      "path": "icons/artifacts/UI_RelicIcon_15039_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15039_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "下落攻击造成的伤害提升25%。"
+      },
+      {
+        "count": 4,
+        "description": "装备者的下落攻击/重击/元素战技命中敌人后，获得1/2/2层「永照的流辉」，由下落攻击、重击或元素战技产生的该效果分别每1秒至多触发一次。永照的流辉：下落攻击造成的伤害提升15%，持续6秒，至多叠加5层，每层持续时间独立计算。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 39442,
+        "name": "执灯人的誓词",
+        "description": "执灯士所佩戴的铁花，象征着此人曾发下永世守望的重誓。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15039_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15039_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 39422,
+        "name": "夜鸣莺的尾羽",
+        "description": "用夜莺的羽毛精心制成的帽饰，据说其形制由最初的铸灯者所定下。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15039_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15039_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 39452,
+        "name": "不死者的哀铃",
+        "description": "漫步黑渊的战士所携带的铜铃，在无光的夜里常常能听到它的哀鸣。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15039_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15039_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 39412,
+        "name": "未吹响的号角",
+        "description": "过去曾用来召集守誓之人的号角，如今早已失去其作用。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15039_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15039_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 39432,
+        "name": "被浸染的缨盔",
+        "description": "古老而沉重的头盔，是标识了北方古老战士家系的传承之物。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15039_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15039_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "maidenbeloved",
+    "yattaId": 14004,
+    "catalogId": "maidenbeloved",
+    "inCatalog": true,
+    "name": "被怜爱的少女",
+    "route": "Maiden Beloved",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_14004_4",
+      "path": "icons/artifacts/UI_RelicIcon_14004_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14004_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "角色造成的治疗效果提升15%。"
+      },
+      {
+        "count": 4,
+        "description": "施放元素战技或元素爆发后的10秒内，队伍中所有角色受治疗效果加成提高20%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 74340,
+        "name": "远方的少女之心",
+        "description": "永远娇嫩的鲜花，历经长久时光仍不枯萎地散发着芬芳。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14004_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14004_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 74320,
+        "name": "少女飘摇的思念",
+        "description": "寄托谁人的思念的羽饰，就如与风一同去往远方的候鸟。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14004_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14004_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 74350,
+        "name": "少女苦短的良辰",
+        "description": "指针的旋转不会有尽头，但少女受人宠爱的岁月则相反。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14004_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14004_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 74310,
+        "name": "少女片刻的闲暇",
+        "description": "属于红茶而不属于烈酒，属于芳甜而不属于苦涩的杯皿。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14004_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14004_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 74330,
+        "name": "少女易逝的芳颜",
+        "description": "精心保养的女士帽，即使是眼角的皱纹也可以完美遮盖。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14004_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14004_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "marechausseehunter",
+    "yattaId": 15031,
+    "catalogId": "marechausseehunter",
+    "inCatalog": true,
+    "name": "逐影猎人",
+    "route": "Marechaussee Hunter",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15031_4",
+      "path": "icons/artifacts/UI_RelicIcon_15031_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15031_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "普通攻击与重击造成的伤害提高15%。"
+      },
+      {
+        "count": 4,
+        "description": "当前生命值提升或降低时，暴击率提升12%，该效果持续5秒，至多叠加3次。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 31442,
+        "name": "猎人的胸花",
+        "description": "老旧的勋章，在过去曾被用来配发给在战斗中做出了杰出贡献的人。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15031_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15031_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 31422,
+        "name": "杰作的序曲",
+        "description": "用于调整旧式机关发条力矩的便携工具。如今失去了实用价值。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15031_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15031_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 31452,
+        "name": "裁判的时刻",
+        "description": "制式的怀表，走时精准度并不算高。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15031_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15031_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 31412,
+        "name": "遗忘的容器",
+        "description": "容纳烈酒的便携金属容器，适合放在大衣口袋中随时使用。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15031_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15031_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 31432,
+        "name": "老兵的容颜",
+        "description": "老旧的面具，能够一定程度上替代因伤害而损毁的面容。依据伤残的面积、使用者的性别，有不同的设计。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15031_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15031_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nightoftheskysunveiling",
+    "yattaId": 15041,
+    "catalogId": "nightoftheskysunveiling",
+    "inCatalog": true,
+    "name": "穹境示现之夜",
+    "route": "Night of the Sky's Unveiling",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15041_4",
+      "path": "icons/artifacts/UI_RelicIcon_15041_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15041_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素精通提高80点。"
+      },
+      {
+        "count": 4,
+        "description": "队伍中附近的角色触发月曜反应时，若装备者在场上，将获得持续4秒的「月辉明光·蓄念」效果：队伍的月兆为初辉/满辉时，暴击率提升15%/30%。队伍中的角色每拥有一种不同的「月辉明光」效果，队伍中的所有角色触发的月曜反应造成的伤害提升10%。由「月辉明光」产生的效果无法叠加。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 41442,
+        "name": "渴真之花",
+        "description": "雕刻成花型的圣物，似乎是为了象征某种如花般绽放的可怖存在。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15041_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15041_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 41422,
+        "name": "深罪之羽",
+        "description": "毡帽上佩戴的深邃羽饰，在追求华美的至冬贵族间显得格格不入。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15041_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15041_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 41452,
+        "name": "谕告之钟",
+        "description": "由神秘力量所驱动的精致的自鸣钟，但其用途似乎并非是指示时间。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15041_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15041_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 41412,
+        "name": "满溢之壶",
+        "description": "宫廷宴会中使用的特制酒杯，曾被用来表演某种魔术。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15041_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15041_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 41432,
+        "name": "永劫之冕",
+        "description": "仿照罪人的头环制成的冠冕，或许在某人心中爱与罪本就同源。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15041_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15041_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nighttimewhispersintheechoingwoods",
+    "yattaId": 15034,
+    "catalogId": "nighttimewhispersintheechoingwoods",
+    "inCatalog": true,
+    "name": "回声之林夜话",
+    "route": "Nighttime Whispers in the Echoing Woods",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15034_4",
+      "path": "icons/artifacts/UI_RelicIcon_15034_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15034_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "施放元素战技后的10秒内，岩元素伤害加成提升20%；若处于结晶反应产生的护盾庇护下，或附近存在月结晶反应产生的月笼，上述效果提高150%，进一步提高的效果将在不满足上述条件的1秒后移除。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 34442,
+        "name": "无私的妆饰花",
+        "description": "故事中的女巫所佩戴的胸花，与她所喜爱的其他装饰一样，用蝴蝶的造型作为点缀。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15034_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15034_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 34422,
+        "name": "诚恳的蘸水笔",
+        "description": "故事中的女巫所使用的蘸水笔，流畅顺滑在它所有的优点中最不值得一提。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15034_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15034_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 34452,
+        "name": "忠实的砂时计",
+        "description": "故事中的女巫所仰仗的砂时计，据说对它念出错误的咒语，时间的流逝就会格外迅速。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15034_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15034_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 34412,
+        "name": "慷慨的墨水瓶",
+        "description": "故事中的女巫所借助的墨水瓶，有着不逊于蘸水笔的神奇魔法。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15034_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15034_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 34432,
+        "name": "慈爱的淑女帽",
+        "description": "故事中的女巫所爱用的淑女帽，沉稳又不失俏皮的设计令她格外中意。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15034_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15034_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "noblesseoblige",
+    "yattaId": 15007,
+    "catalogId": "noblesseoblige",
+    "inCatalog": true,
+    "name": "昔日宗室之仪",
+    "route": "Noblesse Oblige",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15007_4",
+      "path": "icons/artifacts/UI_RelicIcon_15007_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15007_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素爆发造成的伤害提升20%。"
+      },
+      {
+        "count": 4,
+        "description": "施放元素爆发后，队伍中所有角色攻击力提升20%，持续12秒。该效果不可叠加。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 81340,
+        "name": "宗室之花",
+        "description": "绸缎制成的璃色花，常在典雅场合佩戴。如今仍像被抛弃的那天一样鲜明。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15007_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15007_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 81320,
+        "name": "宗室之翎",
+        "description": "旧日蒙德贵族会猎时在帽檐上佩戴的羽饰。如今傲然挺立依旧，不谙时光。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15007_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15007_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 81350,
+        "name": "宗室时计",
+        "description": "曾经属于旧日蒙德贵族的怀表，随漫长的谱系流传至今，见证了过往年岁。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15007_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15007_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 81310,
+        "name": "宗室银瓮",
+        "description": "曾经属于旧日蒙德贵族的首饰瓮，空空如也的腹内仿佛回响着哀戚的风声。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15007_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15007_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 81330,
+        "name": "宗室面具",
+        "description": "曾经属于旧日蒙德贵族的舞会面具，那空洞的眼眶依旧凝望着昔日的盛景。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15007_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15007_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nymphsdream",
+    "yattaId": 15029,
+    "catalogId": "nymphsdream",
+    "inCatalog": true,
+    "name": "水仙之梦",
+    "route": "Nymph's Dream",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15029_4",
+      "path": "icons/artifacts/UI_RelicIcon_15029_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15029_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "获得15%水元素伤害加成。"
+      },
+      {
+        "count": 4,
+        "description": "普通攻击、重击、下落攻击、元素战技或元素爆发命中敌人后，将产生1层持续8秒的「镜中水仙」效果。处于1/2/3层及以上「镜中水仙」效果下时，攻击力将提高7%/16%/25%，水元素伤害加成提升4%/9%/15%。由普通攻击、重击、下落攻击、元素战技或元素爆发产生的「镜中水仙」将分别独立存在。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 29442,
+        "name": "旅途中的鲜花",
+        "description": "故事一定会结束，鲜花也终究会凋落。但梦中描绘的花朵永远都会饱满而充满芬芳吧。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15029_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15029_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 29422,
+        "name": "坏巫师的羽杖",
+        "description": "原本在礼帽上的装饰鸟羽。墨绿的颜色想必相当吸引眼球吧。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15029_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15029_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 29452,
+        "name": "水仙的时时刻刻",
+        "description": "早已停止运转的怀表，似乎在徒劳的旋转中见证过许多的年月。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15029_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15029_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 29412,
+        "name": "勇者们的茶会",
+        "description": "精致的茶杯。或许曾与他人共同度过悠闲的午后时光吧。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15029_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15029_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 29432,
+        "name": "恶龙的单片镜",
+        "description": "精致的单片眼镜。依照古老的轶事传闻，透过它或许能瞥见未来的光景吧。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15029_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15029_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "obsidiancodex",
+    "yattaId": 15038,
+    "catalogId": "obsidiancodex",
+    "inCatalog": true,
+    "name": "黑曜秘典",
+    "route": "Obsidian Codex",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15038_4",
+      "path": "icons/artifacts/UI_RelicIcon_15038_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15038_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "装备者处于夜魂加持状态，并且在场上时，造成的伤害提高15%。"
+      },
+      {
+        "count": 4,
+        "description": "装备者在场上消耗1点夜魂值后，暴击率提高40%，持续6秒。该效果每1秒至多触发一次。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 38442,
+        "name": "异种的期许",
+        "description": "用黑色晶石精心雕琢而成的花朵，在夜间似乎会散发出神秘的幽光。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15038_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15038_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 38422,
+        "name": "灵髓的根脉",
+        "description": "模仿古龙之翼打造的羽饰，或许曾是某段已被遗忘的历史的见证。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15038_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15038_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 38452,
+        "name": "夜域的迷思",
+        "description": "既非时计亦非罗盘的神秘仪表，如今世上已无人知晓其用途。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15038_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15038_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 38412,
+        "name": "纷争的前宴",
+        "description": "似乎是将石块随意扭曲敲打做成的容器，不知何人拥有这样的臂力。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15038_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15038_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 38432,
+        "name": "诸圣的礼冠",
+        "description": "用黑曜石制作的宝冠，在古时曾用于部族中高贵王酋的加冕仪式。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15038_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15038_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "oceanhuedclam",
+    "yattaId": 15022,
+    "catalogId": "oceanhuedclam",
+    "inCatalog": true,
+    "name": "海染砗磲",
+    "route": "Ocean-Hued Clam",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15022_4",
+      "path": "icons/artifacts/UI_RelicIcon_15022_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15022_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "治疗加成提高15%。"
+      },
+      {
+        "count": 4,
+        "description": "装备此圣遗物套装的角色对队伍中的角色进行治疗时，将产生持续3秒的海染泡沫，记录治疗的生命值回复量（包括溢出值）。持续时间结束时，海染泡沫将会爆炸，对周围的敌人造成90%累计回复量的伤害（该伤害结算方式同感电、超导等元素反应，但不受元素精通、等级或反应伤害加成效果影响）。每3.5秒至多产生一个海染泡沫；海染泡沫至多记录30000点回复量，含溢出部分的治疗量；自己的队伍中同时至多存在一个海染泡沫。装备此圣遗物套装的角色处于队伍后台时，依然能触发该效果。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 96442,
+        "name": "海染之花",
+        "description": "染上多变海色的轻柔之花，在月光下闪烁着奇妙的色彩。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15022_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15022_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 96422,
+        "name": "渊宫之羽",
+        "description": "与珊瑚同色的柔弱彩羽，据说出自巫女的羽衣。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15022_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15022_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 96452,
+        "name": "离别之贝",
+        "description": "明净无垢的贝壳，来自深邃无底的大海。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15022_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15022_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 96412,
+        "name": "真珠之笼",
+        "description": "海祇岛的巫女们所供奉的明珠，始终闪烁着点点光芒，从未黯淡。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15022_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15022_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 96432,
+        "name": "海祇之冠",
+        "description": "古老精致的冠冕，由被遗忘的「神人」所拥有。如今被海祇之民精心封存起来。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15022_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15022_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "paleflame",
+    "yattaId": 15018,
+    "catalogId": "paleflame",
+    "inCatalog": true,
+    "name": "苍白之火",
+    "route": "Pale Flame",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15018_4",
+      "path": "icons/artifacts/UI_RelicIcon_15018_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15018_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "造成的物理伤害提高25%。"
+      },
+      {
+        "count": 4,
+        "description": "元素战技命中敌人后，攻击力提升9%。该效果持续7秒，至多叠加2层，每0.3秒至多触发一次。叠满2层时，2件套的效果提升100%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 92340,
+        "name": "无垢之花",
+        "description": "湛蓝而坚硬，永不凋败、永不褪色的人造花朵。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15018_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15018_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 92320,
+        "name": "贤医之羽",
+        "description": "边缘无比锐利的不祥翎羽，或许象征着异类的不羁。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15018_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15018_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 92350,
+        "name": "停摆之刻",
+        "description": "壳罩无法打开的怀表，会坚定地随着时光流逝而嘀嗒作响。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15018_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15018_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 92310,
+        "name": "超越之盏",
+        "description": "从外观无从断定经历了多少岁月的精致杯盏。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15018_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15018_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 92330,
+        "name": "嗤笑之面",
+        "description": "能将面目遮蔽，让人无从判断表情的面具。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15018_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15018_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "retracingbolide",
+    "yattaId": 15015,
+    "catalogId": "retracingbolide",
+    "inCatalog": true,
+    "name": "逆飞的流星",
+    "route": "Retracing Bolide",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15015_4",
+      "path": "icons/artifacts/UI_RelicIcon_15015_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15015_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "护盾强效提高35%。"
+      },
+      {
+        "count": 4,
+        "description": "处于护盾庇护下时，额外获得40%普通攻击和重击伤害加成。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 89340,
+        "name": "夏祭之花",
+        "description": "永远盛放的人造之花，其中是否具有生命呢。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15015_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15015_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 89320,
+        "name": "夏祭终末",
+        "description": "精致的木造飞镖。抵达终点时才会停滞之物。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15015_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15015_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 89350,
+        "name": "夏祭之刻",
+        "description": "停滞在某一时刻的精致怀钟。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15015_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15015_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 89310,
+        "name": "夏祭水玉",
+        "description": "夏祭时，盛水气球并不罕见。但如此精致的仅此一个。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15015_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15015_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 89330,
+        "name": "夏祭之面",
+        "description": "依据传说中的神明形象制作的，十分流行的面具。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15015_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15015_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scarletproof",
+    "yattaId": 15047,
+    "catalogId": "scarletproof",
+    "inCatalog": true,
+    "name": "血红之证",
+    "route": "Scarlet Proof",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15047_4",
+      "path": "icons/artifacts/UI_RelicIcon_15047_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15047_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "装备者触发星扩散反应后的10秒内，暴击率提升16%，星扩散反应伤害提升40%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 47442,
+        "name": "感谢你的奉献",
+        "description": "颜色鲜红的花饰。象征如火的荣光。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15047_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15047_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 47422,
+        "name": "铭记你的功勋",
+        "description": "颜色鲜红的羽笔。赠与最年轻的血液。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15047_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15047_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 47452,
+        "name": "授予你的年华",
+        "description": "颜色鲜红的怀表。记录着一场对谈的时限。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15047_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15047_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 47412,
+        "name": "饮尽你的血泪",
+        "description": "颜色鲜红的酒瓶。祝你不知道里面装过什么。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15047_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15047_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 47432,
+        "name": "缅怀你的信仰",
+        "description": "颜色鲜红的头盔。但愿保护过谁。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15047_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15047_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scrolloftheheroofcindercity",
+    "yattaId": 15037,
+    "catalogId": "scrolloftheheroofcindercity",
+    "inCatalog": true,
+    "name": "烬城勇者绘卷",
+    "route": "Scroll of the Hero of Cinder City",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15037_4",
+      "path": "icons/artifacts/UI_RelicIcon_15037_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15037_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "队伍中附近的角色触发「夜魂迸发」时，装备者恢复6点元素能量。"
+      },
+      {
+        "count": 4,
+        "description": "装备者触发其对应元素类型的相关反应后，队伍中附近的所有角色的该元素反应相关的元素伤害加成提升12%，持续15秒。若触发该效果时，装备者处于夜魂加持状态下，还将使队伍中附近的所有角色的与该元素反应相关的元素伤害加成提升28%，持续20秒。装备者处于后台时也能触发上述效果。同名圣遗物套装产生的伤害加成效果无法叠加。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 37442,
+        "name": "驯兽师的护符",
+        "description": "用燧石与龙晶镌刻而成的花，意味着佩戴者已获得成为驯兽师的资格。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15037_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15037_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 37422,
+        "name": "巡山客的信标",
+        "description": "巡山客用来标记道路的信标，像是鸟羽的形状竖立在路边相当显眼。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15037_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15037_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 37452,
+        "name": "秘术家的金盘",
+        "description": "太阳形状的金盘，上面装饰的龙纹似乎象征着生与死的循环。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15037_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15037_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 37412,
+        "name": "游学者的爪杯",
+        "description": "造型酷似龙爪的奇异酒杯，制作者想必有其特殊的考虑吧。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15037_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15037_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 37432,
+        "name": "魔战士的羽面",
+        "description": "如同鹰隼一般的羽面，围绕着它曾有过许许多多的传说。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15037_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15037_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "shimenawasreminiscence",
+    "yattaId": 15019,
+    "catalogId": "shimenawasreminiscence",
+    "inCatalog": true,
+    "name": "追忆之注连",
+    "route": "Shimenawa's Reminiscence",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15019_4",
+      "path": "icons/artifacts/UI_RelicIcon_15019_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15019_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "施放元素战技时，如果角色的元素能量高于或等于15点，则会流失15点元素能量，使接下来的10秒内，普通攻击、重击、下落攻击造成的伤害提高50%，持续期间内该效果不会再次触发。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 93442,
+        "name": "羁缠之花",
+        "description": "精美的水引御守，据说能够封存实现愿望的力量。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15019_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15019_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 93422,
+        "name": "思忆之矢",
+        "description": "样式有点古旧的破魔矢，似乎一直被某人精心保存着。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15019_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15019_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 93452,
+        "name": "朝露之时",
+        "description": "以水引和铃铛装饰的青铜怀表，时间永远停在了某个秋日的黎明。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15019_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15019_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 93412,
+        "name": "祈望之心",
+        "description": "特制的占卜签筒，底部的机关能让人轻易抽掉不想要的愿签。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15019_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15019_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 93432,
+        "name": "无常之面",
+        "description": "保存良好的祭礼狐面，永远带着一副神秘的浅笑。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15019_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15019_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "silkenmoonsserenade",
+    "yattaId": 15042,
+    "catalogId": "silkenmoonsserenade",
+    "inCatalog": true,
+    "name": "纺月的夜歌",
+    "route": "Silken Moon's Serenade",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15042_4",
+      "path": "icons/artifacts/UI_RelicIcon_15042_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15042_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素充能效率提高20%。"
+      },
+      {
+        "count": 4,
+        "description": "造成元素伤害时，获得持续8秒的「月辉明光·崇信」效果：队伍的月兆为初辉/满辉时，队伍中的所有角色的元素精通提高60点/120点。装备者处于后台时也能触发上述效果。队伍中的角色每拥有一种不同的「月辉明光」效果，队伍中的所有角色触发的月曜反应造成的伤害提升10%。由「月辉明光」产生的效果无法叠加。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 42442,
+        "name": "流离者的晶泪",
+        "description": "纯净无垢的花朵，传说是因冰风而保持了永恒的美丽。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15042_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15042_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 42422,
+        "name": "受福者的白羽",
+        "description": "纯净无垢的羽饰，据说是由最初的咏月使亲手锻造而成。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15042_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15042_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 42452,
+        "name": "祭霜者的迷狂",
+        "description": "纯净无垢的时计，如今早已伴着其旧主的妄执一同停转。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15042_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15042_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 42412,
+        "name": "至纯者的欢荣",
+        "description": "纯净无垢的银杯，据说在霜月之子过去的仪式中曾被用作圣器。如今的仪式早已用不到这样的银杯了。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15042_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15042_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 42432,
+        "name": "司信者的圣冕",
+        "description": "纯净无垢的头饰，形貌似乎是仿照苍林灵使的角冠打造而成。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15042_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15042_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "songofdayspast",
+    "yattaId": 15033,
+    "catalogId": "songofdayspast",
+    "inCatalog": true,
+    "name": "昔时之歌",
+    "route": "Song of Days Past",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15033_4",
+      "path": "icons/artifacts/UI_RelicIcon_15033_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15033_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "治疗加成提高15%。"
+      },
+      {
+        "count": 4,
+        "description": "装备者对队伍中的角色进行治疗时，将产生持续6秒的渴盼效果，记录治疗的生命值回复量（包括溢出值）。持续时间结束时，渴盼效果将转变为「彼时的浪潮」效果：队伍中自己的当前场上角色的普通攻击、重击、下落攻击、元素战技与元素爆发命中敌人时，将基于渴盼效果所记录的回复量的8%提高造成的伤害，「彼时的浪潮」将在生效5次或10秒后移除。一次渴盼效果至多记录15000点回复量，同时至多存在一个，能够记录多个装备者的产生的回复量；装备者处于队伍后台时，依然能触发该效果。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 33442,
+        "name": "昔时遗落之誓",
+        "description": "由海纹石与苍银打造而成的不凋花朵，据说至今依然被视为反抗者的象征。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15033_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15033_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 33422,
+        "name": "昔时浮想之思",
+        "description": "白银与苍水晶制成的蝶状羽饰，据说在遥远的过去象征着永不分离的誓言。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15033_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15033_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 33452,
+        "name": "昔时回映之音",
+        "description": "造型奇异的沙漏，由青金石与水玉打造，据说设计灵感来自佩特莉可镇的钟塔。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15033_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15033_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 33412,
+        "name": "昔时应许之梦",
+        "description": "仿照传说中「纯水之杯」的形制打造而成的华美器皿，据说能够实现最为纯净之人的心愿。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15033_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15033_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 33432,
+        "name": "昔时传奏之诗",
+        "description": "曾一度在枫丹的歌剧创作者之间流行的礼帽，据说羽饰的设计参考了传说中纯水骑士的盔缨。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15033_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15033_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tenacityofthemillelith",
+    "yattaId": 15017,
+    "catalogId": "tenacityofthemillelith",
+    "inCatalog": true,
+    "name": "千岩牢固",
+    "route": "Tenacity of the Millelith",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15017_4",
+      "path": "icons/artifacts/UI_RelicIcon_15017_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15017_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "生命值提升20%。"
+      },
+      {
+        "count": 4,
+        "description": "元素战技命中敌人后，使队伍中附近的所有角色攻击力提升20%，护盾强效提升30%，持续3秒。该效果每0.5秒至多触发一次。装备此圣遗物套装的角色处于队伍后台时，依然能触发该效果。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 91340,
+        "name": "勋绩之花",
+        "description": "以金箔制成的精致花朵，象征了其主人所获得的功勋与荣誉。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15017_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15017_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 91320,
+        "name": "昭武翎羽",
+        "description": "在仪仗场合佩戴的鹰翎，用以向外人显明璃月港的威严与决心。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15017_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15017_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 91350,
+        "name": "金铜时晷",
+        "description": "外观朴素的计时道具，在战乱的时代，一度是千岩军的制式装备。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15017_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15017_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 91310,
+        "name": "盟誓金爵",
+        "description": "千岩军用以盟誓的金爵，依旧残留着丝丝酒香。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15017_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15017_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 91330,
+        "name": "将帅兜鍪",
+        "description": "年代久远的华丽头盔，洗净尘沙后依旧明亮如新。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15017_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15017_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "thunderingfury",
+    "yattaId": 15005,
+    "catalogId": "thunderingfury",
+    "inCatalog": true,
+    "name": "如雷的盛怒",
+    "route": "Thundering Fury",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15005_4",
+      "path": "icons/artifacts/UI_RelicIcon_15005_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15005_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "获得15%雷元素伤害加成。"
+      },
+      {
+        "count": 4,
+        "description": "超载、感电、超导、超绽放反应造成的伤害提升40%，超激化反应带来的伤害提升提高20%，月感电、星超导反应造成的伤害提升20%。触发上述元素反应或原激化反应时，元素战技冷却时间减少1秒。该效果每0.8秒最多触发一次。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 79340,
+        "name": "雷鸟的怜悯",
+        "description": "在劫难之日侥幸免受纷乱的践踏与紫之火的忿恨之摧，于惨象中幸存的雷色之花。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15005_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15005_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 79320,
+        "name": "雷灾的孑遗",
+        "description": "带电的雷之羽，是雷之魔鸟降下残酷的报应。遗落的羽毛仍闪烁着它盛怒的雷光。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15005_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15005_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 79350,
+        "name": "雷霆的时计",
+        "description": "信奉雷鸟的部族预告天空的雷之主降临的沙漏。因一族的末路陷入了永远的静止。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15005_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15005_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 79310,
+        "name": "降雷的凶兆",
+        "description": "注入无辜者鲜血的祝圣的仪式之杯，祈愿雷鸣回荡其中。最终溢满了如雷的盛怒。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15005_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15005_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 79330,
+        "name": "唤雷的头冠",
+        "description": "古代崇拜雷之魔鸟的萨满曾戴过的头冠，虔诚的信仰却无法打动喜怒无常的魔兽。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15005_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15005_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "thundersoother",
+    "yattaId": 14002,
+    "catalogId": "thundersoother",
+    "inCatalog": true,
+    "name": "平息鸣雷的尊者",
+    "route": "Thundersoother",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_14002_4",
+      "path": "icons/artifacts/UI_RelicIcon_14002_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14002_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "雷元素抗性提高40%。"
+      },
+      {
+        "count": 4,
+        "description": "对处于雷元素影响下的敌人造成的伤害提升35%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 72340,
+        "name": "平雷之心",
+        "description": "仅于雷霆之怒中傲然盛放的花朵，至今仍能赐予行走在雷雨中的游人勇气。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14002_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14002_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 72320,
+        "name": "平雷之羽",
+        "description": "在传说中，挺身平息了雷电的勇武英雄的徽章，是翱翔于狂雷的猛禽之羽。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14002_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14002_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 72350,
+        "name": "平雷之刻",
+        "description": "镇服雷电的勇士持有的时计，其中的雷之碎晶随流逝如雷如电的时间泻落。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14002_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14002_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 72310,
+        "name": "平雷之器",
+        "description": "平雷勇士的酒盏，据说平息了雷之魔兽的英雄曾用这尊酒盏满盛紫电为饮。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14002_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14002_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 72330,
+        "name": "平雷之冠",
+        "description": "平雷勇士的冠冕，是古老的英雄击败了危害大地的雷之魔兽而获得的华冠。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_14002_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_14002_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "unfinishedreverie",
+    "yattaId": 15036,
+    "catalogId": "unfinishedreverie",
+    "inCatalog": true,
+    "name": "未竟的遐思",
+    "route": "Unfinished Reverie",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15036_4",
+      "path": "icons/artifacts/UI_RelicIcon_15036_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15036_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "脱离战斗状态3秒后，造成的伤害提升50%。在战斗状态下，附近不存在处于燃烧状态下的敌人超过6秒后，上述伤害提升效果每秒降低10%，直到降低至0%；存在处于燃烧状态下的敌人时，每秒提升10%，直到达到50%。装备此圣遗物套装的角色处于队伍后台时，依然会触发该效果。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 36442,
+        "name": "暗结的明花",
+        "description": "由灰石雕刻并巧贴金箔的花，传说在一场战争中，曾作为敌我双方区别的凭证。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15036_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15036_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 36422,
+        "name": "褪光的翠尾",
+        "description": "已褪去华光的尾翎装饰，其上的纹路据说出自久远之前的巧匠之手。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15036_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15036_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 36452,
+        "name": "举业的识刻",
+        "description": "古老国度计时的历晷，在某一刻度上，留有仔细观察才可看到的细小印记。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15036_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15036_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 36412,
+        "name": "筹谋的共樽",
+        "description": "陶制的三足杯，曾有诸多英雄在篝火边举杯酣饮，谈论各自的野心与期冀。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15036_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15036_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 36432,
+        "name": "失冕的宝冠",
+        "description": "由松石与翠羽装饰的黄金宝冠，但空居绒垫之上，从未出现在冕礼之中。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15036_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15036_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vermillionhereafter",
+    "yattaId": 15023,
+    "catalogId": "vermillionhereafter",
+    "inCatalog": true,
+    "name": "辰砂往生录",
+    "route": "Vermillion Hereafter",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15023_4",
+      "path": "icons/artifacts/UI_RelicIcon_15023_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15023_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "施放元素爆发后，将产生持续16秒的「潜光」效果：攻击力提升8%；并在角色的生命值降低时，攻击力进一步提升10%，至多通过这种方式提升4次，每0.8秒至多触发一次。「潜光」效果将在角色退场时消失；持续期间再次施放元素爆发，将移除原有的「潜光」。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 97442,
+        "name": "生灵之华",
+        "description": "古老的纪念物，恰如数百年前将它保存的生灵一般鲜活。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15023_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15023_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 97422,
+        "name": "潜光片羽",
+        "description": "一片光泽暗淡的翎羽，凝聚着浓重的记忆。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15023_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15023_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 97452,
+        "name": "阳辔之遗",
+        "description": "外观坚实的古代时计，有着晶砂的光泽。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15023_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15023_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 97412,
+        "name": "结契之刻",
+        "description": "古老的晶砂之杯，似乎未尝被岁月磨洗暗淡。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15023_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15023_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 97432,
+        "name": "虺雷之姿",
+        "description": "据称是山民为夜叉所打造的头冠，外观古朴，但其表面光亮不失润泽。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15023_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15023_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "viridescentvenerer",
+    "yattaId": 15002,
+    "catalogId": "viridescentvenerer",
+    "inCatalog": true,
+    "name": "翠绿之影",
+    "route": "Viridescent Venerer",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15002_4",
+      "path": "icons/artifacts/UI_RelicIcon_15002_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15002_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "获得15%风元素伤害加成。"
+      },
+      {
+        "count": 4,
+        "description": "扩散反应造成的伤害提升60%，星扩散反应造成的伤害提升20%。根据扩散的元素类型，降低受到影响的敌人40%的对应元素抗性，持续10秒。对敌人触发星扩散反应时，也会降低其40%的冰元素抗性。同元素类型的抗性降低效果无法叠加。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 76340,
+        "name": "野花记忆的绿野",
+        "description": "曾经遍布某地的野花。离开了大地，被猎人佩在胸前。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15002_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15002_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 76320,
+        "name": "猎人青翠的箭羽",
+        "description": "曾经一瞬贯穿猎物的箭矢的尾羽。如今依旧平整光洁。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15002_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15002_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 76350,
+        "name": "翠绿猎人的笃定",
+        "description": "猎人曾经随身携带的奇妙仪器，永远指向自己的猎物。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15002_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15002_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 76310,
+        "name": "翠绿猎人的容器",
+        "description": "绿野猎人曾用过的水囊，里面的空间远比想象的更大。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15002_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15002_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 76330,
+        "name": "翠绿的猎人之冠",
+        "description": "曾属于绿野猎人的骄傲头冠，如同原野之风一般青翠。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15002_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15002_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vourukashasglow",
+    "yattaId": 15030,
+    "catalogId": "vourukashasglow",
+    "inCatalog": true,
+    "name": "花海甘露之光",
+    "route": "Vourukasha's Glow",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15030_4",
+      "path": "icons/artifacts/UI_RelicIcon_15030_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15030_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "生命值提升20%。"
+      },
+      {
+        "count": 4,
+        "description": "元素战技与元素爆发造成的伤害提升10%；装备者受到伤害后的5秒内，上述伤害提升效果提高80%，该提高效果至多叠加5层，每层持续时间独立计算，处于队伍后台时依然能触发该效果。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 30442,
+        "name": "灵光源起之蕊",
+        "description": "久远的朝圣者曾佩戴的徽记，是一朵华丽的小花。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15030_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15030_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 30422,
+        "name": "琦色灵彩之羽",
+        "description": "精巧的羽状饰品，闪烁着绿叶与芳花的光泽。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15030_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15030_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 30452,
+        "name": "久远花落之时",
+        "description": "闪烁着灵光的古老时计，其中盛装着似有生命的纯净液体。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15030_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15030_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 30412,
+        "name": "无边酣乐之筵",
+        "description": "曾盛装琼浆蜜露的华丽酒杯，如今已空空如也。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15030_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15030_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 30432,
+        "name": "灵光明烁之心",
+        "description": "精致多彩的耳饰，其上仿佛流露着百种花儿的光泽。",
+        "maxLevel": 17,
+        "icon": {
+          "name": "UI_RelicIcon_15030_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15030_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "wandererstroupe",
+    "yattaId": 15003,
+    "catalogId": "wandererstroupe",
+    "inCatalog": true,
+    "name": "流浪大地的乐团",
+    "route": "Wanderer's Troupe",
+    "rarities": [
+      4,
+      5
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15003_4",
+      "path": "icons/artifacts/UI_RelicIcon_15003_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15003_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素精通提高80点。"
+      },
+      {
+        "count": 4,
+        "description": "装备该圣遗物套装的角色为法器、弓箭角色时，角色重击造成的伤害提高35%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 77340,
+        "name": "乐团的晨光",
+        "description": "小小的花形徽章。侧耳细听的话，仿佛能听到悠扬的笛声和清新的歌唱声。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15003_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15003_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 77320,
+        "name": "琴师的箭羽",
+        "description": "青蓝色的箭羽，并未在漫长岁月中褪色破碎。似乎带来了落珠流水的琴声。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15003_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15003_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 77350,
+        "name": "终幕的时计",
+        "description": "为乐团的演奏计时的沙漏，曾发出利落的声响。如今他们的表演已经落幕。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15003_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15003_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 77310,
+        "name": "吟游者之壶",
+        "description": "外形奇妙的古代水壶，内侧安装着琴弦，随流水而奏出无旋律的奇妙乐声。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15003_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15003_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 77330,
+        "name": "指挥的礼帽",
+        "description": "尽管饱经风霜，但依旧光彩照人的礼帽。其中似乎回荡着古老悠扬的乐声。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15003_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15003_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "berserker",
+    "yattaId": 10005,
+    "catalogId": "berserker",
+    "inCatalog": true,
+    "name": "战狂",
+    "route": "Berserker",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10005_4",
+      "path": "icons/artifacts/UI_RelicIcon_10005_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10005_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "暴击率提高12%。"
+      },
+      {
+        "count": 4,
+        "description": "生命值低于70%时，暴击率额外提升24%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 55140,
+        "name": "战狂的蔷薇",
+        "description": "被染红的精致花朵，与狂战士的气质微妙地相符。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10005_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10005_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 55120,
+        "name": "战狂的翎羽",
+        "description": "原本传说中报丧之鸟的黯蓝尾羽，一部分被染成了红色。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10005_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10005_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 55150,
+        "name": "战狂的时计",
+        "description": "永远无情流动着的器物。提醒着狂战士自己在战场上的时限，和在人世间的时限。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10005_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10005_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 55110,
+        "name": "战狂的骨杯",
+        "description": "用不知名的巨大兽类的骨头制成的杯。是某次厮杀后得到的猎获。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10005_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10005_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 55130,
+        "name": "战狂的鬼面",
+        "description": "在不顾生死的厮杀中一半破碎的骇人铁面具。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10005_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10005_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "braveheart",
+    "yattaId": 10002,
+    "catalogId": "braveheart",
+    "inCatalog": true,
+    "name": "勇士之心",
+    "route": "Brave Heart",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10002_4",
+      "path": "icons/artifacts/UI_RelicIcon_10002_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10002_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "对生命值高于50%的敌人，造成的伤害增加30%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 52140,
+        "name": "勇士的勋章",
+        "description": "别在胸前的朴实小花，是一次冒险后得到的纪念品。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10002_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10002_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 52120,
+        "name": "勇士的期许",
+        "description": "明亮的鸣禽翎羽。能带来小小的勇气。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10002_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10002_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 52150,
+        "name": "勇士的坚毅",
+        "description": "老旧的微型沙漏，不具有实用性。与岁月一样不可捉摸。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10002_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10002_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 52110,
+        "name": "勇士的壮行",
+        "description": "木制的粗糙容器，其中空洞洞地盛满了回忆。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10002_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10002_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 52130,
+        "name": "勇士的冠冕",
+        "description": "粗略编成的草环。对一些人而言，就像王者的金冠一样贵重吧。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10002_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10002_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "defenderswill",
+    "yattaId": 10003,
+    "catalogId": "defenderswill",
+    "inCatalog": true,
+    "name": "守护之心",
+    "route": "Defender's Will",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10003_4",
+      "path": "icons/artifacts/UI_RelicIcon_10003_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10003_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "防御力提高30%。"
+      },
+      {
+        "count": 4,
+        "description": "队伍里每有不同一种元素类型的自己的角色，自身获得30%相应的元素抗性。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 53140,
+        "name": "守护之花",
+        "description": "守护者珍视的鸢尾花。并没有机会送给倾心的人。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10003_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10003_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 53120,
+        "name": "守护徽印",
+        "description": "象征着某人「渴望成为坚盾」的羽形别针。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10003_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10003_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 53150,
+        "name": "守护座钟",
+        "description": "展示当前时间的小道具，在没有月亮的黑夜里是唯一的时间参照。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10003_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10003_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 53110,
+        "name": "守护之皿",
+        "description": "金属的容器。可以用来装某种能排遣漫长守望带来的孤独的液体。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10003_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10003_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 53130,
+        "name": "守护束带",
+        "description": "被夜色染得靛青的织物。能在紧急时充当绷带。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10003_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10003_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gambler",
+    "yattaId": 10008,
+    "catalogId": "gambler",
+    "inCatalog": true,
+    "name": "赌徒",
+    "route": "Gambler",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10008_4",
+      "path": "icons/artifacts/UI_RelicIcon_10008_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10008_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素战技造成的伤害提升20%。"
+      },
+      {
+        "count": 4,
+        "description": "击败敌人时，有100%概率清除元素战技的冷却时间。该效果每15秒至多触发一次。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 58240,
+        "name": "赌徒的胸花",
+        "description": "华丽的大花朵，其中能藏得下自己事前准备好的骰子。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10008_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10008_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 58220,
+        "name": "赌徒的羽饰",
+        "description": "大型鸟的尾羽，其中能藏得下能改天逆命的牌。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10008_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10008_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 58250,
+        "name": "赌徒的怀表",
+        "description": "破碎的怀表，曾经为它的主人挡下了致命的攻击。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10008_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10008_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 58210,
+        "name": "赌徒的骰盅",
+        "description": "是特制的、用于单一用途的容器，但其中并没有欺诈用的机关。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10008_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10008_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 58230,
+        "name": "赌徒的耳环",
+        "description": "能让人冷静评估局势与风险，避免危机的翠蓝耳环。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10008_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10008_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "instructor",
+    "yattaId": 10007,
+    "catalogId": "instructor",
+    "inCatalog": true,
+    "name": "教官",
+    "route": "Instructor",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10007_4",
+      "path": "icons/artifacts/UI_RelicIcon_10007_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10007_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素精通提高80点。"
+      },
+      {
+        "count": 4,
+        "description": "触发元素反应后，队伍中所有角色的元素精通提高120点，持续8秒。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 57140,
+        "name": "教官的胸花",
+        "description": "教官的胸口别着这种花的时候，意味着今日不练兵。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10007_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10007_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 57120,
+        "name": "教官的羽饰",
+        "description": "熟知如何化解攻击力道的教官，不会让这种羽饰被劲风吹掉。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10007_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10007_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 57150,
+        "name": "教官的怀表",
+        "description": "不能用来看时间的怀表，是完全奉献给训练的计时工具。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10007_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10007_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 57110,
+        "name": "教官的茶杯",
+        "description": "虽然在外人看来只是普通的茶杯，但在学员眼里可是教官权力的象征。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10007_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10007_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 57130,
+        "name": "教官的帽子",
+        "description": "制式的教官帽子。是拒绝了晋升的军官才能获得的殊荣。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10007_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10007_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "martialartist",
+    "yattaId": 10006,
+    "catalogId": "martialartist",
+    "inCatalog": true,
+    "name": "武人",
+    "route": "Martial Artist",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10006_4",
+      "path": "icons/artifacts/UI_RelicIcon_10006_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10006_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "普通攻击与重击造成的伤害提高15%。"
+      },
+      {
+        "count": 4,
+        "description": "施放元素战技后的8秒内，普通攻击和重击造成的伤害提升25%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 56140,
+        "name": "武人的红花",
+        "description": "唯独此种红花能让武人暂时忘却痛苦。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10006_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10006_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 56120,
+        "name": "武人的羽饰",
+        "description": "随处可见的鸟类落毛，高手用来练习力道，新手则用来制成扇子。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10006_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10006_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 56150,
+        "name": "武人的水漏",
+        "description": "进行耐力锻炼时计时的小道具，比沙漏的流转更加稳定。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10006_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10006_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 56110,
+        "name": "武人的酒杯",
+        "description": "稍微有些精致的酒杯，是仅在武人上场前使用的仪式器具。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10006_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10006_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 56130,
+        "name": "武人的头巾",
+        "description": "入门第一件事，精气神。绑上头巾，随时提醒自己勿忘这三字。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10006_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10006_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "prayersfordestiny",
+    "yattaId": 15010,
+    "catalogId": null,
+    "inCatalog": false,
+    "name": "祭水之人",
+    "route": "Prayers for Destiny",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15010_3",
+      "path": "icons/artifacts/UI_RelicIcon_15010_3.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15010_3.png"
+    },
+    "bonuses": [
+      {
+        "count": 1,
+        "description": "受到的水元素附着效果的持续时间减少40%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 84330,
+        "name": "祭水礼冠",
+        "description": "在古老的时代，司祭祀之人佩戴的礼冠。因为常年浸没在水中，具有奇妙的抗性。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15010_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15010_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "prayersforillumination",
+    "yattaId": 15009,
+    "catalogId": null,
+    "inCatalog": false,
+    "name": "祭火之人",
+    "route": "Prayers for Illumination",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15009_3",
+      "path": "icons/artifacts/UI_RelicIcon_15009_3.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15009_3.png"
+    },
+    "bonuses": [
+      {
+        "count": 1,
+        "description": "受到的火元素附着效果的持续时间减少40%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 83330,
+        "name": "祭火礼冠",
+        "description": "在古老的时代，司祭祀之人佩戴的礼冠。因为常年受火舌舔舐，具有奇妙的抗性。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15009_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15009_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "prayersforwisdom",
+    "yattaId": 15011,
+    "catalogId": null,
+    "inCatalog": false,
+    "name": "祭雷之人",
+    "route": "Prayers for Wisdom",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15011_3",
+      "path": "icons/artifacts/UI_RelicIcon_15011_3.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15011_3.png"
+    },
+    "bonuses": [
+      {
+        "count": 1,
+        "description": "受到的雷元素附着效果的持续时间减少40%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 85330,
+        "name": "祭雷礼冠",
+        "description": "在古老的时代，司祭祀之人佩戴的礼冠。因为常年聆听着雷鸣，具有奇妙的抗性。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15011_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15011_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "prayerstospringtime",
+    "yattaId": 15013,
+    "catalogId": null,
+    "inCatalog": false,
+    "name": "祭冰之人",
+    "route": "Prayers to Springtime",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_15013_3",
+      "path": "icons/artifacts/UI_RelicIcon_15013_3.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15013_3.png"
+    },
+    "bonuses": [
+      {
+        "count": 1,
+        "description": "受到的冰元素附着效果的持续时间减少40%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 87330,
+        "name": "祭冰礼冠",
+        "description": "在古老的时代，司祭祀之人佩戴的礼冠。因为过去饱尝霜寒，具有奇妙的抗性。",
+        "maxLevel": 13,
+        "icon": {
+          "name": "UI_RelicIcon_15013_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_15013_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "resolutionofsojourner",
+    "yattaId": 10001,
+    "catalogId": "resolutionofsojourner",
+    "inCatalog": true,
+    "name": "行者之心",
+    "route": "Resolution of Sojourner",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10001_4",
+      "path": "icons/artifacts/UI_RelicIcon_10001_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10001_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "攻击力提高18%。"
+      },
+      {
+        "count": 4,
+        "description": "重击的暴击率提升30%。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 51140,
+        "name": "故人之心",
+        "description": "玉蓝色的小花，花茎上扎着谁人的丝带。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10001_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10001_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 51120,
+        "name": "归乡之羽",
+        "description": "蓝色的箭羽，其上凝结着旅人消逝远去的眷恋。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10001_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10001_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 51150,
+        "name": "逐光之石",
+        "description": "饱经沧桑的时晷，永远在静默地记录着日月循环。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10001_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10001_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 51110,
+        "name": "异国之盏",
+        "description": "朴素的白瓷酒杯，曾经盈满了欢愉的酒水。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10001_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10001_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 51130,
+        "name": "感别之冠",
+        "description": "散发着春风气息的柳冠。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10001_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10001_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scholar",
+    "yattaId": 10012,
+    "catalogId": "scholar",
+    "inCatalog": true,
+    "name": "学士",
+    "route": "Scholar",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10012_4",
+      "path": "icons/artifacts/UI_RelicIcon_10012_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10012_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素充能效率提高20%。"
+      },
+      {
+        "count": 4,
+        "description": "获得元素微粒或元素晶球时，队伍中所有弓箭和法器角色额外恢复3点元素能量。该效果每3秒只能触发一次。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 62140,
+        "name": "学士的书签",
+        "description": "用来充当书签的干花，吸满了书卷的香气。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10012_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10012_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 62120,
+        "name": "学士的羽笔",
+        "description": "用做书写工具的某种鸟类尾羽，根部已经被浸成洗不去的黑。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10012_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10012_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 62150,
+        "name": "学士的时钟",
+        "description": "适合放在桌面上的小钟，对久不见天日的学者来说是唯一的时间参考吧。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10012_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10012_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 62110,
+        "name": "学士的墨杯",
+        "description": "原本是饮水用的容器，因为常用来洗笔而被染黑。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10012_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10012_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 62130,
+        "name": "学士的镜片",
+        "description": "大量的阅读会伤害读者的视力；为了弥补这样的损伤，而定制的道具。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10012_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10012_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "theexile",
+    "yattaId": 10009,
+    "catalogId": "theexile",
+    "inCatalog": true,
+    "name": "流放者",
+    "route": "The Exile",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10009_4",
+      "path": "icons/artifacts/UI_RelicIcon_10009_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10009_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "元素充能效率提高20%。"
+      },
+      {
+        "count": 4,
+        "description": "施放元素爆发后，每2秒为队伍中所有角色（不包括自己）恢复2点元素能量。该效果持续6秒，无法叠加。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 59140,
+        "name": "流放者之花",
+        "description": "带在身上的黯淡的花。是流放之身也要带着，一定有重要的意义吧。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10009_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10009_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 59120,
+        "name": "流放者之羽",
+        "description": "并不是刻意的装饰物，只是在荒野流浪中偶然沾上的不知名的鸟羽。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10009_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10009_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 59150,
+        "name": "流放者怀表",
+        "description": "水晶制成的表镜已经破碎，连表针也全数脱落，但仍然不愿丢弃。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10009_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10009_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 59110,
+        "name": "流放者之杯",
+        "description": "黯淡的重金属制成的杯形器皿，可以看出外壁上原本镶有宝石，又被挖掉了。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10009_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10009_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 59130,
+        "name": "流放者头冠",
+        "description": "尊贵的头冠，昭示身份的徽记被用刀划破，原本的显贵身份已被废黜。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10009_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10009_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tinymiracle",
+    "yattaId": 10004,
+    "catalogId": null,
+    "inCatalog": false,
+    "name": "奇迹",
+    "route": "Tiny Miracle",
+    "rarities": [
+      3,
+      4
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10004_4",
+      "path": "icons/artifacts/UI_RelicIcon_10004_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10004_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "所有元素抗性提高20%。"
+      },
+      {
+        "count": 4,
+        "description": "受到某个元素类型的伤害后，相应的抗性提升30%，持续10秒。该效果每10秒只能触发一次。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 54140,
+        "name": "奇迹之花",
+        "description": "岩石之中生长出来的花。能够裂穿坚硬的岩壁，是因为花追寻着光。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10004_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10004_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 54120,
+        "name": "奇迹之羽",
+        "description": "来自速度极快的猛禽，那奇迹般的一击肉眼几乎无法捕捉。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10004_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10004_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 54150,
+        "name": "奇迹之沙",
+        "description": "看上去是寻常的沙漏，干涸的沙砾随着翻转运动像水一样流动。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10004_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10004_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 54110,
+        "name": "奇迹之杯",
+        "description": "民间流传的算命仪式使用的杯子，也可以装水。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10004_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10004_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 54130,
+        "name": "奇迹耳坠",
+        "description": "便宜的饰物，却是远古时代的陨星带来的奇特的金属制成。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10004_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10004_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "adventurer",
+    "yattaId": 10010,
+    "catalogId": null,
+    "inCatalog": false,
+    "name": "冒险家",
+    "route": "Adventurer",
+    "rarities": [
+      1,
+      2,
+      3
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10010_4",
+      "path": "icons/artifacts/UI_RelicIcon_10010_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10010_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "生命值上限提高1000点。"
+      },
+      {
+        "count": 4,
+        "description": "开启各类宝箱后的5秒内，持续恢复30%生命值。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 60140,
+        "name": "冒险家之花",
+        "description": "从深邃的古都寻得的绝境求生的小花，被当做骄傲的勋章佩在胸前。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10010_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10010_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 60120,
+        "name": "冒险家尾羽",
+        "description": "异国的奇妙鸟类的羽毛，在这片大陆上非常罕见。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10010_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10010_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 60150,
+        "name": "冒险家怀表",
+        "description": "常在不见天日的巨渊还是失落的古都流连的冒险家，会经常忘记时间。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10010_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10010_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 60110,
+        "name": "冒险家金杯",
+        "description": "冒险家某次出征的战利品，虽然有缺口，仍然是值得骄傲的猎获。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10010_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10010_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 60130,
+        "name": "冒险家头带",
+        "description": "束在额前的饰带，吸满了汗液、覆盖着尘土。但脏污难以遮掩冒险家的骄傲。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10010_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10010_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "luckydog",
+    "yattaId": 10011,
+    "catalogId": null,
+    "inCatalog": false,
+    "name": "幸运儿",
+    "route": "Lucky Dog",
+    "rarities": [
+      1,
+      2,
+      3
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10011_4",
+      "path": "icons/artifacts/UI_RelicIcon_10011_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10011_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "防御力提高100点。"
+      },
+      {
+        "count": 4,
+        "description": "拾取摩拉时，恢复300点生命值。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 61140,
+        "name": "幸运儿绿花",
+        "description": "无忧无虑地生长在原野里的四叶绿花，被采是因为能带来幸运之说。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10011_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10011_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 61120,
+        "name": "幸运儿鹰羽",
+        "description": "挡在面前的魔物却被捕食的鹰隼盯上，偶尔能带来这种程度运气的翎羽。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10011_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10011_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 61150,
+        "name": "幸运儿沙漏",
+        "description": "因为破洞而空空如也的沙漏。时光流逝对无忧无虑的人没有意义。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10011_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10011_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 61110,
+        "name": "幸运儿之杯",
+        "description": "精致的金属器皿，曾经被用来打趴了夜盗。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10011_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10011_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 61130,
+        "name": "幸运儿银冠",
+        "description": "原本坠入落穴，却是被驱逐的旧宗族藏宝的地窖。是那次经历的纪念品。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10011_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10011_3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "travelingdoctor",
+    "yattaId": 10013,
+    "catalogId": null,
+    "inCatalog": false,
+    "name": "游医",
+    "route": "Traveling Doctor",
+    "rarities": [
+      1,
+      2,
+      3
+    ],
+    "icon": {
+      "name": "UI_RelicIcon_10013_4",
+      "path": "icons/artifacts/UI_RelicIcon_10013_4.png",
+      "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10013_4.png"
+    },
+    "bonuses": [
+      {
+        "count": 2,
+        "description": "角色受到的治疗效果提高20%。"
+      },
+      {
+        "count": 4,
+        "description": "施放元素爆发时，恢复20%生命值。"
+      }
+    ],
+    "pieces": [
+      {
+        "slot": "flower",
+        "slotName": "生之花",
+        "id": 63140,
+        "name": "游医的银莲",
+        "description": "是珍贵的药材，但存放了这么久已经失去了药用价值。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10013_4",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10013_4.png"
+        }
+      },
+      {
+        "slot": "plume",
+        "slotName": "死之羽",
+        "id": 63120,
+        "name": "游医的枭羽",
+        "description": "枭的坚硬羽毛，夜间行医时用夜行猛禽的意象鼓舞自己。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10013_2",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10013_2.png"
+        }
+      },
+      {
+        "slot": "sands",
+        "slotName": "时之沙",
+        "id": 63150,
+        "name": "游医的怀钟",
+        "description": "用来精确计时的道具。对医者而言，即使是一秒的时间也不能浪费。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10013_5",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10013_5.png"
+        }
+      },
+      {
+        "slot": "goblet",
+        "slotName": "空之杯",
+        "id": 63110,
+        "name": "游医的药壶",
+        "description": "原本装满了提炼后极浓的药汁，如今只剩下浓烈的药味。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10013_1",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10013_1.png"
+        }
+      },
+      {
+        "slot": "circlet",
+        "slotName": "理之冠",
+        "id": 63130,
+        "name": "游医的方巾",
+        "description": "平时能在行医时绑住乱发，紧急情况下也能用来托起扭伤、折断的手臂。",
+        "maxLevel": 5,
+        "icon": {
+          "name": "UI_RelicIcon_10013_3",
+          "url": "https://gi.yatta.moe/assets/UI/UI_RelicIcon_10013_3.png"
+        }
+      }
+    ]
+  }
+]

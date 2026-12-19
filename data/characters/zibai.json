@@ -1,0 +1,4769 @@
+{
+  "id": "zibai",
+  "yattaId": "10000126",
+  "catalogId": "zibai",
+  "inCatalog": true,
+  "name": "兹白",
+  "originalName": "兹白",
+  "route": "Zibai",
+  "title": "驹隙隐泉",
+  "detail": "璃月传说中的白马仙人，其名为兹白，璃月仙话中最神秘的一位。",
+  "rarity": 5,
+  "element": "geo",
+  "elementName": "岩",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "NODKRAI_ZIBAI",
+  "regionName": "璃月",
+  "native": "璃月港",
+  "constellationName": "白驹座",
+  "bodyType": "LADY",
+  "birthday": [
+    5,
+    15
+  ],
+  "release": 1770134400,
+  "cv": {
+    "EN": "劳拉·韦尔什",
+    "CHS": "Mace",
+    "JP": "福圆美里",
+    "KR": "千花"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Zibai",
+    "path": "icons/characters/UI_AvatarIcon_Zibai.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Zibai.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL_HURT",
+    "name": "暴击伤害"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1005.7526,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 17.5028,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 74.48835,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 862.3419,
+            "displayValue": 862.34,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 63.8685,
+            "displayValue": 63.87,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 15.006,
+            "displayValue": 15.01,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104171,
+            "name": "坚牢黄玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104171"
+          },
+          {
+            "id": 112125,
+            "name": "磨损的执凭",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112125"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1475.0585,
+            "displayValue": 1475.06,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 109.2488,
+            "displayValue": 109.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 25.6681,
+            "displayValue": 25.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112125,
+            "name": "磨损的执凭",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112125"
+          },
+          {
+            "id": 113084,
+            "name": "魇翼枯骸",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113084"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2292.014,
+            "displayValue": 2292.01,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 169.7558,
+            "displayValue": 169.76,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 39.8843,
+            "displayValue": 39.88,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112126,
+            "name": "精致的执凭",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112126"
+          },
+          {
+            "id": 113084,
+            "name": "魇翼枯骸",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113084"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2904.7307,
+            "displayValue": 2904.73,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 215.136,
+            "displayValue": 215.14,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 50.5464,
+            "displayValue": 50.55,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112126,
+            "name": "精致的执凭",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112126"
+          },
+          {
+            "id": 113084,
+            "name": "魇翼枯骸",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113084"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3517.4473,
+            "displayValue": 3517.45,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 260.5163,
+            "displayValue": 260.52,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 61.2086,
+            "displayValue": 61.21,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112127,
+            "name": "霜镌的执凭",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112127"
+          },
+          {
+            "id": 113084,
+            "name": "魇翼枯骸",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113084"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4130.164,
+            "displayValue": 4130.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 305.8965,
+            "displayValue": 305.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 71.8707,
+            "displayValue": 71.87,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.384,
+            "displayValue": 38.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104174,
+            "name": "坚牢黄玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104174"
+          },
+          {
+            "id": 112127,
+            "name": "霜镌的执凭",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112127"
+          },
+          {
+            "id": 113084,
+            "name": "魇翼枯骸",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113084"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1005.75,
+      "atk": 17.5,
+      "def": 74.49
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2608.92,
+      "atk": 45.4,
+      "def": 193.22
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3471.26,
+      "atk": 60.41,
+      "def": 257.09
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5194.12,
+      "atk": 90.39,
+      "def": 384.69
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5806.83,
+      "atk": 101.05,
+      "def": 430.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6680.83,
+      "atk": 116.26,
+      "def": 494.8,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7497.79,
+      "atk": 130.48,
+      "def": 555.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8380.84,
+      "atk": 145.85,
+      "def": 620.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8993.56,
+      "atk": 156.51,
+      "def": 666.09,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9884.65,
+      "atk": 172.02,
+      "def": 732.09,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10497.37,
+      "atk": 182.68,
+      "def": 777.47,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11398.52,
+      "atk": 198.36,
+      "def": 844.21,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 12011.24,
+      "atk": 209.02,
+      "def": 889.59,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12919.44,
+      "atk": 224.83,
+      "def": 956.85,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13378.06,
+      "atk": 250.12,
+      "def": 990.82,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13837.69,
+      "atk": 275.41,
+      "def": 1024.86,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11261,
+      "kind": "normal",
+      "name": "金铗点桂",
+      "description": "普通攻击\n进行至多四段的连续剑击。\n\n重击\n消耗一定体力，瞬间向前方挥出两剑。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续剑击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，瞬间向前方挥出两剑。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "50.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "46.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "30.9%+30.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "77.9%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "73.7%+73.7%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.505542,
+            0.465527,
+            0.308882,
+            0.308882,
+            0.778954,
+            0.73659,
+            0.73659,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104316,
+              "name": "「黄金」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104316"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "54.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "33.4%+33.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "84.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "79.7%+79.7%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.546691,
+            0.503418,
+            0.334023,
+            0.334023,
+            0.842357,
+            0.796545,
+            0.796545,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "35.9%+35.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "90.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "85.7%+85.7%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.58784,
+            0.54131,
+            0.359165,
+            0.359165,
+            0.90576,
+            0.8565,
+            0.8565,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "39.5%+39.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "99.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "94.2%+94.2%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.646624,
+            0.595441,
+            0.395082,
+            0.395082,
+            0.996336,
+            0.94215,
+            0.94215,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "42.0%+42.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "106.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "100.2%+100.2%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.687773,
+            0.633333,
+            0.420223,
+            0.420223,
+            1.059739,
+            1.002105,
+            1.002105,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "73.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "67.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "44.9%+44.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "113.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "107.1%+107.1%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.7348,
+            0.676638,
+            0.448956,
+            0.448956,
+            1.1322,
+            1.070625,
+            1.070625,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "48.8%+48.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "123.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "116.5%+116.5%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.799462,
+            0.736182,
+            0.488464,
+            0.488464,
+            1.231834,
+            1.16484,
+            1.16484,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "86.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "79.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "52.8%+52.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "133.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "125.9%+125.9%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.864125,
+            0.795726,
+            0.527973,
+            0.527973,
+            1.331467,
+            1.259055,
+            1.259055,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "92.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "85.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "56.7%+56.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "143.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "135.3%+135.3%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.928787,
+            0.85527,
+            0.567481,
+            0.567481,
+            1.431101,
+            1.35327,
+            1.35327,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "92.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "61.1%+61.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "154.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "145.6%+145.6%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.999328,
+            0.920227,
+            0.61058,
+            0.61058,
+            1.539792,
+            1.45605,
+            1.45605,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "107.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "98.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "65.4%+65.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "164.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "155.9%+155.9%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.069869,
+            0.985184,
+            0.65368,
+            0.65368,
+            1.648483,
+            1.55883,
+            1.55883,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "114.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "105.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.7%+69.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "175.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "166.2%+166.2%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.14041,
+            1.050141,
+            0.69678,
+            0.69678,
+            1.757174,
+            1.66161,
+            1.66161,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "121.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "111.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.0%+74.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "186.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "176.4%+176.4%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.21095,
+            1.115099,
+            0.73988,
+            0.73988,
+            1.865866,
+            1.76439,
+            1.76439,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "128.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "118.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "78.3%+78.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "197.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "186.7%+186.7%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.281491,
+            1.180056,
+            0.78298,
+            0.78298,
+            1.974557,
+            1.86717,
+            1.86717,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "135.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "124.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "82.6%+82.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "208.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "197.0%+197.0%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.352032,
+            1.245013,
+            0.826079,
+            0.826079,
+            2.083248,
+            1.96995,
+            1.96995,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11262,
+      "kind": "skill",
+      "name": "天地忽然身",
+      "description": "唤起旧日权能的片影，切换至「月转时隙」模式。\n在该模式下，兹白进行普通攻击与重击时，将转为造成无法被附魔覆盖的岩元素伤害，并可以通过不同的方式，积攒特殊的「时隙浮光」；兹白可以消耗「时隙浮光」，施放特殊的元素战技灵驹飞踏。\n\n月兆·满辉 \n处于「月转时隙」模式下时，兹白进行普通攻击时，第四段攻击将额外造成一次岩元素伤害，该伤害视为月结晶反应伤害。",
+      "descriptionRaw": "唤起旧日权能的片影，切换至{LINK#N11260001}<color=#FFD780FF>「月转时隙」</color>{/LINK}模式。\\n在该模式下，兹白进行普通攻击与重击时，将转为造成无法被附魔覆盖的<color=#FFE699FF>岩元素伤害</color>，并可以通过不同的方式，积攒特殊的<color=#FFD780FF>「时隙浮光」</color>；兹白可以消耗「时隙浮光」，施放特殊的元素战技<color=#FFD780FF>灵驹飞踏</color>。\\n\\n<color=#FFD780FF>月兆·满辉</color> \\n处于<color=#FFD780FF>「月转时隙」</color>模式下时，兹白进行普通攻击时，第四段攻击将额外造成一次<color=#FFE699FF>岩元素伤害</color>，该伤害视为月结晶反应伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Zibai_01",
+        "path": "icons/skills/Skill_S_Zibai_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Zibai_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "56.6%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "52.1%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "34.6%+34.6%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "87.2%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "66.0%+66.0%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "172.5%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "141.0%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "29.5%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.72528,
+            1.40968,
+            0.29456,
+            15,
+            18,
+            0.565792,
+            0.521007,
+            0.345694,
+            0.345694,
+            0.871788,
+            0.6595,
+            0.6595,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104316,
+              "name": "「黄金」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104316"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "60.8%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "56.0%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "37.2%+37.2%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "93.7%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "70.9%+70.9%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "185.5%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "151.5%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "31.7%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.854676,
+            1.515406,
+            0.316652,
+            15,
+            18,
+            0.608226,
+            0.560083,
+            0.371621,
+            0.371621,
+            0.937172,
+            0.708962,
+            0.708962,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "65.1%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "59.9%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "39.8%+39.8%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "100.3%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "75.8%+75.8%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "198.4%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "162.1%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "33.9%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.984072,
+            1.621132,
+            0.338744,
+            15,
+            18,
+            0.650661,
+            0.599158,
+            0.397548,
+            0.397548,
+            1.002556,
+            0.758425,
+            0.758425,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "70.7%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "65.1%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "43.2%+43.2%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "109.0%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "82.4%+82.4%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "215.7%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "176.2%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "36.8%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.1566,
+            1.7621,
+            0.3682,
+            15,
+            18,
+            0.70724,
+            0.651259,
+            0.432117,
+            0.432117,
+            1.089735,
+            0.824375,
+            0.824375,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "75.0%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "69.0%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "45.8%+45.8%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "115.5%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "87.4%+87.4%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "228.6%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "186.8%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "39.0%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.285996,
+            1.867826,
+            0.390292,
+            15,
+            18,
+            0.749674,
+            0.690335,
+            0.458044,
+            0.458044,
+            1.155119,
+            0.873838,
+            0.873838,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "79.2%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "72.9%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "48.4%+48.4%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "122.1%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "92.3%+92.3%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "241.5%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "197.4%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "41.2%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.415392,
+            1.973552,
+            0.412384,
+            15,
+            18,
+            0.792109,
+            0.72941,
+            0.483971,
+            0.483971,
+            1.220503,
+            0.9233,
+            0.9233,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "84.9%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "78.2%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "51.9%+51.9%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "130.8%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "98.9%+98.9%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "258.8%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "211.5%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "44.2%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.58792,
+            2.11452,
+            0.44184,
+            15,
+            18,
+            0.848688,
+            0.781511,
+            0.51854,
+            0.51854,
+            1.307682,
+            0.98925,
+            0.98925,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "90.5%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "83.4%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "55.3%+55.3%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "139.5%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "105.5%+105.5%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "276.0%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "225.5%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "47.1%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.760448,
+            2.255488,
+            0.471296,
+            15,
+            18,
+            0.905267,
+            0.833612,
+            0.55311,
+            0.55311,
+            1.394861,
+            1.0552,
+            1.0552,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "96.2%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "88.6%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "58.8%+58.8%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "148.2%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "112.1%+112.1%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "293.3%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "239.6%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "50.1%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.932976,
+            2.396456,
+            0.500752,
+            15,
+            18,
+            0.961846,
+            0.885712,
+            0.587679,
+            0.587679,
+            1.48204,
+            1.12115,
+            1.12115,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "101.8%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "93.8%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "62.2%+62.2%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "156.9%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "118.7%+118.7%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "310.6%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "253.7%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "53.0%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.105504,
+            2.537424,
+            0.530208,
+            15,
+            18,
+            1.018426,
+            0.937813,
+            0.622248,
+            0.622248,
+            1.569218,
+            1.1871,
+            1.1871,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "107.5%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "99.0%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "65.7%+65.7%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "165.6%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "125.3%+125.3%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "327.8%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "267.8%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "56.0%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.278032,
+            2.678392,
+            0.559664,
+            15,
+            18,
+            1.075005,
+            0.989914,
+            0.656818,
+            0.656818,
+            1.656397,
+            1.25305,
+            1.25305,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "113.2%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "104.2%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "69.1%+69.1%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "174.4%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "131.9%+131.9%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "345.1%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "281.9%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "58.9%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.45056,
+            2.81936,
+            0.58912,
+            15,
+            18,
+            1.131584,
+            1.042014,
+            0.691387,
+            0.691387,
+            1.743576,
+            1.319,
+            1.319,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "120.2%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "110.7%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "73.5%+73.5%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "185.3%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "140.1%+140.1%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "366.6%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "299.6%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "62.6%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.66622,
+            2.99557,
+            0.62594,
+            15,
+            18,
+            1.202308,
+            1.10714,
+            0.734599,
+            0.734599,
+            1.852549,
+            1.401437,
+            1.401437,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "127.3%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "117.2%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "77.8%+77.8%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "196.2%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "148.4%+148.4%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "388.2%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "317.2%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "66.3%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.88188,
+            3.17178,
+            0.66276,
+            15,
+            18,
+            1.273032,
+            1.172266,
+            0.777811,
+            0.777811,
+            1.961523,
+            1.483875,
+            1.483875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "月转时隙一段伤害",
+              "value": "134.4%防御力",
+              "template": "月转时隙一段伤害|{param6:F1P}防御力"
+            },
+            {
+              "label": "月转时隙二段伤害",
+              "value": "123.7%防御力",
+              "template": "月转时隙二段伤害|{param7:F1P}防御力"
+            },
+            {
+              "label": "月转时隙三段伤害",
+              "value": "82.1%+82.1%防御力",
+              "template": "月转时隙三段伤害|{param8:F1P}+{param9:F1P}防御力"
+            },
+            {
+              "label": "月转时隙四段伤害",
+              "value": "207.0%防御力",
+              "template": "月转时隙四段伤害|{param10:F1P}防御力"
+            },
+            {
+              "label": "月转时隙重击伤害",
+              "value": "156.6%+156.6%防御力",
+              "template": "月转时隙重击伤害|{param11:F1P}+{param12:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第一段伤害",
+              "value": "409.8%防御力",
+              "template": "灵驹飞踏第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "灵驹飞踏第二段伤害",
+              "value": "334.8%防御力",
+              "template": "灵驹飞踏第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "月转时隙第四段额外伤害",
+              "value": "70.0%防御力",
+              "template": "月转时隙第四段额外伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "月转时隙持续时间",
+              "value": "15.0秒",
+              "template": "月转时隙持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            4.09754,
+            3.34799,
+            0.69958,
+            15,
+            18,
+            1.343756,
+            1.237392,
+            0.821022,
+            0.821022,
+            2.070496,
+            1.566312,
+            1.566312,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11265,
+      "kind": "burst",
+      "name": "三垣威仪法",
+      "description": "兹白转起青玄乘阳华盖，造成两次岩元素伤害，其中的第二段伤害视为月结晶反应伤害。\n施放时，若兹白处于「月转时隙」模式下，则本次「月转时隙」模式的持续时间还会延长1.7秒。",
+      "descriptionRaw": "兹白转起青玄乘阳华盖，造成两次<color=#FFE699FF>岩元素伤害</color>，其中的第二段伤害视为月结晶反应伤害。\\n施放时，若兹白处于{LINK#N11260001}<color=#FFD780FF>「月转时隙」</color>{/LINK}模式下，则本次「月转时隙」模式的持续时间还会延长1.7秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Zibai_01",
+        "path": "icons/skills/Skill_E_Zibai_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Zibai_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "127.0%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "177.7%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            1.2696,
+            1.77744,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104316,
+              "name": "「黄金」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104316"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "136.5%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "191.1%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            1.36482,
+            1.910748,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "146.0%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "204.4%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            1.46004,
+            2.044056,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "158.7%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "222.2%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            1.587,
+            2.2218,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "168.2%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "235.5%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            1.68222,
+            2.355108,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "177.7%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "248.8%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            1.77744,
+            2.488416,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "190.4%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "266.6%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            1.9044,
+            2.66616,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "203.1%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "284.4%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.03136,
+            2.843904,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "215.8%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "302.2%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.15832,
+            3.021648,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "228.5%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "319.9%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.28528,
+            3.199392,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "241.2%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "337.7%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.41224,
+            3.377136,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "253.9%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "355.5%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.5392,
+            3.55488,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "269.8%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "377.7%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.6979,
+            3.77706,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "285.7%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "399.9%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.8566,
+            3.99924,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "301.5%防御力",
+              "template": "技能第一段伤害|{param1:F1P}防御力"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "422.1%防御力",
+              "template": "技能第二段伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.0153,
+            4.22142,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 12621,
+      "name": "月下素娥降仙",
+      "description": "施放元素战技天地忽然身时，或队伍中附近的角色触发月笼谐奏时，兹白将获得持续4秒的「太阴降」效果：灵驹飞踏第二段攻击造成的伤害提升，提升值相当于兹白防御力的60%。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>{LINK#S11262}天地忽然身{/LINK}</color>时，或队伍中附近的角色触发月笼谐奏时，兹白将获得持续4秒的<color=#FFD780FF>「太阴降」</color>效果：{LINK#N11260001}<color=#FFD780FF>灵驹飞踏</color>{/LINK}第二段攻击造成的伤害提升，提升值相当于兹白防御力的60%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Zibai_05",
+        "path": "icons/talents/UI_Talent_S_Zibai_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Zibai_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 12622,
+      "name": "叠嶂峦岫出云",
+      "description": "队伍中每存在一名元素类型为岩元素的其他角色，都会使兹白的防御力提升15%；队伍中每存在一名元素类型为水元素的其他角色，都会使兹白的元素精通提升60点。",
+      "descriptionRaw": "队伍中每存在一名元素类型为<color=#FFE699FF>岩元素</color>的其他角色，都会使兹白的防御力提升15%；队伍中每存在一名元素类型为<color=#80C0FFFF>水元素</color>的其他角色，都会使兹白的元素精通提升60点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Zibai_06",
+        "path": "icons/talents/UI_Talent_S_Zibai_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Zibai_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 12623,
+      "name": "月兆祝赐·浮明若流",
+      "description": "队伍中的角色触发水元素结晶反应时，将转为触发月结晶反应，且基于兹白的防御力，提升队伍中角色造成的月结晶反应的基础伤害：每100点防御力都将提升0.7%月结晶反应的基础伤害，至多通过这种方式提升14%伤害。\n\n此外，兹白在队伍中时，队伍的月兆将会上升一级。",
+      "descriptionRaw": "队伍中的角色触发水元素结晶反应时，将转为触发月结晶反应，且基于兹白的防御力，提升队伍中角色造成的月结晶反应的基础伤害：每100点防御力都将提升0.7%月结晶反应的基础伤害，至多通过这种方式提升14%伤害。\\n\\n此外，兹白在队伍中时，队伍的<color=#FFD780FF>月兆</color>将会上升一级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Zibai_07",
+        "path": "icons/talents/UI_Talent_S_Zibai_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Zibai_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 12625,
+      "name": "花林如霰",
+      "description": "在夜间（18时至6时），不处于战斗状态下时，每2秒为兹白恢复1点元素能量。\n该效果在秘境、征讨领域、深境螺旋中无效。",
+      "descriptionRaw": "在夜间（18时至6时），不处于战斗状态下时，每2秒为兹白恢复1点元素能量。\\n该效果在秘境、征讨领域、深境螺旋中无效。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Zibai_08",
+        "path": "icons/talents/UI_Talent_S_Zibai_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Zibai_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1261,
+      "name": "出勃然而入寥然",
+      "description": "施放元素战技天地忽然身后，兹白会立即积攒100点「时隙浮光」，且「月转时隙」模式下灵驹飞踏的最大可用次数增加至5次。\n此外，每次切换至「月转时隙」模式后，初次施放灵驹飞踏时，第二段攻击造成的月结晶反应伤害提升220%。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>{LINK#S11262}天地忽然身{/LINK}</color>后，兹白会立即积攒100点{LINK#N11260001}<color=#FFD780FF>「时隙浮光」</color>{/LINK}，且<color=#FFD780FF>「月转时隙」</color>模式下<color=#FFD780FF>灵驹飞踏</color>的最大可用次数增加至5次。\\n此外，每次切换至「月转时隙」模式后，初次施放灵驹飞踏时，第二段攻击造成的月结晶反应伤害提升220%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Zibai_01",
+        "path": "icons/constellations/UI_Talent_S_Zibai_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Zibai_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1262,
+      "name": "化于生而死于尸",
+      "description": "处于「月转时隙」模式下时，队伍中附近的所有角色造成的月结晶反应伤害提升30%。\n\n月兆·满辉：突破天赋月下素娥降仙的效果获得提升：灵驹飞踏第二段攻击造成的伤害进一步提升，提升值相当于兹白防御力的550%；该效果需要解锁突破天赋月下素娥降仙。",
+      "descriptionRaw": "处于{LINK#N11260001}<color=#FFD780FF>「月转时隙」</color>{/LINK}模式下时，队伍中附近的所有角色造成的月结晶反应伤害提升30%。\\n\\n<color=#FFD780FF>月兆·满辉</color>：突破天赋<color=#FFD780FF>{LINK#P1262101}月下素娥降仙{/LINK}</color>的效果获得提升：<color=#FFD780FF>灵驹飞踏</color>第二段攻击造成的伤害进一步提升，提升值相当于兹白防御力的550%；该效果需要解锁突破天赋月下素娥降仙。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Zibai_02",
+        "path": "icons/constellations/UI_Talent_S_Zibai_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Zibai_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1263,
+      "name": "解天韬而堕其帙",
+      "description": "元素战技天地忽然身的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11262}天地忽然身{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Zibai_01",
+        "path": "icons/constellations/UI_Talent_U_Zibai_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Zibai_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1264,
+      "name": "魂魄往而身从之",
+      "description": "处于「月转时隙」模式下时，兹白的普通攻击连击段数不会重置，且灵驹飞踏命中敌人时，兹白将获得「月涣华」效果：下一次进行普通攻击时，第四段额外攻击将造成相当于原本250%的月结晶反应伤害。",
+      "descriptionRaw": "处于{LINK#N11260001}<color=#FFD780FF>「月转时隙」</color>{/LINK}模式下时，兹白的普通攻击连击段数不会重置，且<color=#FFD780FF>灵驹飞踏</color>命中敌人时，兹白将获得<color=#FFD780FF>「月涣华」</color>效果：下一次进行普通攻击时，第四段额外攻击将造成相当于原本250%的月结晶反应伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Zibai_03",
+        "path": "icons/constellations/UI_Talent_S_Zibai_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Zibai_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1265,
+      "name": "明见无值至不论",
+      "description": "元素爆发三垣威仪法的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11265}三垣威仪法{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Zibai_02",
+        "path": "icons/constellations/UI_Talent_U_Zibai_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Zibai_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1266,
+      "name": "天地忽如一远行",
+      "description": "处于「月转时隙」模式下时，兹白积攒「时隙浮光」的效率提升50%。\n此外，灵驹飞踏将转为消耗所有的「时隙浮光」，基于消耗的「时隙浮光」超过70点的部分，每额外消耗1点「时隙浮光」，都会使本次灵驹飞踏与接下来3秒内兹白造成的月结晶反应伤害擢升1.6%。该效果无法叠加。",
+      "descriptionRaw": "处于{LINK#N11260001}<color=#FFD780FF>「月转时隙」</color>{/LINK}模式下时，兹白积攒<color=#FFD780FF>「时隙浮光」</color>的效率提升50%。\\n此外，<color=#FFD780FF>灵驹飞踏</color>将转为消耗所有的「时隙浮光」，基于消耗的「时隙浮光」超过70点的部分，每额外消耗1点「时隙浮光」，都会使本次灵驹飞踏与接下来3秒内兹白造成的月结晶反应伤害{LINK#N11190007}<color=#FFD780FF>擢升</color>{/LINK}1.6%。该效果无法叠加。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Zibai_04",
+        "path": "icons/constellations/UI_Talent_S_Zibai_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Zibai_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11260001": {
+      "id": 11260001,
+      "name": "月转时隙",
+      "description": "施放元素战技天地忽然身后，兹白将切换至该模式。该模式至多持续15秒，并具有以下特性：\n·进行普通攻击与重击时，将转为造成无法被附魔覆盖的岩元素伤害；\n·元素战技天地忽然身将会被替换为特殊的元素战技灵驹飞踏：当兹白拥有至少70点「时隙浮光」时，兹白可以消耗70点「时隙浮光」，施放灵驹飞踏，造成两次岩元素伤害，其中的第二段伤害视为月结晶反应伤害。\n\n「时隙浮光」上限为100点，兹白可以通过以下方式积攒「时隙浮光」：\n·处于「月转时隙」模式下时，每秒积攒10点「时隙浮光」；\n·普通攻击命中敌人时，会积攒5点「时隙浮光」，每0.5秒至多通过这种方式为兹白积攒一次「时隙浮光」。\n\n月兆·满辉 \n队伍中附近的角色触发月结晶反应时，也会为兹白积攒35点「时隙浮光」，每4秒至多通过这种方式为兹白积攒一次「时隙浮光」，施放特殊元素战技灵驹飞踏将会重置通过这种方式积攒「时隙浮光」的冷却时间。\n\n施放4次灵驹飞踏后，或持续时间结束时，兹白将退出该模式。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>天地忽然身</color>后，兹白将切换至该模式。该模式至多持续{PARAM#P1263201|4S1}秒，并具有以下特性：\\n·进行普通攻击与重击时，将转为造成无法被附魔覆盖的<color=#FFE699FF>岩元素伤害</color>；\\n·元素战技<color=#FFD780FF>天地忽然身</color>将会被替换为特殊的元素战技<color=#FFD780FF>灵驹飞踏</color>：当兹白拥有至少70点<color=#FFD780FF>「时隙浮光」</color>时，兹白可以消耗70点「时隙浮光」，施放灵驹飞踏，造成两次<color=#FFE699FF>岩元素伤害</color>，其中的第二段伤害视为月结晶反应伤害。\\n\\n<color=#FFD780FF>「时隙浮光」</color>上限为100点，兹白可以通过以下方式积攒「时隙浮光」：\\n·处于<color=#FFD780FF>「月转时隙」</color>模式下时，每秒积攒10点「时隙浮光」；\\n·普通攻击命中敌人时，会积攒5点「时隙浮光」，每0.5秒至多通过这种方式为兹白积攒一次「时隙浮光」。\\n\\n<color=#FFD780FF>月兆·满辉</color> \\n队伍中附近的角色触发月结晶反应时，也会为兹白积攒35点<color=#FFD780FF>「时隙浮光」</color>，每4秒至多通过这种方式为兹白积攒一次「时隙浮光」，施放特殊元素战技<color=#FFD780FF>灵驹飞踏</color>将会重置通过这种方式积攒<color=#FFD780FF>「时隙浮光」</color>的冷却时间。\\n\\n施放4次<color=#FFD780FF>灵驹飞踏</color>后，或持续时间结束时，兹白将退出该模式。"
+    },
+    "N11190007": {
+      "id": 11190007,
+      "name": "擢升",
+      "description": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。",
+      "descriptionRaw": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。"
+    }
+  }
+}

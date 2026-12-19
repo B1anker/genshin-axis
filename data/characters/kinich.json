@@ -1,0 +1,4381 @@
+{
+  "id": "kinich",
+  "yattaId": "10000101",
+  "catalogId": "kinich",
+  "inCatalog": true,
+  "name": "基尼奇",
+  "originalName": "基尼奇",
+  "route": "Kinich",
+  "title": "回火之狩",
+  "detail": "维茨特兰的猎龙人，精于度量代价。",
+  "rarity": 5,
+  "element": "dendro",
+  "elementName": "草",
+  "weaponType": "claymore",
+  "weaponTypeName": "双手剑",
+  "region": "NATLAN",
+  "regionName": "纳塔",
+  "native": "维茨特兰",
+  "constellationName": "幻瑞兽座",
+  "bodyType": "BOY",
+  "birthday": [
+    11,
+    11
+  ],
+  "release": 1726585200,
+  "cv": {
+    "EN": "雅各布·高梨&阿比·埃斯皮里图",
+    "CHS": "斑马&弭洋",
+    "JP": "杉山纪彰&竹内顺子",
+    "KR": "姜声宇&朴利娜"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Kinich",
+    "path": "icons/characters/UI_AvatarIcon_Kinich.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Kinich.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL_HURT",
+    "name": "暴击伤害"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1000.986,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 25.8818,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 62.40269,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 858.255,
+            "displayValue": 858.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 53.5059,
+            "displayValue": 53.51,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 22.189682,
+            "displayValue": 22.19,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104131,
+            "name": "生长碧翡碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104131"
+          },
+          {
+            "id": 112101,
+            "name": "稚嫩的尖齿",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112101"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1468.0677,
+            "displayValue": 1468.07,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 91.52325,
+            "displayValue": 91.52,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 37.956036,
+            "displayValue": 37.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112101,
+            "name": "稚嫩的尖齿",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112101"
+          },
+          {
+            "id": 113065,
+            "name": "过熟的火榴果",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113065"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2281.1514,
+            "displayValue": 2281.15,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 142.21304,
+            "displayValue": 142.21,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 58.97784,
+            "displayValue": 58.98,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112102,
+            "name": "老练的坚齿",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112102"
+          },
+          {
+            "id": 113065,
+            "name": "过熟的火榴果",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113065"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2890.964,
+            "displayValue": 2890.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 180.2304,
+            "displayValue": 180.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 74.744194,
+            "displayValue": 74.74,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112102,
+            "name": "老练的坚齿",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112102"
+          },
+          {
+            "id": 113065,
+            "name": "过熟的火榴果",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113065"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3500.7769,
+            "displayValue": 3500.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 218.24776,
+            "displayValue": 218.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 90.510544,
+            "displayValue": 90.51,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112103,
+            "name": "横行霸者的利齿",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112103"
+          },
+          {
+            "id": 113065,
+            "name": "过熟的火榴果",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113065"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4110.59,
+            "displayValue": 4110.59,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 256.2651,
+            "displayValue": 256.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 106.2769,
+            "displayValue": 106.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.384,
+            "displayValue": 38.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104134,
+            "name": "生长碧翡",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104134"
+          },
+          {
+            "id": 112103,
+            "name": "横行霸者的利齿",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112103"
+          },
+          {
+            "id": 113065,
+            "name": "过熟的火榴果",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113065"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1000.99,
+      "atk": 25.88,
+      "def": 62.4
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2596.56,
+      "atk": 67.14,
+      "def": 161.87
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3454.81,
+      "atk": 89.33,
+      "def": 215.38
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5169.5,
+      "atk": 133.66,
+      "def": 322.27
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5779.31,
+      "atk": 149.43,
+      "def": 360.29,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6649.17,
+      "atk": 171.92,
+      "def": 414.52,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7462.25,
+      "atk": 192.94,
+      "def": 465.21,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8341.12,
+      "atk": 215.67,
+      "def": 520.0,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8950.93,
+      "atk": 231.43,
+      "def": 558.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9837.81,
+      "atk": 254.36,
+      "def": 613.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10447.62,
+      "atk": 270.13,
+      "def": 651.32,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11344.5,
+      "atk": 293.32,
+      "def": 707.24,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11954.32,
+      "atk": 309.09,
+      "def": 745.25,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12858.21,
+      "atk": 332.46,
+      "def": 801.6,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13314.66,
+      "atk": 369.86,
+      "def": 830.06,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13772.11,
+      "atk": 407.26,
+      "def": 858.58,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11011,
+      "kind": "normal",
+      "name": "夜阳斗技",
+      "description": "普通攻击\n进行至多三段的连续攻击。\n通过元素战技「悬猎·游骋高狩」进行空中摆荡后，在落地之前能在空中进行一次普通攻击。\n\n重击\n消耗一定体力，向前方旋转地投出大剑攻击敌人。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的连续攻击。\\n通过元素战技「悬猎·游骋高狩」进行空中摆荡后，在落地之前能在空中进行一次普通攻击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方旋转地投出大剑攻击敌人。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_04",
+        "path": "icons/skills/Skill_A_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_04.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "123.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "167.7%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "48.4%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.98986,
+            0.82904,
+            1.23496,
+            0.48418,
+            50,
+            0.745878,
+            1.49144,
+            1.862889,
+            1.677,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104350,
+              "name": "「焚燔」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104350"
+            },
+            {
+              "id": 112101,
+              "name": "稚嫩的尖齿",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112101"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "107.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "133.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "181.3%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "52.4%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "80.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "161%/201%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.07043,
+            0.89652,
+            1.33548,
+            0.52359,
+            50,
+            0.806589,
+            1.612836,
+            2.01452,
+            1.8135,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "115.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "96.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "143.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "195.0%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "56.3%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "86.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "173%/217%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.151,
+            0.964,
+            1.436,
+            0.563,
+            50,
+            0.8673,
+            1.734233,
+            2.16615,
+            1.95,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "126.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "106.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "158.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "214.5%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "61.9%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "95.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "191%/238%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.2661,
+            1.0604,
+            1.5796,
+            0.6193,
+            50,
+            0.95403,
+            1.907656,
+            2.382765,
+            2.145,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "134.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "112.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "168.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "228.1%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "65.9%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "203%/253%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.34667,
+            1.12788,
+            1.68012,
+            0.65871,
+            50,
+            1.014741,
+            2.029052,
+            2.534396,
+            2.2815,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "143.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "120.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "179.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "243.8%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "70.4%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "108.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "217%/271%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.43875,
+            1.205,
+            1.795,
+            0.70375,
+            50,
+            1.084125,
+            2.167791,
+            2.707688,
+            2.4375,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "156.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "131.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "195.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "265.2%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "76.6%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "118.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "236%/295%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.56536,
+            1.31104,
+            1.95296,
+            0.76568,
+            50,
+            1.179528,
+            2.358556,
+            2.945964,
+            2.652,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "169.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "141.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "211.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "286.6%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "82.8%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "127.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "255%/318%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.69197,
+            1.41708,
+            2.11092,
+            0.82761,
+            50,
+            1.274931,
+            2.549322,
+            3.184241,
+            2.8665,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "181.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "152.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "226.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "308.1%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "89.0%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "137.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "274%/342%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.81858,
+            1.52312,
+            2.26888,
+            0.88954,
+            50,
+            1.370334,
+            2.740087,
+            3.422517,
+            3.081,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "195.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "163.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "244.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "331.5%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "95.7%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "147.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "295%/368%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.9567,
+            1.6388,
+            2.4412,
+            0.9571,
+            50,
+            1.47441,
+            2.948195,
+            3.682455,
+            3.315,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "209.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "175.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "261.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "354.9%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "102.5%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "157.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "316%/394%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            2.09482,
+            1.75448,
+            2.61352,
+            1.02466,
+            50,
+            1.578486,
+            3.156303,
+            3.942393,
+            3.549,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "223.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "187.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "278.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "378.3%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "109.2%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "168.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "336%/420%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            2.23294,
+            1.87016,
+            2.78584,
+            1.09222,
+            50,
+            1.682562,
+            3.364411,
+            4.202331,
+            3.783,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "237.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "198.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "295.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "401.7%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "116.0%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "178.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "357%/446%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            2.37106,
+            1.98584,
+            2.95816,
+            1.15978,
+            50,
+            1.786638,
+            3.572519,
+            4.462269,
+            4.017,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "250.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "210.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "313.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "425.1%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "122.7%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "189.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "378%/472%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            2.50918,
+            2.10152,
+            3.13048,
+            1.22734,
+            50,
+            1.890714,
+            3.780627,
+            4.722207,
+            4.251,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "264.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "221.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "330.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "空中普通攻击伤害",
+              "value": "448.5%",
+              "template": "空中普通攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "129.5%*3",
+              "template": "重击伤害|{param4:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "199.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "399%/498%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            2.6473,
+            2.2172,
+            3.3028,
+            1.2949,
+            50,
+            1.99479,
+            3.988735,
+            4.982145,
+            4.485,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11012,
+      "kind": "skill",
+      "name": "悬猎·游骋高狩",
+      "description": "以狩猎巨兽的心得，快速移动或对敌人发起攻击。\n若身边存在敌人或能被攻击的物件，会将钩索链接在目标上，以0点夜魂值进入夜魂加持状态；否则，会向前方发射钩索进行空中摆荡，并使冷却时间缩短60%；\n能够长按施放。长按时，能够瞄准以决定发射钩索的方向。\n\n夜魂加持·基尼奇\n基尼奇的夜魂加持状态持续10秒，每秒将产生2点夜魂值。\n在夜魂加持状态下，基尼奇会以钩索链接身边的敌人，并据此改变攻击方式：\n·进行普通攻击时依据当前移动的方向，以链接的目标为中心，进行环绕射击，造成具有夜魂性质的草元素伤害，并产生3点夜魂值。环绕射击造成的伤害视为元素战技伤害；\n·夜魂值达到上限时，能够施放元素战技「迴猎贯鳞炮」：消耗所有夜魂值，造成具有夜魂性质的草元素伤害。长按施放迴猎贯鳞炮时，能够瞄准以决定攻击的目标。施放迴猎贯鳞炮后，基尼奇将会尝试链接迴猎贯鳞炮的目标。\n在夜魂加持状态下，链接敌人或施放迴猎贯鳞炮后，将会在敌人身边产生死角区，基尼奇进入死角区会产生4点夜魂值，并移除死角区。\n链接因超出距离等原因断开时，进行普通攻击会与身边的敌人重新建立链接并进行环绕射击。\n\n「凡事皆有代价，希望你能给出合适的价码…什么？我可不接受分期付款。」",
+      "descriptionRaw": "以狩猎巨兽的心得，快速移动或对敌人发起攻击。\\n若身边存在敌人或能被攻击的物件，会将钩索链接在目标上，以0点夜魂值进入夜魂加持状态；否则，会向前方发射钩索进行空中摆荡，并使冷却时间缩短60%；\\n能够长按施放。长按时，能够瞄准以决定发射钩索的方向。\\n\\n<color=#FFD780FF>夜魂加持·基尼奇</color>\\n基尼奇的夜魂加持状态持续10秒，每秒将产生2点夜魂值。\\n在夜魂加持状态下，基尼奇会以钩索链接身边的敌人，并据此改变攻击方式：\\n·进行普通攻击时依据当前移动的方向，以链接的目标为中心，进行环绕射击，造成具有夜魂性质的<color=#99FF88FF>草元素伤害</color>，并产生3点夜魂值。环绕射击造成的伤害视为元素战技伤害；\\n·夜魂值达到上限时，能够施放元素战技「迴猎贯鳞炮」：消耗所有夜魂值，造成具有夜魂性质的<color=#99FF88FF>草元素伤害</color>。长按施放迴猎贯鳞炮时，能够瞄准以决定攻击的目标。施放迴猎贯鳞炮后，基尼奇将会尝试链接迴猎贯鳞炮的目标。\\n在夜魂加持状态下，链接敌人或施放迴猎贯鳞炮后，将会在敌人身边产生死角区，基尼奇进入死角区会产生4点夜魂值，并移除死角区。\\n链接因超出距离等原因断开时，进行普通攻击会与身边的敌人重新建立链接并进行环绕射击。\\n\\n<i>「凡事皆有代价，希望你能给出合适的价码…什么？我可不接受分期付款。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Kinich_01",
+        "path": "icons/skills/Skill_S_Kinich_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Kinich_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "57.3%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "687.4%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.5728,
+            6.8744,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104350,
+              "name": "「焚燔」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104350"
+            },
+            {
+              "id": 112101,
+              "name": "稚嫩的尖齿",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112101"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "61.6%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "739.0%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.61576,
+            7.38998,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "65.9%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "790.6%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.65872,
+            7.90556,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "71.6%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "859.3%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.716,
+            8.593,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "75.9%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "910.9%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.75896,
+            9.10858,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "80.2%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "962.4%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.80192,
+            9.62416,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "85.9%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "1031.2%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.8592,
+            10.3116,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "91.6%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "1099.9%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.91648,
+            10.99904,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "97.4%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "1168.6%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.97376,
+            11.68648,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "103.1%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "1237.4%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.03104,
+            12.37392,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "108.8%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "1306.1%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.08832,
+            13.06136,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "114.6%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "1374.9%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.1456,
+            13.7488,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "121.7%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "1460.8%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.2172,
+            14.6081,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "128.9%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "1546.7%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.2888,
+            15.4674,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "环绕射击伤害",
+              "value": "136.0%*2",
+              "template": "环绕射击伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "迴猎贯鳞炮伤害",
+              "value": "1632.7%",
+              "template": "迴猎贯鳞炮伤害|{param2:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "20.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.3604,
+            16.3267,
+            18,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11015,
+      "kind": "burst",
+      "name": "向伟大圣龙致意",
+      "description": "（有限度、有条件、有节制地，依照契约，部分、暂时）解放「圣龙阿乔」的力量，造成具有夜魂性质的草元素范围伤害。圣龙阿乔将在持续期间周期性释放龙息，造成具有夜魂性质的草元素范围伤害。\n施放时，若基尼奇处于夜魂加持状态下，此次夜魂加持的持续时间延长1.7秒。\n\n「没错！站在汝等面前的便是伟大圣龙库胡勒阿乔，还不快快上前亲吻吾的脚背！」",
+      "descriptionRaw": "（有限度、有条件、有节制地，依照契约，部分、暂时）解放「圣龙阿乔」的力量，造成具有夜魂性质的<color=#99FF88FF>草元素范围伤害</color>。圣龙阿乔将在持续期间周期性释放龙息，造成具有夜魂性质的<color=#99FF88FF>草元素范围伤害</color>。\\n施放时，若基尼奇处于夜魂加持状态下，此次夜魂加持的持续时间延长1.7秒。\\n\\n<i>「没错！站在汝等面前的便是伟大圣龙库胡勒阿乔，还不快快上前亲吻吾的脚背！」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Kinich_01",
+        "path": "icons/skills/Skill_E_Kinich_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Kinich_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "134.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "120.7%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.34,
+            1.20736,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104350,
+              "name": "「焚燔」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104350"
+            },
+            {
+              "id": 112101,
+              "name": "稚嫩的尖齿",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112101"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "144.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "129.8%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.4405,
+            1.297912,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "154.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "138.8%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.541,
+            1.388464,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "167.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "150.9%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.675,
+            1.5092,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "177.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "160.0%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.7755,
+            1.599752,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104351,
+              "name": "「焚燔」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104351"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "187.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "169.0%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.876,
+            1.690304,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "201.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "181.1%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.01,
+            1.81104,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "214.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "193.2%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.144,
+            1.931776,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "227.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "205.3%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.278,
+            2.052512,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104352,
+              "name": "「焚燔」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104352"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "241.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "217.3%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.412,
+            2.173248,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "254.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "229.4%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.546,
+            2.293984,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "268.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "241.5%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.68,
+            2.41472,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "284.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "256.6%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.8475,
+            2.56564,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "301.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "271.7%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.015,
+            2.71656,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "318.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "龙息伤害",
+              "value": "286.7%",
+              "template": "龙息伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.1825,
+            2.86748,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 10121,
+      "name": "噩地的代价",
+      "description": "处于夜魂加持状态下时，基尼奇的元素战技命中的敌人，将陷入「噩地」状态，在受到燃烧反应或烈绽放反应伤害时，为基尼奇产生7点夜魂值，每0.8秒至多通过这种方式产生一次夜魂值。噩地状态持续直至基尼奇此次夜魂加持状态结束。",
+      "descriptionRaw": "处于夜魂加持状态下时，基尼奇的元素战技命中的敌人，将陷入「噩地」状态，在受到燃烧反应或烈绽放反应伤害时，为基尼奇产生7点夜魂值，每0.8秒至多通过这种方式产生一次夜魂值。噩地状态持续直至基尼奇此次夜魂加持状态结束。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kinich_05",
+        "path": "icons/talents/UI_Talent_S_Kinich_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kinich_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 10122,
+      "name": "焰灵的契约",
+      "description": "队伍中的附近的角色触发「夜魂迸发」后，将为基尼奇赋予一层「猎人心得」，持续15秒，至多叠加2层。基尼奇在施放悬猎·游骋高狩的迴猎贯鳞炮时，将消耗所有的「猎人心得」，并依据消耗的层数，每层使本次迴猎贯鳞炮造成的伤害基于基尼奇攻击力的320%提高。",
+      "descriptionRaw": "队伍中的附近的角色触发「夜魂迸发」后，将为基尼奇赋予一层「猎人心得」，持续15秒，至多叠加2层。基尼奇在施放<color=#FFD780FF>悬猎·游骋高狩</color>的迴猎贯鳞炮时，将消耗所有的「猎人心得」，并依据消耗的层数，每层使本次迴猎贯鳞炮造成的伤害基于基尼奇攻击力的320%提高。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kinich_06",
+        "path": "icons/talents/UI_Talent_S_Kinich_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kinich_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 10123,
+      "name": "夜域赐礼·索报皆偿",
+      "description": "通过悬猎·游骋高狩，基尼奇进行空中摆荡后处于空中时，能够消耗10点燃素以再次进行空中摆荡。\n在纳塔存在燃素机制的区域时，能够进行夜魂传递·基尼奇。当前场上角色处于冲刺状态、特定天赋赋予的移动状态下，或是位于空中时，切换基尼奇登场时，基尼奇将依照条件，进行以下行动之一：\n·朝向可以交互的卷叶符印时：向它发射钩索以进行移动；\n·身边有敌人并处于战斗状态时：向该敌人施放悬猎·游骋高狩；\n否则，发射钩索，进行空中摆荡。基尼奇将优先以符合条件的卷叶符印为发射钩索的目标。\n自己的队伍每10秒能触发一次夜魂传递。\n\n在与卷叶符印等能够与匿叶龙交互的物件互动时，悬猎·游骋高狩将被替换为「匿叶仿生」，通过匿叶仿生与这些物件交互时，这些物件的交互规则沿袭匿叶龙的交互规则，并且不会使悬猎·游骋高狩进入冷却。",
+      "descriptionRaw": "通过<color=#FFD780FF>悬猎·游骋高狩</color>，基尼奇进行空中摆荡后处于空中时，能够消耗10点燃素以再次进行空中摆荡。\\n在纳塔存在燃素机制的区域时，能够进行夜魂传递·基尼奇。当前场上角色处于冲刺状态、特定天赋赋予的移动状态下，或是位于空中时，切换基尼奇登场时，基尼奇将依照条件，进行以下行动之一：\\n·朝向可以交互的卷叶符印时：向它发射钩索以进行移动；\\n·身边有敌人并处于战斗状态时：向该敌人施放悬猎·游骋高狩；\\n否则，发射钩索，进行空中摆荡。基尼奇将优先以符合条件的卷叶符印为发射钩索的目标。\\n自己的队伍每10秒能触发一次夜魂传递。\\n\\n在与卷叶符印等能够与匿叶龙交互的物件互动时，悬猎·游骋高狩将被替换为「匿叶仿生」，通过匿叶仿生与这些物件交互时，这些物件的交互规则沿袭匿叶龙的交互规则，并且不会使悬猎·游骋高狩进入冷却。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kinich_08",
+        "path": "icons/talents/UI_Talent_S_Kinich_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kinich_08.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 10125,
+      "name": "疾行的使令",
+      "description": "在纳塔存在燃素机制的区域时，与部分采集物交互能够使队伍中自己的角色移动速度提高15%，持续10秒。此外，在小地图上显示周围的纳塔区域特产的位置。",
+      "descriptionRaw": "在纳塔存在燃素机制的区域时，与部分采集物交互能够使队伍中自己的角色移动速度提高15%，持续10秒。此外，在小地图上显示周围的<color=#FFD780FF>纳塔区域特产</color>的位置。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kachina_08",
+        "path": "icons/talents/UI_Talent_S_Kachina_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kachina_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1011,
+      "name": "七鹦之喙",
+      "description": "通过悬猎·游骋高狩，基尼奇进行空中摆荡落地后，移动速度提升30%，持续6秒。\n此外，迴猎贯鳞炮的暴击伤害提升100%。",
+      "descriptionRaw": "通过<color=#FFD780FF>悬猎·游骋高狩</color>，基尼奇进行空中摆荡落地后，移动速度提升30%，持续6秒。\\n此外，迴猎贯鳞炮的暴击伤害提升100%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kinich_01",
+        "path": "icons/constellations/UI_Talent_S_Kinich_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kinich_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1012,
+      "name": "星虎之掌",
+      "description": "基尼奇的元素战技命中敌人时，将使其草元素抗性降低30%，持续6秒。\n此外，基尼奇在进入夜魂加持状态下的首次迴猎贯鳞炮的影响范围提升，造成的伤害提升100%。",
+      "descriptionRaw": "基尼奇的元素战技命中敌人时，将使其<color=#99FF88FF>草元素抗性</color>降低30%，持续6秒。\\n此外，基尼奇在进入夜魂加持状态下的首次迴猎贯鳞炮的影响范围提升，造成的伤害提升100%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kinich_02",
+        "path": "icons/constellations/UI_Talent_S_Kinich_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kinich_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1013,
+      "name": "原鳄之爪",
+      "description": "悬猎·游骋高狩的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>悬猎·游骋高狩</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Kinich_01",
+        "path": "icons/constellations/UI_Talent_U_Kinich_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Kinich_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1014,
+      "name": "蜂鸟之羽",
+      "description": "处于夜魂加持状态下时，基尼奇进行环绕射击或施放迴猎贯鳞炮后，将为他恢复5点元素能量。每2.8秒至多通过这种方式恢复一次元素能量。\n此外，向伟大圣龙致意造成的伤害提升70%。",
+      "descriptionRaw": "处于夜魂加持状态下时，基尼奇进行环绕射击或施放迴猎贯鳞炮后，将为他恢复5点元素能量。每2.8秒至多通过这种方式恢复一次元素能量。\\n此外，<color=#FFD780FF>向伟大圣龙致意</color>造成的伤害提升70%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kinich_03",
+        "path": "icons/constellations/UI_Talent_S_Kinich_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kinich_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1015,
+      "name": "吼猴之尾",
+      "description": "向伟大圣龙致意的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>向伟大圣龙致意</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Kinich_02",
+        "path": "icons/constellations/UI_Talent_U_Kinich_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Kinich_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1016,
+      "name": "瑞兽之形",
+      "description": "迴猎贯鳞炮在命中敌人后，将在敌人间弹跳一次，造成基尼奇的攻击力700%的草元素伤害。\n如果本次迴猎贯鳞炮触发了突破天赋「焰灵的契约」或命之座「星虎之掌」对迴猎贯鳞炮的增强效果，它所引发的弹跳攻击也会获得上述效果的增强。",
+      "descriptionRaw": "迴猎贯鳞炮在命中敌人后，将在敌人间弹跳一次，造成基尼奇的攻击力700%的<color=#99FF88FF>草元素伤害</color>。\\n如果本次迴猎贯鳞炮触发了突破天赋「焰灵的契约」或命之座「星虎之掌」对迴猎贯鳞炮的增强效果，它所引发的弹跳攻击也会获得上述效果的增强。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kinich_04",
+        "path": "icons/constellations/UI_Talent_S_Kinich_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kinich_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

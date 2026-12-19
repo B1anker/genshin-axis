@@ -1,0 +1,4231 @@
+{
+  "id": "klee",
+  "yattaId": "10000029",
+  "catalogId": "klee",
+  "inCatalog": true,
+  "name": "可莉",
+  "originalName": "可莉",
+  "route": "Klee",
+  "title": "逃跑的太阳",
+  "detail": "西风骑士团禁闭室的常客，蒙德的爆破大师。人称「逃跑的太阳」。",
+  "rarity": 5,
+  "element": "pyro",
+  "elementName": "火",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "西风骑士团",
+  "constellationName": "四叶草座",
+  "bodyType": "LOLI",
+  "birthday": [
+    7,
+    27
+  ],
+  "release": 1601244000,
+  "cv": {
+    "EN": "帕娜姆·巴苏",
+    "CHS": "花玲",
+    "JP": "久野美咲",
+    "KR": "房莲知"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Klee",
+    "path": "icons/characters/UI_AvatarIcon_Klee.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Klee.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_FIRE_ADD_HURT",
+    "name": "火元素伤害加成"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 800.7888,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 24.206,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 47.864,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 686.604,
+            "displayValue": 686.6,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 41.04,
+            "displayValue": 41.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 20.75294,
+            "displayValue": 20.75,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100025,
+            "name": "慕风蘑菇",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100025"
+          },
+          {
+            "id": 104111,
+            "name": "燃愿玛瑙碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104111"
+          },
+          {
+            "id": 112008,
+            "name": "导能绘卷",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112008"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1174.4542,
+            "displayValue": 1174.45,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 70.2,
+            "displayValue": 70.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 35.49845,
+            "displayValue": 35.5,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_FIRE_ADD_HURT",
+            "name": "火元素伤害加成",
+            "value": 0.072,
+            "displayValue": 7.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100025,
+            "name": "慕风蘑菇",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100025"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112008,
+            "name": "导能绘卷",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112008"
+          },
+          {
+            "id": 113011,
+            "name": "常燃火种",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113011"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1824.9211,
+            "displayValue": 1824.92,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 109.08,
+            "displayValue": 109.08,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 55.15913,
+            "displayValue": 55.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_FIRE_ADD_HURT",
+            "name": "火元素伤害加成",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100025,
+            "name": "慕风蘑菇",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100025"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112009,
+            "name": "封魔绘卷",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112009"
+          },
+          {
+            "id": 113011,
+            "name": "常燃火种",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113011"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2312.7712,
+            "displayValue": 2312.77,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 138.24,
+            "displayValue": 138.24,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 69.90464,
+            "displayValue": 69.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_FIRE_ADD_HURT",
+            "name": "火元素伤害加成",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100025,
+            "name": "慕风蘑菇",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100025"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112009,
+            "name": "封魔绘卷",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112009"
+          },
+          {
+            "id": 113011,
+            "name": "常燃火种",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113011"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2800.6216,
+            "displayValue": 2800.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 167.4,
+            "displayValue": 167.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 84.65015,
+            "displayValue": 84.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_FIRE_ADD_HURT",
+            "name": "火元素伤害加成",
+            "value": 0.216,
+            "displayValue": 21.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100025,
+            "name": "慕风蘑菇",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100025"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112010,
+            "name": "禁咒绘卷",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112010"
+          },
+          {
+            "id": 113011,
+            "name": "常燃火种",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113011"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3288.4717,
+            "displayValue": 3288.47,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 196.56,
+            "displayValue": 196.56,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 99.39566,
+            "displayValue": 99.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_FIRE_ADD_HURT",
+            "name": "火元素伤害加成",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100025,
+            "name": "慕风蘑菇",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100025"
+          },
+          {
+            "id": 104114,
+            "name": "燃愿玛瑙",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104114"
+          },
+          {
+            "id": 112010,
+            "name": "禁咒绘卷",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112010"
+          },
+          {
+            "id": 113011,
+            "name": "常燃火种",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113011"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 800.79,
+      "atk": 24.21,
+      "def": 47.86
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2077.25,
+      "atk": 62.79,
+      "def": 124.16
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2763.85,
+      "atk": 83.54,
+      "def": 165.2
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4135.6,
+      "atk": 125.01,
+      "def": 247.19
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4623.45,
+      "atk": 139.75,
+      "def": 276.35,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5319.34,
+      "atk": 160.79,
+      "def": 317.94,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5969.8,
+      "atk": 180.45,
+      "def": 356.82,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6672.9,
+      "atk": 201.7,
+      "def": 398.85,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7160.75,
+      "atk": 216.45,
+      "def": 428.01,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7870.25,
+      "atk": 237.89,
+      "def": 470.42,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8358.1,
+      "atk": 252.64,
+      "def": 499.58,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9075.6,
+      "atk": 274.33,
+      "def": 542.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9563.45,
+      "atk": 289.07,
+      "def": 571.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10286.57,
+      "atk": 310.93,
+      "def": 614.84,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 10651.72,
+      "atk": 345.91,
+      "def": 636.67,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11017.69,
+      "atk": 380.89,
+      "def": 658.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10291,
+      "kind": "normal",
+      "name": "砰砰",
+      "description": "普通攻击\n投掷在碰撞后会爆炸的好东西！进行至多三段的炸弹攻击，造成火元素范围伤害。\n\n重击\n消耗一定体力，短暂咏唱后，轰击敌人，造成火元素范围伤害。\n\n下落攻击\n凝聚烈焰的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成火元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n投掷在碰撞后会爆炸的好东西！进行至多三段的炸弹攻击，造成<color=#FF9999FF>火元素范围伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，短暂咏唱后，轰击敌人，造成<color=#FF9999FF>火元素范围伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n凝聚烈焰的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#FF9999FF>火元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "62.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "89.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "157%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.7216,
+            0.624,
+            0.8992,
+            1.5736,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "77.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "67.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "96.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "169%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.77572,
+            0.6708,
+            0.96664,
+            1.69162,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "83.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "103%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "181%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.82984,
+            0.7176,
+            1.03408,
+            1.80964,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "90.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "112%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "197%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.902,
+            0.78,
+            1.124,
+            1.967,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "95.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "119%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "209%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.95612,
+            0.8268,
+            1.19144,
+            2.08502,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "101%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "87.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "126%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "220%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.01024,
+            0.8736,
+            1.25888,
+            2.20304,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "108%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "93.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "135%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "236%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.0824,
+            0.936,
+            1.3488,
+            2.3604,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "115%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "99.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "144%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "252%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.15456,
+            0.9984,
+            1.43872,
+            2.51776,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "123%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "106%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "153%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "268%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.22672,
+            1.0608,
+            1.52864,
+            2.67512,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "130%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "112%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "162%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "283%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.29888,
+            1.1232,
+            1.61856,
+            2.83248,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "137%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "119%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "171%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "300%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.373926,
+            1.188096,
+            1.712077,
+            2.996134,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "147%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "127%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "183%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "321%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.472064,
+            1.27296,
+            1.834368,
+            3.210144,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "157%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "136%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "196%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "342%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.570202,
+            1.357824,
+            1.956659,
+            3.424154,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "167%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "144%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "208%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "364%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.668339,
+            1.442688,
+            2.07895,
+            3.638163,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "177%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "153%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "220%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "385%",
+              "template": "重击伤害|{param4:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.766477,
+            1.527552,
+            2.201242,
+            3.852173,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10292,
+      "kind": "skill",
+      "name": "蹦蹦炸弹",
+      "description": "投出带来无限快乐的蹦蹦炸弹！\n蹦蹦炸弹会连续弹跳三次，每次弹跳都会引发爆炸，造成火元素范围伤害。\n\n第三次弹跳后，将分裂成许多诡雷。\n诡雷会在接触到敌人或一段时间后爆炸，造成火元素范围伤害。\n\n初始拥有2次可使用次数。\n\n蹦蹦是可莉的「好朋友」…可莉总是忍不住向人介绍他们。",
+      "descriptionRaw": "投出带来无限快乐的蹦蹦炸弹！\\n蹦蹦炸弹会连续弹跳三次，每次弹跳都会引发爆炸，造成<color=#FF9999FF>火元素范围伤害</color>。\\n\\n第三次弹跳后，将分裂成许多诡雷。\\n诡雷会在接触到敌人或一段时间后爆炸，造成<color=#FF9999FF>火元素范围伤害</color>。\\n\\n初始拥有2次可使用次数。\\n\\n<i>蹦蹦是可莉的「好朋友」…可莉总是忍不住向人介绍他们。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Klee_01",
+        "path": "icons/skills/Skill_S_Klee_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Klee_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "95.2%",
+              "template": "蹦蹦炸弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "32.8%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.952,
+            0.952,
+            0.952,
+            0.328,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "102%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "35.3%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.0234,
+            1.0234,
+            1.0234,
+            0.3526,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "109%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "37.7%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.0948,
+            1.0948,
+            1.0948,
+            0.3772,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "119%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "41.0%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.19,
+            1.19,
+            1.19,
+            0.41,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "126%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "43.5%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.2614,
+            1.2614,
+            1.2614,
+            0.4346,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "133%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "45.9%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.3328,
+            1.3328,
+            1.3328,
+            0.4592,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "143%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "49.2%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.428,
+            1.428,
+            1.428,
+            0.492,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "152%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "52.5%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.5232,
+            1.5232,
+            1.5232,
+            0.5248,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "162%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "55.8%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.6184,
+            1.6184,
+            1.6184,
+            0.5576,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "171%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "59.0%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.7136,
+            1.7136,
+            1.7136,
+            0.5904,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "181%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "62.3%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.8088,
+            1.8088,
+            1.8088,
+            0.6232,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "190%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "65.6%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.904,
+            1.904,
+            1.904,
+            0.656,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "202%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "69.7%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.023,
+            2.023,
+            2.023,
+            0.697,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "214%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "73.8%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.142,
+            2.142,
+            2.142,
+            0.738,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "蹦蹦炸弹伤害",
+              "value": "226%",
+              "template": "蹦蹦炸弹伤害|{param1:P}"
+            },
+            {
+              "label": "诡雷伤害",
+              "value": "77.9%",
+              "template": "诡雷伤害|{param4:F1P}"
+            },
+            {
+              "label": "诡雷持续时间",
+              "value": "15.0秒",
+              "template": "诡雷持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.261,
+            2.261,
+            2.261,
+            0.779,
+            15,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10295,
+      "kind": "burst",
+      "name": "轰轰火花",
+      "description": "可莉火力全开！在技能持续时间内，不停召唤轰轰火花攻击附近的敌人，造成火元素范围伤害。\n\n骑士团的人相信，可莉从来不被自己的炸弹所伤，一定有幸运星眷顾着她吧…",
+      "descriptionRaw": "可莉火力全开！在技能持续时间内，不停召唤轰轰火花攻击附近的敌人，造成<color=#FF9999FF>火元素范围伤害</color>。\\n\\n<i>骑士团的人相信，可莉从来不被自己的炸弹所伤，一定有幸运星眷顾着她吧…</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Klee_01",
+        "path": "icons/skills/Skill_E_Klee_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Klee_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "42.6%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.4264,
+            15,
+            60,
+            0.51168,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "45.8%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.45838,
+            15,
+            60,
+            0.550056,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "49.0%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.49036,
+            15,
+            60,
+            0.588432,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "53.3%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.533,
+            15,
+            60,
+            0.6396,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "56.5%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.56498,
+            15,
+            60,
+            0.677976,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "59.7%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.59696,
+            15,
+            60,
+            0.716352,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "64.0%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.6396,
+            15,
+            60,
+            0.76752,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "68.2%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.68224,
+            15,
+            60,
+            0.818688,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "72.5%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.72488,
+            15,
+            60,
+            0.869856,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113007,
+              "name": "北风之环",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113007"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "76.8%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.76752,
+            15,
+            60,
+            0.921024,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "81.0%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.81016,
+            15,
+            60,
+            0.972192,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "85.3%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.8528,
+            15,
+            60,
+            1.02336,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "90.6%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.9061,
+            15,
+            60,
+            1.08732,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "95.9%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.9594,
+            15,
+            60,
+            1.15128,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰轰火花伤害",
+              "value": "101.3%",
+              "template": "轰轰火花伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            1.0127,
+            15,
+            60,
+            1.21524,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 2921,
+      "name": "砰砰礼物",
+      "description": "蹦蹦炸弹与普通攻击造成伤害时，有50%的几率赋予可莉一朵爆裂火花。\n施放重击时将消耗爆裂火花，使本次重击不消耗体力，造成的伤害提升50%。",
+      "descriptionRaw": "<color=#FFD780FF>蹦蹦炸弹</color>与普通攻击造成伤害时，有50%的几率赋予可莉一朵爆裂火花。\\n施放重击时将消耗爆裂火花，使本次重击不消耗体力，造成的伤害提升50%。",
+      "descriptionBuff": "元素战技蹦蹦炸弹与普通攻击造成伤害时，有50%的几率赋予可莉一朵爆裂火花；施放元素战技蹦蹦炸弹与元素爆发轰轰火花时，也会赋予可莉一朵爆裂火花。可莉至多持有三朵爆裂火花。\n可莉持有爆裂火花并进行重击时，将消耗一朵爆裂火花，转而施放特殊的、不消耗体力的重击「嘭嘭轰击」，并使其造成的伤害提升50%。\n\n魔导·秘仪\n元素爆发轰轰火花的技能持续时间内，可莉的普通攻击连击段数不会重置；可莉持有爆裂火花并进行普通攻击时，第三段攻击将会消耗一朵爆裂火花，对敌人追加一次等同于「嘭嘭轰击」的攻击。",
+      "icon": {
+        "name": "UI_Talent_S_Klee_05",
+        "path": "icons/talents/UI_Talent_S_Klee_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Klee_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 2922,
+      "name": "火花无限",
+      "description": "可莉的重击造成暴击后，为队伍中所有角色恢复2点元素能量。",
+      "descriptionRaw": "可莉的重击造成暴击后，为队伍中所有角色恢复2点元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Klee_06",
+        "path": "icons/talents/UI_Talent_S_Klee_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Klee_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 2923,
+      "name": "全是宝藏",
+      "description": "在小地图上显示周围的蒙德区域特产的位置。",
+      "descriptionRaw": "在小地图上显示周围的<color=#FFD780FF>蒙德区域特产</color>的位置。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Collect_Local_Mengde",
+        "path": "icons/talents/UI_Talent_Collect_Local_Mengde.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Collect_Local_Mengde.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 2951,
+      "name": "魔女的前夜礼·火花魔法",
+      "description": "完成魔女的课业·火花叶之题后，可莉将成为魔导角色。队伍中编入至少2名魔导角色时，将获得魔导·秘仪效果，使魔导角色获得强化。\n\n魔导·秘仪\n可莉的普通攻击、元素战技或元素爆发造成伤害时，会获得一枚「轰轰勋章」，持续20秒，每种类别的攻击至多通过这种方式使可莉获得一枚「轰轰勋章」，通过不同类别的攻击获得的「轰轰勋章」独立存在。当可莉拥有1/2/3枚「轰轰勋章」时，特殊重击「嘭嘭轰击」将会造成原本115%/130%/150%的伤害。",
+      "descriptionRaw": "完成<color=#FFD780FF>魔女的课业·火花叶之题</color>后，可莉将成为<color=#FFD780FF>魔导</color>角色。队伍中编入至少2名魔导角色时，将获得<color=#FFD780FF>魔导·秘仪</color>效果，使魔导角色获得强化。\\n\\n<color=#FFD780FF>魔导·秘仪</color>\\n可莉的普通攻击、元素战技或元素爆发造成伤害时，会获得一枚「轰轰勋章」，持续20秒，每种类别的攻击至多通过这种方式使可莉获得一枚「轰轰勋章」，通过不同类别的攻击获得的「轰轰勋章」独立存在。当可莉拥有1/2/3枚「轰轰勋章」时，特殊重击「嘭嘭轰击」将会造成原本115%/130%/150%的伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Klee_07",
+        "path": "icons/talents/UI_Talent_S_Klee_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Klee_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 291,
+      "name": "连环轰隆",
+      "description": "攻击与施放技能时，有几率召唤火花轰击敌人，造成相当于轰轰火花攻击伤害120%的伤害。",
+      "descriptionRaw": "攻击与施放技能时，有几率召唤火花轰击敌人，造成相当于<color=#FFD780FF>轰轰火花</color>攻击伤害120%的伤害。",
+      "descriptionBuff": "攻击与施放技能时，有几率召唤火花轰击敌人，造成相当于轰轰火花攻击伤害120%的伤害。\n触发上述效果后的12秒内，可莉的攻击力提升60%。",
+      "icon": {
+        "name": "UI_Talent_S_Klee_01",
+        "path": "icons/constellations/UI_Talent_S_Klee_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Klee_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 292,
+      "name": "破破弹片",
+      "description": "蹦蹦炸弹的诡雷会使敌人的防御力降低23%，持续10秒。",
+      "descriptionRaw": "<color=#FFD780FF>蹦蹦炸弹</color>的诡雷会使敌人的防御力降低23%，持续10秒。",
+      "descriptionBuff": "可莉的元素战技命中敌人时，会使敌人的防御力降低23%，持续10秒。",
+      "icon": {
+        "name": "UI_Talent_S_Klee_02",
+        "path": "icons/constellations/UI_Talent_S_Klee_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Klee_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 293,
+      "name": "可莉特调",
+      "description": "蹦蹦炸弹的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>蹦蹦炸弹</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Klee_01",
+        "path": "icons/constellations/UI_Talent_U_Klee_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Klee_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 294,
+      "name": "一触即发",
+      "description": "如果在轰轰火花持续期间内退场，会引发爆炸，造成555%攻击力的火元素范围伤害。",
+      "descriptionRaw": "如果在<color=#FFD780FF>轰轰火花</color>持续期间内退场，会引发爆炸，造成555%攻击力的<color=#FF9999FF>火元素范围伤害</color>。",
+      "descriptionBuff": "如果在轰轰火花持续期间内退场，或轰轰火花持续时间结束，会引发爆炸，造成555%攻击力的火元素范围伤害；触发上述效果时，如果可莉在场上，则造成的伤害提升100%。",
+      "icon": {
+        "name": "UI_Talent_S_Klee_03",
+        "path": "icons/constellations/UI_Talent_S_Klee_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Klee_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 295,
+      "name": "轰击之星",
+      "description": "轰轰火花的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>轰轰火花</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Klee_02",
+        "path": "icons/constellations/UI_Talent_U_Klee_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Klee_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 296,
+      "name": "火力全开",
+      "description": "在轰轰火花的状态下，可莉每3秒会为队伍中所有角色（不包括可莉自己）恢复3点元素能量；\n施放轰轰火花后的25秒内，队伍中所有角色获得10%火元素伤害加成。",
+      "descriptionRaw": "在<color=#FFD780FF>轰轰火花</color>的状态下，可莉每3秒会为队伍中所有角色（不包括可莉自己）恢复3点元素能量；\\n施放<color=#FFD780FF>轰轰火花</color>后的25秒内，队伍中所有角色获得10%<color=#FF9999FF>火元素伤害加成</color>。",
+      "descriptionBuff": "在轰轰火花的状态下，可莉每3秒会为队伍中所有角色（不包括可莉自己）恢复3点元素能量；\n施放轰轰火花后的25秒内，队伍中所有其他角色获得10%火元素伤害加成，可莉获得50%火元素伤害加成。\n\n魔导·秘仪\n触发消耗爆裂火花的效果时，有50%几率不会消耗爆裂火花。此外，在轰轰火花的状态下，可莉进行普通攻击时，第一段攻击和第二段攻击有40%几率消耗一朵爆裂火花，对敌人追加一次等同于「嘭嘭轰击」的攻击。",
+      "icon": {
+        "name": "UI_Talent_S_Klee_04",
+        "path": "icons/constellations/UI_Talent_S_Klee_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Klee_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

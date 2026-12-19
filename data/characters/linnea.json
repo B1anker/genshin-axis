@@ -1,0 +1,4169 @@
+{
+  "id": "linnea",
+  "yattaId": "10000130",
+  "catalogId": "linnea",
+  "inCatalog": true,
+  "name": "莉奈娅",
+  "originalName": "莉奈娅",
+  "route": "Linnea",
+  "title": "博闻异旅",
+  "detail": "冒险家协会挪德卡莱分会顾问，博物学家。",
+  "rarity": 5,
+  "element": "geo",
+  "elementName": "岩",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "NODKRAI",
+  "regionName": "挪德卡莱",
+  "native": "冒险家协会",
+  "constellationName": "启喻鸟座",
+  "bodyType": "GIRL",
+  "birthday": [
+    5,
+    23
+  ],
+  "release": 1775509200,
+  "cv": {
+    "EN": "萨凡娜·门泽尔",
+    "CHS": "周侗",
+    "JP": "白石晴香",
+    "KR": "金润睬"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Linnea",
+    "path": "icons/characters/UI_AvatarIcon_Linnea.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Linnea.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 770.28253,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 11.172,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 70.5994,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 660.44763,
+            "displayValue": 660.45,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 60.534,
+            "displayValue": 60.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 9.57828,
+            "displayValue": 9.58,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101272,
+            "name": "空羽蛾",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101272"
+          },
+          {
+            "id": 104171,
+            "name": "坚牢黄玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104171"
+          },
+          {
+            "id": 112125,
+            "name": "磨损的执凭",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112125"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1129.7131,
+            "displayValue": 1129.71,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 103.545,
+            "displayValue": 103.55,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 16.3839,
+            "displayValue": 16.38,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101272,
+            "name": "空羽蛾",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101272"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112125,
+            "name": "磨损的执凭",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112125"
+          },
+          {
+            "id": 113086,
+            "name": "堕天的落羽",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113086"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1755.4003,
+            "displayValue": 1755.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 160.893,
+            "displayValue": 160.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 25.45806,
+            "displayValue": 25.46,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101272,
+            "name": "空羽蛾",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101272"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112126,
+            "name": "精致的执凭",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112126"
+          },
+          {
+            "id": 113086,
+            "name": "堕天的落羽",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113086"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2224.6658,
+            "displayValue": 2224.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 203.904,
+            "displayValue": 203.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 32.26368,
+            "displayValue": 32.26,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101272,
+            "name": "空羽蛾",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101272"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112126,
+            "name": "精致的执凭",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112126"
+          },
+          {
+            "id": 113086,
+            "name": "堕天的落羽",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113086"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2693.9312,
+            "displayValue": 2693.93,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 246.915,
+            "displayValue": 246.91,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 39.0693,
+            "displayValue": 39.07,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101272,
+            "name": "空羽蛾",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101272"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112127,
+            "name": "霜镌的执凭",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112127"
+          },
+          {
+            "id": 113086,
+            "name": "堕天的落羽",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113086"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3163.1965,
+            "displayValue": 3163.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 289.926,
+            "displayValue": 289.93,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 45.87492,
+            "displayValue": 45.87,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101272,
+            "name": "空羽蛾",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101272"
+          },
+          {
+            "id": 104174,
+            "name": "坚牢黄玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104174"
+          },
+          {
+            "id": 112127,
+            "name": "霜镌的执凭",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112127"
+          },
+          {
+            "id": 113086,
+            "name": "堕天的落羽",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113086"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 770.28,
+      "atk": 11.17,
+      "def": 70.6
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 1998.11,
+      "atk": 28.98,
+      "def": 183.13
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2658.56,
+      "atk": 38.56,
+      "def": 243.67
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 3978.05,
+      "atk": 57.7,
+      "def": 364.61
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4447.32,
+      "atk": 64.5,
+      "def": 407.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5116.7,
+      "atk": 74.21,
+      "def": 468.97,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5742.38,
+      "atk": 83.28,
+      "def": 526.32,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6418.69,
+      "atk": 93.09,
+      "def": 588.3,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 6887.96,
+      "atk": 99.9,
+      "def": 631.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7570.43,
+      "atk": 109.8,
+      "def": 693.86,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8039.69,
+      "atk": 116.6,
+      "def": 736.87,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8729.87,
+      "atk": 126.61,
+      "def": 800.13,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9199.13,
+      "atk": 133.42,
+      "def": 843.14,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 9894.7,
+      "atk": 143.51,
+      "def": 906.89,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 10245.94,
+      "atk": 159.65,
+      "def": 939.09,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 10597.96,
+      "atk": 175.79,
+      "def": 971.35,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11301,
+      "kind": "normal",
+      "name": "捕获方案",
+      "description": "普通攻击\n进行至多三段的连续弓箭射击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，岩晶会在箭矢上持续积聚。聚满了晶岩的箭矢会造成岩元素伤害。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的连续弓箭射击。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，岩晶会在箭矢上持续积聚。聚满了晶岩的箭矢会造成<color=#FFE699FF>岩元素伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "59.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "81.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "124%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.589969,
+            0.511519,
+            0.816312,
+            0.4386,
+            1.24,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104362,
+              "name": "「浪迹」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104362"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "63.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "88.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "133%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.637989,
+            0.553155,
+            0.882756,
+            0.4743,
+            1.333,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "94.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "143%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.68601,
+            0.59479,
+            0.9492,
+            0.51,
+            1.426,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "75.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "104.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "155%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.754611,
+            0.654269,
+            1.04412,
+            0.561,
+            1.55,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "80.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "111.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "164%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.802632,
+            0.695904,
+            1.110564,
+            0.5967,
+            1.643,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "74.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "118.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "174%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.857513,
+            0.743488,
+            1.1865,
+            0.6375,
+            1.736,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "93.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "80.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "129.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "186%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.932974,
+            0.808914,
+            1.290912,
+            0.6936,
+            1.86,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "100.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "87.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "139.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "198%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.008435,
+            0.874341,
+            1.395324,
+            0.7497,
+            1.984,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "108.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "150.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "211%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.083896,
+            0.939768,
+            1.499736,
+            0.8058,
+            2.108,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "116.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "161.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "223%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.166217,
+            1.011143,
+            1.61364,
+            0.867,
+            2.232,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "124.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "108.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "172.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "92.8%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "236%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.248538,
+            1.082518,
+            1.727544,
+            0.9282,
+            2.356,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "133.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "115.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "184.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "98.9%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "248%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.330859,
+            1.153893,
+            1.841448,
+            0.9894,
+            2.48,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "141.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "122.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "195.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "105.1%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "264%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.413181,
+            1.225267,
+            1.955352,
+            1.0506,
+            2.635,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "149.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "129.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "206.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "111.2%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "279%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.495502,
+            1.296642,
+            2.069256,
+            1.1118,
+            2.79,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "157.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "136.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "218.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "117.3%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "294%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.577823,
+            1.368017,
+            2.18316,
+            1.173,
+            2.945,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11302,
+      "kind": "skill",
+      "name": "对策·露米呀吼吼！",
+      "description": "和露米一起冒险！依据不同的点按方式，露米将会以不同的形态出击。\n\n点按\n露米将会以超厉害形态出击，不断攻击附近的敌人，造成岩元素范围伤害；若附近存在月笼，露米还会对附近的敌人造成视为月结晶反应伤害的岩元素范围伤害。\n\n连续点按\n该拿出超厉害的真本事啦！使用元素战技后，连续点按元素战技或普通攻击，莉奈娅将会向露米投喂亮晶晶的宝石，吃得饱饱的露米会以究极厉害形态出击，对附近的敌人造成一次格外强力的、视为月结晶反应伤害的岩元素范围伤害，并切换至普通厉害形态。\n此外，连续点按元素战技时，提高莉奈娅的抗打断能力。\n\n「就交给你了，露米！」",
+      "descriptionRaw": "和露米一起冒险！依据不同的点按方式，露米将会以不同的形态出击。\\n\\n<color=#FFD780FF>点按</color>\\n露米将会以<color=#FFD780FF>{LINK#N11300001}超厉害形态{/LINK}</color>出击，不断攻击附近的敌人，造成<color=#FFE699FF>岩元素范围伤害</color>；若附近存在月笼，露米还会对附近的敌人造成视为月结晶反应伤害的<color=#FFE699FF>岩元素范围伤害</color>。\\n\\n<color=#FFD780FF>连续点按</color>\\n该拿出超厉害的真本事啦！使用元素战技后，连续点按元素战技或普通攻击，莉奈娅将会向露米投喂亮晶晶的宝石，吃得饱饱的露米会以<color=#FFD780FF>{LINK#N11300001}究极厉害形态{/LINK}</color>出击，对附近的敌人造成一次格外强力的、视为月结晶反应伤害的<color=#FFE699FF>岩元素范围伤害</color>，并切换至<color=#FFD780FF>{LINK#N11300001}普通厉害形态{/LINK}</color>。\\n此外，连续点按元素战技时，提高莉奈娅的抗打断能力。\\n\\n<i>「就交给你了，露米！」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Linnea_01",
+        "path": "icons/skills/Skill_S_Linnea_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Linnea_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "96.0%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "100.0%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "400.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.96,
+            1,
+            4,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104362,
+              "name": "「浪迹」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104362"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "103.2%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "107.5%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "430.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.032,
+            1.075,
+            4.3,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "110.4%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "115.0%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "460.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.104,
+            1.15,
+            4.6,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "120.0%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "125.0%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "500.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.2,
+            1.25,
+            5,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "127.2%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "132.5%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "530.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.272,
+            1.325,
+            5.3,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "134.4%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "140.0%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "560.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.344,
+            1.4,
+            5.6,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "144.0%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "150.0%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "600.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.44,
+            1.5,
+            6,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "153.6%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "160.0%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "640.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.536,
+            1.6,
+            6.4,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "163.2%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "170.0%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "680.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.632,
+            1.7,
+            6.8,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "172.8%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "180.0%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "720.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.728,
+            1.8,
+            7.2,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "182.4%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "190.0%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "760.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.824,
+            1.9,
+            7.6,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "192.0%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "200.0%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "800.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.92,
+            2,
+            8,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "204.0%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "212.5%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "850.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.04,
+            2.125,
+            8.5,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "216.0%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "225.0%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "900.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.16,
+            2.25,
+            9,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "露米捶捶乱打伤害",
+              "value": "228.0%防御力*2",
+              "template": "露米捶捶乱打伤害|{param1:F1P}防御力*2"
+            },
+            {
+              "label": "露米加力重锤伤害",
+              "value": "237.5%防御力",
+              "template": "露米加力重锤伤害|{param2:F1P}防御力"
+            },
+            {
+              "label": "露米百万吨重锤伤害",
+              "value": "950.0%防御力",
+              "template": "露米百万吨重锤伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "露米持续时间",
+              "value": "25.0秒",
+              "template": "露米持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.28,
+            2.375,
+            9.5,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11305,
+      "kind": "burst",
+      "name": "备忘·绝境生存指南",
+      "description": "就算是大师级的冒险家，也需要适度的休息！莉奈娅呼唤露米以超厉害形态出击，为附近的队伍中所有角色恢复生命值，并在接下来的一段时间内，持续为附近的当前场上角色恢复生命值，回复量受益于莉奈娅的防御力。\n若施放元素爆发时，露米已经出击，则改为重置露米的持续时间，并不会改变露米的出击形态。\n\n「对于专业的冒险家来说，比起前所未有的发现，在绝境中全身而退才是最高法则！」",
+      "descriptionRaw": "就算是大师级的冒险家，也需要适度的休息！莉奈娅呼唤露米以<color=#FFD780FF>{LINK#N11300001}超厉害形态{/LINK}</color>出击，为附近的队伍中所有角色恢复生命值，并在接下来的一段时间内，持续为附近的当前场上角色恢复生命值，回复量受益于莉奈娅的防御力。\\n若施放元素爆发时，露米已经出击，则改为重置露米的持续时间，并不会改变露米的出击形态。\\n\\n<i>「对于专业的冒险家来说，比起前所未有的发现，在绝境中全身而退才是最高法则！」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Linnea_01",
+        "path": "icons/skills/Skill_E_Linnea_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Linnea_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "160.0%防御力+770",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "32.0%防御力+154",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            770.3755,
+            1.6,
+            154.0751,
+            0.32,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104362,
+              "name": "「浪迹」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104362"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "172.0%防御力+847",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "34.4%防御力+169",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            847.42377,
+            1.72,
+            169.48476,
+            0.344,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "184.0%防御力+931",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "36.8%防御力+186",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            930.8927,
+            1.84,
+            186.17854,
+            0.368,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "200.0%防御力+1021",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "40.0%防御力+204",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1020.78235,
+            2,
+            204.15646,
+            0.4,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "212.0%防御力+1117",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "42.4%防御力+223",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1117.0927,
+            2.12,
+            223.41853,
+            0.424,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "224.0%防御力+1220",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "44.8%防御力+244",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1219.8236,
+            2.24,
+            243.96474,
+            0.448,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "240.0%防御力+1329",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "48.0%防御力+266",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1328.9753,
+            2.4,
+            265.79507,
+            0.48,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "256.0%防御力+1445",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "51.2%防御力+289",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1444.5477,
+            2.56,
+            288.90955,
+            0.512,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "272.0%防御力+1567",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "54.4%防御力+313",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1566.5408,
+            2.72,
+            313.30817,
+            0.544,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "288.0%防御力+1695",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "57.6%防御力+339",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1694.9546,
+            2.88,
+            338.9909,
+            0.576,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "304.0%防御力+1830",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "60.8%防御力+366",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1829.7891,
+            3.04,
+            365.9578,
+            0.608,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "320.0%防御力+1971",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "64.0%防御力+394",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1971.0442,
+            3.2,
+            394.20883,
+            0.64,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "340.0%防御力+2119",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "68.0%防御力+424",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2118.72,
+            3.4,
+            423.744,
+            0.68,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "360.0%防御力+2273",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "72.0%防御力+455",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2272.8164,
+            3.6,
+            454.5633,
+            0.72,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "首次治疗量",
+              "value": "380.0%防御力+2433",
+              "template": "首次治疗量|{param2:F1P}防御力+{param1:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "76.0%防御力+487",
+              "template": "持续治疗量|{param4:F1P}防御力+{param3:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2433.3337,
+            3.8,
+            486.66675,
+            0.76,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 13021,
+      "name": "野外观察手记",
+      "description": "露米在场上时，露米附近敌人的岩元素抗性会降低15%。\n\n月兆·满辉：莉奈娅的元素战技对策·露米呀吼吼！和元素爆发备忘·绝境生存指南获得强化，呼唤露米上场后，露米附近敌人的岩元素抗性还会进一步降低15%。",
+      "descriptionRaw": "露米在场上时，露米附近敌人的<color=#FFE699FF>岩元素抗性</color>会降低15%。\\n\\n<color=#FFD780FF>月兆·满辉</color>：莉奈娅的元素战技<color=#FFD780FF>{LINK#S11302}对策·露米呀吼吼！{/LINK}</color>和元素爆发<color=#FFD780FF>{LINK#S11305}备忘·绝境生存指南{/LINK}</color>获得强化，呼唤露米上场后，露米附近敌人的<color=#FFE699FF>岩元素抗性</color>还会进一步降低15%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Linnea_05",
+        "path": "icons/talents/UI_Talent_S_Linnea_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Linnea_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 13022,
+      "name": "万类博物图鉴",
+      "description": "依据队伍中自己的当前场上角色，莉奈娅会提升队伍中特定角色的元素精通，提升值基于莉奈娅防御力的5%。若队伍中自己的当前场上角色：\n·为月兆角色：提升该角色的元素精通；\n·不为月兆角色：提升莉奈娅自己的元素精通。",
+      "descriptionRaw": "依据队伍中自己的当前场上角色，莉奈娅会提升队伍中特定角色的元素精通，提升值基于莉奈娅防御力的5%。若队伍中自己的当前场上角色：\\n·为月兆角色：提升该角色的元素精通；\\n·不为月兆角色：提升莉奈娅自己的元素精通。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Linnea_06",
+        "path": "icons/talents/UI_Talent_S_Linnea_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Linnea_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 13023,
+      "name": "月兆祝赐·栖地考察",
+      "description": "队伍中的角色触发水元素结晶反应时，将转为触发月结晶反应，且基于莉奈娅的防御力，提升队伍中角色造成的月结晶反应的基础伤害：每100点防御力都将提升0.7%月结晶反应的基础伤害，至多通过这种方式提升14%伤害。\n\n此外，莉奈娅在队伍中时，队伍的月兆将会上升一级。",
+      "descriptionRaw": "队伍中的角色触发水元素结晶反应时，将转为触发月结晶反应，且基于莉奈娅的防御力，提升队伍中角色造成的月结晶反应的基础伤害：每100点防御力都将提升0.7%月结晶反应的基础伤害，至多通过这种方式提升14%伤害。\\n\\n此外，莉奈娅在队伍中时，队伍的<color=#FFD780FF>月兆</color>将会上升一级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Linnea_07",
+        "path": "icons/talents/UI_Talent_S_Linnea_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Linnea_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 13025,
+      "name": "大师级的冒险者",
+      "description": "不处于战斗状态下时，莉奈娅进行瞄准射击所需的蓄力时间大幅减少，并会转为射出特制的超便利快捷矢，依据命中的目标，产生不同的效果。若命中的目标为：\n·特定动物：超便利快捷矢会转化为特殊的「网」，可以拘出小动物的神形，并以其为媒介，再次化出小动物的形体；每周可使用的「网」数量有限。\n·锻造用矿石的矿脉：莉奈娅会派出露米，快速破坏被超便利快捷矢标记的矿体，并收集掉落的矿石。若露米不在场上，则会短暂呼唤出露米，帮助莉奈娅获取矿石。\n\n超便利快捷矢对敌人造成的伤害降低为原本的20%。此外，短时间内发射一定数量的超便利快捷矢后，莉奈娅需要进行短暂的休息，才能继续发射。",
+      "descriptionRaw": "不处于战斗状态下时，莉奈娅进行<color=#FFD780FF>瞄准射击</color>所需的蓄力时间大幅减少，并会转为射出特制的<color=#FFD780FF>超便利快捷矢</color>，依据命中的目标，产生不同的效果。若命中的目标为：\\n·特定动物：<color=#FFD780FF>超便利快捷矢</color>会转化为特殊的「网」，可以拘出小动物的神形，并以其为媒介，再次化出小动物的形体；每周可使用的「网」数量有限。\\n·锻造用矿石的矿脉：莉奈娅会派出露米，快速破坏被<color=#FFD780FF>超便利快捷矢</color>标记的矿体，并收集掉落的矿石。若露米不在场上，则会短暂呼唤出露米，帮助莉奈娅获取矿石。\\n\\n<color=#FFD780FF>超便利快捷矢</color>对敌人造成的伤害降低为原本的20%。此外，短时间内发射一定数量的<color=#FFD780FF>超便利快捷矢</color>后，莉奈娅需要进行短暂的休息，才能继续发射。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Linnea_08",
+        "path": "icons/talents/UI_Talent_S_Linnea_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Linnea_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1301,
+      "name": "未完成的分类",
+      "description": "施放元素战技对策·露米呀吼吼！时，或触发月笼谐奏时，莉奈娅将获得6层「历览编录」效果，该效果持续10秒，至多叠加18层。队伍中附近的角色造成月结晶反应伤害时，将消耗一层「历览编录」，提升造成的伤害，提升值相当于莉奈娅防御力的75%。\n此外，露米在究极厉害形态下使用百万吨重锤时，莉奈娅可以消耗至多5层「历览编录」，每层都会使造成的伤害提升，提升值相当于莉奈娅防御力的150%。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>{LINK#S11302}对策·露米呀吼吼！{/LINK}</color>时，或触发月笼谐奏时，莉奈娅将获得6层<color=#FFD780FF>「历览编录」</color>效果，该效果持续10秒，至多叠加18层。队伍中附近的角色造成月结晶反应伤害时，将消耗一层「历览编录」，提升造成的伤害，提升值相当于莉奈娅防御力的75%。\\n此外，露米在<color=#FFD780FF>{LINK#N11300001}究极厉害形态{/LINK}</color>下使用<color=#FFD780FF>百万吨重锤</color>时，莉奈娅可以消耗至多5层「历览编录」，每层都会使造成的伤害提升，提升值相当于莉奈娅防御力的150%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Linnea_01",
+        "path": "icons/constellations/UI_Talent_S_Linnea_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Linnea_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1302,
+      "name": "喜或悲的谕告",
+      "description": "触发月笼谐奏后的8秒内，队伍中所有元素类型为水元素与岩元素的角色的暴击伤害提升40%，且露米在究极厉害形态下使用百万吨重锤的暴击伤害额外提升150%。\n\n月兆·满辉：露米在超厉害形态下使用加力重锤时，或在究极厉害形态下使用百万吨重锤时，会触发一次月笼谐奏，且本次月笼谐奏视为队伍中所有元素类型为水元素与岩元素的角色均在反应中施加了元素。",
+      "descriptionRaw": "触发月笼谐奏后的8秒内，队伍中所有元素类型为<color=#80C0FFFF>水元素</color>与<color=#FFE699FF>岩元素</color>的角色的暴击伤害提升40%，且露米在<color=#FFD780FF>{LINK#N11300001}究极厉害形态{/LINK}</color>下使用<color=#FFD780FF>百万吨重锤</color>的暴击伤害额外提升150%。\\n\\n<color=#FFD780FF>月兆·满辉</color>：露米在<color=#FFD780FF>{LINK#N11300001}超厉害形态{/LINK}</color>下使用<color=#FFD780FF>加力重锤</color>时，或在究极厉害形态下使用<color=#FFD780FF>百万吨重锤</color>时，会触发一次月笼谐奏，且本次月笼谐奏视为队伍中所有元素类型为<color=#80C0FFFF>水元素</color>与<color=#FFE699FF>岩元素</color>的角色均在反应中施加了元素。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Linnea_02",
+        "path": "icons/constellations/UI_Talent_S_Linnea_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Linnea_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1303,
+      "name": "热闹的记录页",
+      "description": "元素战技对策·露米呀吼吼！的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11302}对策·露米呀吼吼！{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Linnea_01",
+        "path": "icons/constellations/UI_Talent_U_Linnea_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Linnea_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1304,
+      "name": "专家的直感觉",
+      "description": "触发月笼谐奏后的5秒内，莉奈娅与队伍中自己的当前场上角色的防御力分别提升25%。莉奈娅在场上时，上述防御力提升效果可叠加。",
+      "descriptionRaw": "触发月笼谐奏后的5秒内，莉奈娅与队伍中自己的当前场上角色的防御力分别提升25%。莉奈娅在场上时，上述防御力提升效果可叠加。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Linnea_03",
+        "path": "icons/constellations/UI_Talent_S_Linnea_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Linnea_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1305,
+      "name": "仙乡的赠别礼",
+      "description": "元素爆发备忘·绝境生存指南的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11305}备忘·绝境生存指南{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Linnea_02",
+        "path": "icons/constellations/UI_Talent_U_Linnea_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Linnea_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1306,
+      "name": "黄金猎犬之梦",
+      "description": "命之座「未完成的分类」的效果获得强化：施放元素战技对策·露米呀吼吼！时，或触发月笼谐奏时，莉奈娅将直接获得最大层数的「历览编录」效果；消耗「历览编录」时，将消耗原本2倍的层数，并使伤害提升效果提高至原本的150%。\n\n月兆·满辉：队伍中附近的角色造成的月结晶反应伤害擢升25%。",
+      "descriptionRaw": "命之座<color=#FFD780FF>「未完成的分类」</color>的效果获得强化：施放元素战技<color=#FFD780FF>{LINK#S11302}对策·露米呀吼吼！{/LINK}</color>时，或触发月笼谐奏时，莉奈娅将直接获得最大层数的<color=#FFD780FF>「历览编录」</color>效果；消耗<color=#FFD780FF>「历览编录」</color>时，将消耗原本2倍的层数，并使伤害提升效果提高至原本的150%。\\n\\n<color=#FFD780FF>月兆·满辉</color>：队伍中附近的角色造成的月结晶反应伤害{LINK#N11190007}<color=#FFD780FF>擢升</color>{/LINK}25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Linnea_04",
+        "path": "icons/constellations/UI_Talent_S_Linnea_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Linnea_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11300001": {
+      "id": 11300001,
+      "name": "露米·出击形态",
+      "description": "露米有三种不同的出击形态。\n\n超厉害形态\n露米会使用捶捶乱打不断攻击附近的敌人，每次攻击会造成2次岩元素范围伤害。\n若附近存在月笼，露米则会交替使用捶捶乱打与加力重锤，不断攻击附近的敌人；加力重锤会造成视为月结晶反应伤害的岩元素范围伤害。\n\n究极厉害形态\n露米会使用究极厉害的百万吨重锤，对附近的敌人造成一次格外强力的、视为月结晶反应伤害的岩元素范围伤害，并切换至普通厉害形态。\n\n普通厉害形态\n虽然没有其他形态那么厉害，但也很厉害。\n露米会以更长的间隔使用捶捶乱打，不断攻击附近的敌人，每次攻击会造成2次岩元素范围伤害。",
+      "descriptionRaw": "露米有三种不同的出击形态。\\n\\n<color=#FFD780FF>超厉害形态</color>\\n露米会使用<color=#FFD780FF>捶捶乱打</color>不断攻击附近的敌人，每次攻击会造成2次<color=#FFE699FF>岩元素范围伤害</color>。\\n若附近存在月笼，露米则会交替使用<color=#FFD780FF>捶捶乱打</color>与<color=#FFD780FF>加力重锤</color>，不断攻击附近的敌人；<color=#FFD780FF>加力重锤</color>会造成视为月结晶反应伤害的<color=#FFE699FF>岩元素范围伤害</color>。\\n\\n<color=#FFD780FF>究极厉害形态</color>\\n露米会使用究极厉害的<color=#FFD780FF>百万吨重锤</color>，对附近的敌人造成一次格外强力的、视为月结晶反应伤害的<color=#FFE699FF>岩元素范围伤害</color>，并切换至<color=#FFD780FF>普通厉害形态</color>。\\n\\n<color=#FFD780FF>普通厉害形态</color>\\n虽然没有其他形态那么厉害，但也很厉害。\\n露米会以更长的间隔使用<color=#FFD780FF>捶捶乱打</color>，不断攻击附近的敌人，每次攻击会造成2次<color=#FFE699FF>岩元素范围伤害</color>。"
+    },
+    "N11190007": {
+      "id": 11190007,
+      "name": "擢升",
+      "description": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。",
+      "descriptionRaw": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。"
+    }
+  }
+}

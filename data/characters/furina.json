@@ -1,0 +1,4893 @@
+{
+  "id": "furina",
+  "yattaId": "10000089",
+  "catalogId": "furina",
+  "inCatalog": true,
+  "name": "芙宁娜",
+  "originalName": "芙宁娜",
+  "route": "Furina",
+  "title": "不休独舞",
+  "detail": "审判舞台上的绝对焦点，直至谢幕的掌声响起。",
+  "rarity": 5,
+  "element": "hydro",
+  "elementName": "水",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "FONTAINE",
+  "regionName": "枫丹",
+  "native": "枫丹廷",
+  "constellationName": "司颂座",
+  "bodyType": "GIRL",
+  "birthday": [
+    10,
+    13
+  ],
+  "release": 1699308000,
+  "cv": {
+    "EN": "安柏·李·康纳斯",
+    "CHS": "钱琛",
+    "JP": "水濑祈",
+    "KR": "金荷英"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Furina",
+    "path": "icons/characters/UI_AvatarIcon_Furina.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Furina.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1191.65,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 18.9924,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 54.14615,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1021.7321,
+            "displayValue": 1021.73,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 46.4265,
+            "displayValue": 46.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 16.283075,
+            "displayValue": 16.28,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104121,
+            "name": "涤净青金碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104121"
+          },
+          {
+            "id": 112038,
+            "name": "骗骗花蜜",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112038"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1747.6997,
+            "displayValue": 1747.7,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 79.41375,
+            "displayValue": 79.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 27.85263,
+            "displayValue": 27.85,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112038,
+            "name": "骗骗花蜜",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112038"
+          },
+          {
+            "id": 113057,
+            "name": "未能达成超越之水",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113057"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2715.6565,
+            "displayValue": 2715.66,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 123.39675,
+            "displayValue": 123.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 43.2787,
+            "displayValue": 43.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112039,
+            "name": "微光花蜜",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112039"
+          },
+          {
+            "id": 113057,
+            "name": "未能达成超越之水",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113057"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3441.624,
+            "displayValue": 3441.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 156.384,
+            "displayValue": 156.38,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 54.848255,
+            "displayValue": 54.85,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112039,
+            "name": "微光花蜜",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112039"
+          },
+          {
+            "id": 113057,
+            "name": "未能达成超越之水",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113057"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4167.592,
+            "displayValue": 4167.59,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 189.37125,
+            "displayValue": 189.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 66.41781,
+            "displayValue": 66.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112040,
+            "name": "原素花蜜",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112040"
+          },
+          {
+            "id": 113057,
+            "name": "未能达成超越之水",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113057"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4893.559,
+            "displayValue": 4893.56,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 222.3585,
+            "displayValue": 222.36,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 77.987366,
+            "displayValue": 77.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104124,
+            "name": "涤净青金",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104124"
+          },
+          {
+            "id": 112040,
+            "name": "原素花蜜",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112040"
+          },
+          {
+            "id": 113057,
+            "name": "未能达成超越之水",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113057"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1191.65,
+      "atk": 18.99,
+      "def": 54.15
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 3091.14,
+      "atk": 49.27,
+      "def": 140.46
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 4112.87,
+      "atk": 65.55,
+      "def": 186.88
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 6154.17,
+      "atk": 98.08,
+      "def": 279.63
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 6880.14,
+      "atk": 109.65,
+      "def": 312.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 7915.68,
+      "atk": 126.16,
+      "def": 359.67,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 8883.64,
+      "atk": 141.58,
+      "def": 403.66,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 9929.91,
+      "atk": 158.26,
+      "def": 451.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 10655.87,
+      "atk": 169.83,
+      "def": 484.18,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 11711.68,
+      "atk": 186.66,
+      "def": 532.16,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 12437.64,
+      "atk": 198.23,
+      "def": 565.15,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 13505.36,
+      "atk": 215.24,
+      "def": 613.66,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 14231.33,
+      "atk": 226.81,
+      "def": 646.65,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 15307.39,
+      "atk": 243.96,
+      "def": 695.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 15850.78,
+      "atk": 271.41,
+      "def": 720.23,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 16395.36,
+      "atk": 298.85,
+      "def": 744.98,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10891,
+      "kind": "normal",
+      "name": "独舞之邀",
+      "description": "普通攻击\n进行至多四段的连续攻击。\n\n重击\n消耗一定体力，释放独舞的气场，对附近的敌人造成物理伤害，并切换自身的始基力属性。如果场上存在元素战技「孤心沙龙」召唤的「沙龙成员」或「众水的歌者」，「沙龙成员」或「众水的歌者」也会更换为对应的阵容。\n\n始基力：圣俗杂座\n每隔一段时间，芙宁娜的普通攻击命中时，将根据芙宁娜当前的始基力属性，在命中的位置降下灵息之刺或流涌之刃，造成具有芒性或荒性的水元素伤害。\n芙宁娜登场时，始基力属性为荒性。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续攻击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，释放独舞的气场，对附近的敌人造成物理伤害，并切换自身的始基力属性。如果场上存在元素战技「孤心沙龙」召唤的「沙龙成员」或「众水的歌者」，「沙龙成员」或「众水的歌者」也会更换为对应的阵容。\\n\\n<color=#FFD780FF>始基力：圣俗杂座</color>\\n每隔一段时间，芙宁娜的普通攻击命中时，将根据芙宁娜当前的始基力属性，在命中的位置降下灵息之刺或流涌之刃，造成具有芒性或荒性的<color=#80C0FFFF>水元素伤害</color>。\\n芙宁娜登场时，始基力属性为荒性。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "48.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "43.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "73.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "74.2%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "9.5%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            0.483862,
+            0.437293,
+            0.5512,
+            0.732978,
+            0.74218,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0.0946,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104341,
+              "name": "「正义」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104341"
+            },
+            {
+              "id": 112038,
+              "name": "骗骗花蜜",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112038"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "59.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "79.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "80.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "10.2%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            0.523246,
+            0.472886,
+            0.596065,
+            0.792639,
+            0.80259,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0.1023,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "85.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "86.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "11.0%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            0.56263,
+            0.50848,
+            0.64093,
+            0.8523,
+            0.863,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0.11,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "61.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "70.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "93.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "94.9%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "12.1%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            0.618893,
+            0.559328,
+            0.705023,
+            0.93753,
+            0.9493,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0.121,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "75.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "99.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "101.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "12.9%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            0.658277,
+            0.594922,
+            0.749888,
+            0.997191,
+            1.00971,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0.1287,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "80.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "106.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "107.9%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "13.8%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            0.703287,
+            0.6356,
+            0.801162,
+            1.065375,
+            1.07875,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0.1375,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "87.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "115.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "117.4%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "15.0%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            0.765177,
+            0.691533,
+            0.871665,
+            1.159128,
+            1.17368,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0.1496,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "74.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "94.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "125.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "126.9%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "16.2%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            0.827066,
+            0.747466,
+            0.942167,
+            1.252881,
+            1.26861,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0.1617,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "88.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "80.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "101.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "134.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "136.4%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "17.4%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            0.888955,
+            0.803398,
+            1.012669,
+            1.346634,
+            1.36354,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0.1738,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "95.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "86.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "109.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "144.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "146.7%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "18.7%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            0.956471,
+            0.864416,
+            1.089581,
+            1.44891,
+            1.4671,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0.187,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "102.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "92.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "116.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "155.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "157.1%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "20.0%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            1.023987,
+            0.925434,
+            1.166493,
+            1.551186,
+            1.57066,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0.2002,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "109.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "98.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "124.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "165.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "167.4%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "21.3%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            1.091502,
+            0.986451,
+            1.243404,
+            1.653462,
+            1.67422,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0.2134,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "115.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "104.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "132.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "175.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "177.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "22.7%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            1.159018,
+            1.047469,
+            1.320316,
+            1.755738,
+            1.77778,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0.2266,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "122.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "110.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "139.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "185.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "188.1%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "24.0%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            1.226533,
+            1.108486,
+            1.397227,
+            1.858014,
+            1.88134,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0.2398,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "129.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "117.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "147.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "196.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "198.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害",
+              "value": "25.3%",
+              "template": "灵息之刺/流涌之刃伤害|{param10:F1P}"
+            },
+            {
+              "label": "灵息之刺/流涌之刃伤害间隔",
+              "value": "6秒/6秒",
+              "template": "灵息之刺/流涌之刃伤害间隔|{param11:I}秒/{param12:I}秒"
+            }
+          ],
+          "params": [
+            1.294049,
+            1.169504,
+            1.474139,
+            1.96029,
+            1.9849,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0.253,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10892,
+      "kind": "skill",
+      "name": "孤心沙龙",
+      "description": "邀请孤心沙龙的客人们上阵，为芙宁娜的演出助兴。根据芙宁娜当前的始基力属性，邀请的客人分为「沙龙成员」与「众水的歌者」。\n\n荒性\n挥洒欢庆的泡沫，基于芙宁娜的生命值上限，造成水元素范围伤害，并召唤三位「沙龙成员」：球球章鱼形态的「乌瑟勋爵」、泡泡海马形态的「海薇玛夫人」和重甲蟹形态的「谢贝蕾妲小姐」。\n「沙龙成员」将间歇性攻击附近的敌人，并优先攻击当前场上角色的目标，基于生命值上限，造成水元素伤害。\n「沙龙成员」进行攻击时，根据附近的队伍中生命值高于50%的角色数量，提升此次攻击的威力，并消耗这些角色的生命值：满足条件的角色数量为1/2/3/4名或更多时，攻击造成的伤害为原本的110%/120%/130%/140%。\n\n芒性\n召唤「众水的歌者」，每隔一段时间，受益于生命值上限，为周围的当前场上角色恢复生命值。\n\n「沙龙成员」与「众水的歌者」共享持续时间，芙宁娜通过重击更换客人的阵容时，将继承持续时间。\n「沙龙成员」或「众水的歌者」存在期间，芙宁娜能够在水面上移动。\n\n芙宁娜的孤心沙龙总有固定成员到访。其他时候都是谢贝蕾妲小姐、海薇玛夫人和乌瑟勋爵，而忧郁的星期三出现的则是歌者。",
+      "descriptionRaw": "邀请孤心沙龙的客人们上阵，为芙宁娜的演出助兴。根据芙宁娜当前的<color=#FFD780FF>始基力属性</color>，邀请的客人分为「沙龙成员」与「众水的歌者」。\\n\\n<color=#FFD780FF>荒性</color>\\n挥洒欢庆的泡沫，基于芙宁娜的生命值上限，造成<color=#80C0FFFF>水元素范围伤害</color>，并召唤三位「沙龙成员」：球球章鱼形态的「乌瑟勋爵」、泡泡海马形态的「海薇玛夫人」和重甲蟹形态的「谢贝蕾妲小姐」。\\n「沙龙成员」将间歇性攻击附近的敌人，并优先攻击当前场上角色的目标，基于生命值上限，造成<color=#80C0FFFF>水元素伤害</color>。\\n「沙龙成员」进行攻击时，根据附近的队伍中生命值高于50%的角色数量，提升此次攻击的威力，并消耗这些角色的生命值：满足条件的角色数量为1/2/3/4名或更多时，攻击造成的伤害为原本的110%/120%/130%/140%。\\n\\n<color=#FFD780FF>芒性</color>\\n召唤「众水的歌者」，每隔一段时间，受益于生命值上限，为周围的当前场上角色恢复生命值。\\n\\n「沙龙成员」与「众水的歌者」共享持续时间，芙宁娜通过重击更换客人的阵容时，将继承持续时间。\\n「沙龙成员」或「众水的歌者」存在期间，芙宁娜能够在水面上移动。\\n\\n<i>芙宁娜的孤心沙龙总有固定成员到访。其他时候都是谢贝蕾妲小姐、海薇玛夫人和乌瑟勋爵，而忧郁的星期三出现的则是歌者。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Furina_01",
+        "path": "icons/skills/Skill_S_Furina_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Furina_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "7.9%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "5.96%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "3.23%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "8.29%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "4.80%生命值上限+462",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.07864,
+            30,
+            0.0596,
+            0.03232,
+            0.08288,
+            0.024,
+            0.016,
+            0.036,
+            0.048,
+            462.2253,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104341,
+              "name": "「正义」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104341"
+            },
+            {
+              "id": 112038,
+              "name": "骗骗花蜜",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112038"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "8.5%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "6.41%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "3.47%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "8.91%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "5.16%生命值上限+508",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.084538,
+            30,
+            0.06407,
+            0.034744,
+            0.089096,
+            0.024,
+            0.016,
+            0.036,
+            0.0516,
+            508.45425,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "9.0%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "6.85%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "3.72%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "9.53%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "5.52%生命值上限+559",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.090436,
+            30,
+            0.06854,
+            0.037168,
+            0.095312,
+            0.024,
+            0.016,
+            0.036,
+            0.0552,
+            558.53564,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "9.8%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "7.45%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "4.04%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "10.36%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "6.00%生命值上限+612",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.0983,
+            30,
+            0.0745,
+            0.0404,
+            0.1036,
+            0.024,
+            0.016,
+            0.036,
+            0.06,
+            612.4694,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "10.4%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "7.90%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "4.28%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "10.98%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "6.36%生命值上限+670",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.104198,
+            30,
+            0.07897,
+            0.042824,
+            0.109816,
+            0.024,
+            0.016,
+            0.036,
+            0.0636,
+            670.2556,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "11.0%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "8.34%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "4.52%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "11.60%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "6.72%生命值上限+732",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.110096,
+            30,
+            0.08344,
+            0.045248,
+            0.116032,
+            0.024,
+            0.016,
+            0.036,
+            0.0672,
+            731.8942,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "11.8%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "8.94%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "4.85%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "12.43%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "7.20%生命值上限+797",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.11796,
+            30,
+            0.0894,
+            0.04848,
+            0.12432,
+            0.024,
+            0.016,
+            0.036,
+            0.072,
+            797.3852,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "12.6%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "9.54%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "5.17%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "13.26%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "7.68%生命值上限+867",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.125824,
+            30,
+            0.09536,
+            0.051712,
+            0.132608,
+            0.024,
+            0.016,
+            0.036,
+            0.0768,
+            866.72864,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "13.4%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "10.13%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "5.49%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "14.09%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "8.16%生命值上限+940",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.133688,
+            30,
+            0.10132,
+            0.054944,
+            0.140896,
+            0.024,
+            0.016,
+            0.036,
+            0.0816,
+            939.9245,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "14.2%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "10.73%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "5.82%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "14.92%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "8.64%生命值上限+1017",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.141552,
+            30,
+            0.10728,
+            0.058176,
+            0.149184,
+            0.024,
+            0.016,
+            0.036,
+            0.0864,
+            1016.9728,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "14.9%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "11.32%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "6.14%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "15.75%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "9.12%生命值上限+1098",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.149416,
+            30,
+            0.11324,
+            0.061408,
+            0.157472,
+            0.024,
+            0.016,
+            0.036,
+            0.0912,
+            1097.8734,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "15.7%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "11.92%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "6.46%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "16.58%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "9.60%生命值上限+1183",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.15728,
+            30,
+            0.1192,
+            0.06464,
+            0.16576,
+            0.024,
+            0.016,
+            0.036,
+            0.096,
+            1182.6265,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "16.7%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "12.67%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "6.87%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "17.61%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "10.20%生命值上限+1271",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.16711,
+            30,
+            0.12665,
+            0.06868,
+            0.17612,
+            0.024,
+            0.016,
+            0.036,
+            0.102,
+            1271.232,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "17.7%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "13.41%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "7.27%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "18.65%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "10.80%生命值上限+1364",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.17694,
+            30,
+            0.1341,
+            0.07272,
+            0.18648,
+            0.024,
+            0.016,
+            0.036,
+            0.108,
+            1363.69,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "荒性泡沫伤害",
+              "value": "18.7%生命值上限",
+              "template": "荒性泡沫伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "乌瑟勋爵伤害",
+              "value": "14.16%生命值上限",
+              "template": "乌瑟勋爵伤害|{param3:F2P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人伤害",
+              "value": "7.68%生命值上限",
+              "template": "海薇玛夫人伤害|{param4:F2P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐伤害",
+              "value": "19.68%生命值上限",
+              "template": "谢贝蕾妲小姐伤害|{param5:F2P}生命值上限"
+            },
+            {
+              "label": "乌瑟勋爵消耗生命值",
+              "value": "2.4%生命值上限",
+              "template": "乌瑟勋爵消耗生命值|{param6:F1P}生命值上限"
+            },
+            {
+              "label": "海薇玛夫人消耗生命值",
+              "value": "1.6%生命值上限",
+              "template": "海薇玛夫人消耗生命值|{param7:F1P}生命值上限"
+            },
+            {
+              "label": "谢贝蕾妲小姐消耗生命值",
+              "value": "3.6%生命值上限",
+              "template": "谢贝蕾妲小姐消耗生命值|{param8:F1P}生命值上限"
+            },
+            {
+              "label": "众水的歌者治疗量",
+              "value": "11.40%生命值上限+1460",
+              "template": "众水的歌者治疗量|{param9:F2P}生命值上限+{param10:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.18677,
+            30,
+            0.14155,
+            0.07676,
+            0.19684,
+            0.024,
+            0.016,
+            0.036,
+            0.114,
+            1460.0002,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10895,
+      "kind": "burst",
+      "name": "万众狂欢",
+      "description": "凝聚狂欢之意，构筑水沫的舞台，基于芙宁娜的生命值上限，造成水元素范围伤害，并使队伍中附近的角色进入「普世欢腾」状态：持续期间，角色的当前生命值提升或降低时，基于提升或降低数值相对于生命值上限的比例，每1%都将使芙宁娜获得1点「气氛值」。\n同时，基于芙宁娜持有的「气氛值」，附近的队伍中所有角色造成的伤害提升，受治疗加成提升。\n持续时间结束时，芙宁娜持有的「气氛值」将被移除。\n\n「喝彩吧！赞美吧！刮目相看吧！举起酒杯吧！每个没有欢宴的夜晚都是对痛苦、清醒白日的浪费…呃，那，没成年的就换成葡萄汁！」",
+      "descriptionRaw": "凝聚狂欢之意，构筑水沫的舞台，基于芙宁娜的生命值上限，造成<color=#80C0FFFF>水元素范围伤害</color>，并使队伍中附近的角色进入「普世欢腾」状态：持续期间，角色的当前生命值提升或降低时，基于提升或降低数值相对于生命值上限的比例，每1%都将使芙宁娜获得1点「气氛值」。\\n同时，基于芙宁娜持有的「气氛值」，附近的队伍中所有角色造成的伤害提升，受治疗加成提升。\\n持续时间结束时，芙宁娜持有的「气氛值」将被移除。\\n\\n<i>「喝彩吧！赞美吧！刮目相看吧！举起酒杯吧！每个没有欢宴的夜晚都是对痛苦、清醒白日的浪费…呃，那，没成年的就换成葡萄汁！」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Furina_01",
+        "path": "icons/skills/Skill_E_Furina_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Furina_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "11.4%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.07%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.01%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.114064,
+            18,
+            0.01,
+            300,
+            0.0007,
+            0.0001,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104341,
+              "name": "「正义」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104341"
+            },
+            {
+              "id": 112038,
+              "name": "骗骗花蜜",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112038"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "12.3%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.09%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.02%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.122619,
+            18,
+            0.01,
+            300,
+            0.0009,
+            0.0002,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "13.1%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.11%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.03%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.131174,
+            18,
+            0.01,
+            300,
+            0.0011,
+            0.0003,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "14.3%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.13%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.04%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.14258,
+            18,
+            0.01,
+            300,
+            0.0013,
+            0.0004,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "15.1%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.15%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.05%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.151135,
+            18,
+            0.01,
+            300,
+            0.0015,
+            0.0005,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "16.0%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.17%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.06%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.15969,
+            18,
+            0.01,
+            300,
+            0.0017,
+            0.0006,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "17.1%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.19%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.07%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.171096,
+            18,
+            0.01,
+            300,
+            0.0019,
+            0.0007,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "18.3%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.21%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.08%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.182502,
+            18,
+            0.01,
+            300,
+            0.0021,
+            0.0008,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "19.4%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.23%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.09%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.193909,
+            18,
+            0.01,
+            300,
+            0.0023,
+            0.0009,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113056,
+              "name": "无光质块",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113056"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "20.5%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.25%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.10%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.205315,
+            18,
+            0.01,
+            300,
+            0.0025,
+            0.001,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "21.7%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.27%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.11%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.216722,
+            18,
+            0.01,
+            300,
+            0.0027,
+            0.0011,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "22.8%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.29%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.12%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.228128,
+            18,
+            0.01,
+            300,
+            0.0029,
+            0.0012,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "24.2%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.31%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.13%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.242386,
+            18,
+            0.01,
+            300,
+            0.0031,
+            0.0013,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "25.7%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.33%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.14%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.256644,
+            18,
+            0.01,
+            300,
+            0.0033,
+            0.0014,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "27.1%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "18.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "气氛值上限",
+              "value": "300",
+              "template": "气氛值上限|{param4:I}"
+            },
+            {
+              "label": "气氛值转化提升伤害比例",
+              "value": "0.35%",
+              "template": "气氛值转化提升伤害比例|{param5:F2P}"
+            },
+            {
+              "label": "气氛值转化受治疗加成比例",
+              "value": "0.15%",
+              "template": "气氛值转化受治疗加成比例|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            0.270902,
+            18,
+            0.01,
+            300,
+            0.0035,
+            0.0015,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 8921,
+      "name": "停不了的圆舞",
+      "description": "队伍中当前场上的角色受到治疗时，若这次治疗的来源不是芙宁娜自己并且治疗回复量溢出，在接下来的4秒内，芙宁娜每2秒将为队伍中附近的角色恢复一次生命值，回复量相当于角色各自生命值上限的2%。",
+      "descriptionRaw": "队伍中当前场上的角色受到治疗时，若这次治疗的来源不是芙宁娜自己并且治疗回复量溢出，在接下来的4秒内，芙宁娜每2秒将为队伍中附近的角色恢复一次生命值，回复量相当于角色各自生命值上限的2%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Furina_05",
+        "path": "icons/talents/UI_Talent_S_Furina_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Furina_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 8922,
+      "name": "无人听的自白",
+      "description": "每1000点生命值上限都将使处于不同始基力属性下的芙宁娜的孤心沙龙获得相应的增益效果：\n「沙龙成员」造成的伤害提升0.7%，通过这种方式至多使「沙龙成员」造成的伤害提升28%；\n「众水的歌者」为周围的当前场上角色恢复生命值的间隔降低0.4%，通过这种方式至多使「众水的歌者」为周围的当前场上角色恢复生命值的间隔降低16%。",
+      "descriptionRaw": "每1000点生命值上限都将使处于不同始基力属性下的芙宁娜的<color=#FFD780FF>孤心沙龙</color>获得相应的增益效果：\\n「沙龙成员」造成的伤害提升0.7%，通过这种方式至多使「沙龙成员」造成的伤害提升28%；\\n「众水的歌者」为周围的当前场上角色恢复生命值的间隔降低0.4%，通过这种方式至多使「众水的歌者」为周围的当前场上角色恢复生命值的间隔降低16%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Furina_06",
+        "path": "icons/talents/UI_Talent_S_Furina_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Furina_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 8923,
+      "name": "瀚海亦舞台",
+      "description": "异色原海异种能力的冷却时间降低30%。",
+      "descriptionRaw": "异色原海异种能力的冷却时间降低30%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Furina_07",
+        "path": "icons/talents/UI_Talent_S_Furina_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Furina_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 891,
+      "name": "「爱是难驯鸟，哀乞亦无用。」",
+      "description": "施放万众狂欢时，芙宁娜获得150点「气氛值」。\n此外，芙宁娜持有「气氛值」的上限提升100点。",
+      "descriptionRaw": "施放<color=#FFD780FF>万众狂欢</color>时，芙宁娜获得150点「气氛值」。\\n此外，芙宁娜持有「气氛值」的上限提升100点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Furina_01",
+        "path": "icons/constellations/UI_Talent_S_Furina_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Furina_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 892,
+      "name": "「女人皆善变，仿若水中萍。」",
+      "description": "万众狂欢持续期间，芙宁娜通过队伍中附近角色的当前生命值提升或降低的方式获得的「气氛值」提升250%。基于「气氛值」超过上限的部分，每1点「气氛值」都将使芙宁娜的生命值上限提升0.35%。至多通过这种方式使芙宁娜的生命值上限提升140%。",
+      "descriptionRaw": "<color=#FFD780FF>万众狂欢</color>持续期间，芙宁娜通过队伍中附近角色的当前生命值提升或降低的方式获得的「气氛值」提升250%。基于「气氛值」超过上限的部分，每1点「气氛值」都将使芙宁娜的生命值上限提升0.35%。至多通过这种方式使芙宁娜的生命值上限提升140%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Furina_04",
+        "path": "icons/constellations/UI_Talent_S_Furina_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Furina_04.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 893,
+      "name": "「秘密藏心间，无人知我名。」",
+      "description": "万众狂欢的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>万众狂欢</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Furina_02",
+        "path": "icons/constellations/UI_Talent_U_Furina_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Furina_02.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 894,
+      "name": "「若非处幽冥，怎知生可贵！」",
+      "description": "孤心沙龙的「沙龙成员」命中敌人，或「众水的歌者」为周围的当前场上角色恢复生命值时，芙宁娜获得4点元素能量，该效果每5秒至多触发一次。",
+      "descriptionRaw": "<color=#FFD780FF>孤心沙龙</color>的「沙龙成员」命中敌人，或「众水的歌者」为周围的当前场上角色恢复生命值时，芙宁娜获得4点元素能量，该效果每5秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Furina_03",
+        "path": "icons/constellations/UI_Talent_S_Furina_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Furina_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 895,
+      "name": "「我已有觉察，他名即是…！」",
+      "description": "孤心沙龙的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>孤心沙龙</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Furina_01",
+        "path": "icons/constellations/UI_Talent_U_Furina_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Furina_01.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 896,
+      "name": "「诸君听我颂，共举爱之杯！」",
+      "description": "施放孤心沙龙时，芙宁娜将获得「万众瞩目」，持续10秒。\n持续期间，芙宁娜的普通攻击、重击与下落攻击将转为无法被附魔覆盖的水元素伤害，且造成的伤害提升，提升值相当于芙宁娜生命值上限的18%。\n持续期间，每0.1秒，芙宁娜的普通攻击（不包括「始基力：圣俗杂座」的攻击）、重击与下落攻击坠地冲击命中敌人后，将根据芙宁娜当前的始基力属性产生不同的效果：\n\n始基力：荒性\n每1秒，基于芙宁娜生命值上限的4%，为附近的队伍中所有角色恢复生命值，持续2.9秒，重复触发将延长持续时间。\n始基力：芒性\n本次普通攻击（不包括「始基力：圣俗杂座」的攻击）、重击与下落攻击坠地冲击造成的伤害进一步提高，提升值相当于芙宁娜生命值上限的25%，上述攻击命中敌人时，附近的队伍中所有角色将消耗相当于当前生命值1%的生命值。\n\n一次「万众瞩目」持续期间，上述效果至多触发6次，该效果将在触发次数达到6次或持续时间结束时解除。",
+      "descriptionRaw": "施放<color=#FFD780FF>孤心沙龙</color>时，芙宁娜将获得「万众瞩目」，持续10秒。\\n持续期间，芙宁娜的普通攻击、重击与下落攻击将转为无法被附魔覆盖的<color=#80C0FFFF>水元素伤害</color>，且造成的伤害提升，提升值相当于芙宁娜生命值上限的18%。\\n持续期间，每0.1秒，芙宁娜的普通攻击（不包括「始基力：圣俗杂座」的攻击）、重击与下落攻击坠地冲击命中敌人后，将根据芙宁娜当前的始基力属性产生不同的效果：\\n\\n始基力：荒性\\n每1秒，基于芙宁娜生命值上限的4%，为附近的队伍中所有角色恢复生命值，持续2.9秒，重复触发将延长持续时间。\\n始基力：芒性\\n本次普通攻击（不包括「始基力：圣俗杂座」的攻击）、重击与下落攻击坠地冲击造成的伤害进一步提高，提升值相当于芙宁娜生命值上限的25%，上述攻击命中敌人时，附近的队伍中所有角色将消耗相当于当前生命值1%的生命值。\\n\\n一次「万众瞩目」持续期间，上述效果至多触发6次，该效果将在触发次数达到6次或持续时间结束时解除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Furina_02",
+        "path": "icons/constellations/UI_Talent_S_Furina_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Furina_02.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

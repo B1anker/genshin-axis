@@ -1,0 +1,4306 @@
+{
+  "id": "aino",
+  "yattaId": "10000121",
+  "catalogId": "aino",
+  "inCatalog": true,
+  "name": "爱诺",
+  "originalName": "爱诺",
+  "route": "Aino",
+  "title": "妙械咣咣铛",
+  "detail": "挪德卡莱的天才机械发明家，喜欢有趣的机械和甜食。",
+  "rarity": 4,
+  "element": "hydro",
+  "elementName": "水",
+  "weaponType": "claymore",
+  "weaponTypeName": "双手剑",
+  "region": "NODKRAI",
+  "regionName": "挪德卡莱",
+  "native": "叮铃哐啷蛋卷工坊",
+  "constellationName": "砰砰盒座",
+  "bodyType": "LOLI",
+  "birthday": [
+    9,
+    21
+  ],
+  "release": 1757365200,
+  "cv": {
+    "EN": "安娜贝尔·布鲁克",
+    "CHS": "葛子瑞",
+    "JP": "高森奈津美",
+    "KR": "赵京洢"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Aino",
+    "path": "icons/characters/UI_AvatarIcon_Aino.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Aino.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ELEMENT_MASTERY",
+    "name": "元素精通"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 939.1447,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 20.30112,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 50.93025,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 701.5892,
+            "displayValue": 701.59,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 38.0475,
+            "displayValue": 38.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 15.166332,
+            "displayValue": 15.17,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104121,
+            "name": "涤净青金碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104121"
+          },
+          {
+            "id": 112122,
+            "name": "毁损机轴",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112122"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1200.0868,
+            "displayValue": 1200.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 65.08125,
+            "displayValue": 65.08,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 25.94241,
+            "displayValue": 25.94,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 24,
+            "displayValue": 24,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112122,
+            "name": "毁损机轴",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112122"
+          },
+          {
+            "id": 113077,
+            "name": "精密型月矩力冲鸭模具",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113077"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1864.7502,
+            "displayValue": 1864.75,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 101.12625,
+            "displayValue": 101.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.310513,
+            "displayValue": 40.31,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 48,
+            "displayValue": 48,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112123,
+            "name": "加固机轴",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112123"
+          },
+          {
+            "id": 113077,
+            "name": "精密型月矩力冲鸭模具",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113077"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2363.2478,
+            "displayValue": 2363.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 128.16,
+            "displayValue": 128.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 51.086594,
+            "displayValue": 51.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 48,
+            "displayValue": 48,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112123,
+            "name": "加固机轴",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112123"
+          },
+          {
+            "id": 113077,
+            "name": "精密型月矩力冲鸭模具",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113077"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2861.7454,
+            "displayValue": 2861.75,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 155.19376,
+            "displayValue": 155.19,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 61.86267,
+            "displayValue": 61.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 72,
+            "displayValue": 72,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112124,
+            "name": "精制机轴",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112124"
+          },
+          {
+            "id": 113077,
+            "name": "精密型月矩力冲鸭模具",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113077"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3360.243,
+            "displayValue": 3360.24,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 182.2275,
+            "displayValue": 182.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 72.63875,
+            "displayValue": 72.64,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 96,
+            "displayValue": 96,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104124,
+            "name": "涤净青金",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104124"
+          },
+          {
+            "id": 112124,
+            "name": "精制机轴",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112124"
+          },
+          {
+            "id": 113077,
+            "name": "精密型月矩力冲鸭模具",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113077"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 939.14,
+      "atk": 20.3,
+      "def": 50.93
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2412.66,
+      "atk": 52.15,
+      "def": 130.84
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3114.25,
+      "atk": 67.32,
+      "def": 168.89
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4664.78,
+      "atk": 100.84,
+      "def": 252.97
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5163.28,
+      "atk": 111.61,
+      "def": 280.01,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 24.0,
+        "displayValue": 24.0,
+        "isPercent": false
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5939.01,
+      "atk": 128.38,
+      "def": 322.08,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 24.0,
+        "displayValue": 24.0,
+        "isPercent": false
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6603.67,
+      "atk": 142.75,
+      "def": 358.12,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7379.41,
+      "atk": 159.52,
+      "def": 400.19,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7877.91,
+      "atk": 170.29,
+      "def": 427.22,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 8652.7,
+      "atk": 187.04,
+      "def": 469.24,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 9151.2,
+      "atk": 197.82,
+      "def": 496.27,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 72.0,
+        "displayValue": 72.0,
+        "isPercent": false
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9926.93,
+      "atk": 214.59,
+      "def": 538.34,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 72.0,
+        "displayValue": 72.0,
+        "isPercent": false
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 10425.43,
+      "atk": 225.36,
+      "def": 565.38,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 11201.16,
+      "atk": 242.13,
+      "def": 607.44,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 11588.09,
+      "atk": 273.01,
+      "def": 628.43,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11975.96,
+      "atk": 303.91,
+      "def": 649.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11211,
+      "kind": "normal",
+      "name": "敲打修理法",
+      "description": "普通攻击\n进行至多三段的连续攻击。\n\n重击\n持续消耗体力，旋转大剑攻击周围的敌人。\n停止旋转时，会进行一次格外有力的挥砍。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的连续攻击。\\n\\n<color=#FFD780FF>重击</color>\\n持续消耗体力，旋转大剑攻击周围的敌人。\\n停止旋转时，会进行一次格外有力的挥砍。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_04",
+        "path": "icons/skills/Skill_A_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_04.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "66.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "49.2%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "62.5%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "113%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.6%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.664986,
+            0.661916,
+            0.492165,
+            0.62522,
+            1.1309,
+            40,
+            5,
+            0.745878,
+            1.49144,
+            1.862889,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104359,
+              "name": "「乐园」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104359"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "71.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.2%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "67.6%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "122%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "80.7%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "161%/201%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.719113,
+            0.715793,
+            0.532225,
+            0.67611,
+            1.22295,
+            40,
+            5,
+            0.806589,
+            1.612836,
+            2.01452,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "77.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "57.2%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "72.7%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "132%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "86.7%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "173%/217%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.77324,
+            0.76967,
+            0.572285,
+            0.727,
+            1.315,
+            40,
+            5,
+            0.8673,
+            1.734233,
+            2.16615,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "84.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "63.0%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "80.0%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "145%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "95.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "191%/238%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.850564,
+            0.846637,
+            0.629514,
+            0.7997,
+            1.4465,
+            40,
+            5,
+            0.95403,
+            1.907656,
+            2.382765,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "90.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "90.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "67.0%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "85.1%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "154%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "203%/253%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.904691,
+            0.900514,
+            0.669573,
+            0.85059,
+            1.53855,
+            40,
+            5,
+            1.014741,
+            2.029052,
+            2.534396,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "96.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "96.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "71.5%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "90.9%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "164%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "108.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "217%/271%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.96655,
+            0.962087,
+            0.715356,
+            0.90875,
+            1.64375,
+            40,
+            5,
+            1.084125,
+            2.167791,
+            2.707688,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "105.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "104.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "77.8%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "98.9%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "179%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "118.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "236%/295%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.051606,
+            1.046751,
+            0.778308,
+            0.98872,
+            1.7884,
+            40,
+            5,
+            1.179528,
+            2.358556,
+            2.945964,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "113.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "113.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "84.1%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "106.9%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "193%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "127.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "255%/318%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.136663,
+            1.131415,
+            0.841259,
+            1.06869,
+            1.93305,
+            40,
+            5,
+            1.274931,
+            2.549322,
+            3.184241,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "122.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "121.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "90.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "114.9%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "208%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "137.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "274%/342%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.221719,
+            1.216079,
+            0.90421,
+            1.14866,
+            2.0777,
+            40,
+            5,
+            1.370334,
+            2.740087,
+            3.422517,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "131.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "130.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "97.3%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "123.6%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "224%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "147.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "295%/368%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.314508,
+            1.308439,
+            0.972885,
+            1.2359,
+            2.2355,
+            40,
+            5,
+            1.47441,
+            2.948195,
+            3.682455,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "140.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "140.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "104.2%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "132.3%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "239%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "157.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "316%/394%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.407297,
+            1.400799,
+            1.041559,
+            1.32314,
+            2.3933,
+            40,
+            5,
+            1.578486,
+            3.156303,
+            3.942393,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "150.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "149.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "111.0%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "141.0%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "255%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "168.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "336%/420%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.500086,
+            1.49316,
+            1.110233,
+            1.41038,
+            2.5511,
+            40,
+            5,
+            1.682562,
+            3.364411,
+            4.202331,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "159.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "158.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "117.9%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "149.8%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "271%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "178.7%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "357%/446%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.592874,
+            1.58552,
+            1.178907,
+            1.49762,
+            2.7089,
+            40,
+            5,
+            1.786638,
+            3.572519,
+            4.462269,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "168.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "167.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "124.8%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "158.5%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "287%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "189.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "378%/472%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.685663,
+            1.677881,
+            1.247581,
+            1.58486,
+            2.8667,
+            40,
+            5,
+            1.890714,
+            3.780627,
+            4.722207,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "177.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "177.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "131.6%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "167.2%",
+              "template": "重击循环伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "302%",
+              "template": "重击终结伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param6:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "199.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "399%/498%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.778452,
+            1.770241,
+            1.316256,
+            1.6721,
+            3.0245,
+            40,
+            5,
+            1.99479,
+            3.988735,
+            4.982145,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11212,
+      "kind": "skill",
+      "name": "妙思捕手",
+      "description": "向前方投出「妙思捕手」，造成水元素伤害，同时将自己牵引至前方，并在移动结束时对身边的敌人造成水元素范围伤害。\n长按时将以不同的方式施放。\n\n长按\n进入瞄准状态，以调整投出「妙思捕手」的方向。",
+      "descriptionRaw": "向前方投出<color=#FFD780FF>「妙思捕手」</color>，造成<color=#80C0FFFF>水元素伤害</color>，同时将自己牵引至前方，并在移动结束时对身边的敌人造成<color=#80C0FFFF>水元素范围伤害</color>。\\n长按时将以不同的方式施放。\\n\\n<color=#FFD780FF>长按</color>\\n进入瞄准状态，以调整投出「妙思捕手」的方向。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Aino_01",
+        "path": "icons/skills/Skill_S_Aino_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Aino_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "188.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.656,
+            1.888,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104359,
+              "name": "「乐园」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104359"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "203.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.7052,
+            2.0296,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "75.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "217.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.7544,
+            2.1712,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "236.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.82,
+            2.36,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "86.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "250.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.8692,
+            2.5016,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "91.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "264.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.9184,
+            2.6432,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "98.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "283.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.984,
+            2.832,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "105.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "302.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.0496,
+            3.0208,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "111.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "321.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.1152,
+            3.2096,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "118.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "339.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.1808,
+            3.3984,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "124.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "358.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.2464,
+            3.5872,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "131.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "377.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.312,
+            3.776,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "139.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "401.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.394,
+            4.012,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "147.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "424.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.476,
+            4.248,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "155.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "448.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.558,
+            4.484,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11215,
+      "kind": "burst",
+      "name": "精密水冷仪",
+      "description": "抛出特制的超级喷水机关「冷静一下鸭」，展开对点水冷域。\n持续期间，「冷静一下鸭」会间歇性对附近的敌人发射水弹，造成水元素伤害。",
+      "descriptionRaw": "抛出特制的超级喷水机关<color=#FFD780FF>「冷静一下鸭」</color>，展开<color=#FFD780FF>对点水冷域</color>。\\n持续期间，「冷静一下鸭」会间歇性对附近的敌人发射水弹，造成<color=#80C0FFFF>水元素伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Aino_01",
+        "path": "icons/skills/Skill_E_Aino_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Aino_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "20.1%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.20112,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104359,
+              "name": "「乐园」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104359"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "21.6%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.216204,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "23.1%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.231288,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "25.1%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.2514,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "26.6%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.266484,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "28.2%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.281568,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "30.2%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.30168,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "32.2%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.321792,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "34.2%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.341904,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "36.2%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.362016,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "38.2%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.382128,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "40.2%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.40224,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "42.7%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.42738,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "45.3%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.45252,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "水弹伤害",
+              "value": "47.8%",
+              "template": "水弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.47766,
+            14,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 12121,
+      "name": "模块式高效运作",
+      "description": "依据队伍的月兆，爱诺将获得对应的强化效果。\n\n月兆·满辉：元素爆发精密水冷仪将获得强化：「冷静一下鸭」将以更短的间隔发射水弹，造成范围更大的水元素范围伤害。",
+      "descriptionRaw": "依据队伍的<color=#FFD780FF>月兆</color>，爱诺将获得对应的强化效果。\\n\\n<color=#FFD780FF>月兆·满辉</color>：元素爆发<color=#FFD780FF>{LINK#S11215}精密水冷仪{/LINK}</color>将获得强化：<color=#FFD780FF>「冷静一下鸭」</color>将以更短的间隔发射水弹，造成范围更大的<color=#80C0FFFF>水元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Aino_05",
+        "path": "icons/talents/UI_Talent_S_Aino_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Aino_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 12122,
+      "name": "结构化功率提升",
+      "description": "爱诺元素爆发造成的伤害提升，提升值基于爱诺的元素精通的50%。",
+      "descriptionRaw": "爱诺元素爆发造成的伤害提升，提升值基于爱诺的元素精通的50%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Aino_06",
+        "path": "icons/talents/UI_Talent_S_Aino_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Aino_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 12123,
+      "name": "月兆祝赐·力极演算",
+      "description": "爱诺在队伍中时，队伍的月兆将会上升一级。",
+      "descriptionRaw": "爱诺在队伍中时，队伍的<color=#FFD780FF>月兆</color>将会上升一级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Aino_07",
+        "path": "icons/talents/UI_Talent_S_Aino_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Aino_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 12125,
+      "name": "小型识别侦测器",
+      "description": "在小地图上显示周围的挪德卡莱区域特产的位置。\n此外，爱诺似乎可以通过某种途径来改变「冷静一下鸭」的外观…",
+      "descriptionRaw": "在小地图上显示周围的<color=#FFD780FF>挪德卡莱区域特产</color>的位置。\\n此外，爱诺似乎可以通过某种途径来改变「冷静一下鸭」的外观…",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Aino_08",
+        "path": "icons/talents/UI_Talent_S_Aino_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Aino_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1211,
+      "name": "灰与力场的平衡理论",
+      "description": "爱诺施放元素战技妙思捕手或元素爆发精密水冷仪后，爱诺自身的元素精通提升80点，附近的当前场上其他角色的元素精通提升80点，持续15秒。\n\n该命之座提供的元素精通提升效果无法叠加。",
+      "descriptionRaw": "爱诺施放元素战技<color=#FFD780FF>{LINK#S11212}妙思捕手{/LINK}</color>或元素爆发<color=#FFD780FF>{LINK#S11215}精密水冷仪{/LINK}</color>后，爱诺自身的元素精通提升80点，附近的当前场上其他角色的元素精通提升80点，持续15秒。\\n\\n该命之座提供的元素精通提升效果无法叠加。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Aino_03",
+        "path": "icons/constellations/UI_Talent_S_Aino_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Aino_03.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1212,
+      "name": "齿轮差分的进位原理",
+      "description": "元素爆发精密水冷仪中的对点水冷域持续期间，若爱诺处于队伍后台，队伍中自己的当前场上角色的攻击命中附近的敌人时，「冷静一下鸭」将对该敌人发射一枚额外的水弹，基于爱诺攻击力的25%与元素精通的100%，造成水元素范围伤害。该效果每5秒至多触发一次，且造成的伤害视为元素爆发伤害。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11215}精密水冷仪{/LINK}</color>中的<color=#FFD780FF>对点水冷域</color>持续期间，若爱诺处于队伍后台，队伍中自己的当前场上角色的攻击命中附近的敌人时，<color=#FFD780FF>「冷静一下鸭」</color>将对该敌人发射一枚额外的水弹，基于爱诺攻击力的25%与元素精通的100%，造成<color=#80C0FFFF>水元素范围伤害</color>。该效果每5秒至多触发一次，且造成的伤害视为元素爆发伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Aino_02",
+        "path": "icons/constellations/UI_Talent_S_Aino_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Aino_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1213,
+      "name": "蛋糕与机关维修艺术",
+      "description": "元素爆发精密水冷仪的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11215}精密水冷仪{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Aino_01",
+        "path": "icons/constellations/UI_Talent_U_Aino_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Aino_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1214,
+      "name": "黄油与猫与供能法则",
+      "description": "元素战技妙思捕手命中敌人时，将为爱诺恢复10点元素能量，每10秒至多通过这种方式恢复一次元素能量。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11212}妙思捕手{/LINK}</color>命中敌人时，将为爱诺恢复10点元素能量，每10秒至多通过这种方式恢复一次元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Aino_01",
+        "path": "icons/constellations/UI_Talent_S_Aino_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Aino_01.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1215,
+      "name": "金属与光的不朽涡轮",
+      "description": "元素战技妙思捕手的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11212}妙思捕手{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Aino_02",
+        "path": "icons/constellations/UI_Talent_U_Aino_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Aino_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1216,
+      "name": "天才之为构造之责任",
+      "description": "施放元素爆发精密水冷仪后的15秒内，附近的当前场上角色触发的感电、绽放、月感电、月绽放、月结晶造成的伤害提升15%。\n月兆·满辉：上述反应造成的伤害额外提升20%。",
+      "descriptionRaw": "施放元素爆发<color=#FFD780FF>{LINK#S11215}精密水冷仪{/LINK}</color>后的15秒内，附近的当前场上角色触发的感电、绽放、月感电、月绽放、月结晶造成的伤害提升15%。\\n<color=#FFD780FF>月兆·满辉</color>：上述反应造成的伤害额外提升20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Aino_04",
+        "path": "icons/constellations/UI_Talent_S_Aino_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Aino_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

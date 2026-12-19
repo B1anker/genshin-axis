@@ -1,0 +1,4593 @@
+{
+  "id": "aratakiitto",
+  "yattaId": "10000057",
+  "catalogId": "aratakiitto",
+  "inCatalog": true,
+  "name": "荒泷一斗",
+  "originalName": "荒泷一斗",
+  "route": "Arataki Itto",
+  "title": "花坂豪快",
+  "detail": "活跃在稻妻城花见坂的「荒泷派」初代目头领。什么，从没听说过荒泷派？你是想找茬吗？",
+  "rarity": 5,
+  "element": "geo",
+  "elementName": "岩",
+  "weaponType": "claymore",
+  "weaponTypeName": "双手剑",
+  "region": "INAZUMA",
+  "regionName": "稻妻",
+  "native": "荒泷派",
+  "constellationName": "天牛座",
+  "bodyType": "MALE",
+  "birthday": [
+    6,
+    1
+  ],
+  "release": 1639497600,
+  "cv": {
+    "EN": "马克斯·迈特尔曼",
+    "CHS": "刘照坤",
+    "JP": "西川贵教",
+    "KR": "宋埈硕"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Itto",
+    "path": "icons/characters/UI_AvatarIcon_Itto.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Itto.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1000.986,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 17.689,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 74.66784,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 858.255,
+            "displayValue": 858.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 64.0224,
+            "displayValue": 64.02,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 15.16561,
+            "displayValue": 15.17,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101201,
+            "name": "鬼兜虫",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101201"
+          },
+          {
+            "id": 104171,
+            "name": "坚牢黄玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104171"
+          },
+          {
+            "id": 112002,
+            "name": "史莱姆凝液",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112002"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1468.0677,
+            "displayValue": 1468.07,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 109.512,
+            "displayValue": 109.51,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 25.941175,
+            "displayValue": 25.94,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101201,
+            "name": "鬼兜虫",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101201"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112002,
+            "name": "史莱姆凝液",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112002"
+          },
+          {
+            "id": 113030,
+            "name": "兽境王器",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113030"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2281.1514,
+            "displayValue": 2281.15,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 170.1648,
+            "displayValue": 170.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.308594,
+            "displayValue": 40.31,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101201,
+            "name": "鬼兜虫",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101201"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112003,
+            "name": "史莱姆清",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112003"
+          },
+          {
+            "id": 113030,
+            "name": "兽境王器",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113030"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2890.964,
+            "displayValue": 2890.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 215.6544,
+            "displayValue": 215.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 51.08416,
+            "displayValue": 51.08,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101201,
+            "name": "鬼兜虫",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101201"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112003,
+            "name": "史莱姆清",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112003"
+          },
+          {
+            "id": 113030,
+            "name": "兽境王器",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113030"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3500.7769,
+            "displayValue": 3500.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 261.144,
+            "displayValue": 261.14,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 61.859726,
+            "displayValue": 61.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101201,
+            "name": "鬼兜虫",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101201"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112004,
+            "name": "史莱姆原浆",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112004"
+          },
+          {
+            "id": 113030,
+            "name": "兽境王器",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113030"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4110.59,
+            "displayValue": 4110.59,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 306.6336,
+            "displayValue": 306.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 72.63529,
+            "displayValue": 72.64,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101201,
+            "name": "鬼兜虫",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101201"
+          },
+          {
+            "id": 104174,
+            "name": "坚牢黄玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104174"
+          },
+          {
+            "id": 112004,
+            "name": "史莱姆原浆",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112004"
+          },
+          {
+            "id": 113030,
+            "name": "兽境王器",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113030"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1000.99,
+      "atk": 17.69,
+      "def": 74.67
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2596.56,
+      "atk": 45.89,
+      "def": 193.69
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3454.81,
+      "atk": 61.05,
+      "def": 257.71
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5169.5,
+      "atk": 91.35,
+      "def": 385.62
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5779.31,
+      "atk": 102.13,
+      "def": 431.11,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6649.17,
+      "atk": 117.5,
+      "def": 495.99,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7462.25,
+      "atk": 131.87,
+      "def": 556.65,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8341.12,
+      "atk": 147.4,
+      "def": 622.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8950.93,
+      "atk": 158.17,
+      "def": 667.69,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9837.81,
+      "atk": 173.85,
+      "def": 733.85,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10447.62,
+      "atk": 184.62,
+      "def": 779.34,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11344.5,
+      "atk": 200.47,
+      "def": 846.24,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11954.32,
+      "atk": 211.25,
+      "def": 891.73,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12858.21,
+      "atk": 227.22,
+      "def": 959.16,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13314.66,
+      "atk": 252.78,
+      "def": 993.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13772.11,
+      "atk": 278.34,
+      "def": 1027.33,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10571,
+      "kind": "normal",
+      "name": "喧哗屋传说",
+      "description": "普通攻击\n进行至多四段的连续挥砍。\n在第二段与第四段攻击命中敌人时，会分别产生1层与2层「乱神之怪力」效果。\n最多拥有5层乱神之怪力，每次触发都会刷新已有的乱神之怪力持续时间。\n\n此外，施放元素战技「魔杀绝技·赤牛发破！」或进行冲刺后的一小段时间内，普通攻击连击段数不会重置。\n\n重击\n长按进行重击时，若拥有乱神之怪力，将进行不消耗体力的「荒泷逆袈裟」斩击。荒泷逆袈裟的每次攻击都将消耗一层乱神之怪力；消耗最后一层时，将施展格外强力的终结一击。\n没有乱神之怪力时，将消耗体力，进行一次猛烈的左一文字斩。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续挥砍。\\n在第二段与第四段攻击命中敌人时，会分别产生1层与2层「乱神之怪力」效果。\\n最多拥有5层乱神之怪力，每次触发都会刷新已有的乱神之怪力持续时间。\\n\\n此外，施放元素战技「魔杀绝技·赤牛发破！」或进行冲刺后的一小段时间内，普通攻击连击段数不会重置。\\n\\n<color=#FFD780FF>重击</color>\\n长按进行重击时，若拥有乱神之怪力，将进行不消耗体力的「荒泷逆袈裟」斩击。荒泷逆袈裟的每次攻击都将消耗一层乱神之怪力；消耗最后一层时，将施展格外强力的终结一击。\\n没有乱神之怪力时，将消耗体力，进行一次猛烈的左一文字斩。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_04",
+        "path": "icons/skills/Skill_A_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_04.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "76.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "91.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "117.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "91.2%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "190.9%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "90.5%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.792318,
+            0.76368,
+            0.916416,
+            1.172249,
+            0.90472,
+            0.9116,
+            1.9092,
+            20,
+            0.818335,
+            1.636323,
+            2.043855,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104323,
+              "name": "「风雅」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104323"
+            },
+            {
+              "id": 112002,
+              "name": "史莱姆凝液",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112002"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "99.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "126.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "98.6%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "206.5%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "97.8%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "88.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "177%/221%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.856809,
+            0.82584,
+            0.991008,
+            1.267664,
+            0.97836,
+            0.9858,
+            2.0646,
+            20,
+            0.884943,
+            1.769512,
+            2.210216,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "92.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "106.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "136.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "106.0%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "222.0%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "105.2%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "95.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "190%/238%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.9213,
+            0.888,
+            1.0656,
+            1.36308,
+            1.052,
+            1.06,
+            2.22,
+            20,
+            0.951552,
+            1.902701,
+            2.376576,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "101.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "97.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "117.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "149.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "116.6%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "244.2%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "115.7%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.01343,
+            0.9768,
+            1.17216,
+            1.499388,
+            1.1572,
+            1.166,
+            2.442,
+            20,
+            1.046707,
+            2.092971,
+            2.614234,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "107.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "103.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "124.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "159.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "124.0%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "259.7%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "123.1%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "111.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "223%/278%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.077921,
+            1.03896,
+            1.246752,
+            1.594804,
+            1.23084,
+            1.2402,
+            2.5974,
+            20,
+            1.113316,
+            2.22616,
+            2.780594,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "115.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "111.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "133.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "170.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "132.5%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "277.5%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "131.5%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "118.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "238%/297%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.151625,
+            1.11,
+            1.332,
+            1.70385,
+            1.315,
+            1.325,
+            2.775,
+            20,
+            1.18944,
+            2.378376,
+            2.97072,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "125.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "120.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "144.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "185.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "144.2%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "301.9%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "143.1%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "129.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "259%/323%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.252968,
+            1.20768,
+            1.449216,
+            1.853789,
+            1.43072,
+            1.4416,
+            3.0192,
+            20,
+            1.294111,
+            2.587673,
+            3.232143,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "135.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "130.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "156.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "200.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "155.8%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "326.3%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "154.6%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "139.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "280%/349%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.354311,
+            1.30536,
+            1.566432,
+            2.003728,
+            1.54644,
+            1.5582,
+            3.2634,
+            20,
+            1.398781,
+            2.79697,
+            3.493567,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "145.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "140.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "168.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "215.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "167.5%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "350.8%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "166.2%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "150.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "301%/375%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.455654,
+            1.40304,
+            1.683648,
+            2.153666,
+            1.66216,
+            1.6748,
+            3.5076,
+            20,
+            1.503452,
+            3.006267,
+            3.75499,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "156.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "151.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "181.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "231.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "180.2%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "377.4%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "178.8%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "161.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "323%/404%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.56621,
+            1.5096,
+            1.81152,
+            2.317236,
+            1.7884,
+            1.802,
+            3.774,
+            20,
+            1.617638,
+            3.234591,
+            4.040179,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "169.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "163.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "195.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "250.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "194.8%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "407.9%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "193.3%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "173.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "346%/433%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.692889,
+            1.6317,
+            1.95804,
+            2.504659,
+            1.93305,
+            1.94775,
+            4.07925,
+            20,
+            1.731825,
+            3.462915,
+            4.325368,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "184.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "177.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "213.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "272.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "211.9%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "443.8%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "210.3%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "184.6%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "369%/461%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.841863,
+            1.77529,
+            2.130348,
+            2.72507,
+            2.103158,
+            2.119152,
+            4.438224,
+            20,
+            1.846011,
+            3.69124,
+            4.610557,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "199.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "191.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "230.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "294.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "229.1%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "479.7%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "227.3%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "196.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "392%/490%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.990837,
+            1.918879,
+            2.302655,
+            2.94548,
+            2.273267,
+            2.290554,
+            4.797198,
+            20,
+            1.960197,
+            3.919564,
+            4.895747,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "214.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "206.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "247.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "316.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "246.2%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "515.6%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "244.3%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "207.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "415%/518%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            2.139811,
+            2.062469,
+            2.474963,
+            3.16589,
+            2.443375,
+            2.461956,
+            5.156172,
+            20,
+            2.074383,
+            4.147888,
+            5.180936,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "230.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "221.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "266.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "340.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟连斩伤害",
+              "value": "264.9%",
+              "template": "荒泷逆袈裟连斩伤害|{param6:F1P}"
+            },
+            {
+              "label": "荒泷逆袈裟终结伤害",
+              "value": "554.8%",
+              "template": "荒泷逆袈裟终结伤害|{param7:F1P}"
+            },
+            {
+              "label": "乱神之怪力持续时间",
+              "value": "60.0秒",
+              "template": "乱神之怪力持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "左一文字斩伤害",
+              "value": "262.9%",
+              "template": "左一文字斩伤害|{param5:F1P}"
+            },
+            {
+              "label": "左一文字斩体力消耗",
+              "value": "20.0点",
+              "template": "左一文字斩体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "218.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "438%/547%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            2.302329,
+            2.219112,
+            2.662934,
+            3.406337,
+            2.628948,
+            2.64894,
+            5.54778,
+            20,
+            2.18857,
+            4.376212,
+            5.466125,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10572,
+      "kind": "skill",
+      "name": "魔杀绝技·赤牛发破！",
+      "description": "将荒泷派编外成员小赤牛「阿丑」高速投掷出去，对命中的敌人造成岩元素伤害！「阿丑」命中敌人时，会为荒泷一斗提供1层「乱神之怪力」效果。\n\n「阿丑」会留在场上提供支援：\n·持续嘲讽周围的敌人，吸引火力；\n·耐久度按比例继承荒泷一斗的生命值上限；\n·受到伤害时，会为荒泷一斗自己提供1层「乱神之怪力」效果。每2秒至多通过这种方式提供1层；\n·耐久度耗尽或持续时间结束时会逃走，并在离开时为荒泷一斗自己提供1层「乱神之怪力」效果。\n\n长按\n调整投掷方向。\n\n「阿丑」被视为岩元素创造物；同时只能存在一个由荒泷一斗自己召唤的「阿丑」。\n\n招式名字出自小说《鬼武道》（著者·顺吉），但是照搬原文「鬼杀绝技」似乎有点版权问题，而且一斗是「鬼」啊。",
+      "descriptionRaw": "将荒泷派编外成员小赤牛「阿丑」高速投掷出去，对命中的敌人造成<color=#FFE699FF>岩元素伤害</color>！「阿丑」命中敌人时，会为荒泷一斗提供1层「乱神之怪力」效果。\\n\\n「阿丑」会留在场上提供支援：\\n·持续嘲讽周围的敌人，吸引火力；\\n·耐久度按比例继承荒泷一斗的生命值上限；\\n·受到伤害时，会为荒泷一斗自己提供1层「乱神之怪力」效果。每2秒至多通过这种方式提供1层；\\n·耐久度耗尽或持续时间结束时会逃走，并在离开时为荒泷一斗自己提供1层「乱神之怪力」效果。\\n\\n<color=#FFD780FF>长按</color>\\n调整投掷方向。\\n\\n「阿丑」被视为<color=#FFE699FF>岩元素创造物</color>；同时只能存在一个由荒泷一斗自己召唤的「阿丑」。\\n\\n<i>招式名字出自小说《鬼武道》（著者·顺吉），但是照搬原文「鬼杀绝技」似乎有点版权问题，而且一斗是「鬼」啊。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Itto_01",
+        "path": "icons/skills/Skill_S_Itto_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Itto_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "307%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.072,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104323,
+              "name": "「风雅」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104323"
+            },
+            {
+              "id": 112002,
+              "name": "史莱姆凝液",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112002"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "330%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.3024,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "353%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.5328,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "384%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.84,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "407%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            4.0704,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "430%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            4.3008,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "461%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            4.608,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "492%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            4.9152,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "522%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            5.2224,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "553%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            5.5296,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "584%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            5.8368,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "614%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            6.144,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "653%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            6.528,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "691%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            6.912,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "730%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "继承生命",
+              "value": "100%",
+              "template": "继承生命|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            7.296,
+            1,
+            6,
+            2,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10575,
+      "kind": "burst",
+      "name": "最恶鬼王·一斗轰临！！",
+      "description": "是时候展现荒泷派的一斗之威名了！在接下来的一段时间内化身「怒目鬼王」，使用鬼王金碎棒战斗。\n具有如下特性：\n·普通攻击、重击与下落攻击造成的伤害转为无法被附魔覆盖的岩元素伤害；\n·提高荒泷一斗普通攻击的攻击速度，并基于其防御力，提高攻击力；\n·第一与第三段攻击在命中敌人时，将为荒泷一斗自己提供1层「乱神之怪力」效果；\n·荒泷一斗的所有元素抗性与物理抗性降低20%。\n\n「怒目鬼王」状态将在荒泷一斗退场时解除。\n\n一斗奥义中的奥义（自称）。为了变强去模仿其他东西没有意义，因为世界上最强最恶的鬼王即「荒泷一斗」是也。那一斗只要去模仿一斗就可以了！\n翔太觉得很帅。",
+      "descriptionRaw": "是时候展现荒泷派的一斗之威名了！在接下来的一段时间内化身「怒目鬼王」，使用鬼王金碎棒战斗。\\n具有如下特性：\\n·普通攻击、重击与下落攻击造成的伤害转为无法被附魔覆盖的<color=#FFE699FF>岩元素伤害</color>；\\n·提高荒泷一斗普通攻击的攻击速度，并基于其防御力，提高攻击力；\\n·第一与第三段攻击在命中敌人时，将为荒泷一斗自己提供1层「乱神之怪力」效果；\\n·荒泷一斗的所有元素抗性与物理抗性降低20%。\\n\\n「怒目鬼王」状态将在荒泷一斗退场时解除。\\n\\n<i>一斗奥义中的奥义（自称）。为了变强去模仿其他东西没有意义，因为世界上最强最恶的鬼王即「荒泷一斗」是也。那一斗只要去模仿一斗就可以了！</i>\\n<i>翔太觉得很帅。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Itto_01",
+        "path": "icons/skills/Skill_E_Itto_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Itto_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "57.6%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            0.576,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104323,
+              "name": "「风雅」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104323"
+            },
+            {
+              "id": 112002,
+              "name": "史莱姆凝液",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112002"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "61.9%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            0.6192,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "66.2%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            0.6624,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "72.0%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            0.72,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "76.3%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            0.7632,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "80.6%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            0.8064,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "86.4%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            0.864,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "92.2%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            0.9216,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "97.9%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            0.9792,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "103.7%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            1.0368,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "109.4%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            1.0944,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "115.2%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            1.152,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "122.4%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            1.224,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "129.6%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            1.296,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "攻击力提高",
+              "value": "136.8%防御力",
+              "template": "攻击力提高|{param2:F1P}防御力"
+            },
+            {
+              "label": "攻击速度提高",
+              "value": "10%",
+              "template": "攻击速度提高|{param1:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "11.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.1,
+            1.368,
+            0.2,
+            11,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 5721,
+      "name": "荒泷第一",
+      "description": "荒泷一斗施展连续的「荒泷逆袈裟」时，获得以下效果：\n·每次斩击都将使接下来的斩击攻击速度提升10%，通过这种方法至多提升30%；\n·提升抗打断能力。\n\n这些效果将在连续施展结束时消失。",
+      "descriptionRaw": "荒泷一斗施展连续的「荒泷逆袈裟」时，获得以下效果：\\n·每次斩击都将使接下来的斩击攻击速度提升10%，通过这种方法至多提升30%；\\n·提升抗打断能力。\\n\\n这些效果将在连续施展结束时消失。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Itto_05",
+        "path": "icons/talents/UI_Talent_S_Itto_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Itto_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 5722,
+      "name": "赤鬼之血",
+      "description": "「荒泷逆袈裟」造成的伤害提高，伤害提高值基于荒泷一斗防御力的35%。",
+      "descriptionRaw": "「荒泷逆袈裟」造成的伤害提高，伤害提高值基于荒泷一斗防御力的35%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Itto_06",
+        "path": "icons/talents/UI_Talent_S_Itto_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Itto_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 5723,
+      "name": "干裂枝碎",
+      "description": "队伍中自己的角色通过攻击树木获取木材时，有25%的几率获得额外的木材。",
+      "descriptionRaw": "队伍中自己的角色通过攻击树木获取木材时，有25%的几率获得额外的木材。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Itto_07",
+        "path": "icons/talents/UI_Talent_S_Itto_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Itto_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 571,
+      "name": "倘若不知，我讲你听",
+      "description": "施放最恶鬼王·一斗轰临！！后，荒泷一斗获得2层「乱神之怪力」效果。1秒后，荒泷一斗每0.5秒再获得1层「乱神之怪力」效果，持续1.5秒。",
+      "descriptionRaw": "施放<color=#FFD780FF>最恶鬼王·一斗轰临！！</color>后，荒泷一斗获得2层「乱神之怪力」效果。1秒后，荒泷一斗每0.5秒再获得1层「乱神之怪力」效果，持续1.5秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Itto_01",
+        "path": "icons/constellations/UI_Talent_S_Itto_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Itto_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 572,
+      "name": "纠集众人，斗倒御岳",
+      "description": "施放最恶鬼王·一斗轰临！！后，队伍中每个元素类型为岩元素的角色，都将使其冷却时间减少1.5秒，使荒泷一斗的元素能量恢复6点。\n通过这种方式，至多减少4.5秒冷却时间，恢复18点元素能量。",
+      "descriptionRaw": "施放<color=#FFD780FF>最恶鬼王·一斗轰临！！</color>后，队伍中每个元素类型为<color=#FFE699FF>岩元素</color>的角色，都将使其冷却时间减少1.5秒，使荒泷一斗的元素能量恢复6点。\\n通过这种方式，至多减少4.5秒冷却时间，恢复18点元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Itto_02",
+        "path": "icons/constellations/UI_Talent_S_Itto_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Itto_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 573,
+      "name": "水陆自在，牛王同行",
+      "description": "魔杀绝技·赤牛发破！的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>魔杀绝技·赤牛发破！</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Itto_01",
+        "path": "icons/constellations/UI_Talent_U_Itto_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Itto_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 574,
+      "name": "奉行牢狱，茶饭之所",
+      "description": "最恶鬼王·一斗轰临！！施加的「怒目鬼王」状态结束后，附近的队伍中所有角色的防御力提升20%，攻击力提升20%，持续10秒。",
+      "descriptionRaw": "<color=#FFD780FF>最恶鬼王·一斗轰临！！</color>施加的「怒目鬼王」状态结束后，附近的队伍中所有角色的防御力提升20%，攻击力提升20%，持续10秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Itto_03",
+        "path": "icons/constellations/UI_Talent_S_Itto_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Itto_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 575,
+      "name": "十年花坂，皆知我名",
+      "description": "最恶鬼王·一斗轰临！！的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>最恶鬼王·一斗轰临！！</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Itto_02",
+        "path": "icons/constellations/UI_Talent_U_Itto_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Itto_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 576,
+      "name": "在下荒泷一斗是也",
+      "description": "荒泷一斗的重击的暴击伤害提高70%；此外，施展「荒泷逆袈裟」时，有50%的几率不消耗「乱神之怪力」。",
+      "descriptionRaw": "荒泷一斗的重击的暴击伤害提高70%；此外，施展「荒泷逆袈裟」时，有50%的几率不消耗「乱神之怪力」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Itto_04",
+        "path": "icons/constellations/UI_Talent_S_Itto_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Itto_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

@@ -1,0 +1,4593 @@
+{
+  "id": "chevreuse",
+  "yattaId": "10000090",
+  "catalogId": "chevreuse",
+  "inCatalog": true,
+  "name": "夏沃蕾",
+  "originalName": "夏沃蕾",
+  "route": "Chevreuse",
+  "title": "明律决罚",
+  "detail": "时刻恪守着心中「正义」的特巡队队长，手中的铳枪只会指向负罪之人。",
+  "rarity": 4,
+  "element": "pyro",
+  "elementName": "火",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "FONTAINE",
+  "regionName": "枫丹",
+  "native": "特巡队",
+  "constellationName": "剑铳座",
+  "bodyType": "GIRL",
+  "birthday": [
+    1,
+    10
+  ],
+  "release": 1704816000,
+  "cv": {
+    "EN": "艾丽卡·林德贝克",
+    "CHS": "潘丹妮",
+    "JP": "下地紫野",
+    "KR": "蔡敏智"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Chevreuse",
+    "path": "icons/characters/UI_AvatarIcon_Chevreuse.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Chevreuse.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_HP_PERCENT",
+    "name": "生命值"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1002.9701,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 16.20528,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 50.70135,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 749.27,
+            "displayValue": 749.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 37.8765,
+            "displayValue": 37.88,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 12.106458,
+            "displayValue": 12.11,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101235,
+            "name": "柔灯铃",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101235"
+          },
+          {
+            "id": 104111,
+            "name": "燃愿玛瑙碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104111"
+          },
+          {
+            "id": 112083,
+            "name": "啮合齿轮",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112083"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1281.6461,
+            "displayValue": 1281.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 64.78875,
+            "displayValue": 64.79,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 20.708414,
+            "displayValue": 20.71,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101235,
+            "name": "柔灯铃",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101235"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112083,
+            "name": "啮合齿轮",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112083"
+          },
+          {
+            "id": 113053,
+            "name": "原海麟角",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113053"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1991.4808,
+            "displayValue": 1991.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 100.67175,
+            "displayValue": 100.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 32.177692,
+            "displayValue": 32.18,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101235,
+            "name": "柔灯铃",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101235"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112084,
+            "name": "机关正齿轮",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112084"
+          },
+          {
+            "id": 113053,
+            "name": "原海麟角",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113053"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2523.857,
+            "displayValue": 2523.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 127.584,
+            "displayValue": 127.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.779648,
+            "displayValue": 40.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101235,
+            "name": "柔灯铃",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101235"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112084,
+            "name": "机关正齿轮",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112084"
+          },
+          {
+            "id": 113053,
+            "name": "原海麟角",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113053"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3056.233,
+            "displayValue": 3056.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 154.49625,
+            "displayValue": 154.5,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 49.381603,
+            "displayValue": 49.38,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101235,
+            "name": "柔灯铃",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101235"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112085,
+            "name": "奇械机芯齿轮",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112085"
+          },
+          {
+            "id": 113053,
+            "name": "原海麟角",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113053"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3588.6091,
+            "displayValue": 3588.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 181.4085,
+            "displayValue": 181.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 57.983562,
+            "displayValue": 57.98,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101235,
+            "name": "柔灯铃",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101235"
+          },
+          {
+            "id": 104114,
+            "name": "燃愿玛瑙",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104114"
+          },
+          {
+            "id": 112085,
+            "name": "奇械机芯齿轮",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112085"
+          },
+          {
+            "id": 113053,
+            "name": "原海麟角",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113053"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1002.97,
+      "atk": 16.21,
+      "def": 50.7
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2576.63,
+      "atk": 41.63,
+      "def": 130.25
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3325.9,
+      "atk": 53.74,
+      "def": 168.13
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4981.8,
+      "atk": 80.49,
+      "def": 251.84
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5514.18,
+      "atk": 89.09,
+      "def": 278.75,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6342.63,
+      "atk": 102.48,
+      "def": 320.63,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7052.47,
+      "atk": 113.95,
+      "def": 356.51,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7880.92,
+      "atk": 127.34,
+      "def": 398.39,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8413.3,
+      "atk": 135.94,
+      "def": 425.3,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9240.75,
+      "atk": 149.31,
+      "def": 467.13,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 9773.12,
+      "atk": 157.91,
+      "def": 494.04,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10601.58,
+      "atk": 171.29,
+      "def": 535.92,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11133.95,
+      "atk": 179.9,
+      "def": 562.83,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 11962.41,
+      "atk": 193.28,
+      "def": 604.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12375.63,
+      "atk": 217.93,
+      "def": 625.6,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 12789.86,
+      "atk": 242.59,
+      "def": 646.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10901,
+      "kind": "normal",
+      "name": "线列枪刺·改",
+      "description": "普通攻击\n进行至多四段的连续枪击。\n\n重击\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续枪击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "27.6%+32.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "77.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "121.7%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.531299,
+            0.493107,
+            0.276449,
+            0.324527,
+            0.772615,
+            1.2169,
+            25,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104344,
+              "name": "「秩序」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104344"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "57.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "53.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "29.9%+35.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "83.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "131.6%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.574545,
+            0.533243,
+            0.298951,
+            0.350942,
+            0.835503,
+            1.31595,
+            25,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "61.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "57.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "32.1%+37.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "89.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "141.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.61779,
+            0.57338,
+            0.321453,
+            0.377357,
+            0.89839,
+            1.415,
+            25,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "35.4%+41.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "98.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "155.7%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.679569,
+            0.630718,
+            0.353598,
+            0.415093,
+            0.988229,
+            1.5565,
+            25,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "67.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "37.6%+44.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "105.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "165.6%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.722814,
+            0.670855,
+            0.3761,
+            0.441508,
+            1.051116,
+            1.65555,
+            25,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "77.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "40.2%+47.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "112.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "176.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.772237,
+            0.716725,
+            0.401816,
+            0.471697,
+            1.122988,
+            1.76875,
+            25,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "84.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "43.7%+51.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "122.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "192.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.840194,
+            0.779797,
+            0.437176,
+            0.513206,
+            1.22181,
+            1.9244,
+            25,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "90.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "84.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "47.3%+55.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "132.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "208.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.908151,
+            0.842869,
+            0.472535,
+            0.554715,
+            1.320633,
+            2.08005,
+            25,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "97.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "90.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "50.8%+59.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "141.9%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "223.6%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.976108,
+            0.90594,
+            0.507895,
+            0.596225,
+            1.419456,
+            2.2357,
+            25,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "105.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "97.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "54.6%+64.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "152.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "240.6%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.050243,
+            0.974746,
+            0.546469,
+            0.641508,
+            1.527263,
+            2.4055,
+            25,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "112.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "104.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "58.5%+68.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "163.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "257.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.124378,
+            1.043552,
+            0.585044,
+            0.68679,
+            1.63507,
+            2.5753,
+            25,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "119.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "111.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "62.4%+73.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "174.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "274.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.198513,
+            1.112357,
+            0.623618,
+            0.732073,
+            1.742877,
+            2.7451,
+            25,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "127.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "118.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "66.2%+77.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "185.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "291.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.272647,
+            1.181163,
+            0.662192,
+            0.777356,
+            1.850683,
+            2.9149,
+            25,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "134.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "125.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "70.1%+82.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "195.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "308.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.346782,
+            1.249968,
+            0.700767,
+            0.822639,
+            1.95849,
+            3.0847,
+            25,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "142.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "131.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "73.9%+86.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "206.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "325.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.420917,
+            1.318774,
+            0.739341,
+            0.867922,
+            2.066297,
+            3.2545,
+            25,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10902,
+      "kind": "skill",
+      "name": "近迫式急促拦射",
+      "description": "夏沃蕾将铳枪快速抵肩，射击敌人，造成火元素范围伤害。\n夏沃蕾进行射击后的一段时间内，将持续为当前场上自己的角色恢复生命值，回复量受益于夏沃蕾的生命值上限。\n长按时将以不同的方式施放。\n\n长按\n进入瞄准状态，锁定准星内的一名敌人，进行更为精确的拦截射击；若夏沃蕾拥有「超量装药弹头」，则转为发射「超量装药弹头」，造成范围更大、伤害更高的火元素伤害。\n夏沃蕾将在队伍中附近的角色触发超载反应时获得1枚「超量装药弹头」。至多同时持有1枚「超量装药弹头」。\n\n始基力：荒性\n每隔一段时间，夏沃蕾的「近迫式急促拦射」命中时，将唤出流涌之刃，造成具有荒性的火元素伤害。\n\n「其实训练条令里只有『拦射』这个术语，但有本小说的主角认为，包含专业词汇的招式名能让自己人更有干劲，让敌人输在气势的起跑线上…我觉得很有道理，就改了改条令！」",
+      "descriptionRaw": "夏沃蕾将铳枪快速抵肩，射击敌人，造成<color=#FF9999FF>火元素范围伤害</color>。\\n夏沃蕾进行射击后的一段时间内，将持续为当前场上自己的角色恢复生命值，回复量受益于夏沃蕾的生命值上限。\\n长按时将以不同的方式施放。\\n\\n<color=#FFD780FF>长按</color>\\n进入瞄准状态，锁定准星内的一名敌人，进行更为精确的拦截射击；若夏沃蕾拥有「超量装药弹头」，则转为发射「超量装药弹头」，造成范围更大、伤害更高的<color=#FF9999FF>火元素伤害</color>。\\n夏沃蕾将在队伍中附近的角色触发超载反应时获得1枚「超量装药弹头」。至多同时持有1枚「超量装药弹头」。\\n\\n<color=#FFD780FF>始基力：荒性</color>\\n每隔一段时间，夏沃蕾的「近迫式急促拦射」命中时，将唤出流涌之刃，造成具有荒性的<color=#FF9999FF>火元素伤害</color>。\\n\\n<i>「其实训练条令里只有『拦射』这个术语，但有本小说的主角认为，包含专业词汇的招式名能让自己人更有干劲，让敌人输在气势的起跑线上…我觉得很有道理，就改了改条令！」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Chevreuse_01",
+        "path": "icons/skills/Skill_S_Chevreuse_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Chevreuse_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "115.2%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "172.8%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "282.4%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "2.67%生命值上限+257",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "28.8%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            1.152,
+            1.728,
+            2.824,
+            12,
+            0.026667,
+            256.79184,
+            0.288,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104344,
+              "name": "「秩序」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104344"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "123.8%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "185.8%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "303.6%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "2.87%生命值上限+282",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "31.0%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            1.2384,
+            1.8576,
+            3.0358,
+            12,
+            0.028667,
+            282.47458,
+            0.3096,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "132.5%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "198.7%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "324.8%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "3.07%生命值上限+310",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "33.1%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            1.3248,
+            1.9872,
+            3.2476,
+            12,
+            0.030667,
+            310.29758,
+            0.3312,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "144.0%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "216.0%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "353.0%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "3.33%生命值上限+340",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "36.0%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            1.44,
+            2.16,
+            3.53,
+            12,
+            0.033333,
+            340.26077,
+            0.36,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "152.6%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "229.0%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "374.2%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "3.53%生命值上限+372",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "38.2%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            1.5264,
+            2.2896,
+            3.7418,
+            12,
+            0.035333,
+            372.36423,
+            0.3816,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "161.3%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "241.9%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "395.4%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "3.73%生命值上限+407",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "40.3%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            1.6128,
+            2.4192,
+            3.9536,
+            12,
+            0.037333,
+            406.60788,
+            0.4032,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "172.8%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "259.2%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "423.6%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "4.00%生命值上限+443",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "43.2%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            1.728,
+            2.592,
+            4.236,
+            12,
+            0.04,
+            442.9918,
+            0.432,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "184.3%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "276.5%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "451.8%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "4.27%生命值上限+482",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "46.1%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            1.8432,
+            2.7648,
+            4.5184,
+            12,
+            0.042667,
+            481.51593,
+            0.4608,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "195.8%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "293.8%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "480.1%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "4.53%生命值上限+522",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "49.0%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            1.9584,
+            2.9376,
+            4.8008,
+            12,
+            0.045333,
+            522.1803,
+            0.4896,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "207.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "311.0%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "508.3%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "4.80%生命值上限+565",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "51.8%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            2.0736,
+            3.1104,
+            5.0832,
+            12,
+            0.048,
+            564.98486,
+            0.5184,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "218.9%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "328.3%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "536.6%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "5.07%生命值上限+610",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "54.7%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            2.1888,
+            3.2832,
+            5.3656,
+            12,
+            0.050667,
+            609.9297,
+            0.5472,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "230.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "345.6%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "564.8%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "5.33%生命值上限+657",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "57.6%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            2.304,
+            3.456,
+            5.648,
+            12,
+            0.053333,
+            657.0147,
+            0.576,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "244.8%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "367.2%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "600.1%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "5.67%生命值上限+706",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "61.2%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            2.448,
+            3.672,
+            6.001,
+            12,
+            0.056667,
+            706.24,
+            0.612,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "259.2%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "388.8%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "635.4%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "6.00%生命值上限+758",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "64.8%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            2.592,
+            3.888,
+            6.354,
+            12,
+            0.06,
+            757.6055,
+            0.648,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "273.6%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "410.4%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "「超量装药弹头」伤害",
+              "value": "670.7%",
+              "template": "「超量装药弹头」伤害|{param3:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "6.33%生命值上限+811",
+              "template": "持续治疗量|{param5:F2P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "治疗持续时间",
+              "value": "12.0秒",
+              "template": "治疗持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "68.4%",
+              "template": "流涌之刃伤害|{param7:F1P}"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            2.736,
+            4.104,
+            6.707,
+            12,
+            0.063333,
+            811.11127,
+            0.684,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10905,
+      "kind": "burst",
+      "name": "圆阵掷弹爆轰术",
+      "description": "夏沃蕾以铳枪向敌人投射爆轰榴弹，造成火元素范围伤害。爆轰榴弹命中后，将分裂成许多二重毁伤弹。\n二重毁伤弹将在短暂间隔后爆炸，对附近的敌人造成火元素伤害。\n\n「照理来说，轰炸一块方形的区域，就能有效打击结阵的敌人，可惜爆炸的冲击波截面就像大部分蛋糕，是圆形的，所以飞散的榴弹也只能像蛋糕边缘的水果那样，呈环形排布开来。」",
+      "descriptionRaw": "夏沃蕾以铳枪向敌人投射爆轰榴弹，造成<color=#FF9999FF>火元素范围伤害</color>。爆轰榴弹命中后，将分裂成许多二重毁伤弹。\\n二重毁伤弹将在短暂间隔后爆炸，对附近的敌人造成<color=#FF9999FF>火元素伤害</color>。\\n\\n<i>「照理来说，轰炸一块方形的区域，就能有效打击结阵的敌人，可惜爆炸的冲击波截面就像大部分蛋糕，是圆形的，所以飞散的榴弹也只能像蛋糕边缘的水果那样，呈环形排布开来。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Chevreuse_01",
+        "path": "icons/skills/Skill_E_Chevreuse_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Chevreuse_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "368.2%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "49.1%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.6816,
+            0.49088,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104344,
+              "name": "「秩序」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104344"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "395.8%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "52.8%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.95772,
+            0.527696,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "423.4%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "56.5%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.23384,
+            0.564512,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "460.2%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "61.4%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.602,
+            0.6136,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "487.8%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "65.0%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.87812,
+            0.650416,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "515.4%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "68.7%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.15424,
+            0.687232,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "552.2%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "73.6%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.5224,
+            0.73632,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "589.1%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "78.5%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.89056,
+            0.785408,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "625.9%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "83.4%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.25872,
+            0.834496,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "662.7%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "88.4%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.62688,
+            0.883584,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "699.5%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "93.3%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.99504,
+            0.932672,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "736.3%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "98.2%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            7.3632,
+            0.98176,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "782.3%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "104.3%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            7.8234,
+            1.04312,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "828.4%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "110.4%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            8.2836,
+            1.10448,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆轰榴弹伤害",
+              "value": "874.4%",
+              "template": "爆轰榴弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "二重毁伤弹伤害",
+              "value": "116.6%",
+              "template": "二重毁伤弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            8.7438,
+            1.16584,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 9021,
+      "name": "尖兵协同战法",
+      "description": "队伍中所有角色的元素类型均为火元素与雷元素，并且至少有一名火元素角色、一名雷元素角色时：\n夏沃蕾将为队伍中附近的角色施加「协同战法」：角色触发超载反应后，受本次反应影响的敌人的火元素与雷元素抗性降低40%，持续6秒。\n当队伍中角色的元素类型不满足本突破天赋的条件时，将移除已有的协同战法效果。",
+      "descriptionRaw": "队伍中所有角色的元素类型均为<color=#FF9999FF>火元素</color>与<color=#FFACFFFF>雷元素</color>，并且至少有一名火元素角色、一名雷元素角色时：\\n夏沃蕾将为队伍中附近的角色施加「协同战法」：角色触发超载反应后，受本次反应影响的敌人的<color=#FF9999FF>火元素</color>与<color=#FFACFFFF>雷元素</color>抗性降低40%，持续6秒。\\n当队伍中角色的元素类型不满足本突破天赋的条件时，将移除已有的协同战法效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Chevreuse_05",
+        "path": "icons/talents/UI_Talent_S_Chevreuse_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Chevreuse_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 9022,
+      "name": "纵阵武力统筹",
+      "description": "夏沃蕾发射近迫式急促拦射的「超量装药弹头」后，基于夏沃蕾的生命值上限，每1000点生命值上限都将使队伍中附近的所有火元素与雷元素角色的攻击力提升1%，持续30秒，至多通过这种方式提升40%攻击力。",
+      "descriptionRaw": "夏沃蕾发射<color=#FFD780FF>近迫式急促拦射</color>的「超量装药弹头」后，基于夏沃蕾的生命值上限，每1000点生命值上限都将使队伍中附近的所有<color=#FF9999FF>火元素</color>与<color=#FFACFFFF>雷元素</color>角色的攻击力提升1%，持续30秒，至多通过这种方式提升40%攻击力。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Chevreuse_06",
+        "path": "icons/talents/UI_Talent_S_Chevreuse_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Chevreuse_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 9023,
+      "name": "迅捷行军策略",
+      "description": "队伍中自己的角色冲刺消耗的体力降低20%。\n无法与效果完全相同的固有天赋叠加。",
+      "descriptionRaw": "队伍中自己的角色冲刺消耗的体力降低20%。\\n无法与效果完全相同的固有天赋叠加。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Explosion_Sprint",
+        "path": "icons/talents/UI_Talent_Explosion_Sprint.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Explosion_Sprint.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 901,
+      "name": "稳固阵线的魄力",
+      "description": "当前场上处于「协同战法」状态下的角色（不包括夏沃蕾自己）触发超载反应时，将恢复6点元素能量。此效果每10秒至多触发一次。\n需要解锁突破天赋「尖兵协同战法」。",
+      "descriptionRaw": "当前场上处于「协同战法」状态下的角色（不包括夏沃蕾自己）触发超载反应时，将恢复6点元素能量。此效果每10秒至多触发一次。\\n需要解锁突破天赋「尖兵协同战法」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Chevreuse_01",
+        "path": "icons/constellations/UI_Talent_S_Chevreuse_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Chevreuse_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 902,
+      "name": "诱导殉爆的狙击",
+      "description": "长按施放近迫式急促拦射的射击命中时，将在命中位置附近引发2次连锁殉爆，每次殉爆造成相当于夏沃蕾120%攻击力的火元素伤害。此效果每10秒至多触发1次，通过这种方式造成的伤害视为元素战技伤害。",
+      "descriptionRaw": "长按施放<color=#FFD780FF>近迫式急促拦射</color>的射击命中时，将在命中位置附近引发2次连锁殉爆，每次殉爆造成相当于夏沃蕾120%攻击力的<color=#FF9999FF>火元素伤害</color>。此效果每10秒至多触发1次，通过这种方式造成的伤害视为元素战技伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Chevreuse_02",
+        "path": "icons/constellations/UI_Talent_S_Chevreuse_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Chevreuse_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 903,
+      "name": "娴熟复装的技巧",
+      "description": "近迫式急促拦射的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>近迫式急促拦射</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Chevreuse_01",
+        "path": "icons/constellations/UI_Talent_U_Chevreuse_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Chevreuse_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 904,
+      "name": "多重速射的秘诀",
+      "description": "施放圆阵掷弹爆轰术后，夏沃蕾长按施放近迫式急促拦射不会进入冷却，该效果至多持续6秒，将在长按施放近迫式急促拦射2次后移除。",
+      "descriptionRaw": "施放<color=#FFD780FF>圆阵掷弹爆轰术</color>后，夏沃蕾长按施放<color=#FFD780FF>近迫式急促拦射</color>不会进入冷却，该效果至多持续6秒，将在长按施放近迫式急促拦射2次后移除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Chevreuse_03",
+        "path": "icons/constellations/UI_Talent_S_Chevreuse_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Chevreuse_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 905,
+      "name": "增量火力的毁伤",
+      "description": "圆阵掷弹爆轰术的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>圆阵掷弹爆轰术</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Chevreuse_02",
+        "path": "icons/constellations/UI_Talent_U_Chevreuse_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Chevreuse_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 906,
+      "name": "终结罪恶的追缉",
+      "description": "近迫式急促拦射的治疗效果持续12秒后，将为队伍中附近的所有角色恢复一次生命值，回复量相当于夏沃蕾生命值上限的10%。\n队伍中的角色受到「近迫式急促拦射」的治疗后，获得20%火元素伤害加成与雷元素伤害加成，持续8秒，此效果至多叠加3层，每层独立计算持续时间。",
+      "descriptionRaw": "<color=#FFD780FF>近迫式急促拦射</color>的治疗效果持续12秒后，将为队伍中附近的所有角色恢复一次生命值，回复量相当于夏沃蕾生命值上限的10%。\\n队伍中的角色受到「近迫式急促拦射」的治疗后，获得20%<color=#FF9999FF>火元素伤害加成</color>与<color=#FFACFFFF>雷元素伤害加成</color>，持续8秒，此效果至多叠加3层，每层独立计算持续时间。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Chevreuse_04",
+        "path": "icons/constellations/UI_Talent_S_Chevreuse_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Chevreuse_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

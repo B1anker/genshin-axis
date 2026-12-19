@@ -1,0 +1,4238 @@
+{
+  "id": "prune",
+  "yattaId": "10000132",
+  "catalogId": "prune",
+  "inCatalog": true,
+  "name": "布伦妮",
+  "originalName": "布伦妮",
+  "route": "Prune",
+  "title": "稚梦归心",
+  "detail": "小小的「魔女猎人」。从挪德卡莱跋涉而来，只为了讨伐那位在她口中以大欺小、无恶不作的魔女。",
+  "rarity": 4,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "蒙德城",
+  "constellationName": "魔塔座",
+  "bodyType": "LOLI",
+  "birthday": [
+    11,
+    20
+  ],
+  "release": 1779138000,
+  "cv": {
+    "EN": "爱丽丝·希莫拉",
+    "CHS": "宴宁",
+    "JP": "长月葵",
+    "KR": "张睿娜"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Prune",
+    "path": "icons/characters/UI_AvatarIcon_Prune.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Prune.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ATTACK_PERCENT",
+    "name": "攻击力"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 811.494,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 18.52032,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 48.64125,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 606.22754,
+            "displayValue": 606.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 36.3375,
+            "displayValue": 36.34,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 13.835952,
+            "displayValue": 13.84,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101268,
+            "name": "冬凌草",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101266"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112035,
+            "name": "寻宝鸦印",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112035"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1036.9681,
+            "displayValue": 1036.97,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 62.15625,
+            "displayValue": 62.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.66676,
+            "displayValue": 23.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101268,
+            "name": "冬凌草",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101266"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112035,
+            "name": "寻宝鸦印",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112035"
+          },
+          {
+            "id": 113079,
+            "name": "漫光的辉角",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113079"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1611.2891,
+            "displayValue": 1611.29,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 96.58125,
+            "displayValue": 96.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 36.774506,
+            "displayValue": 36.77,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101268,
+            "name": "冬凌草",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101266"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112036,
+            "name": "藏银鸦印",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112036"
+          },
+          {
+            "id": 113079,
+            "name": "漫光的辉角",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113079"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2042.0297,
+            "displayValue": 2042.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 122.4,
+            "displayValue": 122.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 46.605312,
+            "displayValue": 46.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101268,
+            "name": "冬凌草",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101266"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112036,
+            "name": "藏银鸦印",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112036"
+          },
+          {
+            "id": 113079,
+            "name": "漫光的辉角",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113079"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2472.7703,
+            "displayValue": 2472.77,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 148.21875,
+            "displayValue": 148.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 56.43612,
+            "displayValue": 56.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101268,
+            "name": "冬凌草",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101266"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112037,
+            "name": "攫金鸦印",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112037"
+          },
+          {
+            "id": 113079,
+            "name": "漫光的辉角",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113079"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2903.511,
+            "displayValue": 2903.51,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 174.0375,
+            "displayValue": 174.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 66.26693,
+            "displayValue": 66.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101268,
+            "name": "冬凌草",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101266"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112037,
+            "name": "攫金鸦印",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112037"
+          },
+          {
+            "id": 113079,
+            "name": "漫光的辉角",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113079"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 811.49,
+      "atk": 18.52,
+      "def": 48.64
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2084.73,
+      "atk": 47.58,
+      "def": 124.96
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2690.96,
+      "atk": 61.41,
+      "def": 161.3
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4030.73,
+      "atk": 91.99,
+      "def": 241.6
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4461.47,
+      "atk": 101.82,
+      "def": 267.42,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5131.77,
+      "atk": 117.12,
+      "def": 307.6,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5706.09,
+      "atk": 130.23,
+      "def": 342.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6376.38,
+      "atk": 145.53,
+      "def": 382.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 6807.12,
+      "atk": 155.36,
+      "def": 408.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7476.61,
+      "atk": 170.64,
+      "def": 448.15,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 7907.35,
+      "atk": 180.47,
+      "def": 473.97,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8577.64,
+      "atk": 195.76,
+      "def": 514.15,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9008.38,
+      "atk": 205.6,
+      "def": 539.97,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 9678.67,
+      "atk": 220.89,
+      "def": 580.14,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 10013.01,
+      "atk": 249.06,
+      "def": 600.18,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 10348.16,
+      "atk": 277.25,
+      "def": 620.27,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11321,
+      "kind": "normal",
+      "name": "隆咚咚·破魔之锤",
+      "description": "普通攻击\n挥舞「狩灾誓锤」，进行至多三段的攻击，造成风元素伤害。\n\n重击\n消耗一定体力，以升势挥锤，对前方的敌人造成风元素伤害。\n\n下落攻击\n凝聚风元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成风元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n挥舞「狩灾誓锤」，进行至多三段的攻击，造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，以升势挥锤，对前方的敌人造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n凝聚风元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#80FFD7FF>风元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "48.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "68.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "133.5%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "113.6%/141.9%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.486208,
+            0.482808,
+            0.679768,
+            1.3352,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104304,
+              "name": "「抗争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104304"
+            },
+            {
+              "id": 112035,
+              "name": "寻宝鸦印",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112035"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "73.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "143.5%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "122.9%/153.5%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.522674,
+            0.519019,
+            0.730751,
+            1.43534,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "78.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "153.5%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132.1%/165.0%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.559139,
+            0.555229,
+            0.781733,
+            1.53548,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "85.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "166.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145.3%/181.5%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.60776,
+            0.60351,
+            0.84971,
+            1.669,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "64.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "90.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "176.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "154.6%/193.1%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.644226,
+            0.639721,
+            0.900693,
+            1.76914,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "67.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "95.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "186.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165.2%/206.3%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.680691,
+            0.675931,
+            0.951675,
+            1.86928,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "72.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "102.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "200.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "179.7%/224.5%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.729312,
+            0.724212,
+            1.019652,
+            2.0028,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "77.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "108.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "213.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194.2%/242.6%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.777933,
+            0.772493,
+            1.087629,
+            2.13632,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "115.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "227.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "208.8%/260.8%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.826554,
+            0.820774,
+            1.155606,
+            2.26984,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "87.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "86.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "122.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "240.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "224.6%/280.6%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.875174,
+            0.869054,
+            1.223582,
+            2.40336,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "92.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "91.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "129.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "253.7%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240.5%/300.4%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.923795,
+            0.917335,
+            1.291559,
+            2.53688,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "97.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "96.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "136.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "267.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256.3%/320.2%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            0.972416,
+            0.965616,
+            1.359536,
+            2.6704,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "103.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "102.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "144.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "283.7%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272.2%/340.0%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            1.033192,
+            1.025967,
+            1.444507,
+            2.8373,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "109.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "108.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "152.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "300.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288.0%/359.8%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            1.093968,
+            1.086318,
+            1.529478,
+            3.0042,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "115.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "114.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "161.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "317.1%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "303.9%/379.6%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            }
+          ],
+          "params": [
+            1.154744,
+            1.146669,
+            1.614449,
+            3.1711,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11322,
+      "kind": "skill",
+      "name": "叮铃铃·猎魔之音",
+      "description": "怀揣着打败「邪恶」魔女、拯救「德斯卡戴」的决心，解放风的力量吧！布伦妮使用「狩灾誓锤」敲击「诱巫饵铃」，造成风元素伤害。\n若布伦妮通过该次攻击对敌人触发了扩散或星扩散反应，则在接下来6秒内，叮铃铃·猎魔之音将被替换为咚锵锵·裁魔之惩。\n\n咚锵锵·裁魔之惩\n将先前参与扩散或星扩散反应的元素类型缠绕于锤，并使「狩灾誓锤」发生元素转化，点按施放时，布伦妮跃起并将「狩灾誓锤」向前踢出，对面前的敌人造成对应的元素类型伤害。",
+      "descriptionRaw": "怀揣着打败「邪恶」魔女、拯救「德斯卡戴」的决心，解放风的力量吧！布伦妮使用「狩灾誓锤」敲击「诱巫饵铃」，造成<color=#80FFD7FF>风元素伤害</color>。\\n若布伦妮通过该次攻击对敌人触发了扩散或星扩散反应，则在接下来6秒内，<color=#FFD780FF>叮铃铃·猎魔之音</color>将被替换为<color=#FFD780FF>咚锵锵·裁魔之惩</color>。\\n\\n<color=#FFD780FF>咚锵锵·裁魔之惩</color>\\n将先前参与扩散或星扩散反应的元素类型缠绕于锤，并使{LINK#N11320001}<color=#FFD780FF>「狩灾誓锤」</color>{/LINK}发生元素转化，点按施放时，布伦妮跃起并将「狩灾誓锤」向前踢出，对面前的敌人造成对应的元素类型伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Prune_01",
+        "path": "icons/skills/Skill_S_Prune_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Prune_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "167.4%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "204.6%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.6744,
+            2.0456,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104304,
+              "name": "「抗争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104304"
+            },
+            {
+              "id": 112035,
+              "name": "寻宝鸦印",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112035"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "180.0%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "219.9%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.79998,
+            2.19902,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "192.6%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "235.2%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.92556,
+            2.35244,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "209.3%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "255.7%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.093,
+            2.557,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "221.9%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "271.0%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.21858,
+            2.71042,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "234.4%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "286.4%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.34416,
+            2.86384,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "251.2%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "306.8%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.5116,
+            3.0684,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "267.9%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "327.3%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.67904,
+            3.27296,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "284.6%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "347.8%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.84648,
+            3.47752,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "301.4%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "368.2%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.01392,
+            3.68208,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "318.1%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "388.7%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.18136,
+            3.88664,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "334.9%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "409.1%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.3488,
+            4.0912,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "355.8%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "434.7%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.5581,
+            4.3469,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "376.7%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "460.3%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.7674,
+            4.6026,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "叮铃铃·猎魔之音伤害",
+              "value": "397.7%",
+              "template": "叮铃铃·猎魔之音伤害|{param1:F1P}"
+            },
+            {
+              "label": "咚锵锵·裁魔之惩伤害",
+              "value": "485.8%",
+              "template": "咚锵锵·裁魔之惩伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.9767,
+            4.8583,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11325,
+      "kind": "burst",
+      "name": "铃鸣·狩魔之刻",
+      "description": "布伦妮轻摇「诱巫饵铃」，对周围的敌人造成风元素伤害。随后「诱巫饵铃」将进入「寻猎」模式。\n\n诱巫饵铃·寻猎\n在该模式下，「诱巫饵铃」将跟随当前场上角色，并间歇性攻击周围的敌人，造成风元素范围伤害，该伤害视为元素爆发伤害。",
+      "descriptionRaw": "布伦妮轻摇「诱巫饵铃」，对周围的敌人造成<color=#80FFD7FF>风元素伤害</color>。随后「诱巫饵铃」将进入「寻猎」模式。\\n\\n<color=#FFD780FF>诱巫饵铃·寻猎</color>\\n在该模式下，「诱巫饵铃」将跟随当前场上角色，并间歇性攻击周围的敌人，造成<color=#80FFD7FF>风元素范围伤害</color>，该伤害视为元素爆发伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Prune_01",
+        "path": "icons/skills/Skill_E_Prune_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Prune_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "97.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "70.4%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.9696,
+            0.7044,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104304,
+              "name": "「抗争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104304"
+            },
+            {
+              "id": 112035,
+              "name": "寻宝鸦印",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112035"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "104.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "75.7%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.04232,
+            0.75723,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "111.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "81.0%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.11504,
+            0.81006,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "121.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "88.0%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.212,
+            0.8805,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "128.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "93.3%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.28472,
+            0.93333,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "135.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "98.6%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.35744,
+            0.98616,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "145.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "105.7%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.4544,
+            1.0566,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "155.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "112.7%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.55136,
+            1.12704,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "164.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "119.7%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.64832,
+            1.19748,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "174.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "126.8%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.74528,
+            1.26792,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "184.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "133.8%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.84224,
+            1.33836,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "193.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "140.9%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.9392,
+            1.4088,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "206.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "149.7%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.0604,
+            1.49685,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "218.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "158.5%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.1816,
+            1.5849,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "230.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "诱巫饵铃伤害",
+              "value": "167.3%",
+              "template": "诱巫饵铃伤害|{param2:F1P}"
+            },
+            {
+              "label": "寻猎模式持续时间",
+              "value": "12.0秒",
+              "template": "寻猎模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.3028,
+            1.67295,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 13221,
+      "name": "裁断追惩",
+      "description": "元素爆发铃鸣·狩魔之刻中，处于「寻猎」模式下的「诱巫饵铃」对敌人造成伤害后，若该次伤害对敌人触发了扩散或星扩散反应，则还会在敌人面前召唤出一柄依据本次扩散或星扩散反应进行元素转化的「狩灾誓锤」向其砸下，造成布伦妮攻击力150%的对应类型的元素伤害，该伤害视为元素爆发伤害。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11325}铃鸣·狩魔之刻{/LINK}</color>中，处于「寻猎」模式下的「诱巫饵铃」对敌人造成伤害后，若该次伤害对敌人触发了扩散或星扩散反应，则还会在敌人面前召唤出一柄依据本次扩散或星扩散反应进行元素转化的{LINK#N11320001}<color=#FFD780FF>「狩灾誓锤」</color>{/LINK}向其砸下，造成布伦妮攻击力150%的对应类型的元素伤害，该伤害视为元素爆发伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Prune_05",
+        "path": "icons/talents/UI_Talent_S_Prune_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Prune_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 13222,
+      "name": "振铃同心",
+      "description": "当布伦妮使用发生过元素转化的「狩灾誓锤」命中敌人后，队伍中附近的其他角色将获得持续5秒的「振铃鼓舞」效果：普通攻击、重击、下落攻击、元素战技或元素爆发对敌人造成伤害时，基于其获得「振铃鼓舞」效果时，布伦妮攻击力超过2000的部分，提升本次攻击造成的伤害：每点攻击力都会使本次攻击造成的伤害提升0.025%，至多提升50%。",
+      "descriptionRaw": "当布伦妮使用发生过元素转化的{LINK#N11320001}<color=#FFD780FF>「狩灾誓锤」</color>{/LINK}命中敌人后，队伍中附近的其他角色将获得持续5秒的「振铃鼓舞」效果：普通攻击、重击、下落攻击、元素战技或元素爆发对敌人造成伤害时，基于其获得「振铃鼓舞」效果时，布伦妮攻击力超过2000的部分，提升本次攻击造成的伤害：每点攻击力都会使本次攻击造成的伤害提升0.025%，至多提升50%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Prune_06",
+        "path": "icons/talents/UI_Talent_S_Prune_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Prune_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 13223,
+      "name": "改装！敲敲打打！",
+      "description": "合成角色天赋素材时，有10%概率额外产生一份地区相同的其他随机天赋素材，等阶与合成后获得的素材相同。",
+      "descriptionRaw": "合成角色天赋素材时，有10%概率额外产生一份地区相同的其他随机天赋素材，等阶与合成后获得的素材相同。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Prune_08",
+        "path": "icons/talents/UI_Talent_S_Prune_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Prune_08.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 13251,
+      "name": "魔女的前夜礼·寻魔之誓",
+      "description": "完成魔女的课业·辩驳之题后，布伦妮将成为魔导角色。队伍中编入至少2名魔导角色时，将获得魔导·秘仪效果，使魔导角色获得强化。\n\n魔导·秘仪\n队伍中处于「振铃鼓舞」效果影响下的魔导角色对敌人触发任意元素反应后，布伦妮自身的攻击力提高60%，持续5秒；若该角色触发的元素反应为扩散或星扩散反应，则其自身的攻击力还将额外提高30%，持续5秒。",
+      "descriptionRaw": "完成<color=#FFD780FF>魔女的课业·辩驳之题</color>后，布伦妮将成为<color=#FFD780FF>魔导</color>角色。队伍中编入至少2名魔导角色时，将获得<color=#FFD780FF>魔导·秘仪</color>效果，使魔导角色获得强化。\\n\\n<color=#FFD780FF>魔导·秘仪</color>\\n队伍中处于「振铃鼓舞」效果影响下的魔导角色对敌人触发任意元素反应后，布伦妮自身的攻击力提高60%，持续5秒；若该角色触发的元素反应为扩散或星扩散反应，则其自身的攻击力还将额外提高30%，持续5秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Prune_07",
+        "path": "icons/talents/UI_Talent_S_Prune_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Prune_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1321,
+      "name": "立下寻救的誓言，旅途由此开端",
+      "description": "经过元素转化后的「狩灾誓锤」的攻击命中敌人后，将为布伦妮恢复2点元素能量，该效果每1.8秒至多触发一次。",
+      "descriptionRaw": "经过元素转化后的{LINK#N11320001}<color=#FFD780FF>「狩灾誓锤」</color>{/LINK}的攻击命中敌人后，将为布伦妮恢复2点元素能量，该效果每1.8秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Prune_01",
+        "path": "icons/constellations/UI_Talent_S_Prune_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Prune_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1322,
+      "name": "整理杂乱的包袱，元素妙力果然",
+      "description": "元素爆发铃鸣·狩魔之刻中，当「诱巫饵铃」处于「寻猎」模式时，布伦妮还会获得「寻猎魔女」效果：布伦妮的攻击力提升10%；「诱巫饵铃」和经过元素转化的「狩灾誓锤」命中敌人时，还会进一步使攻击力提升5%。通过上述方式，至多使攻击力提升至40%。\n效果存在期间重新施放铃鸣·狩魔之刻，将移除原有的上述效果。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11325}铃鸣·狩魔之刻{/LINK}</color>中，当「诱巫饵铃」处于「寻猎」模式时，布伦妮还会获得「寻猎魔女」效果：布伦妮的攻击力提升10%；「诱巫饵铃」和经过元素转化的{LINK#N11320001}<color=#FFD780FF>「狩灾誓锤」</color>{/LINK}命中敌人时，还会进一步使攻击力提升5%。通过上述方式，至多使攻击力提升至40%。\\n效果存在期间重新施放铃鸣·狩魔之刻，将移除原有的上述效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Prune_02",
+        "path": "icons/constellations/UI_Talent_S_Prune_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Prune_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1323,
+      "name": "同旅商队过山关，眼眸景色又转",
+      "description": "元素爆发铃鸣·狩魔之刻的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11325}铃鸣·狩魔之刻{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Prune_01",
+        "path": "icons/constellations/UI_Talent_U_Prune_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Prune_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1324,
+      "name": "循风同行回头看，影子还缺一半",
+      "description": "经过元素转化的「狩灾誓锤」在命中敌人后，会再次弹起并于附近敌人处落下，对命中的敌人造成80%攻击力的对应元素类型的元素伤害。",
+      "descriptionRaw": "经过元素转化的{LINK#N11320001}<color=#FFD780FF>「狩灾誓锤」</color>{/LINK}在命中敌人后，会再次弹起并于附近敌人处落下，对命中的敌人造成80%攻击力的对应元素类型的元素伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Prune_03",
+        "path": "icons/constellations/UI_Talent_S_Prune_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Prune_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1325,
+      "name": "输了一百次不算，明日接着再战",
+      "description": "元素战技叮铃铃·猎魔之音的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11322}叮铃铃·猎魔之音{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Prune_02",
+        "path": "icons/constellations/UI_Talent_U_Prune_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Prune_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1326,
+      "name": "故事结尾在这儿，念给伙伴听完",
+      "description": "元素爆发铃鸣·狩魔之刻中「诱巫饵铃」的「寻猎」模式的持续时间延长4秒。\n此外，队伍中处于「振铃鼓舞」效果影响下的角色在对敌人触发任意元素反应后，都会使布伦妮及附近当前场上拥有「振铃鼓舞」效果的其他角色攻击力提升350点，持续5秒。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11325}铃鸣·狩魔之刻{/LINK}</color>中「诱巫饵铃」的「寻猎」模式的持续时间延长4秒。\\n此外，队伍中处于「振铃鼓舞」效果影响下的角色在对敌人触发任意元素反应后，都会使布伦妮及附近当前场上拥有「振铃鼓舞」效果的其他角色攻击力提升350点，持续5秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Prune_04",
+        "path": "icons/constellations/UI_Talent_S_Prune_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Prune_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11320001": {
+      "id": 11320001,
+      "name": "狩灾誓锤",
+      "description": "值得信任的追猎魔女好伙伴！在一定条件下可以发生元素转化，所有原本由「狩灾誓锤」造成的伤害，都会转为对敌人造成对应元素类型的伤害。\n布伦妮可以通过以下方式，召唤出发生元素转化的「狩灾誓锤」：\n·布伦妮施放元素战技叮铃铃·猎魔之音对敌人触发扩散或星扩散反应后的一定时间内，可以施放特殊的元素战技咚锵锵·裁魔之惩；施放该特殊元素战技时，「狩灾誓锤」将会转化为参与先前扩散或星扩散反应的其他元素类型。\n·解锁突破天赋「裁断追惩」后，如果处于「寻猎」模式下的「诱巫饵铃」对敌人触发了扩散或星扩散反应，则会召唤出一柄依据本次扩散或星扩散反应进行元素转化的「狩灾誓锤」对敌人进行攻击。",
+      "descriptionRaw": "值得信任的追猎魔女好伙伴！在一定条件下可以发生元素转化，所有原本由「狩灾誓锤」造成的伤害，都会转为对敌人造成对应元素类型的伤害。\\n布伦妮可以通过以下方式，召唤出发生元素转化的「狩灾誓锤」：\\n·布伦妮施放元素战技<color=#FFD780FF>叮铃铃·猎魔之音</color>对敌人触发扩散或星扩散反应后的一定时间内，可以施放特殊的元素战技<color=#FFD780FF>咚锵锵·裁魔之惩</color>；施放该特殊元素战技时，「狩灾誓锤」将会转化为参与先前扩散或星扩散反应的其他元素类型。\\n·解锁突破天赋「裁断追惩」后，如果处于「寻猎」模式下的「诱巫饵铃」对敌人触发了扩散或星扩散反应，则会召唤出一柄依据本次扩散或星扩散反应进行元素转化的「狩灾誓锤」对敌人进行攻击。"
+    }
+  }
+}

@@ -1,0 +1,4443 @@
+{
+  "id": "sigewinne",
+  "yattaId": "10000095",
+  "catalogId": "sigewinne",
+  "inCatalog": true,
+  "name": "希格雯",
+  "originalName": "希格雯",
+  "route": "Sigewinne",
+  "title": "龙女妙变",
+  "detail": "梅洛彼得堡的美露莘护士长，平等地关爱着海底监牢中的每一名罪人。",
+  "rarity": 5,
+  "element": "hydro",
+  "elementName": "水",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "FONTAINE",
+  "regionName": "枫丹",
+  "native": "梅洛彼得堡",
+  "constellationName": "海精座",
+  "bodyType": "LOLI",
+  "birthday": [
+    3,
+    30
+  ],
+  "release": 1719414000,
+  "cv": {
+    "EN": "莎拉·威廉斯",
+    "CHS": "赵爽",
+    "JP": "木野日菜",
+    "KR": "金採璘"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Sigewinne",
+    "path": "icons/characters/UI_AvatarIcon_Sigewinne.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Sigewinne.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_HP_PERCENT",
+    "name": "生命值"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1039.1188,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 14.9891,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 38.8895,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 890.95044,
+            "displayValue": 890.95,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 33.345,
+            "displayValue": 33.34,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 12.850859,
+            "displayValue": 12.85,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101233,
+            "name": "海露花",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101233"
+          },
+          {
+            "id": 104121,
+            "name": "涤净青金碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104121"
+          },
+          {
+            "id": 112080,
+            "name": "异海凝珠",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112080"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1523.9941,
+            "displayValue": 1523.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 57.0375,
+            "displayValue": 57.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 21.981731,
+            "displayValue": 21.98,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.072,
+            "displayValue": 7.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101233,
+            "name": "海露花",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101233"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112080,
+            "name": "异海凝珠",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112080"
+          },
+          {
+            "id": 113057,
+            "name": "未能达成超越之水",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113057"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2368.0525,
+            "displayValue": 2368.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 88.6275,
+            "displayValue": 88.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 34.15623,
+            "displayValue": 34.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101233,
+            "name": "海露花",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101233"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112081,
+            "name": "异海之块",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112081"
+          },
+          {
+            "id": 113057,
+            "name": "未能达成超越之水",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113057"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3001.0962,
+            "displayValue": 3001.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 112.32,
+            "displayValue": 112.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 43.287106,
+            "displayValue": 43.29,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101233,
+            "name": "海露花",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101233"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112081,
+            "name": "异海之块",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112081"
+          },
+          {
+            "id": 113057,
+            "name": "未能达成超越之水",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113057"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3634.14,
+            "displayValue": 3634.14,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 136.0125,
+            "displayValue": 136.01,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 52.417976,
+            "displayValue": 52.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.216,
+            "displayValue": 21.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101233,
+            "name": "海露花",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101233"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112082,
+            "name": "异色结晶石",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112082"
+          },
+          {
+            "id": 113057,
+            "name": "未能达成超越之水",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113057"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4267.1836,
+            "displayValue": 4267.18,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 159.705,
+            "displayValue": 159.71,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 61.54885,
+            "displayValue": 61.55,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101233,
+            "name": "海露花",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101233"
+          },
+          {
+            "id": 104124,
+            "name": "涤净青金",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104124"
+          },
+          {
+            "id": 112082,
+            "name": "异色结晶石",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112082"
+          },
+          {
+            "id": 113057,
+            "name": "未能达成超越之水",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113057"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1039.12,
+      "atk": 14.99,
+      "def": 38.89
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2695.47,
+      "atk": 38.88,
+      "def": 100.88
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3586.42,
+      "atk": 51.73,
+      "def": 134.22
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5366.44,
+      "atk": 77.41,
+      "def": 200.84
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5999.48,
+      "atk": 86.54,
+      "def": 224.53,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6902.47,
+      "atk": 99.57,
+      "def": 258.33,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7746.53,
+      "atk": 111.74,
+      "def": 289.92,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8658.88,
+      "atk": 124.9,
+      "def": 324.06,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 9291.92,
+      "atk": 134.03,
+      "def": 347.76,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 10212.58,
+      "atk": 147.31,
+      "def": 382.21,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10845.62,
+      "atk": 156.44,
+      "def": 405.91,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11776.67,
+      "atk": 169.87,
+      "def": 440.75,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 12409.72,
+      "atk": 179.0,
+      "def": 464.44,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 13348.04,
+      "atk": 192.54,
+      "def": 499.56,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13821.88,
+      "atk": 214.2,
+      "def": 517.29,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 14296.76,
+      "atk": 235.86,
+      "def": 535.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10951,
+      "kind": "normal",
+      "name": "靶向治疗",
+      "description": "普通攻击\n进行至多三段的连续攻击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，水元素之力会在箭矢上持续积聚。蓄力完成后，每隔一段时间，希格雯会向目标方向发射缓慢移动的「小小关心气泡」，造成水元素伤害。释放时，聚满了激流的箭矢会在命中敌人时造成水元素伤害。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的连续攻击。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，水元素之力会在箭矢上持续积聚。蓄力完成后，每隔一段时间，希格雯会向目标方向发射缓慢移动的「小小关心气泡」，造成<color=#80C0FFFF>水元素伤害</color>。释放时，聚满了激流的箭矢会在命中敌人时造成<color=#80C0FFFF>水元素伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "78.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "124.0%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "24.8%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "113.6%/141.9%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            0.526139,
+            0.510711,
+            0.78291,
+            0.568288,
+            1.136335,
+            1.419344,
+            0.4386,
+            1.24,
+            0.248,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104338,
+              "name": "「公平」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104338"
+            },
+            {
+              "id": 112080,
+              "name": "异海凝珠",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112080"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "84.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "133.3%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "26.7%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "122.9%/153.5%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            0.568965,
+            0.552281,
+            0.846635,
+            0.614544,
+            1.228828,
+            1.534872,
+            0.4743,
+            1.333,
+            0.2666,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "61.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "91.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "142.6%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "28.5%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132.1%/165.0%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            0.61179,
+            0.59385,
+            0.91036,
+            0.6608,
+            1.32132,
+            1.6504,
+            0.51,
+            1.426,
+            0.2852,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "100.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "155.0%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "31.0%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145.3%/181.5%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            0.672969,
+            0.653235,
+            1.001396,
+            0.72688,
+            1.453452,
+            1.81544,
+            0.561,
+            1.55,
+            0.31,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "71.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "106.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "164.3%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "32.9%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "154.6%/193.1%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            0.715794,
+            0.694804,
+            1.065121,
+            0.773136,
+            1.545944,
+            1.930968,
+            0.5967,
+            1.643,
+            0.3286,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "74.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "113.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "173.6%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "34.7%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165.2%/206.3%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            0.764737,
+            0.742312,
+            1.13795,
+            0.826,
+            1.65165,
+            2.063,
+            0.6375,
+            1.736,
+            0.3472,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "83.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "80.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "123.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "186.0%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "37.2%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "179.7%/224.5%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            0.832034,
+            0.807636,
+            1.23809,
+            0.898688,
+            1.796995,
+            2.244544,
+            0.6936,
+            1.86,
+            0.372,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "89.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "87.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "133.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "198.4%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "39.7%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194.2%/242.6%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            0.899331,
+            0.872959,
+            1.338229,
+            0.971376,
+            1.94234,
+            2.426088,
+            0.7497,
+            1.984,
+            0.3968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "96.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "93.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "143.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "210.8%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "42.2%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "208.8%/260.8%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            0.966628,
+            0.938283,
+            1.438369,
+            1.044064,
+            2.087686,
+            2.607632,
+            0.8058,
+            2.108,
+            0.4216,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "104.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "154.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "223.2%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "44.6%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "224.6%/280.6%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            1.040043,
+            1.009545,
+            1.547612,
+            1.12336,
+            2.246244,
+            2.80568,
+            0.867,
+            2.232,
+            0.4464,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "111.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "108.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "165.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "92.8%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "235.6%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "47.1%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240.5%/300.4%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            1.113458,
+            1.080807,
+            1.656855,
+            1.202656,
+            2.404802,
+            3.003728,
+            0.9282,
+            2.356,
+            0.4712,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "118.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "115.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "176.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "98.9%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "248.0%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "49.6%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256.3%/320.2%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            1.186873,
+            1.152069,
+            1.766098,
+            1.281952,
+            2.563361,
+            3.201776,
+            0.9894,
+            2.48,
+            0.496,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "126.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "122.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "187.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "105.1%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "263.5%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "52.7%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272.2%/340.0%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            1.260287,
+            1.223331,
+            1.875342,
+            1.361248,
+            2.721919,
+            3.399824,
+            1.0506,
+            2.635,
+            0.527,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "133.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "129.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "198.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "111.2%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "279.0%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "55.8%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288.0%/359.8%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            1.333702,
+            1.294593,
+            1.984585,
+            1.440544,
+            2.880478,
+            3.597872,
+            1.1118,
+            2.79,
+            0.558,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "140.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "136.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "209.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "117.3%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "294.5%",
+              "template": "满蓄力瞄准射击|{param8:F1P}"
+            },
+            {
+              "label": "小小关心气泡伤害",
+              "value": "58.9%",
+              "template": "小小关心气泡伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param4:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "303.9%/379.6%",
+              "template": "低空/高空坠地冲击伤害|{param5:F1P}/{param6:F1P}"
+            }
+          ],
+          "params": [
+            1.407117,
+            1.365855,
+            2.093828,
+            1.51984,
+            3.039036,
+            3.79592,
+            1.173,
+            2.945,
+            0.589,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10952,
+      "kind": "skill",
+      "name": "弹跳水疗法",
+      "description": "使用梅洛彼得堡特制的泡泡枪，吹出既可以刺激血液循环、也可以让病人安心入睡的激愈水球。\n激愈水球将在附近的敌人间弹跳，命中敌人时基于希格雯的生命值上限，造成水元素伤害；弹跳时，为队伍中附近除希格雯自己外的所有角色恢复生命值，回复量受益于希格雯自己的生命值上限。\n进行5次弹跳后，激愈水球将消失，并基于希格雯的生命值上限为她恢复生命值。\n没有敌人时，激愈水球将在附近进行弹跳。至多同时存在一个希格雯自己创造的激愈水球。\n长按时，能蓄力施放激愈水球。\n\n长按\n进行瞄准蓄力，吹出更大更厉害的激愈水球！\n激愈水球将随长按时间变大，至多变大二级，每级将使造成的伤害提升5%，回复量提升5%；弹跳后将变小一个等级，直到恢复为正常的激愈水球。\n较弱的敌人被较大的激愈水球命中后会被禁锢，无法行动。\n\n此外，施放时将在希格雯附近产生2枚源水之滴。每拾取一枚源水之滴，都会为希格雯自己赋予生命值上限10%的生命之契。\n希格雯的生命之契被清除时，每清除2000点生命之契将为她恢复1点元素能量，至多通过这种方式为希格雯自己恢复5点元素能量。\n\n始基力：荒性\n每隔一段时间，激愈水球将在命中的位置降下流涌之刃，基于希格雯的生命值上限，造成具有荒性的水元素伤害。\n\n「怎么样，用这样的水疗法，既能刺激循环，又能让复健的病人感受到乐趣，而且，也会让应该睡着的病人好好睡一会儿呢…」",
+      "descriptionRaw": "使用梅洛彼得堡特制的泡泡枪，吹出既可以刺激血液循环、也可以让病人安心入睡的<color=#FFD780FF>激愈水球</color>。\\n激愈水球将在附近的敌人间弹跳，命中敌人时基于希格雯的生命值上限，造成<color=#80C0FFFF>水元素伤害</color>；弹跳时，为队伍中附近除希格雯自己外的所有角色恢复生命值，回复量受益于希格雯自己的生命值上限。\\n进行5次弹跳后，激愈水球将消失，并基于希格雯的生命值上限为她恢复生命值。\\n没有敌人时，激愈水球将在附近进行弹跳。至多同时存在一个希格雯自己创造的激愈水球。\\n长按时，能蓄力施放激愈水球。\\n\\n<color=#FFD780FF>长按</color>\\n进行瞄准蓄力，吹出更大更厉害的激愈水球！\\n激愈水球将随长按时间变大，至多变大二级，每级将使造成的伤害提升5%，回复量提升5%；弹跳后将变小一个等级，直到恢复为正常的激愈水球。\\n较弱的敌人被较大的激愈水球命中后会被禁锢，无法行动。\\n\\n此外，施放时将在希格雯附近产生2枚源水之滴。每拾取一枚源水之滴，都会为希格雯自己赋予生命值上限10%的生命之契。\\n希格雯的生命之契被清除时，每清除2000点生命之契将为她恢复1点元素能量，至多通过这种方式为希格雯自己恢复5点元素能量。\\n\\n<color=#FFD780FF>始基力：荒性</color>\\n每隔一段时间，激愈水球将在命中的位置降下流涌之刃，基于希格雯的生命值上限，造成具有荒性的<color=#80C0FFFF>水元素伤害</color>。\\n\\n<i>「怎么样，用这样的水疗法，既能刺激循环，又能让复健的病人感受到乐趣，而且，也会让应该睡着的病人好好睡一会儿呢…」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Sigewinne_01",
+        "path": "icons/skills/Skill_S_Sigewinne_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Sigewinne_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "2.28%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "2.80%生命值上限+270",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "0.68%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.0228,
+            0.028,
+            269.6314,
+            0.5,
+            0,
+            0.1,
+            0.00684,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104338,
+              "name": "「公平」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104338"
+            },
+            {
+              "id": 112080,
+              "name": "异海凝珠",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112080"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "2.45%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "3.01%生命值上限+297",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "0.74%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.02451,
+            0.0301,
+            296.5983,
+            0.5,
+            0,
+            0.1,
+            0.007353,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "2.62%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "3.22%生命值上限+326",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "0.79%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.02622,
+            0.0322,
+            325.81244,
+            0.5,
+            0,
+            0.1,
+            0.007866,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "2.85%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "3.50%生命值上限+357",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "0.85%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.0285,
+            0.035,
+            357.2738,
+            0.5,
+            0,
+            0.1,
+            0.00855,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "3.02%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "3.71%生命值上限+391",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "0.91%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.03021,
+            0.0371,
+            390.98242,
+            0.5,
+            0,
+            0.1,
+            0.009063,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "3.19%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "3.92%生命值上限+427",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "0.96%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.03192,
+            0.0392,
+            426.93826,
+            0.5,
+            0,
+            0.1,
+            0.009576,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "3.42%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "4.20%生命值上限+465",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "1.03%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.0342,
+            0.042,
+            465.14136,
+            0.5,
+            0,
+            0.1,
+            0.01026,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "3.65%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "4.48%生命值上限+506",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "1.09%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.03648,
+            0.0448,
+            505.59167,
+            0.5,
+            0,
+            0.1,
+            0.010944,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "3.88%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "4.76%生命值上限+548",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "1.16%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.03876,
+            0.0476,
+            548.28925,
+            0.5,
+            0,
+            0.1,
+            0.011628,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "4.10%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "5.04%生命值上限+593",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "1.23%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.04104,
+            0.0504,
+            593.2341,
+            0.5,
+            0,
+            0.1,
+            0.012312,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "4.33%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "5.32%生命值上限+640",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "1.30%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.04332,
+            0.0532,
+            640.42615,
+            0.5,
+            0,
+            0.1,
+            0.012996,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "4.56%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "5.60%生命值上限+690",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "1.37%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.0456,
+            0.056,
+            689.8654,
+            0.5,
+            0,
+            0.1,
+            0.01368,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "4.84%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "5.95%生命值上限+742",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "1.45%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.04845,
+            0.0595,
+            741.55194,
+            0.5,
+            0,
+            0.1,
+            0.014535,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "5.13%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "6.30%生命值上限+795",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "1.54%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.0513,
+            0.063,
+            795.4857,
+            0.5,
+            0,
+            0.1,
+            0.01539,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "激愈水球伤害",
+              "value": "5.42%生命值上限",
+              "template": "激愈水球伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "激愈水球治疗量",
+              "value": "6.65%生命值上限+852",
+              "template": "激愈水球治疗量|{param2:F2P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "弹跳结束治疗量",
+              "value": "50.0%生命值上限",
+              "template": "弹跳结束治疗量|{param4:F1P}生命值上限"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "1.62%生命值上限",
+              "template": "流涌之刃伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "流涌之刃间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃间隔|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.05415,
+            0.0665,
+            851.66675,
+            0.5,
+            0,
+            0.1,
+            0.016245,
+            10,
+            18,
+            0.0005,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10955,
+      "kind": "burst",
+      "name": "过饱和心意注射",
+      "description": "取出梅洛彼得堡特制的注射器，以满满的心意与药剂冲击前方区域，基于希格雯的生命值上限，持续造成水元素范围伤害。\n此外，施放时，希格雯将吸收附近一定范围内至多2枚源水之滴。\n\n「啊呀，超过剂量的药与毒无异，可是很危险的，但是病人需要的关心与爱护，不管超过多少也不为过哦。」",
+      "descriptionRaw": "取出梅洛彼得堡特制的注射器，以满满的心意与药剂冲击前方区域，基于希格雯的生命值上限，持续造成<color=#80C0FFFF>水元素范围伤害</color>。\\n此外，施放时，希格雯将吸收附近一定范围内至多2枚源水之滴。\\n\\n<i>「啊呀，超过剂量的药与毒无异，可是很危险的，但是病人需要的关心与爱护，不管超过多少也不为过哦。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Sigewinne_01",
+        "path": "icons/skills/Skill_E_Sigewinne_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Sigewinne_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "11.8%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.117708,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104338,
+              "name": "「公平」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104338"
+            },
+            {
+              "id": 112080,
+              "name": "异海凝珠",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112080"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "12.7%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.126536,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "13.5%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.135364,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "14.7%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.147135,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "15.6%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.155963,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112081,
+              "name": "异海之块",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "16.5%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.164791,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "17.7%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.176562,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "18.8%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.188333,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "20.0%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.200104,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112082,
+              "name": "异色结晶石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112082"
+            },
+            {
+              "id": 113055,
+              "name": "无光涡眼",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113055"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "21.2%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.211874,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "22.4%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.223645,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "23.5%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.235416,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "25.0%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.250129,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "26.5%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.264843,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "28.0%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.5秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            0.279556,
+            18,
+            70,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 9521,
+      "name": "应有适当的休憩",
+      "description": "施放弹跳水疗法时，希格雯将为自己施加持续18秒的「半强制静养」效果：持续期间，希格雯获得8%水元素伤害加成与10层静养计数，除希格雯外附近队伍中处于后台的角色的元素战技造成伤害时，将消耗1层静养计数，提升此次元素战技造成的伤害值：希格雯的生命值上限超过30000的部分，每1000点生命值上限将提升80点伤害，通过这种方式，至多使本次元素战技造成的伤害提升2800点。",
+      "descriptionRaw": "施放<color=#FFD780FF>弹跳水疗法</color>时，希格雯将为自己施加持续18秒的「半强制静养」效果：持续期间，希格雯获得8%<color=#80C0FFFF>水元素伤害加成</color>与10层静养计数，除希格雯外附近队伍中处于后台的角色的元素战技造成伤害时，将消耗1层静养计数，提升此次元素战技造成的伤害值：希格雯的生命值上限超过30000的部分，每1000点生命值上限将提升80点伤害，通过这种方式，至多使本次元素战技造成的伤害提升2800点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sigewinne_05",
+        "path": "icons/talents/UI_Talent_S_Sigewinne_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sigewinne_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 9522,
+      "name": "细致入微的诊疗",
+      "description": "希格雯进行治疗时，将基于队伍中所有角色当前生命之契的总和，提升本次治疗量：每1000点生命之契都将提升3%治疗量，至多通过这种方式提升30%治疗量。",
+      "descriptionRaw": "希格雯进行治疗时，将基于队伍中所有角色当前生命之契的总和，提升本次治疗量：每1000点生命之契都将提升3%治疗量，至多通过这种方式提升30%治疗量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sigewinne_06",
+        "path": "icons/talents/UI_Talent_S_Sigewinne_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sigewinne_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 9523,
+      "name": "急性剂量",
+      "description": "在水下时，当前场上自己的角色的生命值降低至50%以下时，将在2.5秒内为其持续恢复生命值，总回复量相当于其生命值上限的50%，并在10秒内使该角色的所有元素抗性和物理抗性下降10%。该效果每20秒最多触发一次。",
+      "descriptionRaw": "在水下时，当前场上自己的角色的生命值降低至50%以下时，将在2.5秒内为其持续恢复生命值，总回复量相当于其生命值上限的50%，并在10秒内使该角色的所有元素抗性和物理抗性下降10%。该效果每20秒最多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sigewinne_07",
+        "path": "icons/talents/UI_Talent_S_Sigewinne_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sigewinne_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 951,
+      "name": "「最快乐的精灵，可否懂得焦虑」",
+      "description": "弹跳水疗法的激愈水球能额外弹跳3次；前3次弹跳不会使较大激愈水球变小。\n此外，突破天赋「应有适当的休憩」的效果获得提升：激愈水球弹跳时，将为希格雯赋予1层静养计数，并使静养计数产生的伤害值提升改为：希格雯的生命值上限超过30000的部分，每1000点生命值上限将提升100点，通过这种方式，至多提升3500点伤害。此效果需要解锁突破天赋「应有适当的休憩」。",
+      "descriptionRaw": "<color=#FFD780FF>弹跳水疗法</color>的激愈水球能额外弹跳3次；前3次弹跳不会使较大激愈水球变小。\\n此外，突破天赋「应有适当的休憩」的效果获得提升：激愈水球弹跳时，将为希格雯赋予1层静养计数，并使静养计数产生的伤害值提升改为：希格雯的生命值上限超过30000的部分，每1000点生命值上限将提升100点，通过这种方式，至多提升3500点伤害。此效果需要解锁突破天赋「应有适当的休憩」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sigewinne_01",
+        "path": "icons/constellations/UI_Talent_S_Sigewinne_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sigewinne_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 952,
+      "name": "「最仁慈的精灵，可否化解仇敌」",
+      "description": "施放弹跳水疗法与过饱和心意注射时，将生成一个伤害吸收量等同于生命值上限30%的水球护盾，对水元素伤害有250%的吸收效果，持续直到施放完成。\n此外，弹跳水疗法抛出的激愈水球或过饱和心意注射命中敌人后，该敌人的水元素抗性降低35%，持续8秒。",
+      "descriptionRaw": "施放<color=#FFD780FF>弹跳水疗法</color>与<color=#FFD780FF>过饱和心意注射</color>时，将生成一个伤害吸收量等同于生命值上限30%的水球护盾，对<color=#80C0FFFF>水元素伤害</color>有250%的吸收效果，持续直到施放完成。\\n此外，弹跳水疗法抛出的激愈水球或过饱和心意注射命中敌人后，该敌人的<color=#80C0FFFF>水元素抗性</color>降低35%，持续8秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sigewinne_02",
+        "path": "icons/constellations/UI_Talent_S_Sigewinne_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sigewinne_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 953,
+      "name": "「最健康的精灵，可否疗愈热症」",
+      "description": "弹跳水疗法的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>弹跳水疗法</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Sigewinne_01",
+        "path": "icons/constellations/UI_Talent_U_Sigewinne_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Sigewinne_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 954,
+      "name": "「最美丽的精灵，可否拒绝衰朽」",
+      "description": "过饱和心意注射的持续时间延长3秒。",
+      "descriptionRaw": "<color=#FFD780FF>过饱和心意注射</color>的持续时间延长3秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sigewinne_03",
+        "path": "icons/constellations/UI_Talent_S_Sigewinne_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sigewinne_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 955,
+      "name": "「最幸福的精灵，可否消却折磨」",
+      "description": "过饱和心意注射的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>过饱和心意注射</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Sigewinne_02",
+        "path": "icons/constellations/UI_Talent_U_Sigewinne_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Sigewinne_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 956,
+      "name": "「最光辉的精灵，可否为我祷告」",
+      "description": "希格雯进行治疗时，将基于生命值上限，提升自己的过饱和心意注射的暴击率和暴击伤害：每1000点生命值上限都将提升0.4%暴击率与2.2%暴击伤害，持续15秒。至多通过这种方式提升20%暴击率与110%暴击伤害。",
+      "descriptionRaw": "希格雯进行治疗时，将基于生命值上限，提升自己的<color=#FFD780FF>过饱和心意注射</color>的暴击率和暴击伤害：每1000点生命值上限都将提升0.4%暴击率与2.2%暴击伤害，持续15秒。至多通过这种方式提升20%暴击率与110%暴击伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sigewinne_04",
+        "path": "icons/constellations/UI_Talent_S_Sigewinne_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sigewinne_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

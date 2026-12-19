@@ -1,0 +1,4518 @@
+{
+  "id": "kukishinobu",
+  "yattaId": "10000065",
+  "catalogId": "kukishinobu",
+  "inCatalog": true,
+  "name": "久岐忍",
+  "originalName": "久岐忍",
+  "route": "Kuki Shinobu",
+  "title": "烦恼刈除",
+  "detail": "干练可靠的「荒泷派」的副手——特别注明：干练可靠形容的不是「荒泷派」而是副手。",
+  "rarity": 4,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "INAZUMA",
+  "regionName": "稻妻",
+  "native": "荒泷派",
+  "constellationName": "烦恼刈座",
+  "bodyType": "GIRL",
+  "birthday": [
+    7,
+    27
+  ],
+  "release": 1655823600,
+  "cv": {
+    "EN": "基拉·巴克兰德",
+    "CHS": "杨凝",
+    "JP": "水桥香织",
+    "KR": "金燏"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Shinobu",
+    "path": "icons/characters/UI_AvatarIcon_Shinobu.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Shinobu.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_HP_PERCENT",
+    "name": "生命值"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1030.3239,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 17.808,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 62.9475,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 769.70465,
+            "displayValue": 769.7,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 47.025,
+            "displayValue": 47.02,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 13.3038,
+            "displayValue": 13.3,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112053,
+            "name": "浮游干核",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112053"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1316.6001,
+            "displayValue": 1316.6,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 80.4375,
+            "displayValue": 80.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 22.7565,
+            "displayValue": 22.76,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112053,
+            "name": "浮游干核",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112053"
+          },
+          {
+            "id": 113035,
+            "name": "符纹之齿",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113035"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2045.794,
+            "displayValue": 2045.79,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 124.9875,
+            "displayValue": 124.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 35.3601,
+            "displayValue": 35.36,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112054,
+            "name": "浮游幽核",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112054"
+          },
+          {
+            "id": 113035,
+            "name": "符纹之齿",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113035"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2592.6895,
+            "displayValue": 2592.69,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 158.4,
+            "displayValue": 158.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 44.8128,
+            "displayValue": 44.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112054,
+            "name": "浮游幽核",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112054"
+          },
+          {
+            "id": 113035,
+            "name": "符纹之齿",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113035"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3139.5847,
+            "displayValue": 3139.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 191.8125,
+            "displayValue": 191.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 54.2655,
+            "displayValue": 54.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112055,
+            "name": "浮游晶化核",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112055"
+          },
+          {
+            "id": 113035,
+            "name": "符纹之齿",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113035"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3686.4802,
+            "displayValue": 3686.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 225.225,
+            "displayValue": 225.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 63.7182,
+            "displayValue": 63.72,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112055,
+            "name": "浮游晶化核",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112055"
+          },
+          {
+            "id": 113035,
+            "name": "符纹之齿",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113035"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1030.32,
+      "atk": 17.81,
+      "def": 62.95
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2646.9,
+      "atk": 45.75,
+      "def": 161.71
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3416.61,
+      "atk": 59.05,
+      "def": 208.74
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5117.67,
+      "atk": 88.45,
+      "def": 312.66
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5664.57,
+      "atk": 97.91,
+      "def": 346.08,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6515.61,
+      "atk": 112.62,
+      "def": 398.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7244.81,
+      "atk": 125.22,
+      "def": 442.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8095.86,
+      "atk": 139.93,
+      "def": 494.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8642.75,
+      "atk": 149.38,
+      "def": 528.03,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9492.77,
+      "atk": 164.07,
+      "def": 579.96,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10039.66,
+      "atk": 173.53,
+      "def": 613.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10890.71,
+      "atk": 188.24,
+      "def": 665.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11437.61,
+      "atk": 197.69,
+      "def": 698.78,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12288.65,
+      "atk": 212.4,
+      "def": 750.77,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12713.15,
+      "atk": 239.48,
+      "def": 776.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13138.67,
+      "atk": 266.59,
+      "def": 802.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10651,
+      "kind": "normal",
+      "name": "忍流飞刃斩",
+      "description": "普通攻击\n进行至多四段的连续剑击。\n\n重击\n消耗一定体力，瞬间向前方挥出两剑。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续剑击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，瞬间向前方挥出两剑。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "48.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "44.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "59.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "76.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "55.6%+66.8%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.48762,
+            0.44548,
+            0.5934,
+            0.7611,
+            0.556334,
+            0.667652,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104323,
+              "name": "「风雅」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104323"
+            },
+            {
+              "id": 112053,
+              "name": "浮游干核",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112053"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "82.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "60.2%+72.2%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.52731,
+            0.48174,
+            0.6417,
+            0.82305,
+            0.601617,
+            0.721996,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "88.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "64.7%+77.6%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.567,
+            0.518,
+            0.69,
+            0.885,
+            0.6469,
+            0.77634,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "62.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "57.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "75.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "97.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "71.2%+85.4%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.6237,
+            0.5698,
+            0.759,
+            0.9735,
+            0.71159,
+            0.853974,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "66.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "80.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "103.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "75.7%+90.8%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.66339,
+            0.60606,
+            0.8073,
+            1.03545,
+            0.756873,
+            0.908318,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "64.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "86.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "110.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "80.9%+97.0%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.70875,
+            0.6475,
+            0.8625,
+            1.10625,
+            0.808625,
+            0.970425,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "77.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "93.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "120.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "88.0%+105.6%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.77112,
+            0.70448,
+            0.9384,
+            1.2036,
+            0.879784,
+            1.055822,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "83.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "76.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "101.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "130.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "95.1%+114.1%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.83349,
+            0.76146,
+            1.0143,
+            1.30095,
+            0.950943,
+            1.14122,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "89.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "81.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "109.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "139.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "102.2%+122.7%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.89586,
+            0.81844,
+            1.0902,
+            1.3983,
+            1.022102,
+            1.226617,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "96.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "117.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "150.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "110.0%+132.0%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.9639,
+            0.8806,
+            1.173,
+            1.5045,
+            1.09973,
+            1.319778,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "103.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "125.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "161.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "117.7%+141.3%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.03194,
+            0.94276,
+            1.2558,
+            1.6107,
+            1.177358,
+            1.412939,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "110.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "100.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "133.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "171.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "125.5%+150.6%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.09998,
+            1.00492,
+            1.3386,
+            1.7169,
+            1.254986,
+            1.5061,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "116.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "106.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "142.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "182.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "133.3%+159.9%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.16802,
+            1.06708,
+            1.4214,
+            1.8231,
+            1.332614,
+            1.59926,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "123.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "112.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "150.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "192.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "141.0%+169.2%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.23606,
+            1.12924,
+            1.5042,
+            1.9293,
+            1.410242,
+            1.692421,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "130.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "119.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "158.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "203.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "148.8%+178.6%",
+              "template": "重击伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.3041,
+            1.1914,
+            1.587,
+            2.0355,
+            1.48787,
+            1.785582,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10652,
+      "kind": "skill",
+      "name": "越祓雷草之轮",
+      "description": "编结越祓草轮，消耗一部分生命值，对周围的敌人造成雷元素伤害。\n\n越祓草轮\n将跟随当前场上角色。每1.5秒，对周围的敌人造成雷元素伤害，并为范围内的当前场上角色恢复生命值，回复量受益于久岐忍的生命值上限。\n\n施放该技能所消耗的生命值，至多使久岐忍的生命值降低至20%。\n\n鸣草结环，系于腰际，以驱邪祟。",
+      "descriptionRaw": "编结越祓草轮，消耗一部分生命值，对周围的敌人造成<color=#FFACFFFF>雷元素伤害</color>。\\n\\n<color=#FFD780FF>越祓草轮</color>\\n将跟随当前场上角色。每1.5秒，对周围的敌人造成<color=#FFACFFFF>雷元素伤害</color>，并为范围内的当前场上角色恢复生命值，回复量受益于久岐忍的生命值上限。\\n\\n施放该技能所消耗的生命值，至多使久岐忍的生命值降低至20%。\\n\\n<i>鸣草结环，系于腰际，以驱邪祟。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Shinobu_01",
+        "path": "icons/skills/Skill_S_Shinobu_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Shinobu_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "76%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "3.0%生命值上限+289",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "25.2%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.75712,
+            0.03,
+            288.8908,
+            0.2524,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104323,
+              "name": "「风雅」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104323"
+            },
+            {
+              "id": 112053,
+              "name": "浮游干核",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112053"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "81%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "3.2%生命值上限+318",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "27.1%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.813904,
+            0.03225,
+            317.7839,
+            0.27133,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "87%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "3.5%生命值上限+349",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "29.0%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.870688,
+            0.0345,
+            349.08475,
+            0.29026,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "95%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "3.8%生命值上限+383",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "31.6%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.9464,
+            0.0375,
+            382.79337,
+            0.3155,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "100%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "4.0%生命值上限+419",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "33.4%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.003184,
+            0.03975,
+            418.90976,
+            0.33443,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "106%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "4.2%生命值上限+457",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "35.3%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.059968,
+            0.042,
+            457.43387,
+            0.35336,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "114%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "4.5%生命值上限+498",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "37.9%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.13568,
+            0.045,
+            498.36575,
+            0.3786,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "121%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "4.8%生命值上限+542",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "40.4%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.211392,
+            0.048,
+            541.7054,
+            0.40384,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "129%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "5.1%生命值上限+587",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "42.9%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.287104,
+            0.051,
+            587.4528,
+            0.42908,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "136%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "5.4%生命值上限+636",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "45.4%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.362816,
+            0.054,
+            635.608,
+            0.45432,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "144%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "5.7%生命值上限+686",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "48.0%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.438528,
+            0.057,
+            686.1709,
+            0.47956,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "151%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "6.0%生命值上限+739",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "50.5%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.51424,
+            0.06,
+            739.14154,
+            0.5048,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "161%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "6.4%生命值上限+795",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "53.6%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.60888,
+            0.06375,
+            794.52,
+            0.53635,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "170%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "6.8%生命值上限+852",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "56.8%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.70352,
+            0.0675,
+            852.3062,
+            0.5679,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "180%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "越祓草轮治疗量",
+              "value": "7.1%生命值上限+913",
+              "template": "越祓草轮治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "越祓草轮伤害",
+              "value": "59.9%",
+              "template": "越祓草轮伤害|{param4:F1P}"
+            },
+            {
+              "label": "技能消耗",
+              "value": "30%当前生命值",
+              "template": "技能消耗|{param5:P}当前生命值"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.79816,
+            0.07125,
+            912.5001,
+            0.59945,
+            0.3,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10655,
+      "kind": "burst",
+      "name": "御咏鸣神刈山祭",
+      "description": "将退邪之刃刺入地面，在前方创造清净邪物的结界，基于久岐忍的生命值上限，对其中的敌人持续造成雷元素伤害。\n施放时，若久岐忍的生命值低于或等于50%，结界的持续时间将会延长。\n\n原本是用于割除杂草，祈祷来年丰收的祭祷之术，忍在结束巫女生涯后，也并未将此忘记。",
+      "descriptionRaw": "将退邪之刃刺入地面，在前方创造清净邪物的结界，基于久岐忍的生命值上限，对其中的敌人持续造成<color=#FFACFFFF>雷元素伤害</color>。\\n施放时，若久岐忍的生命值低于或等于50%，结界的持续时间将会延长。\\n\\n<i>原本是用于割除杂草，祈祷来年丰收的祭祷之术，忍在结束巫女生涯后，也并未将此忘记。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Shinobu_01",
+        "path": "icons/skills/Skill_E_Shinobu_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Shinobu_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "3.6%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "25.2%/43.3%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.036048,
+            0.252336,
+            0.432576,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104323,
+              "name": "「风雅」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104323"
+            },
+            {
+              "id": 112053,
+              "name": "浮游干核",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112053"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "3.9%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "27.1%/46.5%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.038752,
+            0.271261,
+            0.465019,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "4.1%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "29.0%/49.7%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.041455,
+            0.290186,
+            0.497462,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "4.5%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "31.5%/54.1%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.04506,
+            0.31542,
+            0.54072,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "4.8%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "33.4%/57.3%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.047764,
+            0.334345,
+            0.573163,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "5.0%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "35.3%/60.6%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.050467,
+            0.35327,
+            0.605606,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "5.4%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "37.9%/64.9%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.054072,
+            0.378504,
+            0.648864,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "5.8%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "40.4%/69.2%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.057677,
+            0.403738,
+            0.692122,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "6.1%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "42.9%/73.5%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.061282,
+            0.428971,
+            0.735379,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "6.5%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "45.4%/77.9%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.064886,
+            0.454205,
+            0.778637,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "6.8%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "47.9%/82.2%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.068491,
+            0.479438,
+            0.821894,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "7.2%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "50.5%/86.5%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.072096,
+            0.504672,
+            0.865152,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "7.7%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "53.6%/91.9%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.076602,
+            0.536214,
+            0.919224,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "8.1%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "56.8%/97.3%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.081108,
+            0.567756,
+            0.973296,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "8.6%生命值上限",
+              "template": "单次伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "总伤害",
+              "value": "59.9%/102.7%生命值上限",
+              "template": "总伤害|{param2:F1P}/{param3:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "2.0秒/3.5秒",
+              "template": "持续时间|{param4:F1}秒/{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.085614,
+            0.599298,
+            1.027368,
+            2,
+            3.5,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 6521,
+      "name": "破笼之志",
+      "description": "久岐忍的生命值不高于50%时，治疗加成提升15%。",
+      "descriptionRaw": "久岐忍的生命值不高于50%时，治疗加成提升15%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Shinobu_05",
+        "path": "icons/talents/UI_Talent_S_Shinobu_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Shinobu_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 6522,
+      "name": "安心之所",
+      "description": "基于久岐忍的元素精通，越祓雷草之轮获得以下提升：\n·治疗量提升值：元素精通的75%；\n·伤害提升值：元素精通的25%。",
+      "descriptionRaw": "基于久岐忍的元素精通，<color=#FFD780FF>越祓雷草之轮</color>获得以下提升：\\n·治疗量提升值：元素精通的75%；\\n·伤害提升值：元素精通的25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Shinobu_06",
+        "path": "icons/talents/UI_Talent_S_Shinobu_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Shinobu_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 6523,
+      "name": "久时的祝祷",
+      "description": "在稻妻执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionRaw": "在稻妻执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Shinobu_07",
+        "path": "icons/talents/UI_Talent_S_Shinobu_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Shinobu_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 651,
+      "name": "割舍怜悯之心",
+      "description": "御咏鸣神刈山祭的影响范围提升50%。",
+      "descriptionRaw": "<color=#FFD780FF>御咏鸣神刈山祭</color>的影响范围提升50%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Shinobu_01",
+        "path": "icons/constellations/UI_Talent_S_Shinobu_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Shinobu_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 652,
+      "name": "割舍侥幸之心",
+      "description": "越祓草轮的持续时间延长3秒。",
+      "descriptionRaw": "<color=#FFD780FF>越祓草轮</color>的持续时间延长3秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Shinobu_02",
+        "path": "icons/constellations/UI_Talent_S_Shinobu_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Shinobu_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 653,
+      "name": "割舍痛苦之心",
+      "description": "越祓雷草之轮的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>越祓雷草之轮</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Shinobu_01",
+        "path": "icons/constellations/UI_Talent_U_Shinobu_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Shinobu_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 654,
+      "name": "割舍封闭之心",
+      "description": "处于久岐忍自己的越祓草轮状态下的角色，在普通攻击、重击或下落攻击命中敌人时，雷草标将落在敌人所在的位置，基于久岐忍生命值上限的9.7%，造成雷元素范围伤害。\n该效果每5秒至多触发一次。",
+      "descriptionRaw": "处于久岐忍自己的<color=#FFD780FF>越祓草轮</color>状态下的角色，在普通攻击、重击或下落攻击命中敌人时，雷草标将落在敌人所在的位置，基于久岐忍生命值上限的9.7%，造成<color=#FFACFFFF>雷元素范围伤害</color>。\\n该效果每5秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Shinobu_03",
+        "path": "icons/constellations/UI_Talent_S_Shinobu_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Shinobu_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 655,
+      "name": "割舍逢迎之心",
+      "description": "御咏鸣神刈山祭的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>御咏鸣神刈山祭</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Shinobu_02",
+        "path": "icons/constellations/UI_Talent_U_Shinobu_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Shinobu_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 656,
+      "name": "割舍软弱之心",
+      "description": "久岐忍承受足以使她倒下的伤害时，此次伤害不会使她倒下，这个效果在久岐忍生命值为1时会自动触发，该效果每60秒只能触发一次。\n久岐忍生命值降至25%以下时，会提升自身150点精通，持续15秒，该效果每60秒只能触发一次。",
+      "descriptionRaw": "久岐忍承受足以使她倒下的伤害时，此次伤害不会使她倒下，这个效果在久岐忍生命值为1时会自动触发，该效果每60秒只能触发一次。\\n久岐忍生命值降至25%以下时，会提升自身150点精通，持续15秒，该效果每60秒只能触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Shinobu_04",
+        "path": "icons/constellations/UI_Talent_S_Shinobu_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Shinobu_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

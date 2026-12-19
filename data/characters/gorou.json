@@ -1,0 +1,4443 @@
+{
+  "id": "gorou",
+  "yattaId": "10000055",
+  "catalogId": "gorou",
+  "inCatalog": true,
+  "name": "五郎",
+  "originalName": "五郎",
+  "route": "Gorou",
+  "title": "戎犬锵锵",
+  "detail": "海祇岛军的大将，深受部下信赖。",
+  "rarity": 4,
+  "element": "geo",
+  "elementName": "岩",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "INAZUMA",
+  "regionName": "稻妻",
+  "native": "海祇岛",
+  "constellationName": "柴犬座",
+  "bodyType": "BOY",
+  "birthday": [
+    5,
+    18
+  ],
+  "release": 1639497600,
+  "cv": {
+    "EN": "科里·易",
+    "CHS": "杨昕燃",
+    "JP": "畠中祐",
+    "KR": "李晓"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Gorou",
+    "path": "icons/characters/UI_AvatarIcon_Gorou.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Gorou.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ROCK_ADD_HURT",
+    "name": "岩元素伤害加成"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 802.3761,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 15.31488,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 54.36375,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 599.416,
+            "displayValue": 599.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 40.6125,
+            "displayValue": 40.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 11.441268,
+            "displayValue": 11.44,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101207,
+            "name": "珊瑚真珠",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101207"
+          },
+          {
+            "id": 104171,
+            "name": "坚牢黄玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104171"
+          },
+          {
+            "id": 112053,
+            "name": "浮游干核",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112053"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1025.3169,
+            "displayValue": 1025.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 69.46875,
+            "displayValue": 69.47,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 19.57059,
+            "displayValue": 19.57,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ROCK_ADD_HURT",
+            "name": "岩元素伤害加成",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101207,
+            "name": "珊瑚真珠",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101207"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112053,
+            "name": "浮游干核",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112053"
+          },
+          {
+            "id": 113023,
+            "name": "恒常机关之心",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113023"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1593.1847,
+            "displayValue": 1593.18,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 107.94375,
+            "displayValue": 107.94,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 30.409685,
+            "displayValue": 30.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ROCK_ADD_HURT",
+            "name": "岩元素伤害加成",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101207,
+            "name": "珊瑚真珠",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101207"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112054,
+            "name": "浮游幽核",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112054"
+          },
+          {
+            "id": 113023,
+            "name": "恒常机关之心",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113023"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2019.0856,
+            "displayValue": 2019.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 136.8,
+            "displayValue": 136.8,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 38.53901,
+            "displayValue": 38.54,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ROCK_ADD_HURT",
+            "name": "岩元素伤害加成",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101207,
+            "name": "珊瑚真珠",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101207"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112054,
+            "name": "浮游幽核",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112054"
+          },
+          {
+            "id": 113023,
+            "name": "恒常机关之心",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113023"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2444.9863,
+            "displayValue": 2444.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 165.65625,
+            "displayValue": 165.66,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 46.66833,
+            "displayValue": 46.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ROCK_ADD_HURT",
+            "name": "岩元素伤害加成",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101207,
+            "name": "珊瑚真珠",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101207"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112055,
+            "name": "浮游晶化核",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112055"
+          },
+          {
+            "id": 113023,
+            "name": "恒常机关之心",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113023"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2870.8872,
+            "displayValue": 2870.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 194.5125,
+            "displayValue": 194.51,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 54.797653,
+            "displayValue": 54.8,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ROCK_ADD_HURT",
+            "name": "岩元素伤害加成",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101207,
+            "name": "珊瑚真珠",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101207"
+          },
+          {
+            "id": 104174,
+            "name": "坚牢黄玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104174"
+          },
+          {
+            "id": 112055,
+            "name": "浮游晶化核",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112055"
+          },
+          {
+            "id": 113023,
+            "name": "恒常机关之心",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113023"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 802.38,
+      "atk": 15.31,
+      "def": 54.36
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2061.3,
+      "atk": 39.34,
+      "def": 139.66
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2660.72,
+      "atk": 50.79,
+      "def": 180.27
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 3985.44,
+      "atk": 76.07,
+      "def": 270.03
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4411.34,
+      "atk": 84.2,
+      "def": 298.88,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5074.11,
+      "atk": 96.85,
+      "def": 343.79,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5641.97,
+      "atk": 107.69,
+      "def": 382.26,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6304.74,
+      "atk": 120.34,
+      "def": 427.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 6730.64,
+      "atk": 128.47,
+      "def": 456.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7392.6,
+      "atk": 141.1,
+      "def": 500.87,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 7818.5,
+      "atk": 149.23,
+      "def": 529.73,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8481.26,
+      "atk": 161.88,
+      "def": 574.63,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 8907.16,
+      "atk": 170.01,
+      "def": 603.49,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 9569.93,
+      "atk": 182.66,
+      "def": 648.4,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 9900.5,
+      "atk": 205.96,
+      "def": 670.79,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 10231.89,
+      "atk": 229.26,
+      "def": 693.25,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10551,
+      "kind": "normal",
+      "name": "呲牙裂扇箭",
+      "description": "普通攻击\n进行至多四段的连续弓箭射击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，岩晶会在箭矢上持续积聚。聚满了晶岩的箭矢会造成岩元素伤害。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续弓箭射击。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，岩晶会在箭矢上持续积聚。聚满了晶岩的箭矢会造成<color=#FFE699FF>岩元素伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "37.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "37.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "49.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "59.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "124%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.37754,
+            0.37152,
+            0.4945,
+            0.58996,
+            0.4386,
+            1.24,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104326,
+              "name": "「天光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104326"
+            },
+            {
+              "id": 112053,
+              "name": "浮游干核",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112053"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "40.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "40.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "63.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "133%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.40827,
+            0.40176,
+            0.53475,
+            0.63798,
+            0.4743,
+            1.333,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "43.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "43.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "57.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "68.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "143%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.439,
+            0.432,
+            0.575,
+            0.686,
+            0.51,
+            1.426,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "48.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "63.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "75.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "155%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.4829,
+            0.4752,
+            0.6325,
+            0.7546,
+            0.561,
+            1.55,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "67.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "80.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "164%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.51363,
+            0.50544,
+            0.67275,
+            0.80262,
+            0.5967,
+            1.643,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "54.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "71.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "85.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "174%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.54875,
+            0.54,
+            0.71875,
+            0.8575,
+            0.6375,
+            1.736,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "59.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "58.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "78.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "93.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "186%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.59704,
+            0.58752,
+            0.782,
+            0.93296,
+            0.6936,
+            1.86,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "84.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "100.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "198%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.64533,
+            0.63504,
+            0.84525,
+            1.00842,
+            0.7497,
+            1.984,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "68.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "90.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "108.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "211%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.69362,
+            0.68256,
+            0.9085,
+            1.08388,
+            0.8058,
+            2.108,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "97.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "116.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "223%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.7463,
+            0.7344,
+            0.9775,
+            1.1662,
+            0.867,
+            2.232,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "104.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "124.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "92.8%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "236%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.79898,
+            0.78624,
+            1.0465,
+            1.24852,
+            0.9282,
+            2.356,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "83.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "111.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "133.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "98.9%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "248%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.85166,
+            0.83808,
+            1.1155,
+            1.33084,
+            0.9894,
+            2.48,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "90.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "118.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "141.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "105.1%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "264%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.90434,
+            0.88992,
+            1.1845,
+            1.41316,
+            1.0506,
+            2.635,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "95.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "125.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "149.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "111.2%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "279%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.95702,
+            0.94176,
+            1.2535,
+            1.49548,
+            1.1118,
+            2.79,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "101.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "99.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "132.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "157.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "117.3%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "294%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.0097,
+            0.9936,
+            1.3225,
+            1.5778,
+            1.173,
+            2.945,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10552,
+      "kind": "skill",
+      "name": "犬坂吠吠方圆阵",
+      "description": "造成岩元素范围伤害，并立起大将旗指物。\n\n大将旗指物\n依据施放时队伍中元素类型为岩元素的角色数量，为其领域内的当前场上角色赋予如下效果：\n·一名角色时：「坚牢」：防御力提升；\n·二名角色时：「难破」：除上述效果外，提升抗打断能力；\n·三名角色时：「摧碎」：除上述效果外，获得岩元素伤害加成。\n\n同时只能存在一个由五郎自己创造的大将旗指物；角色只能获得一个大将旗指物提供的效果。角色离开领域后，领域的效果将持续2秒。\n\n长按\n可以调整技能生效位置。\n\n「只要进入此阵中，便能保证性命安全无虞！」无论何时何地，作为领军的大将，五郎最不希望看到的就是跟随其身后的同伴受到伤害吧。",
+      "descriptionRaw": "造成<color=#FFE699FF>岩元素范围伤害</color>，并立起大将旗指物。\\n\\n<color=#FFD780FF>大将旗指物</color>\\n依据施放时队伍中元素类型为<color=#FFE699FF>岩元素</color>的角色数量，为其领域内的当前场上角色赋予如下效果：\\n·一名角色时：「坚牢」：防御力提升；\\n·二名角色时：「难破」：除上述效果外，提升抗打断能力；\\n·三名角色时：「摧碎」：除上述效果外，获得<color=#FFE699FF>岩元素伤害加成</color>。\\n\\n同时只能存在一个由五郎自己创造的大将旗指物；角色只能获得一个大将旗指物提供的效果。角色离开领域后，领域的效果将持续2秒。\\n\\n<color=#FFD780FF>长按</color>\\n可以调整技能生效位置。\\n\\n<i>「只要进入此阵中，便能保证性命安全无虞！」无论何时何地，作为领军的大将，五郎最不希望看到的就是跟随其身后的同伴受到伤害吧。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Gorou_01",
+        "path": "icons/skills/Skill_S_Gorou_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Gorou_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "107.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "206",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.072,
+            206.16,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104326,
+              "name": "「天光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104326"
+            },
+            {
+              "id": 112053,
+              "name": "浮游干核",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112053"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "115.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "222",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.1524,
+            221.622,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "123.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "237",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.2328,
+            237.084,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "134.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "258",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.34,
+            257.7,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "142.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "273",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.4204,
+            273.162,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "150.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "289",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.5008,
+            288.624,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "160.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "309",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.608,
+            309.24,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "171.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "330",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.7152,
+            329.856,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "182.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "350",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.8224,
+            350.472,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "193.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "371",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.9296,
+            371.088,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "203.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "392",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.0368,
+            391.704,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "214.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "412",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.144,
+            412.32,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "227.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "438",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.278,
+            438.09,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "241.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "464",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.412,
+            463.86,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "254.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "防御力提升",
+              "value": "490",
+              "template": "防御力提升|{param2:I}"
+            },
+            {
+              "label": "岩元素伤害加成",
+              "value": "15%",
+              "template": "岩元素伤害加成|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.546,
+            489.63,
+            0.15,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10555,
+      "kind": "burst",
+      "name": "兽牙逐突形胜战法",
+      "description": "展现大将之威，造成岩元素范围伤害，并展开大将威仪之领域，鼓舞身边的战友。\n\n大将威仪\n具有如下特性：\n·领域拥有等同于元素战技「犬坂吠吠方圆阵」创造的大将旗指物的效果，依据施放时队伍中元素类型为岩元素的角色数量，为其领域内的当前场上角色赋予效果，并且会随着当前场上角色移动；\n·每1.5秒，会产生一次岩晶崩破，对领域内一名敌人造成岩元素范围伤害；\n·每1.5秒，将领域内1枚结晶反应产生的晶片吸引至当前角色的位置。\n\n施放时，若场上存在五郎自己的大将旗指物，会将其破坏。此外，在大将威仪的持续期间，五郎自己施放元素战技「犬坂吠吠方圆阵」时，将不会产生大将旗指物。\n五郎倒下时将解除五郎自己的大将威仪效果。\n\n「地势在我！」五郎能够稍许改变战场的地势以获得胜利，此为对抗强敌的不二秘诀。",
+      "descriptionRaw": "展现大将之威，造成<color=#FFE699FF>岩元素范围伤害</color>，并展开大将威仪之领域，鼓舞身边的战友。\\n\\n<color=#FFD780FF>大将威仪</color>\\n具有如下特性：\\n·领域拥有等同于元素战技「犬坂吠吠方圆阵」创造的大将旗指物的效果，依据施放时队伍中元素类型为<color=#FFE699FF>岩元素</color>的角色数量，为其领域内的当前场上角色赋予效果，并且会随着当前场上角色移动；\\n·每1.5秒，会产生一次岩晶崩破，对领域内一名敌人造成<color=#FFE699FF>岩元素范围伤害</color>；\\n·每1.5秒，将领域内1枚结晶反应产生的晶片吸引至当前角色的位置。\\n\\n施放时，若场上存在五郎自己的大将旗指物，会将其破坏。此外，在大将威仪的持续期间，五郎自己施放元素战技「犬坂吠吠方圆阵」时，将不会产生大将旗指物。\\n五郎倒下时将解除五郎自己的大将威仪效果。\\n\\n<i>「地势在我！」五郎能够稍许改变战场的地势以获得胜利，此为对抗强敌的不二秘诀。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Gorou_01",
+        "path": "icons/skills/Skill_E_Gorou_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Gorou_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "98%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "61%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.98216,
+            0.613,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104326,
+              "name": "「天光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104326"
+            },
+            {
+              "id": 112053,
+              "name": "浮游干核",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112053"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "106%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "66%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.055822,
+            0.658975,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "113%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "70%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.129484,
+            0.70495,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "123%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "77%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.2277,
+            0.76625,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "130%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "81%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.301362,
+            0.812225,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112054,
+              "name": "浮游幽核",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "138%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "86%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.375024,
+            0.8582,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "147%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "92%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.47324,
+            0.9195,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "157%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "98%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.571456,
+            0.9808,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "167%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "104%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.669672,
+            1.0421,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112055,
+              "name": "浮游晶化核",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112055"
+            },
+            {
+              "id": 113025,
+              "name": "熔毁之刻",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113025"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "177%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "110%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.767888,
+            1.1034,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "187%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "116%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.866104,
+            1.1647,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "196%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "123%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.96432,
+            1.226,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "209%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "130%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.08709,
+            1.302625,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "221%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "138%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.20986,
+            1.37925,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "233%防御力",
+              "template": "技能伤害|{param1:P}防御力"
+            },
+            {
+              "label": "岩晶崩破伤害",
+              "value": "146%防御力",
+              "template": "岩晶崩破伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "9.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.33263,
+            1.455875,
+            9,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 5521,
+      "name": "不畏风雨",
+      "description": "施放兽牙逐突形胜战法后的12秒内，附近的队伍中所有角色的防御力提升25%。",
+      "descriptionRaw": "施放<color=#FFD780FF>兽牙逐突形胜战法</color>后的12秒内，附近的队伍中所有角色的防御力提升25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Gorou_05",
+        "path": "icons/talents/UI_Talent_S_Gorou_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Gorou_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 5522,
+      "name": "报恩之守",
+      "description": "基于防御力，五郎的以下攻击造成的伤害提高：\n·犬坂吠吠方圆阵的技能伤害提高值：防御力的156%；\n·兽牙逐突形胜战法的技能伤害与岩晶崩破伤害提高值：防御力的15.6%。",
+      "descriptionRaw": "基于防御力，五郎的以下攻击造成的伤害提高：\\n·<color=#FFD780FF>犬坂吠吠方圆阵</color>的技能伤害提高值：防御力的156%；\\n·<color=#FFD780FF>兽牙逐突形胜战法</color>的技能伤害与岩晶崩破伤害提高值：防御力的15.6%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Gorou_06",
+        "path": "icons/talents/UI_Talent_S_Gorou_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Gorou_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 5523,
+      "name": "亮晶晶发现术",
+      "description": "在小地图上显示周围的稻妻区域特产的位置。",
+      "descriptionRaw": "在小地图上显示周围的<color=#FFD780FF>稻妻区域特产</color>的位置。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Gorou_07",
+        "path": "icons/talents/UI_Talent_S_Gorou_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Gorou_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 551,
+      "name": "犬奔·疾如风",
+      "description": "处于五郎自己的大将旗指物或大将威仪领域中的当前场上角色（除了五郎自己）对敌人造成岩元素伤害后，五郎自己的犬坂吠吠方圆阵冷却时间减少2秒。\n该效果每10秒至多触发一次。",
+      "descriptionRaw": "处于五郎自己的<color=#FFD780FF>大将旗指物</color>或<color=#FFD780FF>大将威仪</color>领域中的当前场上角色（除了五郎自己）对敌人造成岩元素伤害后，五郎自己的<color=#FFD780FF>犬坂吠吠方圆阵</color>冷却时间减少2秒。\\n该效果每10秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Gorou_01",
+        "path": "icons/constellations/UI_Talent_S_Gorou_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Gorou_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 552,
+      "name": "犬坐·稳如钟",
+      "description": "在大将威仪的持续期间，附近的当前场上角色获取结晶反应产生的晶片或触发月结晶反应后，五郎自己的大将威仪的持续时间延长1秒。\n该效果每0.1秒至多触发一次，至多通过这种方式延长3秒持续时间。",
+      "descriptionRaw": "在<color=#FFD780FF>大将威仪</color>的持续期间，附近的当前场上角色获取结晶反应产生的晶片或触发月结晶反应后，五郎自己的大将威仪的持续时间延长1秒。\\n该效果每0.1秒至多触发一次，至多通过这种方式延长3秒持续时间。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Gorou_02",
+        "path": "icons/constellations/UI_Talent_S_Gorou_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Gorou_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 553,
+      "name": "犬爪·势如火",
+      "description": "犬坂吠吠方圆阵的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>犬坂吠吠方圆阵</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Gorou_01",
+        "path": "icons/constellations/UI_Talent_U_Gorou_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Gorou_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 554,
+      "name": "犬舐·温如水",
+      "description": "大将威仪在具有「难破」或「摧碎」的效果时，每1.5秒，为领域内的当前场上角色恢复生命值，回复量相当于五郎自己防御力的50%。",
+      "descriptionRaw": "<color=#FFD780FF>大将威仪</color>在具有「难破」或「摧碎」的效果时，每1.5秒，为领域内的当前场上角色恢复生命值，回复量相当于五郎自己防御力的50%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Gorou_03",
+        "path": "icons/constellations/UI_Talent_S_Gorou_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Gorou_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 555,
+      "name": "犬突·动如雷",
+      "description": "兽牙逐突形胜战法的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>兽牙逐突形胜战法</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Gorou_02",
+        "path": "icons/constellations/UI_Talent_U_Gorou_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Gorou_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 556,
+      "name": "犬勇·忠如山",
+      "description": "施放犬坂吠吠方圆阵或兽牙逐突形胜战法后的12秒内，依据施放时的领域等级，提高附近的队伍中所有角色岩元素伤害的暴击伤害：\n·「坚牢」：提高10%；\n·「难破」：提高20%；\n·「摧碎」：提高40%。\n\n该效果无法叠加，以后生效的为准。",
+      "descriptionRaw": "施放<color=#FFD780FF>犬坂吠吠方圆阵</color>或<color=#FFD780FF>兽牙逐突形胜战法</color>后的12秒内，依据施放时的领域等级，提高附近的队伍中所有角色<color=#FFE699FF>岩元素伤害</color>的暴击伤害：\\n·「坚牢」：提高10%；\\n·「难破」：提高20%；\\n·「摧碎」：提高40%。\\n\\n该效果无法叠加，以后生效的为准。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Gorou_04",
+        "path": "icons/constellations/UI_Talent_S_Gorou_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Gorou_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

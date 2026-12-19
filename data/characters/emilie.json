@@ -1,0 +1,4518 @@
+{
+  "id": "emilie",
+  "yattaId": "10000099",
+  "catalogId": "emilie",
+  "inCatalog": true,
+  "name": "艾梅莉埃",
+  "originalName": "艾梅莉埃",
+  "route": "Emilie",
+  "title": "千缕之踪",
+  "detail": "枫丹香水设计师，将秘密藏于瓶中之人。",
+  "rarity": 5,
+  "element": "dendro",
+  "elementName": "草",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "FONTAINE",
+  "regionName": "枫丹",
+  "native": "枫丹廷",
+  "constellationName": "香氛瓶座",
+  "bodyType": "GIRL",
+  "birthday": [
+    9,
+    22
+  ],
+  "release": 1722956400,
+  "cv": {
+    "EN": "安柏·阿维尔斯",
+    "CHS": "木子橙",
+    "JP": "日笠阳子",
+    "KR": "权觰壡"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Emilie",
+    "path": "icons/characters/UI_AvatarIcon_Emilie.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Emilie.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL_HURT",
+    "name": "暴击伤害"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1056.2786,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 26.068,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 56.8385,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 905.6633,
+            "displayValue": 905.66,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 48.735,
+            "displayValue": 48.73,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 22.34932,
+            "displayValue": 22.35,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104131,
+            "name": "生长碧翡碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104131"
+          },
+          {
+            "id": 112083,
+            "name": "啮合齿轮",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112083"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1549.161,
+            "displayValue": 1549.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 83.3625,
+            "displayValue": 83.36,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 38.2291,
+            "displayValue": 38.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112083,
+            "name": "啮合齿轮",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112083"
+          },
+          {
+            "id": 113059,
+            "name": "金色旋律的断章",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113059"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2407.158,
+            "displayValue": 2407.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 129.5325,
+            "displayValue": 129.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 59.40214,
+            "displayValue": 59.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112084,
+            "name": "机关正齿轮",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112084"
+          },
+          {
+            "id": 113059,
+            "name": "金色旋律的断章",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113059"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3050.6555,
+            "displayValue": 3050.66,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 164.16,
+            "displayValue": 164.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 75.28192,
+            "displayValue": 75.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112084,
+            "name": "机关正齿轮",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112084"
+          },
+          {
+            "id": 113059,
+            "name": "金色旋律的断章",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113059"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3694.153,
+            "displayValue": 3694.15,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 198.7875,
+            "displayValue": 198.79,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 91.1617,
+            "displayValue": 91.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112085,
+            "name": "奇械机芯齿轮",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112085"
+          },
+          {
+            "id": 113059,
+            "name": "金色旋律的断章",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113059"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4337.651,
+            "displayValue": 4337.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 233.415,
+            "displayValue": 233.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 107.04148,
+            "displayValue": 107.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.384,
+            "displayValue": 38.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101238,
+            "name": "湖光铃兰",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101238"
+          },
+          {
+            "id": 104134,
+            "name": "生长碧翡",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104134"
+          },
+          {
+            "id": 112085,
+            "name": "奇械机芯齿轮",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112085"
+          },
+          {
+            "id": 113059,
+            "name": "金色旋律的断章",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113059"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1056.28,
+      "atk": 26.07,
+      "def": 56.84
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2739.99,
+      "atk": 67.62,
+      "def": 147.44
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3645.65,
+      "atk": 89.97,
+      "def": 196.17
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5455.06,
+      "atk": 134.62,
+      "def": 293.54
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 6098.55,
+      "atk": 150.5,
+      "def": 328.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 7016.46,
+      "atk": 173.16,
+      "def": 377.56,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7874.46,
+      "atk": 194.33,
+      "def": 423.73,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8801.87,
+      "atk": 217.22,
+      "def": 473.63,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 9445.37,
+      "atk": 233.1,
+      "def": 508.26,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 10381.23,
+      "atk": 256.19,
+      "def": 558.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 11024.73,
+      "atk": 272.07,
+      "def": 593.25,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11971.15,
+      "atk": 295.43,
+      "def": 644.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 12614.65,
+      "atk": 311.31,
+      "def": 678.8,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 13568.47,
+      "atk": 334.85,
+      "def": 730.13,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 14050.13,
+      "atk": 372.52,
+      "def": 756.05,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 14532.85,
+      "atk": 410.19,
+      "def": 782.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10991,
+      "kind": "normal",
+      "name": "逐影枪术·改",
+      "description": "普通攻击\n进行至多四段的连续枪击。\n\n重击\n消耗一定体力，进行向上的挑斩攻击。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续枪击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，进行向上的挑斩攻击。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "48.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "44.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "59.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "75.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "91.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.485608,
+            0.448954,
+            0.593004,
+            0.751029,
+            0.91332,
+            25,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104344,
+              "name": "「秩序」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104344"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "81.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "98.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.525134,
+            0.485497,
+            0.641272,
+            0.81216,
+            0.98766,
+            25,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "87.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "106.2%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.56466,
+            0.52204,
+            0.68954,
+            0.87329,
+            1.062,
+            25,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "62.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "57.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "75.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "96.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "116.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.621126,
+            0.574244,
+            0.758494,
+            0.960619,
+            1.1682,
+            25,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "66.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "61.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "80.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "102.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "124.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.660652,
+            0.610787,
+            0.806762,
+            1.021749,
+            1.24254,
+            25,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "86.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "109.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "132.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.705825,
+            0.65255,
+            0.861925,
+            1.091613,
+            1.3275,
+            25,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "93.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "118.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "144.4%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.767938,
+            0.709974,
+            0.937774,
+            1.187674,
+            1.44432,
+            25,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "83.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "76.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "101.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "128.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "156.1%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.83005,
+            0.767399,
+            1.013624,
+            1.283736,
+            1.56114,
+            25,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "89.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "108.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "138.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "167.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.892163,
+            0.824823,
+            1.089473,
+            1.379798,
+            1.67796,
+            25,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "96.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "117.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "148.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "180.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.959922,
+            0.887468,
+            1.172218,
+            1.484593,
+            1.8054,
+            25,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "102.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "95.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "125.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "158.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "193.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.027681,
+            0.950113,
+            1.254963,
+            1.589388,
+            1.93284,
+            25,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "109.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "133.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "169.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "206.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.09544,
+            1.012758,
+            1.337708,
+            1.694183,
+            2.06028,
+            25,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "116.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "107.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "142.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "179.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "218.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.1632,
+            1.075402,
+            1.420452,
+            1.798977,
+            2.18772,
+            25,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "123.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "113.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "150.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "190.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "231.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.230959,
+            1.138047,
+            1.503197,
+            1.903772,
+            2.31516,
+            25,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "129.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "120.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "158.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "200.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "244.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.298718,
+            1.200692,
+            1.585942,
+            2.008567,
+            2.4426,
+            25,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10992,
+      "kind": "skill",
+      "name": "撷萃调香",
+      "description": "创造柔灯之匣，造成草元素范围伤害。\n\n柔灯之匣\n·间歇性对附近的敌人发射「纯露芳息」，造成草元素伤害；\n·附近的敌人处于燃烧状态下时，将间歇性产生「香韵」，每2秒至多通过这种方式产生一枚香韵。柔灯之匣会萃集附近的香韵，萃集两枚香韵后，其品阶将会提升，发射纯露芳息时，将额外发射一枚纯露芳息，且提高上述攻击的攻击范围与造成的伤害。\n·同时至多存在一个艾梅莉埃自己创造的柔灯之匣。柔灯之匣创造时的初始品阶为一阶，至多提升至二阶。处于场上时，若8秒内未萃集香韵，则柔灯之匣的品阶将会回到一阶。\n\n始基力：芒性\n每隔一段时间，艾梅莉埃通过这种方式创造柔灯之匣后，将在前方降下穿透敌人的灵息之刺，造成具有芒性的草元素伤害。\n\n「世间之景，正如无数芬芳、色彩与歌声悠长的应和。」",
+      "descriptionRaw": "创造柔灯之匣，造成<color=#99FF88FF>草元素范围伤害</color>。\\n\\n<color=#FFD780FF>柔灯之匣</color>\\n·间歇性对附近的敌人发射「纯露芳息」，造成<color=#99FF88FF>草元素伤害</color>；\\n·附近的敌人处于燃烧状态下时，将间歇性产生「香韵」，每2秒至多通过这种方式产生一枚香韵。柔灯之匣会萃集附近的香韵，萃集两枚香韵后，其品阶将会提升，发射纯露芳息时，将额外发射一枚纯露芳息，且提高上述攻击的攻击范围与造成的伤害。\\n·同时至多存在一个艾梅莉埃自己创造的柔灯之匣。柔灯之匣创造时的初始品阶为一阶，至多提升至二阶。处于场上时，若8秒内未萃集香韵，则柔灯之匣的品阶将会回到一阶。\\n\\n<color=#FFD780FF>始基力：芒性</color>\\n每隔一段时间，艾梅莉埃通过这种方式创造柔灯之匣后，将在前方降下穿透敌人的灵息之刺，造成具有芒性的<color=#99FF88FF>草元素伤害</color>。\\n\\n<i>「世间之景，正如无数芬芳、色彩与歌声悠长的应和。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Emilie_01",
+        "path": "icons/skills/Skill_S_Emilie_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Emilie_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "47.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "39.6%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "84.0%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "38.5%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.4708,
+            0.396,
+            0.84,
+            22,
+            0.3852,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104344,
+              "name": "「秩序」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104344"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "50.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "42.6%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "90.3%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "41.4%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.50611,
+            0.4257,
+            0.903,
+            22,
+            0.41409,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "54.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "45.5%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "96.6%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "44.3%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.54142,
+            0.4554,
+            0.966,
+            22,
+            0.44298,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "58.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "49.5%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "105.0%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "48.1%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.5885,
+            0.495,
+            1.05,
+            22,
+            0.4815,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "62.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "52.5%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "111.3%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "51.0%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.62381,
+            0.5247,
+            1.113,
+            22,
+            0.51039,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "65.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "55.4%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "117.6%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "53.9%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.65912,
+            0.5544,
+            1.176,
+            22,
+            0.53928,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "70.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "59.4%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "126.0%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "57.8%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.7062,
+            0.594,
+            1.26,
+            22,
+            0.5778,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "75.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "63.4%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "134.4%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "61.6%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.75328,
+            0.6336,
+            1.344,
+            22,
+            0.61632,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "80.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "67.3%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "142.8%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "65.5%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.80036,
+            0.6732,
+            1.428,
+            22,
+            0.65484,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "84.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "71.3%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "151.2%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "69.3%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.84744,
+            0.7128,
+            1.512,
+            22,
+            0.69336,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "89.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "75.2%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "159.6%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "73.2%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.89452,
+            0.7524,
+            1.596,
+            22,
+            0.73188,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "94.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "79.2%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "168.0%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "77.0%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.9416,
+            0.792,
+            1.68,
+            22,
+            0.7704,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "100.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "84.2%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "178.5%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "81.9%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.00045,
+            0.8415,
+            1.785,
+            22,
+            0.81855,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "105.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "89.1%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "189.0%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "86.7%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.0593,
+            0.891,
+            1.89,
+            22,
+            0.8667,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "111.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·一阶攻击伤害",
+              "value": "94.0%",
+              "template": "柔灯之匣·一阶攻击伤害|{param2:F1P}"
+            },
+            {
+              "label": "柔灯之匣·二阶攻击伤害",
+              "value": "199.5%*2",
+              "template": "柔灯之匣·二阶攻击伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "柔灯之匣持续时间",
+              "value": "22.0秒",
+              "template": "柔灯之匣持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "91.5%",
+              "template": "灵息之刺伤害|{param5:F1P}"
+            },
+            {
+              "label": "灵息之刺冷却间隔",
+              "value": "10.0秒",
+              "template": "灵息之刺冷却间隔|{param6:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "14.0秒",
+              "template": "技能冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.11815,
+            0.9405,
+            1.995,
+            22,
+            0.91485,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10995,
+      "kind": "burst",
+      "name": "香氛演绎",
+      "description": "引导匣中萃集的香氛，将其化作纯粹的草元素之力，创造柔灯之匣·三阶，并收存已有的柔灯之匣。\n存在期间内，柔灯之匣·三阶不会萃集附近的香韵，而是会持续降下香露，攻击范围内的敌人，造成草元素伤害。持续期间，每0.3秒将会降下一枚香露，且每名敌人每0.7秒只能被选为一次目标。\n持续时间结束时，将重新创造柔灯之匣·一阶；若施放香氛演绎时收存了柔灯之匣，则改为放置已收存的柔灯之匣，并重置其持续时间。\n香氛演绎持续期间，元素战技「撷萃调香」不会生成柔灯之匣。\n\n无论是什么样的香水，自接触空气的那一刻开始，其香调便会随着时间推移而改变，最终消溶在风与草木的低语中。某种意义上，人们永远也无法欣赏同一瓶香水。\n众生的轨迹也是这样。因此，或许可以说，香水便是人生的演绎。",
+      "descriptionRaw": "引导匣中萃集的香氛，将其化作纯粹的草元素之力，创造柔灯之匣·三阶，并收存已有的柔灯之匣。\\n存在期间内，柔灯之匣·三阶不会萃集附近的香韵，而是会持续降下香露，攻击范围内的敌人，造成<color=#99FF88FF>草元素伤害</color>。持续期间，每0.3秒将会降下一枚香露，且每名敌人每0.7秒只能被选为一次目标。\\n持续时间结束时，将重新创造柔灯之匣·一阶；若施放香氛演绎时收存了柔灯之匣，则改为放置已收存的柔灯之匣，并重置其持续时间。\\n<color=#FFD780FF>香氛演绎</color>持续期间，元素战技「撷萃调香」不会生成柔灯之匣。\\n\\n<i>无论是什么样的香水，自接触空气的那一刻开始，其香调便会随着时间推移而改变，最终消溶在风与草木的低语中。某种意义上，人们永远也无法欣赏同一瓶香水。\\n众生的轨迹也是这样。因此，或许可以说，香水便是人生的演绎。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Emilie_01",
+        "path": "icons/skills/Skill_E_Emilie_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Emilie_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "217.2%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.172,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104344,
+              "name": "「秩序」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104344"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "233.5%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.3349,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "249.8%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.4978,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "271.5%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.715,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "287.8%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.8779,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104345,
+              "name": "「秩序」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104345"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "304.1%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.0408,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "325.8%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.258,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "347.5%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.4752,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "369.2%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.6924,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104346,
+              "name": "「秩序」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104346"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113061,
+              "name": "丝织之羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113061"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "391.0%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.9096,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "412.7%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.1268,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "434.4%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.344,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "461.6%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.6155,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "488.7%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.887,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "柔灯之匣·三阶攻击伤害",
+              "value": "515.9%",
+              "template": "柔灯之匣·三阶攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "柔灯之匣·三阶持续时间",
+              "value": "2.8秒",
+              "template": "柔灯之匣·三阶持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.1585,
+            2.8,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 9921,
+      "name": "余薰",
+      "description": "每萃集两枚香韵，柔灯之匣·二阶将消耗香韵，并浸析出「清露香氛」，对敌人造成相当于艾梅莉埃攻击力600%的草元素范围伤害。该伤害不被视为元素战技伤害。",
+      "descriptionRaw": "每萃集两枚<color=#FFD780FF>香韵</color>，柔灯之匣·二阶将消耗香韵，并浸析出「清露香氛」，对敌人造成相当于艾梅莉埃攻击力600%的<color=#99FF88FF>草元素范围伤害</color>。该伤害不被视为元素战技伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Emilie_05",
+        "path": "icons/talents/UI_Talent_S_Emilie_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Emilie_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 9922,
+      "name": "精馏",
+      "description": "基于艾梅莉埃的攻击力，提升艾梅莉埃对处于燃烧状态下的敌人造成的伤害：每1000点攻击力都将提升15%伤害，至多通过这种方式提升36%伤害。",
+      "descriptionRaw": "基于艾梅莉埃的攻击力，提升艾梅莉埃对处于燃烧状态下的敌人造成的伤害：每1000点攻击力都将提升15%伤害，至多通过这种方式提升36%伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Emilie_06",
+        "path": "icons/talents/UI_Talent_S_Emilie_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Emilie_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 9923,
+      "name": "顶空集香",
+      "description": "场上存在艾梅莉埃自己创造的柔灯之匣时，队伍中附近的所有角色对燃烧伤害的火元素抗性提升85%。",
+      "descriptionRaw": "场上存在艾梅莉埃自己创造的柔灯之匣时，队伍中附近的所有角色对燃烧伤害的<color=#FF9999FF>火元素抗性</color>提升85%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Emilie_07",
+        "path": "icons/talents/UI_Talent_S_Emilie_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Emilie_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 991,
+      "name": "淡香浸析",
+      "description": "撷萃调香与突破天赋「余薰」的清露香氛造成的伤害提升20%，后者需要解锁突破天赋「余薰」。\n此外，队伍中附近的角色对敌人触发燃烧反应或对处于燃烧状态下的敌人造成草元素伤害时，会额外生成一枚香韵。此效果每2.9秒至多触发一次。",
+      "descriptionRaw": "<color=#FFD780FF>撷萃调香</color>与突破天赋「余薰」的清露香氛造成的伤害提升20%，后者需要解锁突破天赋「余薰」。\\n此外，队伍中附近的角色对敌人触发燃烧反应或对处于燃烧状态下的敌人造成<color=#99FF88FF>草元素伤害</color>时，会额外生成一枚<color=#FFD780FF>香韵</color>。此效果每2.9秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Emilie_01",
+        "path": "icons/constellations/UI_Talent_S_Emilie_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Emilie_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 992,
+      "name": "湖光顶调",
+      "description": "撷萃调香、香氛演绎或突破天赋「余薰」的清露香氛（需解锁该突破天赋）命中敌人时，该敌人的草元素抗性降低30%，持续10秒。",
+      "descriptionRaw": "<color=#FFD780FF>撷萃调香</color>、<color=#FFD780FF>香氛演绎</color>或突破天赋「余薰」的清露香氛（需解锁该突破天赋）命中敌人时，该敌人的<color=#99FF88FF>草元素抗性</color>降低30%，持续10秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Emilie_02",
+        "path": "icons/constellations/UI_Talent_S_Emilie_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Emilie_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 993,
+      "name": "郁馥臻萃",
+      "description": "撷萃调香的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>撷萃调香</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Emilie_01",
+        "path": "icons/constellations/UI_Talent_U_Emilie_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Emilie_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 994,
+      "name": "柔灯心韵",
+      "description": "香氛演绎的持续时间延长2秒，且每名敌人被香露选为目标的间隔降低0.3秒。",
+      "descriptionRaw": "<color=#FFD780FF>香氛演绎</color>的持续时间延长2秒，且每名敌人被香露选为目标的间隔降低0.3秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Emilie_03",
+        "path": "icons/constellations/UI_Talent_S_Emilie_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Emilie_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 995,
+      "name": "纯露凝芳",
+      "description": "香氛演绎的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>香氛演绎</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Emilie_02",
+        "path": "icons/constellations/UI_Talent_U_Emilie_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Emilie_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 996,
+      "name": "茉洁香迹",
+      "description": "施放撷萃调香或香氛演绎时，艾梅莉埃将获得「香迹留驻」，持续5秒。\n持续期间，艾梅莉埃进行普通攻击或重击后，将会产生一枚香韵，且艾梅莉埃的普通攻击与重击将转为无法被附魔覆盖的草元素伤害，并提升造成的伤害，提升值相当于艾梅莉埃攻击力的300%。\n\n「香迹留驻」效果将在通过这种方式产生4枚香韵或持续时间结束时解除。每12秒至多获得一次「香迹留驻」效果。",
+      "descriptionRaw": "施放<color=#FFD780FF>撷萃调香</color>或<color=#FFD780FF>香氛演绎</color>时，艾梅莉埃将获得「香迹留驻」，持续5秒。\\n持续期间，艾梅莉埃进行普通攻击或重击后，将会产生一枚香韵，且艾梅莉埃的普通攻击与重击将转为无法被附魔覆盖的<color=#99FF88FF>草元素伤害</color>，并提升造成的伤害，提升值相当于艾梅莉埃攻击力的300%。\\n\\n「香迹留驻」效果将在通过这种方式产生4枚香韵或持续时间结束时解除。每12秒至多获得一次「香迹留驻」效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Emilie_04",
+        "path": "icons/constellations/UI_Talent_S_Emilie_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Emilie_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

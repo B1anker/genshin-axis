@@ -1,0 +1,5043 @@
+{
+  "id": "charlotte",
+  "yattaId": "10000088",
+  "catalogId": "charlotte",
+  "inCatalog": true,
+  "name": "夏洛蒂",
+  "originalName": "夏洛蒂",
+  "route": "Charlotte",
+  "title": "朗镜索真",
+  "detail": "充满活力的蒸汽鸟报记者，每时每刻都在为「真相」而奔走。",
+  "rarity": 4,
+  "element": "cryo",
+  "elementName": "冰",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "FONTAINE",
+  "regionName": "枫丹",
+  "native": "蒸汽鸟报社",
+  "constellationName": "真视镜座",
+  "bodyType": "GIRL",
+  "birthday": [
+    4,
+    10
+  ],
+  "release": 1699308000,
+  "cv": {
+    "EN": "汪佳宜&玛雅·奥吉·塔图",
+    "CHS": "阮从青",
+    "JP": "和气杏未",
+    "KR": "辛温柔"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Charlotte",
+    "path": "icons/characters/UI_AvatarIcon_Charlotte.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Charlotte.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ATTACK_PERCENT",
+    "name": "攻击力"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 902.6731,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 14.51352,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 45.78,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 674.343,
+            "displayValue": 674.34,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 34.2,
+            "displayValue": 34.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 10.842597,
+            "displayValue": 10.84,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104161,
+            "name": "哀叙冰玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104161"
+          },
+          {
+            "id": 112083,
+            "name": "啮合齿轮",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112083"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1153.4814,
+            "displayValue": 1153.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 58.5,
+            "displayValue": 58.5,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 18.546547,
+            "displayValue": 18.55,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112083,
+            "name": "啮合齿轮",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112083"
+          },
+          {
+            "id": 113052,
+            "name": "「图比昂装置」",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113052"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1792.3328,
+            "displayValue": 1792.33,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 90.9,
+            "displayValue": 90.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 28.818481,
+            "displayValue": 28.82,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112084,
+            "name": "机关正齿轮",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112084"
+          },
+          {
+            "id": 113052,
+            "name": "「图比昂装置」",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113052"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2271.4712,
+            "displayValue": 2271.47,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 115.2,
+            "displayValue": 115.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 36.52243,
+            "displayValue": 36.52,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112084,
+            "name": "机关正齿轮",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112084"
+          },
+          {
+            "id": 113052,
+            "name": "「图比昂装置」",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113052"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2750.6096,
+            "displayValue": 2750.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 139.5,
+            "displayValue": 139.5,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 44.226383,
+            "displayValue": 44.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112085,
+            "name": "奇械机芯齿轮",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112085"
+          },
+          {
+            "id": 113052,
+            "name": "「图比昂装置」",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113052"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3229.748,
+            "displayValue": 3229.75,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 163.8,
+            "displayValue": 163.8,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 51.930332,
+            "displayValue": 51.93,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104164,
+            "name": "哀叙冰玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104164"
+          },
+          {
+            "id": 112085,
+            "name": "奇械机芯齿轮",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112085"
+          },
+          {
+            "id": 113052,
+            "name": "「图比昂装置」",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113052"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 902.67,
+      "atk": 14.51,
+      "def": 45.78
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2318.97,
+      "atk": 37.29,
+      "def": 117.61
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2993.31,
+      "atk": 48.13,
+      "def": 151.81
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4483.62,
+      "atk": 72.09,
+      "def": 227.39
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4962.76,
+      "atk": 79.79,
+      "def": 251.69,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5708.37,
+      "atk": 91.78,
+      "def": 289.51,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6347.22,
+      "atk": 102.05,
+      "def": 321.91,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7092.83,
+      "atk": 114.04,
+      "def": 359.72,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7571.97,
+      "atk": 121.75,
+      "def": 384.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 8316.67,
+      "atk": 133.72,
+      "def": 421.79,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8795.81,
+      "atk": 141.42,
+      "def": 446.09,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9541.42,
+      "atk": 153.41,
+      "def": 483.9,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 10020.56,
+      "atk": 161.12,
+      "def": 508.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10766.17,
+      "atk": 173.1,
+      "def": 546.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 11138.07,
+      "atk": 195.18,
+      "def": 564.88,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11510.87,
+      "atk": 217.27,
+      "def": 583.79,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10881,
+      "kind": "normal",
+      "name": "冷色摄影律",
+      "description": "普通攻击\n以特制留影机「温亨廷先生」瞄准目标，进行至多三段的攻击，造成冰元素伤害。\n\n重击\n消耗一定体力，短暂准备后，部署「温亨廷先生」，造成冰元素范围伤害。\n\n下落攻击\n凝聚冰元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成冰元素范围伤害。\n\n始基力：芒性\n每隔一段时间，夏洛蒂施放重击后，将降下穿透敌人的灵息之刺，造成具有芒性的冰元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n以特制留影机「温亨廷先生」瞄准目标，进行至多三段的攻击，造成<color=#99FFFFFF>冰元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，短暂准备后，部署「温亨廷先生」，造成<color=#99FFFFFF>冰元素范围伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n凝聚冰元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#99FFFFFF>冰元素范围伤害</color>。\\n\\n<color=#FFD780FF>始基力：芒性</color>\\n每隔一段时间，夏洛蒂施放重击后，将降下穿透敌人的灵息之刺，造成具有芒性的<color=#99FFFFFF>冰元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "49.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "43.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "100.5%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "11.2%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.498456,
+            0.433752,
+            0.646008,
+            1.00512,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            0.11168,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104341,
+              "name": "「正义」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104341"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "46.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "108.1%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "12.0%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.53584,
+            0.466283,
+            0.694459,
+            1.080504,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            0.120056,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "57.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "115.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "12.8%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.573224,
+            0.498815,
+            0.742909,
+            1.155888,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            0.128432,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "62.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "80.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "125.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "14.0%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.62307,
+            0.54219,
+            0.80751,
+            1.2564,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            0.1396,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "66.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "57.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "85.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "133.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "14.8%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.660454,
+            0.574721,
+            0.855961,
+            1.331784,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            0.147976,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "90.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "140.7%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "15.6%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.697838,
+            0.607253,
+            0.904411,
+            1.407168,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            0.156352,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "96.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "150.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "16.8%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.747684,
+            0.650628,
+            0.969012,
+            1.50768,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            0.16752,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "103.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "160.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "17.9%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.79753,
+            0.694003,
+            1.033613,
+            1.608192,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            0.178688,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "84.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "109.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "170.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "19.0%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.847375,
+            0.737378,
+            1.098214,
+            1.708704,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            0.189856,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "89.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "116%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "180.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "20.1%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.897221,
+            0.780754,
+            1.162814,
+            1.809216,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            0.201024,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "94.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "123%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "191.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "21.2%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.947066,
+            0.824129,
+            1.227415,
+            1.909728,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            0.212192,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "86.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "129%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "201.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "22.3%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.996912,
+            0.867504,
+            1.292016,
+            2.01024,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            0.22336,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "105.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "92.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "137%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "213.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "23.7%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.059219,
+            0.921723,
+            1.372767,
+            2.13588,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            0.23732,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "112.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "97.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "145%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "226.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "25.1%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.121526,
+            0.975942,
+            1.453518,
+            2.26152,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            0.25128,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "118.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "103.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "153%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "238.7%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "26.5%",
+              "template": "灵息之刺伤害|{param9:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺伤害间隔|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.183833,
+            1.030161,
+            1.534269,
+            2.38716,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            0.26524,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10882,
+      "kind": "skill",
+      "name": "取景·冰点构图法",
+      "description": "凝聚王牌记者的锐意，尽情施展摄影技巧，依据点按、长按，以不同的方式产生效果。\n\n点按\n以「温亨廷先生」施展利落的抓拍，对前方的敌人造成冰元素范围伤害，并对命中的至多5名敌人施加「瞬时剪影」。持续期间，「瞬时剪影」将间歇性对敌人造成冰元素伤害。\n\n长按\n打开「温亨廷先生」的取景框，进入构图状态，取景框将在长按期间逐渐扩张到最大画幅。在这种状态下，夏洛蒂能够进行移动与改变朝向。\n长按结束时，「温亨廷先生」将对取景框内锁定的敌人造成冰元素伤害，并为其施加与点按相同的「瞬时剪影」；若在取景框达到最大画幅后施放技能，将转为施加持续时间更长、伤害更高的「聚焦印象」，并使本次技能的冷却时间更长。\n构图状态至多持续15秒，至多选定5名敌人。\n\n「新闻留影讲究一个画面简洁，主题突出，不过最关键的，还是要有能抓住动人时刻的天赋！」",
+      "descriptionRaw": "凝聚王牌记者的锐意，尽情施展摄影技巧，依据点按、长按，以不同的方式产生效果。\\n\\n<color=#FFD780FF>点按</color>\\n以「温亨廷先生」施展利落的抓拍，对前方的敌人造成<color=#99FFFFFF>冰元素范围伤害</color>，并对命中的至多5名敌人施加「瞬时剪影」。持续期间，「瞬时剪影」将间歇性对敌人造成<color=#99FFFFFF>冰元素伤害</color>。\\n\\n<color=#FFD780FF>长按</color>\\n打开「温亨廷先生」的取景框，进入构图状态，取景框将在长按期间逐渐扩张到最大画幅。在这种状态下，夏洛蒂能够进行移动与改变朝向。\\n长按结束时，「温亨廷先生」将对取景框内锁定的敌人造成<color=#99FFFFFF>冰元素伤害</color>，并为其施加与点按相同的「瞬时剪影」；若在取景框达到最大画幅后施放技能，将转为施加持续时间更长、伤害更高的「聚焦印象」，并使本次技能的冷却时间更长。\\n构图状态至多持续15秒，至多选定5名敌人。\\n\\n<i>「新闻留影讲究一个画面简洁，主题突出，不过最关键的，还是要有能抓住动人时刻的天赋！」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Charlotte_01",
+        "path": "icons/skills/Skill_S_Charlotte_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Charlotte_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "67.2%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "139.2%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "39.2%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "40.6%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.672,
+            1.392,
+            0.392,
+            1.5,
+            6,
+            0.406,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104341,
+              "name": "「正义」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104341"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "72.2%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "149.6%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "42.1%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "43.6%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.7224,
+            1.4964,
+            0.4214,
+            1.5,
+            6,
+            0.43645,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "77.3%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "160.1%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "45.1%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "46.7%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.7728,
+            1.6008,
+            0.4508,
+            1.5,
+            6,
+            0.4669,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "84.0%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "174.0%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "49.0%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "50.7%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.84,
+            1.74,
+            0.49,
+            1.5,
+            6,
+            0.5075,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "89.0%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "184.4%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "51.9%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "53.8%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.8904,
+            1.8444,
+            0.5194,
+            1.5,
+            6,
+            0.53795,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "94.1%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "194.9%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "54.9%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "56.8%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.9408,
+            1.9488,
+            0.5488,
+            1.5,
+            6,
+            0.5684,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "100.8%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "208.8%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "58.8%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "60.9%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.008,
+            2.088,
+            0.588,
+            1.5,
+            6,
+            0.609,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "107.5%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "222.7%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "62.7%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "65.0%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.0752,
+            2.2272,
+            0.6272,
+            1.5,
+            6,
+            0.6496,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "114.2%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "236.6%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "66.6%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "69.0%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.1424,
+            2.3664,
+            0.6664,
+            1.5,
+            6,
+            0.6902,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "121.0%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "250.6%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "70.6%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "73.1%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.2096,
+            2.5056,
+            0.7056,
+            1.5,
+            6,
+            0.7308,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "127.7%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "264.5%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "74.5%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "77.1%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.2768,
+            2.6448,
+            0.7448,
+            1.5,
+            6,
+            0.7714,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "134.4%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "278.4%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "78.4%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "81.2%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.344,
+            2.784,
+            0.784,
+            1.5,
+            6,
+            0.812,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "142.8%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "295.8%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "83.3%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "86.3%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.428,
+            2.958,
+            0.833,
+            1.5,
+            6,
+            0.86275,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "151.2%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "313.2%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "88.2%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "91.3%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.512,
+            3.132,
+            0.882,
+            1.5,
+            6,
+            0.9135,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按拍照伤害",
+              "value": "159.6%",
+              "template": "点按拍照伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按拍照伤害",
+              "value": "330.6%",
+              "template": "长按拍照伤害|{param2:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记伤害",
+              "value": "93.1%",
+              "template": "「瞬时剪影」印记伤害|{param3:F1P}"
+            },
+            {
+              "label": "「瞬时剪影」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「瞬时剪影」印记触发间隔|{param4:F1}秒"
+            },
+            {
+              "label": "「瞬时剪影」印记持续时间",
+              "value": "6.0秒",
+              "template": "「瞬时剪影」印记持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记伤害",
+              "value": "96.4%",
+              "template": "「聚焦印象」印记伤害|{param6:F1P}"
+            },
+            {
+              "label": "「聚焦印象」印记触发间隔",
+              "value": "1.5秒",
+              "template": "「聚焦印象」印记触发间隔|{param7:F1}秒"
+            },
+            {
+              "label": "「聚焦印象」印记持续时间",
+              "value": "12.0秒",
+              "template": "「聚焦印象」印记持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            },
+            {
+              "label": "最大画幅施放冷却时间",
+              "value": "18.0秒",
+              "template": "最大画幅施放冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.596,
+            3.306,
+            0.931,
+            1.5,
+            6,
+            0.96425,
+            1.5,
+            12,
+            12,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10885,
+      "kind": "burst",
+      "name": "定格·全方位确证",
+      "description": "以冰霜凝聚《蒸汽鸟报》的招牌，建立「临事场域」，造成冰元素范围伤害，为队伍中附近的所有角色恢复生命值，回复量受益于夏洛蒂的攻击力。\n\n临事场域\n·持续期间，「温亨廷先生」将间歇性攻击其中的敌人，造成冰元素伤害。\n·持续为其中的当前场上角色恢复生命值，回复量受益于夏洛蒂的攻击力。\n\n「取得各方立场，还原发生的事态，一份好的报道，当然要从多个角度进行取证了解…这样才能选择最好的进行报道的角度！」",
+      "descriptionRaw": "以冰霜凝聚《蒸汽鸟报》的招牌，建立「临事场域」，造成<color=#99FFFFFF>冰元素范围伤害</color>，为队伍中附近的所有角色恢复生命值，回复量受益于夏洛蒂的攻击力。\\n\\n<color=#FFD780FF>临事场域</color>\\n·持续期间，「温亨廷先生」将间歇性攻击其中的敌人，造成<color=#99FFFFFF>冰元素伤害</color>。\\n·持续为其中的当前场上角色恢复生命值，回复量受益于夏洛蒂的攻击力。\\n\\n<i>「取得各方立场，还原发生的事态，一份好的报道，当然要从多个角度进行取证了解…这样才能选择最好的进行报道的角度！」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Charlotte_01",
+        "path": "icons/skills/Skill_E_Charlotte_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Charlotte_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "256.6%攻击力+1608",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "77.6%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "9.2%攻击力+57",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "6.5%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.565734,
+            1608.4863,
+            0.77616,
+            0.09216,
+            57.447098,
+            0.06468,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104341,
+              "name": "「正义」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104341"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "275.8%攻击力+1769",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "83.4%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "9.9%攻击力+63",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "7.0%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.758164,
+            1769.3573,
+            0.834372,
+            0.099072,
+            63.192608,
+            0.069531,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "295.1%攻击力+1944",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "89.3%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "10.6%攻击力+69",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "7.4%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.950595,
+            1943.6342,
+            0.892584,
+            0.105984,
+            69.41691,
+            0.074382,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "320.7%攻击力+2131",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "97.0%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "11.5%攻击力+76",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "8.1%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            3.207168,
+            2131.317,
+            0.9702,
+            0.1152,
+            76.12,
+            0.08085,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "340.0%攻击力+2332",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "102.8%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "12.2%攻击力+83",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "8.6%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            3.399598,
+            2332.4058,
+            1.028412,
+            0.122112,
+            83.30189,
+            0.085701,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "359.2%攻击力+2547",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "108.7%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "12.9%攻击力+91",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "9.1%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            3.592028,
+            2546.9004,
+            1.086624,
+            0.129024,
+            90.96256,
+            0.090552,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "384.9%攻击力+2775",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "116.4%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "13.8%攻击力+99",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "9.7%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            3.848602,
+            2774.801,
+            1.16424,
+            0.13824,
+            99.102036,
+            0.09702,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "410.5%攻击力+3016",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "124.2%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "14.7%攻击力+108",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "10.3%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            4.105175,
+            3016.1074,
+            1.241856,
+            0.147456,
+            107.7203,
+            0.103488,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "436.2%攻击力+3271",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "131.9%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "15.7%攻击力+117",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "11.0%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            4.361748,
+            3270.8198,
+            1.319472,
+            0.156672,
+            116.81735,
+            0.109956,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113054,
+              "name": "无光丝线",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113054"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "461.8%攻击力+3539",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "139.7%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "16.6%攻击力+126",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "11.6%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            4.618322,
+            3538.9382,
+            1.397088,
+            0.165888,
+            126.393196,
+            0.116424,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "487.5%攻击力+3820",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "147.5%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "17.5%攻击力+136",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "12.3%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            4.874895,
+            3820.4624,
+            1.474704,
+            0.175104,
+            136.44783,
+            0.122892,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "513.1%攻击力+4115",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "155.2%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "18.4%攻击力+147",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "12.9%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            5.131469,
+            4115.3926,
+            1.55232,
+            0.18432,
+            146.98126,
+            0.12936,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "545.2%攻击力+4424",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "164.9%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "19.6%攻击力+158",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "13.7%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            5.452186,
+            4423.7285,
+            1.64934,
+            0.19584,
+            157.9935,
+            0.137445,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "577.3%攻击力+4745",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "174.6%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "20.7%攻击力+169",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "14.6%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            5.772902,
+            4745.4707,
+            1.74636,
+            0.20736,
+            169.48451,
+            0.14553,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "609.4%攻击力+5081",
+              "template": "施放治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "技能伤害",
+              "value": "184.3%",
+              "template": "技能伤害|{param3:F1P}"
+            },
+            {
+              "label": "相机持续治疗量",
+              "value": "21.9%攻击力+181",
+              "template": "相机持续治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "相机伤害",
+              "value": "15.4%",
+              "template": "相机伤害|{param6:F1P}"
+            },
+            {
+              "label": "「临事场域」持续时间",
+              "value": "4.0秒",
+              "template": "「临事场域」持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            6.093619,
+            5080.6187,
+            1.84338,
+            0.21888,
+            181.45432,
+            0.153615,
+            4,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 8821,
+      "name": "冲击力瞬间",
+      "description": "带有「聚焦印象」印记的敌人被击败时，取景·冰点构图法的冷却时间减少2秒。每12秒至多通过这种方式减少4次元素战技的冷却时间。",
+      "descriptionRaw": "带有「聚焦印象」印记的敌人被击败时，<color=#FFD780FF>取景·冰点构图法</color>的冷却时间减少2秒。每12秒至多通过这种方式减少4次元素战技的冷却时间。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Charlotte_05",
+        "path": "icons/talents/UI_Talent_S_Charlotte_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Charlotte_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 8822,
+      "name": "多样性调查",
+      "description": "除夏洛蒂自己以外，队伍中每存在1/2/3位枫丹角色，夏洛蒂自己获得5%/10%/15%治疗加成；队伍中每存在1/2/3位非枫丹的角色，都将使夏洛蒂自己获得5%/10%/15%冰元素伤害加成。",
+      "descriptionRaw": "除夏洛蒂自己以外，队伍中每存在1/2/3位枫丹角色，夏洛蒂自己获得5%/10%/15%治疗加成；队伍中每存在1/2/3位非枫丹的角色，都将使夏洛蒂自己获得5%/10%/15%冰元素伤害加成。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Charlotte_06",
+        "path": "icons/talents/UI_Talent_S_Charlotte_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Charlotte_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 8823,
+      "name": "第一人称快门",
+      "description": "夏洛蒂在启用「特殊分析变焦镜头」后，元素战技「取景·冰点构图法」的长按无法造成原本的效果，转而能以较为特别的方式进行留影…",
+      "descriptionRaw": "夏洛蒂在启用「特殊分析变焦镜头」后，元素战技「取景·冰点构图法」的长按无法造成原本的效果，转而能以较为特别的方式进行留影…",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Charlotte_07",
+        "path": "icons/talents/UI_Talent_S_Charlotte_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Charlotte_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 881,
+      "name": "以核实为约束",
+      "description": "定格·全方位确证对角色进行治疗后，将为角色施加「核实」印记，每2秒为角色恢复生命值，回复量相当于夏洛蒂攻击力的80%，该效果持续6秒。",
+      "descriptionRaw": "<color=#FFD780FF>定格·全方位确证</color>对角色进行治疗后，将为角色施加「核实」印记，每2秒为角色恢复生命值，回复量相当于夏洛蒂攻击力的80%，该效果持续6秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Charlotte_01",
+        "path": "icons/constellations/UI_Talent_S_Charlotte_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Charlotte_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 882,
+      "name": "以求真为职守",
+      "description": "施放取景·冰点构图法时，「温亨廷先生」的攻击命中了1/2/3及以上名敌人时，夏洛蒂自身的攻击力提升10%/20%/30%，持续12秒。",
+      "descriptionRaw": "施放<color=#FFD780FF>取景·冰点构图法</color>时，「温亨廷先生」的攻击命中了1/2/3及以上名敌人时，夏洛蒂自身的攻击力提升10%/20%/30%，持续12秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Charlotte_02",
+        "path": "icons/constellations/UI_Talent_S_Charlotte_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Charlotte_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 883,
+      "name": "以独立为先决",
+      "description": "定格·全方位确证的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>定格·全方位确证</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Charlotte_01",
+        "path": "icons/constellations/UI_Talent_U_Charlotte_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Charlotte_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 884,
+      "name": "以督促为责任",
+      "description": "定格·全方位确证命中附有「瞬时剪影」或「聚焦印象」印记的敌人时，造成的伤害提升10%，并且为夏洛蒂自身恢复2点能量。每20秒，至多通过这种方式恢复5次元素能量。",
+      "descriptionRaw": "<color=#FFD780FF>定格·全方位确证</color>命中附有「瞬时剪影」或「聚焦印象」印记的敌人时，造成的伤害提升10%，并且为夏洛蒂自身恢复2点能量。每20秒，至多通过这种方式恢复5次元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Charlotte_03",
+        "path": "icons/constellations/UI_Talent_S_Charlotte_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Charlotte_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 885,
+      "name": "以良知为原则",
+      "description": "取景·冰点构图法的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>取景·冰点构图法</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Charlotte_02",
+        "path": "icons/constellations/UI_Talent_U_Charlotte_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Charlotte_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 886,
+      "name": "以有趣相关为要义",
+      "description": "当前场上角色的普通攻击与重击命中附有取景·冰点构图法的「聚焦印象」的敌人后，「温亨廷先生」将进行协同攻击，造成相当于夏洛蒂攻击力180%的冰元素范围伤害，并为攻击范围内的当前场上角色恢复生命值，回复量相当于夏洛蒂攻击力的42%。该效果每6秒至多触发一次，通过这种方式造成的伤害与治疗效果视为夏洛蒂的元素爆发造成的伤害与治疗效果。",
+      "descriptionRaw": "当前场上角色的普通攻击与重击命中附有<color=#FFD780FF>取景·冰点构图法</color>的「聚焦印象」的敌人后，「温亨廷先生」将进行协同攻击，造成相当于夏洛蒂攻击力180%的<color=#99FFFFFF>冰元素范围伤害</color>，并为攻击范围内的当前场上角色恢复生命值，回复量相当于夏洛蒂攻击力的42%。该效果每6秒至多触发一次，通过这种方式造成的伤害与治疗效果视为夏洛蒂的元素爆发造成的伤害与治疗效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Charlotte_04",
+        "path": "icons/constellations/UI_Talent_S_Charlotte_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Charlotte_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

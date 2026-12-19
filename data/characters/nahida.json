@@ -1,0 +1,4893 @@
+{
+  "id": "nahida",
+  "yattaId": "10000073",
+  "catalogId": "nahida",
+  "inCatalog": true,
+  "name": "纳西妲",
+  "originalName": "纳西妲",
+  "route": "Nahida",
+  "title": "白草净华",
+  "detail": "深居净善宫的笼中之鸟，只能在梦中将世界尽收眼底。",
+  "rarity": 5,
+  "element": "dendro",
+  "elementName": "草",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "SUMERU",
+  "regionName": "须弥",
+  "native": "须弥城",
+  "constellationName": "智慧主座",
+  "bodyType": "LOLI",
+  "birthday": [
+    10,
+    27
+  ],
+  "release": 1667253600,
+  "cv": {
+    "EN": "金伯利·安妮·坎贝尔",
+    "CHS": "花玲",
+    "JP": "田村由加莉",
+    "KR": "朴恃奫"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Nahida",
+    "path": "icons/characters/UI_AvatarIcon_Nahida.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Nahida.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ELEMENT_MASTERY",
+    "name": "元素精通"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 806.5087,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 23.275,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 49.0606,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 691.5083,
+            "displayValue": 691.51,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 42.066,
+            "displayValue": 42.07,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 19.95475,
+            "displayValue": 19.95,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104131,
+            "name": "生长碧翡碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104131"
+          },
+          {
+            "id": 112059,
+            "name": "蕈兽孢子",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112059"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1182.8431,
+            "displayValue": 1182.84,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 71.955,
+            "displayValue": 71.95,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 34.133125,
+            "displayValue": 34.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 28.8,
+            "displayValue": 28.8,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112059,
+            "name": "蕈兽孢子",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112059"
+          },
+          {
+            "id": 113040,
+            "name": "灭诤草蔓",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113040"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1837.9563,
+            "displayValue": 1837.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 111.807,
+            "displayValue": 111.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 53.037624,
+            "displayValue": 53.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 57.6,
+            "displayValue": 57.6,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112060,
+            "name": "荧光孢粉",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112060"
+          },
+          {
+            "id": 113040,
+            "name": "灭诤草蔓",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113040"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2329.291,
+            "displayValue": 2329.29,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 141.696,
+            "displayValue": 141.7,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 67.216,
+            "displayValue": 67.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 57.6,
+            "displayValue": 57.6,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112060,
+            "name": "荧光孢粉",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112060"
+          },
+          {
+            "id": 113040,
+            "name": "灭诤草蔓",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113040"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2820.626,
+            "displayValue": 2820.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 171.585,
+            "displayValue": 171.59,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 81.39438,
+            "displayValue": 81.39,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 86.4,
+            "displayValue": 86.4,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112061,
+            "name": "孢囊晶尘",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112061"
+          },
+          {
+            "id": 113040,
+            "name": "灭诤草蔓",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113040"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3311.961,
+            "displayValue": 3311.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 201.474,
+            "displayValue": 201.47,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 95.57275,
+            "displayValue": 95.57,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 115.2,
+            "displayValue": 115.2,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104134,
+            "name": "生长碧翡",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104134"
+          },
+          {
+            "id": 112061,
+            "name": "孢囊晶尘",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112061"
+          },
+          {
+            "id": 113040,
+            "name": "灭诤草蔓",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113040"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 806.51,
+      "atk": 23.27,
+      "def": 49.06
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2092.08,
+      "atk": 60.38,
+      "def": 127.26
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2783.59,
+      "atk": 80.33,
+      "def": 169.33
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4165.14,
+      "atk": 120.2,
+      "def": 253.37
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4656.48,
+      "atk": 134.38,
+      "def": 283.26,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 28.8,
+        "displayValue": 28.8,
+        "isPercent": false
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5357.33,
+      "atk": 154.6,
+      "def": 325.89,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 28.8,
+        "displayValue": 28.8,
+        "isPercent": false
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6012.45,
+      "atk": 173.51,
+      "def": 365.74,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6720.56,
+      "atk": 193.94,
+      "def": 408.82,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7211.89,
+      "atk": 208.12,
+      "def": 438.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7926.46,
+      "atk": 228.74,
+      "def": 482.18,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8417.8,
+      "atk": 242.92,
+      "def": 512.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 86.4,
+        "displayValue": 86.4,
+        "isPercent": false
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9140.43,
+      "atk": 263.78,
+      "def": 556.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 86.4,
+        "displayValue": 86.4,
+        "isPercent": false
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9631.76,
+      "atk": 277.96,
+      "def": 585.91,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10360.04,
+      "atk": 298.97,
+      "def": 630.21,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 10727.81,
+      "atk": 332.61,
+      "def": 652.59,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11096.38,
+      "atk": 366.24,
+      "def": 675.01,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10731,
+      "kind": "normal",
+      "name": "行相",
+      "description": "普通攻击\n对前方进行至多四段的攻击，造成草元素伤害。\n\n重击\n消耗一定体力，短暂咏唱后，对前方区域造成草元素范围伤害。\n\n下落攻击\n凝聚草元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成草元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n对前方进行至多四段的攻击，造成<color=#99FF88FF>草元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，短暂咏唱后，对前方区域造成<color=#99FF88FF>草元素范围伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n凝聚草元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#99FF88FF>草元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "40.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "37.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "45.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "58.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "132.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.403048,
+            0.369744,
+            0.458744,
+            0.584064,
+            1.32,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112059,
+              "name": "蕈兽孢子",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112059"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "43.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "39.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "49.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "62.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "141.9%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.433277,
+            0.397475,
+            0.49315,
+            0.627869,
+            1.419,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "46.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "42.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "52.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "67.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "151.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.463505,
+            0.425206,
+            0.527556,
+            0.671674,
+            1.518,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "50.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "46.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "57.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "73.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "165.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.50381,
+            0.46218,
+            0.57343,
+            0.73008,
+            1.65,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "60.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "77.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "174.9%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.534039,
+            0.489911,
+            0.607836,
+            0.773885,
+            1.749,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "81.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "184.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.564267,
+            0.517642,
+            0.642242,
+            0.81769,
+            1.848,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "68.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "87.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "198.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.604572,
+            0.554616,
+            0.688116,
+            0.876096,
+            1.98,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "73.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "93.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "211.2%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.644877,
+            0.59159,
+            0.73399,
+            0.934502,
+            2.112,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "62.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "78.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "99.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "224.4%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.685182,
+            0.628565,
+            0.779865,
+            0.992909,
+            2.244,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "82.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "105.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "237.6%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.725486,
+            0.665539,
+            0.825739,
+            1.051315,
+            2.376,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "87.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "111.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "250.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.765791,
+            0.702514,
+            0.871614,
+            1.109722,
+            2.508,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "80.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "91.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "116.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "264.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.806096,
+            0.739488,
+            0.917488,
+            1.168128,
+            2.64,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "97.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "124.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "280.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.856477,
+            0.785706,
+            0.974831,
+            1.241136,
+            2.805,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "90.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "83.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "103.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "131.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "297.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.906858,
+            0.831924,
+            1.032174,
+            1.314144,
+            2.97,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "95.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "87.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "109.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "138.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "313.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.957239,
+            0.878142,
+            1.089517,
+            1.387152,
+            3.135,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10732,
+      "kind": "skill",
+      "name": "所闻遍计",
+      "description": "在身边施以草木之业缚，造成草元素范围伤害，并对命中的至多8名敌人施加蕴种印。\n长按时将以不同的方式施放。\n\n长按\n进入瞄准状态，以选定一定范围内一定数量的敌人，并在该状态下提高纳西妲的抗打断能力。\n长按结束时，对选定的敌人造成草元素伤害，并为其施加蕴种印。\n瞄准状态至多持续5秒，至多选定8名敌人。\n\n蕴种印\n处于蕴种印状态下的敌人将在一定距离内互相连结。\n对处于蕴种印状态下的敌人触发元素反应，以及在该敌人受到草原核（包含烈绽放、超绽放）造成的伤害后，纳西妲将基于攻击力与元素精通，对该敌人及其所处连结中的所有敌人释放灭净三业，造成草元素伤害。\n短时间内至多触发一次灭净三业。\n\n草木之神既已于空藏中照见诸法实相，乃可究尽三际因缘起灭之机。",
+      "descriptionRaw": "在身边施以草木之业缚，造成<color=#99FF88FF>草元素范围伤害</color>，并对命中的至多8名敌人施加蕴种印。\\n长按时将以不同的方式施放。\\n\\n<color=#FFD780FF>长按</color>\\n进入瞄准状态，以选定一定范围内一定数量的敌人，并在该状态下提高纳西妲的抗打断能力。\\n长按结束时，对选定的敌人造成<color=#99FF88FF>草元素伤害</color>，并为其施加蕴种印。\\n瞄准状态至多持续5秒，至多选定8名敌人。\\n\\n<color=#FFD780FF>蕴种印</color>\\n处于蕴种印状态下的敌人将在一定距离内互相连结。\\n对处于蕴种印状态下的敌人触发元素反应，以及在该敌人受到草原核（包含烈绽放、超绽放）造成的伤害后，纳西妲将基于攻击力与元素精通，对该敌人及其所处连结中的所有敌人释放灭净三业，造成<color=#99FF88FF>草元素伤害</color>。\\n短时间内至多触发一次灭净三业。\\n\\n<i>草木之神既已于空藏中照见诸法实相，乃可究尽三际因缘起灭之机。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Nahida_01",
+        "path": "icons/skills/Skill_S_Nahida_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Nahida_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "98.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "130.4%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "103.2%攻击力+206.4%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.984,
+            1.304,
+            1.032,
+            2.064,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112059,
+              "name": "蕈兽孢子",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112059"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "105.8%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "140.2%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "110.9%攻击力+221.9%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.0578,
+            1.4018,
+            1.1094,
+            2.2188,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "113.2%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "150.0%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "118.7%攻击力+237.4%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.1316,
+            1.4996,
+            1.1868,
+            2.3736,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "123.0%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "163.0%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "129.0%攻击力+258.0%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.23,
+            1.63,
+            1.29,
+            2.58,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "130.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "172.8%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "136.7%攻击力+273.5%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.3038,
+            1.7278,
+            1.3674,
+            2.7348,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "137.8%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "182.6%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "144.5%攻击力+289.0%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.3776,
+            1.8256,
+            1.4448,
+            2.8896,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "147.6%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "195.6%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "154.8%攻击力+309.6%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.476,
+            1.956,
+            1.548,
+            3.096,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "157.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "208.6%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "165.1%攻击力+330.2%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.5744,
+            2.0864,
+            1.6512,
+            3.3024,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "167.3%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "221.7%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "175.4%攻击力+350.9%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.6728,
+            2.2168,
+            1.7544,
+            3.5088,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "177.1%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "234.7%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "185.8%攻击力+371.5%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.7712,
+            2.3472,
+            1.8576,
+            3.7152,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "187.0%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "247.8%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "196.1%攻击力+392.2%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.8696,
+            2.4776,
+            1.9608,
+            3.9216,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "196.8%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "260.8%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "206.4%攻击力+412.8%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.968,
+            2.608,
+            2.064,
+            4.128,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "209.1%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "277.1%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "219.3%攻击力+438.6%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            2.091,
+            2.771,
+            2.193,
+            4.386,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "221.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "293.4%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "232.2%攻击力+464.4%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            2.214,
+            2.934,
+            2.322,
+            4.644,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "233.7%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "309.7%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "灭净三业伤害",
+              "value": "245.1%攻击力+490.2%元素精通",
+              "template": "灭净三业伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "灭净三业触发间隔",
+              "value": "2.5秒",
+              "template": "灭净三业触发间隔|{param5:F1}秒"
+            },
+            {
+              "label": "蕴种印持续时间",
+              "value": "25.0秒",
+              "template": "蕴种印持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "5.0秒",
+              "template": "点按冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            2.337,
+            3.097,
+            2.451,
+            4.902,
+            2.5,
+            25,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10735,
+      "kind": "burst",
+      "name": "心景幻成",
+      "description": "将梦想的殿堂具现，展开「摩耶之殿」领域。\n\n领域展开时，队伍中若存在以下元素类型的角色，将分别产生对应的效果：\n·火元素：当纳西妲处于摩耶之殿当中时，提升元素战技「所闻遍计」的灭净三业造成的伤害；\n·雷元素：当纳西妲处于摩耶之殿当中时，降低元素战技「所闻遍计」的灭净三业触发的间隔时间；\n·水元素：延长摩耶之殿的持续时间。\n\n展开领域时，若上述元素类型的角色数量有至少2名，产生的对应效果将进一步增强。\n\n纳西妲即使处于队伍后台，只要该队伍处于摩耶之殿当中，依旧能获得上述效果的提升。\n\n在智慧之神的眼中，或许森罗万象也不过是颠倒幻成的摩耶之梦。",
+      "descriptionRaw": "将梦想的殿堂具现，展开「摩耶之殿」领域。\\n\\n领域展开时，队伍中若存在以下元素类型的角色，将分别产生对应的效果：\\n·<color=#FF9999FF>火元素</color>：当纳西妲处于摩耶之殿当中时，提升元素战技「所闻遍计」的灭净三业造成的伤害；\\n·<color=#FFACFFFF>雷元素</color>：当纳西妲处于摩耶之殿当中时，降低元素战技「所闻遍计」的灭净三业触发的间隔时间；\\n·<color=#80C0FFFF>水元素</color>：延长摩耶之殿的持续时间。\\n\\n展开领域时，若上述元素类型的角色数量有至少2名，产生的对应效果将进一步增强。\\n\\n纳西妲即使处于队伍后台，只要该队伍处于摩耶之殿当中，依旧能获得上述效果的提升。\\n\\n<i>在智慧之神的眼中，或许森罗万象也不过是颠倒幻成的摩耶之梦。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Nahida_01",
+        "path": "icons/skills/Skill_E_Nahida_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Nahida_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色14.9%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色22.3%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.25秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.37秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色3.34秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色5.02秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.1488,
+            0.2232,
+            0.248,
+            0.372,
+            3.344,
+            5.016,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112059,
+              "name": "蕈兽孢子",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112059"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色16.0%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色24.0%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.27秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.40秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色3.59秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色5.39秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.15996,
+            0.23994,
+            0.2666,
+            0.3999,
+            3.5948,
+            5.3922,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色17.1%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色25.7%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.29秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.43秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色3.85秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色5.77秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.17112,
+            0.25668,
+            0.2852,
+            0.4278,
+            3.8456,
+            5.7684,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色18.6%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色27.9%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.31秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.47秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色4.18秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色6.27秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.186,
+            0.279,
+            0.31,
+            0.465,
+            4.18,
+            6.27,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色19.7%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色29.6%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.33秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.49秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色4.43秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色6.65秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.19716,
+            0.29574,
+            0.3286,
+            0.4929,
+            4.4308,
+            6.6462,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色20.8%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色31.2%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.35秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.52秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色4.68秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色7.02秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.20832,
+            0.31248,
+            0.3472,
+            0.5208,
+            4.6816,
+            7.0224,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色22.3%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色33.5%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.37秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.56秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色5.02秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色7.52秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.2232,
+            0.3348,
+            0.372,
+            0.558,
+            5.016,
+            7.524,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色23.8%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色35.7%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.40秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.60秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色5.35秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色8.03秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.23808,
+            0.35712,
+            0.3968,
+            0.5952,
+            5.3504,
+            8.0256,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色25.3%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色37.9%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.42秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.63秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色5.68秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色8.53秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.25296,
+            0.37944,
+            0.4216,
+            0.6324,
+            5.6848,
+            8.5272,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色26.8%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色40.2%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.45秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.67秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色6.02秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色9.03秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.26784,
+            0.40176,
+            0.4464,
+            0.6696,
+            6.0192,
+            9.0288,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色28.3%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色42.4%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.47秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.71秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色6.35秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色9.53秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.28272,
+            0.42408,
+            0.4712,
+            0.7068,
+            6.3536,
+            9.5304,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色29.8%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色44.6%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.50秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.74秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色6.69秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色10.03秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.2976,
+            0.4464,
+            0.496,
+            0.744,
+            6.688,
+            10.032,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色31.6%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色47.4%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.53秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.79秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色7.11秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色10.66秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.3162,
+            0.4743,
+            0.527,
+            0.7905,
+            7.106,
+            10.659,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色33.5%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色50.2%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.56秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.84秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色7.52秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色11.29秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.3348,
+            0.5022,
+            0.558,
+            0.837,
+            7.524,
+            11.286,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "火：伤害提升",
+              "value": "1名角色35.3%",
+              "template": "火：伤害提升|1名角色{param1:F1P}"
+            },
+            {
+              "label": "火：伤害提升",
+              "value": "2名角色53.0%",
+              "template": "火：伤害提升|2名角色{param2:F1P}"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "1名角色0.59秒",
+              "template": "雷：间隔降低|1名角色{param3:F2}秒"
+            },
+            {
+              "label": "雷：间隔降低",
+              "value": "2名角色0.88秒",
+              "template": "雷：间隔降低|2名角色{param4:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "1名角色7.94秒",
+              "template": "水：持续时间延长|1名角色{param5:F2}秒"
+            },
+            {
+              "label": "水：持续时间延长",
+              "value": "2名角色11.91秒",
+              "template": "水：持续时间延长|2名角色{param6:F2}秒"
+            },
+            {
+              "label": "基础持续时间",
+              "value": "15.0秒",
+              "template": "基础持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "13.5秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "50",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.3534,
+            0.5301,
+            0.589,
+            0.8835,
+            7.942,
+            11.913,
+            15,
+            13.5,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 7321,
+      "name": "净善摄受明论",
+      "description": "施放心景幻成时，摩耶之殿将获得以下效果：\n依据队伍中元素精通最高的角色的元素精通数值的25%，提高领域内当前场上角色的元素精通。\n通过这种方式，至多提升250点元素精通。",
+      "descriptionRaw": "施放<color=#FFD780FF>心景幻成</color>时，摩耶之殿将获得以下效果：\\n依据队伍中元素精通最高的角色的元素精通数值的25%，提高领域内当前场上角色的元素精通。\\n通过这种方式，至多提升250点元素精通。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nahida_05",
+        "path": "icons/talents/UI_Talent_S_Nahida_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nahida_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 7322,
+      "name": "慧明缘觉智论",
+      "description": "基于纳西妲元素精通超过200点的部分，每1点元素精通能使所闻遍计的灭净三业造成的伤害提升0.1%，暴击率提升0.03%。\n通过这种方式，至多使灭净三业造成的伤害提升80%，暴击率提升24%。",
+      "descriptionRaw": "基于纳西妲元素精通超过200点的部分，每1点元素精通能使<color=#FFD780FF>所闻遍计</color>的灭净三业造成的伤害提升0.1%，暴击率提升0.03%。\\n通过这种方式，至多使灭净三业造成的伤害提升80%，暴击率提升24%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nahida_06",
+        "path": "icons/talents/UI_Talent_S_Nahida_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nahida_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 7323,
+      "name": "诸相随念净行",
+      "description": "纳西妲能够通过所闻遍计，与一定范围内的部分采集物进行交互。\n或许还有其他的效果…",
+      "descriptionRaw": "纳西妲能够通过<color=#FFD780FF>所闻遍计</color>，与一定范围内的部分采集物进行交互。\\n或许还有其他的效果…",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nahida_07",
+        "path": "icons/talents/UI_Talent_S_Nahida_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nahida_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 731,
+      "name": "心识蕴藏之种",
+      "description": "展开摩耶之殿计算队伍中特定元素类型的角色数量时，额外计入火元素、雷元素、水元素的角色各1名。",
+      "descriptionRaw": "展开<color=#FFD780FF>摩耶之殿</color>计算队伍中特定元素类型的角色数量时，额外计入火元素、雷元素、水元素的角色各1名。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nahida_01",
+        "path": "icons/constellations/UI_Talent_S_Nahida_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nahida_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 732,
+      "name": "正等善见之根",
+      "description": "处于纳西妲自身施加的蕴种印状态下的敌人，将受到以下效果影响：\n·受到的燃烧、绽放、超绽放、烈绽放反应伤害能够造成暴击，暴击率固定为20%，暴击伤害固定为100%，该效果提供的暴击率可以与使对应元素反应能够造成暴击的同类效果提供的暴击率叠加；\n·受到原激化、超激化、蔓激化反应影响后的8秒内，防御力降低30%；\n·受到月绽放反应伤害的暴击率提升10%，暴击伤害提升20%。",
+      "descriptionRaw": "处于纳西妲自身施加的<color=#FFD780FF>蕴种印</color>状态下的敌人，将受到以下效果影响：\\n·受到的燃烧、绽放、超绽放、烈绽放反应伤害能够造成暴击，暴击率固定为20%，暴击伤害固定为100%，该效果提供的暴击率可以与使对应元素反应能够造成暴击的同类效果提供的暴击率叠加；\\n·受到原激化、超激化、蔓激化反应影响后的8秒内，防御力降低30%；\\n·受到月绽放反应伤害的暴击率提升10%，暴击伤害提升20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nahida_02",
+        "path": "icons/constellations/UI_Talent_S_Nahida_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nahida_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 733,
+      "name": "熏习成就之芽",
+      "description": "所闻遍计的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>所闻遍计</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Nahida_01",
+        "path": "icons/constellations/UI_Talent_U_Nahida_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Nahida_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 734,
+      "name": "比量现行之茎",
+      "description": "附近处于所闻遍计的蕴种印状态下的敌人数量为1/2/3/4或更多时，纳西妲的元素精通提升100/120/140/160点。",
+      "descriptionRaw": "附近处于<color=#FFD780FF>所闻遍计</color>的蕴种印状态下的敌人数量为1/2/3/4或更多时，纳西妲的元素精通提升100/120/140/160点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nahida_03",
+        "path": "icons/constellations/UI_Talent_S_Nahida_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nahida_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 735,
+      "name": "妙谛破愚之叶",
+      "description": "心景幻成的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>心景幻成</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Nahida_02",
+        "path": "icons/constellations/UI_Talent_U_Nahida_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Nahida_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 736,
+      "name": "大辨圆成之实",
+      "description": "施放心景幻成后，纳西妲的普通攻击或重击命中处于所闻遍计的蕴种印状态下的敌人时，将对该敌人及其所处连结中的所有敌人释放灭净三业·业障除，基于纳西妲攻击力的200%与元素精通的400%，造成草元素伤害。\n灭净三业·业障除造成的伤害视为元素战技伤害，每0.2秒至多触发一次。\n该效果至多持续10秒，将在纳西妲释放6次灭净三业·业障除后移除。",
+      "descriptionRaw": "施放<color=#FFD780FF>心景幻成</color>后，纳西妲的普通攻击或重击命中处于<color=#FFD780FF>所闻遍计</color>的蕴种印状态下的敌人时，将对该敌人及其所处连结中的所有敌人释放灭净三业·业障除，基于纳西妲攻击力的200%与元素精通的400%，造成<color=#99FF88FF>草元素伤害</color>。\\n灭净三业·业障除造成的伤害视为元素战技伤害，每0.2秒至多触发一次。\\n该效果至多持续10秒，将在纳西妲释放6次灭净三业·业障除后移除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nahida_04",
+        "path": "icons/constellations/UI_Talent_S_Nahida_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nahida_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

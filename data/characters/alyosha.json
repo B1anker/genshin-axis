@@ -1,0 +1,4325 @@
+{
+  "id": "alyosha",
+  "yattaId": "10000148",
+  "catalogId": "alyosha",
+  "inCatalog": true,
+  "name": "阿罗夏",
+  "originalName": "阿罗夏",
+  "route": "Alyosha",
+  "title": "疾掠弋缇",
+  "detail": "纵横于至冬雪原的「职业猎手」。其冷静的外表下，似乎隐藏着别样炙热的「理想」。",
+  "rarity": 4,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "SNEZHNAYA",
+  "regionName": "至冬",
+  "native": "至冬",
+  "constellationName": "迅捷犬座",
+  "bodyType": "BOY",
+  "birthday": [
+    2,
+    9
+  ],
+  "release": 1786395600,
+  "cv": {
+    "EN": "凯文·安德鲁·里维拉",
+    "CHS": "王辅平",
+    "JP": "佐藤元",
+    "KR": "金慧星"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Alyosha",
+    "path": "icons/characters/UI_AvatarIcon_Alyosha.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Alyosha.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+    "name": "元素充能效率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1002.9701,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 22.26,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 58.94175,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 749.27,
+            "displayValue": 749.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 44.0325,
+            "displayValue": 44.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 16.62975,
+            "displayValue": 16.63,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101276,
+            "name": "植绒草",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101276"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112149,
+            "name": "嵌合种",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112149"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1281.6461,
+            "displayValue": 1281.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 75.31875,
+            "displayValue": 75.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 28.445625,
+            "displayValue": 28.45,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.0667,
+            "displayValue": 6.67,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101276,
+            "name": "植绒草",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101276"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112149,
+            "name": "嵌合种",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112149"
+          },
+          {
+            "id": 113091,
+            "name": "游空之物的断尾",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113091"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1991.4808,
+            "displayValue": 1991.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 117.03375,
+            "displayValue": 117.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 44.200127,
+            "displayValue": 44.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.1333,
+            "displayValue": 13.33,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101276,
+            "name": "植绒草",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101276"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112150,
+            "name": "并生嵌合胞",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112150"
+          },
+          {
+            "id": 113091,
+            "name": "游空之物的断尾",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113091"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2523.857,
+            "displayValue": 2523.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 148.32,
+            "displayValue": 148.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 56.016,
+            "displayValue": 56.02,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.1333,
+            "displayValue": 13.33,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101276,
+            "name": "植绒草",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101276"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112150,
+            "name": "并生嵌合胞",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112150"
+          },
+          {
+            "id": 113091,
+            "name": "游空之物的断尾",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113091"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3056.233,
+            "displayValue": 3056.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 179.60625,
+            "displayValue": 179.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 67.83188,
+            "displayValue": 67.83,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.2,
+            "displayValue": 20.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101276,
+            "name": "植绒草",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101276"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112151,
+            "name": "源生嵌合体",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112151"
+          },
+          {
+            "id": 113091,
+            "name": "游空之物的断尾",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113091"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3588.6091,
+            "displayValue": 3588.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 210.8925,
+            "displayValue": 210.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 79.64775,
+            "displayValue": 79.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.2667,
+            "displayValue": 26.67,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101276,
+            "name": "植绒草",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101276"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112151,
+            "name": "源生嵌合体",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112151"
+          },
+          {
+            "id": 113091,
+            "name": "游空之物的断尾",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113091"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1002.97,
+      "atk": 22.26,
+      "def": 58.94
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2576.63,
+      "atk": 57.19,
+      "def": 151.42
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3325.9,
+      "atk": 73.82,
+      "def": 195.45
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4981.8,
+      "atk": 110.57,
+      "def": 292.77
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5514.18,
+      "atk": 122.38,
+      "def": 324.05,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.0667,
+        "displayValue": 6.67,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6342.63,
+      "atk": 140.77,
+      "def": 372.74,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.0667,
+        "displayValue": 6.67,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7052.47,
+      "atk": 156.52,
+      "def": 414.45,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.1333,
+        "displayValue": 13.33,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7880.92,
+      "atk": 174.91,
+      "def": 463.14,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.1333,
+        "displayValue": 13.33,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8413.3,
+      "atk": 186.73,
+      "def": 494.43,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.1333,
+        "displayValue": 13.33,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9240.75,
+      "atk": 205.09,
+      "def": 543.05,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.1333,
+        "displayValue": 13.33,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 9773.12,
+      "atk": 216.91,
+      "def": 574.34,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2,
+        "displayValue": 20.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10601.58,
+      "atk": 235.29,
+      "def": 623.03,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2,
+        "displayValue": 20.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11133.95,
+      "atk": 247.11,
+      "def": 654.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2667,
+        "displayValue": 26.67,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 11962.41,
+      "atk": 265.5,
+      "def": 703.0,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2667,
+        "displayValue": 26.67,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12375.63,
+      "atk": 299.35,
+      "def": 727.28,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2667,
+        "displayValue": 26.67,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 12789.86,
+      "atk": 333.23,
+      "def": 751.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2667,
+        "displayValue": 26.67,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11481,
+      "kind": "normal",
+      "name": "角枪驰弋",
+      "description": "普通攻击\n进行至多四段的连续枪击，并对最后一击命中的敌人施加弋猎印记效果。\n\n重击\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续枪击，并对最后一击命中的敌人施加{LINK#N11480001}<color=#FFD780FF>弋猎印记</color>{/LINK}效果。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "34.2%+31.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "75.9%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "111.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "127.8%/159.7%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            0.47816,
+            0.4816,
+            0.34228,
+            0.3182,
+            0.75852,
+            1.11026,
+            25,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104368,
+              "name": "「坚忍」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104368"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "37.0%+34.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "82.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "120.1%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138.2%/172.7%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            0.51708,
+            0.5208,
+            0.37014,
+            0.3441,
+            0.82026,
+            1.20063,
+            25,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "39.8%+37.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "88.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "129.1%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "148.6%/185.7%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            0.556,
+            0.56,
+            0.398,
+            0.37,
+            0.882,
+            1.291,
+            25,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "61.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "61.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "43.8%+40.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "97.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "142.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "163.5%/204.2%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            0.6116,
+            0.616,
+            0.4378,
+            0.407,
+            0.9702,
+            1.4201,
+            25,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "46.6%+43.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "103.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "151.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "173.9%/217.2%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            0.65052,
+            0.6552,
+            0.46566,
+            0.4329,
+            1.03194,
+            1.51047,
+            25,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "49.8%+46.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "110.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "161.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "185.8%/232.1%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            0.695,
+            0.7,
+            0.4975,
+            0.4625,
+            1.1025,
+            1.61375,
+            25,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "75.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "76.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "54.1%+50.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "120.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "175.6%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202.2%/252.5%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            0.75616,
+            0.7616,
+            0.54128,
+            0.5032,
+            1.19952,
+            1.75576,
+            25,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "81.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "58.5%+54.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "129.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "189.8%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "218.5%/272.9%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            0.81732,
+            0.8232,
+            0.58506,
+            0.5439,
+            1.29654,
+            1.89777,
+            25,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "87.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "62.9%+58.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "139.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "204.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "234.9%/293.4%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            0.87848,
+            0.8848,
+            0.62884,
+            0.5846,
+            1.39356,
+            2.03978,
+            25,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "94.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "95.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "67.7%+62.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "149.9%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "219.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "252.7%/315.6%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            0.9452,
+            0.952,
+            0.6766,
+            0.629,
+            1.4994,
+            2.1947,
+            25,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "101.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "72.4%+67.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "160.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "235.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "270.5%/337.9%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            1.01192,
+            1.0192,
+            0.72436,
+            0.6734,
+            1.60524,
+            2.34962,
+            25,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "107.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "108.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "77.2%+71.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "171.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "250.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288.4%/360.2%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            1.07864,
+            1.0864,
+            0.77212,
+            0.7178,
+            1.71108,
+            2.50454,
+            25,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "114.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "115.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "82.0%+76.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "181.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "265.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306.2%/382.5%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            1.14536,
+            1.1536,
+            0.81988,
+            0.7622,
+            1.81692,
+            2.65946,
+            25,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "121.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "122.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "86.8%+80.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "192.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "281.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324.1%/404.8%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            1.21208,
+            1.2208,
+            0.86764,
+            0.8066,
+            1.92276,
+            2.81438,
+            25,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "127.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "128.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "91.5%+85.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "202.9%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "296.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "341.9%/427.0%",
+              "template": "低空/高空坠地冲击伤害|{param9:F1P}/{param10:F1P}"
+            }
+          ],
+          "params": [
+            1.2788,
+            1.288,
+            0.9154,
+            0.851,
+            2.0286,
+            2.9693,
+            25,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11482,
+      "kind": "skill",
+      "name": "伏袭霆击",
+      "description": "循借猎人的本能，依据点按、长按，以不同的方式产生效果，并对命中的敌人施加弋猎印记效果。\n\n点按\n向前方射击，造成雷元素范围伤害。\n\n长按\n进入瞄准状态，并选定前方一定范围内的敌人，在该状态下提高阿罗夏的抗打断能力。\n长按结束时，对选定的敌人造成雷元素伤害。\n\n莽撞的猎手曾向枪尖攀爬，随后，有幸熬过血的教训，领悟雪原的生存至理。",
+      "descriptionRaw": "循借猎人的本能，依据点按、长按，以不同的方式产生效果，并对命中的敌人施加{LINK#N11480001}<color=#FFD780FF>弋猎印记</color>{/LINK}效果。\\n\\n<color=#FFD780FF>点按</color>\\n向前方射击，造成<color=#FFACFFFF>雷元素范围伤害</color>。\\n\\n<color=#FFD780FF>长按</color>\\n进入瞄准状态，并选定前方一定范围内的敌人，在该状态下提高阿罗夏的抗打断能力。\\n长按结束时，对选定的敌人造成<color=#FFACFFFF>雷元素伤害</color>。\\n\\n<i>莽撞的猎手曾向枪尖攀爬，随后，有幸熬过血的教训，领悟雪原的生存至理。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Alyosha_01",
+        "path": "icons/skills/Skill_S_Alyosha_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Alyosha_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "286.7%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "358.4%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "11.7%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.8672,
+            3.584,
+            15,
+            15,
+            0.1166,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104368,
+              "name": "「坚忍」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104368"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "308.2%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "385.3%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "12.7%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            3.08224,
+            3.8528,
+            15,
+            15,
+            0.1272,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "329.7%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "412.2%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "13.8%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            3.29728,
+            4.1216,
+            15,
+            15,
+            0.1378,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "358.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "448.0%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "14.8%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            3.584,
+            4.48,
+            15,
+            15,
+            0.1484,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "379.9%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "474.9%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "15.9%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            3.79904,
+            4.7488,
+            15,
+            15,
+            0.159,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "401.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "501.8%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "17.0%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            4.01408,
+            5.0176,
+            15,
+            15,
+            0.1696,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "430.1%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "537.6%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "18.0%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            4.3008,
+            5.376,
+            15,
+            15,
+            0.1802,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "458.8%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "573.4%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "19.1%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            4.58752,
+            5.7344,
+            15,
+            15,
+            0.1908,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "487.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "609.3%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "20.1%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            4.87424,
+            6.0928,
+            15,
+            15,
+            0.2014,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "516.1%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "645.1%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "21.2%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            5.16096,
+            6.4512,
+            15,
+            15,
+            0.212,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "544.8%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "681.0%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "22.5%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            5.44768,
+            6.8096,
+            15,
+            15,
+            0.22472,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "573.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "716.8%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "23.7%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            5.7344,
+            7.168,
+            15,
+            15,
+            0.23744,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "609.3%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "761.6%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "25.0%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            6.0928,
+            7.616,
+            15,
+            15,
+            0.25016,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "645.1%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "806.4%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "26.3%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            6.4512,
+            8.064,
+            15,
+            15,
+            0.26288,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "681.0%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按伤害",
+              "value": "851.2%",
+              "template": "长按伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "弋猎印记持续时间",
+              "value": "15.0秒",
+              "template": "弋猎印记持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猎者之准攻击力提升",
+              "value": "27.6%",
+              "template": "猎者之准攻击力提升|{param5:F1P}"
+            },
+            {
+              "label": "猎者之准持续时间",
+              "value": "15.0秒",
+              "template": "猎者之准持续时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            6.8096,
+            8.512,
+            15,
+            15,
+            0.2756,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11485,
+      "kind": "burst",
+      "name": "守猎进踞",
+      "description": "召唤信赖的好伙伴图加林一同战斗，并将前方区域短暂变换为轰霆猎场。\n\n轰霆猎场\n·持续嘲讽周围的敌人，吸引敌人攻击；\n·每隔2秒，对踏入其中的敌人造成一次雷元素范围伤害。\n\n图加林\n·若周围存在敌人，每隔2秒，图加林将快速移动至一名敌人附近，对其进行撕咬攻击，造成雷元素伤害。\n·若命中的敌人处于弋猎印记效果影响下，还会激活弋猎印记。\n·图加林会优先攻击处于弋猎印记效果影响下的敌人。\n\n等待，等待到不再心焦，便有赤腹兰鸻飞越白桦林，迎接他的射击。",
+      "descriptionRaw": "召唤信赖的好伙伴<color=#FFD780FF>图加林</color>一同战斗，并将前方区域短暂变换为<color=#FFD780FF>轰霆猎场</color>。\\n\\n<color=#FFD780FF>轰霆猎场</color>\\n·持续嘲讽周围的敌人，吸引敌人攻击；\\n·每隔2秒，对踏入其中的敌人造成一次<color=#FFACFFFF>雷元素范围伤害</color>。\\n\\n<color=#FFD780FF>图加林</color>\\n·若周围存在敌人，每隔2秒，图加林将快速移动至一名敌人附近，对其进行撕咬攻击，造成<color=#FFACFFFF>雷元素伤害</color>。\\n·若命中的敌人处于<color=#FFD780FF>弋猎印记</color>效果影响下，还会激活<color=#FFD780FF>弋猎印记</color>。\\n·图加林会优先攻击处于<color=#FFD780FF>弋猎印记</color>效果影响下的敌人。\\n\\n<i>等待，等待到不再心焦，便有赤腹兰鸻飞越白桦林，迎接他的射击。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Alyosha_01",
+        "path": "icons/skills/Skill_E_Alyosha_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Alyosha_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "75.0%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "50.2%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.7496,
+            0.502232,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104368,
+              "name": "「坚忍」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104368"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "80.6%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "54.0%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.80582,
+            0.539899,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "86.2%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "57.8%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.86204,
+            0.577567,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "93.7%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "62.8%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.937,
+            0.62779,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "99.3%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "66.5%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.99322,
+            0.665457,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "104.9%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "70.3%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.04944,
+            0.703125,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "112.4%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "75.3%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.1244,
+            0.753348,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "119.9%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "80.4%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.19936,
+            0.803571,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "127.4%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "85.4%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.27432,
+            0.853794,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113083,
+              "name": "异端的瓶剂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "134.9%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "90.4%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.34928,
+            0.904018,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "142.4%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "95.4%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.42424,
+            0.954241,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "149.9%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "100.4%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.4992,
+            1.004464,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "159.3%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "106.7%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.5929,
+            1.067243,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "168.7%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "113.0%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.6866,
+            1.130022,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "轰霆猎场伤害",
+              "value": "178.0%",
+              "template": "轰霆猎场伤害|{param1:F1P}"
+            },
+            {
+              "label": "图加林伤害",
+              "value": "119.3%",
+              "template": "图加林伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.7803,
+            1.192801,
+            14,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 14821,
+      "name": "惊醒沉睡的林线",
+      "description": "图加林进行攻击时，还会为队伍中附近的当前场上角色恢复生命值，回复量相当于阿罗夏攻击力的120%。",
+      "descriptionRaw": "{LINK#N11480002}<color=#FFD780FF>图加林</color>{/LINK}进行攻击时，还会为队伍中附近的当前场上角色恢复生命值，回复量相当于阿罗夏攻击力的120%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alyosha_05",
+        "path": "icons/talents/UI_Talent_S_Alyosha_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alyosha_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 14822,
+      "name": "告别冬麦与残叶",
+      "description": "基于阿罗夏的元素充能效率，提升阿罗夏的元素战技与元素爆发造成的伤害：每1%元素充能效率都会使上述伤害提升0.35%，至多提升至70%。",
+      "descriptionRaw": "基于阿罗夏的元素充能效率，提升阿罗夏的元素战技与元素爆发造成的伤害：每1%元素充能效率都会使上述伤害提升0.35%，至多提升至70%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alyosha_06",
+        "path": "icons/talents/UI_Talent_S_Alyosha_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alyosha_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 14823,
+      "name": "星赴险域",
+      "description": "处于极星辉域中时，阿罗夏将会进入辉映·星超导状态。\n辉映·星超导：激活弋猎印记时获得的猎者之准效果还会使角色处于场上时造成的星超导反应伤害提升20%。",
+      "descriptionRaw": "处于{LINK#N11330003}<color=#FFD780FF>极星辉域</color>{/LINK}中时，阿罗夏将会进入<color=#FFD780FF>辉映·星超导</color>状态。\\n<color=#FFD780FF>辉映·星超导</color>：激活{LINK#N11480001}<color=#FFD780FF>弋猎印记</color>{/LINK}时获得的<color=#FFD780FF>猎者之准</color>效果还会使角色处于场上时造成的星超导反应伤害提升20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alyosha_07",
+        "path": "icons/talents/UI_Talent_S_Alyosha_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alyosha_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 14825,
+      "name": "树梢察伺",
+      "description": "在小地图上显示周围的至冬区域特产的位置，在影域中亦能提供相同的佑助。",
+      "descriptionRaw": "在小地图上显示周围的<color=#FFD780FF>至冬区域特产</color>的位置，在影域中亦能提供相同的佑助。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alyosha_08",
+        "path": "icons/talents/UI_Talent_S_Alyosha_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alyosha_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1481,
+      "name": "寒谷轰雷",
+      "description": "队伍中附近的角色对敌人触发雷元素相关反应后，将为阿罗夏恢复15点元素能量，该效果每18秒至多触发一次。",
+      "descriptionRaw": "队伍中附近的角色对敌人触发<color=#FFACFFFF>雷元素相关反应</color>后，将为阿罗夏恢复15点元素能量，该效果每18秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alyosha_01",
+        "path": "icons/constellations/UI_Talent_S_Alyosha_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alyosha_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1482,
+      "name": "长嗥远讯",
+      "description": "元素爆发守猎进踞的持续时间延长6秒。\n此外，图加林每次攻击敌人前，还会为一名目标施加弋猎印记；该效果不会激活已有的弋猎印记。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>守猎进踞</color>的持续时间延长6秒。\\n此外，{LINK#N11480002}<color=#FFD780FF>图加林</color>{/LINK}每次攻击敌人前，还会为一名目标施加{LINK#N11480001}<color=#FFD780FF>弋猎印记</color>{/LINK}；该效果不会激活已有的<color=#FFD780FF>弋猎印记</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alyosha_02",
+        "path": "icons/constellations/UI_Talent_S_Alyosha_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alyosha_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1483,
+      "name": "僚朋相唤",
+      "description": "元素战技伏袭霆击的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>伏袭霆击</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Alyosha_01",
+        "path": "icons/constellations/UI_Talent_U_Alyosha_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Alyosha_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1484,
+      "name": "衔取猎品",
+      "description": "图加林进行攻击时，还会为队伍中附近的生命值百分比最低的角色恢复生命值，回复量相当于阿罗夏攻击力的60%。",
+      "descriptionRaw": "{LINK#N11480002}<color=#FFD780FF>图加林</color>{/LINK}进行攻击时，还会为队伍中附近的生命值百分比最低的角色恢复生命值，回复量相当于阿罗夏攻击力的60%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alyosha_03",
+        "path": "icons/constellations/UI_Talent_S_Alyosha_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alyosha_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1485,
+      "name": "莺啼止时",
+      "description": "元素爆发守猎进踞的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>守猎进踞</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Alyosha_02",
+        "path": "icons/constellations/UI_Talent_U_Alyosha_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Alyosha_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1486,
+      "name": "复夺旌幡",
+      "description": "激活弋猎印记时获得的猎者之准效果可以叠加。该效果至多叠加2层，叠加至2层时，还会使处于该效果影响下的当前场上角色的元素精通提升100点。",
+      "descriptionRaw": "激活{LINK#N11480001}<color=#FFD780FF>弋猎印记</color>{/LINK}时获得的<color=#FFD780FF>猎者之准</color>效果可以叠加。该效果至多叠加2层，叠加至2层时，还会使处于该效果影响下的当前场上角色的元素精通提升100点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alyosha_04",
+        "path": "icons/constellations/UI_Talent_S_Alyosha_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alyosha_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11480001": {
+      "id": 11480001,
+      "name": "弋猎印记",
+      "description": "阿罗夏向敌人施加的特殊效果。\n对已经处于弋猎印记影响下的敌人再次施加该效果时，将会改为激活弋猎印记：移除该印记，并使队伍中附近的所有角色获得猎者之准效果：处于场上时，攻击力提升。",
+      "descriptionRaw": "阿罗夏向敌人施加的特殊效果。\\n对已经处于<color=#FFD780FF>弋猎印记</color>影响下的敌人再次施加该效果时，将会改为激活<color=#FFD780FF>弋猎印记</color>：移除该印记，并使队伍中附近的所有角色获得<color=#FFD780FF>猎者之准</color>效果：处于场上时，攻击力提升。"
+    },
+    "N11480002": {
+      "id": 11480002,
+      "name": "图加林",
+      "description": "深受阿罗夏信赖的猎犬伙伴，可以通过施放元素爆发守猎进踞召唤至场上，会间歇性快速移动至一名敌人附近，对其进行撕咬攻击，并激活已有的弋猎印记。",
+      "descriptionRaw": "深受阿罗夏信赖的猎犬伙伴，可以通过施放元素爆发<color=#FFD780FF>守猎进踞</color>召唤至场上，会间歇性快速移动至一名敌人附近，对其进行撕咬攻击，并激活已有的<color=#FFD780FF>弋猎印记</color>。"
+    },
+    "N11330003": {
+      "id": 11330003,
+      "name": "极星辉域",
+      "description": "触发星超导反应时，附近的区域会短暂变化为极星辉域；处于极星辉域中时，特定角色将会进入辉映·星超导状态，使其不同技能分别获得对应的强化效果。",
+      "descriptionRaw": "触发星超导反应时，附近的区域会短暂变化为<color=#FFD780FF>极星辉域</color>；处于极星辉域中时，特定角色将会进入<color=#FFD780FF>辉映·星超导</color>状态，使其不同技能分别获得对应的强化效果。"
+    }
+  }
+}

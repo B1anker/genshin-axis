@@ -1,0 +1,4593 @@
+{
+  "id": "yunjin",
+  "yattaId": "10000064",
+  "catalogId": "yunjin",
+  "inCatalog": true,
+  "name": "云堇",
+  "originalName": "云堇",
+  "route": "Yun Jin",
+  "title": "红毹婵娟",
+  "detail": "集剧作与演唱能力于一身的璃月戏曲名角。风格自成一派，雅致柔美，恰如其人。",
+  "rarity": 4,
+  "element": "geo",
+  "elementName": "岩",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "LIYUE",
+  "regionName": "璃月",
+  "native": "云翰社",
+  "constellationName": "虹章座",
+  "bodyType": "GIRL",
+  "birthday": [
+    5,
+    21
+  ],
+  "release": 1641333600,
+  "cv": {
+    "EN": "朱蒂·艾丽丝·李&杨扬",
+    "CHS": "贺文潇&杨扬",
+    "JP": "小岩井小鸟&杨扬",
+    "KR": "史文英&杨扬"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Yunjin",
+    "path": "icons/characters/UI_AvatarIcon_Yunjin.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Yunjin.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+    "name": "元素充能效率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 893.5552,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 16.0272,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 61.5741,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 667.5315,
+            "displayValue": 667.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 45.999,
+            "displayValue": 46.0,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 11.97342,
+            "displayValue": 11.97,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104171,
+            "name": "坚牢黄玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104171"
+          },
+          {
+            "id": 112005,
+            "name": "破损的面具",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112005"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1141.8302,
+            "displayValue": 1141.83,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 78.6825,
+            "displayValue": 78.68,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 20.48085,
+            "displayValue": 20.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.0667,
+            "displayValue": 6.67,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112005,
+            "name": "破损的面具",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112005"
+          },
+          {
+            "id": 113030,
+            "name": "兽境王器",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113030"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1774.2284,
+            "displayValue": 1774.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 122.2605,
+            "displayValue": 122.26,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 31.82409,
+            "displayValue": 31.82,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.1333,
+            "displayValue": 13.33,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112006,
+            "name": "污秽的面具",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112006"
+          },
+          {
+            "id": 113030,
+            "name": "兽境王器",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113030"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2248.527,
+            "displayValue": 2248.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 154.944,
+            "displayValue": 154.94,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.33152,
+            "displayValue": 40.33,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.1333,
+            "displayValue": 13.33,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112006,
+            "name": "污秽的面具",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112006"
+          },
+          {
+            "id": 113030,
+            "name": "兽境王器",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113030"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2722.8257,
+            "displayValue": 2722.83,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 187.6275,
+            "displayValue": 187.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 48.83895,
+            "displayValue": 48.84,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.2,
+            "displayValue": 20.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112007,
+            "name": "不祥的面具",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112007"
+          },
+          {
+            "id": 113030,
+            "name": "兽境王器",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113030"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3197.1245,
+            "displayValue": 3197.12,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 220.311,
+            "displayValue": 220.31,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 57.34638,
+            "displayValue": 57.35,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.2667,
+            "displayValue": 26.67,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100030,
+            "name": "琉璃百合",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100030"
+          },
+          {
+            "id": 104174,
+            "name": "坚牢黄玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104174"
+          },
+          {
+            "id": 112007,
+            "name": "不祥的面具",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112007"
+          },
+          {
+            "id": 113030,
+            "name": "兽境王器",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113030"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 893.56,
+      "atk": 16.03,
+      "def": 61.57
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2295.54,
+      "atk": 41.17,
+      "def": 158.18
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2963.07,
+      "atk": 53.15,
+      "def": 204.18
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4438.33,
+      "atk": 79.61,
+      "def": 305.84
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4912.63,
+      "atk": 88.12,
+      "def": 338.53,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.0667,
+        "displayValue": 6.67,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5650.71,
+      "atk": 101.35,
+      "def": 389.39,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.0667,
+        "displayValue": 6.67,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6283.11,
+      "atk": 112.7,
+      "def": 432.96,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.1333,
+        "displayValue": 13.33,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7021.18,
+      "atk": 125.94,
+      "def": 483.82,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.1333,
+        "displayValue": 13.33,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7495.48,
+      "atk": 134.44,
+      "def": 516.51,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.1333,
+        "displayValue": 13.33,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 8232.67,
+      "atk": 147.67,
+      "def": 567.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.1333,
+        "displayValue": 13.33,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8706.96,
+      "atk": 156.17,
+      "def": 599.99,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2,
+        "displayValue": 20.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9445.04,
+      "atk": 169.41,
+      "def": 650.85,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2,
+        "displayValue": 20.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9919.34,
+      "atk": 177.92,
+      "def": 683.53,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2667,
+        "displayValue": 26.67,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10657.42,
+      "atk": 191.16,
+      "def": 734.39,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2667,
+        "displayValue": 26.67,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 11025.56,
+      "atk": 215.53,
+      "def": 759.76,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2667,
+        "displayValue": 26.67,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11394.6,
+      "atk": 239.93,
+      "def": 785.19,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.2667,
+        "displayValue": 26.67,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10641,
+      "kind": "normal",
+      "name": "拂云出手",
+      "description": "普通攻击\n进行至多五段的连续枪击。\n\n重击\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续枪击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "40.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "40.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "23.0%+27.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "24.0%+28.8%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "67.3%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "121.7%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.40506,
+            0.40248,
+            0.22962,
+            0.2752,
+            0.23994,
+            0.2881,
+            0.67338,
+            1.2169,
+            25,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104313,
+              "name": "「勤劳」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104313"
+            },
+            {
+              "id": 112005,
+              "name": "破损的面具",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112005"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "43.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "43.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "24.8%+29.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "25.9%+31.2%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "72.8%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "131.6%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.43803,
+            0.43524,
+            0.24831,
+            0.2976,
+            0.25947,
+            0.31155,
+            0.72819,
+            1.31595,
+            25,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "46.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "26.7%+32.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "27.9%+33.5%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "78.3%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "141.5%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.471,
+            0.468,
+            0.267,
+            0.32,
+            0.279,
+            0.335,
+            0.783,
+            1.415,
+            25,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "29.4%+35.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "30.7%+36.9%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "86.1%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "155.7%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.5181,
+            0.5148,
+            0.2937,
+            0.352,
+            0.3069,
+            0.3685,
+            0.8613,
+            1.5565,
+            25,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "31.2%+37.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "32.6%+39.2%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "91.6%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "165.6%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.55107,
+            0.54756,
+            0.31239,
+            0.3744,
+            0.32643,
+            0.39195,
+            0.91611,
+            1.65555,
+            25,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "58.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "33.4%+40.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "34.9%+41.9%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "97.9%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "176.9%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.58875,
+            0.585,
+            0.33375,
+            0.4,
+            0.34875,
+            0.41875,
+            0.97875,
+            1.76875,
+            25,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "36.3%+43.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "37.9%+45.6%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "106.5%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "192.4%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.64056,
+            0.63648,
+            0.36312,
+            0.4352,
+            0.37944,
+            0.4556,
+            1.06488,
+            1.9244,
+            25,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "68.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "39.2%+47.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "41.0%+49.2%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "115.1%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "208.0%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.69237,
+            0.68796,
+            0.39249,
+            0.4704,
+            0.41013,
+            0.49245,
+            1.15101,
+            2.08005,
+            25,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "42.2%+50.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "44.1%+52.9%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "123.7%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "223.6%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.74418,
+            0.73944,
+            0.42186,
+            0.5056,
+            0.44082,
+            0.5293,
+            1.23714,
+            2.2357,
+            25,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "80.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "79.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "45.4%+54.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "47.4%+57.0%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "133.1%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "240.6%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.8007,
+            0.7956,
+            0.4539,
+            0.544,
+            0.4743,
+            0.5695,
+            1.3311,
+            2.4055,
+            25,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "85.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "48.6%+58.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "50.8%+61.0%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "142.5%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "260.0%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.85722,
+            0.85176,
+            0.48594,
+            0.5824,
+            0.50778,
+            0.6097,
+            1.42506,
+            2.600062,
+            25,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "91.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "90.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "51.8%+62.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "54.1%+65.0%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "151.9%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "282.9%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.91374,
+            0.90792,
+            0.51798,
+            0.6208,
+            0.54126,
+            0.6499,
+            1.51902,
+            2.828868,
+            25,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "97.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "96.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.0%+65.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "57.5%+69.0%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "161.3%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "305.8%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.97026,
+            0.96408,
+            0.55002,
+            0.6592,
+            0.57474,
+            0.6901,
+            1.61298,
+            3.057673,
+            25,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "102.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "102.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "58.2%+69.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "60.8%+73.0%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "170.7%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "328.6%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.02678,
+            1.02024,
+            0.58206,
+            0.6976,
+            0.60822,
+            0.7303,
+            1.70694,
+            3.286479,
+            25,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "108.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "107.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "61.4%+73.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "64.2%+77.0%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "180.1%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "353.6%",
+              "template": "重击伤害|{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.0833,
+            1.0764,
+            0.6141,
+            0.736,
+            0.6417,
+            0.7705,
+            1.8009,
+            3.536085,
+            25,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10642,
+      "kind": "skill",
+      "name": "旋云开相",
+      "description": "云先生的武戏架势，是真能御敌的。\n\n点按\n以拨云之势旋舞长枪，造成岩元素伤害。\n\n长按\n摆出旋云开相之架势蓄力，形成护盾，伤害吸收量受益于云堇的生命值上限，对所有元素伤害与物理伤害有150%的吸收效果。护盾持续至元素战技施放完毕。\n松开技能、持续时间结束时，或护盾被破坏时，会挥舞长枪释放积攒的力量进行攻击，造成岩元素伤害。\n依据蓄力的时间，释放时的状态将分为一段蓄力与二段蓄力。\n\n台上一刹光华，台下十年辛苦。",
+      "descriptionRaw": "云先生的武戏架势，是真能御敌的。\\n\\n<color=#FFD780FF>点按</color>\\n以拨云之势旋舞长枪，造成<color=#FFE699FF>岩元素伤害</color>。\\n\\n<color=#FFD780FF>长按</color>\\n摆出旋云开相之架势蓄力，形成护盾，伤害吸收量受益于云堇的生命值上限，对所有元素伤害与物理伤害有150%的吸收效果。护盾持续至元素战技施放完毕。\\n松开技能、持续时间结束时，或护盾被破坏时，会挥舞长枪释放积攒的力量进行攻击，造成<color=#FFE699FF>岩元素伤害</color>。\\n依据蓄力的时间，释放时的状态将分为一段蓄力与二段蓄力。\\n\\n<i>台上一刹光华，台下十年辛苦。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Yunjin_01",
+        "path": "icons/skills/Skill_S_Yunjin_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Yunjin_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "149.1%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "261.0%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "372.8%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "12%生命值上限+1155",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.12,
+            1155.4323,
+            1.4912,
+            2.6096,
+            3.728,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104313,
+              "name": "「勤劳」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104313"
+            },
+            {
+              "id": 112005,
+              "name": "破损的面具",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112005"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "160.3%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "280.5%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "400.8%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "13%生命值上限+1271",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.129,
+            1270.9916,
+            1.60304,
+            2.80532,
+            4.0076,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "171.5%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "300.1%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "428.7%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "14%生命值上限+1396",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.138,
+            1396.1808,
+            1.71488,
+            3.00104,
+            4.2872,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "186.4%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "326.2%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "466.0%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "15%生命值上限+1531",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.15,
+            1531,
+            1.864,
+            3.262,
+            4.66,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "197.6%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "345.8%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "494.0%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "16%生命值上限+1675",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.159,
+            1675.4491,
+            1.97584,
+            3.45772,
+            4.9396,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "208.8%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "365.3%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "521.9%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "17%生命值上限+1830",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.168,
+            1829.5282,
+            2.08768,
+            3.65344,
+            5.2192,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "223.7%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "391.4%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "559.2%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "18%生命值上限+1993",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.18,
+            1993.2372,
+            2.2368,
+            3.9144,
+            5.592,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "238.6%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "417.5%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "596.5%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "19%生命值上限+2167",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.192,
+            2166.5762,
+            2.38592,
+            4.17536,
+            5.9648,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "253.5%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "443.6%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "633.8%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "20%生命值上限+2350",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.204,
+            2349.545,
+            2.53504,
+            4.43632,
+            6.3376,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "268.4%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "469.7%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "671.0%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "22%生命值上限+2542",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.216,
+            2542.1438,
+            2.68416,
+            4.69728,
+            6.7104,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "283.3%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "495.8%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "708.3%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "23%生命值上限+2744",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.228,
+            2744.3726,
+            2.83328,
+            4.95824,
+            7.0832,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "298.2%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "521.9%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "745.6%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "24%生命值上限+2956",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.24,
+            2956.2312,
+            2.9824,
+            5.2192,
+            7.456,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "316.9%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "554.5%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "792.2%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "26%生命值上限+3178",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.255,
+            3177.72,
+            3.1688,
+            5.5454,
+            7.922,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "335.5%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "587.2%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "838.8%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "27%生命值上限+3409",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.27,
+            3408.8384,
+            3.3552,
+            5.8716,
+            8.388,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "354.2%防御力",
+              "template": "点按伤害|{param3:F1P}防御力"
+            },
+            {
+              "label": "一段蓄力伤害",
+              "value": "619.8%防御力",
+              "template": "一段蓄力伤害|{param4:F1P}防御力"
+            },
+            {
+              "label": "二段蓄力伤害",
+              "value": "885.4%防御力",
+              "template": "二段蓄力伤害|{param5:F1P}防御力"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "28%生命值上限+3650",
+              "template": "护盾吸收量|{param1:P}生命值上限+{param2:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.285,
+            3649.587,
+            3.5416,
+            6.1978,
+            8.854,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10643,
+      "kind": "burst",
+      "name": "破嶂见旌仪",
+      "description": "造成岩元素范围伤害，并为附近的队伍中所有角色赋予「飞云旗阵」。\n\n飞云旗阵\n对敌人造成普通攻击伤害时，基于云堇自己当前的防御力，提高造成的伤害。\n\n「飞云旗阵」效果会在持续时间结束或生效一定次数后消失。\n一次普通攻击同时命中多名敌人时，会依据命中敌人的数量消耗生效次数；队伍中具有「飞云旗阵」的角色，其生效次数单独计算。\n\n「桴鼓声中，刀枪剑戟空翻影，女婵娟今扮作掌旗大将。」\n「红毹上琴笛铙钹齐鸣，且看她如何荡平妖魔。」",
+      "descriptionRaw": "造成<color=#FFE699FF>岩元素范围伤害</color>，并为附近的队伍中所有角色赋予「飞云旗阵」。\\n\\n<color=#FFD780FF>飞云旗阵</color>\\n对敌人造成普通攻击伤害时，基于云堇自己当前的防御力，提高造成的伤害。\\n\\n「飞云旗阵」效果会在持续时间结束或生效一定次数后消失。\\n一次普通攻击同时命中多名敌人时，会依据命中敌人的数量消耗生效次数；队伍中具有「飞云旗阵」的角色，其生效次数单独计算。\\n\\n<i>「桴鼓声中，刀枪剑戟空翻影，女婵娟今扮作掌旗大将。」</i>\\n<i>「红毹上琴笛铙钹齐鸣，且看她如何荡平妖魔。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Yunjin_01",
+        "path": "icons/skills/Skill_E_Yunjin_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Yunjin_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "244%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "32%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.44,
+            0.3216,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104313,
+              "name": "「勤劳」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104313"
+            },
+            {
+              "id": 112005,
+              "name": "破损的面具",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112005"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "262%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "35%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.623,
+            0.34572,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "281%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "37%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.806,
+            0.36984,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "305%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "40%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.05,
+            0.402,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "323%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "43%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.233,
+            0.42612,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104314,
+              "name": "「勤劳」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104314"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "342%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "45%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.416,
+            0.45024,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "366%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "48%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.66,
+            0.4824,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "390%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "51%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.904,
+            0.51456,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "415%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "55%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            4.148,
+            0.54672,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104315,
+              "name": "「勤劳」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104315"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "439%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "58%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            4.392,
+            0.57888,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "464%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "61%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            4.636,
+            0.61104,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "488%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "64%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            4.88,
+            0.6432,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "518%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "68%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            5.185,
+            0.6834,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "549%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "72%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            5.49,
+            0.7236,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "580%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "伤害值提升",
+              "value": "76%防御力",
+              "template": "伤害值提升|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "生效次数",
+              "value": "30次",
+              "template": "生效次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            5.795,
+            0.7638,
+            12,
+            15,
+            60,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 6421,
+      "name": "务守本真",
+      "description": "在被攻击瞬间施放的旋云开相，会以长按二段蓄力的形式施放。",
+      "descriptionRaw": "在被攻击瞬间施放的<color=#FFD780FF>旋云开相</color>，会以长按二段蓄力的形式施放。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yunjin_05",
+        "path": "icons/talents/UI_Talent_S_Yunjin_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yunjin_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 6422,
+      "name": "莫从恒蹊",
+      "description": "「飞云旗阵」提供的普通攻击伤害提高，当队伍中存在1/2/3/4种元素类型的角色时，数值上进一步追加云堇防御力的2.5%/5%/7.5%/11.5%。",
+      "descriptionRaw": "<color=#FFD780FF>「飞云旗阵」</color>提供的普通攻击伤害提高，当队伍中存在1/2/3/4种元素类型的角色时，数值上进一步追加云堇防御力的2.5%/5%/7.5%/11.5%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yunjin_06",
+        "path": "icons/talents/UI_Talent_S_Yunjin_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yunjin_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 6423,
+      "name": "清食养性",
+      "description": "完美烹饪冒险类食物时，有12%概率获得2倍产出。",
+      "descriptionRaw": "完美烹饪冒险类食物时，有12%概率获得2倍产出。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yunjin_07",
+        "path": "icons/talents/UI_Talent_S_Yunjin_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yunjin_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 641,
+      "name": "飞身趟马",
+      "description": "旋云开相的冷却时间减少18%。",
+      "descriptionRaw": "<color=#FFD780FF>旋云开相</color>的冷却时间减少18%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yunjin_01",
+        "path": "icons/constellations/UI_Talent_S_Yunjin_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yunjin_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 642,
+      "name": "诸般切末",
+      "description": "施放破嶂见旌仪后，附近队伍中所有角色普通攻击造成的伤害提升15%，持续12秒。",
+      "descriptionRaw": "施放<color=#FFD780FF>破嶂见旌仪</color>后，附近队伍中所有角色普通攻击造成的伤害提升15%，持续12秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yunjin_02",
+        "path": "icons/constellations/UI_Talent_S_Yunjin_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yunjin_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 643,
+      "name": "牙纛探海",
+      "description": "破嶂见旌仪的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>破嶂见旌仪</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Yunjin_01",
+        "path": "icons/constellations/UI_Talent_U_Yunjin_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Yunjin_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 644,
+      "name": "昇堂吊云",
+      "description": "云堇触发结晶、月结晶反应后，防御力提升20%，持续12秒。",
+      "descriptionRaw": "云堇触发结晶、月结晶反应后，防御力提升20%，持续12秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yunjin_03",
+        "path": "icons/constellations/UI_Talent_S_Yunjin_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yunjin_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 645,
+      "name": "翘楚名坤",
+      "description": "旋云开相的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>旋云开相</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Yunjin_02",
+        "path": "icons/constellations/UI_Talent_U_Yunjin_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Yunjin_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 646,
+      "name": "庄谐并举",
+      "description": "处于「飞云旗阵」状态下的角色，普通攻击的攻击速度提升12%。",
+      "descriptionRaw": "处于<color=#FFD780FF>「飞云旗阵」</color>状态下的角色，普通攻击的攻击速度提升12%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yunjin_04",
+        "path": "icons/constellations/UI_Talent_S_Yunjin_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yunjin_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

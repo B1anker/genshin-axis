@@ -1,0 +1,1829 @@
+{
+  "revision": "9ce7ab83049dbabffbb456e9a29ada595f8e96c2",
+  "seed": 730001,
+  "n": 160,
+  "policy": "集中爆发",
+  "records": [
+    {
+      "key": "ice-field",
+      "ids": "anastasya odette mitya valeriy",
+      "driver": "anastasya",
+      "cons": {},
+      "count": 1,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "3cb23ba73bff3156c9778441028fd32ec8166ec11367af30e4a26aad1c3695c3",
+      "results": {
+        "before": {
+          "Doom 3": 3,
+          "Doom 3.dps": 12638.692,
+          "anastasya": 103891.175,
+          "anastasya.Q": 3,
+          "dps": 140149.171,
+          "mitya": 31079.845,
+          "mitya.Q": 2,
+          "odette": 2526.953,
+          "odette.Q": 3,
+          "valeriy": 2651.199,
+          "valeriy.Q": 3
+        },
+        "repeatTriumph": {
+          "Doom 3": 3,
+          "Doom 3.dps": 12638.692,
+          "anastasya": 103633.782,
+          "anastasya.Q": 3,
+          "dps": 139921.048,
+          "mitya": 31105.914,
+          "mitya.Q": 2,
+          "odette": 2530.153,
+          "odette.Q": 3,
+          "valeriy": 2651.199,
+          "valeriy.Q": 3
+        },
+        "seal": {
+          "Doom 3": 3,
+          "Doom 3.dps": 12638.692,
+          "anastasya": 103633.782,
+          "anastasya.Q": 3,
+          "dps": 139921.048,
+          "mitya": 31105.914,
+          "mitya.Q": 2,
+          "odette": 2530.153,
+          "odette.Q": 3,
+          "valeriy": 2651.199,
+          "valeriy.Q": 3
+        },
+        "ice": {
+          "Doom 3": 3,
+          "Doom 3.dps": 12316.07,
+          "anastasya": 102026.559,
+          "anastasya.Q": 3,
+          "dps": 138177.997,
+          "mitya": 30975.902,
+          "mitya.Q": 2,
+          "odette": 2528.96,
+          "odette.Q": 3,
+          "valeriy": 2646.576,
+          "valeriy.Q": 3
+        },
+        "after": {
+          "Doom 3": 3,
+          "Doom 3.dps": 12316.07,
+          "anastasya": 102026.559,
+          "anastasya.Q": 3,
+          "dps": 138177.997,
+          "mitya": 30975.902,
+          "mitya.Q": 2,
+          "odette": 2528.96,
+          "odette.Q": 3,
+          "valeriy": 2646.576,
+          "valeriy.Q": 3
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": -1971.174,
+          "percent": -1.406,
+          "ci95Dps": [
+            -1985.206,
+            -1957.142
+          ]
+        },
+        {
+          "base": "before",
+          "test": "seal",
+          "dps": -228.123,
+          "percent": -0.163,
+          "ci95Dps": [
+            -230.482,
+            -225.764
+          ]
+        },
+        {
+          "base": "seal",
+          "test": "ice",
+          "dps": -1743.051,
+          "percent": -1.246,
+          "ci95Dps": [
+            -1757.072,
+            -1729.029
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ice-sub",
+      "ids": "anastasya odette mitya valeriy",
+      "driver": "mitya",
+      "cons": {},
+      "count": 1,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "86c4ace6015d024dc6b9582cdf150ec455924673f125c85f6d395068e34eb7b5",
+      "results": {
+        "before": {
+          "anastasya": 32147.884,
+          "anastasya.Q": 3,
+          "dps": 91060.849,
+          "mitya": 55015.972,
+          "mitya.Q": 1.175,
+          "odette": 1965.454,
+          "odette.Q": 2.825,
+          "valeriy": 1931.54,
+          "valeriy.Q": 2
+        },
+        "repeatTriumph": {
+          "anastasya": 32147.884,
+          "anastasya.Q": 3,
+          "dps": 91060.849,
+          "mitya": 55015.972,
+          "mitya.Q": 1.175,
+          "odette": 1965.454,
+          "odette.Q": 2.825,
+          "valeriy": 1931.54,
+          "valeriy.Q": 2
+        },
+        "seal": {
+          "anastasya": 32147.884,
+          "anastasya.Q": 3,
+          "dps": 91060.849,
+          "mitya": 55015.972,
+          "mitya.Q": 1.175,
+          "odette": 1965.454,
+          "odette.Q": 2.825,
+          "valeriy": 1931.54,
+          "valeriy.Q": 2
+        },
+        "ice": {
+          "anastasya": 32147.884,
+          "anastasya.Q": 3,
+          "dps": 91060.849,
+          "mitya": 55015.972,
+          "mitya.Q": 1.175,
+          "odette": 1965.454,
+          "odette.Q": 2.825,
+          "valeriy": 1931.54,
+          "valeriy.Q": 2
+        },
+        "after": {
+          "anastasya": 32147.884,
+          "anastasya.Q": 3,
+          "dps": 91060.849,
+          "mitya": 55015.972,
+          "mitya.Q": 1.175,
+          "odette": 1965.454,
+          "odette.Q": 2.825,
+          "valeriy": 1931.54,
+          "valeriy.Q": 2
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        },
+        {
+          "base": "before",
+          "test": "seal",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        },
+        {
+          "base": "seal",
+          "test": "ice",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ice-sub-c6",
+      "ids": "anastasya odette mitya valeriy",
+      "driver": "mitya",
+      "cons": {
+        "anastasya": 6
+      },
+      "count": 1,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "bd271762e7f2dd5031d6163a9be52ce93a77482f7e3e27b7594985dba3fedbfa",
+      "results": {
+        "before": {
+          "Triumph (C6)": 8.825,
+          "Triumph (C6).dps": 89115.442,
+          "anastasya": 140893.277,
+          "anastasya.Q": 3,
+          "dps": 223230.89,
+          "mitya": 77732.712,
+          "mitya.Q": 1.175,
+          "odette": 2409.741,
+          "odette.Q": 2.825,
+          "valeriy": 2195.159,
+          "valeriy.Q": 2
+        },
+        "repeatTriumph": {
+          "Triumph (C6)": 8.825,
+          "Triumph (C6).dps": 89115.442,
+          "anastasya": 140893.277,
+          "anastasya.Q": 3,
+          "dps": 223230.89,
+          "mitya": 77732.712,
+          "mitya.Q": 1.175,
+          "odette": 2409.741,
+          "odette.Q": 2.825,
+          "valeriy": 2195.159,
+          "valeriy.Q": 2
+        },
+        "seal": {
+          "Triumph (C6)": 2.825,
+          "Triumph (C6).dps": 29381.321,
+          "anastasya": 81541.756,
+          "anastasya.Q": 3,
+          "dps": 162991.829,
+          "mitya": 76832.289,
+          "mitya.Q": 1.175,
+          "odette": 2420.99,
+          "odette.Q": 2.825,
+          "valeriy": 2196.794,
+          "valeriy.Q": 2
+        },
+        "ice": {
+          "Triumph (C6)": 2.825,
+          "Triumph (C6).dps": 29381.321,
+          "anastasya": 81541.756,
+          "anastasya.Q": 3,
+          "dps": 162991.829,
+          "mitya": 76832.289,
+          "mitya.Q": 1.175,
+          "odette": 2420.99,
+          "odette.Q": 2.825,
+          "valeriy": 2196.794,
+          "valeriy.Q": 2
+        },
+        "after": {
+          "Triumph (C6)": 2.825,
+          "Triumph (C6).dps": 29381.321,
+          "anastasya": 81541.756,
+          "anastasya.Q": 3,
+          "dps": 162991.829,
+          "mitya": 76832.289,
+          "mitya.Q": 1.175,
+          "odette": 2420.99,
+          "odette.Q": 2.825,
+          "valeriy": 2196.794,
+          "valeriy.Q": 2
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": -60239.061,
+          "percent": -26.985,
+          "ci95Dps": [
+            -62152.338,
+            -58325.785
+          ]
+        },
+        {
+          "base": "before",
+          "test": "seal",
+          "dps": -60239.061,
+          "percent": -26.985,
+          "ci95Dps": [
+            -62152.338,
+            -58325.785
+          ]
+        },
+        {
+          "base": "repeatTriumph",
+          "test": "seal",
+          "dps": -60239.061,
+          "percent": -26.985,
+          "ci95Dps": [
+            -62152.338,
+            -58325.785
+          ]
+        },
+        {
+          "base": "seal",
+          "test": "ice",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "danica-field",
+      "ids": "danica odette mitya valeriy",
+      "driver": "danica",
+      "cons": {},
+      "count": 1,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "e11e759ba1c9731e00eab85f7d8200372ebe91a6b1085a0c92b5174abaf865d9",
+      "results": {
+        "before": {
+          "Storm Anchor Normal": 28,
+          "Storm Anchor Normal.dps": 3062.138,
+          "Will to Purge": 13,
+          "Will to Purge.dps": 23538.022,
+          "danica": 34510.78,
+          "danica.Q": 3,
+          "dps": 71386.769,
+          "mitya": 31463.651,
+          "mitya.Q": 2,
+          "odette": 2557.36,
+          "odette.Q": 3,
+          "valeriy": 2854.977,
+          "valeriy.Q": 3
+        },
+        "after": {
+          "Storm Anchor Normal": 28,
+          "Storm Anchor Normal.dps": 3073.094,
+          "Will to Purge": 12,
+          "Will to Purge.dps": 26762.191,
+          "danica": 37463.401,
+          "danica.Q": 3,
+          "dps": 74254.062,
+          "mitya": 31445.586,
+          "mitya.Q": 2,
+          "odette": 2536.549,
+          "odette.Q": 3,
+          "valeriy": 2808.526,
+          "valeriy.Q": 3
+        },
+        "frames": {
+          "Storm Anchor Normal": 28,
+          "Storm Anchor Normal.dps": 3070.398,
+          "Will to Purge": 12,
+          "Will to Purge.dps": 21031.318,
+          "danica": 31833.318,
+          "danica.Q": 3,
+          "dps": 68641.798,
+          "mitya": 31463.837,
+          "mitya.Q": 2,
+          "odette": 2536.991,
+          "odette.Q": 3,
+          "valeriy": 2807.652,
+          "valeriy.Q": 3
+        },
+        "anchor": {
+          "Storm Anchor Normal": 28,
+          "Storm Anchor Normal.dps": 3073.094,
+          "Will to Purge": 12,
+          "Will to Purge.dps": 26762.191,
+          "danica": 37463.401,
+          "danica.Q": 3,
+          "dps": 74254.062,
+          "mitya": 31445.586,
+          "mitya.Q": 2,
+          "odette": 2536.549,
+          "odette.Q": 3,
+          "valeriy": 2808.526,
+          "valeriy.Q": 3
+        },
+        "faster": {
+          "Storm Anchor Normal": 29.006,
+          "Storm Anchor Normal.dps": 3189.291,
+          "Will to Purge": 13.994,
+          "Will to Purge.dps": 32273.317,
+          "danica": 43394.216,
+          "danica.Q": 3,
+          "dps": 80400.665,
+          "mitya": 31531.682,
+          "mitya.Q": 2,
+          "odette": 2554.514,
+          "odette.Q": 3,
+          "valeriy": 2920.253,
+          "valeriy.Q": 3
+        },
+        "slower": {
+          "Storm Anchor Normal": 25,
+          "Storm Anchor Normal.dps": 2768.15,
+          "Will to Purge": 11,
+          "Will to Purge.dps": 23946.586,
+          "danica": 32206.513,
+          "danica.Q": 3,
+          "dps": 70040.376,
+          "mitya": 32703.424,
+          "mitya.Q": 2.781,
+          "odette": 2478.868,
+          "odette.Q": 3,
+          "valeriy": 2651.572,
+          "valeriy.Q": 3
+        },
+        "sameFrame": {
+          "Storm Anchor Normal": 28.012,
+          "Storm Anchor Normal.dps": 3045.559,
+          "Will to Purge": 12.988,
+          "Will to Purge.dps": 29746.32,
+          "danica": 40686.842,
+          "danica.Q": 3,
+          "dps": 77438.446,
+          "mitya": 31328.901,
+          "mitya.Q": 2,
+          "odette": 2558.447,
+          "odette.Q": 3,
+          "valeriy": 2864.256,
+          "valeriy.Q": 3
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": 2867.294,
+          "percent": 4.017,
+          "ci95Dps": [
+            2066.168,
+            3668.42
+          ]
+        },
+        {
+          "base": "before",
+          "test": "frames",
+          "dps": -2744.971,
+          "percent": -3.845,
+          "ci95Dps": [
+            -3496.762,
+            -1993.18
+          ]
+        },
+        {
+          "base": "frames",
+          "test": "anchor",
+          "dps": 5612.264,
+          "percent": 8.176,
+          "ci95Dps": [
+            5327.889,
+            5896.64
+          ]
+        },
+        {
+          "base": "after",
+          "test": "faster",
+          "dps": 6146.603,
+          "percent": 8.278,
+          "ci95Dps": [
+            5110.047,
+            7183.159
+          ]
+        },
+        {
+          "base": "after",
+          "test": "slower",
+          "dps": -4213.686,
+          "percent": -5.675,
+          "ci95Dps": [
+            -5215.699,
+            -3211.672
+          ]
+        },
+        {
+          "base": "after",
+          "test": "sameFrame",
+          "dps": 3184.384,
+          "percent": 4.288,
+          "ci95Dps": [
+            2310.992,
+            4057.776
+          ]
+        }
+      ]
+    },
+    {
+      "key": "danica-long",
+      "ids": "danica odette mitya valeriy",
+      "driver": "danica",
+      "cons": {},
+      "count": 1,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 120,
+      "configSha256": "4e4b3d61defdfa1c5e329818ddb4dd28f4a23d61ebeb18d23d3bdb303adc588f",
+      "results": {
+        "before": {
+          "Storm Anchor Normal": 55.013,
+          "Storm Anchor Normal.dps": 3103.645,
+          "Will to Purge": 26,
+          "Will to Purge.dps": 23380.824,
+          "danica": 33025.939,
+          "danica.Q": 6,
+          "dps": 72302.242,
+          "mitya": 33898.238,
+          "mitya.Q": 4,
+          "odette": 2574.429,
+          "odette.Q": 6,
+          "valeriy": 2803.635,
+          "valeriy.Q": 6
+        },
+        "after": {
+          "Storm Anchor Normal": 55.006,
+          "Storm Anchor Normal.dps": 3103.465,
+          "Will to Purge": 25.994,
+          "Will to Purge.dps": 29530.144,
+          "danica": 39017.879,
+          "danica.Q": 5,
+          "dps": 77840.945,
+          "mitya": 33536.422,
+          "mitya.Q": 4,
+          "odette": 2540.772,
+          "odette.Q": 6,
+          "valeriy": 2745.871,
+          "valeriy.Q": 6
+        },
+        "frames": {
+          "Storm Anchor Normal": 55.006,
+          "Storm Anchor Normal.dps": 3101.537,
+          "Will to Purge": 25.994,
+          "Will to Purge.dps": 23150.574,
+          "danica": 32756.065,
+          "danica.Q": 5,
+          "dps": 71572.788,
+          "mitya": 33530.39,
+          "mitya.Q": 4,
+          "odette": 2541.871,
+          "odette.Q": 6,
+          "valeriy": 2744.462,
+          "valeriy.Q": 6
+        },
+        "anchor": {
+          "Storm Anchor Normal": 55.006,
+          "Storm Anchor Normal.dps": 3103.465,
+          "Will to Purge": 25.994,
+          "Will to Purge.dps": 29530.144,
+          "danica": 39017.879,
+          "danica.Q": 5,
+          "dps": 77840.945,
+          "mitya": 33536.422,
+          "mitya.Q": 4,
+          "odette": 2540.772,
+          "odette.Q": 6,
+          "valeriy": 2745.871,
+          "valeriy.Q": 6
+        },
+        "faster": {
+          "Storm Anchor Normal": 58.1,
+          "Storm Anchor Normal.dps": 3238.379,
+          "Will to Purge": 27.094,
+          "Will to Purge.dps": 31573.262,
+          "danica": 42766.895,
+          "danica.Q": 6,
+          "dps": 82827.467,
+          "mitya": 34582.26,
+          "mitya.Q": 3.913,
+          "odette": 2581.466,
+          "odette.Q": 6,
+          "valeriy": 2896.847,
+          "valeriy.Q": 6
+        },
+        "slower": {
+          "Storm Anchor Normal": 50.006,
+          "Storm Anchor Normal.dps": 2834.694,
+          "Will to Purge": 25,
+          "Will to Purge.dps": 28351.569,
+          "danica": 37684.066,
+          "danica.Q": 5,
+          "dps": 77865.217,
+          "mitya": 35155.924,
+          "mitya.Q": 5.469,
+          "odette": 2502.976,
+          "odette.Q": 6,
+          "valeriy": 2522.251,
+          "valeriy.Q": 5.475
+        },
+        "sameFrame": {
+          "Storm Anchor Normal": 55.05,
+          "Storm Anchor Normal.dps": 3089.388,
+          "Will to Purge": 26.006,
+          "Will to Purge.dps": 29605.048,
+          "danica": 39248.434,
+          "danica.Q": 6,
+          "dps": 78250.937,
+          "mitya": 33624.991,
+          "mitya.Q": 4,
+          "odette": 2576.317,
+          "odette.Q": 5.994,
+          "valeriy": 2801.195,
+          "valeriy.Q": 6
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": 5538.703,
+          "percent": 7.66,
+          "ci95Dps": [
+            4876.511,
+            6200.895
+          ]
+        },
+        {
+          "base": "before",
+          "test": "frames",
+          "dps": -729.455,
+          "percent": -1.009,
+          "ci95Dps": [
+            -1341.081,
+            -117.828
+          ]
+        },
+        {
+          "base": "frames",
+          "test": "anchor",
+          "dps": 6268.158,
+          "percent": 8.758,
+          "ci95Dps": [
+            6055.245,
+            6481.07
+          ]
+        },
+        {
+          "base": "after",
+          "test": "faster",
+          "dps": 4986.522,
+          "percent": 6.406,
+          "ci95Dps": [
+            4223.444,
+            5749.6
+          ]
+        },
+        {
+          "base": "after",
+          "test": "slower",
+          "dps": 24.271,
+          "percent": 0.031,
+          "ci95Dps": [
+            -697.547,
+            746.09
+          ]
+        },
+        {
+          "base": "after",
+          "test": "sameFrame",
+          "dps": 409.992,
+          "percent": 0.527,
+          "ci95Dps": [
+            -282.761,
+            1102.744
+          ]
+        }
+      ]
+    },
+    {
+      "key": "danica-c2",
+      "ids": "danica odette mitya valeriy",
+      "driver": "danica",
+      "cons": {
+        "danica": 2
+      },
+      "count": 1,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "6bce59eb75da82642641d8b10538956a7f4883cd49ba92de6d4dae8a35eb9e2e",
+      "results": {
+        "before": {
+          "Skill Entry": 1,
+          "Skill Entry.dps": 1303.628,
+          "Storm Anchor Normal": 25,
+          "Storm Anchor Normal.dps": 2897.609,
+          "Will to Purge": 15,
+          "Will to Purge.dps": 37183.327,
+          "danica": 52585.626,
+          "danica.Q": 3,
+          "dps": 92613.024,
+          "mitya": 34560.182,
+          "mitya.Q": 2.9,
+          "odette": 2529.857,
+          "odette.Q": 3,
+          "valeriy": 2937.36,
+          "valeriy.Q": 3
+        },
+        "after": {
+          "Skill Entry": 1,
+          "Skill Entry.dps": 1303.628,
+          "Storm Anchor Normal": 25,
+          "Storm Anchor Normal.dps": 2945.156,
+          "Will to Purge": 14,
+          "Will to Purge.dps": 52201.144,
+          "danica": 68118.768,
+          "danica.Q": 3,
+          "dps": 110984.508,
+          "mitya": 37416.444,
+          "mitya.Q": 2,
+          "odette": 2498.295,
+          "odette.Q": 3,
+          "valeriy": 2951.001,
+          "valeriy.Q": 3
+        },
+        "frames": {
+          "Skill Entry": 1,
+          "Skill Entry.dps": 1303.628,
+          "Storm Anchor Normal": 25,
+          "Storm Anchor Normal.dps": 2936.192,
+          "Will to Purge": 14,
+          "Will to Purge.dps": 36430.345,
+          "danica": 51943.506,
+          "danica.Q": 3,
+          "dps": 94738.183,
+          "mitya": 37346.06,
+          "mitya.Q": 2,
+          "odette": 2497.632,
+          "odette.Q": 3,
+          "valeriy": 2950.985,
+          "valeriy.Q": 3
+        },
+        "anchor": {
+          "Skill Entry": 1,
+          "Skill Entry.dps": 1303.628,
+          "Storm Anchor Normal": 25,
+          "Storm Anchor Normal.dps": 2945.156,
+          "Will to Purge": 14,
+          "Will to Purge.dps": 52201.144,
+          "danica": 68118.768,
+          "danica.Q": 3,
+          "dps": 110984.508,
+          "mitya": 37416.444,
+          "mitya.Q": 2,
+          "odette": 2498.295,
+          "odette.Q": 3,
+          "valeriy": 2951.001,
+          "valeriy.Q": 3
+        },
+        "faster": {
+          "Skill Entry": 1,
+          "Skill Entry.dps": 1303.628,
+          "Storm Anchor Normal": 25,
+          "Storm Anchor Normal.dps": 2913.242,
+          "Will to Purge": 15,
+          "Will to Purge.dps": 52485.105,
+          "danica": 68250.687,
+          "danica.Q": 3,
+          "dps": 107789.167,
+          "mitya": 34049.659,
+          "mitya.Q": 2.9,
+          "odette": 2566.355,
+          "odette.Q": 3.1,
+          "valeriy": 2922.466,
+          "valeriy.Q": 3
+        },
+        "slower": {
+          "Skill Entry": 1,
+          "Skill Entry.dps": 1303.628,
+          "Storm Anchor Normal": 23,
+          "Storm Anchor Normal.dps": 2574.341,
+          "Will to Purge": 13,
+          "Will to Purge.dps": 47386.039,
+          "danica": 62749.948,
+          "danica.Q": 3,
+          "dps": 105513.42,
+          "mitya": 37314.976,
+          "mitya.Q": 2,
+          "odette": 2514.033,
+          "odette.Q": 3,
+          "valeriy": 2934.464,
+          "valeriy.Q": 3
+        },
+        "sameFrame": {
+          "Skill Entry": 1,
+          "Skill Entry.dps": 1303.628,
+          "Storm Anchor Normal": 25,
+          "Storm Anchor Normal.dps": 2937.746,
+          "Will to Purge": 15,
+          "Will to Purge.dps": 52928.477,
+          "danica": 68523.28,
+          "danica.Q": 3,
+          "dps": 107632.295,
+          "mitya": 33654.026,
+          "mitya.Q": 2.256,
+          "odette": 2523.096,
+          "odette.Q": 3,
+          "valeriy": 2931.893,
+          "valeriy.Q": 3
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": 18371.484,
+          "percent": 19.837,
+          "ci95Dps": [
+            16999.896,
+            19743.072
+          ]
+        },
+        {
+          "base": "before",
+          "test": "frames",
+          "dps": 2125.159,
+          "percent": 2.295,
+          "ci95Dps": [
+            985.185,
+            3265.134
+          ]
+        },
+        {
+          "base": "frames",
+          "test": "anchor",
+          "dps": 16246.325,
+          "percent": 17.149,
+          "ci95Dps": [
+            15617.878,
+            16874.772
+          ]
+        },
+        {
+          "base": "after",
+          "test": "faster",
+          "dps": -3195.341,
+          "percent": -2.879,
+          "ci95Dps": [
+            -4639.364,
+            -1751.319
+          ]
+        },
+        {
+          "base": "after",
+          "test": "slower",
+          "dps": -5471.088,
+          "percent": -4.93,
+          "ci95Dps": [
+            -7020.754,
+            -3921.423
+          ]
+        },
+        {
+          "base": "after",
+          "test": "sameFrame",
+          "dps": -3352.214,
+          "percent": -3.02,
+          "ci95Dps": [
+            -4796.693,
+            -1907.734
+          ]
+        }
+      ]
+    },
+    {
+      "key": "danica-guard",
+      "ids": "danica odette mitya valeriy",
+      "driver": "mitya",
+      "cons": {},
+      "count": 1,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "a369b628e8f1bba80f5d2772d3ecc1d701a9fe24d6154a65199b461538ce62f9",
+      "results": {
+        "before": {
+          "Skill Entry": 2,
+          "Skill Entry.dps": 1970.605,
+          "danica": 5621.606,
+          "danica.Q": 2,
+          "dps": 70631.112,
+          "mitya": 60311.984,
+          "mitya.Q": 1.881,
+          "odette": 2350.998,
+          "odette.Q": 3,
+          "valeriy": 2346.524,
+          "valeriy.Q": 2
+        },
+        "after": {
+          "Skill Entry": 2,
+          "Skill Entry.dps": 2088.354,
+          "danica": 5747.685,
+          "danica.Q": 2,
+          "dps": 71647.193,
+          "mitya": 61033.7,
+          "mitya.Q": 1.881,
+          "odette": 2398.893,
+          "odette.Q": 3,
+          "valeriy": 2466.914,
+          "valeriy.Q": 2
+        },
+        "frames": {
+          "Skill Entry": 2,
+          "Skill Entry.dps": 1970.605,
+          "danica": 5621.606,
+          "danica.Q": 2,
+          "dps": 70631.112,
+          "mitya": 60311.984,
+          "mitya.Q": 1.881,
+          "odette": 2350.998,
+          "odette.Q": 3,
+          "valeriy": 2346.524,
+          "valeriy.Q": 2
+        },
+        "anchor": {
+          "Skill Entry": 2,
+          "Skill Entry.dps": 2088.354,
+          "danica": 5747.685,
+          "danica.Q": 2,
+          "dps": 71647.193,
+          "mitya": 61033.7,
+          "mitya.Q": 1.881,
+          "odette": 2398.893,
+          "odette.Q": 3,
+          "valeriy": 2466.914,
+          "valeriy.Q": 2
+        },
+        "faster": {
+          "Skill Entry": 2,
+          "Skill Entry.dps": 2088.354,
+          "danica": 5747.685,
+          "danica.Q": 2,
+          "dps": 71647.193,
+          "mitya": 61033.7,
+          "mitya.Q": 1.881,
+          "odette": 2398.893,
+          "odette.Q": 3,
+          "valeriy": 2466.914,
+          "valeriy.Q": 2
+        },
+        "slower": {
+          "Skill Entry": 2,
+          "Skill Entry.dps": 2088.354,
+          "danica": 5747.685,
+          "danica.Q": 2,
+          "dps": 71647.193,
+          "mitya": 61033.7,
+          "mitya.Q": 1.881,
+          "odette": 2398.893,
+          "odette.Q": 3,
+          "valeriy": 2466.914,
+          "valeriy.Q": 2
+        },
+        "sameFrame": {
+          "Skill Entry": 2,
+          "Skill Entry.dps": 2088.354,
+          "danica": 5747.685,
+          "danica.Q": 2,
+          "dps": 71647.193,
+          "mitya": 61033.7,
+          "mitya.Q": 1.881,
+          "odette": 2398.893,
+          "odette.Q": 3,
+          "valeriy": 2466.914,
+          "valeriy.Q": 2
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": 1016.081,
+          "percent": 1.439,
+          "ci95Dps": [
+            947.372,
+            1084.789
+          ]
+        },
+        {
+          "base": "before",
+          "test": "frames",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        },
+        {
+          "base": "frames",
+          "test": "anchor",
+          "dps": 1016.081,
+          "percent": 1.439,
+          "ci95Dps": [
+            947.372,
+            1084.789
+          ]
+        },
+        {
+          "base": "after",
+          "test": "faster",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        },
+        {
+          "base": "after",
+          "test": "slower",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        },
+        {
+          "base": "after",
+          "test": "sameFrame",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wind-1",
+      "ids": "vesna vodyanitsa odette kaedeharakazuha",
+      "driver": "vesna",
+      "cons": {},
+      "count": 1,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "300f074d79353b79fd92c3d1bc6e1fe9bb5d8db0eff0584dbd791fcf1ef31366",
+      "results": {
+        "before": {
+          "Stellar Swirl Detonation": 12.394,
+          "Stellar Swirl Detonation.dps": 9885.56,
+          "dps": 67128.528,
+          "kaedeharakazuha": 9281.054,
+          "kaedeharakazuha.Q": 2.906,
+          "odette": 2533.232,
+          "odette.Q": 3,
+          "vesna": 52823.976,
+          "vesna.Q": 2.737,
+          "vodyanitsa": 2490.266,
+          "vodyanitsa.Q": 2.525
+        },
+        "after": {
+          "Stellar Swirl Detonation": 12.394,
+          "Stellar Swirl Detonation.dps": 9885.56,
+          "dps": 67128.528,
+          "kaedeharakazuha": 9281.054,
+          "kaedeharakazuha.Q": 2.906,
+          "odette": 2533.232,
+          "odette.Q": 3,
+          "vesna": 52823.976,
+          "vesna.Q": 2.737,
+          "vodyanitsa": 2490.266,
+          "vodyanitsa.Q": 2.525
+        },
+        "single": {
+          "Stellar Swirl Detonation": 12.394,
+          "Stellar Swirl Detonation.dps": 9885.56,
+          "dps": 67128.528,
+          "kaedeharakazuha": 9281.054,
+          "kaedeharakazuha.Q": 2.906,
+          "odette": 2533.232,
+          "odette.Q": 3,
+          "vesna": 52823.976,
+          "vesna.Q": 2.737,
+          "vodyanitsa": 2490.266,
+          "vodyanitsa.Q": 2.525
+        },
+        "multiple": {
+          "Stellar Swirl Detonation": 12.394,
+          "Stellar Swirl Detonation.dps": 9885.56,
+          "dps": 67128.528,
+          "kaedeharakazuha": 9281.054,
+          "kaedeharakazuha.Q": 2.906,
+          "odette": 2533.232,
+          "odette.Q": 3,
+          "vesna": 52823.976,
+          "vesna.Q": 2.737,
+          "vodyanitsa": 2490.266,
+          "vodyanitsa.Q": 2.525
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        },
+        {
+          "base": "single",
+          "test": "multiple",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wind-3",
+      "ids": "vesna vodyanitsa odette kaedeharakazuha",
+      "driver": "vesna",
+      "cons": {},
+      "count": 3,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "90afd17e13f36e2b9602117857dbb5b1ff4f6d9ac5ddf3157f30aefac268e0cc",
+      "results": {
+        "before": {
+          "Stellar Swirl Detonation": 66.375,
+          "Stellar Swirl Detonation.dps": 41299.561,
+          "dps": 170796.797,
+          "kaedeharakazuha": 50484.559,
+          "kaedeharakazuha.Q": 3,
+          "odette": 7524.39,
+          "odette.Q": 3,
+          "vesna": 104300.663,
+          "vesna.Q": 2.994,
+          "vodyanitsa": 8487.186,
+          "vodyanitsa.Q": 2.944
+        },
+        "after": {
+          "Stellar Swirl Detonation": 66.019,
+          "Stellar Swirl Detonation.dps": 39766.312,
+          "dps": 166492.798,
+          "kaedeharakazuha": 50104.536,
+          "kaedeharakazuha.Q": 3,
+          "odette": 7504.373,
+          "odette.Q": 3,
+          "vesna": 100397.017,
+          "vesna.Q": 3,
+          "vodyanitsa": 8486.872,
+          "vodyanitsa.Q": 2.944
+        },
+        "single": {
+          "Stellar Swirl Detonation": 66.019,
+          "Stellar Swirl Detonation.dps": 39766.312,
+          "dps": 166492.798,
+          "kaedeharakazuha": 50104.536,
+          "kaedeharakazuha.Q": 3,
+          "odette": 7504.373,
+          "odette.Q": 3,
+          "vesna": 100397.017,
+          "vesna.Q": 3,
+          "vodyanitsa": 8486.872,
+          "vodyanitsa.Q": 2.944
+        },
+        "multiple": {
+          "Stellar Swirl Detonation": 66.019,
+          "Stellar Swirl Detonation.dps": 39766.312,
+          "dps": 166492.798,
+          "kaedeharakazuha": 50104.536,
+          "kaedeharakazuha.Q": 3,
+          "odette": 7504.373,
+          "odette.Q": 3,
+          "vesna": 100397.017,
+          "vesna.Q": 3,
+          "vodyanitsa": 8486.872,
+          "vodyanitsa.Q": 2.944
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": -4303.999,
+          "percent": -2.52,
+          "ci95Dps": [
+            -5584.657,
+            -3023.342
+          ]
+        },
+        {
+          "base": "single",
+          "test": "multiple",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wind-overlap",
+      "ids": "vesna vodyanitsa odette kaedeharakazuha",
+      "driver": "vesna",
+      "cons": {},
+      "count": 2,
+      "spacing": 6.6,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "3d9693e50778a016ecc8f4daeccfc390a73c850cc3dc1fb155f5673c601b07c7",
+      "results": {
+        "before": {
+          "Stellar Swirl Detonation": 24.337,
+          "Stellar Swirl Detonation.dps": 15892.194,
+          "dps": 77557.808,
+          "kaedeharakazuha": 20701.095,
+          "kaedeharakazuha.Q": 2.994,
+          "odette": 3830.877,
+          "odette.Q": 3,
+          "vesna": 47718.55,
+          "vesna.Q": 2.394,
+          "vodyanitsa": 5307.287,
+          "vodyanitsa.Q": 2.856
+        },
+        "after": {
+          "Stellar Swirl Detonation": 38.75,
+          "Stellar Swirl Detonation.dps": 21320.272,
+          "dps": 82071.149,
+          "kaedeharakazuha": 25324.265,
+          "kaedeharakazuha.Q": 3,
+          "odette": 3854.211,
+          "odette.Q": 3,
+          "vesna": 47546.198,
+          "vesna.Q": 2.375,
+          "vodyanitsa": 5346.474,
+          "vodyanitsa.Q": 2.875
+        },
+        "single": {
+          "Stellar Swirl Detonation": 24.337,
+          "Stellar Swirl Detonation.dps": 15901.279,
+          "dps": 77034.425,
+          "kaedeharakazuha": 20357.108,
+          "kaedeharakazuha.Q": 2.994,
+          "odette": 3834.852,
+          "odette.Q": 3,
+          "vesna": 47534.88,
+          "vesna.Q": 2.394,
+          "vodyanitsa": 5307.585,
+          "vodyanitsa.Q": 2.856
+        },
+        "multiple": {
+          "Stellar Swirl Detonation": 38.75,
+          "Stellar Swirl Detonation.dps": 21320.272,
+          "dps": 82071.149,
+          "kaedeharakazuha": 25324.265,
+          "kaedeharakazuha.Q": 3,
+          "odette": 3854.211,
+          "odette.Q": 3,
+          "vesna": 47546.198,
+          "vesna.Q": 2.375,
+          "vodyanitsa": 5346.474,
+          "vodyanitsa.Q": 2.875
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": 4513.341,
+          "percent": 5.819,
+          "ci95Dps": [
+            3637.083,
+            5389.598
+          ]
+        },
+        {
+          "base": "single",
+          "test": "multiple",
+          "dps": 5036.724,
+          "percent": 6.538,
+          "ci95Dps": [
+            4176.931,
+            5896.518
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wind-split",
+      "ids": "vesna vodyanitsa odette kaedeharakazuha",
+      "driver": "vesna",
+      "cons": {},
+      "count": 2,
+      "spacing": 7,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "ec0ac8bd014c2feffd59a5ec7f81ddbdb9d8794fb143b3103ea3bb08f8cf418a",
+      "results": {
+        "before": {
+          "Stellar Swirl Detonation": 24.337,
+          "Stellar Swirl Detonation.dps": 15892.194,
+          "dps": 77557.808,
+          "kaedeharakazuha": 20701.095,
+          "kaedeharakazuha.Q": 2.994,
+          "odette": 3830.877,
+          "odette.Q": 3,
+          "vesna": 47718.55,
+          "vesna.Q": 2.394,
+          "vodyanitsa": 5307.287,
+          "vodyanitsa.Q": 2.856
+        },
+        "after": {
+          "Stellar Swirl Detonation": 24.669,
+          "Stellar Swirl Detonation.dps": 15570.884,
+          "dps": 77723.713,
+          "kaedeharakazuha": 20613.808,
+          "kaedeharakazuha.Q": 2.981,
+          "odette": 3813.526,
+          "odette.Q": 3,
+          "vesna": 48076.015,
+          "vesna.Q": 2.375,
+          "vodyanitsa": 5220.363,
+          "vodyanitsa.Q": 2.794
+        },
+        "single": {
+          "Stellar Swirl Detonation": 19.606,
+          "Stellar Swirl Detonation.dps": 14094.311,
+          "dps": 76273.425,
+          "kaedeharakazuha": 19223.665,
+          "kaedeharakazuha.Q": 2.981,
+          "odette": 3785.696,
+          "odette.Q": 3,
+          "vesna": 48003.066,
+          "vesna.Q": 2.438,
+          "vodyanitsa": 5260.997,
+          "vodyanitsa.Q": 2.825
+        },
+        "multiple": {
+          "Stellar Swirl Detonation": 24.669,
+          "Stellar Swirl Detonation.dps": 15570.884,
+          "dps": 77723.713,
+          "kaedeharakazuha": 20613.808,
+          "kaedeharakazuha.Q": 2.981,
+          "odette": 3813.526,
+          "odette.Q": 3,
+          "vesna": 48076.015,
+          "vesna.Q": 2.375,
+          "vodyanitsa": 5220.363,
+          "vodyanitsa.Q": 2.794
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": 165.904,
+          "percent": 0.214,
+          "ci95Dps": [
+            -994.768,
+            1326.576
+          ]
+        },
+        {
+          "base": "single",
+          "test": "multiple",
+          "dps": 1450.288,
+          "percent": 1.901,
+          "ci95Dps": [
+            402.686,
+            2497.89
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wind-wide",
+      "ids": "vesna vodyanitsa odette kaedeharakazuha",
+      "driver": "vesna",
+      "cons": {},
+      "count": 2,
+      "spacing": 8.8,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "666e8875ffee8abaa57d51f55401a9c9a00413d83dbee45fd8f416702048df22",
+      "results": {
+        "before": {
+          "Stellar Swirl Detonation": 22.175,
+          "Stellar Swirl Detonation.dps": 13158.116,
+          "dps": 60715.198,
+          "kaedeharakazuha": 17080.886,
+          "kaedeharakazuha.Q": 3,
+          "odette": 4029.782,
+          "odette.Q": 3,
+          "vesna": 34381.598,
+          "vesna.Q": 2.081,
+          "vodyanitsa": 5222.932,
+          "vodyanitsa.Q": 2.819
+        },
+        "after": {
+          "Stellar Swirl Detonation": 11.363,
+          "Stellar Swirl Detonation.dps": 6573.411,
+          "dps": 55447.017,
+          "kaedeharakazuha": 12146.309,
+          "kaedeharakazuha.Q": 3,
+          "odette": 4085.086,
+          "odette.Q": 3,
+          "vesna": 33968.812,
+          "vesna.Q": 2.1,
+          "vodyanitsa": 5246.808,
+          "vodyanitsa.Q": 2.844
+        },
+        "single": {
+          "Stellar Swirl Detonation": 11,
+          "Stellar Swirl Detonation.dps": 6482.648,
+          "dps": 55321.23,
+          "kaedeharakazuha": 12047.727,
+          "kaedeharakazuha.Q": 3,
+          "odette": 4088.069,
+          "odette.Q": 3,
+          "vesna": 33943.441,
+          "vesna.Q": 2.1,
+          "vodyanitsa": 5241.993,
+          "vodyanitsa.Q": 2.844
+        },
+        "multiple": {
+          "Stellar Swirl Detonation": 11.363,
+          "Stellar Swirl Detonation.dps": 6573.411,
+          "dps": 55447.017,
+          "kaedeharakazuha": 12146.309,
+          "kaedeharakazuha.Q": 3,
+          "odette": 4085.086,
+          "odette.Q": 3,
+          "vesna": 33968.812,
+          "vesna.Q": 2.1,
+          "vodyanitsa": 5246.808,
+          "vodyanitsa.Q": 2.844
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": -5268.181,
+          "percent": -8.677,
+          "ci95Dps": [
+            -5920.665,
+            -4615.697
+          ]
+        },
+        {
+          "base": "single",
+          "test": "multiple",
+          "dps": 125.786,
+          "percent": 0.227,
+          "ci95Dps": [
+            -18.475,
+            270.047
+          ]
+        }
+      ]
+    },
+    {
+      "key": "royal-1",
+      "ids": "vesna vodyanitsa odette anastasya",
+      "driver": "vesna",
+      "cons": {},
+      "count": 1,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "bab5159b6ea2a1cb734a67720bb6dfd610a46e3fb98e0edfd9d5bef64b9a995b",
+      "results": {
+        "before": {
+          "Stellar Swirl Detonation": 8.838,
+          "Stellar Swirl Detonation.dps": 10302.7,
+          "anastasya": 32809.874,
+          "anastasya.Q": 3,
+          "dps": 126221.365,
+          "odette": 2761.728,
+          "odette.Q": 3,
+          "vesna": 88201.785,
+          "vesna.Q": 2,
+          "vodyanitsa": 2447.977,
+          "vodyanitsa.Q": 2.163
+        },
+        "after": {
+          "Stellar Swirl Detonation": 8.838,
+          "Stellar Swirl Detonation.dps": 10543.512,
+          "anastasya": 32809.874,
+          "anastasya.Q": 3,
+          "dps": 126462.176,
+          "odette": 2761.728,
+          "odette.Q": 3,
+          "vesna": 88442.597,
+          "vesna.Q": 2,
+          "vodyanitsa": 2447.977,
+          "vodyanitsa.Q": 2.163
+        },
+        "noUpgrade": {
+          "Stellar Swirl Detonation": 8.838,
+          "Stellar Swirl Detonation.dps": 10302.7,
+          "anastasya": 32809.874,
+          "anastasya.Q": 3,
+          "dps": 126221.365,
+          "odette": 2761.728,
+          "odette.Q": 3,
+          "vesna": 88201.785,
+          "vesna.Q": 2,
+          "vodyanitsa": 2447.977,
+          "vodyanitsa.Q": 2.163
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": 240.811,
+          "percent": 0.191,
+          "ci95Dps": [
+            233.706,
+            247.917
+          ]
+        },
+        {
+          "base": "noUpgrade",
+          "test": "after",
+          "dps": 240.811,
+          "percent": 0.191,
+          "ci95Dps": [
+            233.706,
+            247.917
+          ]
+        }
+      ]
+    },
+    {
+      "key": "royal-3",
+      "ids": "vesna vodyanitsa odette anastasya",
+      "driver": "vesna",
+      "cons": {},
+      "count": 3,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "434d7d3af41751ef52a701919755497e37c56832e7f3f2e7cfff29468314fcd9",
+      "results": {
+        "before": {
+          "Stellar Swirl Detonation": 48,
+          "Stellar Swirl Detonation.dps": 49047.806,
+          "anastasya": 96903.417,
+          "anastasya.Q": 3,
+          "dps": 317569.305,
+          "odette": 7839.971,
+          "odette.Q": 3,
+          "vesna": 205933.041,
+          "vesna.Q": 2,
+          "vodyanitsa": 6892.877,
+          "vodyanitsa.Q": 2
+        },
+        "after": {
+          "Stellar Swirl Detonation": 45,
+          "Stellar Swirl Detonation.dps": 45042.711,
+          "anastasya": 96986.665,
+          "anastasya.Q": 3,
+          "dps": 312114.6,
+          "odette": 7436.038,
+          "odette.Q": 3,
+          "vesna": 200763.261,
+          "vesna.Q": 2.006,
+          "vodyanitsa": 6928.636,
+          "vodyanitsa.Q": 2
+        },
+        "noUpgrade": {
+          "Stellar Swirl Detonation": 45,
+          "Stellar Swirl Detonation.dps": 42672.781,
+          "anastasya": 96986.665,
+          "anastasya.Q": 3,
+          "dps": 309744.67,
+          "odette": 7436.038,
+          "odette.Q": 3,
+          "vesna": 198393.331,
+          "vesna.Q": 2.006,
+          "vodyanitsa": 6928.636,
+          "vodyanitsa.Q": 2
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": -5454.705,
+          "percent": -1.718,
+          "ci95Dps": [
+            -6272.713,
+            -4636.698
+          ]
+        },
+        {
+          "base": "noUpgrade",
+          "test": "after",
+          "dps": 2369.93,
+          "percent": 0.765,
+          "ci95Dps": [
+            2339.959,
+            2399.901
+          ]
+        }
+      ]
+    },
+    {
+      "key": "royal-split",
+      "ids": "vesna vodyanitsa odette anastasya",
+      "driver": "vesna",
+      "cons": {},
+      "count": 2,
+      "spacing": 7,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "983e9bef2302e8f96fb012764cb854c5c947477ff8aa70262d629dc1b09416a4",
+      "results": {
+        "before": {
+          "Stellar Swirl Detonation": 15.925,
+          "Stellar Swirl Detonation.dps": 17686.273,
+          "anastasya": 34228.697,
+          "anastasya.Q": 3,
+          "dps": 138201.192,
+          "odette": 4533.862,
+          "odette.Q": 3,
+          "vesna": 95129.463,
+          "vesna.Q": 2,
+          "vodyanitsa": 4309.169,
+          "vodyanitsa.Q": 2.038
+        },
+        "after": {
+          "Stellar Swirl Detonation": 16.887,
+          "Stellar Swirl Detonation.dps": 18443.104,
+          "anastasya": 34211.024,
+          "anastasya.Q": 3,
+          "dps": 138537.01,
+          "odette": 4541.515,
+          "odette.Q": 3,
+          "vesna": 95506.72,
+          "vesna.Q": 2,
+          "vodyanitsa": 4277.751,
+          "vodyanitsa.Q": 2.038
+        },
+        "noUpgrade": {
+          "Stellar Swirl Detonation": 16.887,
+          "Stellar Swirl Detonation.dps": 18443.104,
+          "anastasya": 34211.024,
+          "anastasya.Q": 3,
+          "dps": 138537.01,
+          "odette": 4541.515,
+          "odette.Q": 3,
+          "vesna": 95506.72,
+          "vesna.Q": 2,
+          "vodyanitsa": 4277.751,
+          "vodyanitsa.Q": 2.038
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": 335.819,
+          "percent": 0.243,
+          "ci95Dps": [
+            -311.566,
+            983.203
+          ]
+        },
+        {
+          "base": "noUpgrade",
+          "test": "after",
+          "dps": 0,
+          "percent": 0,
+          "ci95Dps": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mixed",
+      "ids": "anastasya odette mitya danica",
+      "driver": "anastasya",
+      "cons": {},
+      "count": 1,
+      "spacing": 1.5,
+      "empty": false,
+      "duration": 60,
+      "configSha256": "50bea2ad13998f167333a9b94d2c52c3cc062cf7a1e3de1c55dc386857a8728b",
+      "results": {
+        "before": {
+          "Doom 3": 2,
+          "Doom 3.dps": 11967.506,
+          "Skill Entry": 3,
+          "Skill Entry.dps": 4176.92,
+          "anastasya": 150658.569,
+          "anastasya.Q": 3,
+          "danica": 8622.137,
+          "danica.Q": 2,
+          "dps": 202976.594,
+          "mitya": 40785.841,
+          "mitya.Q": 2,
+          "odette": 2910.047,
+          "odette.Q": 3
+        },
+        "after": {
+          "Doom 3": 2,
+          "Doom 3.dps": 12473.909,
+          "Skill Entry": 3,
+          "Skill Entry.dps": 4266.142,
+          "anastasya": 154081.741,
+          "anastasya.Q": 3,
+          "danica": 8895.837,
+          "danica.Q": 2,
+          "dps": 206831.277,
+          "mitya": 40832.852,
+          "mitya.Q": 2,
+          "odette": 3020.847,
+          "odette.Q": 3
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": 3854.683,
+          "percent": 1.899,
+          "ci95Dps": [
+            3709.604,
+            3999.762
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mixed-empty",
+      "ids": "anastasya odette mitya danica",
+      "driver": "anastasya",
+      "cons": {},
+      "count": 1,
+      "spacing": 1.5,
+      "empty": true,
+      "duration": 60,
+      "configSha256": "7e207c0c1cffab2edd8315e6c60d35c6754792efc941393bd189cad76ce708bd",
+      "results": {
+        "before": {
+          "Doom 3": 2,
+          "Doom 3.dps": 12103.013,
+          "Skill Entry": 3,
+          "Skill Entry.dps": 3909.708,
+          "anastasya": 160784.283,
+          "anastasya.Q": 2.956,
+          "danica": 8276.227,
+          "danica.Q": 1,
+          "dps": 209929.586,
+          "mitya": 38132.747,
+          "mitya.Q": 1,
+          "odette": 2736.329,
+          "odette.Q": 2
+        },
+        "after": {
+          "Doom 3": 2,
+          "Doom 3.dps": 11828.185,
+          "Skill Entry": 3,
+          "Skill Entry.dps": 3603.279,
+          "anastasya": 156165.901,
+          "anastasya.Q": 2.975,
+          "danica": 8051.091,
+          "danica.Q": 1,
+          "dps": 204951.83,
+          "mitya": 37996.942,
+          "mitya.Q": 1,
+          "odette": 2737.896,
+          "odette.Q": 2
+        }
+      },
+      "comparisons": [
+        {
+          "base": "before",
+          "test": "after",
+          "dps": -4977.756,
+          "percent": -2.371,
+          "ci95Dps": [
+            -5776.493,
+            -4179.02
+          ]
+        }
+      ]
+    }
+  ]
+}

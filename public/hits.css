@@ -1,0 +1,125 @@
+.hit-view {
+  container-type: inline-size;
+  color: #1b2e40;
+  font: 13px/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.hit-note { margin: 0 0 16px; font-size: 12px; color: #576e7d }
+.hit-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1.3fr)) repeat(2,minmax(0,1fr)) auto auto; gap: 12px; align-items: end }
+.hit-filters label { display: grid; gap: 5px; font-size: 12px; color: #556d7c; min-width: 0 }
+.hit-filters label:last-of-type { display: flex; align-items: center; height: 36px; cursor: pointer }
+.hit-filters :is(input[type=number],select), .hit-view button {
+  min-width: 0; width: 100%; height: 36px; border: 1px solid #d7e1e5;
+  box-sizing: border-box; background: #fff; color: #1b2e40;
+  font: inherit; font-size: 13px; border-radius: 8px; padding: 0 10px
+}
+.hit-filters input[type=checkbox] { order: -1; accent-color: #087e79; width: 15px; height: 15px; margin: 0 }
+.hit-view button { color: #087e79; font-weight: 600; cursor: pointer }
+.hit-view button:hover { background: #f1f9f8 }
+.hit-view button[hidden] { display: none }
+.hit-view :focus-visible { outline: 2px solid #087e79; outline-offset: 1px }
+.hit-total { padding: 18px 0 9px; color: #087e79; font-weight: 600 }
+.hit-row { border-bottom: 1px solid #e7edf1 }
+.hit-row>summary, .hit-head {
+  display: grid; gap: 10px; align-items: center; padding: 12px 10px;
+  grid-template-columns: 60px 84px minmax(0,1fr) 32px 66px 100px 12px;
+  overflow-wrap: anywhere
+}
+.hit-head { padding-block: 8px; background: #f4f7f9; color: #59707f; font-size: 12px; border-radius: 6px }
+.hit-row>summary { cursor: pointer; list-style: none }
+.hit-row>summary::-webkit-details-marker { display: none }
+.hit-row>summary:hover, .hit-row[open]>summary { background: #f3f9f9 }
+.hit-row>summary::after {
+  content: ""; justify-self: center; width: 6px; height: 6px; border: solid #617786;
+  border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg)
+}
+.hit-row[open]>summary::after { transform: translateY(2px) rotate(225deg) }
+.hit-row time, .hit-ability { color: #526c7e; font-size: 12px }
+.hit-reaction { color: #087e79 }
+.hit-row strong, .hit-head span:last-child { text-align: right }
+.hit-crit { margin-right: 6px; color: #ac5818; font-size: 12px; font-weight: 500 }
+.hit-shared { margin-right: 6px; color: #087e79; font-weight: 500; font-size: 12px }
+.hit-participants { background: #f8fbfc; padding: 12px 12px 0; font-size: 12px }
+.hit-participants p { color: #526c7e; margin: 0 0 6px }
+.hit-participants > div { display: grid; align-items: center; grid-template-columns: minmax(110px, auto) 1fr auto; gap: 4px 12px; border-bottom: 1px solid #e7edf1; padding: 8px 0 }
+.hit-participants strong { text-align: left }
+.hit-participants b { color: #087e79; font-variant-numeric: tabular-nums }
+.hit-math { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 14px; margin: 0; padding: 15px 12px 20px; background: #f8fbfc }
+.hit-math dt { font-size: 12px; color: #587281 }
+.hit-math dd { margin: 3px 0 0; font-weight: 600 }
+.hit-more { margin-top: 14px }
+@container (max-width: 640px) {
+  .hit-participants > div { grid-template-columns: 1fr auto }
+  .hit-participants span { grid-area: 2 / 1 / 3 / 3; color: #526c7e }
+  .hit-filters { grid-template-columns: 1fr 1fr; gap: 8px }
+  .hit-head { display: none }
+  .hit-row>summary { padding: 11px 2px; grid-template-columns: 52px minmax(0,1fr) 32px auto 14px; gap: 5px; font-size: 12px }
+  .hit-ability { grid-area: 2 / 1 / 3 / 4 }
+  .hit-reaction { grid-area: 2 / 4; justify-self: end }
+  .hit-row>summary::after { grid-area: 1 / 5 / 3 / 6 }
+  .hit-crit { margin-right: 4px }
+}
+/* Shared by the damage lane, inline details and hover preview. */
+.hit-bonus,:where(.hit-pick,.hit-mark) button { --bonus: #087b73 }
+.stellar { --bonus: #7751b0 }
+.lunar { --bonus: #2662aa }
+.hit-bonus { line-height: 1.55; font-size: 12px; text-align: left; color: #41596b; overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.hit-row[open] .hit-bonus { background: #f8fbfc; padding: 10px 12px 4px }
+.bonus-head,.bonus-values,.bonus-sources { display: flex; flex-wrap: wrap; gap: 3px 12px; align-items: baseline }
+.bonus-head b { color: var(--bonus); font-size: 13px }
+.bonus-excluded { color: #637588; font-size: 11px }
+.bonus-values { margin-top: 3px }
+.bonus-values b,.bonus-person b { color: #203b50; font-weight: 600 }
+.bonus-person { display: block; margin-top: 5px }
+.bonus-sources { padding-top: 5px; margin-top: 5px; border-top: 1px solid #e5ecef; font-size: 11px }
+.bonus-sources b { color: var(--bonus); font-weight: 500 }
+.hit-tip { position: fixed; inset: auto; width: min(400px, 94vw); padding: 12px 14px; box-sizing: border-box;
+  max-height: 45vh; overflow: hidden; border-radius: 10px; border: 1px solid #dce6eb; background: white; margin: 0;
+  box-shadow: 0 6px 26px #213b5326; pointer-events: none; white-space: normal }
+.hit-tip.truncated::after { content: '点击命中行展开全部明细'; position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px 7px;
+  background: linear-gradient(#ffffff50,#fff 30%); color: var(--accent); font-size: 12px }
+.bonus-contribution { margin-top: 7px; padding-top: 5px; border-top: 1px solid #e1ebef; font-size: 11px; color: #526c7e }
+.bonus-contribution .bonus-sources { border: none; padding: 0; margin-top: 1px }
+
+/* Numeric expressions follow the selected hit, including within one frame. */
+.formula-preview { display: flex; gap: 9px; align-items: baseline; margin: 5px 0 8px; line-height: 1.6; font-size: 12px; color: #21465c; text-align: left; font-variant-numeric: tabular-nums }
+.formula-preview b,#hitFocus .formula-preview button { flex: none; font-size: 12px; color: #087b73; padding: 0; font-weight: 600 }
+.formula-preview span { min-width: 0; overflow-wrap: anywhere }
+dialog.formula-dialog { width: min(94%,820px) }
+.hit-formula { padding: 14px; overflow-wrap: anywhere; font-size: 13px; font-variant-numeric: tabular-nums; line-height: 1.6; background: white; --check: #087b73; --shade: #eaf7f4 }
+.hit-formula:is(.partial,.missing,.mismatch) { --check: #a54d16; --shade: #fff4e6 }
+.formula-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 10px }
+.formula-top>b { font-size: 15px }
+.formula-top>span { font-size: 11px; font-weight: 600; color: var(--check); background: var(--shade); padding: 2px 8px; border-radius: 5px }
+.hit-view .copy-formula { margin-left: auto; padding: 3px 9px; font-size: 12px; width: auto; height: auto }
+.hit-formula textarea { width: 100%; min-height: 64px; font: 12px/1.5 monospace }
+.formula-total { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 11px 13px; background: var(--shade); border-radius: 9px; color: #516b79; font-size: 12px }
+.formula-total>div { flex: 1 0 auto }
+.formula-total b { display: block; color: #203b50; font-size: 15px }
+.formula-total>div:first-child b { color: var(--check) }
+.formula-warn { margin: 6px 0; color: #a54d16 }
+.formula-main { padding-block: 10px; font-size: 12px; color: #546b7c }
+.formula-op { font-size: 13px; color: #213d52; line-height: 1.65 }
+.formula-main .formula-op { margin-top: 5px; font-size: 14px; font-weight: 500 }
+.formula-main .formula-op b { color: var(--check) }
+.formula-parts { border-top: 1px solid #dce7eb; font-size: 12px }
+.formula-step { display: grid; grid-template-columns: minmax(120px, 24%) 1fr; align-items: baseline; gap: 12px; border-bottom: 1px solid #e7edf0; padding: 9px 0 }
+.formula-term { display: flex; flex-direction: column; align-items: flex-start; color: #3e576a }
+.formula-term b:last-child { color: #087b73; font-size: 14px }
+.formula-note,.formula-foot { color: #566f80; font-size: 12px; line-height: 1.6; margin-top: 2px }
+.formula-foot { font-size: 11px; margin-top: 8px }
+.hit-formula .formula-person,#details .hit-formula .formula-person { padding: 5px 0; border-bottom: 1px solid #e7edf0 }
+.formula-person>summary { padding: 5px 0; color: var(--accent) }
+.formula-person .formula-term { display: inline-flex; gap: 12px; align-items: baseline; flex-direction: row; flex-wrap: wrap }
+.formula-person .formula-parts { margin: 8px 0; padding: 0 10px; background: #f6fafb; border-radius: 6px }
+@container (max-width: 540px) {
+  .hit-formula { padding: 10px 2px }
+  .formula-total { gap: 5px 11px; padding: 8px 10px }
+  .formula-total b { font-size: 13px }
+  .formula-term { flex-direction: row; gap: 6px; align-items: baseline; justify-content: space-between }
+  .formula-step { display: block; padding: 7px 0 }
+  .formula-op,.formula-main .formula-op { font-size: 12px }
+}
+.formula-raw,#details .hit-formula .formula-raw { padding: 5px 0 0; border: 0 }
+.formula-raw summary { color: var(--accent); width: fit-content; font-size: 12px }
+.formula-raw textarea { margin-top: 6px; resize: vertical; padding: 8px; border: 1px solid #d6e5e9; background: #f7fafc; color: #264159; border-radius: 6px; box-sizing: border-box; overflow-wrap: anywhere }

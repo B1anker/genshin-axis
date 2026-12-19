@@ -1,0 +1,4843 @@
+{
+  "id": "skirk",
+  "yattaId": "10000114",
+  "catalogId": "skirk",
+  "inCatalog": true,
+  "name": "丝柯克",
+  "originalName": "丝柯克",
+  "route": "Skirk",
+  "title": "虚渊暗星",
+  "detail": "曾现身于深渊裂隙和原始胎海的来访者，教导达达利亚武技的老师。孤身一人的女武者。",
+  "rarity": 5,
+  "element": "cryo",
+  "elementName": "冰",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "OMNI_SCOURGE",
+  "regionName": "寰宇劫灭",
+  "native": "寰宇劫灭",
+  "constellationName": "磷星座",
+  "bodyType": "GIRL",
+  "birthday": [
+    11,
+    5
+  ],
+  "release": 1750107600,
+  "cv": {
+    "EN": "卡特·普罗塔诺",
+    "CHS": "谢莹",
+    "JP": "能登麻美子",
+    "KR": "徐多慧"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_SkirkNew",
+    "path": "icons/characters/UI_AvatarIcon_SkirkNew.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_SkirkNew.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL_HURT",
+    "name": "暴击伤害"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 966.6665,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 27.93,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 62.76167,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 828.8291,
+            "displayValue": 828.83,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 53.8137,
+            "displayValue": 53.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.9457,
+            "displayValue": 23.95,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104161,
+            "name": "哀叙冰玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104161"
+          },
+          {
+            "id": 112083,
+            "name": "啮合齿轮",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112083"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1417.734,
+            "displayValue": 1417.73,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 92.04975,
+            "displayValue": 92.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.95975,
+            "displayValue": 40.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112083,
+            "name": "啮合齿轮",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112083"
+          },
+          {
+            "id": 113067,
+            "name": "深邃纠缠的凝视",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113067"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2202.9404,
+            "displayValue": 2202.94,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 143.03114,
+            "displayValue": 143.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 63.64515,
+            "displayValue": 63.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112084,
+            "name": "机关正齿轮",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112084"
+          },
+          {
+            "id": 113067,
+            "name": "深邃纠缠的凝视",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113067"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2791.8455,
+            "displayValue": 2791.85,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 181.2672,
+            "displayValue": 181.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 80.6592,
+            "displayValue": 80.66,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112084,
+            "name": "机关正齿轮",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112084"
+          },
+          {
+            "id": 113067,
+            "name": "深邃纠缠的凝视",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113067"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3380.7502,
+            "displayValue": 3380.75,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 219.50325,
+            "displayValue": 219.5,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 97.67325,
+            "displayValue": 97.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112085,
+            "name": "奇械机芯齿轮",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112085"
+          },
+          {
+            "id": 113067,
+            "name": "深邃纠缠的凝视",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113067"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3969.6553,
+            "displayValue": 3969.66,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 257.7393,
+            "displayValue": 257.74,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 114.6873,
+            "displayValue": 114.69,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.384,
+            "displayValue": 38.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104164,
+            "name": "哀叙冰玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104164"
+          },
+          {
+            "id": 112085,
+            "name": "奇械机芯齿轮",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112085"
+          },
+          {
+            "id": 113067,
+            "name": "深邃纠缠的凝视",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113067"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 966.67,
+      "atk": 27.93,
+      "def": 62.76
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2507.53,
+      "atk": 72.45,
+      "def": 162.8
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3336.36,
+      "atk": 96.4,
+      "def": 216.62
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4992.26,
+      "atk": 144.24,
+      "def": 324.13
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5581.17,
+      "atk": 161.25,
+      "def": 362.36,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6421.2,
+      "atk": 185.53,
+      "def": 416.9,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7206.41,
+      "atk": 208.21,
+      "def": 467.89,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8055.14,
+      "atk": 232.73,
+      "def": 522.99,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8644.04,
+      "atk": 249.75,
+      "def": 561.23,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9500.51,
+      "atk": 274.49,
+      "def": 616.83,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10089.42,
+      "atk": 291.51,
+      "def": 655.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10955.55,
+      "atk": 316.53,
+      "def": 711.3,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11544.45,
+      "atk": 333.55,
+      "def": 749.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12417.35,
+      "atk": 358.77,
+      "def": 806.21,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12858.15,
+      "atk": 399.13,
+      "def": 834.83,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13299.92,
+      "atk": 439.49,
+      "def": 863.51,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11141,
+      "kind": "normal",
+      "name": "极恶技·断",
+      "description": "普通攻击\n进行至多五段的连续攻击。\n\n重击\n消耗一定体力，掷出回旋的晶枪，对前方的敌人造成伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续攻击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，掷出回旋的晶枪，对前方的敌人造成伤害。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "54.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "32.4%+32.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "60.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "82.9%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "66.8%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.54524,
+            0.49794,
+            0.32422,
+            0.32422,
+            0.60802,
+            0.82904,
+            0.66822,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104347,
+              "name": "「角逐」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104347"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "59.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "53.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "35.1%+35.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "65.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "89.7%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "72.3%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.58962,
+            0.53847,
+            0.35061,
+            0.35061,
+            0.65751,
+            0.89652,
+            0.72261,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "63.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "57.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "37.7%+37.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "70.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "96.4%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "77.7%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.634,
+            0.579,
+            0.377,
+            0.377,
+            0.707,
+            0.964,
+            0.777,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "41.5%+41.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "77.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "106.0%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "85.5%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.6974,
+            0.6369,
+            0.4147,
+            0.4147,
+            0.7777,
+            1.0604,
+            0.8547,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "67.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "44.1%+44.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "82.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "112.8%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "90.9%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.74178,
+            0.67743,
+            0.44109,
+            0.44109,
+            0.82719,
+            1.12788,
+            0.90909,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "72.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "47.1%+47.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "88.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "120.5%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "97.1%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.7925,
+            0.72375,
+            0.47125,
+            0.47125,
+            0.88375,
+            1.205,
+            0.97125,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "86.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "51.3%+51.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "96.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "131.1%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "105.7%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.86224,
+            0.78744,
+            0.51272,
+            0.51272,
+            0.96152,
+            1.31104,
+            1.05672,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "93.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "85.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.4%+55.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "103.9%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "141.7%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "114.2%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.93198,
+            0.85113,
+            0.55419,
+            0.55419,
+            1.03929,
+            1.41708,
+            1.14219,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "100.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "91.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "59.6%+59.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "111.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "152.3%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "122.8%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.00172,
+            0.91482,
+            0.59566,
+            0.59566,
+            1.11706,
+            1.52312,
+            1.22766,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "107.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "98.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.1%+64.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "120.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "163.9%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "132.1%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.0778,
+            0.9843,
+            0.6409,
+            0.6409,
+            1.2019,
+            1.6388,
+            1.3209,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "115.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "105.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "68.6%+68.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "128.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "175.4%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "141.4%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.15388,
+            1.05378,
+            0.68614,
+            0.68614,
+            1.28674,
+            1.75448,
+            1.41414,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "123.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "112.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "73.1%+73.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "137.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "187.0%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "150.7%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.22996,
+            1.12326,
+            0.73138,
+            0.73138,
+            1.37158,
+            1.87016,
+            1.50738,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "130.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "119.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "77.7%+77.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "145.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "198.6%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "160.1%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.30604,
+            1.19274,
+            0.77662,
+            0.77662,
+            1.45642,
+            1.98584,
+            1.60062,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "138.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "126.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "82.2%+82.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "154.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "210.2%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "169.4%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.38212,
+            1.26222,
+            0.82186,
+            0.82186,
+            1.54126,
+            2.10152,
+            1.69386,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "145.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "133.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "86.7%+86.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "162.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "221.7%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "178.7%*2",
+              "template": "重击伤害|{param7:F1P}*2"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.4582,
+            1.3317,
+            0.8671,
+            0.8671,
+            1.6261,
+            2.2172,
+            1.7871,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11142,
+      "kind": "skill",
+      "name": "极恶技·闪",
+      "description": "仿拟极恶骑的战斗风格，依据点按、长按，以不同的方式产生效果。\n\n点按\n丝柯克获得45点蛇之狡谋，并切换至七相一闪模式。\n\n长按\n丝柯克获得45点蛇之狡谋，并将持续快速移动，在该状态下提高丝柯克的抗打断能力。\n期间，丝柯克可以控制快速移动的方向，且可以在水面上移动，并能通过再次施放技能，提前结束快速移动状态。",
+      "descriptionRaw": "仿拟极恶骑的战斗风格，依据点按、长按，以不同的方式产生效果。\\n\\n<color=#FFD780FF>点按</color>\\n丝柯克获得45点{LINK#N11130005}<color=#FFD780FF>蛇之狡谋</color>{/LINK}，并切换至{LINK#N11130006}<color=#FFD780FF>七相一闪</color>{/LINK}模式。\\n\\n<color=#FFD780FF>长按</color>\\n丝柯克获得45点蛇之狡谋，并将持续快速移动，在该状态下提高丝柯克的抗打断能力。\\n期间，丝柯克可以控制快速移动的方向，且可以在水面上移动，并能通过再次施放技能，提前结束快速移动状态。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_SkirkNew_01",
+        "path": "icons/skills/Skill_S_SkirkNew_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_SkirkNew_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "132.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "119.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "75.7%+75.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "80.5%+80.5%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "196.6%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "44.5%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            1.328244,
+            1.197997,
+            0.75723,
+            0.75723,
+            0.80539,
+            0.80539,
+            1.966244,
+            0.44548,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104347,
+              "name": "「角逐」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104347"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "143.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "129.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "81.9%+81.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "87.1%+87.1%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "212.6%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "48.2%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            1.436357,
+            1.295509,
+            0.818865,
+            0.818865,
+            0.870945,
+            0.870945,
+            2.126287,
+            0.48174,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "154.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "139.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "88.0%+88.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "93.7%+93.7%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "228.6%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "51.8%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            1.54447,
+            1.39302,
+            0.8805,
+            0.8805,
+            0.9365,
+            0.9365,
+            2.28633,
+            0.518,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "169.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "153.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "96.9%+96.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "103.0%+103.0%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "251.5%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "57.0%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            1.698917,
+            1.532322,
+            0.96855,
+            0.96855,
+            1.03015,
+            1.03015,
+            2.514963,
+            0.5698,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "180.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "163.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "103.0%+103.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "109.6%+109.6%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "267.5%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "60.6%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            1.80703,
+            1.629833,
+            1.030185,
+            1.030185,
+            1.095705,
+            1.095705,
+            2.675006,
+            0.60606,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "193.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "174.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "110.1%+110.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "117.1%+117.1%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "285.8%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "64.8%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            1.930588,
+            1.741275,
+            1.100625,
+            1.100625,
+            1.170625,
+            1.170625,
+            2.857912,
+            0.6475,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "210.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "189.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "119.7%+119.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "127.4%+127.4%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "310.9%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "70.4%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            2.100479,
+            1.894507,
+            1.19748,
+            1.19748,
+            1.27364,
+            1.27364,
+            3.109409,
+            0.70448,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "227.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "204.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "129.4%+129.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "137.7%+137.7%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "336.1%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "76.1%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            2.270371,
+            2.047739,
+            1.294335,
+            1.294335,
+            1.376655,
+            1.376655,
+            3.360905,
+            0.76146,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "244.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "220.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "139.1%+139.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "148.0%+148.0%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "361.2%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "81.8%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            2.440263,
+            2.200972,
+            1.39119,
+            1.39119,
+            1.47967,
+            1.47967,
+            3.612401,
+            0.81844,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "262.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "236.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "149.7%+149.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "159.2%+159.2%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "388.7%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "88.1%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            2.625599,
+            2.368134,
+            1.49685,
+            1.49685,
+            1.59205,
+            1.59205,
+            3.886761,
+            0.8806,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "281.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "253.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "160.3%+160.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "170.4%+170.4%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "416.1%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "94.3%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            2.810935,
+            2.535296,
+            1.60251,
+            1.60251,
+            1.70443,
+            1.70443,
+            4.161121,
+            0.94276,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "299.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "270.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "170.8%+170.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "181.7%+181.7%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "443.5%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "100.5%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            2.996272,
+            2.702459,
+            1.70817,
+            1.70817,
+            1.81681,
+            1.81681,
+            4.43548,
+            1.00492,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "318.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "287.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "181.4%+181.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "192.9%+192.9%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "471.0%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "106.7%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            3.181608,
+            2.869621,
+            1.81383,
+            1.81383,
+            1.92919,
+            1.92919,
+            4.70984,
+            1.06708,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "336.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "303.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "191.9%+191.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "204.2%+204.2%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "498.4%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "112.9%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            3.366945,
+            3.036784,
+            1.91949,
+            1.91949,
+            2.04157,
+            2.04157,
+            4.984199,
+            1.12924,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "355.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "320.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "202.5%+202.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "215.4%+215.4%",
+              "template": "四段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "525.9%",
+              "template": "五段伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "119.1%*3",
+              "template": "重击伤害|{param8:F1P}*3"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            },
+            {
+              "label": "七相一闪模式持续时间",
+              "value": "12.5秒",
+              "template": "七相一闪模式持续时间|{param13:F1}秒"
+            },
+            {
+              "label": "蛇之狡谋上限",
+              "value": "100.0点",
+              "template": "蛇之狡谋上限|{param14:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "8.0秒",
+              "template": "冷却时间|{param15:F1}秒"
+            }
+          ],
+          "params": [
+            3.552281,
+            3.203946,
+            2.02515,
+            2.02515,
+            2.15395,
+            2.15395,
+            5.258559,
+            1.1914,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            12.5,
+            100,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11145,
+      "kind": "burst",
+      "name": "极恶技·灭",
+      "description": "丝柯克的元素爆发不依靠元素能量，而是依靠蛇之狡谋。\n当丝柯克拥有至少50点蛇之狡谋时，丝柯克可以消耗所有蛇之狡谋，施放元素爆发，撕裂前方的空间并进行高速的连续斩击，造成冰元素范围伤害。同时，依据施放时丝柯克拥有的蛇之狡谋超过50点的部分，每1点蛇之狡谋都将提升本次元素爆发造成的伤害，至多通过这种方式计入12点蛇之狡谋。\n\n丝柯克处于七相一闪模式下时，元素爆发「极恶技·灭」将会被替换为「极恶技·尽」。\n\n极恶技·尽\n无需消耗蛇之狡谋即可施放的特殊元素爆发。\n施放后，丝柯克将获得凋尽效果，效果持续至七相一闪模式结束；解锁突破天赋理外之理后，丝柯克还将汲取附近一定范围内的虚境裂隙。\n凋尽效果持续期间，每0.1秒，丝柯克的普通攻击命中敌人后，将使本次普通攻击造成的伤害提高；若施放极恶技·尽时，汲取了虚境裂隙，则会依据汲取的虚境裂隙枚数，使本次普通攻击造成的伤害进一步提高。\n该效果将在触发次数达到10次时解除。",
+      "descriptionRaw": "丝柯克的元素爆发不依靠元素能量，而是依靠{LINK#N11130005}<color=#FFD780FF>蛇之狡谋</color>{/LINK}。\\n当丝柯克拥有至少50点蛇之狡谋时，丝柯克可以消耗所有蛇之狡谋，施放元素爆发，撕裂前方的空间并进行高速的连续斩击，造成<color=#99FFFFFF>冰元素范围伤害</color>。同时，依据施放时丝柯克拥有的蛇之狡谋超过50点的部分，每1点蛇之狡谋都将提升本次元素爆发造成的伤害，至多通过这种方式计入12点蛇之狡谋。\\n\\n丝柯克处于{LINK#N11130006}<color=#FFD780FF>七相一闪</color>{/LINK}模式下时，元素爆发「极恶技·灭」将会被替换为「极恶技·尽」。\\n\\n<color=#FFD780FF>极恶技·尽</color>\\n无需消耗蛇之狡谋即可施放的特殊元素爆发。\\n施放后，丝柯克将获得凋尽效果，效果持续至七相一闪模式结束；解锁突破天赋{LINK#N11130007}<color=#FFD780FF>理外之理</color>{/LINK}后，丝柯克还将汲取附近一定范围内的虚境裂隙。\\n凋尽效果持续期间，每0.1秒，丝柯克的普通攻击命中敌人后，将使本次普通攻击造成的伤害提高；若施放<color=#FFD780FF>极恶技·尽</color>时，汲取了虚境裂隙，则会依据汲取的虚境裂隙枚数，使本次普通攻击造成的伤害进一步提高。\\n该效果将在触发次数达到10次时解除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_SkirkNew_01",
+        "path": "icons/skills/Skill_E_SkirkNew_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_SkirkNew_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "122.8%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "204.6%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点19.32%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "3.5%/6.6%/8.8%/11.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.2276,
+            2.046,
+            0.193233,
+            0.035,
+            0.066,
+            0.088,
+            0.11,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104347,
+              "name": "「角逐」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104347"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "132.0%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "219.9%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点20.77%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "4.0%/7.2%/9.6%/12.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.31967,
+            2.19945,
+            0.207726,
+            0.04,
+            0.072,
+            0.096,
+            0.12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "141.2%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "235.3%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点22.22%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "4.5%/7.8%/10.4%/13.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.41174,
+            2.3529,
+            0.222218,
+            0.045,
+            0.078,
+            0.104,
+            0.13,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "153.4%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "255.8%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点24.15%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "5.0%/8.4%/11.2%/14.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.5345,
+            2.5575,
+            0.241542,
+            0.05,
+            0.084,
+            0.112,
+            0.14,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "162.7%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "271.1%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点25.60%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "5.5%/9.0%/12.0%/15.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.62657,
+            2.71095,
+            0.256034,
+            0.055,
+            0.09,
+            0.12,
+            0.15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "171.9%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "286.4%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点27.05%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "6.0%/9.6%/12.8%/16.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.71864,
+            2.8644,
+            0.270527,
+            0.06,
+            0.096,
+            0.128,
+            0.16,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "184.1%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "306.9%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点28.98%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "6.5%/10.2%/13.6%/17.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.8414,
+            3.069,
+            0.28985,
+            0.065,
+            0.102,
+            0.136,
+            0.17,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "196.4%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "327.4%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点30.92%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "7.0%/10.8%/14.4%/18.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            1.96416,
+            3.2736,
+            0.309173,
+            0.07,
+            0.108,
+            0.144,
+            0.18,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "208.7%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "347.8%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点32.85%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "7.5%/11.4%/15.2%/19.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            2.08692,
+            3.4782,
+            0.328497,
+            0.075,
+            0.114,
+            0.152,
+            0.19,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "221.0%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "368.3%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点34.78%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "8.0%/12.0%/16.0%/20.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            2.20968,
+            3.6828,
+            0.34782,
+            0.08,
+            0.12,
+            0.16,
+            0.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "233.2%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "388.7%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点36.71%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "8.5%/12.6%/16.8%/21.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            2.33244,
+            3.8874,
+            0.367143,
+            0.085,
+            0.126,
+            0.168,
+            0.21,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "245.5%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "409.2%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点38.65%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "9.0%/13.2%/17.6%/22.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            2.4552,
+            4.092,
+            0.386467,
+            0.09,
+            0.132,
+            0.176,
+            0.22,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "260.9%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "434.8%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点41.06%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "9.5%/13.8%/18.4%/23.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            2.60865,
+            4.34775,
+            0.410621,
+            0.095,
+            0.138,
+            0.184,
+            0.23,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "276.2%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "460.4%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点43.48%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "10.0%/14.4%/19.2%/24.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            2.7621,
+            4.6035,
+            0.434775,
+            0.1,
+            0.144,
+            0.192,
+            0.24,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "291.6%*5",
+              "template": "斩击伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "485.9%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "蛇之狡谋加成",
+              "value": "每点45.89%攻击力",
+              "template": "蛇之狡谋加成|每点{param3:F2P}攻击力"
+            },
+            {
+              "label": "汲取0/1/2/3枚虚境裂隙伤害提升",
+              "value": "10.5%/15.0%/20.0%/25.0%",
+              "template": "汲取0/1/2/3枚虚境裂隙伤害提升|{param4:F1P}/{param5:F1P}/{param6:F1P}/{param7:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            }
+          ],
+          "params": [
+            2.91555,
+            4.85925,
+            0.458929,
+            0.105,
+            0.15,
+            0.2,
+            0.25,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 11421,
+      "name": "理外之理",
+      "description": "队伍中附近的角色对敌人触发冻结、超导、星超导、冰元素扩散、星扩散或冰元素结晶反应时，将在敌人附近创造一枚虚境裂隙。该效果每2.5秒至多触发一次，场上至多存在3枚丝柯克自己创造的虚境裂隙。\n\n丝柯克可以通过以下方式，汲取附近一定范围内的虚境裂隙：\n·在七相一闪模式下进行的重击命中敌人时；\n·施放七相一闪模式下的特殊元素爆发极恶技·尽时；\n·长按施放元素战技极恶技·闪进行快速移动时。\n\n每汲取一枚虚境裂隙，丝柯克将获得8点蛇之狡谋。",
+      "descriptionRaw": "队伍中附近的角色对敌人触发冻结、超导、星超导、冰元素扩散、星扩散或冰元素结晶反应时，将在敌人附近创造一枚虚境裂隙。该效果每2.5秒至多触发一次，场上至多存在3枚丝柯克自己创造的虚境裂隙。\\n\\n丝柯克可以通过以下方式，汲取附近一定范围内的虚境裂隙：\\n·在{LINK#N11130006}<color=#FFD780FF>七相一闪</color>{/LINK}模式下进行的重击命中敌人时；\\n·施放七相一闪模式下的特殊元素爆发<color=#FFD780FF>极恶技·尽</color>时；\\n·长按施放元素战技<color=#FFD780FF>极恶技·闪</color>进行快速移动时。\\n\\n每汲取一枚虚境裂隙，丝柯克将获得8点{LINK#N11130005}<color=#FFD780FF>蛇之狡谋</color>{/LINK}。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_SkirkNew_05",
+        "path": "icons/talents/UI_Talent_S_SkirkNew_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_SkirkNew_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 11422,
+      "name": "万流归寂",
+      "description": "队伍中附近的元素类型为水元素的角色的水元素攻击命中敌人时，或是队伍中附近的元素类型为冰元素的其他角色的冰元素攻击命中敌人时，丝柯克将获得一层持续20秒的死河渡断效果，至多叠加3层，每层独立计算持续时间。\n每名角色至多通过这种方式使丝柯克获得1层死河渡断效果。\n每层死河渡断效果会使丝柯克在七相一闪模式下时进行的普通攻击造成原本110%/120%/170%的伤害，且施放的元素爆发极恶技·灭造成原本105%/115%/160%的伤害。",
+      "descriptionRaw": "队伍中附近的元素类型为<color=#80C0FFFF>水元素</color>的角色的<color=#80C0FFFF>水元素</color>攻击命中敌人时，或是队伍中附近的元素类型为<color=#99FFFFFF>冰元素</color>的其他角色的<color=#99FFFFFF>冰元素</color>攻击命中敌人时，丝柯克将获得一层持续20秒的死河渡断效果，至多叠加3层，每层独立计算持续时间。\\n每名角色至多通过这种方式使丝柯克获得1层死河渡断效果。\\n每层死河渡断效果会使丝柯克在{LINK#N11130006}<color=#FFD780FF>七相一闪</color>{/LINK}模式下时进行的普通攻击造成原本110%/120%/170%的伤害，且施放的元素爆发<color=#FFD780FF>极恶技·灭</color>造成原本105%/115%/160%的伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_SkirkNew_06",
+        "path": "icons/talents/UI_Talent_S_SkirkNew_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_SkirkNew_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 11423,
+      "name": "诸武相授",
+      "description": "队伍中所有角色的元素类型均为水元素或冰元素，并且至少有一名水元素角色、一名冰元素角色时，队伍中自己的角色的元素战技等级提高1级。",
+      "descriptionRaw": "队伍中所有角色的元素类型均为<color=#80C0FFFF>水元素</color>或<color=#99FFFFFF>冰元素</color>，并且至少有一名水元素角色、一名冰元素角色时，队伍中自己的角色的<color=#FFD780FF>元素战技</color>等级提高1级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_SkirkNew_08",
+        "path": "icons/talents/UI_Talent_S_SkirkNew_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_SkirkNew_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1141,
+      "name": "湮远",
+      "description": "突破天赋理外之理的效果获得强化：每汲取一枚虚境裂隙，就将召唤一枚晶刃攻击附近的敌人，造成相当于丝柯克攻击力500%的冰元素伤害，该伤害视为重击伤害。\n需要解锁突破天赋「理外之理」。",
+      "descriptionRaw": "突破天赋{LINK#N11130007}<color=#FFD780FF>理外之理</color>{/LINK}的效果获得强化：每汲取一枚虚境裂隙，就将召唤一枚晶刃攻击附近的敌人，造成相当于丝柯克攻击力500%的<color=#99FFFFFF>冰元素伤害</color>，该伤害视为重击伤害。\\n需要解锁突破天赋「理外之理」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_SkirkNew_01",
+        "path": "icons/constellations/UI_Talent_S_SkirkNew_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_SkirkNew_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1142,
+      "name": "坠渊",
+      "description": "施放元素战技极恶技·闪后，丝柯克将额外获得10点蛇之狡谋。\n施放元素爆发极恶技·灭时，提升本次元素爆发伤害的效果，至多额外计入10点蛇之狡谋。\n此外，丝柯克施放七相一闪模式下的特殊元素爆发极恶技·尽后的12.5秒内，攻击力提升70%，该效果会在丝柯克退出七相一闪模式时解除。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>极恶技·闪</color>后，丝柯克将额外获得10点{LINK#N11130005}<color=#FFD780FF>蛇之狡谋</color>{/LINK}。\\n施放元素爆发<color=#FFD780FF>极恶技·灭</color>时，提升本次元素爆发伤害的效果，至多额外计入10点蛇之狡谋。\\n此外，丝柯克施放{LINK#N11130006}<color=#FFD780FF>七相一闪</color>{/LINK}模式下的特殊元素爆发<color=#FFD780FF>极恶技·尽</color>后的12.5秒内，攻击力提升70%，该效果会在丝柯克退出七相一闪模式时解除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_SkirkNew_02",
+        "path": "icons/constellations/UI_Talent_S_SkirkNew_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_SkirkNew_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1143,
+      "name": "罪缘",
+      "description": "元素爆发极恶技·灭的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发{LINK#S11145}<color=#FFD780FF>极恶技·灭</color>{/LINK}的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_SkirkNew_01",
+        "path": "icons/constellations/UI_Talent_U_SkirkNew_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_SkirkNew_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1144,
+      "name": "流断",
+      "description": "突破天赋万流归寂的效果获得强化：每层死河渡断效果还会使丝柯克的攻击力提升10%/20%/40%。\n需要解锁突破天赋「万流归寂」。",
+      "descriptionRaw": "突破天赋{LINK#N11130008}<color=#FFD780FF>万流归寂</color>{/LINK}的效果获得强化：每层死河渡断效果还会使丝柯克的攻击力提升10%/20%/40%。\\n需要解锁突破天赋「万流归寂」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_SkirkNew_03",
+        "path": "icons/constellations/UI_Talent_S_SkirkNew_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_SkirkNew_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1145,
+      "name": "结愿",
+      "description": "元素战技极恶技·闪的技能等级提高3级。\n至多提升至15级",
+      "descriptionRaw": "元素战技{LINK#S11142}<color=#FFD780FF>极恶技·闪</color>{/LINK}的技能等级提高3级。\\n至多提升至15级",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_SkirkNew_02",
+        "path": "icons/constellations/UI_Talent_U_SkirkNew_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_SkirkNew_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1146,
+      "name": "至源",
+      "description": "丝柯克每通过突破天赋理外之理的效果汲取一枚虚境裂隙，就会获得一层极恶技·斩效果，丝柯克可以消耗该效果进行协同攻击，并降低在七相一闪模式下受到的伤害，该效果持续15秒，至多叠加3层，每层独立计算持续时间。\n需要解锁突破天赋「理外之理」。\n\n极恶技·斩\n·施放元素爆发极恶技·灭时，将消耗所有的极恶技·斩层数进行协同攻击，每层极恶技·斩会造成相当于丝柯克攻击力750%的冰元素伤害，该伤害视为元素爆发伤害；\n·丝柯克在七相一闪模式下进行的普通攻击，第三段攻击或第五段攻击命中敌人时，将消耗一层极恶技·斩，进行3次协同攻击，每次协同攻击造成相当于丝柯克攻击力180%的冰元素伤害，该伤害视为普通攻击伤害；\n·丝柯克在七相一闪模式下受到伤害时，将消耗一层极恶技·斩，使本次受到的伤害降低80%，并对附近的敌人进行3次攻击，每次攻击造成相当于丝柯克攻击力180%的冰元素伤害，该伤害视为重击伤害。",
+      "descriptionRaw": "丝柯克每通过突破天赋{LINK#N11130007}<color=#FFD780FF>理外之理</color>{/LINK}的效果汲取一枚虚境裂隙，就会获得一层极恶技·斩效果，丝柯克可以消耗该效果进行协同攻击，并降低在{LINK#N11130006}<color=#FFD780FF>七相一闪</color>{/LINK}模式下受到的伤害，该效果持续15秒，至多叠加3层，每层独立计算持续时间。\\n需要解锁突破天赋「理外之理」。\\n\\n<color=#FFD780FF>极恶技·斩</color>\\n·施放元素爆发<color=#FFD780FF>极恶技·灭</color>时，将消耗所有的<color=#FFD780FF>极恶技·斩</color>层数进行协同攻击，每层<color=#FFD780FF>极恶技·斩</color>会造成相当于丝柯克攻击力750%的<color=#99FFFFFF>冰元素伤害</color>，该伤害视为元素爆发伤害；\\n·丝柯克在七相一闪模式下进行的普通攻击，第三段攻击或第五段攻击命中敌人时，将消耗一层<color=#FFD780FF>极恶技·斩</color>，进行3次协同攻击，每次协同攻击造成相当于丝柯克攻击力180%的<color=#99FFFFFF>冰元素伤害</color>，该伤害视为普通攻击伤害；\\n·丝柯克在七相一闪模式下受到伤害时，将消耗一层<color=#FFD780FF>极恶技·斩</color>，使本次受到的伤害降低80%，并对附近的敌人进行3次攻击，每次攻击造成相当于丝柯克攻击力180%的<color=#99FFFFFF>冰元素伤害</color>，该伤害视为重击伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_SkirkNew_04",
+        "path": "icons/constellations/UI_Talent_S_SkirkNew_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_SkirkNew_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11130005": {
+      "id": 11130005,
+      "name": "蛇之狡谋",
+      "description": "丝柯克可以消耗蛇之狡谋，以维持七相一闪模式，或是施放元素爆发极恶技·灭。\n\n丝柯克可以通过以下方式获得蛇之狡谋：\n·施放元素战技极恶技·闪后；\n·触发突破天赋理外之理中汲取虚境裂隙的效果后。\n\n丝柯克在七相一闪模式下退场时，或七相一闪模式结束时，将移除丝柯克持有的蛇之狡谋。",
+      "descriptionRaw": "丝柯克可以消耗蛇之狡谋，以维持七相一闪模式，或是施放元素爆发极恶技·灭。\\n\\n丝柯克可以通过以下方式获得蛇之狡谋：\\n·施放元素战技极恶技·闪后；\\n·触发突破天赋理外之理中汲取虚境裂隙的效果后。\\n\\n丝柯克在七相一闪模式下退场时，或七相一闪模式结束时，将移除丝柯克持有的蛇之狡谋。"
+    },
+    "N11130006": {
+      "id": 11130006,
+      "name": "七相一闪",
+      "description": "施放元素战技极恶技·闪时，丝柯克将在一段时间内切换至该模式，并具有如下特性：\n·持续消耗蛇之狡谋；\n·提升普通攻击与重击的攻击范围，以及丝柯克的抗打断能力；\n·进行普通攻击、重击和下落攻击时，将转为造成无法被附魔覆盖的冰元素伤害；\n·元素爆发极恶技·灭将会被替换为特殊的元素爆发极恶技·尽；\n·丝柯克进行冲刺时，能够在水面上移动；\n·蛇之狡谋耗尽时，或持续时间结束时，丝柯克将退出该模式，并使元素战技进入冷却。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>极恶技·闪</color>时，丝柯克将在一段时间内切换至该模式，并具有如下特性：\\n·持续消耗蛇之狡谋；\\n·提升普通攻击与重击的攻击范围，以及丝柯克的抗打断能力；\\n·进行普通攻击、重击和下落攻击时，将转为造成无法被附魔覆盖的<color=#99FFFFFF>冰元素伤害</color>；\\n·元素爆发<color=#FFD780FF>极恶技·灭</color>将会被替换为特殊的元素爆发<color=#FFD780FF>极恶技·尽</color>；\\n·丝柯克进行冲刺时，能够在水面上移动；\\n·蛇之狡谋耗尽时，或持续时间结束时，丝柯克将退出该模式，并使元素战技进入冷却。"
+    },
+    "N11130007": {
+      "id": 11130007,
+      "name": "理外之理",
+      "description": "队伍中附近的角色对敌人触发冻结、超导、星超导、冰元素扩散、星扩散或冰元素结晶反应时，将在敌人附近创造一枚虚境裂隙。该效果每2.5秒至多触发一次，场上至多存在3枚丝柯克自己创造的虚境裂隙。\n\n丝柯克可以通过以下方式，汲取附近一定范围内的虚境裂隙：\n·在七相一闪模式下进行的重击命中敌人时；\n·施放七相一闪模式下的特殊元素爆发极恶技·尽时；\n·长按施放元素战技极恶技·闪进行快速移动时。\n\n每汲取一枚虚境裂隙，丝柯克将获得8点蛇之狡谋。",
+      "descriptionRaw": "队伍中附近的角色对敌人触发冻结、超导、星超导、冰元素扩散、星扩散或冰元素结晶反应时，将在敌人附近创造一枚虚境裂隙。该效果每2.5秒至多触发一次，场上至多存在3枚丝柯克自己创造的虚境裂隙。\\n\\n丝柯克可以通过以下方式，汲取附近一定范围内的虚境裂隙：\\n·在七相一闪模式下进行的重击命中敌人时；\\n·施放七相一闪模式下的特殊元素爆发<color=#FFD780FF>极恶技·尽</color>时；\\n·长按施放元素战技<color=#FFD780FF>极恶技·闪</color>进行快速移动时。\\n\\n每汲取一枚虚境裂隙，丝柯克将获得8点蛇之狡谋。"
+    },
+    "N11130008": {
+      "id": 11130008,
+      "name": "万流归寂",
+      "description": "队伍中附近的元素类型为水元素的角色的水元素攻击命中敌人时，或是队伍中附近的元素类型为冰元素的其他角色的冰元素攻击命中敌人时，丝柯克将获得一层持续20秒的死河渡断效果，至多叠加3层，每层独立计算持续时间。\n每名角色至多通过这种方式使丝柯克获得1层死河渡断效果。\n每层死河渡断效果会使丝柯克在七相一闪模式下时进行的普通攻击造成原本110%/120%/170%的伤害，且施放的元素爆发极恶技·灭造成原本105%/115%/160%的伤害。",
+      "descriptionRaw": "队伍中附近的元素类型为<color=#80C0FFFF>水元素</color>的角色的<color=#80C0FFFF>水元素</color>攻击命中敌人时，或是队伍中附近的元素类型为<color=#99FFFFFF>冰元素</color>的其他角色的<color=#99FFFFFF>冰元素</color>攻击命中敌人时，丝柯克将获得一层持续20秒的死河渡断效果，至多叠加3层，每层独立计算持续时间。\\n每名角色至多通过这种方式使丝柯克获得1层死河渡断效果。\\n每层死河渡断效果会使丝柯克在七相一闪模式下时进行的普通攻击造成原本110%/120%/170%的伤害，且施放的元素爆发<color=#FFD780FF>极恶技·灭</color>造成原本105%/115%/160%的伤害。"
+    }
+  }
+}

@@ -1,0 +1,4306 @@
+{
+  "id": "yumemizukimizuki",
+  "yattaId": "10000109",
+  "catalogId": "yumemizukimizuki",
+  "inCatalog": true,
+  "name": "梦见月瑞希",
+  "originalName": "梦见月瑞希",
+  "route": "Yumemizuki Mizuki",
+  "title": "绮梦缱绻",
+  "detail": "「秋沙钱汤」的股东，梦貘一族的心理诊疗师，致力于驱散噩梦，为人们带来安宁的心境。",
+  "rarity": 5,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "INAZUMA",
+  "regionName": "稻妻",
+  "native": "稻妻",
+  "constellationName": "貘枕座",
+  "bodyType": "GIRL",
+  "birthday": [
+    3,
+    16
+  ],
+  "release": 1739224800,
+  "cv": {
+    "EN": "内奥米·麦克唐纳",
+    "CHS": "浮梦若薇",
+    "JP": "会泽纱弥",
+    "KR": "金曙现"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Mizuki",
+    "path": "icons/characters/UI_AvatarIcon_Mizuki.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Mizuki.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ELEMENT_MASTERY",
+    "name": "元素精通"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 991.4528,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 16.758,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 58.93255,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 850.0811,
+            "displayValue": 850.08,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 50.5305,
+            "displayValue": 50.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 14.36742,
+            "displayValue": 14.37,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112044,
+            "name": "破旧的刀镡",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112044"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1454.0862,
+            "displayValue": 1454.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 86.43375,
+            "displayValue": 86.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 24.57585,
+            "displayValue": 24.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 28.8,
+            "displayValue": 28.8,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112044,
+            "name": "破旧的刀镡",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112044"
+          },
+          {
+            "id": 113071,
+            "name": "谜土的护符",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113071"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2259.4263,
+            "displayValue": 2259.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 134.30475,
+            "displayValue": 134.3,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 38.18709,
+            "displayValue": 38.19,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 57.6,
+            "displayValue": 57.6,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112045,
+            "name": "影打刀镡",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112045"
+          },
+          {
+            "id": 113071,
+            "name": "谜土的护符",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113071"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2863.4312,
+            "displayValue": 2863.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 170.208,
+            "displayValue": 170.21,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 48.39552,
+            "displayValue": 48.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 57.6,
+            "displayValue": 57.6,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112045,
+            "name": "影打刀镡",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112045"
+          },
+          {
+            "id": 113071,
+            "name": "谜土的护符",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113071"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3467.4363,
+            "displayValue": 3467.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 206.11125,
+            "displayValue": 206.11,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 58.60395,
+            "displayValue": 58.6,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 86.4,
+            "displayValue": 86.4,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112046,
+            "name": "名刀镡",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112046"
+          },
+          {
+            "id": 113071,
+            "name": "谜土的护符",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113071"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4071.4412,
+            "displayValue": 4071.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 242.0145,
+            "displayValue": 242.01,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 68.81238,
+            "displayValue": 68.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 115.2,
+            "displayValue": 115.2,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112046,
+            "name": "名刀镡",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112046"
+          },
+          {
+            "id": 113071,
+            "name": "谜土的护符",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113071"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 991.45,
+      "atk": 16.76,
+      "def": 58.93
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2571.83,
+      "atk": 43.47,
+      "def": 152.87
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3421.91,
+      "atk": 57.84,
+      "def": 203.4
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5120.27,
+      "atk": 86.54,
+      "def": 304.35
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5724.27,
+      "atk": 96.75,
+      "def": 340.26,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 28.8,
+        "displayValue": 28.8,
+        "isPercent": false
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6585.85,
+      "atk": 111.32,
+      "def": 391.47,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 28.8,
+        "displayValue": 28.8,
+        "isPercent": false
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7391.19,
+      "atk": 124.93,
+      "def": 439.34,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8261.68,
+      "atk": 139.64,
+      "def": 491.08,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8865.69,
+      "atk": 149.85,
+      "def": 526.99,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9744.11,
+      "atk": 164.7,
+      "def": 579.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10348.12,
+      "atk": 174.9,
+      "def": 615.1,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 86.4,
+        "displayValue": 86.4,
+        "isPercent": false
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11236.46,
+      "atk": 189.92,
+      "def": 667.91,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 86.4,
+        "displayValue": 86.4,
+        "isPercent": false
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11840.47,
+      "atk": 200.13,
+      "def": 703.81,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12735.75,
+      "atk": 215.26,
+      "def": 757.03,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13187.85,
+      "atk": 239.48,
+      "def": 783.9,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13640.94,
+      "atk": 263.69,
+      "def": 810.83,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11091,
+      "kind": "normal",
+      "name": "梦我梦心",
+      "description": "普通攻击\n进行至多三段攻击，造成风元素伤害。\n\n重击\n消耗一定体力，短暂咏唱后，造成风元素范围伤害。\n\n下落攻击\n凝聚风元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成风元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段攻击，造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，短暂咏唱后，造成<color=#80FFD7FF>风元素范围伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n凝聚风元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#80FFD7FF>风元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "46.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "71.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "130.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.522768,
+            0.469144,
+            0.713688,
+            1.3,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104320,
+              "name": "「浮世」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104320"
+            },
+            {
+              "id": 112044,
+              "name": "破旧的刀镡",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112044"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "76.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "139.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.561976,
+            0.50433,
+            0.767215,
+            1.3975,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "82.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "149.5%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.601183,
+            0.539516,
+            0.820741,
+            1.495,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "58.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "89.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "162.5%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.65346,
+            0.58643,
+            0.89211,
+            1.625,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "62.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "94.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "172.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.692668,
+            0.621616,
+            0.945637,
+            1.7225,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "73.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "99.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "182.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.731875,
+            0.656802,
+            0.999163,
+            1.82,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "78.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "107.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "195.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.784152,
+            0.703716,
+            1.070532,
+            1.95,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "83.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "114.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "208.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.836429,
+            0.75063,
+            1.141901,
+            2.08,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "88.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "79.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "121.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "221.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.888706,
+            0.797545,
+            1.21327,
+            2.21,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "94.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "84.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "128.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "234.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.940982,
+            0.844459,
+            1.284638,
+            2.34,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "135.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "247.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.993259,
+            0.891374,
+            1.356007,
+            2.47,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "104.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "93.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "142.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "260.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.045536,
+            0.938288,
+            1.427376,
+            2.6,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "111.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "99.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "151.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "276.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.110882,
+            0.996931,
+            1.516587,
+            2.7625,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "117.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "105.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "160.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "292.5%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.176228,
+            1.055574,
+            1.605798,
+            2.925,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "124.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "111.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "169.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "308.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.241574,
+            1.114217,
+            1.695009,
+            3.0875,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11092,
+      "kind": "skill",
+      "name": "秋沙歌枕巡礼",
+      "description": "编织出「美梦」的回忆，进入悬浮于地面之上的梦浮状态，并对周围的敌人造成一次风元素范围伤害。\n\n梦浮\n·处于梦浮状态下时，梦见月瑞希将持续向前浮行，并将周期性对附近的敌人造成风元素范围伤害；\n·期间，梦见月瑞希可以控制浮行的方向，并提升元素爆发安乐秘汤疗法中的梦见风名物点心的拾取距离；\n·基于梦见月瑞希的元素精通，提升队伍中附近的角色触发的扩散反应与星扩散反应造成的伤害；\n·梦见月瑞希退场时，或是再次施放技能时，梦浮状态将会结束。\n\n「宵宵夕月梦相逢，心曲缱绻绕意中。」",
+      "descriptionRaw": "编织出「美梦」的回忆，进入悬浮于地面之上的<color=#FFD780FF>梦浮</color>状态，并对周围的敌人造成一次<color=#80FFD7FF>风元素范围伤害</color>。\\n\\n<color=#FFD780FF>梦浮</color>\\n·处于梦浮状态下时，梦见月瑞希将持续向前浮行，并将周期性对附近的敌人造成<color=#80FFD7FF>风元素范围伤害</color>；\\n·期间，梦见月瑞希可以控制浮行的方向，并提升元素爆发<color=#FFD780FF>安乐秘汤疗法</color>中的<color=#FFD780FF>梦见风名物点心</color>的拾取距离；\\n·基于梦见月瑞希的元素精通，提升队伍中附近的角色触发的扩散反应与星扩散反应造成的伤害；\\n·梦见月瑞希退场时，或是再次施放技能时，梦浮状态将会结束。\\n\\n<i>「宵宵夕月梦相逢，心曲缱绻绕意中。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Mizuki_01",
+        "path": "icons/skills/Skill_S_Mizuki_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Mizuki_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "57.7%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "44.9%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "18.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "1.80%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.44912,
+            0.18,
+            15,
+            0.57744,
+            5,
+            0.018,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104320,
+              "name": "「浮世」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104320"
+            },
+            {
+              "id": 112044,
+              "name": "破旧的刀镡",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112044"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "62.1%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "48.3%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "21.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "2.10%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.482804,
+            0.21,
+            15,
+            0.620748,
+            5,
+            0.021,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "66.4%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "51.6%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "24.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "2.40%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.516488,
+            0.24,
+            15,
+            0.664056,
+            5,
+            0.024,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "72.2%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "56.1%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "27.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "2.70%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.5614,
+            0.27,
+            15,
+            0.7218,
+            5,
+            0.027,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "76.5%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "59.5%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "30.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "3.00%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.595084,
+            0.3,
+            15,
+            0.765108,
+            5,
+            0.03,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "80.8%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "62.9%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "33.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "3.30%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.628768,
+            0.33,
+            15,
+            0.808416,
+            5,
+            0.033,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "86.6%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "67.4%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "36.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "3.60%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.67368,
+            0.36,
+            15,
+            0.86616,
+            5,
+            0.036,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "92.4%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "71.9%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "39.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "3.90%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.718592,
+            0.39,
+            15,
+            0.923904,
+            5,
+            0.039,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "98.2%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "76.4%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "42.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "4.20%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.763504,
+            0.42,
+            15,
+            0.981648,
+            5,
+            0.042,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "103.9%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "80.8%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "45.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "4.50%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.808416,
+            0.45,
+            15,
+            1.039392,
+            5,
+            0.045,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "109.7%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "85.3%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "48.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "4.80%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.853328,
+            0.48,
+            15,
+            1.097136,
+            5,
+            0.048,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "115.5%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "89.8%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "51.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "5.10%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.89824,
+            0.51,
+            15,
+            1.15488,
+            5,
+            0.051,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "122.7%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "95.4%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "54.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "5.40%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.95438,
+            0.54,
+            15,
+            1.22706,
+            5,
+            0.054,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "129.9%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "101.1%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "57.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "5.70%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.01052,
+            0.57,
+            15,
+            1.29924,
+            5,
+            0.057,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "137.1%",
+              "template": "技能伤害|{param4:F1P}"
+            },
+            {
+              "label": "持续攻击伤害",
+              "value": "106.7%",
+              "template": "持续攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦浮持续时间",
+              "value": "5.0秒",
+              "template": "梦浮持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "每100点精通提升扩散伤害百分比",
+              "value": "60.00%",
+              "template": "每100点精通提升扩散伤害百分比|{param2:F2P}"
+            },
+            {
+              "label": "每100点精通提升星扩散伤害百分比",
+              "value": "6.00%",
+              "template": "每100点精通提升星扩散伤害百分比|{param6:F2P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.06666,
+            0.6,
+            15,
+            1.37142,
+            5,
+            0.06,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11095,
+      "kind": "burst",
+      "name": "安乐秘汤疗法",
+      "description": "唤起无数「美梦」与「噩梦」的回忆，牵引附近的物体与敌人，造成风元素范围伤害，并召唤出小貘来帮忙。\n\n小貘\n将跟随当前场上角色。每隔一段时间，小貘将在附近制造出1枚「梦见风名物点心」。队伍中自己的角色拾取梦见风名物点心后，若拾取者的生命值高于70%，梦见风名物点心便会发生爆炸并释放梦念冲击波，对周围的敌人造成一次风元素范围伤害，否则会为拾取者恢复生命值，回复量受益于梦见月瑞希的元素精通。梦见月瑞希拾取梦见风名物点心并触发治疗时，治疗量还会提升100%。如果一段时间后仍未被拾取，梦见风名物点心也会发生爆炸并释放梦念冲击波，对周围的敌人造成一次风元素范围伤害。\n\n「晦暗的情绪要是埋藏太久，就会变成『噩梦』了喔。所以呀，不妨趁着这个机会，将它们作为『美味的点心』吃掉吧？」",
+      "descriptionRaw": "唤起无数「美梦」与「噩梦」的回忆，牵引附近的物体与敌人，造成<color=#80FFD7FF>风元素范围伤害</color>，并召唤出小貘来帮忙。\\n\\n<color=#FFD780FF>小貘</color>\\n将跟随当前场上角色。每隔一段时间，小貘将在附近制造出1枚「梦见风名物点心」。队伍中自己的角色拾取梦见风名物点心后，若拾取者的生命值高于70%，梦见风名物点心便会发生爆炸并释放梦念冲击波，对周围的敌人造成一次<color=#80FFD7FF>风元素范围伤害</color>，否则会为拾取者恢复生命值，回复量受益于梦见月瑞希的元素精通。梦见月瑞希拾取梦见风名物点心并触发治疗时，治疗量还会提升100%。如果一段时间后仍未被拾取，梦见风名物点心也会发生爆炸并释放梦念冲击波，对周围的敌人造成一次<color=#80FFD7FF>风元素范围伤害</color>。\\n\\n<i>「晦暗的情绪要是埋藏太久，就会变成『噩梦』了喔。所以呀，不妨趁着这个机会，将它们作为『美味的点心』吃掉吧？」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Mizuki_01",
+        "path": "icons/skills/Skill_E_Mizuki_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Mizuki_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "94.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "70.6%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "130.6%元素精通+315",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.9408,
+            0.7056,
+            1.3056,
+            15,
+            60,
+            12,
+            314.57,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104320,
+              "name": "「浮世」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104320"
+            },
+            {
+              "id": 112044,
+              "name": "破旧的刀镡",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112044"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "101.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "75.9%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "140.4%元素精通+346",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.01136,
+            0.75852,
+            1.40352,
+            15,
+            60,
+            12,
+            346.03137,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "108.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "81.1%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "150.1%元素精通+380",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.08192,
+            0.81144,
+            1.50144,
+            15,
+            60,
+            12,
+            380.11453,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "117.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "88.2%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "163.2%元素精通+417",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.176,
+            0.882,
+            1.632,
+            15,
+            60,
+            12,
+            416.81946,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "124.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "93.5%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "173.0%元素精通+456",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.24656,
+            0.93492,
+            1.72992,
+            15,
+            60,
+            12,
+            456.14618,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "131.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "98.8%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "182.8%元素精通+498",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.31712,
+            0.98784,
+            1.82784,
+            15,
+            60,
+            12,
+            498.09467,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "141.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "105.8%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "195.8%元素精通+543",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.4112,
+            1.0584,
+            1.9584,
+            15,
+            60,
+            12,
+            542.6649,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "150.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "112.9%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "208.9%元素精通+590",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.50528,
+            1.12896,
+            2.08896,
+            15,
+            60,
+            12,
+            589.857,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "159.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "120.0%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "222.0%元素精通+640",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.59936,
+            1.19952,
+            2.21952,
+            15,
+            60,
+            12,
+            639.67084,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113060,
+              "name": "残火灯烛",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "169.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "127.0%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "235.0%元素精通+692",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.69344,
+            1.27008,
+            2.35008,
+            15,
+            60,
+            12,
+            692.10645,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "178.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "134.1%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "248.1%元素精通+747",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.78752,
+            1.34064,
+            2.48064,
+            15,
+            60,
+            12,
+            747.1639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "188.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "141.1%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "261.1%元素精通+805",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.8816,
+            1.4112,
+            2.6112,
+            15,
+            60,
+            12,
+            804.843,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "199.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "149.9%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "277.4%元素精通+865",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.9992,
+            1.4994,
+            2.7744,
+            15,
+            60,
+            12,
+            865.144,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "211.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "158.8%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "293.8%元素精通+928",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.1168,
+            1.5876,
+            2.9376,
+            15,
+            60,
+            12,
+            928.0668,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "223.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "梦念冲击波伤害",
+              "value": "167.6%",
+              "template": "梦念冲击波伤害|{param2:F1P}"
+            },
+            {
+              "label": "拾取点心回复生命值",
+              "value": "310.1%元素精通+994",
+              "template": "拾取点心回复生命值|{param3:F1P}元素精通+{param7:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.2344,
+            1.6758,
+            3.1008,
+            15,
+            60,
+            12,
+            993.61127,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 10921,
+      "name": "名月浮声",
+      "description": "梦见月瑞希在梦浮状态下触发扩散或星扩散反应时，梦浮状态的持续时间延长2.5秒。该效果每0.3秒至多触发1次，在一次梦浮状态期间至多触发2次。",
+      "descriptionRaw": "梦见月瑞希在梦浮状态下触发扩散或星扩散反应时，梦浮状态的持续时间延长2.5秒。该效果每0.3秒至多触发1次，在一次梦浮状态期间至多触发2次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mizuki_05",
+        "path": "icons/talents/UI_Talent_S_Mizuki_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mizuki_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 10922,
+      "name": "昼想夜梦",
+      "description": "梦见月瑞希处于梦浮状态下时，队伍中附近的其他角色的元素类型为火元素、水元素、冰元素或雷元素的攻击命中敌人时，梦见月瑞希的元素精通提升100点，持续4秒。",
+      "descriptionRaw": "梦见月瑞希处于梦浮状态下时，队伍中附近的其他角色的元素类型为<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#99FFFFFF>冰元素</color>或<color=#FFACFFFF>雷元素</color>的攻击命中敌人时，梦见月瑞希的元素精通提升100点，持续4秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mizuki_06",
+        "path": "icons/talents/UI_Talent_S_Mizuki_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mizuki_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 10923,
+      "name": "诸病无病",
+      "description": "梦见月瑞希在队伍中时，队伍中自己的角色使用不具备复苏功能的恢复类料理时的回复量有概率提升30%，该效果的触发概率基于对应角色的好感等级（旅行者使用时，该效果将始终触发）。",
+      "descriptionRaw": "梦见月瑞希在队伍中时，队伍中自己的角色使用不具备复苏功能的恢复类料理时的回复量有概率提升30%，该效果的触发概率基于对应角色的好感等级（旅行者使用时，该效果将始终触发）。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mizuki_07",
+        "path": "icons/talents/UI_Talent_S_Mizuki_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mizuki_07.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 10951,
+      "name": "廓然梦生",
+      "description": "梦见月瑞希在梦浮状态下触发扩散或星扩散反应后，本次梦浮期间，下一次对附近敌人周期性造成的风元素范围伤害将会提升，提升值相当于梦见月瑞希元素精通的1000%，每2.5秒至多触发一次上述效果。\n辉映·星扩散：梦见月瑞希对敌人造成上述提升后的风元素范围伤害时，还会基于梦见月瑞希元素精通的1000%，额外造成一次风元素伤害，该伤害视为星扩散反应造成的伤害。\n\n此外，处于梦浮状态下时，队伍中附近的角色的元素精通提升，提升值相当于梦见月瑞希自己的元素精通的10%。\n队伍中的角色在附近触发星扩散反应后的8秒内，梦见月瑞希将会进入辉映·星扩散状态。",
+      "descriptionRaw": "梦见月瑞希在梦浮状态下触发扩散或星扩散反应后，本次梦浮期间，下一次对附近敌人周期性造成的<color=#80FFD7FF>风元素范围伤害</color>将会提升，提升值相当于梦见月瑞希元素精通的1000%，每2.5秒至多触发一次上述效果。\\n<color=#FFD780FF>辉映·星扩散</color>：梦见月瑞希对敌人造成上述提升后的<color=#80FFD7FF>风元素范围伤害</color>时，还会基于梦见月瑞希元素精通的1000%，额外造成一次<color=#80FFD7FF>风元素伤害</color>，该伤害视为星扩散反应造成的伤害。\\n\\n此外，处于梦浮状态下时，队伍中附近的角色的元素精通提升，提升值相当于梦见月瑞希自己的元素精通的10%。\\n队伍中的角色在附近触发星扩散反应后的8秒内，梦见月瑞希将会进入<color=#FFD780FF>辉映·星扩散</color>状态。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mizuki_08",
+        "path": "icons/talents/UI_Talent_S_Mizuki_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mizuki_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1091,
+      "name": "宿雾若水遥",
+      "description": "梦见月瑞希处于梦浮状态下时，每3.5秒将对附近的敌人施加持续3秒的「二十三夜待」效果。处于二十三夜待状态下的敌人受到风元素伤害而触发扩散或星扩散反应时，将移除该效果，使此次扩散/星扩散反应对该敌人造成的伤害提升，提升值分别相当于梦见月瑞希元素精通的1100%/550%。",
+      "descriptionRaw": "梦见月瑞希处于梦浮状态下时，每3.5秒将对附近的敌人施加持续3秒的「二十三夜待」效果。处于二十三夜待状态下的敌人受到风元素伤害而触发扩散或星扩散反应时，将移除该效果，使此次扩散/星扩散反应对该敌人造成的伤害提升，提升值分别相当于梦见月瑞希元素精通的1100%/550%。",
+      "descriptionBuff": "梦见月瑞希处于梦浮状态下时，每3.5秒将对附近的敌人施加持续3秒的「二十三夜待」效果。处于二十三夜待状态下的敌人受到风元素伤害而触发扩散或星扩散反应时，将移除该效果，使此次扩散/星扩散反应对该敌人造成的伤害提升，提升值分别相当于梦见月瑞希元素精通的1100%/550%，并对该敌人额外进行一次攻击，造成相当于梦见月瑞希元素精通1000%的风元素伤害。\n辉映·星扩散：上述额外伤害转为梦见月瑞希元素精通的400%的风元素伤害，该伤害视为星扩散反应造成的伤害。",
+      "icon": {
+        "name": "UI_Talent_S_Mizuki_01",
+        "path": "icons/constellations/UI_Talent_S_Mizuki_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mizuki_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1092,
+      "name": "缠忆君影梦相见",
+      "description": "进入梦浮状态时，梦见月瑞希的每点元素精通，会为附近的队伍中所有其他角色提供0.04%火元素、水元素、冰元素与雷元素伤害加成，效果持续至梦浮状态结束。",
+      "descriptionRaw": "进入梦浮状态时，梦见月瑞希的每点元素精通，会为附近的队伍中所有其他角色提供0.04%<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#99FFFFFF>冰元素</color>与<color=#FFACFFFF>雷元素</color>伤害加成，效果持续至梦浮状态结束。",
+      "descriptionBuff": "进入梦浮状态时，梦见月瑞希的每点元素精通，会为附近的队伍中所有其他角色提供0.04%火元素、水元素、冰元素与雷元素伤害加成，效果持续至梦浮状态结束。\n此外，梦见月瑞希处于梦浮状态下时，附近敌人的火元素抗性、水元素抗性、冰元素抗性、雷元素抗性与风元素抗性降低20%。",
+      "icon": {
+        "name": "UI_Talent_S_Mizuki_02",
+        "path": "icons/constellations/UI_Talent_S_Mizuki_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mizuki_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1093,
+      "name": "晓月又经宵",
+      "description": "元素战技秋沙歌枕巡礼的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>秋沙歌枕巡礼</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Mizuki_01",
+        "path": "icons/constellations/UI_Talent_U_Mizuki_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Mizuki_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1094,
+      "name": "泉轻流花暖",
+      "description": "拾取元素爆发安乐秘汤疗法中的梦见风名物点心时，将同时造成伤害与治疗，并为梦见月瑞希恢复5点元素能量。一次安乐秘汤疗法持续期间，至多通过这种方式恢复4次元素能量。",
+      "descriptionRaw": "拾取元素爆发<color=#FFD780FF>安乐秘汤疗法</color>中的<color=#FFD780FF>梦见风名物点心</color>时，将同时造成伤害与治疗，并为梦见月瑞希恢复5点元素能量。一次<color=#FFD780FF>安乐秘汤疗法</color>持续期间，至多通过这种方式恢复4次元素能量。",
+      "descriptionBuff": "拾取元素爆发安乐秘汤疗法中的梦见风名物点心时，将同时造成伤害与治疗，且会额外治疗队伍中附近的另一名生命值较低的角色，治疗量为梦见月瑞希元素精通的266%，并为梦见月瑞希恢复5点元素能量。一次安乐秘汤疗法持续期间，至多通过这种方式恢复4次元素能量。",
+      "icon": {
+        "name": "UI_Talent_S_Mizuki_03",
+        "path": "icons/constellations/UI_Talent_S_Mizuki_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mizuki_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1095,
+      "name": "岁云暮矣待月归",
+      "description": "元素爆发安乐秘汤疗法的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>安乐秘汤疗法</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Mizuki_02",
+        "path": "icons/constellations/UI_Talent_U_Mizuki_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Mizuki_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1096,
+      "name": "慕念萦心间",
+      "description": "梦见月瑞希处于梦浮状态下时，队伍中附近的角色触发的扩散反应造成的伤害能够造成暴击，暴击率固定为30%，暴击伤害固定为100%，并使这些角色造成的星扩散反应伤害暴击率提升10%，暴击伤害提升20%。",
+      "descriptionRaw": "梦见月瑞希处于梦浮状态下时，队伍中附近的角色触发的扩散反应造成的伤害能够造成暴击，暴击率固定为30%，暴击伤害固定为100%，并使这些角色造成的星扩散反应伤害暴击率提升10%，暴击伤害提升20%。",
+      "descriptionBuff": "梦见月瑞希处于梦浮状态下时，队伍中附近的角色触发的扩散反应造成的伤害能够造成暴击，暴击率固定为30%，暴击伤害固定为100%，并使这些角色造成的星扩散反应伤害暴击率提升10%，暴击伤害提升20%。\n基于梦见月瑞希元素精通超过500的部分，每点元素精通都会使梦见月瑞希的暴击率提升0.04%、暴击伤害提升0.16%，至多通过这种方式使梦见月瑞希的暴击率提升20%、暴击伤害提升80%。",
+      "icon": {
+        "name": "UI_Talent_S_Mizuki_04",
+        "path": "icons/constellations/UI_Talent_S_Mizuki_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mizuki_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

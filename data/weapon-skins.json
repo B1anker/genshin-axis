@@ -1,0 +1,366 @@
+[
+  {
+    "id": "starpiercersublimation",
+    "yattaId": 350002,
+    "name": "贯星·真化",
+    "route": "Starpiercer - Sublimation",
+    "description": "自地脉至深之处显现的、闪映着「空」之力的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在古老的国度曾以「居瑟诺德」的名讳为超越的罪人持有。",
+    "rarity": 5,
+    "weaponType": "bow",
+    "weaponTypeName": "弓",
+    "icon": {
+      "name": "UI_EquipIcon_Bow_MorphChrod_Great_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Bow_MorphChrod_Great_Wind.png"
+    }
+  },
+  {
+    "id": "yayusublimation",
+    "yattaId": 350004,
+    "name": "猰貐·真化",
+    "route": "Yayu - Sublimation",
+    "description": "自地脉至深之处显现的、闪映着「永恒」之光的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在如今早已无法追忆的古老时代，高天的御使曾将饰金的长弓赐予琅玕的主祭，允其引领尚未坠入深谷的文明。",
+    "rarity": 5,
+    "weaponType": "bow",
+    "weaponTypeName": "弓",
+    "icon": {
+      "name": "UI_EquipIcon_Bow_MorphYayu_Great_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Bow_MorphYayu_Great_Wind.png"
+    }
+  },
+  {
+    "id": "hallowedfetterssublimation",
+    "yattaId": 340002,
+    "name": "圣缚·真化",
+    "route": "Hallowed Fetters - Sublimation",
+    "description": "自地脉至深之处显现的、闪映着「时」之力的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在古老的国度曾以「格莱普尼尔」的名讳为超越的罪人持有。",
+    "rarity": 5,
+    "weaponType": "catalyst",
+    "weaponTypeName": "法器",
+    "icon": {
+      "name": "UI_EquipIcon_Catalyst_MorphIlia_Great_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Catalyst_MorphIlia_Great_Wind.png"
+    }
+  },
+  {
+    "id": "dawnstarofshaharsublimation",
+    "yattaId": 340004,
+    "name": "撒哈律尔的曙星·真化",
+    "route": "Dawnstar of Shahar - Sublimation",
+    "description": "自地脉至深之处显现的、闪映着「永恒」之光的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在如今早已无法追忆的古老时代，最初的御使曾将饰金的圣印赐予亥珀波瑞亚的主祭，允其引领尚未隐入影霾的大城。",
+    "rarity": 5,
+    "weaponType": "catalyst",
+    "weaponTypeName": "法器",
+    "icon": {
+      "name": "UI_EquipIcon_Catalyst_MorphShahar_Great_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Catalyst_MorphShahar_Great_Wind.png"
+    }
+  },
+  {
+    "id": "ardentstormsublimation",
+    "yattaId": 320002,
+    "name": "赫烈·真化",
+    "route": "Ardent Storm - Sublimation",
+    "description": "自地脉至深之处显现的、闪映着「理」之力的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在古老的国度曾以「索达古瑟」的名讳为超越的罪人持有。",
+    "rarity": 5,
+    "weaponType": "claymore",
+    "weaponTypeName": "双手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Claymore_MorphGravitas_Great_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Claymore_MorphGravitas_Great_Wind.png"
+    }
+  },
+  {
+    "id": "silverradianceofgradlonsublimation",
+    "yattaId": 320004,
+    "name": "贾尔杜莱的银辉·真化",
+    "route": "Silver Radiance of Gradlon - Sublimation",
+    "description": "自地脉至深之处显现的、闪映着「永恒」之光的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在如今早已无法追忆的古老时代，高天的御使曾将饰金的巨剑赐予夷斯的主祭，允其引领尚未没入黄沙的海港。",
+    "rarity": 5,
+    "weaponType": "claymore",
+    "weaponTypeName": "双手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Claymore_MorphGradlon_Great_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Claymore_MorphGradlon_Great_Wind.png"
+    }
+  },
+  {
+    "id": "shatteredmoonsublimation",
+    "yattaId": 330002,
+    "name": "碎月·真化",
+    "route": "Shattered Moon - Sublimation",
+    "description": "自地脉至深之处显现的、闪映着「死」之力的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在古老的国度曾以「瓦恩斯图格」的名讳为超越的罪人持有。",
+    "rarity": 5,
+    "weaponType": "polearm",
+    "weaponTypeName": "长柄武器",
+    "icon": {
+      "name": "UI_EquipIcon_Pole_MorphSpinifer_Great_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Pole_MorphSpinifer_Great_Wind.png"
+    }
+  },
+  {
+    "id": "starlightoffylkirsublimation",
+    "yattaId": 330004,
+    "name": "芬里基亚的星芒·真化",
+    "route": "Starlight of Fylkir - Sublimation",
+    "description": "自地脉至深之处显现的、闪映着「永恒」之光的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在如今早已无法追忆的古老时代，高天的御使曾将饰金的长枪赐予沙尔·芬德尼尔的主祭，允其引领尚未葬入苍银的城邦。",
+    "rarity": 5,
+    "weaponType": "polearm",
+    "weaponTypeName": "长柄武器",
+    "icon": {
+      "name": "UI_EquipIcon_Pole_MorphFylkir_Great_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Pole_MorphFylkir_Great_Wind.png"
+    }
+  },
+  {
+    "id": "serpentdevourersublimation",
+    "yattaId": 310002,
+    "name": "蛇噬·真化",
+    "route": "Serpent Devourer - Sublimation",
+    "description": "自地脉至深之处显现的、闪映着「生」之力的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在古老的国度曾以「洛格瑟姆」的名讳为超越的罪人持有。",
+    "rarity": 5,
+    "weaponType": "sword",
+    "weaponTypeName": "单手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Sword_MorphVinces_Great_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Sword_MorphVinces_Great_Wind.png"
+    }
+  },
+  {
+    "id": "goldenboughofnemorensissublimation",
+    "yattaId": 310004,
+    "name": "涅墨林塞的金枝·真化",
+    "route": "Golden Bough of Nemorensis - Sublimation",
+    "description": "自地脉至深之处显现的、闪映着「永恒」之光的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在如今早已无法追忆的古老时代，高天的御使曾将饰金的长剑赐予阿卡狄亚的主祭，允其引领尚未沦入死棺的圣都。",
+    "rarity": 5,
+    "weaponType": "sword",
+    "weaponTypeName": "单手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Sword_MorphNemorensis_Great_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Sword_MorphNemorensis_Great_Wind.png"
+    }
+  },
+  {
+    "id": "starpiercer",
+    "yattaId": 350001,
+    "name": "贯星",
+    "route": "Starpiercer",
+    "description": "自地脉至深之处显现的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在古老的国度曾以「居瑟诺德」的名讳为极恶的罪人持有。",
+    "rarity": 4,
+    "weaponType": "bow",
+    "weaponTypeName": "弓",
+    "icon": {
+      "name": "UI_EquipIcon_Bow_MorphChrod_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Bow_MorphChrod_Wind.png"
+    }
+  },
+  {
+    "id": "yayu",
+    "yattaId": 350003,
+    "name": "猰貐",
+    "route": "Yayu",
+    "description": "自地脉至深之处显现的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在如今早已无法追忆的古老时代，高天的御使曾将这柄长弓赐予琅玕的主祭，允其引领新诞的文明。",
+    "rarity": 4,
+    "weaponType": "bow",
+    "weaponTypeName": "弓",
+    "icon": {
+      "name": "UI_EquipIcon_Bow_MorphYayu_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Bow_MorphYayu_Wind.png"
+    }
+  },
+  {
+    "id": "hallowedfetters",
+    "yattaId": 340001,
+    "name": "圣缚",
+    "route": "Hallowed Fetters",
+    "description": "自地脉至深之处显现的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在古老的国度曾以「格莱普尼尔」的名讳为告谕的罪人持有。",
+    "rarity": 4,
+    "weaponType": "catalyst",
+    "weaponTypeName": "法器",
+    "icon": {
+      "name": "UI_EquipIcon_Catalyst_MorphIlia_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Catalyst_MorphIlia_Wind.png"
+    }
+  },
+  {
+    "id": "dawnstarofshahar",
+    "yattaId": 340003,
+    "name": "撒哈律尔的曙星",
+    "route": "Dawnstar of Shahar",
+    "description": "自地脉至深之处显现的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在如今早已无法追忆的古老时代，最初的御使曾将她的圣印赐予亥珀波瑞亚的主祭，允其引领黄金的大城。",
+    "rarity": 4,
+    "weaponType": "catalyst",
+    "weaponTypeName": "法器",
+    "icon": {
+      "name": "UI_EquipIcon_Catalyst_MorphShahar_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Catalyst_MorphShahar_Wind.png"
+    }
+  },
+  {
+    "id": "phantasmalgiftstaromen",
+    "yattaId": 380001,
+    "name": "幻礼·星兆",
+    "route": "Phantasmal Gift: Star Omen",
+    "description": "「从原理上来说，此世的诸多事象均可被称作『像』。因此，你在水晶球中瞥见的『像』在某种意义上也算是物质实在的外延。总之，就算艾莉丝和尼可都不承认，水占的正统性也是实在的！」",
+    "rarity": 4,
+    "weaponType": "catalyst",
+    "weaponTypeName": "法器",
+    "icon": {
+      "name": "UI_EquipIcon_Catalyst_Kristall",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Catalyst_Kristall.png"
+    }
+  },
+  {
+    "id": "ardentstorm",
+    "yattaId": 320001,
+    "name": "赫烈",
+    "route": "Ardent Storm",
+    "description": "自地脉至深之处显现的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在古老的国度曾以「索达古瑟」的名讳为称贤的罪人持有。",
+    "rarity": 4,
+    "weaponType": "claymore",
+    "weaponTypeName": "双手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Claymore_MorphGravitas_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Claymore_MorphGravitas_Wind.png"
+    }
+  },
+  {
+    "id": "silverradianceofgradlon",
+    "yattaId": 320003,
+    "name": "贾尔杜莱的银辉",
+    "route": "Silver Radiance of Gradlon",
+    "description": "自地脉至深之处显现的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在如今早已无法追忆的古老时代，高天的御使曾将这柄巨剑赐予夷斯的主祭，允其引领水草丰茂的海港。",
+    "rarity": 4,
+    "weaponType": "claymore",
+    "weaponTypeName": "双手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Claymore_MorphGradlon_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Claymore_MorphGradlon_Wind.png"
+    }
+  },
+  {
+    "id": "superawesomemagickey",
+    "yattaId": 380002,
+    "name": "「超厉害魔法钥匙」",
+    "route": "Super Awesome Magic Key",
+    "description": "「小魔女会」送给好朋友的礼物。由于材料不足的缘故，形制参考了枫丹的《雪翅雁童话集》中的神奇道具。\n虽然不能真的像童话里那样随意打开通往不同空间的门扉，但依然有着可以陪伴重要的朋友走过无数空间的坚韧。",
+    "rarity": 4,
+    "weaponType": "claymore",
+    "weaponTypeName": "双手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Claymore_LoliFriend",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Claymore_LoliFriend.png"
+    }
+  },
+  {
+    "id": "unbreakabledurandarte",
+    "yattaId": 390001,
+    "name": "无毁·督兰嘉德",
+    "route": "Unbreakable: Durandarte",
+    "description": "自地脉至深之处显现的兵刃幻形，据说在过去曾以「督兰嘉德」之名为纯白的骑士所持有。\n其名在古语中意为「永无损毁的锋刃」。与他所佩戴的刀剑一样，骑士所坚信的道途也从未弯折——无论那原本纯白的钢铁如今已被如何染作漆黑。",
+    "rarity": 4,
+    "weaponType": "claymore",
+    "weaponTypeName": "双手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Claymore_VarkaTunkeldegen",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Claymore_VarkaTunkeldegen.png"
+    }
+  },
+  {
+    "id": "shatteredmoon",
+    "yattaId": 330001,
+    "name": "碎月",
+    "route": "Shattered Moon",
+    "description": "自地脉至深之处显现的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在古老的国度曾以「瓦恩斯图格」的名讳为猎月的罪人持有。",
+    "rarity": 4,
+    "weaponType": "polearm",
+    "weaponTypeName": "长柄武器",
+    "icon": {
+      "name": "UI_EquipIcon_Pole_MorphSpinifer_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Pole_MorphSpinifer_Wind.png"
+    }
+  },
+  {
+    "id": "starlightoffylkir",
+    "yattaId": 330003,
+    "name": "芬里基亚的星芒",
+    "route": "Starlight of Fylkir",
+    "description": "自地脉至深之处显现的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在如今早已无法追忆的古老时代，高天的御使曾将这柄长枪赐予沙尔·芬德尼尔的主祭，允其引领绿荫苍翠的城邦。",
+    "rarity": 4,
+    "weaponType": "polearm",
+    "weaponTypeName": "长柄武器",
+    "icon": {
+      "name": "UI_EquipIcon_Pole_MorphFylkir_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Pole_MorphFylkir_Wind.png"
+    }
+  },
+  {
+    "id": "serpentdevourer",
+    "yattaId": 310001,
+    "name": "蛇噬",
+    "route": "Serpent Devourer",
+    "description": "自地脉至深之处显现的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在古老的国度曾以「洛格瑟姆」的名讳为黄金的罪人持有。",
+    "rarity": 4,
+    "weaponType": "sword",
+    "weaponTypeName": "单手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Sword_MorphVinces_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Sword_MorphVinces_Wind.png"
+    }
+  },
+  {
+    "id": "goldenboughofnemorensis",
+    "yattaId": 310003,
+    "name": "涅墨林塞的金枝",
+    "route": "Golden Bough of Nemorensis",
+    "description": "自地脉至深之处显现的辉耀兵刃幻形，能依据持有者的元素类型变化自身。据说在如今早已无法追忆的古老时代，高天的御使曾将这柄长剑赐予阿卡狄亚的主祭，允其引领千风赐福的圣都。",
+    "rarity": 4,
+    "weaponType": "sword",
+    "weaponTypeName": "单手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Sword_MorphNemorensis_Wind",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Sword_MorphNemorensis_Wind.png"
+    }
+  },
+  {
+    "id": "atouchoffrostinscorchingsummer",
+    "yattaId": 380003,
+    "name": "炎夏轻霜！",
+    "route": "A Touch of Frost in Scorching Summer!",
+    "description": "霜精们送给好朋友的小小礼物！虽然看上去很美味，好像还是莓莓果酱味的，咬一口下去，沁人心脾的凉意与美妙的甜蜜一定会在舌尖携手起舞，但其实并不能真的食用…虽然看上去真的很美味。",
+    "rarity": 4,
+    "weaponType": "sword",
+    "weaponTypeName": "单手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Sword_Icecream",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Sword_Icecream.png"
+    }
+  },
+  {
+    "id": "exaiphanesbladefirstlight",
+    "yattaId": 390002,
+    "name": "星锋剑·源光",
+    "route": "Exaiphanes Blade: First Light",
+    "description": "闪映着蓦然辉光的星色长剑，只有旅行者可以装备的特殊兵刃幻形。\n\n「我是万物肇始之刻的空无，我是万物沦没后新诞的荧火。」\n「看啊，我的功业已成。」",
+    "rarity": 4,
+    "weaponType": "sword",
+    "weaponTypeName": "单手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Sword_WeaponQuestSnezhnaya01",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Sword_WeaponQuestSnezhnaya01.png"
+    }
+  },
+  {
+    "id": "exaiphanesblade",
+    "yattaId": 390003,
+    "name": "星锋剑",
+    "route": "Exaiphanes Blade",
+    "description": "闪映着蓦然辉光的星色长剑，旅行者赠予朋友的特殊兵刃幻形。\n\n「但这个世界不会再度燃烧，因为世界之外的正义已经降临。」\n「看啊，今夜星光璀璨。」",
+    "rarity": 4,
+    "weaponType": "sword",
+    "weaponTypeName": "单手剑",
+    "icon": {
+      "name": "UI_EquipIcon_Sword_WeaponQuestSnezhnaya02",
+      "url": "https://gi.yatta.moe/assets/UI/UI_EquipIcon_Sword_WeaponQuestSnezhnaya02.png"
+    }
+  }
+]

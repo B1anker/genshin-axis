@@ -1,0 +1,4400 @@
+{
+  "id": "mitya",
+  "yattaId": "10000136",
+  "catalogId": "mitya",
+  "inCatalog": true,
+  "name": "米提亚",
+  "originalName": "米提亚",
+  "route": "Mitya",
+  "title": "列律名虚",
+  "detail": "极富水平的能源专家，独具匠心的「日程逃脱」大师。",
+  "rarity": 5,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "SNEZHNAYA_STAR",
+  "regionName": "至冬",
+  "native": "至冬皇家能源协会",
+  "constellationName": "纽结座",
+  "bodyType": "BOY",
+  "birthday": [
+    2,
+    8
+  ],
+  "release": 1793656800,
+  "cv": {
+    "EN": "布莱恩·巴伦斯",
+    "CHS": "苏尚卿",
+    "JP": "小林裕介",
+    "KR": "崔祐诚"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Mitya",
+    "path": "icons/characters/UI_AvatarIcon_Mitya.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Mitya.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL_HURT",
+    "name": "暴击伤害"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 905.654,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 20.482,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 61.6249,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 776.5164,
+            "displayValue": 776.52,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 52.839,
+            "displayValue": 52.84,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 17.56018,
+            "displayValue": 17.56,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101274,
+            "name": "析晶褶伞",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101274"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112149,
+            "name": "嵌合种",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112149"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1328.2517,
+            "displayValue": 1328.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 90.3825,
+            "displayValue": 90.38,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 30.03715,
+            "displayValue": 30.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101274,
+            "name": "析晶褶伞",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101274"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112149,
+            "name": "嵌合种",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112149"
+          },
+          {
+            "id": 113093,
+            "name": "破碎的稳定锚",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113093"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2063.899,
+            "displayValue": 2063.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 140.4405,
+            "displayValue": 140.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 46.67311,
+            "displayValue": 46.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101274,
+            "name": "析晶褶伞",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101274"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112150,
+            "name": "并生嵌合胞",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112150"
+          },
+          {
+            "id": 113093,
+            "name": "破碎的稳定锚",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113093"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2615.6343,
+            "displayValue": 2615.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 177.984,
+            "displayValue": 177.98,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 59.15008,
+            "displayValue": 59.15,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101274,
+            "name": "析晶褶伞",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101274"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112150,
+            "name": "并生嵌合胞",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112150"
+          },
+          {
+            "id": 113093,
+            "name": "破碎的稳定锚",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113093"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3167.3696,
+            "displayValue": 3167.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 215.5275,
+            "displayValue": 215.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 71.62705,
+            "displayValue": 71.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101274,
+            "name": "析晶褶伞",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101274"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112151,
+            "name": "源生嵌合体",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112151"
+          },
+          {
+            "id": 113093,
+            "name": "破碎的稳定锚",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113093"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3719.105,
+            "displayValue": 3719.11,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 253.071,
+            "displayValue": 253.07,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 84.10402,
+            "displayValue": 84.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.384,
+            "displayValue": 38.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101274,
+            "name": "析晶褶伞",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101274"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112151,
+            "name": "源生嵌合体",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112151"
+          },
+          {
+            "id": 113093,
+            "name": "破碎的稳定锚",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113093"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 905.65,
+      "atk": 20.48,
+      "def": 61.62
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2349.27,
+      "atk": 53.13,
+      "def": 159.85
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3125.78,
+      "atk": 70.69,
+      "def": 212.69
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4677.17,
+      "atk": 105.78,
+      "def": 318.26
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5228.9,
+      "atk": 118.25,
+      "def": 355.8,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6015.92,
+      "atk": 136.05,
+      "def": 409.35,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6751.56,
+      "atk": 152.69,
+      "def": 459.41,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7546.73,
+      "atk": 170.67,
+      "def": 513.52,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8098.46,
+      "atk": 183.15,
+      "def": 551.06,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 8900.87,
+      "atk": 201.3,
+      "def": 605.66,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 9452.61,
+      "atk": 213.77,
+      "def": 643.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10264.07,
+      "atk": 232.12,
+      "def": 698.42,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 10815.81,
+      "atk": 244.6,
+      "def": 735.96,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 11633.62,
+      "atk": 263.1,
+      "def": 791.61,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12046.59,
+      "atk": 292.69,
+      "def": 819.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 12460.48,
+      "atk": 322.29,
+      "def": 847.87,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11361,
+      "kind": "normal",
+      "name": "链式反应",
+      "description": "普通攻击\n进行至多三段的攻击，造成雷元素伤害。\n\n重击\n消耗一定体力，短暂咏唱后，对前方区域造成雷元素范围伤害。\n若当前场上存在米提亚自己创造的侦测炉心·过载，且米提亚拥有至少一枚递变信标，米提亚将改为进行不消耗体力的特殊重击递变聚爆：对前方区域造成一次雷元素范围伤害，并在长按时持续消耗递变信标；每消耗一枚递变信标，都会对前方区域造成一次视为星超导反应伤害的雷元素范围伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成雷元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的攻击，造成<color=#FFACFFFF>雷元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，短暂咏唱后，对前方区域造成<color=#FFACFFFF>雷元素范围伤害</color>。\\n若当前场上存在米提亚自己创造的<color=#FFD780FF>{LINK#N11360002}侦测炉心·过载{/LINK}</color>，且米提亚拥有至少一枚<color=#FFD780FF>{LINK#N11360001}递变信标{/LINK}</color>，米提亚将改为进行不消耗体力的特殊重击<color=#FFD780FF>递变聚爆</color>：对前方区域造成一次<color=#FFACFFFF>雷元素范围伤害</color>，并在长按时持续消耗<color=#FFD780FF>递变信标</color>；每消耗一枚<color=#FFD780FF>递变信标</color>，都会对前方区域造成一次视为星超导反应伤害的<color=#FFACFFFF>雷元素范围伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#FFACFFFF>雷元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "136.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "113.6%/141.9%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "168.0%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "224.0%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            0.587984,
+            0.483008,
+            0.690224,
+            1.3688,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            1.68,
+            2.24,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104365,
+              "name": "「慈爱」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104365"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "63.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "147.1%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "122.9%/153.5%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "180.6%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "240.8%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            0.632083,
+            0.519234,
+            0.741991,
+            1.47146,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            1.806,
+            2.408,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "79.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "157.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132.1%/165.0%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "193.2%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "257.6%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            0.676182,
+            0.555459,
+            0.793758,
+            1.57412,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            1.932,
+            2.576,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "73.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "86.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "171.1%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145.3%/181.5%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "210.0%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "280.0%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            0.73498,
+            0.60376,
+            0.86278,
+            1.711,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            2.1,
+            2.8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "77.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "64.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "91.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "181.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "154.6%/193.1%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "222.6%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "296.8%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            0.779079,
+            0.639986,
+            0.914547,
+            1.81366,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            2.226,
+            2.968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "67.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "96.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "191.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165.2%/206.3%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "235.2%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "313.6%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            0.823178,
+            0.676211,
+            0.966314,
+            1.91632,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            2.352,
+            3.136,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "88.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "72.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "103.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "205.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "179.7%/224.5%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "252.0%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "336.0%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            0.881976,
+            0.724512,
+            1.035336,
+            2.0532,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            2.52,
+            3.36,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "94.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "110.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "219.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194.2%/242.6%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "268.8%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "358.4%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            0.940774,
+            0.772813,
+            1.104358,
+            2.19008,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            2.688,
+            3.584,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "100.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "117.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "232.7%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "208.8%/260.8%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "285.6%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "380.8%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            0.999573,
+            0.821114,
+            1.173381,
+            2.32696,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            2.856,
+            3.808,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "105.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "86.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "124.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "246.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "224.6%/280.6%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "302.4%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "403.2%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            1.058371,
+            0.869414,
+            1.242403,
+            2.46384,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            3.024,
+            4.032,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "111.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "91.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "131.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "260.1%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240.5%/300.4%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "319.2%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "425.6%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            1.11717,
+            0.917715,
+            1.311426,
+            2.60072,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            3.192,
+            4.256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "117.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "96.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "138.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "273.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256.3%/320.2%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "336.0%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "448.0%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            1.175968,
+            0.966016,
+            1.380448,
+            2.7376,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            3.36,
+            4.48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "124.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "102.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "146.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "290.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272.2%/340.0%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "357.0%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "476.0%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            1.249466,
+            1.026392,
+            1.466726,
+            2.9087,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            3.57,
+            4.76,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "132.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "108.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "155.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "308.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288.0%/359.8%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "378.0%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "504.0%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            1.322964,
+            1.086768,
+            1.553004,
+            3.0798,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            3.78,
+            5.04,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "139.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "114.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "163.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "325.1%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "303.9%/379.6%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "递变聚爆伤害",
+              "value": "399.0%",
+              "template": "递变聚爆伤害|{param9:F1P}"
+            },
+            {
+              "label": "递变聚爆星超导伤害",
+              "value": "532.0%元素精通",
+              "template": "递变聚爆星超导伤害|{param10:F1P}元素精通"
+            }
+          ],
+          "params": [
+            1.396462,
+            1.147144,
+            1.639282,
+            3.2509,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            3.99,
+            5.32,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11362,
+      "kind": "skill",
+      "name": "律定·变量侦测",
+      "description": "以理论上比较安全的当量，适度进行理论上比较安全的实验，造成雷元素范围伤害，并依据点按、长按，以不同的方式创造侦测炉心。\n\n施放元素战技律定·变量侦测后的6秒内，再次点按元素战技，可以切换侦测炉心的状态；每1.5秒至多通过这种方式切换一次状态。",
+      "descriptionRaw": "以理论上比较安全的当量，适度进行理论上比较安全的实验，造成<color=#FFACFFFF>雷元素范围伤害</color>，并依据点按、长按，以不同的方式创造<color=#FFD780FF>{LINK#N11360002}侦测炉心{/LINK}</color>。\\n\\n施放元素战技<color=#FFD780FF>律定·变量侦测</color>后的6秒内，再次点按元素战技，可以切换<color=#FFD780FF>侦测炉心</color>的状态；每1.5秒至多通过这种方式切换一次状态。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Mitya_01",
+        "path": "icons/skills/Skill_S_Mitya_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Mitya_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "90.7%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "129.6%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "72.0%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "80.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "92.0%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.9072,
+            1.296,
+            0.72,
+            0.8,
+            0.92,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104365,
+              "name": "「慈爱」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104365"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "97.5%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "139.3%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "77.4%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "86.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "98.9%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.97524,
+            1.3932,
+            0.774,
+            0.86,
+            0.989,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "104.3%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "149.0%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "82.8%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "92.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "105.8%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.04328,
+            1.4904,
+            0.828,
+            0.92,
+            1.058,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "113.4%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "162.0%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "90.0%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "100.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "115.0%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.134,
+            1.62,
+            0.9,
+            1,
+            1.15,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "120.2%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "171.7%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "95.4%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "106.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "121.9%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.20204,
+            1.7172,
+            0.954,
+            1.06,
+            1.219,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "127.0%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "181.4%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "100.8%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "112.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "128.8%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.27008,
+            1.8144,
+            1.008,
+            1.12,
+            1.288,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "136.1%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "194.4%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "108.0%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "120.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "138.0%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.3608,
+            1.944,
+            1.08,
+            1.2,
+            1.38,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "145.2%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "207.4%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "115.2%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "128.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "147.2%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.45152,
+            2.0736,
+            1.152,
+            1.28,
+            1.472,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "154.2%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "220.3%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "122.4%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "136.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "156.4%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.54224,
+            2.2032,
+            1.224,
+            1.36,
+            1.564,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "163.3%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "233.3%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "129.6%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "144.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "165.6%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.63296,
+            2.3328,
+            1.296,
+            1.44,
+            1.656,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "172.4%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "246.2%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "136.8%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "152.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "174.8%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.72368,
+            2.4624,
+            1.368,
+            1.52,
+            1.748,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "181.4%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "259.2%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "144.0%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "160.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "184.0%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.8144,
+            2.592,
+            1.44,
+            1.6,
+            1.84,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "192.8%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "275.4%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "153.0%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "170.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "195.5%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.9278,
+            2.754,
+            1.53,
+            1.7,
+            1.955,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "204.1%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "291.6%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "162.0%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "180.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "207.0%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.0412,
+            2.916,
+            1.62,
+            1.8,
+            2.07,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "短按技能伤害",
+              "value": "215.5%",
+              "template": "短按技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "307.8%",
+              "template": "长按技能伤害|{param2:F1P}"
+            },
+            {
+              "label": "稳态炉心伤害",
+              "value": "171.0%",
+              "template": "稳态炉心伤害|{param3:F1P}"
+            },
+            {
+              "label": "稳态炉心消耗递变信标伤害",
+              "value": "190.0%元素精通",
+              "template": "稳态炉心消耗递变信标伤害|{param4:F1P}元素精通"
+            },
+            {
+              "label": "稳态炉心引爆伤害",
+              "value": "218.5%元素精通/每枚递变信标",
+              "template": "稳态炉心引爆伤害|{param5:F1P}元素精通/每枚递变信标"
+            },
+            {
+              "label": "侦测炉心持续时间",
+              "value": "25.0秒",
+              "template": "侦测炉心持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.1546,
+            3.078,
+            1.71,
+            1.9,
+            2.185,
+            25,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11364,
+      "kind": "burst",
+      "name": "解析·递变之理",
+      "description": "让元素像灵感一样爆发吧！造成雷元素范围伤害，并创造3枚递变信标。",
+      "descriptionRaw": "让元素像灵感一样爆发吧！造成<color=#FFACFFFF>雷元素范围伤害</color>，并创造3枚<color=#FFD780FF>{LINK#N11360001}递变信标{/LINK}</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Mitya_01",
+        "path": "icons/skills/Skill_E_Mitya_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Mitya_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "333.6%攻击力+667.2%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.336,
+            6.672,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104365,
+              "name": "「慈爱」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104365"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "358.6%攻击力+717.2%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.5862,
+            7.1724,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "383.6%攻击力+767.3%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.8364,
+            7.6728,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "417.0%攻击力+834.0%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            4.17,
+            8.34,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "442.0%攻击力+884.0%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            4.4202,
+            8.8404,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "467.0%攻击力+934.1%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            4.6704,
+            9.3408,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "500.4%攻击力+1000.8%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            5.004,
+            10.008,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "533.8%攻击力+1067.5%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            5.3376,
+            10.6752,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "567.1%攻击力+1134.2%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            5.6712,
+            11.3424,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113081,
+              "name": "贤医的假面",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113081"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "600.5%攻击力+1201.0%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            6.0048,
+            12.0096,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "633.8%攻击力+1267.7%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            6.3384,
+            12.6768,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "667.2%攻击力+1334.4%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            6.672,
+            13.344,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "708.9%攻击力+1417.8%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            7.089,
+            14.178,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "750.6%攻击力+1501.2%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            7.506,
+            15.012,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "792.3%攻击力+1584.6%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "生成递变信标",
+              "value": "3.0个",
+              "template": "生成递变信标|{param3:F1}个"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            7.923,
+            15.846,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 13621,
+      "name": "基准承压测验",
+      "description": "元素战技律定·变量侦测创造的侦测炉心获得强化。若创造的侦测炉心为：\n·稳态：每携带一枚递变信标，都会使队伍中附近的所有角色的元素精通提升30点；\n·过载：队伍中附近的所有角色触发星超导反应后，获得递变信标的数量提升：改为在6秒内，每1.5秒获得一枚递变信标。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>律定·变量侦测</color>创造的<color=#FFD780FF>{LINK#N11360002}侦测炉心{/LINK}</color>获得强化。若创造的<color=#FFD780FF>侦测炉心</color>为：\\n·稳态：每携带一枚<color=#FFD780FF>{LINK#N11360001}递变信标{/LINK}</color>，都会使队伍中附近的所有角色的元素精通提升30点；\\n·过载：队伍中附近的所有角色触发星超导反应后，获得<color=#FFD780FF>递变信标</color>的数量提升：改为在6秒内，每1.5秒获得一枚<color=#FFD780FF>递变信标</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mitya_05",
+        "path": "icons/talents/UI_Talent_S_Mitya_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mitya_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 13622,
+      "name": "超限易爆试剂",
+      "description": "递变信标的持续时间提升至10秒。此外，创造递变信标后的15秒内，米提亚的暴击率提升5%，该效果至多叠加4层。",
+      "descriptionRaw": "<color=#FFD780FF>{LINK#N11360001}递变信标{/LINK}</color>的持续时间提升至10秒。此外，创造<color=#FFD780FF>递变信标</color>后的15秒内，米提亚的暴击率提升5%，该效果至多叠加4层。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mitya_06",
+        "path": "icons/talents/UI_Talent_S_Mitya_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mitya_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 13623,
+      "name": "星耀祝礼·极密协议",
+      "description": "队伍中的角色触发超导反应时，将转为触发星超导反应。触发星超导反应时，将不会创造星辉棱晶，而是改为在触发星超导反应后的3秒内，每1.5秒在附近创造一枚可以被米提亚携带的递变信标，并将其附近更大的区域变换为极星辉域，再次触发星超导反应时，将刷新上述效果的持续时间。\n此外，基于米提亚的元素精通，提升队伍中附近的所有角色造成的星超导反应的基础伤害：每点元素精通都将提升0.028%星超导反应的基础伤害，至多通过这种方式提升14%基础伤害。处于极星辉域中时，米提亚还会进入辉映·星超导状态。",
+      "descriptionRaw": "队伍中的角色触发超导反应时，将转为触发星超导反应。触发星超导反应时，将不会创造<color=#FFD780FF>星辉棱晶</color>，而是改为在触发星超导反应后的3秒内，每1.5秒在附近创造一枚可以被米提亚携带的<color=#FFD780FF>{LINK#N11360001}递变信标{/LINK}</color>，并将其附近更大的区域变换为<color=#FFD780FF>极星辉域</color>，再次触发星超导反应时，将刷新上述效果的持续时间。\\n此外，基于米提亚的元素精通，提升队伍中附近的所有角色造成的星超导反应的基础伤害：每点元素精通都将提升0.028%星超导反应的基础伤害，至多通过这种方式提升14%基础伤害。处于<color=#FFD780FF>极星辉域</color>中时，米提亚还会进入<color=#FFD780FF>辉映·星超导</color>状态。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mitya_07",
+        "path": "icons/talents/UI_Talent_S_Mitya_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mitya_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 13625,
+      "name": "能源活性催化",
+      "description": "周围存在可破坏的岩块时，侦测炉心·稳态可以快速清理岩块。\n此外，米提亚在队伍中时，创造臻冰造物·简易暖源时，无需消耗克什尼克能量。",
+      "descriptionRaw": "周围存在可破坏的岩块时，<color=#FFD780FF>{LINK#N11360002}侦测炉心·稳态{/LINK}</color>可以快速清理岩块。\\n此外，米提亚在队伍中时，创造<color=#FFD780FF>臻冰造物·简易暖源</color>时，无需消耗克什尼克能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mitya_08",
+        "path": "icons/talents/UI_Talent_S_Mitya_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mitya_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1361,
+      "name": "缺位寻踪的观察者",
+      "description": "递变信标的可携带上限提升至5枚。施放元素战技律定·变量侦测时，还会额外创造一枚递变信标。\n侦测炉心存在期间，队伍中自己的当前场上角色的暴击伤害提升40%。\n此外，创造递变信标时，还会为米提亚自己恢复10点元素能量，该效果每8秒至多触发一次。",
+      "descriptionRaw": "<color=#FFD780FF>{LINK#N11360001}递变信标{/LINK}</color>的可携带上限提升至5枚。施放元素战技<color=#FFD780FF>律定·变量侦测</color>时，还会额外创造一枚<color=#FFD780FF>递变信标</color>。\\n<color=#FFD780FF>{LINK#N11360002}侦测炉心{/LINK}</color>存在期间，队伍中自己的当前场上角色的暴击伤害提升40%。\\n此外，创造<color=#FFD780FF>递变信标</color>时，还会为米提亚自己恢复10点元素能量，该效果每8秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mitya_01",
+        "path": "icons/constellations/UI_Talent_S_Mitya_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mitya_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1362,
+      "name": "惰性之外的沉寂物",
+      "description": "侦测炉心存在期间，处于极星辉域内的所有敌人冰元素抗性与雷元素抗性降低20%。\n此外，若创造的侦测炉心为：\n·稳态：队伍中附近的所有角色的元素精通提升123点；\n·过载：队伍中自己的当前场上角色的元素精通提升234点。",
+      "descriptionRaw": "<color=#FFD780FF>{LINK#N11360002}侦测炉心{/LINK}</color>存在期间，处于<color=#FFD780FF>极星辉域</color>内的所有敌人<color=#99FFFFFF>冰元素抗性</color>与<color=#FFACFFFF>雷元素抗性</color>降低20%。\\n此外，若创造的<color=#FFD780FF>侦测炉心</color>为：\\n·稳态：队伍中附近的所有角色的元素精通提升123点；\\n·过载：队伍中自己的当前场上角色的元素精通提升234点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mitya_02",
+        "path": "icons/constellations/UI_Talent_S_Mitya_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mitya_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1363,
+      "name": "拓扑不变的扭结弦",
+      "description": "元素战技律定·变量侦测的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技{LINK#S11362}<color=#FFD780FF>律定·变量侦测</color>{/LINK}的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Mitya_01",
+        "path": "icons/constellations/UI_Talent_U_Mitya_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Mitya_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1364,
+      "name": "衰变相生的同位素",
+      "description": "场上存在米提亚自己创造的侦测炉心时，每消耗5枚递变信标，侦测炉心都会对周围的敌人造成一次相当于米提亚元素精通300%的、视为星超导反应伤害的雷元素范围伤害。",
+      "descriptionRaw": "场上存在米提亚自己创造的<color=#FFD780FF>{LINK#N11360002}侦测炉心{/LINK}</color>时，每消耗5枚<color=#FFD780FF>{LINK#N11360001}递变信标{/LINK}</color>，<color=#FFD780FF>侦测炉心</color>都会对周围的敌人造成一次相当于米提亚元素精通300%的、视为星超导反应伤害的<color=#FFACFFFF>雷元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mitya_03",
+        "path": "icons/constellations/UI_Talent_S_Mitya_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mitya_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1365,
+      "name": "勘定万物的周期律",
+      "description": "普通攻击链式反应的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "普通攻击{LINK#S11361}<color=#FFD780FF>链式反应</color>{/LINK}的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Mitya_02",
+        "path": "icons/constellations/UI_Talent_U_Mitya_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Mitya_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1366,
+      "name": "元素阶跃的理之门",
+      "description": "侦测炉心获得强化。若创造的侦测炉心为：\n·稳态：侦测炉心造成原本115%的伤害；\n·过载：消耗递变信标时，有34%的概率创造一枚新的递变信标。\n此外，队伍中附近的所有角色造成的星超导反应伤害擢升20%。",
+      "descriptionRaw": "<color=#FFD780FF>{LINK#N11360002}侦测炉心{/LINK}</color>获得强化。若创造的<color=#FFD780FF>侦测炉心</color>为：\\n·稳态：<color=#FFD780FF>侦测炉心</color>造成原本115%的伤害；\\n·过载：消耗<color=#FFD780FF>{LINK#N11360001}递变信标{/LINK}</color>时，有34%的概率创造一枚新的<color=#FFD780FF>递变信标</color>。\\n此外，队伍中附近的所有角色造成的星超导反应伤害<color=#FFD780FF>{LINK#N11190007}擢升{/LINK}</color>20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mitya_04",
+        "path": "icons/constellations/UI_Talent_S_Mitya_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mitya_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11360002": {
+      "id": 11360002,
+      "name": "侦测炉心",
+      "description": "施放元素战技后创造的能源装置。点按可以创造稳态的炉心，长按可以创造过载的炉心。\n\n侦测炉心·稳态\n·将持续跟随周围的敌人，并间歇性造成雷元素范围伤害；\n·当米提亚递变信标达到可携带上限时，新生成的递变信标将会被该装置消耗，并造成视为星超导反应伤害的雷元素范围伤害；\n·持续时间结束时，或重新创造侦测炉心时，将消耗所有携带的递变信标，并依据消耗的数量，造成视为星超导反应伤害的雷元素范围伤害。\n\n侦测炉心·过载\n·该装置存在且米提亚拥有至少一枚递变信标时，米提亚可以进行不消耗体力的特殊重击递变聚爆。",
+      "descriptionRaw": "施放元素战技后创造的能源装置。点按可以创造<color=#FFD780FF>稳态</color>的炉心，长按可以创造<color=#FFD780FF>过载</color>的炉心。\\n\\n<color=#FFD780FF>侦测炉心·稳态</color>\\n·将持续跟随周围的敌人，并间歇性造成<color=#FFACFFFF>雷元素范围伤害</color>；\\n·当米提亚<color=#FFD780FF>递变信标</color>达到可携带上限时，新生成的<color=#FFD780FF>递变信标</color>将会被该装置消耗，并造成视为星超导反应伤害的<color=#FFACFFFF>雷元素范围伤害</color>；\\n·持续时间结束时，或重新创造<color=#FFD780FF>侦测炉心</color>时，将消耗所有携带的<color=#FFD780FF>递变信标</color>，并依据消耗的数量，造成视为星超导反应伤害的<color=#FFACFFFF>雷元素范围伤害</color>。\\n\\n<color=#FFD780FF>侦测炉心·过载</color>\\n·该装置存在且米提亚拥有至少一枚<color=#FFD780FF>递变信标</color>时，米提亚可以进行不消耗体力的特殊重击<color=#FFD780FF>递变聚爆</color>。"
+    },
+    "N11360001": {
+      "id": 11360001,
+      "name": "递变信标",
+      "description": "米提亚在队伍中时，触发星超导反应时，将不会创造星辉棱晶，而是会转而创造持续6秒的递变信标。米提亚可以消耗递变信标，触发各种各样的效果。\n递变信标会跟随当前场上角色，并在创造递变信标时将其附近更大的区域变换为极星辉域。米提亚可以携带多枚递变信标，初始最多携带4枚。创造递变信标时，将会重置所有递变信标的持续时间。",
+      "descriptionRaw": "米提亚在队伍中时，触发星超导反应时，将不会创造<color=#FFD780FF>星辉棱晶</color>，而是会转而创造持续6秒的<color=#FFD780FF>递变信标</color>。米提亚可以消耗<color=#FFD780FF>递变信标</color>，触发各种各样的效果。\\n<color=#FFD780FF>递变信标</color>会跟随当前场上角色，并在创造<color=#FFD780FF>递变信标</color>时将其附近更大的区域变换为<color=#FFD780FF>极星辉域</color>。米提亚可以携带多枚<color=#FFD780FF>递变信标</color>，初始最多携带4枚。创造<color=#FFD780FF>递变信标</color>时，将会重置所有<color=#FFD780FF>递变信标</color>的持续时间。"
+    },
+    "N11190007": {
+      "id": 11190007,
+      "name": "擢升",
+      "description": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。",
+      "descriptionRaw": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。"
+    }
+  }
+}

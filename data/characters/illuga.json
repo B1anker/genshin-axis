@@ -1,0 +1,4538 @@
+{
+  "id": "illuga",
+  "yattaId": "10000127",
+  "catalogId": "illuga",
+  "inCatalog": true,
+  "name": "叶洛亚",
+  "originalName": "叶洛亚",
+  "route": "Illuga",
+  "title": "魇夜燃芯",
+  "detail": "调查分队「魇夜之莺」成员，执灯人最年轻的分队长。",
+  "rarity": 4,
+  "element": "geo",
+  "elementName": "岩",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "NODKRAI",
+  "regionName": "挪德卡莱",
+  "native": "执灯人",
+  "constellationName": "金莺座",
+  "bodyType": "BOY",
+  "birthday": [
+    12,
+    23
+  ],
+  "release": 1770134400,
+  "cv": {
+    "EN": "乔纳森·河",
+    "CHS": "昱头",
+    "JP": "梅田修一朗",
+    "KR": "黄栋炫"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Illuga",
+    "path": "icons/characters/UI_AvatarIcon_Illuga.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Illuga.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ELEMENT_MASTERY",
+    "name": "元素精通"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1002.9701,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 16.0272,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 68.2122,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 749.27,
+            "displayValue": 749.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 50.958,
+            "displayValue": 50.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 11.97342,
+            "displayValue": 11.97,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101269,
+            "name": "松珀香",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101269"
+          },
+          {
+            "id": 104171,
+            "name": "坚牢黄玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104171"
+          },
+          {
+            "id": 112122,
+            "name": "毁损机轴",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112122"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1281.6461,
+            "displayValue": 1281.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 87.165,
+            "displayValue": 87.17,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 20.48085,
+            "displayValue": 20.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 24,
+            "displayValue": 24,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101269,
+            "name": "松珀香",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101269"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112122,
+            "name": "毁损机轴",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112122"
+          },
+          {
+            "id": 113080,
+            "name": "循环式军用月矩核心",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113080"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1991.4808,
+            "displayValue": 1991.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 135.441,
+            "displayValue": 135.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 31.82409,
+            "displayValue": 31.82,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 48,
+            "displayValue": 48,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101269,
+            "name": "松珀香",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101269"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112123,
+            "name": "加固机轴",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112123"
+          },
+          {
+            "id": 113080,
+            "name": "循环式军用月矩核心",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113080"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2523.857,
+            "displayValue": 2523.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 171.648,
+            "displayValue": 171.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.33152,
+            "displayValue": 40.33,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 48,
+            "displayValue": 48,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101269,
+            "name": "松珀香",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101269"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112123,
+            "name": "加固机轴",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112123"
+          },
+          {
+            "id": 113080,
+            "name": "循环式军用月矩核心",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113080"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3056.233,
+            "displayValue": 3056.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 207.855,
+            "displayValue": 207.85,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 48.83895,
+            "displayValue": 48.84,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 72,
+            "displayValue": 72,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101269,
+            "name": "松珀香",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101269"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112124,
+            "name": "精制机轴",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112124"
+          },
+          {
+            "id": 113080,
+            "name": "循环式军用月矩核心",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113080"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3588.6091,
+            "displayValue": 3588.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 244.062,
+            "displayValue": 244.06,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 57.34638,
+            "displayValue": 57.35,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 96,
+            "displayValue": 96,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101269,
+            "name": "松珀香",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101269"
+          },
+          {
+            "id": 104174,
+            "name": "坚牢黄玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104174"
+          },
+          {
+            "id": 112124,
+            "name": "精制机轴",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112124"
+          },
+          {
+            "id": 113080,
+            "name": "循环式军用月矩核心",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113080"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1002.97,
+      "atk": 16.03,
+      "def": 68.21
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2576.63,
+      "atk": 41.17,
+      "def": 175.24
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3325.9,
+      "atk": 53.15,
+      "def": 226.2
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4981.8,
+      "atk": 79.61,
+      "def": 338.81
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5514.18,
+      "atk": 88.12,
+      "def": 375.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 24.0,
+        "displayValue": 24.0,
+        "isPercent": false
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6342.63,
+      "atk": 101.35,
+      "def": 431.36,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 24.0,
+        "displayValue": 24.0,
+        "isPercent": false
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7052.47,
+      "atk": 112.7,
+      "def": 479.64,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7880.92,
+      "atk": 125.94,
+      "def": 535.98,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8413.3,
+      "atk": 134.44,
+      "def": 572.19,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9240.75,
+      "atk": 147.67,
+      "def": 628.47,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 9773.12,
+      "atk": 156.17,
+      "def": 664.67,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 72.0,
+        "displayValue": 72.0,
+        "isPercent": false
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10601.58,
+      "atk": 169.41,
+      "def": 721.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 72.0,
+        "displayValue": 72.0,
+        "isPercent": false
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11133.95,
+      "atk": 177.92,
+      "def": 757.22,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 11962.41,
+      "atk": 191.16,
+      "def": 813.57,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12375.63,
+      "atk": 215.53,
+      "def": 841.67,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 12789.86,
+      "atk": 239.93,
+      "def": 869.84,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11271,
+      "kind": "normal",
+      "name": "守誓枪术",
+      "description": "普通攻击\n进行至多四段的连续枪击。\n\n重击\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续枪击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "31.4%+31.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "76.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "111.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.473662,
+            0.485255,
+            0.31433,
+            0.31433,
+            0.762786,
+            1.11026,
+            25,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104359,
+              "name": "「乐园」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104359"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "34.0%+34.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "82.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "120.1%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.512216,
+            0.524753,
+            0.339915,
+            0.339915,
+            0.824873,
+            1.20063,
+            25,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "36.5%+36.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "88.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "129.1%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.55077,
+            0.56425,
+            0.3655,
+            0.3655,
+            0.88696,
+            1.291,
+            25,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "62.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "40.2%+40.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "97.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "142.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.605847,
+            0.620675,
+            0.40205,
+            0.40205,
+            0.975656,
+            1.4201,
+            25,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "42.8%+42.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "103.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "151.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.644401,
+            0.660172,
+            0.427635,
+            0.427635,
+            1.037743,
+            1.51047,
+            25,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "45.7%+45.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "110.9%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "161.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.688462,
+            0.705313,
+            0.456875,
+            0.456875,
+            1.1087,
+            1.61375,
+            25,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "76.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "49.7%+49.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "120.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "175.6%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.749047,
+            0.76738,
+            0.49708,
+            0.49708,
+            1.206266,
+            1.75576,
+            25,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "81.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.7%+53.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "130.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "189.8%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.809632,
+            0.829448,
+            0.537285,
+            0.537285,
+            1.303831,
+            1.89777,
+            25,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "87.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "57.7%+57.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "140.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "204.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.870217,
+            0.891515,
+            0.57749,
+            0.57749,
+            1.401397,
+            2.03978,
+            25,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "93.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "95.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "62.1%+62.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "150.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "219.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.936309,
+            0.959225,
+            0.62135,
+            0.62135,
+            1.507832,
+            2.1947,
+            25,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "100.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "102.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "66.5%+66.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "161.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "235.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.002401,
+            1.026935,
+            0.66521,
+            0.66521,
+            1.614267,
+            2.34962,
+            25,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "106.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "109.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "70.9%+70.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "172.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "250.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.068494,
+            1.094645,
+            0.70907,
+            0.70907,
+            1.720702,
+            2.50454,
+            25,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "113.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "116.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "75.3%+75.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "182.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "265.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.134586,
+            1.162355,
+            0.75293,
+            0.75293,
+            1.827138,
+            2.65946,
+            25,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "120.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "123.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "79.7%+79.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "193.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "281.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.200679,
+            1.230065,
+            0.79679,
+            0.79679,
+            1.933573,
+            2.81438,
+            25,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "126.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "129.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "84.1%+84.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "204.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "296.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.266771,
+            1.297775,
+            0.84065,
+            0.84065,
+            2.040008,
+            2.9693,
+            25,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11272,
+      "kind": "skill",
+      "name": "衔莺破晓",
+      "description": "唤出并肩作战的信鸟「阿咚」，依据点按、长按，以不同的方式产生效果。\n\n点按\n阿咚冲向前方的敌人，对触及的敌人造成岩元素伤害。\n\n长按\n进行瞄准，并使阿咚冲向被瞄准的敌人，对触及的敌人造成岩元素伤害。",
+      "descriptionRaw": "唤出并肩作战的信鸟「阿咚」，依据点按、长按，以不同的方式产生效果。\\n\\n<color=#FFD780FF>点按</color>\\n阿咚冲向前方的敌人，对触及的敌人造成<color=#FFE699FF>岩元素伤害</color>。\\n\\n<color=#FFD780FF>长按</color>\\n进行瞄准，并使阿咚冲向被瞄准的敌人，对触及的敌人造成<color=#FFE699FF>岩元素伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Illuga_01",
+        "path": "icons/skills/Skill_S_Illuga_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Illuga_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "483%元素精通+241%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "603%元素精通+302%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            4.8256,
+            2.4128,
+            6.032,
+            3.016,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104359,
+              "name": "「乐园」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104359"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "519%元素精通+259%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "648%元素精通+324%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            5.18752,
+            2.59376,
+            6.4844,
+            3.2422,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "555%元素精通+277%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "694%元素精通+347%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            5.54944,
+            2.77472,
+            6.9368,
+            3.4684,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "603%元素精通+302%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "754%元素精通+377%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            6.032,
+            3.016,
+            7.54,
+            3.77,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "639%元素精通+320%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "799%元素精通+400%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            6.39392,
+            3.19696,
+            7.9924,
+            3.9962,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "676%元素精通+338%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "844%元素精通+422%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            6.75584,
+            3.37792,
+            8.4448,
+            4.2224,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "724%元素精通+362%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "905%元素精通+452%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            7.2384,
+            3.6192,
+            9.048,
+            4.524,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "772%元素精通+386%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "965%元素精通+483%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            7.72096,
+            3.86048,
+            9.6512,
+            4.8256,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "820%元素精通+410%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "1025%元素精通+513%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            8.20352,
+            4.10176,
+            10.2544,
+            5.1272,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "869%元素精通+434%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "1086%元素精通+543%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            8.68608,
+            4.34304,
+            10.8576,
+            5.4288,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "917%元素精通+458%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "1146%元素精通+573%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            9.16864,
+            4.58432,
+            11.4608,
+            5.7304,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "965%元素精通+483%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "1206%元素精通+603%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            9.6512,
+            4.8256,
+            12.064,
+            6.032,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "1025%元素精通+513%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "1282%元素精通+641%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            10.2544,
+            5.1272,
+            12.818,
+            6.409,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "1086%元素精通+543%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "1357%元素精通+679%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            10.8576,
+            5.4288,
+            13.572,
+            6.786,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "1146%元素精通+573%防御力",
+              "template": "点按伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "长按伤害",
+              "value": "1433%元素精通+716%防御力",
+              "template": "长按伤害|{param3:P}元素精通+{param4:P}防御力"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            11.4608,
+            5.7304,
+            14.326,
+            7.163,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11275,
+      "kind": "burst",
+      "name": "鉴照无影",
+      "description": "点亮灯火，造成岩元素范围伤害，并获得「魇夜的莺歌」效果，持续20秒：持续期间，叶洛亚获得21层「夜莺之歌」，队伍中附近的当前场上角色的普通攻击、重击、下落攻击、元素战技或元素爆发对敌人造成岩元素伤害时，将消耗1层「夜莺之歌」，提升造成的伤害，提升值基于叶洛亚的元素精通；若该伤害为月结晶反应造成的伤害，还会进一步提升造成的伤害。\n通过上述方式造成的岩元素伤害同时命中多名敌人时，会依据命中敌人的数量消耗「夜莺之歌」的层数。\n\n此外，叶洛亚在场上存在队伍中附近的角色创造的岩元素创造物的情况下施放元素爆发时，或在「魇夜的莺歌」持续期间，队伍中附近的角色创造了岩元素创造物时，场上的每个岩元素创造物都会使叶洛亚额外获得5层「夜莺之歌」。每次施放元素爆发后的20秒内，叶洛亚至多通过这种方式额外获得15层「夜莺之歌」。\n\n「夜莺之歌」的层数耗尽时，或持续时间结束时，「魇夜的莺歌」效果将会解除。",
+      "descriptionRaw": "点亮灯火，造成<color=#FFE699FF>岩元素范围伤害</color>，并获得「魇夜的莺歌」效果，持续20秒：持续期间，叶洛亚获得21层{LINK#N11270001}<color=#FFD780FF>「夜莺之歌」</color>{/LINK}，队伍中附近的当前场上角色的普通攻击、重击、下落攻击、元素战技或元素爆发对敌人造成<color=#FFE699FF>岩元素伤害</color>时，将消耗1层「夜莺之歌」，提升造成的伤害，提升值基于叶洛亚的元素精通；若该伤害为月结晶反应造成的伤害，还会进一步提升造成的伤害。\\n通过上述方式造成的<color=#FFE699FF>岩元素伤害</color>同时命中多名敌人时，会依据命中敌人的数量消耗「夜莺之歌」的层数。\\n\\n此外，叶洛亚在场上存在队伍中附近的角色创造的<color=#FFE699FF>岩元素创造物</color>的情况下施放元素爆发时，或在「魇夜的莺歌」持续期间，队伍中附近的角色创造了<color=#FFE699FF>岩元素创造物</color>时，场上的每个<color=#FFE699FF>岩元素创造物</color>都会使叶洛亚额外获得5层「夜莺之歌」。每次施放元素爆发后的20秒内，叶洛亚至多通过这种方式额外获得15层「夜莺之歌」。\\n\\n「夜莺之歌」的层数耗尽时，或持续时间结束时，「魇夜的莺歌」效果将会解除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Illuga_01",
+        "path": "icons/skills/Skill_E_Illuga_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Illuga_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "827%元素精通+414%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "33.6%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "225.9%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            8.272,
+            4.136,
+            0.336,
+            2.2592,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104359,
+              "name": "「乐园」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104359"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "889%元素精通+445%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "36.1%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "242.9%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            8.8924,
+            4.4462,
+            0.3612,
+            2.42864,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "951%元素精通+476%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "38.6%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "259.8%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            9.5128,
+            4.7564,
+            0.3864,
+            2.59808,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1034%元素精通+517%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "42.0%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "282.4%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            10.34,
+            5.17,
+            0.42,
+            2.824,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1096%元素精通+548%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "44.5%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "299.3%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            10.9604,
+            5.4802,
+            0.4452,
+            2.99344,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1158%元素精通+579%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "47.0%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "316.3%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            11.5808,
+            5.7904,
+            0.4704,
+            3.16288,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1241%元素精通+620%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "50.4%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "338.9%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            12.408,
+            6.204,
+            0.504,
+            3.3888,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1324%元素精通+662%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "53.8%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "361.5%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            13.2352,
+            6.6176,
+            0.5376,
+            3.61472,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1406%元素精通+703%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "57.1%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "384.1%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            14.0624,
+            7.0312,
+            0.5712,
+            3.84064,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1489%元素精通+744%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "60.5%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "406.7%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            14.8896,
+            7.4448,
+            0.6048,
+            4.06656,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1572%元素精通+786%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "63.8%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "429.2%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            15.7168,
+            7.8584,
+            0.6384,
+            4.29248,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1654%元素精通+827%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "67.2%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "451.8%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            16.544,
+            8.272,
+            0.672,
+            4.5184,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1758%元素精通+879%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "71.4%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "480.1%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            17.578,
+            8.789,
+            0.714,
+            4.8008,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1861%元素精通+931%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "75.6%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "508.3%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            18.612,
+            9.306,
+            0.756,
+            5.0832,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1965%元素精通+982%防御力",
+              "template": "技能伤害|{param1:P}元素精通+{param2:P}防御力"
+            },
+            {
+              "label": "岩元素伤害增加",
+              "value": "79.8%元素精通",
+              "template": "岩元素伤害增加|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月结晶反应伤害增加",
+              "value": "536.6%元素精通",
+              "template": "月结晶反应伤害增加|{param4:F1P}元素精通"
+            },
+            {
+              "label": "施放元素爆发时获得夜莺之歌",
+              "value": "21层",
+              "template": "施放元素爆发时获得夜莺之歌|{param5:I}层"
+            },
+            {
+              "label": "创生岩造物获得夜莺之歌",
+              "value": "每个岩造物/5层",
+              "template": "创生岩造物获得夜莺之歌|每个岩造物/{param6:I}层"
+            },
+            {
+              "label": "持续时间",
+              "value": "20.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            19.646,
+            9.823,
+            0.798,
+            5.3656,
+            21,
+            5,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 12721,
+      "name": "铸灯者的盟约",
+      "description": "施放元素战技衔莺破晓或元素爆发鉴照无影后，队伍中附近的其他角色将获得持续20秒的「执灯之誓」效果：对敌人造成的岩元素伤害，暴击率提升5%，暴击伤害提升10%。\n\n月兆·满辉 \n处于「执灯之誓」效果影响下的角色，元素精通提升50点。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>{LINK#S11272}衔莺破晓{/LINK}</color>或元素爆发<color=#FFD780FF>{LINK#S11275}鉴照无影{/LINK}</color>后，队伍中附近的其他角色将获得持续20秒的「执灯之誓」效果：对敌人造成的<color=#FFE699FF>岩元素伤害</color>，暴击率提升5%，暴击伤害提升10%。\\n\\n<color=#FFD780FF>月兆·满辉</color> \\n处于「执灯之誓」效果影响下的角色，元素精通提升50点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Illuga_05",
+        "path": "icons/talents/UI_Talent_S_Illuga_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Illuga_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 12722,
+      "name": "狩魔者的黄昏",
+      "description": "「夜莺之歌」的效果获得强化：当队伍中存在1/2/3名水元素或岩元素角色时，「夜莺之歌」会进一步提升造成的伤害，提升值相当于叶洛亚元素精通的7%/14%/24%；若上述伤害为月结晶反应造成的伤害，提升值则相当于叶洛亚元素精通的48%/96%/160%。",
+      "descriptionRaw": "{LINK#N11270001}<color=#FFD780FF>「夜莺之歌」</color>{/LINK}的效果获得强化：当队伍中存在1/2/3名<color=#80C0FFFF>水元素</color>或<color=#FFE699FF>岩元素</color>角色时，「夜莺之歌」会进一步提升造成的伤害，提升值相当于叶洛亚元素精通的7%/14%/24%；若上述伤害为月结晶反应造成的伤害，提升值则相当于叶洛亚元素精通的48%/96%/160%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Illuga_06",
+        "path": "icons/talents/UI_Talent_S_Illuga_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Illuga_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 12723,
+      "name": "月兆祝赐·凌冬不凋",
+      "description": "叶洛亚在队伍中时，队伍的月兆将会上升一级。",
+      "descriptionRaw": "叶洛亚在队伍中时，队伍的<color=#FFD780FF>月兆</color>将会上升一级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Illuga_07",
+        "path": "icons/talents/UI_Talent_S_Illuga_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Illuga_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 12725,
+      "name": "巡夜者的疾行",
+      "description": "在夜间（18时至6时），队伍中自己的角色获得迅行效果：移动速度提高10%。\n该效果在秘境、征讨领域、深境螺旋中无效，迅行效果无法叠加。\n此外，叶洛亚似乎能听懂狂猎的低语…",
+      "descriptionRaw": "在夜间（18时至6时），队伍中自己的角色获得迅行效果：移动速度提高10%。\\n该效果在秘境、征讨领域、深境螺旋中无效，迅行效果无法叠加。\\n此外，叶洛亚似乎能听懂狂猎的低语…",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Illuga_08",
+        "path": "icons/talents/UI_Talent_S_Illuga_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Illuga_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1271,
+      "name": "告警之雉",
+      "description": "叶洛亚在场上触发岩元素相关反应后，将为叶洛亚恢复12点元素能量，该效果每15秒至多触发一次。",
+      "descriptionRaw": "叶洛亚在场上触发<color=#FFE699FF>岩元素相关反应</color>后，将为叶洛亚恢复12点元素能量，该效果每15秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Illuga_01",
+        "path": "icons/constellations/UI_Talent_S_Illuga_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Illuga_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1272,
+      "name": "噬枝之麋",
+      "description": "元素爆发鉴照无影中的「魇夜的莺歌」效果持续期间，每消耗7层「夜莺之歌」，叶洛亚都将唤出阿咚，对周围一名敌人造成一次岩元素伤害，伤害值基于叶洛亚元素精通的400%与防御力的200%，该伤害视为元素爆发伤害。",
+      "descriptionRaw": "元素爆发{LINK#S11275}<color=#FFD780FF>鉴照无影</color>{/LINK}中的「魇夜的莺歌」效果持续期间，每消耗7层{LINK#N11270001}<color=#FFD780FF>「夜莺之歌」</color>{/LINK}，叶洛亚都将唤出阿咚，对周围一名敌人造成一次<color=#FFE699FF>岩元素伤害</color>，伤害值基于叶洛亚元素精通的400%与防御力的200%，该伤害视为元素爆发伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Illuga_02",
+        "path": "icons/constellations/UI_Talent_S_Illuga_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Illuga_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1273,
+      "name": "山吼之罴",
+      "description": "元素爆发鉴照无影的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11275}鉴照无影{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Illuga_01",
+        "path": "icons/constellations/UI_Talent_U_Illuga_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Illuga_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1274,
+      "name": "逐日之狼",
+      "description": "元素爆发鉴照无影中的「魇夜的莺歌」效果持续期间，队伍中附近的当前场上角色防御力提升200点。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11275}鉴照无影{/LINK}</color>中的「魇夜的莺歌」效果持续期间，队伍中附近的当前场上角色防御力提升200点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Illuga_03",
+        "path": "icons/constellations/UI_Talent_S_Illuga_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Illuga_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1275,
+      "name": "啸风之马",
+      "description": "元素战技衔莺破晓的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11272}衔莺破晓{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Illuga_02",
+        "path": "icons/constellations/UI_Talent_U_Illuga_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Illuga_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1276,
+      "name": "魇夜之莺",
+      "description": "突破天赋铸灯者的盟约中「执灯之誓」的效果获得强化：对敌人造成的岩元素伤害，暴击率提升10%，暴击伤害提升30%。\n\n月兆·满辉 \n处于「执灯之誓」效果影响下的角色，元素精通提升80点。\n需要解锁突破天赋铸灯者的盟约。",
+      "descriptionRaw": "突破天赋<color=#FFD780FF>{LINK#P1272101}铸灯者的盟约{/LINK}</color>中「执灯之誓」的效果获得强化：对敌人造成的<color=#FFE699FF>岩元素伤害</color>，暴击率提升10%，暴击伤害提升30%。\\n\\n<color=#FFD780FF>月兆·满辉</color> \\n处于「执灯之誓」效果影响下的角色，元素精通提升80点。\\n需要解锁突破天赋<color=#FFD780FF>铸灯者的盟约</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Illuga_04",
+        "path": "icons/constellations/UI_Talent_S_Illuga_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Illuga_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11270001": {
+      "id": 11270001,
+      "name": "「夜莺之歌」",
+      "description": "叶洛亚施放元素爆发鉴照无影后获得的效果，可以提升当前场上角色造成的岩元素伤害。",
+      "descriptionRaw": "叶洛亚施放元素爆发<color=#FFD780FF>鉴照无影</color>后获得的效果，可以提升当前场上角色造成的<color=#FFE699FF>岩元素伤害</color>。"
+    }
+  }
+}

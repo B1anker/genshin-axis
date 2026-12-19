@@ -1,0 +1,4388 @@
+{
+  "id": "yaemiko",
+  "yattaId": "10000058",
+  "catalogId": "yaemiko",
+  "inCatalog": true,
+  "name": "八重神子",
+  "originalName": "八重神子",
+  "route": "Yae Miko",
+  "title": "浮世笑百姿",
+  "detail": "鸣神大社的宫司大人，兼任「八重堂」总编。艳丽动人的外表下藏着令人意想不到的聪慧与狡黠。",
+  "rarity": 5,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "INAZUMA",
+  "regionName": "稻妻",
+  "native": "鸣神大社",
+  "constellationName": "仙狐座",
+  "bodyType": "LADY",
+  "birthday": [
+    6,
+    27
+  ],
+  "release": 1644962400,
+  "cv": {
+    "EN": "拉塔纳",
+    "CHS": "杜冥鸦",
+    "JP": "佐仓绫音",
+    "KR": "文维贞"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Yae",
+    "path": "icons/characters/UI_AvatarIcon_Yae.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Yae.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 807.46204,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 26.4404,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 44.2742,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 692.3257,
+            "displayValue": 692.33,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 37.962,
+            "displayValue": 37.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 22.668596,
+            "displayValue": 22.67,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112044,
+            "name": "破旧的刀镡",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112044"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1184.2413,
+            "displayValue": 1184.24,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 64.935,
+            "displayValue": 64.94,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 38.77523,
+            "displayValue": 38.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112044,
+            "name": "破旧的刀镡",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112044"
+          },
+          {
+            "id": 113031,
+            "name": "龙嗣伪鳍",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113031"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1840.1288,
+            "displayValue": 1840.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 100.899,
+            "displayValue": 100.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 60.250744,
+            "displayValue": 60.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112045,
+            "name": "影打刀镡",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112045"
+          },
+          {
+            "id": 113031,
+            "name": "龙嗣伪鳍",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113031"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2332.0444,
+            "displayValue": 2332.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 127.872,
+            "displayValue": 127.87,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 76.357376,
+            "displayValue": 76.36,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112045,
+            "name": "影打刀镡",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112045"
+          },
+          {
+            "id": 113031,
+            "name": "龙嗣伪鳍",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113031"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2823.96,
+            "displayValue": 2823.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 154.845,
+            "displayValue": 154.84,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 92.46401,
+            "displayValue": 92.46,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112046,
+            "name": "名刀镡",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112046"
+          },
+          {
+            "id": 113031,
+            "name": "龙嗣伪鳍",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113031"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3315.8757,
+            "displayValue": 3315.88,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 181.818,
+            "displayValue": 181.82,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 108.57064,
+            "displayValue": 108.57,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101206,
+            "name": "海灵芝",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101206"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112046,
+            "name": "名刀镡",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112046"
+          },
+          {
+            "id": 113031,
+            "name": "龙嗣伪鳍",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113031"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 807.46,
+      "atk": 26.44,
+      "def": 44.27
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2094.56,
+      "atk": 68.59,
+      "def": 114.85
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2786.88,
+      "atk": 91.25,
+      "def": 152.81
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4170.06,
+      "atk": 136.55,
+      "def": 228.65
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4661.98,
+      "atk": 152.65,
+      "def": 255.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5363.66,
+      "atk": 175.63,
+      "def": 294.1,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6019.55,
+      "atk": 197.11,
+      "def": 330.06,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6728.5,
+      "atk": 220.32,
+      "def": 368.94,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7220.42,
+      "atk": 236.43,
+      "def": 395.91,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7935.83,
+      "atk": 259.85,
+      "def": 435.13,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8427.75,
+      "atk": 275.96,
+      "def": 462.11,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9151.23,
+      "atk": 299.65,
+      "def": 501.78,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9643.15,
+      "atk": 315.76,
+      "def": 528.75,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10372.29,
+      "atk": 339.63,
+      "def": 568.73,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 10740.49,
+      "atk": 377.84,
+      "def": 588.92,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11109.5,
+      "atk": 416.05,
+      "def": 609.15,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10581,
+      "kind": "normal",
+      "name": "狐灵食罪式",
+      "description": "普通攻击\n驱役狐灵，进行至多三段的攻击，造成雷元素伤害。\n\n重击\n消耗一定体力，短暂咏唱后，造成雷元素范围伤害。\n\n下落攻击\n凝聚雷霆的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成雷元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n驱役狐灵，进行至多三段的攻击，造成<color=#FFACFFFF>雷元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，短暂咏唱后，造成<color=#FFACFFFF>雷元素范围伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n凝聚雷霆的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#FFACFFFF>雷元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "39.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "38.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "56.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "142.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.396584,
+            0.385192,
+            0.568888,
+            1.428948,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104326,
+              "name": "「天光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104326"
+            },
+            {
+              "id": 112044,
+              "name": "破旧的刀镡",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112044"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "42.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "41.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "61.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "153.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.426328,
+            0.414081,
+            0.611555,
+            1.53612,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "45.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "44.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "65.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "164.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.456072,
+            0.442971,
+            0.654221,
+            1.643291,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "49.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "71.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "178.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.49573,
+            0.48149,
+            0.71111,
+            1.786185,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "75.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "189.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.525474,
+            0.510379,
+            0.753777,
+            1.893357,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "53.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "79.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "200.1%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.555218,
+            0.539269,
+            0.796443,
+            2.000528,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "59.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "57.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "85.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "214.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.594876,
+            0.577788,
+            0.853332,
+            2.143423,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "63.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "61.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "91.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "228.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.634534,
+            0.616307,
+            0.910221,
+            2.286317,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "96.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "242.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.674193,
+            0.654826,
+            0.96711,
+            2.429212,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "71.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "102.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "257.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.713851,
+            0.693346,
+            1.023998,
+            2.572107,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "75.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "108.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "271.5%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.75351,
+            0.731865,
+            1.080887,
+            2.715002,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "113.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "285.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.793168,
+            0.770384,
+            1.137776,
+            2.857897,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "84.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "81.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "120.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "303.7%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.842741,
+            0.818533,
+            1.208887,
+            3.036515,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "89.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "86.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "128.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "321.5%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.892314,
+            0.866682,
+            1.279998,
+            3.215134,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "94.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "91.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "135.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "339.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.941887,
+            0.914831,
+            1.351109,
+            3.393752,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10582,
+      "kind": "skill",
+      "name": "野干役咒·杀生樱",
+      "description": "对八重而言，驱役精怪就能解决的麻烦，自然是无须亲力亲为的。\n迅速移动，并留下一株「杀生樱」。\n\n杀生樱\n具有如下特性：\n·间歇性对周围的一名敌人降下落雷，造成雷元素伤害；\n·附近存在其他的杀生樱时，将提升其位阶，提高上述攻击造成的伤害。\n\n拥有3次可使用次数。\n最多同时存在3株杀生樱，杀生樱创造时的初始位阶为壹阶，阶级初始至多提升至叁阶。若创造的位置与已有的杀生樱距离过近，则会摧毁已有的杀生樱。\n\n「封在枝条里的狐灵都是堕为害人妖鬼的野干。野干天然要低我们天狐两等，使唤起来心安理得。不过我们狐狸分三六九等，你们人类可不要这样哦。至于你问狐狸和人谁比较高级，哼哼…」",
+      "descriptionRaw": "对八重而言，驱役精怪就能解决的麻烦，自然是无须亲力亲为的。\\n迅速移动，并留下一株「杀生樱」。\\n\\n<color=#FFD780FF>杀生樱</color>\\n具有如下特性：\\n·间歇性对周围的一名敌人降下落雷，造成<color=#FFACFFFF>雷元素伤害</color>；\\n·附近存在其他的杀生樱时，将提升其位阶，提高上述攻击造成的伤害。\\n\\n拥有3次可使用次数。\\n最多同时存在3株杀生樱，杀生樱创造时的初始位阶为壹阶，阶级初始至多提升至叁阶。若创造的位置与已有的杀生樱距离过近，则会摧毁已有的杀生樱。\\n\\n<i>「封在枝条里的狐灵都是堕为害人妖鬼的野干。野干天然要低我们天狐两等，使唤起来心安理得。不过我们狐狸分三六九等，你们人类可不要这样哦。至于你问狐狸和人谁比较高级，哼哼…」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Yae_01",
+        "path": "icons/skills/Skill_S_Yae_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Yae_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "60.7%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "75.8%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "94.8%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "118.5%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.60672,
+            0.7584,
+            0.948,
+            1.185,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104326,
+              "name": "「天光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104326"
+            },
+            {
+              "id": 112044,
+              "name": "破旧的刀镡",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112044"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "65.2%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "81.5%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "101.9%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "127.4%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.652224,
+            0.81528,
+            1.0191,
+            1.273875,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "69.8%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "87.2%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "109.0%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "136.3%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.697728,
+            0.87216,
+            1.0902,
+            1.36275,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "75.8%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "94.8%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "118.5%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "148.1%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.7584,
+            0.948,
+            1.185,
+            1.48125,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "80.4%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "100.5%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "125.6%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "157.0%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.803904,
+            1.00488,
+            1.2561,
+            1.570125,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "84.9%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "106.2%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "132.7%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "165.9%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.849408,
+            1.06176,
+            1.3272,
+            1.659,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "91.0%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "113.8%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "142.2%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "177.8%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.91008,
+            1.1376,
+            1.422,
+            1.7775,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "97.1%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "121.3%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "151.7%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "189.6%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.970752,
+            1.21344,
+            1.5168,
+            1.896,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "103.1%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "128.9%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "161.2%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "201.4%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.031424,
+            1.28928,
+            1.6116,
+            2.0145,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "109.2%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "136.5%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "170.6%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "213.3%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.092096,
+            1.36512,
+            1.7064,
+            2.133,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "115.3%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "144.1%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "180.1%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "225.2%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.152768,
+            1.44096,
+            1.8012,
+            2.2515,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "121.3%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "151.7%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "189.6%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "237.0%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.21344,
+            1.5168,
+            1.896,
+            2.37,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "128.9%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "161.2%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "201.4%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "251.8%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.28928,
+            1.6116,
+            2.0145,
+            2.518125,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "136.5%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "170.6%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "213.3%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "266.6%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.36512,
+            1.7064,
+            2.133,
+            2.66625,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "杀生樱伤害·壹阶",
+              "value": "144.1%",
+              "template": "杀生樱伤害·壹阶|{param1:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·贰阶",
+              "value": "180.1%",
+              "template": "杀生樱伤害·贰阶|{param2:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·叁阶",
+              "value": "225.2%",
+              "template": "杀生樱伤害·叁阶|{param3:F1P}"
+            },
+            {
+              "label": "杀生樱伤害·肆阶",
+              "value": "281.4%",
+              "template": "杀生樱伤害·肆阶|{param4:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "14.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "4.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.44096,
+            1.8012,
+            2.2515,
+            2.814375,
+            14,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10585,
+      "kind": "burst",
+      "name": "大密法·天狐显真",
+      "description": "稻妻民话中有「狐凭」一说。其中比较特殊的「天狐之凭」会以雷霆的形式降临在鸣神大社的敌人身上。降下雷电，造成雷元素范围伤害。\n施放时，八重神子会解放附近的杀生樱，摧毁它们的形姿，化作天狐霆雷降下，造成雷元素范围伤害。每通过这种方式摧毁一株杀生樱，就能降下一道天狐霆雷。\n\n八重仅在此时需要露出天狐之凭证，号令雷霆。而看过宫司大人露出尾巴的家伙，都已经灰都不剩了。因此，谨记于心——八重大人是没有尾巴的。",
+      "descriptionRaw": "稻妻民话中有「狐凭」一说。其中比较特殊的「天狐之凭」会以雷霆的形式降临在鸣神大社的敌人身上。降下雷电，造成<color=#FFACFFFF>雷元素范围伤害</color>。\\n施放时，八重神子会解放附近的杀生樱，摧毁它们的形姿，化作天狐霆雷降下，造成<color=#FFACFFFF>雷元素范围伤害</color>。每通过这种方式摧毁一株杀生樱，就能降下一道天狐霆雷。\\n\\n<i>八重仅在此时需要露出天狐之凭证，号令雷霆。而看过宫司大人露出尾巴的家伙，都已经灰都不剩了。因此，谨记于心——八重大人是没有尾巴的。</i>",
+      "descriptionBuff": "稻妻民话中有「狐凭」一说。其中比较特殊的「天狐之凭」会以雷霆的形式降临在鸣神大社的敌人身上。降下雷电，造成雷元素范围伤害。\n施放时，八重神子会凭依附近的杀生樱，化作天狐霆雷降下，造成雷元素范围伤害。附近每存在一株杀生樱，就能降下一道天狐霆雷。\n\n八重仅在此时需要露出天狐之凭证，号令雷霆。而看过宫司大人露出尾巴的家伙，都已经灰都不剩了。因此，谨记于心——八重大人是没有尾巴的。",
+      "icon": {
+        "name": "Skill_E_Yae_01",
+        "path": "icons/skills/Skill_E_Yae_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Yae_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "260%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "334%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.6,
+            3.33816,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104326,
+              "name": "「天光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104326"
+            },
+            {
+              "id": 112044,
+              "name": "破旧的刀镡",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112044"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "280%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "359%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.795,
+            3.588522,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "299%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "384%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.99,
+            3.838884,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "325%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "417%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.25,
+            4.1727,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "344%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "442%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.445,
+            4.423062,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "364%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "467%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.64,
+            4.673424,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "390%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "501%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.9,
+            5.00724,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "416%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "534%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.16,
+            5.341056,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "442%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "567%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.42,
+            5.674872,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113034,
+              "name": "万劫之真意",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113034"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "468%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "601%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.68,
+            6.008688,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "494%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "634%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.94,
+            6.342504,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "520%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "668%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.2,
+            6.67632,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "552%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "709%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.525,
+            7.09359,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "585%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "751%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.85,
+            7.51086,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "618%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "天狐霆雷伤害",
+              "value": "793%",
+              "template": "天狐霆雷伤害|{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "22.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "90",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.175,
+            7.92813,
+            22,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 5821,
+      "name": "神篱之御荫",
+      "description": "施放大密法·天狐显真时，每摧毁一株杀生樱，就会重置一次野干役咒·杀生樱的冷却时间。",
+      "descriptionRaw": "施放<color=#FFD780FF>大密法·天狐显真</color>时，每摧毁一株杀生樱，就会重置一次<color=#FFD780FF>野干役咒·杀生樱</color>的冷却时间。",
+      "descriptionBuff": "施放大密法·天狐显真时，每凭依一株杀生樱，就会重置一次野干役咒·杀生樱的冷却时间。\n附近同时存在至少3株杀生樱时，施放野干役咒·杀生樱时，八重神子还会额外引发一次雷击，造成相当于八重神子40%攻击力的雷元素伤害。\n辉映·星超导：上述额外雷击转为造成一次视为星超导反应伤害的雷元素伤害，伤害相当于八重神子50%攻击力。",
+      "icon": {
+        "name": "UI_Talent_S_Yae_05",
+        "path": "icons/talents/UI_Talent_S_Yae_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yae_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 5822,
+      "name": "启蜇之祝词",
+      "description": "八重神子的每点元素精通，能使杀生樱造成的伤害提升0.15%。",
+      "descriptionRaw": "八重神子的每点元素精通，能使<color=#FFD780FF>杀生樱</color>造成的伤害提升0.15%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yae_06",
+        "path": "icons/talents/UI_Talent_S_Yae_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yae_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 5823,
+      "name": "野狐说禅",
+      "description": "合成角色天赋素材时，有25%概率额外产生一份地区相同的其他随机天赋素材，等阶与合成所消耗的素材相同。",
+      "descriptionRaw": "合成角色天赋素材时，有25%概率额外产生一份地区相同的其他随机天赋素材，等阶与合成所消耗的素材相同。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yae_07",
+        "path": "icons/talents/UI_Talent_S_Yae_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yae_07.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 5851,
+      "name": "祓所之讬宣",
+      "description": "杀生樱的持续时间延长10秒。队伍中附近的角色触发超导或星超导反应后，下一次杀生樱的落雷将得到强化：提升造成的伤害，提升值相当于八重神子攻击力的80%，该效果每2.5秒至多触发一次。\n辉映·星超导：受到上述效果强化的落雷命中敌人后，还会额外造成一次相当于八重神子攻击力200%的雷元素伤害，该伤害被视为星超导反应伤害。\n此外，处于极星辉域中时，八重神子将会进入辉映·星超导状态。",
+      "descriptionRaw": "杀生樱的持续时间延长10秒。队伍中附近的角色触发超导或星超导反应后，下一次杀生樱的落雷将得到强化：提升造成的伤害，提升值相当于八重神子攻击力的80%，该效果每2.5秒至多触发一次。\\n<color=#FFD780FF>辉映·星超导</color>：受到上述效果强化的落雷命中敌人后，还会额外造成一次相当于八重神子攻击力200%的<color=#FFACFFFF>雷元素伤害</color>，该伤害被视为星超导反应伤害。\\n此外，处于{LINK#N11330003}<color=#FFD780FF>极星辉域</color>{/LINK}中时，八重神子将会进入<color=#FFD780FF>辉映·星超导</color>状态。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yae_08",
+        "path": "icons/talents/UI_Talent_S_Yae_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yae_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 581,
+      "name": "野狐供真篇",
+      "description": "大密法·天狐显真每引发一次天狐霆雷，都会为八重神子自己恢复8点元素能量。",
+      "descriptionRaw": "<color=#FFD780FF>大密法·天狐显真</color>每引发一次天狐霆雷，都会为八重神子自己恢复8点元素能量。",
+      "descriptionBuff": "大密法·天狐显真每引发一次天狐霆雷，都会为八重神子自己恢复8点元素能量；八重神子触发超导/星超导反应或造成星超导反应伤害后，队伍中附近角色获得50%雷元素伤害加成和星超导伤害加成，持续10秒，重复触发刷新持续时间。",
+      "icon": {
+        "name": "UI_Talent_S_Yae_01",
+        "path": "icons/constellations/UI_Talent_S_Yae_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yae_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 582,
+      "name": "望月吼哕声",
+      "description": "杀生樱创造时的初始位阶提升至贰阶，位阶上限提升至肆阶，攻击范围提升60%。",
+      "descriptionRaw": "<color=#FFD780FF>杀生樱</color>创造时的初始位阶提升至贰阶，位阶上限提升至肆阶，攻击范围提升60%。",
+      "descriptionBuff": "杀生樱创造时的初始位阶提升至贰阶，位阶上限提升至肆阶，攻击范围提升60%；此外，杀生樱在场时，还会根据杀生樱的位阶，使八重神子与队伍中自己的当前场上角色的元素精通提升60/90/120/200点。",
+      "icon": {
+        "name": "UI_Talent_S_Yae_02",
+        "path": "icons/constellations/UI_Talent_S_Yae_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yae_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 583,
+      "name": "七段妙变化",
+      "description": "野干役咒·杀生樱的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>野干役咒·杀生樱</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Yae_01",
+        "path": "icons/constellations/UI_Talent_U_Yae_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Yae_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 584,
+      "name": "绯樱引雷章",
+      "description": "杀生樱的落雷命中敌人后，队伍中附近的所有角色获得20%雷元素伤害加成，持续5秒。",
+      "descriptionRaw": "<color=#FFD780FF>杀生樱</color>的落雷命中敌人后，队伍中附近的所有角色获得20%<color=#FFACFFFF>雷元素伤害加成</color>，持续5秒。",
+      "descriptionBuff": "杀生樱的落雷命中敌人后，队伍中附近的所有角色获得20%雷元素伤害加成，持续5秒，并为八重神子回复8点元素能量，上述恢复元素能量的效果每5秒最多触发一次；此外，八重神子的元素爆发伤害提升100%。",
+      "icon": {
+        "name": "UI_Talent_S_Yae_03",
+        "path": "icons/constellations/UI_Talent_S_Yae_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yae_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 585,
+      "name": "暴恶嗤笑面",
+      "description": "大密法·天狐显真的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>大密法·天狐显真</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Yae_02",
+        "path": "icons/constellations/UI_Talent_U_Yae_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Yae_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 586,
+      "name": "大杀生咒禁",
+      "description": "杀生樱在攻击时无视敌人60%的防御力。",
+      "descriptionRaw": "<color=#FFD780FF>杀生樱</color>在攻击时无视敌人60%的防御力。",
+      "descriptionBuff": "杀生樱在攻击时无视敌人60%的防御力，八重神子造成的星超导反应伤害的暴击伤害提升200%。",
+      "icon": {
+        "name": "UI_Talent_S_Yae_04",
+        "path": "icons/constellations/UI_Talent_S_Yae_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yae_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11330003": {
+      "id": 11330003,
+      "name": "极星辉域",
+      "description": "触发星超导反应时，附近的区域会短暂变化为极星辉域；处于极星辉域中时，特定角色将会进入辉映·星超导状态，使其不同技能分别获得对应的强化效果。",
+      "descriptionRaw": "触发星超导反应时，附近的区域会短暂变化为<color=#FFD780FF>极星辉域</color>；处于极星辉域中时，特定角色将会进入<color=#FFD780FF>辉映·星超导</color>状态，使其不同技能分别获得对应的强化效果。"
+    }
+  }
+}

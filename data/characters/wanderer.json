@@ -1,0 +1,3993 @@
+{
+  "id": "wanderer",
+  "yattaId": "10000075",
+  "catalogId": "wanderer",
+  "inCatalog": true,
+  "name": "流浪者",
+  "originalName": "流浪者",
+  "route": "Wanderer",
+  "title": "久世浮倾",
+  "detail": "身份成谜的流浪人士。衣着打扮像是修验者，言行却并不是修验者应有的模样。",
+  "rarity": 5,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "SUMERU",
+  "regionName": "须弥",
+  "native": "无",
+  "constellationName": "浪客座",
+  "bodyType": "BOY",
+  "birthday": [
+    1,
+    3
+  ],
+  "release": 1670277600,
+  "cv": {
+    "EN": "帕特里克·佩德拉萨",
+    "CHS": "鹿喑",
+    "JP": "柿原彻也",
+    "KR": "闵丞釪"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Wanderer",
+    "path": "icons/characters/UI_AvatarIcon_Wanderer.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Wanderer.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 791.2556,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 25.5094,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 47.2657,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 678.4301,
+            "displayValue": 678.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 40.527,
+            "displayValue": 40.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 21.870405,
+            "displayValue": 21.87,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101213,
+            "name": "树王圣体菇",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101213"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112044,
+            "name": "破旧的刀镡",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112044"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1160.4725,
+            "displayValue": 1160.47,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 69.3225,
+            "displayValue": 69.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 37.409904,
+            "displayValue": 37.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101213,
+            "name": "树王圣体菇",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101213"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112044,
+            "name": "破旧的刀镡",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112044"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1803.1959,
+            "displayValue": 1803.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 107.7165,
+            "displayValue": 107.72,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 58.12924,
+            "displayValue": 58.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101213,
+            "name": "树王圣体菇",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101213"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112045,
+            "name": "影打刀镡",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112045"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2285.2383,
+            "displayValue": 2285.24,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 136.512,
+            "displayValue": 136.51,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 73.66874,
+            "displayValue": 73.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101213,
+            "name": "树王圣体菇",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101213"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112045,
+            "name": "影打刀镡",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112045"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2767.2808,
+            "displayValue": 2767.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 165.3075,
+            "displayValue": 165.31,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 89.20824,
+            "displayValue": 89.21,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101213,
+            "name": "树王圣体菇",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101213"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112046,
+            "name": "名刀镡",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112046"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3249.3232,
+            "displayValue": 3249.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 194.103,
+            "displayValue": 194.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 104.747734,
+            "displayValue": 104.75,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101213,
+            "name": "树王圣体菇",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101213"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112046,
+            "name": "名刀镡",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112046"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 791.26,
+      "atk": 25.51,
+      "def": 47.27
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2052.52,
+      "atk": 66.17,
+      "def": 122.61
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2730.95,
+      "atk": 88.04,
+      "def": 163.13
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4086.37,
+      "atk": 131.74,
+      "def": 244.1
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4568.41,
+      "atk": 147.28,
+      "def": 272.9,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5256.01,
+      "atk": 169.45,
+      "def": 313.97,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5898.73,
+      "atk": 190.17,
+      "def": 352.36,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6593.46,
+      "atk": 212.56,
+      "def": 393.86,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7075.5,
+      "atk": 228.1,
+      "def": 422.66,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7776.55,
+      "atk": 250.7,
+      "def": 464.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8258.59,
+      "atk": 266.24,
+      "def": 493.33,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8967.56,
+      "atk": 289.1,
+      "def": 535.68,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9449.6,
+      "atk": 304.64,
+      "def": 564.48,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10164.11,
+      "atk": 327.67,
+      "def": 607.16,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 10524.92,
+      "atk": 364.54,
+      "def": 628.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 10886.52,
+      "atk": 401.4,
+      "def": 650.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10751,
+      "kind": "normal",
+      "name": "行幡鸣弦",
+      "description": "普通攻击\n释放风刃，进行至多三段的攻击，造成风元素伤害。\n\n重击\n消耗一定体力，短暂咏唱后，在前方凝聚高压气场，造成风元素范围伤害。\n\n下落攻击\n凝聚风元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成风元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n释放风刃，进行至多三段的攻击，造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，短暂咏唱后，在前方凝聚高压气场，造成<color=#80FFD7FF>风元素范围伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n凝聚风元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#80FFD7FF>风元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "47.6%+47.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "132.1%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.68714,
+            0.65016,
+            0.47644,
+            0.47644,
+            1.3208,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104335,
+              "name": "「笃行」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104335"
+            },
+            {
+              "id": 112044,
+              "name": "破旧的刀镡",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112044"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "51.5%+51.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "142.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.74307,
+            0.70308,
+            0.51522,
+            0.51522,
+            1.41986,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.4%+55.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "151.9%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.799,
+            0.756,
+            0.554,
+            0.554,
+            1.51892,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "87.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "83.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "60.9%+60.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "165.1%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.8789,
+            0.8316,
+            0.6094,
+            0.6094,
+            1.651,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "93.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.8%+64.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "175.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.93483,
+            0.88452,
+            0.64818,
+            0.64818,
+            1.75006,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.2%+69.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "184.9%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.99875,
+            0.945,
+            0.6925,
+            0.6925,
+            1.84912,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "108.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "102.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "75.3%+75.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "198.1%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.08664,
+            1.02816,
+            0.75344,
+            0.75344,
+            1.9812,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "117.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "111.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "81.4%+81.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "211.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.17453,
+            1.11132,
+            0.81438,
+            0.81438,
+            2.11328,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "126.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "119.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "87.5%+87.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "224.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.26242,
+            1.19448,
+            0.87532,
+            0.87532,
+            2.24536,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "135.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "128.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "94.2%+94.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "237.7%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.3583,
+            1.2852,
+            0.9418,
+            0.9418,
+            2.37744,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "145.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "137.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "100.8%+100.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "251.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.45418,
+            1.37592,
+            1.00828,
+            1.00828,
+            2.50952,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "155.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "146.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "107.5%+107.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "264.2%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.55006,
+            1.46664,
+            1.07476,
+            1.07476,
+            2.6416,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "164.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "155.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "114.1%+114.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "280.7%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.64594,
+            1.55736,
+            1.14124,
+            1.14124,
+            2.8067,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "174.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "164.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "120.8%+120.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "297.2%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.74182,
+            1.64808,
+            1.20772,
+            1.20772,
+            2.9718,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "183.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "173.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "127.4%+127.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "313.7%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.8377,
+            1.7388,
+            1.2742,
+            1.2742,
+            3.1369,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10752,
+      "kind": "skill",
+      "name": "羽画·风姿华歌",
+      "description": "凝聚大气的力量，借此摆脱大地的桎梏。对周围造成风元素伤害并跃升至空中，进入「优风倾姿」状态。\n\n优风倾姿\n流浪者在这种状态下，无法进行下落攻击，进行普通攻击与重击时，将转为进行空居·不生断与空居·刀风界，造成的伤害与影响范围提高，伤害分别视为普通攻击伤害与重击伤害。进行空居·刀风界将不消耗体力。\n流浪者在这种状态下将持续悬浮在空中。此时，流浪者的行动具有如下特性：\n·将持续消耗「空居力」，维持悬浮状态；\n·进行冲刺时，将额外消耗空居力在空中加速；长按冲刺时，将持续消耗空居力以维持快速移动。该效果将替代冲刺；\n·进行跳跃时，将额外消耗空居力抬升悬浮高度；长按跳跃时，将持续消耗空居力以持续抬升高度。\n\n空居力耗竭后将结束该状态。\n在优风倾姿持续期间再次施放将结束该状态。\n\n「浮世倾舞，秘则为花。」",
+      "descriptionRaw": "凝聚大气的力量，借此摆脱大地的桎梏。对周围造成<color=#80FFD7FF>风元素伤害</color>并跃升至空中，进入「优风倾姿」状态。\\n\\n<color=#FFD780FF>优风倾姿</color>\\n流浪者在这种状态下，无法进行下落攻击，进行普通攻击与重击时，将转为进行空居·不生断与空居·刀风界，造成的伤害与影响范围提高，伤害分别视为普通攻击伤害与重击伤害。进行空居·刀风界将不消耗体力。\\n流浪者在这种状态下将持续悬浮在空中。此时，流浪者的行动具有如下特性：\\n·将持续消耗「空居力」，维持悬浮状态；\\n·进行冲刺时，将额外消耗空居力在空中加速；长按冲刺时，将持续消耗空居力以维持快速移动。该效果将替代冲刺；\\n·进行跳跃时，将额外消耗空居力抬升悬浮高度；长按跳跃时，将持续消耗空居力以持续抬升高度。\\n\\n空居力耗竭后将结束该状态。\\n在优风倾姿持续期间再次施放将结束该状态。\\n\\n<i>「浮世倾舞，秘则为花。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Wanderer_01",
+        "path": "icons/skills/Skill_S_Wanderer_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Wanderer_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "95.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "133.0%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "126.4%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.952,
+            1.329825,
+            1.26386,
+            100,
+            6,
+            0,
+            0.329825,
+            0.26386,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104335,
+              "name": "「笃行」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104335"
+            },
+            {
+              "id": 112044,
+              "name": "破旧的刀镡",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112044"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "102.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "135.0%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "128.0%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.0234,
+            1.349575,
+            1.27966,
+            100,
+            6,
+            0,
+            0.349575,
+            0.27966,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "109.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "136.9%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "129.5%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.0948,
+            1.369325,
+            1.29546,
+            100,
+            6,
+            0,
+            0.369325,
+            0.29546,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "119.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "139.5%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "131.6%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.19,
+            1.395,
+            1.316,
+            100,
+            6,
+            0,
+            0.395,
+            0.316,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "126.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "141.5%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "133.2%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.2614,
+            1.41475,
+            1.3318,
+            100,
+            6,
+            0,
+            0.41475,
+            0.3318,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "133.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "143.5%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "134.8%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.3328,
+            1.4345,
+            1.3476,
+            100,
+            6,
+            0,
+            0.4345,
+            0.3476,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "142.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "146.0%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "136.8%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.428,
+            1.460175,
+            1.36814,
+            100,
+            6,
+            0,
+            0.460175,
+            0.36814,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "152.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "148.6%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "138.9%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.5232,
+            1.48585,
+            1.38868,
+            100,
+            6,
+            0,
+            0.48585,
+            0.38868,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "161.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "151.2%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "140.9%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.6184,
+            1.511525,
+            1.40922,
+            100,
+            6,
+            0,
+            0.511525,
+            0.40922,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "171.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "153.7%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "143.0%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.7136,
+            1.5372,
+            1.42976,
+            100,
+            6,
+            0,
+            0.5372,
+            0.42976,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "180.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "156.3%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "145.0%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.8088,
+            1.562875,
+            1.4503,
+            100,
+            6,
+            0,
+            0.562875,
+            0.4503,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "190.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "158.9%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "147.1%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.904,
+            1.58855,
+            1.47084,
+            100,
+            6,
+            0,
+            0.58855,
+            0.47084,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "202.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "161.4%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "149.1%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.023,
+            1.614225,
+            1.49138,
+            100,
+            6,
+            0,
+            0.614225,
+            0.49138,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "214.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "164.0%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "151.2%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.142,
+            1.6399,
+            1.51192,
+            100,
+            6,
+            0,
+            0.6399,
+            0.51192,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "226.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "空居·不生断伤害",
+              "value": "166.6%普通攻击伤害",
+              "template": "空居·不生断伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "空居·刀风界伤害",
+              "value": "153.2%重击伤害",
+              "template": "空居·刀风界伤害|{param3:F1P}重击伤害"
+            },
+            {
+              "label": "初始空居力",
+              "value": "100点",
+              "template": "初始空居力|{param4:I}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.261,
+            1.665575,
+            1.53246,
+            100,
+            6,
+            0,
+            0.665575,
+            0.53246,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10755,
+      "kind": "burst",
+      "name": "狂言·式乐五番",
+      "description": "将大气压缩，化变为粉碎一切烦恼的空洞，造成多次风元素范围伤害。\n处于元素战技「羽画·风姿华歌」的优风倾姿状态下时，将在施放后结束优风倾姿状态。\n\n「仄仄天将明，今昔旧梦如尘影，浮沉萩风中。」",
+      "descriptionRaw": "将大气压缩，化变为粉碎一切烦恼的空洞，造成多次<color=#80FFD7FF>风元素范围伤害</color>。\\n处于元素战技「羽画·风姿华歌」的优风倾姿状态下时，将在施放后结束优风倾姿状态。\\n\\n<i>「仄仄天将明，今昔旧梦如尘影，浮沉萩风中。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Wanderer_01",
+        "path": "icons/skills/Skill_E_Wanderer_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Wanderer_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "147.2%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            1.472,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104335,
+              "name": "「笃行」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104335"
+            },
+            {
+              "id": 112044,
+              "name": "破旧的刀镡",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112044"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "158.2%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            1.5824,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "169.3%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            1.6928,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "184.0%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            1.84,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "195.0%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            1.9504,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112045,
+              "name": "影打刀镡",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112045"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "206.1%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            2.0608,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "220.8%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            2.208,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "235.5%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            2.3552,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "250.2%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            2.5024,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112046,
+              "name": "名刀镡",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112046"
+            },
+            {
+              "id": 113043,
+              "name": "空行的虚铃",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113043"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "265.0%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            2.6496,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "279.7%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            2.7968,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "294.4%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            2.944,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "312.8%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            3.128,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "331.2%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            3.312,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "349.6%*5",
+              "template": "技能伤害|{param1:F1P}*5"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param3:I}"
+            }
+          ],
+          "params": [
+            3.496,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 7521,
+      "name": "拾玉得花",
+      "description": "施放羽画·风姿华歌时，若接触了水元素/火元素/冰元素/雷元素，则会依据触及的元素，在此次优风倾姿状态下获得对应的强化效果：\n·水元素：空居力上限提升20点；\n·火元素：攻击力提升30%；\n·冰元素：暴击率提升20%；\n·雷元素：普通攻击与重击命中敌人后，恢复0.8点元素能量，每0.2秒至多通过上述方式恢复一次元素能量。\n\n同时至多获得2种元素对应的强化效果。",
+      "descriptionRaw": "施放<color=#FFD780FF>羽画·风姿华歌</color>时，若接触了<color=#80C0FFFF>水元素</color>/<color=#FF9999FF>火元素</color>/<color=#99FFFFFF>冰元素</color>/<color=#FFACFFFF>雷元素</color>，则会依据触及的元素，在此次优风倾姿状态下获得对应的强化效果：\\n·<color=#80C0FFFF>水元素</color>：空居力上限提升20点；\\n·<color=#FF9999FF>火元素</color>：攻击力提升30%；\\n·<color=#99FFFFFF>冰元素</color>：暴击率提升20%；\\n·<color=#FFACFFFF>雷元素</color>：普通攻击与重击命中敌人后，恢复0.8点元素能量，每0.2秒至多通过上述方式恢复一次元素能量。\\n\\n同时至多获得2种元素对应的强化效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Wanderer_05",
+        "path": "icons/talents/UI_Talent_S_Wanderer_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Wanderer_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 7522,
+      "name": "梦迹一风",
+      "description": "在优风倾姿状态下，流浪者的空居·不生断或空居·刀风界命中敌人时，有16%几率获得「倾落」效果：流浪者在本次优风倾姿的状态下进行空中加速时，将移除倾落效果，使此次空中加速不消耗空居力，并发射4枚风矢，分别造成35%攻击力的风元素伤害。\n空居·不生断与空居·刀风界未产生倾落效果时，会使下次产生概率提升12%；0.1秒内至多判定1次是否产生倾落效果。",
+      "descriptionRaw": "在<color=#FFD780FF>优风倾姿</color>状态下，流浪者的空居·不生断或空居·刀风界命中敌人时，有16%几率获得「倾落」效果：流浪者在本次优风倾姿的状态下进行空中加速时，将移除倾落效果，使此次空中加速不消耗空居力，并发射4枚风矢，分别造成35%攻击力的<color=#80FFD7FF>风元素伤害</color>。\\n空居·不生断与空居·刀风界未产生倾落效果时，会使下次产生概率提升12%；0.1秒内至多判定1次是否产生倾落效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Wanderer_06",
+        "path": "icons/talents/UI_Talent_S_Wanderer_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Wanderer_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 7523,
+      "name": "廻色云弦",
+      "description": "突破弓与法器时，消耗的摩拉数量减少50%。",
+      "descriptionRaw": "突破弓与法器时，消耗的摩拉数量减少50%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Wanderer_07",
+        "path": "icons/talents/UI_Talent_S_Wanderer_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Wanderer_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 751,
+      "name": "初番·茂风流羽行",
+      "description": "在优风倾姿状态下，流浪者进行空居·不生断与空居·刀风界的攻击速度提升10%。\n此外，突破天赋「梦迹一风」发射的风矢能额外造成25%攻击力的伤害，该效果需要解锁突破天赋「梦迹一风」。",
+      "descriptionRaw": "在<color=#FFD780FF>优风倾姿</color>状态下，流浪者进行空居·不生断与空居·刀风界的攻击速度提升10%。\\n此外，突破天赋「梦迹一风」发射的风矢能额外造成25%攻击力的伤害，该效果需要解锁突破天赋「梦迹一风」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Wanderer_01",
+        "path": "icons/constellations/UI_Talent_S_Wanderer_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Wanderer_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 752,
+      "name": "二番·箙岛廓白浪",
+      "description": "在优风倾姿状态下，狂言·式乐五番将依据空居力上限与当前的空居力的差值，每1点使此次狂言·式乐五番造成的伤害提升4%。\n通过这种方式，至多使狂言·式乐五番造成的伤害提升200%。",
+      "descriptionRaw": "在<color=#FFD780FF>优风倾姿</color>状态下，<color=#FFD780FF>狂言·式乐五番</color>将依据空居力上限与当前的空居力的差值，每1点使此次狂言·式乐五番造成的伤害提升4%。\\n通过这种方式，至多使狂言·式乐五番造成的伤害提升200%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Wanderer_02",
+        "path": "icons/constellations/UI_Talent_S_Wanderer_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Wanderer_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 753,
+      "name": "三番·久世舞夕颜",
+      "description": "狂言·式乐五番的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>狂言·式乐五番</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Wanderer_02",
+        "path": "icons/constellations/UI_Talent_U_Wanderer_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Wanderer_02.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 754,
+      "name": "四番·花月歌浮舟",
+      "description": "施放羽画·风姿华歌时，若触发了突破天赋「拾玉得花」依据元素类型强化的效果，还将随机获得1种本次施放未触发的强化效果。同时至多获得3种元素对应的强化效果。\n需要解锁突破天赋「拾玉得花」。",
+      "descriptionRaw": "施放<color=#FFD780FF>羽画·风姿华歌</color>时，若触发了突破天赋「拾玉得花」依据元素类型强化的效果，还将随机获得1种本次施放未触发的强化效果。同时至多获得3种元素对应的强化效果。\\n需要解锁突破天赋「拾玉得花」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Wanderer_03",
+        "path": "icons/constellations/UI_Talent_S_Wanderer_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Wanderer_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 755,
+      "name": "末番·今昔渡来殿",
+      "description": "羽画·风姿华歌的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>羽画·风姿华歌</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Wanderer_01",
+        "path": "icons/constellations/UI_Talent_U_Wanderer_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Wanderer_01.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 756,
+      "name": "祝言·霞幕倾松风",
+      "description": "在优风倾姿状态下，流浪者主动施放的空居·不生断命中敌人时，将产生如下效果：\n·在命中的位置额外进行一次空居·不生断，造成原本40%的伤害，该伤害视为普通攻击伤害；\n·当流浪者的空居力低于40点时，为流浪者恢复4点空居力。每0.2秒至多通过这种方式恢复1次空居力，在一次优风倾姿的持续期间，至多触发5次。",
+      "descriptionRaw": "在<color=#FFD780FF>优风倾姿</color>状态下，流浪者主动施放的空居·不生断命中敌人时，将产生如下效果：\\n·在命中的位置额外进行一次空居·不生断，造成原本40%的伤害，该伤害视为普通攻击伤害；\\n·当流浪者的空居力低于40点时，为流浪者恢复4点空居力。每0.2秒至多通过这种方式恢复1次空居力，在一次优风倾姿的持续期间，至多触发5次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Wanderer_04",
+        "path": "icons/constellations/UI_Talent_S_Wanderer_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Wanderer_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

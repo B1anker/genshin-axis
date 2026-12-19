@@ -1,0 +1,4668 @@
+{
+  "id": "mika",
+  "yattaId": "10000080",
+  "catalogId": "mika",
+  "inCatalog": true,
+  "name": "米卡",
+  "originalName": "米卡",
+  "route": "Mika",
+  "title": "晴霜的标绘",
+  "detail": "平凡家庭出身的年轻骑士，在小队中担任「前进测绘员」一职。为人低调，谨小慎微。",
+  "rarity": 4,
+  "element": "cryo",
+  "elementName": "冰",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "西风骑士团",
+  "constellationName": "林鸽座",
+  "bodyType": "BOY",
+  "birthday": [
+    8,
+    11
+  ],
+  "release": 1679414400,
+  "cv": {
+    "EN": "罗布·莫雷拉",
+    "CHS": "邓宥希",
+    "JP": "三瓶由布子",
+    "KR": "尹垠舒"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Mika",
+    "path": "icons/characters/UI_AvatarIcon_Mika.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Mika.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_HP_PERCENT",
+    "name": "生命值"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1048.5597,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 18.6984,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 59.800125,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 783.32776,
+            "displayValue": 783.33,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 44.67375,
+            "displayValue": 44.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 13.96899,
+            "displayValue": 13.97,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104161,
+            "name": "哀叙冰玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104161"
+          },
+          {
+            "id": 112032,
+            "name": "新兵的徽记",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112032"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1339.9027,
+            "displayValue": 1339.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 76.41563,
+            "displayValue": 76.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.894325,
+            "displayValue": 23.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112032,
+            "name": "新兵的徽记",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112032"
+          },
+          {
+            "id": 113044,
+            "name": "苍砾蕊羽",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113044"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2082.0027,
+            "displayValue": 2082.0,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 118.73813,
+            "displayValue": 118.74,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 37.128105,
+            "displayValue": 37.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112033,
+            "name": "士官的徽记",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112033"
+          },
+          {
+            "id": 113044,
+            "name": "苍砾蕊羽",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113044"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2638.5776,
+            "displayValue": 2638.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 150.48,
+            "displayValue": 150.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 47.05344,
+            "displayValue": 47.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112033,
+            "name": "士官的徽记",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112033"
+          },
+          {
+            "id": 113044,
+            "name": "苍砾蕊羽",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113044"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3195.1526,
+            "displayValue": 3195.15,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 182.22188,
+            "displayValue": 182.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 56.978775,
+            "displayValue": 56.98,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112034,
+            "name": "尉官的徽记",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112034"
+          },
+          {
+            "id": 113044,
+            "name": "苍砾蕊羽",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113044"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3751.7275,
+            "displayValue": 3751.73,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 213.96375,
+            "displayValue": 213.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 66.90411,
+            "displayValue": 66.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104164,
+            "name": "哀叙冰玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104164"
+          },
+          {
+            "id": 112034,
+            "name": "尉官的徽记",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112034"
+          },
+          {
+            "id": 113044,
+            "name": "苍砾蕊羽",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113044"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1048.56,
+      "atk": 18.7,
+      "def": 59.8
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2693.75,
+      "atk": 48.04,
+      "def": 153.63
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3477.08,
+      "atk": 62.01,
+      "def": 198.3
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5208.25,
+      "atk": 92.88,
+      "def": 297.03
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5764.82,
+      "atk": 102.8,
+      "def": 328.77,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6630.93,
+      "atk": 118.25,
+      "def": 378.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7373.03,
+      "atk": 131.48,
+      "def": 420.49,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8239.15,
+      "atk": 146.93,
+      "def": 469.88,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8795.72,
+      "atk": 156.85,
+      "def": 501.63,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9660.78,
+      "atk": 172.28,
+      "def": 550.96,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10217.36,
+      "atk": 182.2,
+      "def": 582.7,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11083.47,
+      "atk": 197.65,
+      "def": 632.1,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11640.04,
+      "atk": 207.57,
+      "def": 663.84,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12506.15,
+      "atk": 223.02,
+      "def": 713.23,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12938.16,
+      "atk": 251.46,
+      "def": 737.87,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13371.21,
+      "atk": 279.92,
+      "def": 762.57,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10801,
+      "kind": "normal",
+      "name": "西风枪术·镝传",
+      "description": "普通攻击\n结合手弩与长枪，进行至多五段的连击。\n\n重击\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n结合手弩与长枪，进行至多五段的连击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "43.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "41.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "54.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "27.6%+27.6%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "70.9%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "112.7%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.432632,
+            0.415019,
+            0.545034,
+            0.276146,
+            0.276146,
+            0.708743,
+            1.12746,
+            25,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "46.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "44.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "58.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "29.9%+29.9%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "76.6%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "121.9%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.467846,
+            0.448799,
+            0.589397,
+            0.298623,
+            0.298623,
+            0.766432,
+            1.21923,
+            25,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "50.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "63.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "32.1%+32.1%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "82.4%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "131.1%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.50306,
+            0.48258,
+            0.63376,
+            0.3211,
+            0.3211,
+            0.82412,
+            1.311,
+            25,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "53.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "35.3%+35.3%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "90.7%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "144.2%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.553366,
+            0.530838,
+            0.697136,
+            0.35321,
+            0.35321,
+            0.906532,
+            1.4421,
+            25,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "37.6%+37.6%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "96.4%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "153.4%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.58858,
+            0.564619,
+            0.741499,
+            0.375687,
+            0.375687,
+            0.96422,
+            1.53387,
+            25,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "62.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "79.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "40.1%+40.1%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "103.0%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "163.9%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.628825,
+            0.603225,
+            0.7922,
+            0.401375,
+            0.401375,
+            1.03015,
+            1.63875,
+            25,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "86.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "43.7%+43.7%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "112.1%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "178.3%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.684162,
+            0.656309,
+            0.861914,
+            0.436696,
+            0.436696,
+            1.120803,
+            1.78296,
+            25,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "73.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "93.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "47.2%+47.2%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "121.1%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "192.7%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.739498,
+            0.709393,
+            0.931627,
+            0.472017,
+            0.472017,
+            1.211456,
+            1.92717,
+            25,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "76.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "100.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "50.7%+50.7%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "130.2%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "207.1%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.794835,
+            0.762476,
+            1.001341,
+            0.507338,
+            0.507338,
+            1.30211,
+            2.07138,
+            25,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "107.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "54.6%+54.6%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "140.1%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "222.9%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.855202,
+            0.820386,
+            1.077392,
+            0.54587,
+            0.54587,
+            1.401004,
+            2.2287,
+            25,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "91.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "87.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "115.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "58.4%+58.4%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "150.0%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "238.6%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.915569,
+            0.878296,
+            1.153443,
+            0.584402,
+            0.584402,
+            1.499898,
+            2.38602,
+            25,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "97.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "93.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "122.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "62.3%+62.3%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "159.9%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "254.3%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.975936,
+            0.936205,
+            1.229494,
+            0.622934,
+            0.622934,
+            1.598793,
+            2.54334,
+            25,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "103.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "99.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "130.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "66.1%+66.1%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "169.8%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "270.1%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.036304,
+            0.994115,
+            1.305546,
+            0.661466,
+            0.661466,
+            1.697687,
+            2.70066,
+            25,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "109.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "105.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "138.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "70.0%+70.0%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "179.7%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "285.8%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.096671,
+            1.052024,
+            1.381597,
+            0.699998,
+            0.699998,
+            1.796582,
+            2.85798,
+            25,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "115.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "111.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "145.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "73.9%+73.9%",
+              "template": "四段伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "189.5%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "301.5%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.157038,
+            1.109934,
+            1.457648,
+            0.73853,
+            0.73853,
+            1.895476,
+            3.0153,
+            25,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10802,
+      "kind": "skill",
+      "name": "星霜的流旋",
+      "description": "利用手弩攻击敌人，并为队伍中附近的所有角色赋予灵风状态。处于灵风状态下的角色处于场上时，攻击速度将获得提升。\n依据点按、长按，以不同的方式产生效果。\n\n点按\n快速发射能够穿透敌人的霜流矢，对触及的敌人造成冰元素伤害。\n\n长按\n进行瞄准，并对一名瞄准锁定的敌人发射冰星信标，造成冰元素伤害。冰星信标命中后，将升空爆裂，向周围至多3名其他敌人发射冰星破片，造成冰元素伤害。\n\n霜天之下，其为星芒。",
+      "descriptionRaw": "利用手弩攻击敌人，并为队伍中附近的所有角色赋予灵风状态。处于灵风状态下的角色处于场上时，攻击速度将获得提升。\\n依据点按、长按，以不同的方式产生效果。\\n\\n<color=#FFD780FF>点按</color>\\n快速发射能够穿透敌人的霜流矢，对触及的敌人造成<color=#99FFFFFF>冰元素伤害</color>。\\n\\n<color=#FFD780FF>长按</color>\\n进行瞄准，并对一名瞄准锁定的敌人发射冰星信标，造成<color=#99FFFFFF>冰元素伤害</color>。冰星信标命中后，将升空爆裂，向周围至多3名其他敌人发射冰星破片，造成<color=#99FFFFFF>冰元素伤害</color>。\\n\\n<i>霜天之下，其为星芒。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Mika_01",
+        "path": "icons/skills/Skill_S_Mika_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Mika_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "67.20%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "84.00%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "25.20%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "13%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.672,
+            0.84,
+            0.252,
+            0.13,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "72.24%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "90.30%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "27.09%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "14%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.7224,
+            0.903,
+            0.2709,
+            0.14,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "77.28%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "96.60%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "28.98%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "15%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.7728,
+            0.966,
+            0.2898,
+            0.15,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "84.00%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "105.00%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "31.50%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "16%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.84,
+            1.05,
+            0.315,
+            0.16,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "89.04%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "111.30%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "33.39%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "17%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.8904,
+            1.113,
+            0.3339,
+            0.17,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "94.08%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "117.60%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "35.28%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "18%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.9408,
+            1.176,
+            0.3528,
+            0.18,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "100.80%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "126.00%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "37.80%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "19%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.008,
+            1.26,
+            0.378,
+            0.19,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "107.52%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "134.40%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "40.32%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "20%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.0752,
+            1.344,
+            0.4032,
+            0.2,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "114.24%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "142.80%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "42.84%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "21%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.1424,
+            1.428,
+            0.4284,
+            0.21,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "120.96%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "151.20%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "45.36%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "22%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.2096,
+            1.512,
+            0.4536,
+            0.22,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "127.68%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "159.60%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "47.88%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "23%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.2768,
+            1.596,
+            0.4788,
+            0.23,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "134.40%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "168.00%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "50.40%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "24%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.344,
+            1.68,
+            0.504,
+            0.24,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "142.80%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "178.50%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "53.55%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "25%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.428,
+            1.785,
+            0.5355,
+            0.25,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "151.20%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "189.00%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "56.70%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "25%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.512,
+            1.89,
+            0.567,
+            0.25,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "霜流矢伤害",
+              "value": "159.60%",
+              "template": "霜流矢伤害|{param1:F2P}"
+            },
+            {
+              "label": "冰星信标伤害",
+              "value": "199.50%",
+              "template": "冰星信标伤害|{param2:F2P}"
+            },
+            {
+              "label": "冰星破片伤害",
+              "value": "59.85%",
+              "template": "冰星破片伤害|{param3:F2P}"
+            },
+            {
+              "label": "攻击速度提升",
+              "value": "25%",
+              "template": "攻击速度提升|{param4:P}"
+            },
+            {
+              "label": "灵风持续时间",
+              "value": "12.0秒",
+              "template": "灵风持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.596,
+            1.995,
+            0.5985,
+            0.25,
+            12,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10805,
+      "kind": "burst",
+      "name": "苍翎的颂愿",
+      "description": "从骑士团的诵祷中导引鼓舞伙伴奋勇前行的力量，为队伍中附近的所有角色恢复生命值，回复量受益于米卡的生命值上限，并为其施加鹰翎状态。\n\n鹰翎\n处于鹰翎状态下的当前场上角色在普通攻击命中敌人时，米卡将为其恢复生命值，回复量受益于米卡的生命值上限。\n处于这种状态下的角色，短时间内至多通过这种方式恢复一次生命值。\n\n「逆境中心怀希望、顺遂时不忘警戒…因为那洁白的翎羽，终将引领迷途的旅者。」",
+      "descriptionRaw": "从骑士团的诵祷中导引鼓舞伙伴奋勇前行的力量，为队伍中附近的所有角色恢复生命值，回复量受益于米卡的生命值上限，并为其施加鹰翎状态。\\n\\n<color=#FFD780FF>鹰翎</color>\\n处于鹰翎状态下的当前场上角色在普通攻击命中敌人时，米卡将为其恢复生命值，回复量受益于米卡的生命值上限。\\n处于这种状态下的角色，短时间内至多通过这种方式恢复一次生命值。\\n\\n<i>「逆境中心怀希望、顺遂时不忘警戒…因为那洁白的翎羽，终将引领迷途的旅者。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Mika_01",
+        "path": "icons/skills/Skill_E_Mika_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Mika_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "12.2%生命值上限+1172",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "2.4%生命值上限+234",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1172.0355,
+            0.12168,
+            233.95428,
+            0.02432,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "13.1%生命值上限+1289",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "2.6%生命值上限+257",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1289.2554,
+            0.130806,
+            257.35297,
+            0.026144,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "14.0%生命值上限+1416",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "2.8%生命值上限+283",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1416.2435,
+            0.139932,
+            282.70154,
+            0.027968,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "15.2%生命值上限+1553",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "3.0%生命值上限+310",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1553,
+            0.1521,
+            310,
+            0.0304,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "16.1%生命值上限+1700",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "3.2%生命值上限+339",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1699.5248,
+            0.161226,
+            339.24835,
+            0.032224,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "17.0%生命值上限+1856",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "3.4%生命值上限+370",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1855.8179,
+            0.170352,
+            370.4466,
+            0.034048,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "18.3%生命值上限+2022",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "3.6%生命值上限+404",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2021.8794,
+            0.18252,
+            403.59473,
+            0.03648,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "19.5%生命值上限+2198",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "3.9%生命值上限+439",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2197.7092,
+            0.194688,
+            438.69275,
+            0.038912,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "20.7%生命值上限+2383",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "4.1%生命值上限+476",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2383.3071,
+            0.206856,
+            475.74066,
+            0.041344,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "21.9%生命值上限+2579",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "4.4%生命值上限+515",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2578.6736,
+            0.219024,
+            514.73846,
+            0.043776,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "23.1%生命值上限+2784",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "4.6%生命值上限+556",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2783.8083,
+            0.231192,
+            555.68616,
+            0.046208,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "24.3%生命值上限+2999",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "4.9%生命值上限+599",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2998.7114,
+            0.24336,
+            598.58374,
+            0.04864,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "25.9%生命值上限+3223",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "5.2%生命值上限+643",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            3223.3828,
+            0.25857,
+            643.4312,
+            0.05168,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "27.4%生命值上限+3458",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "5.5%生命值上限+690",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            3457.8225,
+            0.27378,
+            690.2286,
+            0.05472,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放治疗量",
+              "value": "28.9%生命值上限+3702",
+              "template": "施放治疗量|{param2:F1P}生命值上限+{param1:I}"
+            },
+            {
+              "label": "鹰翎治疗量",
+              "value": "5.8%生命值上限+739",
+              "template": "鹰翎治疗量|{param4:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "鹰翎治疗间隔",
+              "value": "2.5秒",
+              "template": "鹰翎治疗间隔|{param5:F1}秒"
+            },
+            {
+              "label": "鹰翎持续时间",
+              "value": "15.0秒",
+              "template": "鹰翎持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            3702.0305,
+            0.28899,
+            738.9758,
+            0.05776,
+            2.5,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 8021,
+      "name": "速射牵制",
+      "description": "在下列情况下，星霜的流旋的灵风状态将获得侦明效果强化，使角色处于场上时，造成的物理伤害提升10%：\n·霜流矢命中超过1名敌人时，每额外命中1名敌人就产生1层侦明效果；\n·冰星破片命中敌人时，将产生1层侦明效果。每枚冰星破片只能触发1次。\n\n灵风状态的侦明效果至多叠加3层，在持续期间内重复施放星霜的流旋时，将移除原有的灵风状态与其侦明效果。",
+      "descriptionRaw": "在下列情况下，<color=#FFD780FF>星霜的流旋</color>的灵风状态将获得侦明效果强化，使角色处于场上时，造成的物理伤害提升10%：\\n·霜流矢命中超过1名敌人时，每额外命中1名敌人就产生1层侦明效果；\\n·冰星破片命中敌人时，将产生1层侦明效果。每枚冰星破片只能触发1次。\\n\\n灵风状态的侦明效果至多叠加3层，在持续期间内重复施放星霜的流旋时，将移除原有的灵风状态与其侦明效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mika_05",
+        "path": "icons/talents/UI_Talent_S_Mika_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mika_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 8022,
+      "name": "地貌测绘",
+      "description": "同时处于苍翎的颂愿的鹰翎状态与星霜的流旋的灵风状态下的当前场上角色，在攻击造成暴击时，灵风状态将产生1层突破天赋「速射牵制」的侦明效果。在一次灵风状态的持续期间内，通过这种方式至多产生1层侦明效果。\n此外，灵风状态下侦明效果叠加层数上限提升1层。\n需要解锁突破天赋「速射牵制」。",
+      "descriptionRaw": "同时处于<color=#FFD780FF>苍翎的颂愿</color>的鹰翎状态与<color=#FFD780FF>星霜的流旋</color>的灵风状态下的当前场上角色，在攻击造成暴击时，灵风状态将产生1层突破天赋「速射牵制」的侦明效果。在一次灵风状态的持续期间内，通过这种方式至多产生1层侦明效果。\\n此外，灵风状态下侦明效果叠加层数上限提升1层。\\n需要解锁突破天赋「速射牵制」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mika_06",
+        "path": "icons/talents/UI_Talent_S_Mika_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mika_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 8023,
+      "name": "勘界定标",
+      "description": "在小地图上显示周围的蒙德区域特产的位置。",
+      "descriptionRaw": "在小地图上显示周围的<color=#FFD780FF>蒙德区域特产</color>的位置。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Collect_Local_Mengde",
+        "path": "icons/talents/UI_Talent_Collect_Local_Mengde.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Collect_Local_Mengde.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 801,
+      "name": "遇合的因缘",
+      "description": "星霜的流旋产生的灵风状态能使苍翎的颂愿的鹰翎状态恢复生命值的间隔降低，降低比例等同于灵风状态提供的攻击速度提升比例。",
+      "descriptionRaw": "<color=#FFD780FF>星霜的流旋</color>产生的灵风状态能使<color=#FFD780FF>苍翎的颂愿</color>的鹰翎状态恢复生命值的间隔降低，降低比例等同于灵风状态提供的攻击速度提升比例。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mika_01",
+        "path": "icons/constellations/UI_Talent_S_Mika_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mika_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 802,
+      "name": "伴行的旅路",
+      "description": "星霜的流旋的霜流矢首次命中敌人时，或是冰星信标命中敌人时，将产生1层突破天赋「速射牵制」的侦明效果。\n需要解锁突破天赋「速射牵制」。",
+      "descriptionRaw": "<color=#FFD780FF>星霜的流旋</color>的霜流矢首次命中敌人时，或是冰星信标命中敌人时，将产生1层突破天赋「速射牵制」的侦明效果。\\n需要解锁突破天赋「速射牵制」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mika_02",
+        "path": "icons/constellations/UI_Talent_S_Mika_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mika_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 803,
+      "name": "游击的心得",
+      "description": "苍翎的颂愿的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>苍翎的颂愿</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Mika_01",
+        "path": "icons/constellations/UI_Talent_U_Mika_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Mika_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 804,
+      "name": "晴霜的祝念",
+      "description": "米卡自己的苍翎的颂愿的鹰翎状态为队伍中的角色进行治疗时，将为米卡恢复3点元素能量。通过一次施放苍翎的颂愿产生的鹰翎状态，至多恢复5次元素能量。",
+      "descriptionRaw": "米卡自己的<color=#FFD780FF>苍翎的颂愿</color>的鹰翎状态为队伍中的角色进行治疗时，将为米卡恢复3点元素能量。通过一次施放苍翎的颂愿产生的鹰翎状态，至多恢复5次元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mika_03",
+        "path": "icons/constellations/UI_Talent_S_Mika_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mika_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 805,
+      "name": "引示的铃箭",
+      "description": "星霜的流旋的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>星霜的流旋</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Mika_02",
+        "path": "icons/constellations/UI_Talent_U_Mika_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Mika_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 806,
+      "name": "依随的策援",
+      "description": "星霜的流旋灵风状态下的侦明效果叠加层数上限提升1层。需要解锁突破天赋「速射牵制」。\n此外，处于灵风状态下的当前场上角色，其物理伤害的暴击伤害提高60%。",
+      "descriptionRaw": "<color=#FFD780FF>星霜的流旋</color>灵风状态下的侦明效果叠加层数上限提升1层。需要解锁突破天赋「速射牵制」。\\n此外，处于灵风状态下的当前场上角色，其物理伤害的暴击伤害提高60%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Mika_04",
+        "path": "icons/constellations/UI_Talent_S_Mika_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Mika_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

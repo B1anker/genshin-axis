@@ -1,0 +1,2996 @@
+{
+  "characters": [
+    {
+      "id": "aetheranemo",
+      "name": "空 (风元素)",
+      "weaponType": "sword",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_PlayerBoy",
+      "rarity": 5
+    },
+    {
+      "id": "aethercryo",
+      "name": "空 (冰元素)",
+      "weaponType": "sword",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_PlayerBoy",
+      "rarity": 5
+    },
+    {
+      "id": "aetherdendro",
+      "name": "空 (草元素)",
+      "weaponType": "sword",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_PlayerBoy",
+      "rarity": 5
+    },
+    {
+      "id": "aetherelectro",
+      "name": "空 (雷元素)",
+      "weaponType": "sword",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_PlayerBoy",
+      "rarity": 5
+    },
+    {
+      "id": "aethergeo",
+      "name": "空 (岩元素)",
+      "weaponType": "sword",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_PlayerBoy",
+      "rarity": 5
+    },
+    {
+      "id": "aetherhydro",
+      "name": "空 (水元素)",
+      "weaponType": "sword",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_PlayerBoy",
+      "rarity": 5
+    },
+    {
+      "id": "aetherpyro",
+      "name": "空 (火元素)",
+      "weaponType": "sword",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_PlayerBoy",
+      "rarity": 5
+    },
+    {
+      "id": "aino",
+      "name": "爱诺",
+      "weaponType": "claymore",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Aino",
+      "rarity": 4
+    },
+    {
+      "id": "albedo",
+      "name": "阿贝多",
+      "weaponType": "sword",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Albedo",
+      "rarity": 5
+    },
+    {
+      "id": "alhaitham",
+      "name": "艾尔海森",
+      "weaponType": "sword",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_Alhatham",
+      "rarity": 5
+    },
+    {
+      "id": "aloy",
+      "name": "埃洛伊",
+      "weaponType": "bow",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Aloy",
+      "rarity": 5
+    },
+    {
+      "id": "alyosha",
+      "name": "阿罗夏",
+      "weaponType": "polearm",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Alyosha",
+      "rarity": 4
+    },
+    {
+      "id": "amber",
+      "name": "安柏",
+      "weaponType": "bow",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Ambor",
+      "rarity": 4
+    },
+    {
+      "id": "aratakiitto",
+      "name": "荒泷一斗",
+      "weaponType": "claymore",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Itto",
+      "rarity": 5
+    },
+    {
+      "id": "arlecchino",
+      "name": "阿蕾奇诺",
+      "weaponType": "polearm",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Arlecchino",
+      "rarity": 5
+    },
+    {
+      "id": "baizhu",
+      "name": "白术",
+      "weaponType": "catalyst",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_Baizhuer",
+      "rarity": 5
+    },
+    {
+      "id": "barbara",
+      "name": "芭芭拉",
+      "weaponType": "catalyst",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Barbara",
+      "rarity": 4
+    },
+    {
+      "id": "beidou",
+      "name": "北斗",
+      "weaponType": "claymore",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Beidou",
+      "rarity": 4
+    },
+    {
+      "id": "bennett",
+      "name": "班尼特",
+      "weaponType": "sword",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Bennett",
+      "rarity": 4
+    },
+    {
+      "id": "candace",
+      "name": "坎蒂丝",
+      "weaponType": "polearm",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Candace",
+      "rarity": 4
+    },
+    {
+      "id": "charlotte",
+      "name": "夏洛蒂",
+      "weaponType": "catalyst",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Charlotte",
+      "rarity": 4
+    },
+    {
+      "id": "chasca",
+      "name": "恰斯卡",
+      "weaponType": "bow",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Chasca",
+      "rarity": 5
+    },
+    {
+      "id": "chevreuse",
+      "name": "夏沃蕾",
+      "weaponType": "polearm",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Chevreuse",
+      "rarity": 4
+    },
+    {
+      "id": "chiori",
+      "name": "千织",
+      "weaponType": "sword",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Chiori",
+      "rarity": 5
+    },
+    {
+      "id": "chongyun",
+      "name": "重云",
+      "weaponType": "claymore",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Chongyun",
+      "rarity": 4
+    },
+    {
+      "id": "citlali",
+      "name": "茜特菈莉",
+      "weaponType": "catalyst",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Citlali",
+      "rarity": 5
+    },
+    {
+      "id": "clorinde",
+      "name": "克洛琳德",
+      "weaponType": "sword",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Clorinde",
+      "rarity": 5
+    },
+    {
+      "id": "collei",
+      "name": "柯莱",
+      "weaponType": "bow",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_Collei",
+      "rarity": 4
+    },
+    {
+      "id": "columbina",
+      "name": "哥伦比娅",
+      "weaponType": "catalyst",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Columbina",
+      "rarity": 5
+    },
+    {
+      "id": "cyno",
+      "name": "赛诺",
+      "weaponType": "polearm",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Cyno",
+      "rarity": 5
+    },
+    {
+      "id": "dahlia",
+      "name": "塔利雅",
+      "weaponType": "sword",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Dahlia",
+      "rarity": 4
+    },
+    {
+      "id": "dehya",
+      "name": "迪希雅",
+      "weaponType": "claymore",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Dehya",
+      "rarity": 5
+    },
+    {
+      "id": "diluc",
+      "name": "迪卢克",
+      "weaponType": "claymore",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Diluc",
+      "rarity": 5
+    },
+    {
+      "id": "diona",
+      "name": "迪奥娜",
+      "weaponType": "bow",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Diona",
+      "rarity": 4
+    },
+    {
+      "id": "dori",
+      "name": "多莉",
+      "weaponType": "claymore",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Dori",
+      "rarity": 4
+    },
+    {
+      "id": "durin",
+      "name": "杜林",
+      "weaponType": "sword",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Durin",
+      "rarity": 5
+    },
+    {
+      "id": "emilie",
+      "name": "艾梅莉埃",
+      "weaponType": "polearm",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_Emilie",
+      "rarity": 5
+    },
+    {
+      "id": "escoffier",
+      "name": "爱可菲",
+      "weaponType": "polearm",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Escoffier",
+      "rarity": 5
+    },
+    {
+      "id": "eula",
+      "name": "优菈",
+      "weaponType": "claymore",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Eula",
+      "rarity": 5
+    },
+    {
+      "id": "faruzan",
+      "name": "珐露珊",
+      "weaponType": "bow",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Faruzan",
+      "rarity": 4
+    },
+    {
+      "id": "fischl",
+      "name": "菲谢尔",
+      "weaponType": "bow",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Fischl",
+      "rarity": 4
+    },
+    {
+      "id": "flins",
+      "name": "菲林斯",
+      "weaponType": "polearm",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Flins",
+      "rarity": 5
+    },
+    {
+      "id": "freminet",
+      "name": "菲米尼",
+      "weaponType": "claymore",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Freminet",
+      "rarity": 4
+    },
+    {
+      "id": "furina",
+      "name": "芙宁娜",
+      "weaponType": "sword",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Furina",
+      "rarity": 5
+    },
+    {
+      "id": "gaming",
+      "name": "嘉明",
+      "weaponType": "claymore",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Gaming",
+      "rarity": 4
+    },
+    {
+      "id": "ganyu",
+      "name": "甘雨",
+      "weaponType": "bow",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Ganyu",
+      "rarity": 5
+    },
+    {
+      "id": "gorou",
+      "name": "五郎",
+      "weaponType": "bow",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Gorou",
+      "rarity": 4
+    },
+    {
+      "id": "hutao",
+      "name": "胡桃",
+      "weaponType": "polearm",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Hutao",
+      "rarity": 5
+    },
+    {
+      "id": "iansan",
+      "name": "伊安珊",
+      "weaponType": "polearm",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Iansan",
+      "rarity": 4
+    },
+    {
+      "id": "ifa",
+      "name": "伊法",
+      "weaponType": "catalyst",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Ifa",
+      "rarity": 4
+    },
+    {
+      "id": "illuga",
+      "name": "叶洛亚",
+      "weaponType": "polearm",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Illuga",
+      "rarity": 4
+    },
+    {
+      "id": "ineffa",
+      "name": "伊涅芙",
+      "weaponType": "polearm",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Ineffa",
+      "rarity": 5
+    },
+    {
+      "id": "jahoda",
+      "name": "雅珂达",
+      "weaponType": "bow",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Jahoda",
+      "rarity": 4
+    },
+    {
+      "id": "jean",
+      "name": "琴",
+      "weaponType": "sword",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Qin",
+      "rarity": 5
+    },
+    {
+      "id": "kaedeharakazuha",
+      "name": "枫原万叶",
+      "weaponType": "sword",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Kazuha",
+      "rarity": 5
+    },
+    {
+      "id": "kaeya",
+      "name": "凯亚",
+      "weaponType": "sword",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Kaeya",
+      "rarity": 4
+    },
+    {
+      "id": "kamisatoayaka",
+      "name": "神里绫华",
+      "weaponType": "sword",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Ayaka",
+      "rarity": 5
+    },
+    {
+      "id": "kamisatoayato",
+      "name": "神里绫人",
+      "weaponType": "sword",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Ayato",
+      "rarity": 5
+    },
+    {
+      "id": "kaveh",
+      "name": "卡维",
+      "weaponType": "claymore",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_Kaveh",
+      "rarity": 4
+    },
+    {
+      "id": "keqing",
+      "name": "刻晴",
+      "weaponType": "sword",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Keqing",
+      "rarity": 5
+    },
+    {
+      "id": "kinich",
+      "name": "基尼奇",
+      "weaponType": "claymore",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_Kinich",
+      "rarity": 5
+    },
+    {
+      "id": "kirara",
+      "name": "绮良良",
+      "weaponType": "sword",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_Momoka",
+      "rarity": 4
+    },
+    {
+      "id": "klee",
+      "name": "可莉",
+      "weaponType": "catalyst",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Klee",
+      "rarity": 5
+    },
+    {
+      "id": "kujousara",
+      "name": "九条裟罗",
+      "weaponType": "bow",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Sara",
+      "rarity": 4
+    },
+    {
+      "id": "kukishinobu",
+      "name": "久岐忍",
+      "weaponType": "sword",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Shinobu",
+      "rarity": 4
+    },
+    {
+      "id": "lanyan",
+      "name": "蓝砚",
+      "weaponType": "catalyst",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Lanyan",
+      "rarity": 4
+    },
+    {
+      "id": "lauma",
+      "name": "菈乌玛",
+      "weaponType": "catalyst",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_Lauma",
+      "rarity": 5
+    },
+    {
+      "id": "layla",
+      "name": "莱依拉",
+      "weaponType": "sword",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Layla",
+      "rarity": 4
+    },
+    {
+      "id": "linnea",
+      "name": "莉奈娅",
+      "weaponType": "bow",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Linnea",
+      "rarity": 5
+    },
+    {
+      "id": "lisa",
+      "name": "丽莎",
+      "weaponType": "catalyst",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Lisa",
+      "rarity": 4
+    },
+    {
+      "id": "lumineanemo",
+      "name": "荧 (风元素)",
+      "weaponType": "sword",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_PlayerGirl",
+      "rarity": 5
+    },
+    {
+      "id": "luminecryo",
+      "name": "荧 (冰元素)",
+      "weaponType": "sword",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_PlayerGirl",
+      "rarity": 5
+    },
+    {
+      "id": "luminedendro",
+      "name": "荧 (草元素)",
+      "weaponType": "sword",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_PlayerGirl",
+      "rarity": 5
+    },
+    {
+      "id": "lumineelectro",
+      "name": "荧 (雷元素)",
+      "weaponType": "sword",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_PlayerGirl",
+      "rarity": 5
+    },
+    {
+      "id": "luminegeo",
+      "name": "荧 (岩元素)",
+      "weaponType": "sword",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_PlayerGirl",
+      "rarity": 5
+    },
+    {
+      "id": "luminehydro",
+      "name": "荧 (水元素)",
+      "weaponType": "sword",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_PlayerGirl",
+      "rarity": 5
+    },
+    {
+      "id": "luminepyro",
+      "name": "荧 (火元素)",
+      "weaponType": "sword",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_PlayerGirl",
+      "rarity": 5
+    },
+    {
+      "id": "lynette",
+      "name": "琳妮特",
+      "weaponType": "sword",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Linette",
+      "rarity": 4
+    },
+    {
+      "id": "lyney",
+      "name": "林尼",
+      "weaponType": "bow",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Liney",
+      "rarity": 5
+    },
+    {
+      "id": "mavuika",
+      "name": "玛薇卡",
+      "weaponType": "claymore",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Mavuika",
+      "rarity": 5
+    },
+    {
+      "id": "mika",
+      "name": "米卡",
+      "weaponType": "polearm",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Mika",
+      "rarity": 4
+    },
+    {
+      "id": "mona",
+      "name": "莫娜",
+      "weaponType": "catalyst",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Mona",
+      "rarity": 5
+    },
+    {
+      "id": "mualani",
+      "name": "玛拉妮",
+      "weaponType": "catalyst",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Mualani",
+      "rarity": 5
+    },
+    {
+      "id": "nahida",
+      "name": "纳西妲",
+      "weaponType": "catalyst",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_Nahida",
+      "rarity": 5
+    },
+    {
+      "id": "navia",
+      "name": "娜维娅",
+      "weaponType": "claymore",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Navia",
+      "rarity": 5
+    },
+    {
+      "id": "neuvillette",
+      "name": "那维莱特",
+      "weaponType": "catalyst",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Neuvillette",
+      "rarity": 5
+    },
+    {
+      "id": "nicole",
+      "name": "尼可",
+      "weaponType": "catalyst",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Nicole",
+      "rarity": 5
+    },
+    {
+      "id": "nilou",
+      "name": "妮露",
+      "weaponType": "sword",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Nilou",
+      "rarity": 5
+    },
+    {
+      "id": "ningguang",
+      "name": "凝光",
+      "weaponType": "catalyst",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Ningguang",
+      "rarity": 4
+    },
+    {
+      "id": "noelle",
+      "name": "诺艾尔",
+      "weaponType": "claymore",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Noel",
+      "rarity": 4
+    },
+    {
+      "id": "odette",
+      "name": "奥黛塔",
+      "weaponType": "sword",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Odette",
+      "rarity": 5
+    },
+    {
+      "id": "ororon",
+      "name": "欧洛伦",
+      "weaponType": "bow",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Olorun",
+      "rarity": 4
+    },
+    {
+      "id": "prune",
+      "name": "布伦妮",
+      "weaponType": "catalyst",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Prune",
+      "rarity": 4
+    },
+    {
+      "id": "qiqi",
+      "name": "七七",
+      "weaponType": "sword",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Qiqi",
+      "rarity": 5
+    },
+    {
+      "id": "raidenshogun",
+      "name": "雷电将军",
+      "weaponType": "polearm",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Shougun",
+      "rarity": 5
+    },
+    {
+      "id": "razor",
+      "name": "雷泽",
+      "weaponType": "claymore",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Razor",
+      "rarity": 4
+    },
+    {
+      "id": "rosaria",
+      "name": "罗莎莉亚",
+      "weaponType": "polearm",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Rosaria",
+      "rarity": 4
+    },
+    {
+      "id": "sandrone",
+      "name": "桑多涅",
+      "weaponType": "claymore",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_MarionetteNew",
+      "rarity": 5
+    },
+    {
+      "id": "sangonomiyakokomi",
+      "name": "珊瑚宫心海",
+      "weaponType": "catalyst",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Kokomi",
+      "rarity": 5
+    },
+    {
+      "id": "sayu",
+      "name": "早柚",
+      "weaponType": "claymore",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Sayu",
+      "rarity": 4
+    },
+    {
+      "id": "sethos",
+      "name": "赛索斯",
+      "weaponType": "bow",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Sethos",
+      "rarity": 4
+    },
+    {
+      "id": "shenhe",
+      "name": "申鹤",
+      "weaponType": "polearm",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Shenhe",
+      "rarity": 5
+    },
+    {
+      "id": "shikanoinheizou",
+      "name": "鹿野院平藏",
+      "weaponType": "catalyst",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Heizo",
+      "rarity": 4
+    },
+    {
+      "id": "sigewinne",
+      "name": "希格雯",
+      "weaponType": "bow",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Sigewinne",
+      "rarity": 5
+    },
+    {
+      "id": "skirk",
+      "name": "丝柯克",
+      "weaponType": "sword",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_SkirkNew",
+      "rarity": 5
+    },
+    {
+      "id": "sucrose",
+      "name": "砂糖",
+      "weaponType": "catalyst",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Sucrose",
+      "rarity": 4
+    },
+    {
+      "id": "tartaglia",
+      "name": "达达利亚",
+      "weaponType": "bow",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Tartaglia",
+      "rarity": 5
+    },
+    {
+      "id": "thoma",
+      "name": "托马",
+      "weaponType": "polearm",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Tohma",
+      "rarity": 4
+    },
+    {
+      "id": "tighnari",
+      "name": "提纳里",
+      "weaponType": "bow",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_Tighnari",
+      "rarity": 5
+    },
+    {
+      "id": "varesa",
+      "name": "瓦雷莎",
+      "weaponType": "catalyst",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Varesa",
+      "rarity": 5
+    },
+    {
+      "id": "varka",
+      "name": "法尔伽",
+      "weaponType": "claymore",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Varka",
+      "rarity": 5
+    },
+    {
+      "id": "venti",
+      "name": "温迪",
+      "weaponType": "bow",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Venti",
+      "rarity": 5
+    },
+    {
+      "id": "vodyanitsa",
+      "name": "沃雅妮莎",
+      "weaponType": "catalyst",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Vodyanitsa",
+      "rarity": 5
+    },
+    {
+      "id": "wanderer",
+      "name": "流浪者",
+      "weaponType": "catalyst",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Wanderer",
+      "rarity": 5
+    },
+    {
+      "id": "wriothesley",
+      "name": "莱欧斯利",
+      "weaponType": "catalyst",
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Wriothesley",
+      "rarity": 5
+    },
+    {
+      "id": "xiangling",
+      "name": "香菱",
+      "weaponType": "polearm",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Xiangling",
+      "rarity": 4
+    },
+    {
+      "id": "xianyun",
+      "name": "闲云",
+      "weaponType": "catalyst",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Liuyun",
+      "rarity": 5
+    },
+    {
+      "id": "xiao",
+      "name": "魈",
+      "weaponType": "polearm",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Xiao",
+      "rarity": 5
+    },
+    {
+      "id": "xilonen",
+      "name": "希诺宁",
+      "weaponType": "sword",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Xilonen",
+      "rarity": 5
+    },
+    {
+      "id": "xingqiu",
+      "name": "行秋",
+      "weaponType": "sword",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Xingqiu",
+      "rarity": 4
+    },
+    {
+      "id": "xinyan",
+      "name": "辛焱",
+      "weaponType": "claymore",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Xinyan",
+      "rarity": 4
+    },
+    {
+      "id": "yaemiko",
+      "name": "八重神子",
+      "weaponType": "catalyst",
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Yae",
+      "rarity": 5
+    },
+    {
+      "id": "yanfei",
+      "name": "烟绯",
+      "weaponType": "catalyst",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Feiyan",
+      "rarity": 4
+    },
+    {
+      "id": "yaoyao",
+      "name": "瑶瑶",
+      "weaponType": "polearm",
+      "element": "dendro",
+      "icon": "UI_AvatarIcon_Yaoyao",
+      "rarity": 4
+    },
+    {
+      "id": "yelan",
+      "name": "夜兰",
+      "weaponType": "bow",
+      "element": "hydro",
+      "icon": "UI_AvatarIcon_Yelan",
+      "rarity": 5
+    },
+    {
+      "id": "yoimiya",
+      "name": "宵宫",
+      "weaponType": "bow",
+      "element": "pyro",
+      "icon": "UI_AvatarIcon_Yoimiya",
+      "rarity": 5
+    },
+    {
+      "id": "yumemizukimizuki",
+      "name": "梦见月瑞希",
+      "weaponType": "catalyst",
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Mizuki",
+      "rarity": 5
+    },
+    {
+      "id": "yunjin",
+      "name": "云堇",
+      "weaponType": "polearm",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Yunjin",
+      "rarity": 4
+    },
+    {
+      "id": "zhongli",
+      "name": "钟离",
+      "weaponType": "polearm",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Zhongli",
+      "rarity": 5
+    },
+    {
+      "id": "zibai",
+      "name": "兹白",
+      "weaponType": "sword",
+      "element": "geo",
+      "icon": "UI_AvatarIcon_Zibai",
+      "rarity": 5
+    },
+    {
+      "id": "anastasya",
+      "name": "安娜丝塔夏",
+      "weaponType": "bow",
+      "rarity": 5,
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Anastasya"
+    },
+    {
+      "id": "danica",
+      "name": "达妮卡",
+      "weaponType": "claymore",
+      "rarity": 5,
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Danica"
+    },
+    {
+      "id": "lohen",
+      "name": "洛恩",
+      "weaponType": "polearm",
+      "rarity": 5,
+      "element": "cryo",
+      "icon": "UI_AvatarIcon_Lohen"
+    },
+    {
+      "id": "mitya",
+      "name": "米提亚",
+      "weaponType": "catalyst",
+      "rarity": 5,
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Mitya"
+    },
+    {
+      "id": "valeriy",
+      "name": "瓦列里",
+      "weaponType": "sword",
+      "rarity": 4,
+      "element": "electro",
+      "icon": "UI_AvatarIcon_Valeriy"
+    },
+    {
+      "id": "vesna",
+      "name": "薇斯纳",
+      "weaponType": "sword",
+      "rarity": 5,
+      "element": "anemo",
+      "icon": "UI_AvatarIcon_Vesna"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "absolution",
+      "name": "赦罪",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "akuoumaru",
+      "name": "恶王丸",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "alleyhunter",
+      "name": "暗巷猎手",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "amenomakageuchi",
+      "name": "天目影打刀",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "amosbow",
+      "name": "阿莫斯之弓",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "angelosheptades",
+      "name": "尘光七谕",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "apprenticesnotes",
+      "name": "学徒笔记",
+      "weaponType": "catalyst",
+      "rarity": 1
+    },
+    {
+      "id": "aquasimulacra",
+      "name": "若水",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "aquilafavonia",
+      "name": "风鹰剑",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "ashgravendrinkinghorn",
+      "name": "苍纹角杯",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "astralvulturescrimsonplumage",
+      "name": "星鹫赤羽",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "ateaspoonoftranscendence",
+      "name": "超越之匙",
+      "weaponType": "claymore",
+      "rarity": 5
+    },
+    {
+      "id": "athameartis",
+      "name": "黑蚀",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "athousandblazingsuns",
+      "name": "焚曜千阳",
+      "weaponType": "claymore",
+      "rarity": 5
+    },
+    {
+      "id": "athousandfloatingdreams",
+      "name": "千夜浮梦",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "azurelight",
+      "name": "苍耀",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "balladoftheboundlessblue",
+      "name": "无垠蔚蓝之歌",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "balladofthefjords",
+      "name": "峡湾长歌",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "beaconofthereedsea",
+      "name": "苇海信标",
+      "weaponType": "claymore",
+      "rarity": 5
+    },
+    {
+      "id": "beginnersprotector",
+      "name": "新手长枪",
+      "weaponType": "polearm",
+      "rarity": 1
+    },
+    {
+      "id": "beyondthechrysalis",
+      "name": "蝶变",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "blackcliffagate",
+      "name": "黑岩绯玉",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "blackclifflongsword",
+      "name": "黑岩长剑",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "blackcliffpole",
+      "name": "黑岩刺枪",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "blackcliffslasher",
+      "name": "黑岩斩刀",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "blackcliffwarbow",
+      "name": "黑岩战弓",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "blackmarrowlantern",
+      "name": "乌髓孑灯",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "blacktassel",
+      "name": "黑缨枪",
+      "weaponType": "polearm",
+      "rarity": 3
+    },
+    {
+      "id": "bladeofatonement",
+      "name": "救赎之斩",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "bloodsoakedruins",
+      "name": "血染荒城",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "bloodtaintedgreatsword",
+      "name": "沐浴龙血的剑",
+      "weaponType": "claymore",
+      "rarity": 3
+    },
+    {
+      "id": "breezebornerefrain",
+      "name": "柔风游弦",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "calamityofeshu",
+      "name": "厄水之祸",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "calamityqueller",
+      "name": "息灾",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "cashflowsupervision",
+      "name": "金流监督",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "chainbreaker",
+      "name": "碎链",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "cinnabarspindle",
+      "name": "辰砂之纺锤",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "clashofkings",
+      "name": "群王局戏",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "cloudforged",
+      "name": "筑云",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "compoundbow",
+      "name": "钢轮弓",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "coolsteel",
+      "name": "冷刃",
+      "weaponType": "sword",
+      "rarity": 3
+    },
+    {
+      "id": "covenantoffrostandsnow",
+      "name": "霜雪誓约",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "cranesechoingcall",
+      "name": "鹤鸣余音",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "crescentpike",
+      "name": "流月针",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "crimsonmoonssemblance",
+      "name": "赤月之形",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "darkironsword",
+      "name": "暗铁剑",
+      "weaponType": "sword",
+      "rarity": 3
+    },
+    {
+      "id": "dawningfrost",
+      "name": "霜辰",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "deathmatch",
+      "name": "决斗之枪",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "debateclub",
+      "name": "以理服人",
+      "weaponType": "claymore",
+      "rarity": 3
+    },
+    {
+      "id": "dialoguesofthedesertsages",
+      "name": "沙中伟贤的对答",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "disasterandremorse",
+      "name": "灾悔",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "dodocotales",
+      "name": "嘟嘟可故事集",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "dragonsbane",
+      "name": "匣里灭辰",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "dragonspinespear",
+      "name": "龙脊长枪",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "dullblade",
+      "name": "无锋剑",
+      "weaponType": "sword",
+      "rarity": 1
+    },
+    {
+      "id": "earthshaker",
+      "name": "撼地者",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "echoesoftheheart",
+      "name": "寸心余响",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "elegyfortheend",
+      "name": "终末嗟叹之诗",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "emberwell",
+      "name": "引火之源",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "emeraldorb",
+      "name": "翡玉法球",
+      "weaponType": "catalyst",
+      "rarity": 3
+    },
+    {
+      "id": "endoftheline",
+      "name": "竭泽",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "engulfinglightning",
+      "name": "薙草之稻光",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "etherlightspindlelute",
+      "name": "天光的纺琴",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "everlastingmoonglow",
+      "name": "不灭月华",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "exaiphanesblade",
+      "name": "星锋剑",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "eyeofperception",
+      "name": "昭心",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "fadingtwilight",
+      "name": "落霞",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "fangofthemountainking",
+      "name": "山王长牙",
+      "weaponType": "claymore",
+      "rarity": 5
+    },
+    {
+      "id": "favoniuscodex",
+      "name": "西风秘典",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "favoniusgreatsword",
+      "name": "西风大剑",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "favoniuslance",
+      "name": "西风长枪",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "favoniussword",
+      "name": "西风剑",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "favoniuswarbow",
+      "name": "西风猎弓",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "ferrousshadow",
+      "name": "铁影阔剑",
+      "weaponType": "claymore",
+      "rarity": 3
+    },
+    {
+      "id": "festeringdesire",
+      "name": "腐殖之剑",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "filletblade",
+      "name": "吃虎鱼刀",
+      "weaponType": "sword",
+      "rarity": 3
+    },
+    {
+      "id": "finaleofthedeep",
+      "name": "海渊终曲",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "flameforgedinsight",
+      "name": "拾慧铸熔",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "fleuvecendreferryman",
+      "name": "灰河渡手",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "flowerwreathedfeathers",
+      "name": "缀花之翎",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "flowingpurity",
+      "name": "纯水流华",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "fluteofezpitzal",
+      "name": "息燧之笛",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "footprintoftherainbow",
+      "name": "虹的行迹",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "forestregalia",
+      "name": "森林王器",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "forgedbythegoldenmelody",
+      "name": "金律铸影",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "fracturedhalo",
+      "name": "支离轮光",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "freedomsworn",
+      "name": "苍古自由之誓",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "frostbearer",
+      "name": "忍冬之果",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "frostbreath",
+      "name": "寒息",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "fruitfulhook",
+      "name": "硕果钩",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "fruitoffulfillment",
+      "name": "盈满之实",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "gestofthemightywolf",
+      "name": "狼的武功歌",
+      "weaponType": "claymore",
+      "rarity": 5
+    },
+    {
+      "id": "goldenfrostboundoath",
+      "name": "霜结的誓金枝",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "hakushinring",
+      "name": "白辰之环",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "halberd",
+      "name": "钺矛",
+      "weaponType": "polearm",
+      "rarity": 3
+    },
+    {
+      "id": "hamayumi",
+      "name": "破魔之弓",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "harangeppakufutsu",
+      "name": "波乱月白经津",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "harbingerofdawn",
+      "name": "黎明神剑",
+      "weaponType": "sword",
+      "rarity": 3
+    },
+    {
+      "id": "hereticsmoltenblade",
+      "name": "熔猎异端之刃",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "huntersbow",
+      "name": "猎弓",
+      "weaponType": "bow",
+      "rarity": 1
+    },
+    {
+      "id": "hunterspath",
+      "name": "猎人之径",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "hymnofthemaelstrom",
+      "name": "漩流颂歌",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "ibispiercer",
+      "name": "鹮穿之喙",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "ironpoint",
+      "name": "铁尖枪",
+      "weaponType": "polearm",
+      "rarity": 2
+    },
+    {
+      "id": "ironsting",
+      "name": "铁蜂刺",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "jadefallssplendor",
+      "name": "碧落之珑",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "jadevista",
+      "name": "悬黎千钧",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "kagotsurubeisshin",
+      "name": "笼钓瓶一心",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "kagurasverity",
+      "name": "神乐之真意",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "katsuragikirinagamasa",
+      "name": "桂木斩长正",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "keyofkhajnisut",
+      "name": "圣显之钥",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "kingssquire",
+      "name": "王下近侍",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "kitaincrossspear",
+      "name": "喜多院十文字",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "lightbearingmoonshard",
+      "name": "朏魄含光",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "lightoffoliarincision",
+      "name": "裁叶萃光",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "lionsroar",
+      "name": "匣里龙吟",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "lithicblade",
+      "name": "千岩古剑",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "lithicspear",
+      "name": "千岩长枪",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "lostprayertothesacredwinds",
+      "name": "四风原典",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "lumidouceelegy",
+      "name": "柔灯挽歌",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "luxurioussealord",
+      "name": "衔珠海皇",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "magicguide",
+      "name": "魔导绪论",
+      "weaponType": "catalyst",
+      "rarity": 3
+    },
+    {
+      "id": "mailedflower",
+      "name": "饰铁之花",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "makhairaaquamarine",
+      "name": "玛海菈的水色",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "mappamare",
+      "name": "万国诸海图谱",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "masterkey",
+      "name": "万能钥匙",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "memoryofdust",
+      "name": "尘世之锁",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "messenger",
+      "name": "信使",
+      "weaponType": "bow",
+      "rarity": 3
+    },
+    {
+      "id": "missivewindspear",
+      "name": "风信之锋",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "mistsplitterreforged",
+      "name": "雾切之回光",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "mitternachtswaltz",
+      "name": "幽夜华尔兹",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "moonpiercer",
+      "name": "贯月矢",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "moonweaversdawn",
+      "name": "织月者的曙色",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "mountainbracingbolt",
+      "name": "镇山之钉",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "mouunsmoon",
+      "name": "曚云之月",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "newbough",
+      "name": "新枝",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "nightweaverslookingglass",
+      "name": "纺夜天镜",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "nocturnescurtaincall",
+      "name": "帷间夜曲",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "oathsworneye",
+      "name": "证誓之明瞳",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "oldmercspal",
+      "name": "佣兵重剑",
+      "weaponType": "claymore",
+      "rarity": 2
+    },
+    {
+      "id": "otherworldlystory",
+      "name": "异世界行记",
+      "weaponType": "catalyst",
+      "rarity": 3
+    },
+    {
+      "id": "peakpatrolsong",
+      "name": "岩峰巡歌",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "pocketgrimoire",
+      "name": "口袋魔导书",
+      "weaponType": "catalyst",
+      "rarity": 2
+    },
+    {
+      "id": "polarstar",
+      "name": "冬极白星",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "portablepowersaw",
+      "name": "便携动力锯",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "predator",
+      "name": "掠食者",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "primordialjadecutter",
+      "name": "磐岩结绿",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "primordialjadewingedspear",
+      "name": "和璞鸢",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "prospectorsdrill",
+      "name": "勘探钻机",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "prospectorsshovel",
+      "name": "掘金之锹",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "prototypeamber",
+      "name": "试作金珀",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "prototypearchaic",
+      "name": "试作古华",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "prototypecrescent",
+      "name": "试作澹月",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "prototyperancour",
+      "name": "试作斩岩",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "prototypestarglitter",
+      "name": "试作星镰",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "rainbowserpentsrainbow",
+      "name": "虹蛇的雨弦",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "rainslasher",
+      "name": "雨裁",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "rangegauge",
+      "name": "测距规",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "ravenbow",
+      "name": "鸦羽弓",
+      "weaponType": "bow",
+      "rarity": 3
+    },
+    {
+      "id": "recurvebow",
+      "name": "反曲弓",
+      "weaponType": "bow",
+      "rarity": 3
+    },
+    {
+      "id": "redhornstonethresher",
+      "name": "赤角石溃杵",
+      "weaponType": "claymore",
+      "rarity": 5
+    },
+    {
+      "id": "reliquaryoftruth",
+      "name": "真语秘匣",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "rightfulreward",
+      "name": "公义的酬报",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "ringofyaxche",
+      "name": "木棉之环",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "royalbow",
+      "name": "宗室长弓",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "royalgreatsword",
+      "name": "宗室大剑",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "royalgrimoire",
+      "name": "宗室秘法录",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "royallongsword",
+      "name": "宗室长剑",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "royalspear",
+      "name": "宗室猎枪",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "rust",
+      "name": "弓藏",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "sacrificersstaff",
+      "name": "圣祭者的辉杖",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "sacrificialbow",
+      "name": "祭礼弓",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "sacrificialfragments",
+      "name": "祭礼残章",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "sacrificialgreatsword",
+      "name": "祭礼大剑",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "sacrificialjade",
+      "name": "遗祀玉珑",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "sacrificialsword",
+      "name": "祭礼剑",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "sapwoodblade",
+      "name": "原木刀",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "scionoftheblazingsun",
+      "name": "烈阳之嗣",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "seasonedhuntersbow",
+      "name": "历练的猎弓",
+      "weaponType": "bow",
+      "rarity": 2
+    },
+    {
+      "id": "sequenceofsolitude",
+      "name": "冷寂迸音",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "serenityscall",
+      "name": "谧音吹哨",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "serpentspine",
+      "name": "螭骨剑",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "sharpshootersoath",
+      "name": "神射手之誓",
+      "weaponType": "bow",
+      "rarity": 3
+    },
+    {
+      "id": "silverlight",
+      "name": "银釭",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "silvershowerheartstrings",
+      "name": "白雨心弦",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "silversword",
+      "name": "银剑",
+      "weaponType": "sword",
+      "rarity": 2
+    },
+    {
+      "id": "skyridergreatsword",
+      "name": "飞天大御剑",
+      "weaponType": "claymore",
+      "rarity": 3
+    },
+    {
+      "id": "skyridersword",
+      "name": "飞天御剑",
+      "weaponType": "sword",
+      "rarity": 3
+    },
+    {
+      "id": "skywardatlas",
+      "name": "天空之卷",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "skywardblade",
+      "name": "天空之刃",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "skywardharp",
+      "name": "天空之翼",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "skywardpride",
+      "name": "天空之傲",
+      "weaponType": "claymore",
+      "rarity": 5
+    },
+    {
+      "id": "skywardspine",
+      "name": "天空之脊",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "slingshot",
+      "name": "弹弓",
+      "weaponType": "bow",
+      "rarity": 3
+    },
+    {
+      "id": "snarehook",
+      "name": "罗网勾针",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "snowtombedstarsilver",
+      "name": "雪葬的星银",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "solarpearl",
+      "name": "匣里日月",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "songofbrokenpines",
+      "name": "松籁响起之时",
+      "weaponType": "claymore",
+      "rarity": 5
+    },
+    {
+      "id": "songofstillness",
+      "name": "静谧之曲",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "songofthevigil",
+      "name": "戍望谣歌",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "splendoroftranquilwaters",
+      "name": "静水流涌之辉",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "staffofhoma",
+      "name": "护摩之杖",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "staffofthescarletsands",
+      "name": "赤沙之杖",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "starcallerswatch",
+      "name": "祭星者之望",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "starsealededict",
+      "name": "秘星典谕",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "sturdybone",
+      "name": "弥坚骨",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "summitshaper",
+      "name": "斫峰之刃",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "sunnymorningsleepin",
+      "name": "寝正月初晴",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "surfsup",
+      "name": "冲浪时光",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "swordofdescension",
+      "name": "降临之剑",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "swordofnarzissenkreuz",
+      "name": "水仙十字之剑",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "symphonistofscents",
+      "name": "香韵奏者",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "talkingstick",
+      "name": "聊聊棒",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "tamayurateinoohanashi",
+      "name": "且住亭御咄",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "thealleyflash",
+      "name": "暗巷闪光",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "thebell",
+      "name": "钟剑",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "theblacksword",
+      "name": "黑剑",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "thecatch",
+      "name": "「渔获」",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "thedaybreakchronicles",
+      "name": "黎明破晓之史",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "thedockhandsassistant",
+      "name": "船坞长剑",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "thefirstgreatmagic",
+      "name": "最初的大魔术",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "theflute",
+      "name": "笛剑",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "thestringless",
+      "name": "绝弦",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "theunforged",
+      "name": "无工之剑",
+      "weaponType": "claymore",
+      "rarity": 5
+    },
+    {
+      "id": "theviridescenthunt",
+      "name": "苍翠猎弓",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "thewidsith",
+      "name": "流浪乐章",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "thrillingtalesofdragonslayers",
+      "name": "讨龙英杰谭",
+      "weaponType": "catalyst",
+      "rarity": 3
+    },
+    {
+      "id": "thunderingpulse",
+      "name": "飞雷之弦振",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "tidalshadow",
+      "name": "浪影阔剑",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "tomeoftheeternalflow",
+      "name": "万世流涌大典",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "toukaboushigure",
+      "name": "东花坊时雨",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "travelershandysword",
+      "name": "旅行剑",
+      "weaponType": "sword",
+      "rarity": 3
+    },
+    {
+      "id": "tulaytullahsremembrance",
+      "name": "图莱杜拉的回忆",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "twinnephrite",
+      "name": "甲级宝珏",
+      "weaponType": "catalyst",
+      "rarity": 3
+    },
+    {
+      "id": "ultimateoverlordsmegamagicsword",
+      "name": "「究极霸王超级魔剑」",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "urakumisugiri",
+      "name": "有乐御簾切",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "verdict",
+      "name": "裁断",
+      "weaponType": "claymore",
+      "rarity": 5
+    },
+    {
+      "id": "vividnotions",
+      "name": "溢彩心念",
+      "weaponType": "catalyst",
+      "rarity": 5
+    },
+    {
+      "id": "vortexvanquisher",
+      "name": "贯虹之槊",
+      "weaponType": "polearm",
+      "rarity": 5
+    },
+    {
+      "id": "wanderingevenstar",
+      "name": "流浪的晚星",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "wastergreatsword",
+      "name": "训练大剑",
+      "weaponType": "claymore",
+      "rarity": 1
+    },
+    {
+      "id": "wavebreakersfin",
+      "name": "断浪长鳍",
+      "weaponType": "polearm",
+      "rarity": 4
+    },
+    {
+      "id": "waveridingwhirl",
+      "name": "乘浪的回旋",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "whiteblind",
+      "name": "白影剑",
+      "weaponType": "claymore",
+      "rarity": 4
+    },
+    {
+      "id": "whiteirongreatsword",
+      "name": "白铁大剑",
+      "weaponType": "claymore",
+      "rarity": 3
+    },
+    {
+      "id": "whitelakefrostfeather",
+      "name": "白湖冬羽",
+      "weaponType": "sword",
+      "rarity": 5
+    },
+    {
+      "id": "whitetassel",
+      "name": "白缨枪",
+      "weaponType": "polearm",
+      "rarity": 3
+    },
+    {
+      "id": "windblumeode",
+      "name": "风花之颂",
+      "weaponType": "bow",
+      "rarity": 4
+    },
+    {
+      "id": "wineandsong",
+      "name": "暗巷的酒与诗",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "wintersheavyheart",
+      "name": "凝雪沉心",
+      "weaponType": "catalyst",
+      "rarity": 4
+    },
+    {
+      "id": "wolffang",
+      "name": "狼牙",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "wolfsgravestone",
+      "name": "狼的末路",
+      "weaponType": "claymore",
+      "rarity": 5
+    },
+    {
+      "id": "xiphosmoonlight",
+      "name": "西福斯的月光",
+      "weaponType": "sword",
+      "rarity": 4
+    },
+    {
+      "id": "silverdawn",
+      "name": "银昼",
+      "weaponType": "bow",
+      "rarity": 5
+    },
+    {
+      "id": "torrentsofspring",
+      "name": "春潮",
+      "weaponType": "claymore",
+      "rarity": 5
+    }
+  ],
+  "sets": [
+    {
+      "id": "adaycarvedfromrisingwinds",
+      "name": "风起之日"
+    },
+    {
+      "id": "archaicpetra",
+      "name": "悠古的磐岩"
+    },
+    {
+      "id": "aubadeofmorningstarandmoon",
+      "name": "晨星与月的晓歌"
+    },
+    {
+      "id": "berserker",
+      "name": "战狂"
+    },
+    {
+      "id": "blizzardstrayer",
+      "name": "冰风迷途的勇士"
+    },
+    {
+      "id": "bloodstainedchivalry",
+      "name": "染血的骑士道"
+    },
+    {
+      "id": "braveheart",
+      "name": "勇士之心"
+    },
+    {
+      "id": "celestialgift",
+      "name": "天之美赐"
+    },
+    {
+      "id": "crimsonwitchofflames",
+      "name": "炽烈的炎之魔女"
+    },
+    {
+      "id": "deepwoodmemories",
+      "name": "深林的记忆"
+    },
+    {
+      "id": "defenderswill",
+      "name": "守护之心"
+    },
+    {
+      "id": "desertpavilionchronicle",
+      "name": "沙上楼阁史话"
+    },
+    {
+      "id": "disenchantmentindeepshadow",
+      "name": "影中沉凝的幻灭"
+    },
+    {
+      "id": "echoesofanoffering",
+      "name": "来歆余响"
+    },
+    {
+      "id": "emblemofseveredfate",
+      "name": "绝缘之旗印"
+    },
+    {
+      "id": "finaleofthedeepgalleries",
+      "name": "深廊终曲"
+    },
+    {
+      "id": "flowerofparadiselost",
+      "name": "乐园遗落之花"
+    },
+    {
+      "id": "fragmentofharmonicwhimsy",
+      "name": "谐律异想断章"
+    },
+    {
+      "id": "gambler",
+      "name": "赌徒"
+    },
+    {
+      "id": "gildeddreams",
+      "name": "饰金之梦"
+    },
+    {
+      "id": "gladiatorsfinale",
+      "name": "角斗士的终幕礼"
+    },
+    {
+      "id": "goldentroupe",
+      "name": "黄金剧团"
+    },
+    {
+      "id": "heartofdepth",
+      "name": "沉沦之心"
+    },
+    {
+      "id": "heartofthefurnace",
+      "name": "炉火融炼之心"
+    },
+    {
+      "id": "huskofopulentdreams",
+      "name": "华馆梦醒形骸记"
+    },
+    {
+      "id": "instructor",
+      "name": "教官"
+    },
+    {
+      "id": "lavawalker",
+      "name": "渡过烈火的贤人"
+    },
+    {
+      "id": "longnightsoath",
+      "name": "长夜之誓"
+    },
+    {
+      "id": "maidenbeloved",
+      "name": "被怜爱的少女"
+    },
+    {
+      "id": "marechausseehunter",
+      "name": "逐影猎人"
+    },
+    {
+      "id": "martialartist",
+      "name": "武人"
+    },
+    {
+      "id": "nightoftheskysunveiling",
+      "name": "穹境示现之夜"
+    },
+    {
+      "id": "nighttimewhispersintheechoingwoods",
+      "name": "回声之林夜话"
+    },
+    {
+      "id": "noblesseoblige",
+      "name": "昔日宗室之仪"
+    },
+    {
+      "id": "nymphsdream",
+      "name": "水仙之梦"
+    },
+    {
+      "id": "obsidiancodex",
+      "name": "黑曜秘典"
+    },
+    {
+      "id": "oceanhuedclam",
+      "name": "海染砗磲"
+    },
+    {
+      "id": "paleflame",
+      "name": "苍白之火"
+    },
+    {
+      "id": "resolutionofsojourner",
+      "name": "行者之心"
+    },
+    {
+      "id": "retracingbolide",
+      "name": "逆飞的流星"
+    },
+    {
+      "id": "scarletproof",
+      "name": "血红之证"
+    },
+    {
+      "id": "scholar",
+      "name": "学士"
+    },
+    {
+      "id": "scrolloftheheroofcindercity",
+      "name": "烬城勇者绘卷"
+    },
+    {
+      "id": "shimenawasreminiscence",
+      "name": "追忆之注连"
+    },
+    {
+      "id": "silkenmoonsserenade",
+      "name": "纺月的夜歌"
+    },
+    {
+      "id": "songofdayspast",
+      "name": "昔时之歌"
+    },
+    {
+      "id": "tenacityofthemillelith",
+      "name": "千岩牢固"
+    },
+    {
+      "id": "theexile",
+      "name": "流放者"
+    },
+    {
+      "id": "thunderingfury",
+      "name": "如雷的盛怒"
+    },
+    {
+      "id": "thundersoother",
+      "name": "平息鸣雷的尊者"
+    },
+    {
+      "id": "unfinishedreverie",
+      "name": "未竟的遐思"
+    },
+    {
+      "id": "vermillionhereafter",
+      "name": "辰砂往生录"
+    },
+    {
+      "id": "viridescentvenerer",
+      "name": "翠绿之影"
+    },
+    {
+      "id": "vourukashasglow",
+      "name": "花海甘露之光"
+    },
+    {
+      "id": "wandererstroupe",
+      "name": "流浪大地的乐团"
+    },
+    {
+      "id": "empyreansojourn",
+      "name": "遥天奉翠华引"
+    },
+    {
+      "id": "epochaladvent",
+      "name": "肇史之遗"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "cryowhopperflower",
+      "name": "冰霜骗骗花",
+      "res": {
+        "pyro": 10,
+        "hydro": 10,
+        "cryo": 50,
+        "electro": 10,
+        "dendro": 10,
+        "geo": 10,
+        "anemo": 10,
+        "physical": 10
+      }
+    },
+    {
+      "id": "electrowhopperflower",
+      "name": "电气骗骗花",
+      "res": {
+        "pyro": 10,
+        "hydro": 10,
+        "cryo": 10,
+        "electro": 50,
+        "dendro": 10,
+        "geo": 10,
+        "anemo": 10,
+        "physical": 10
+      }
+    },
+    {
+      "id": "hilichurl",
+      "name": "丘丘人",
+      "res": {
+        "pyro": 10,
+        "hydro": 10,
+        "cryo": 10,
+        "electro": 10,
+        "dendro": 10,
+        "geo": 10,
+        "anemo": 10,
+        "physical": 10
+      }
+    },
+    {
+      "id": "jadeplumeterrorshroom",
+      "name": "翠翎恐蕈",
+      "res": {
+        "pyro": 25,
+        "hydro": 25,
+        "cryo": 25,
+        "electro": 25,
+        "dendro": 80,
+        "geo": 25,
+        "anemo": 25,
+        "physical": 25
+      }
+    },
+    {
+      "id": "maguukenki",
+      "name": "魔偶剑鬼",
+      "res": {
+        "pyro": 10,
+        "hydro": 10,
+        "cryo": 10,
+        "electro": 10,
+        "dendro": 10,
+        "geo": 10,
+        "anemo": 10,
+        "physical": 10
+      }
+    },
+    {
+      "id": "pyrowhopperflower",
+      "name": "炽热骗骗花",
+      "res": {
+        "pyro": 50,
+        "hydro": 10,
+        "cryo": 10,
+        "electro": 10,
+        "dendro": 10,
+        "geo": 10,
+        "anemo": 10,
+        "physical": 10
+      }
+    },
+    {
+      "id": "ruindrakeearthguard",
+      "name": "遗迹龙兽·地巡",
+      "res": {
+        "pyro": 10,
+        "hydro": 10,
+        "cryo": 10,
+        "electro": 10,
+        "dendro": 10,
+        "geo": 10,
+        "anemo": 10,
+        "physical": 50
+      }
+    },
+    {
+      "id": "ruingrader",
+      "name": "遗迹重机",
+      "res": {
+        "pyro": 10,
+        "hydro": 10,
+        "cryo": 10,
+        "electro": 10,
+        "dendro": 10,
+        "geo": 10,
+        "anemo": 10,
+        "physical": 70
+      }
+    },
+    {
+      "id": "ruinguard",
+      "name": "遗迹守卫",
+      "res": {
+        "pyro": 10,
+        "hydro": 10,
+        "cryo": 10,
+        "electro": 10,
+        "dendro": 10,
+        "geo": 10,
+        "anemo": 10,
+        "physical": 70
+      }
+    },
+    {
+      "id": "ruinhunter",
+      "name": "遗迹猎者",
+      "res": {
+        "pyro": 10,
+        "hydro": 10,
+        "cryo": 10,
+        "electro": 10,
+        "dendro": 10,
+        "geo": 10,
+        "anemo": 10,
+        "physical": 50
+      }
+    }
+  ]
+}

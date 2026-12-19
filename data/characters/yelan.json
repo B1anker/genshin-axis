@@ -1,0 +1,4143 @@
+{
+  "id": "yelan",
+  "yattaId": "10000060",
+  "catalogId": "yelan",
+  "inCatalog": true,
+  "name": "夜兰",
+  "originalName": "夜兰",
+  "route": "Yelan",
+  "title": "兰生幽谷",
+  "detail": "自称供职于总务司的神秘人士，却又是总务司名录里的「不存在之人」。",
+  "rarity": 5,
+  "element": "hydro",
+  "elementName": "水",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "LIYUE",
+  "regionName": "璃月",
+  "native": "岩上茶室",
+  "constellationName": "幽客座",
+  "bodyType": "LADY",
+  "birthday": [
+    4,
+    20
+  ],
+  "release": 1653944400,
+  "cv": {
+    "EN": "劳拉·波斯特",
+    "CHS": "徐慧",
+    "JP": "远藤绫",
+    "KR": "玟我"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Yelan",
+    "path": "icons/characters/UI_AvatarIcon_Yelan.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Yelan.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1124.9176,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 18.9924,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 42.65879,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 964.51514,
+            "displayValue": 964.52,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 36.5769,
+            "displayValue": 36.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 16.283075,
+            "displayValue": 16.28,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100033,
+            "name": "星螺",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100033"
+          },
+          {
+            "id": 104121,
+            "name": "涤净青金碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104121"
+          },
+          {
+            "id": 112032,
+            "name": "新兵的徽记",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112032"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1649.8285,
+            "displayValue": 1649.83,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 62.56575,
+            "displayValue": 62.57,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 27.85263,
+            "displayValue": 27.85,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100033,
+            "name": "星螺",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100033"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112032,
+            "name": "新兵的徽记",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112032"
+          },
+          {
+            "id": 113035,
+            "name": "符纹之齿",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113035"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2563.5796,
+            "displayValue": 2563.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 97.21755,
+            "displayValue": 97.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 43.2787,
+            "displayValue": 43.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100033,
+            "name": "星螺",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100033"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112033,
+            "name": "士官的徽记",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112033"
+          },
+          {
+            "id": 113035,
+            "name": "符纹之齿",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113035"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3248.893,
+            "displayValue": 3248.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 123.2064,
+            "displayValue": 123.21,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 54.848255,
+            "displayValue": 54.85,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100033,
+            "name": "星螺",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100033"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112033,
+            "name": "士官的徽记",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112033"
+          },
+          {
+            "id": 113035,
+            "name": "符纹之齿",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113035"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3934.2065,
+            "displayValue": 3934.21,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 149.19525,
+            "displayValue": 149.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 66.41781,
+            "displayValue": 66.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100033,
+            "name": "星螺",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100033"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112034,
+            "name": "尉官的徽记",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112034"
+          },
+          {
+            "id": 113035,
+            "name": "符纹之齿",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113035"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4619.52,
+            "displayValue": 4619.52,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 175.1841,
+            "displayValue": 175.18,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 77.987366,
+            "displayValue": 77.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100033,
+            "name": "星螺",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100033"
+          },
+          {
+            "id": 104124,
+            "name": "涤净青金",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104124"
+          },
+          {
+            "id": 112034,
+            "name": "尉官的徽记",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112034"
+          },
+          {
+            "id": 113035,
+            "name": "符纹之齿",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113035"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1124.92,
+      "atk": 18.99,
+      "def": 42.66
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2918.04,
+      "atk": 49.27,
+      "def": 110.66
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3882.55,
+      "atk": 65.55,
+      "def": 147.23
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5809.54,
+      "atk": 98.08,
+      "def": 220.31
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 6494.85,
+      "atk": 109.65,
+      "def": 246.3,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 7472.4,
+      "atk": 126.16,
+      "def": 283.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 8386.15,
+      "atk": 141.58,
+      "def": 318.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 9373.83,
+      "atk": 158.26,
+      "def": 355.47,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 10059.14,
+      "atk": 169.83,
+      "def": 381.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 11055.82,
+      "atk": 186.66,
+      "def": 419.26,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 11741.13,
+      "atk": 198.23,
+      "def": 445.25,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 12749.06,
+      "atk": 215.24,
+      "def": 483.47,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 13434.37,
+      "atk": 226.81,
+      "def": 509.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 14450.17,
+      "atk": 243.96,
+      "def": 547.98,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 14963.14,
+      "atk": 271.41,
+      "def": 567.43,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 15477.22,
+      "atk": 298.85,
+      "def": 586.93,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10606,
+      "kind": "normal",
+      "name": "潜形隐曜弓",
+      "description": "普通攻击\n进行至多四段的连续弓箭射击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，流水会在箭矢上持续积聚。聚满了激流的箭矢会造成水元素伤害。\n\n破局\n脱离战斗状态5秒后，夜兰将获得「破局」状态，使下一次满蓄力瞄准射击所需的蓄力时间减少80%，并将在满蓄力时转为发射「破局矢」。破局矢将基于夜兰的生命值上限造成水元素范围伤害。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续弓箭射击。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，流水会在箭矢上持续积聚。聚满了激流的箭矢会造成<color=#80C0FFFF>水元素伤害</color>。\\n\\n<color=#FFD780FF>破局</color>\\n脱离战斗状态5秒后，夜兰将获得「破局」状态，使下一次满蓄力瞄准射击所需的蓄力时间减少80%，并将在满蓄力时转为发射「破局矢」。破局矢将基于夜兰的生命值上限造成<color=#80C0FFFF>水元素范围伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "40.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "39.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "51.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "32.5%+32.5%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "124%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "11.58%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.40678,
+            0.39044,
+            0.516,
+            0.32508,
+            0.4386,
+            1.24,
+            0.11576,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104310,
+              "name": "「繁荣」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104310"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "44.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "42.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "35.2%+35.2%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "133%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "12.44%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.43989,
+            0.42222,
+            0.558,
+            0.35154,
+            0.4743,
+            1.333,
+            0.124442,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "45.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "60.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "37.8%+37.8%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "143%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "13.31%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.473,
+            0.454,
+            0.6,
+            0.378,
+            0.51,
+            1.426,
+            0.133124,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "66.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "41.6%+41.6%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "155%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "14.47%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.5203,
+            0.4994,
+            0.66,
+            0.4158,
+            0.561,
+            1.55,
+            0.1447,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "53.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "70.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "44.2%+44.2%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "164%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "15.34%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.55341,
+            0.53118,
+            0.702,
+            0.44226,
+            0.5967,
+            1.643,
+            0.153382,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "59.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "75.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "47.2%+47.2%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "174%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "16.21%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.59125,
+            0.5675,
+            0.75,
+            0.4725,
+            0.6375,
+            1.736,
+            0.162064,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "61.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "81.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "51.4%+51.4%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "186%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "17.36%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.64328,
+            0.61744,
+            0.816,
+            0.51408,
+            0.6936,
+            1.86,
+            0.17364,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "88.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "55.6%+55.6%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "198%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "18.52%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.69531,
+            0.66738,
+            0.882,
+            0.55566,
+            0.7497,
+            1.984,
+            0.185216,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "94.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "59.7%+59.7%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "211%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "19.68%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.74734,
+            0.71732,
+            0.948,
+            0.59724,
+            0.8058,
+            2.108,
+            0.196792,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "80.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "102.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "64.3%+64.3%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "223%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "20.84%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.8041,
+            0.7718,
+            1.02,
+            0.6426,
+            0.867,
+            2.232,
+            0.208368,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "86.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "109.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "68.8%+68.8%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "92.8%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "236%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "21.99%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.86086,
+            0.82628,
+            1.092,
+            0.68796,
+            0.9282,
+            2.356,
+            0.219944,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "91.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "116.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "73.3%+73.3%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "98.9%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "248%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "23.15%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.91762,
+            0.88076,
+            1.164,
+            0.73332,
+            0.9894,
+            2.48,
+            0.23152,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "97.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "93.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "123.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "77.9%+77.9%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "105.1%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "264%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "24.60%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.97438,
+            0.93524,
+            1.236,
+            0.77868,
+            1.0506,
+            2.635,
+            0.24599,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "103.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "99.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "130.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "82.4%+82.4%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "111.2%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "279%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "26.05%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.03114,
+            0.98972,
+            1.308,
+            0.82404,
+            1.1118,
+            2.79,
+            0.26046,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "108.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "104.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "138.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "86.9%+86.9%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "117.3%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "294%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "破局矢伤害",
+              "value": "27.49%生命值上限",
+              "template": "破局矢伤害|{param7:F2P}生命值上限"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.0879,
+            1.0442,
+            1.38,
+            0.8694,
+            1.173,
+            2.945,
+            0.27493,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10607,
+      "kind": "skill",
+      "name": "萦络纵命索",
+      "description": "牵引「络命丝」疾走，缠络标记途径的敌人。\n疾走结束时，「络命丝」将会爆发，基于夜兰的生命值上限，对标记的敌人造成水元素伤害。\n\n点按\n快速向前疾走一段距离。\n\n长按\n持续疾走，并在该状态下提高夜兰的抗打断能力。\n期间，夜兰可以控制疾走的方向，并能通过再次施放技能，提前结束疾走状态。\n\n此外，「络命丝」爆发时，依照标记敌人的数量，夜兰将有概率获得「破局」状态：每个标记的敌人能使概率提升34%。\n\n直到她钩指扯线，恶党贼寇之辈、阴谋诡计之徒才会发现，自己已是在劫难逃。",
+      "descriptionRaw": "牵引「络命丝」疾走，缠络标记途径的敌人。\\n疾走结束时，「络命丝」将会爆发，基于夜兰的生命值上限，对标记的敌人造成<color=#80C0FFFF>水元素伤害</color>。\\n\\n<color=#FFD780FF>点按</color>\\n快速向前疾走一段距离。\\n\\n<color=#FFD780FF>长按</color>\\n持续疾走，并在该状态下提高夜兰的抗打断能力。\\n期间，夜兰可以控制疾走的方向，并能通过再次施放技能，提前结束疾走状态。\\n\\n此外，「络命丝」爆发时，依照标记敌人的数量，夜兰将有概率获得「破局」状态：每个标记的敌人能使概率提升34%。\\n\\n<i>直到她钩指扯线，恶党贼寇之辈、阴谋诡计之徒才会发现，自己已是在劫难逃。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Yelan_01",
+        "path": "icons/skills/Skill_S_Yelan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Yelan_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "22.6%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.226136,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104310,
+              "name": "「繁荣」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104310"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "24.3%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.243096,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "26.0%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.260056,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "28.3%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.28267,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "30.0%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.29963,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "31.7%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.31659,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "33.9%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.339204,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "36.2%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.361818,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "38.4%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.384431,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "40.7%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.407045,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "43.0%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.429658,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "45.2%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.452272,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "48.1%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.480539,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "50.9%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.508806,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "53.7%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "3.0秒",
+              "template": "长按最大持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            0.537073,
+            0.34,
+            3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10610,
+      "kind": "burst",
+      "name": "渊图玲珑骰",
+      "description": "造成水元素范围伤害，并凝聚出「玄掷玲珑」，协助进行战斗。\n\n玄掷玲珑\n将跟随角色，并在以下情况下，进行协同攻击，基于夜兰的生命值上限造成水元素伤害：\n·队伍中自己的当前场上角色进行普通攻击时，每1秒至多触发一次；\n·夜兰自己的「络命丝」爆发并命中敌人时，将进行一次协同攻击。\n\n「嗜赌可不行哦。作为大庄家，我拿比大小来比喻一下吧。你用一个骰子，怎么赢得过我的七个骰子呢？」",
+      "descriptionRaw": "造成<color=#80C0FFFF>水元素范围伤害</color>，并凝聚出「玄掷玲珑」，协助进行战斗。\\n\\n<color=#FFD780FF>玄掷玲珑</color>\\n将跟随角色，并在以下情况下，进行协同攻击，基于夜兰的生命值上限造成<color=#80C0FFFF>水元素伤害</color>：\\n·队伍中自己的当前场上角色进行普通攻击时，每1秒至多触发一次；\\n·夜兰自己的「络命丝」爆发并命中敌人时，将进行一次协同攻击。\\n\\n<i>「嗜赌可不行哦。作为大庄家，我拿比大小来比喻一下吧。你用一个骰子，怎么赢得过我的七个骰子呢？」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Yelan_01",
+        "path": "icons/skills/Skill_E_Yelan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Yelan_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "7.31%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "4.87%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.07308,
+            0.04872,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104310,
+              "name": "「繁荣」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104310"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "7.86%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "5.24%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.078561,
+            0.052374,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "8.40%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "5.60%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.084042,
+            0.056028,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "9.13%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "6.09%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.09135,
+            0.0609,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "9.68%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "6.46%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.096831,
+            0.064554,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "10.23%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "6.82%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.102312,
+            0.068208,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "10.96%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "7.31%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.10962,
+            0.07308,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "11.69%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "7.80%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.116928,
+            0.077952,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "12.42%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "8.28%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.124236,
+            0.082824,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "13.15%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "8.77%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.131544,
+            0.087696,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "13.89%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "9.26%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.138852,
+            0.092568,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "14.62%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "9.74%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.14616,
+            0.09744,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "15.53%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "10.35%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.155295,
+            0.10353,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "16.44%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "10.96%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.16443,
+            0.10962,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "17.36%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "玄掷玲珑伤害",
+              "value": "11.57%生命值上限*3",
+              "template": "玄掷玲珑伤害|{param2:F2P}生命值上限*3"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.173565,
+            0.11571,
+            15,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 6021,
+      "name": "猜先有方",
+      "description": "队伍存在1/2/3/4种元素类型的角色时，夜兰的生命值上限提升6%/12%/18%/30%。",
+      "descriptionRaw": "队伍存在1/2/3/4种元素类型的角色时，夜兰的生命值上限提升6%/12%/18%/30%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yelan_05",
+        "path": "icons/talents/UI_Talent_S_Yelan_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yelan_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 6022,
+      "name": "妙转随心",
+      "description": "「玄掷玲珑」存在期间，能使队伍中自己的当前场上角色造成的伤害提高1%，并且每1秒进一步提高3.5%，至多使角色造成的伤害提高50%。\n效果存在期间重新施放渊图玲珑骰，将移除原有的上述效果。",
+      "descriptionRaw": "<color=#FFD780FF>「玄掷玲珑」</color>存在期间，能使队伍中自己的当前场上角色造成的伤害提高1%，并且每1秒进一步提高3.5%，至多使角色造成的伤害提高50%。\\n效果存在期间重新施放渊图玲珑骰，将移除原有的上述效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yelan_06",
+        "path": "icons/talents/UI_Talent_S_Yelan_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yelan_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 6023,
+      "name": "长考一着",
+      "description": "在璃月执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionRaw": "在璃月执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Expedition_Liyue",
+        "path": "icons/talents/UI_Talent_Expedition_Liyue.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Expedition_Liyue.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 601,
+      "name": "与谋者，以局入局",
+      "description": "萦络纵命索的可使用次数增加1次。",
+      "descriptionRaw": "<color=#FFD780FF>萦络纵命索</color>的可使用次数增加1次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yelan_01",
+        "path": "icons/constellations/UI_Talent_S_Yelan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yelan_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 602,
+      "name": "入彀者，多多益善",
+      "description": "「玄掷玲珑」协同攻击时，会发射一枚额外的水箭，造成相当于夜兰生命值上限14%的水元素伤害。\n该效果每1.8秒至多触发一次。",
+      "descriptionRaw": "<color=#FFD780FF>「玄掷玲珑」</color>协同攻击时，会发射一枚额外的水箭，造成相当于夜兰生命值上限14%的水元素伤害。\\n该效果每1.8秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yelan_02",
+        "path": "icons/constellations/UI_Talent_S_Yelan_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yelan_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 603,
+      "name": "晃盅者，琼畟药骰",
+      "description": "渊图玲珑骰的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>渊图玲珑骰</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Yelan_01",
+        "path": "icons/constellations/UI_Talent_U_Yelan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Yelan_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 604,
+      "name": "诓惑者，接树移花",
+      "description": "依照「络命丝」标记敌人的数量，每次标记将在爆发时使队伍中所有角色的生命值上限提升10%，持续25秒。通过这种方式，生命值上限至多获得40%提升。",
+      "descriptionRaw": "依照<color=#FFD780FF>「络命丝」</color>标记敌人的数量，每次标记将在爆发时使队伍中所有角色的生命值上限提升10%，持续25秒。通过这种方式，生命值上限至多获得40%提升。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yelan_03",
+        "path": "icons/constellations/UI_Talent_S_Yelan_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yelan_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 605,
+      "name": "坐庄者，三仙戏法",
+      "description": "萦络纵命索的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>萦络纵命索</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Yelan_02",
+        "path": "icons/constellations/UI_Talent_U_Yelan_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Yelan_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 606,
+      "name": "取胜者，大小通吃",
+      "description": "施放渊图玲珑骰后，夜兰将进入「运筹帷幄」状态：\n夜兰的普通攻击将转为发射特殊的「破局矢」。这种箭矢具有与破局矢近似的特性，造成的伤害视为重击伤害，能造成破局矢156%的伤害。\n\n「运筹帷幄」状态至多持续20秒，将在夜兰发射5枚箭矢后移除。",
+      "descriptionRaw": "施放<color=#FFD780FF>渊图玲珑骰</color>后，夜兰将进入「运筹帷幄」状态：\\n夜兰的普通攻击将转为发射特殊的「破局矢」。这种箭矢具有与破局矢近似的特性，造成的伤害视为重击伤害，能造成破局矢156%的伤害。\\n\\n「运筹帷幄」状态至多持续20秒，将在夜兰发射5枚箭矢后移除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yelan_04",
+        "path": "icons/constellations/UI_Talent_S_Yelan_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yelan_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

@@ -1,0 +1,4081 @@
+{
+  "id": "fischl",
+  "yattaId": "10000031",
+  "catalogId": "fischl",
+  "inCatalog": true,
+  "name": "菲谢尔",
+  "originalName": "菲谢尔",
+  "route": "Fischl",
+  "title": "断罪皇女！！",
+  "detail": "自称「断罪之皇女」，与名为奥兹的漆黑夜鸦同行的神秘少女。",
+  "rarity": 4,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "冒险家协会",
+  "constellationName": "幻鸦座",
+  "bodyType": "GIRL",
+  "birthday": [
+    5,
+    27
+  ],
+  "release": 1601244000,
+  "cv": {
+    "EN": "布兰特妮·考克斯&本·普罗斯基",
+    "CHS": "Mace&赵悦程",
+    "JP": "内田真礼&增谷康纪",
+    "KR": "朴高夽&李弦"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Fischl",
+    "path": "icons/characters/UI_AvatarIcon_Fischl.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Fischl.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ATTACK_PERCENT",
+    "name": "攻击力"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 770.4634,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 20.4792,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 49.78575,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 575.5756,
+            "displayValue": 575.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 37.1925,
+            "displayValue": 37.19,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 15.29937,
+            "displayValue": 15.3,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100055,
+            "name": "小灯草",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100055"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112011,
+            "name": "牢固的箭簇",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112011"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 984.53723,
+            "displayValue": 984.54,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 63.61875,
+            "displayValue": 63.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 26.169975,
+            "displayValue": 26.17,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100055,
+            "name": "小灯草",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100055"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112011,
+            "name": "牢固的箭簇",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112011"
+          },
+          {
+            "id": 113002,
+            "name": "雷光棱镜",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113002"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1529.8193,
+            "displayValue": 1529.82,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 98.85375,
+            "displayValue": 98.85,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.664116,
+            "displayValue": 40.66,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100055,
+            "name": "小灯草",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100055"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112012,
+            "name": "锐利的箭簇",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112012"
+          },
+          {
+            "id": 113002,
+            "name": "雷光棱镜",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113002"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1938.781,
+            "displayValue": 1938.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 125.28,
+            "displayValue": 125.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 51.53472,
+            "displayValue": 51.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100055,
+            "name": "小灯草",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100055"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112012,
+            "name": "锐利的箭簇",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112012"
+          },
+          {
+            "id": 113002,
+            "name": "雷光棱镜",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113002"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2347.7427,
+            "displayValue": 2347.74,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 151.70625,
+            "displayValue": 151.71,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 62.405327,
+            "displayValue": 62.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100055,
+            "name": "小灯草",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100055"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112013,
+            "name": "历战的箭簇",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112013"
+          },
+          {
+            "id": 113002,
+            "name": "雷光棱镜",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113002"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2756.704,
+            "displayValue": 2756.7,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 178.1325,
+            "displayValue": 178.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 73.27593,
+            "displayValue": 73.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100055,
+            "name": "小灯草",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100055"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112013,
+            "name": "历战的箭簇",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112013"
+          },
+          {
+            "id": 113002,
+            "name": "雷光棱镜",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113002"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 770.46,
+      "atk": 20.48,
+      "def": 49.79
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 1979.32,
+      "atk": 52.61,
+      "def": 127.9
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2554.9,
+      "atk": 67.91,
+      "def": 165.09
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 3826.93,
+      "atk": 101.72,
+      "def": 247.29
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4235.89,
+      "atk": 112.59,
+      "def": 273.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 4872.3,
+      "atk": 129.51,
+      "def": 314.84,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5417.58,
+      "atk": 144.0,
+      "def": 350.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6053.98,
+      "atk": 160.92,
+      "def": 391.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 6462.94,
+      "atk": 171.79,
+      "def": 417.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7098.57,
+      "atk": 188.68,
+      "def": 458.7,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 7507.54,
+      "atk": 199.55,
+      "def": 485.12,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8143.94,
+      "atk": 216.47,
+      "def": 526.24,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 8552.9,
+      "atk": 227.34,
+      "def": 552.67,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 9189.3,
+      "atk": 244.26,
+      "def": 593.79,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 9506.73,
+      "atk": 275.41,
+      "def": 614.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 9824.94,
+      "atk": 306.57,
+      "def": 634.87,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10311,
+      "kind": "normal",
+      "name": "罪灭之矢",
+      "description": "普通攻击\n进行至多五段的连续弓箭射击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，幽夜净土的黯雷精灵会听从皇女的号令，凭附在她的雷影魔箭上。聚满了断罪之雷的魔箭会造成高额的雷元素伤害。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续弓箭射击。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，幽夜净土的黯雷精灵会听从皇女的号令，凭附在她的雷影魔箭上。聚满了断罪之雷的魔箭会造成高额的<color=#FFACFFFF>雷元素伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "44.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "46.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "58.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "57.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "72.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "124%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.44118,
+            0.46784,
+            0.58136,
+            0.57706,
+            0.72068,
+            0.4386,
+            1.24,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112011,
+              "name": "牢固的箭簇",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112011"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "62.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "62.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "77.9%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "133%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.47709,
+            0.50592,
+            0.62868,
+            0.62403,
+            0.77934,
+            0.4743,
+            1.333,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "67.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "67.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "83.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "143%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.513,
+            0.544,
+            0.676,
+            0.671,
+            0.838,
+            0.51,
+            1.426,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "73.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "92.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "155%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.5643,
+            0.5984,
+            0.7436,
+            0.7381,
+            0.9218,
+            0.561,
+            1.55,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "79.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "78.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "98.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "164%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.60021,
+            0.63648,
+            0.79092,
+            0.78507,
+            0.98046,
+            0.5967,
+            1.643,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "68.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "84.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "83.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "105%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "174%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.64125,
+            0.68,
+            0.845,
+            0.83875,
+            1.0475,
+            0.6375,
+            1.736,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "74.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "91.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "91.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "114%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "186%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.69768,
+            0.73984,
+            0.91936,
+            0.91256,
+            1.13968,
+            0.6936,
+            1.86,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "75.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "80.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "99.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "98.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "123%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "198%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.75411,
+            0.79968,
+            0.99372,
+            0.98637,
+            1.23186,
+            0.7497,
+            1.984,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "81.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "86.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "107%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "106%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "132%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "211%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.81054,
+            0.85952,
+            1.06808,
+            1.06018,
+            1.32404,
+            0.8058,
+            2.108,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "87.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "92.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "115%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "114%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "142%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "223%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.8721,
+            0.9248,
+            1.1492,
+            1.1407,
+            1.4246,
+            0.867,
+            2.232,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "93.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "99.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "123%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "122%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "153%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "92.8%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "236%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.93366,
+            0.99008,
+            1.23032,
+            1.22122,
+            1.52516,
+            0.9282,
+            2.356,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "106%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "131%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "130%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "163%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "98.9%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "248%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.99522,
+            1.05536,
+            1.31144,
+            1.30174,
+            1.62572,
+            0.9894,
+            2.48,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "106%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "112%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "139%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "138%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "173%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "105%",
+              "template": "瞄准射击|{param6:P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "264%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.05678,
+            1.12064,
+            1.39256,
+            1.38226,
+            1.72628,
+            1.0506,
+            2.635,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "112%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "119%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "147%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "146%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "183%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "111%",
+              "template": "瞄准射击|{param6:P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "279%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.11834,
+            1.18592,
+            1.47368,
+            1.46278,
+            1.82684,
+            1.1118,
+            2.79,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "118%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "125%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "155%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "154%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "193%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "117%",
+              "template": "瞄准射击|{param6:P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "294%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.1799,
+            1.2512,
+            1.5548,
+            1.5433,
+            1.9274,
+            1.173,
+            2.945,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10312,
+      "kind": "skill",
+      "name": "夜巡影翼",
+      "description": "召唤奥兹。暗影与雷电构成的夜鸦降生尘世时，会在小范围内造成雷元素伤害。\n存在期间内，奥兹会持续发射雷之魔弹攻击附近的敌人。\n\n长按以调整技能生效位置。\n奥兹存在期间内再次点按可以将其召唤至身旁。\n\n「本皇女的精力，可是很宝贵的，不值得浪费在你们这种人身上…奥兹，请你替我降下那撕开永夜的断罪之雷吧。」\n——《菲谢尔皇女夜谭·卷四·「永别世界夫人」》",
+      "descriptionRaw": "召唤奥兹。暗影与雷电构成的夜鸦降生尘世时，会在小范围内造成<color=#FFACFFFF>雷元素伤害</color>。\\n存在期间内，奥兹会持续发射<color=#FFACFFFF>雷之魔弹</color>攻击附近的敌人。\\n\\n长按以调整技能生效位置。\\n奥兹存在期间内再次点按可以将其召唤至身旁。\\n\\n<i>「本皇女的精力，可是很宝贵的，不值得浪费在你们这种人身上…奥兹，请你替我降下那撕开永夜的断罪之雷吧。」</i>\\n<i>——《菲谢尔皇女夜谭·卷四·「永别世界夫人」》</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Fischl_01",
+        "path": "icons/skills/Skill_S_Fischl_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Fischl_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "88.8%",
+              "template": "奥兹攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "115%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.888,
+            1.1544,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112011,
+              "name": "牢固的箭簇",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112011"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "95.5%",
+              "template": "奥兹攻击伤害|{param1:F1P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "124%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.9546,
+            1.24098,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "102%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "133%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.0212,
+            1.32756,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "111%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "144%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.11,
+            1.443,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "118%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "153%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.1766,
+            1.52958,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "124%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "162%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.2432,
+            1.61616,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "133%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "173%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.332,
+            1.7316,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "142%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "185%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.4208,
+            1.84704,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "151%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "196%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.5096,
+            1.96248,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "160%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "208%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.5984,
+            2.07792,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "169%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "219%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.6872,
+            2.19336,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "178%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "231%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.776,
+            2.3088,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "189%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "245%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.887,
+            2.4531,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "200%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "260%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.998,
+            2.5974,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "奥兹攻击伤害",
+              "value": "211%",
+              "template": "奥兹攻击伤害|{param1:P}"
+            },
+            {
+              "label": "召唤伤害",
+              "value": "274%",
+              "template": "召唤伤害|{param2:P}"
+            },
+            {
+              "label": "奥兹存在时间",
+              "value": "10.0秒",
+              "template": "奥兹存在时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "25.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.109,
+            2.7417,
+            0,
+            10,
+            25,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10313,
+      "kind": "burst",
+      "name": "至夜幻现",
+      "description": "呼唤奥兹，张开纯粹的夜色编织成的双翼，守护菲谢尔。\n持续期间，具有如下效果：\n·以奥兹的形态进行高速移动；\n·对附近的敌人降下落雷，造成雷元素伤害。每个敌人只能受到一次落雷伤害；\n·效果结束时，奥兹将会停留在战场上，攻击皇女的敌人。若奥兹已经在场，则重置奥兹的存在时间。\n\n…追随着受诅咒的断罪之血而来的群兽当中，只有那见证过一千世界寂灭的夜鸦亲王，能明白她的崇高。于是它张开至夜织成的双翼荫蔽高贵的皇女，并发誓永远守护她。\n——《菲谢尔皇女夜谭·卷一·「末日解体概要」》",
+      "descriptionRaw": "呼唤奥兹，张开纯粹的夜色编织成的双翼，守护菲谢尔。\\n持续期间，具有如下效果：\\n·以奥兹的形态进行高速移动；\\n·对附近的敌人降下落雷，造成<color=#FFACFFFF>雷元素伤害</color>。每个敌人只能受到一次落雷伤害；\\n·效果结束时，奥兹将会停留在战场上，攻击皇女的敌人。若奥兹已经在场，则重置奥兹的存在时间。\\n\\n<i>…追随着受诅咒的断罪之血而来的群兽当中，只有那见证过一千世界寂灭的夜鸦亲王，能明白她的崇高。于是它张开至夜织成的双翼荫蔽高贵的皇女，并发誓永远守护她。</i>\\n<i>——《菲谢尔皇女夜谭·卷一·「末日解体概要」》</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Fischl_01",
+        "path": "icons/skills/Skill_E_Fischl_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Fischl_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "208%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.08,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112011,
+              "name": "牢固的箭簇",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112011"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "224%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.236,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "239%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.392,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "260%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.6,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "276%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.756,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "291%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.912,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "312%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.12,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "333%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.328,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "354%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.536,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "374%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.744,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "395%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.952,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "416%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            4.16,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "442%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            4.42,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "468%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            4.68,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "落雷伤害",
+              "value": "494%",
+              "template": "落雷伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            4.94,
+            0,
+            0,
+            0,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 3121,
+      "name": "噬星魔鸦",
+      "description": "菲谢尔以蓄力完成的瞄准射击命中奥兹时，奥兹会对附近敌人降下圣裁之雷，造成等同射击伤害152.7%的雷元素范围伤害。",
+      "descriptionRaw": "菲谢尔以蓄力完成的瞄准射击命中奥兹时，奥兹会对附近敌人降下圣裁之雷，造成等同射击伤害152.7%的<color=#FFACFFFF>雷元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Fischl_05",
+        "path": "icons/talents/UI_Talent_S_Fischl_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Fischl_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 3122,
+      "name": "断罪雷影",
+      "description": "奥兹在场时，若当前场上自己的角色攻击敌人时触发了雷元素相关反应，则会对敌人降下圣裁之雷，造成菲谢尔80%攻击力的雷元素伤害。",
+      "descriptionRaw": "奥兹在场时，若当前场上自己的角色攻击敌人时触发了<color=#FFACFFFF>雷元素相关反应</color>，则会对敌人降下圣裁之雷，造成菲谢尔80%攻击力的<color=#FFACFFFF>雷元素伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Fischl_06",
+        "path": "icons/talents/UI_Talent_S_Fischl_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Fischl_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 3123,
+      "name": "吾之后花园",
+      "description": "在蒙德执行探索派遣任务时，消耗的时间缩短25%。",
+      "descriptionRaw": "在蒙德执行探索派遣任务时，消耗的时间缩短25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Expedition_Mengde",
+        "path": "icons/talents/UI_Talent_Expedition_Mengde.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Expedition_Mengde.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 3151,
+      "name": "魔女的前夜礼·宵世幻奏",
+      "description": "完成魔女的课业·意外之题后，菲谢尔将成为魔导角色。队伍中编入至少2名魔导角色时，将获得魔导·秘仪效果，使魔导角色获得强化。\n\n魔导·秘仪\n见证无数世界沦入寂灭的夜鸦亲王奥兹华尔多·赫芙那梵茵斯呀，颂唱献给皇女的幽夜七重奏吧，此即为汇聚于因果终结地的灵魂裁灭命运漆黑的深罪之刻——\n此外，奥兹在场上时，队伍中的角色还会获得额外的强化效果：\n·队伍中附近的角色触发超载反应后的10秒内，菲谢尔与队伍中附近的当前场上其他角色的攻击力提升22.5%；\n·队伍中附近的角色触发感电或月感电反应后的10秒内，菲谢尔与队伍中附近的当前场上其他角色元素精通提升90点。",
+      "descriptionRaw": "完成<color=#FFD780FF>魔女的课业·意外之题</color>后，菲谢尔将成为<color=#FFD780FF>魔导</color>角色。队伍中编入至少2名魔导角色时，将获得<color=#FFD780FF>魔导·秘仪</color>效果，使魔导角色获得强化。\\n\\n<color=#FFD780FF>魔导·秘仪</color>\\n见证无数世界沦入寂灭的夜鸦亲王奥兹华尔多·赫芙那梵茵斯呀，颂唱献给皇女的幽夜七重奏吧，此即为汇聚于因果终结地的灵魂裁灭命运漆黑的深罪之刻——\\n此外，奥兹在场上时，队伍中的角色还会获得额外的强化效果：\\n·队伍中附近的角色触发超载反应后的10秒内，菲谢尔与队伍中附近的当前场上其他角色的攻击力提升22.5%；\\n·队伍中附近的角色触发感电或月感电反应后的10秒内，菲谢尔与队伍中附近的当前场上其他角色元素精通提升90点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Fischl_07",
+        "path": "icons/talents/UI_Talent_S_Fischl_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Fischl_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 311,
+      "name": "幽邃鸦眼",
+      "description": "奥兹不在战场上时，也会透过鸦眼守望菲谢尔。在菲谢尔对敌人进行普通攻击时，奥兹会通过鸦眼协同攻击，造成22%攻击力的伤害。",
+      "descriptionRaw": "奥兹不在战场上时，也会透过鸦眼守望菲谢尔。在菲谢尔对敌人进行普通攻击时，奥兹会通过鸦眼协同攻击，造成22%攻击力的伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Fischl_01",
+        "path": "icons/constellations/UI_Talent_S_Fischl_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Fischl_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 312,
+      "name": "圣裁影羽",
+      "description": "施放夜巡影翼时，能额外造成200%攻击力的伤害，并使影响范围扩大50%。",
+      "descriptionRaw": "施放<color=#FFD780FF>夜巡影翼</color>时，能额外造成200%攻击力的伤害，并使影响范围扩大50%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Fischl_02",
+        "path": "icons/constellations/UI_Talent_S_Fischl_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Fischl_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 313,
+      "name": "渊色黑翼",
+      "description": "夜巡影翼的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>夜巡影翼</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Fischl_01",
+        "path": "icons/constellations/UI_Talent_U_Fischl_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Fischl_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 314,
+      "name": "皇女幻绮谭",
+      "description": "施放至夜幻现时，会对周围的敌人造成222%攻击力的雷元素伤害；\n技能效果结束时，会为菲谢尔恢复20%生命值。",
+      "descriptionRaw": "施放<color=#FFD780FF>至夜幻现</color>时，会对周围的敌人造成222%攻击力的<color=#FFACFFFF>雷元素伤害</color>；\\n技能效果结束时，会为菲谢尔恢复20%生命值。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Fischl_03",
+        "path": "icons/constellations/UI_Talent_S_Fischl_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Fischl_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 315,
+      "name": "至夜默示录",
+      "description": "至夜幻现的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>至夜幻现</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Fischl_02",
+        "path": "icons/constellations/UI_Talent_U_Fischl_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Fischl_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 316,
+      "name": "永夜之禽",
+      "description": "奥兹的存在时间延长2秒。此外，奥兹会协同当前场上自己的角色一起攻击，造成菲谢尔30%攻击力的雷元素伤害。",
+      "descriptionRaw": "奥兹的存在时间延长2秒。此外，奥兹会协同当前场上自己的角色一起攻击，造成菲谢尔30%攻击力的<color=#FFACFFFF>雷元素伤害</color>。",
+      "descriptionBuff": "奥兹的存在时间延长2秒。此外，奥兹会协同当前场上自己的角色一起攻击，造成菲谢尔30%攻击力的雷元素伤害。\n奥兹进行协同攻击后，魔女的前夜礼·宵世幻奏中提升攻击力与元素精通的效果提高100%，持续10秒。",
+      "icon": {
+        "name": "UI_Talent_S_Fischl_04",
+        "path": "icons/constellations/UI_Talent_S_Fischl_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Fischl_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

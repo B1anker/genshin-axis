@@ -1,0 +1,148 @@
+[
+  {
+    "variant": "常规",
+    "version": "v2.52.1",
+    "candidates": 96,
+    "seconds": 60,
+    "iterations": 128,
+    "leaders": [
+      {
+        "driver": "raidenshogun",
+        "title": "集中爆发",
+        "order": [
+          "nahida",
+          "zhongli",
+          "kamisatoayato"
+        ],
+        "dps": 35923.7696644484,
+        "sd": 1338.3358039561995
+      },
+      {
+        "driver": "kamisatoayato",
+        "title": "集中爆发",
+        "order": [
+          "zhongli",
+          "nahida",
+          "raidenshogun"
+        ],
+        "dps": 34561.720699909674,
+        "sd": 1228.7950087384552
+      },
+      {
+        "driver": "nahida",
+        "title": "集中爆发",
+        "order": [
+          "raidenshogun",
+          "kamisatoayato",
+          "zhongli"
+        ],
+        "dps": 31111.43903700757,
+        "sd": 898.9785572756405
+      },
+      {
+        "driver": "zhongli",
+        "title": "集中爆发",
+        "order": [
+          "nahida",
+          "raidenshogun",
+          "kamisatoayato"
+        ],
+        "dps": 28991.934227074944,
+        "sd": 1087.0000760845442
+      }
+    ],
+    "fields": [
+      [
+        "raidenshogun",
+        26.45729166666666
+      ],
+      [
+        "nahida",
+        7.709895833333334
+      ],
+      [
+        "zhongli",
+        12.282031250000001
+      ],
+      [
+        "kamisatoayato",
+        13.550781249999996
+      ]
+    ],
+    "hyperbloom": 19.656249999999996,
+    "hyperbloomDps": 3681.8197305476806
+  },
+  {
+    "variant": "三精通",
+    "version": "v2.52.1",
+    "candidates": 96,
+    "seconds": 60,
+    "iterations": 128,
+    "leaders": [
+      {
+        "driver": "raidenshogun",
+        "title": "集中爆发",
+        "order": [
+          "nahida",
+          "zhongli",
+          "kamisatoayato"
+        ],
+        "dps": 34987.81775814647,
+        "sd": 1206.4152572349885
+      },
+      {
+        "driver": "kamisatoayato",
+        "title": "集中爆发",
+        "order": [
+          "zhongli",
+          "nahida",
+          "raidenshogun"
+        ],
+        "dps": 33783.34683082472,
+        "sd": 1829.9245260004352
+      },
+      {
+        "driver": "nahida",
+        "title": "集中爆发",
+        "order": [
+          "raidenshogun",
+          "zhongli",
+          "kamisatoayato"
+        ],
+        "dps": 29625.75561570538,
+        "sd": 1277.9760442029317
+      },
+      {
+        "driver": "zhongli",
+        "title": "集中爆发",
+        "order": [
+          "nahida",
+          "kamisatoayato",
+          "raidenshogun"
+        ],
+        "dps": 27641.011086506,
+        "sd": 1518.271191762506
+      }
+    ],
+    "fields": [
+      [
+        "raidenshogun",
+        27.029817708333326
+      ],
+      [
+        "nahida",
+        7.245182291666667
+      ],
+      [
+        "zhongli",
+        12.174218750000001
+      ],
+      [
+        "kamisatoayato",
+        13.550781249999995
+      ]
+    ],
+    "hyperbloom": 19.898437499999996,
+    "hyperbloomDps": 8275.310356142776
+  }
+]

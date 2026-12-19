@@ -1,0 +1,4913 @@
+{
+  "id": "qiqi",
+  "yattaId": "10000035",
+  "catalogId": "qiqi",
+  "inCatalog": true,
+  "name": "七七",
+  "originalName": "七七",
+  "route": "Qiqi",
+  "title": "冻冻回魂夜",
+  "detail": "药庐「不卜庐」的采药姑娘兼学徒，面色苍白如纸的不死之人。话很少，也没有什么表情。",
+  "rarity": 5,
+  "element": "cryo",
+  "elementName": "冰",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "LIYUE",
+  "regionName": "璃月",
+  "native": "不卜庐",
+  "constellationName": "三清铃座",
+  "bodyType": "LOLI",
+  "birthday": [
+    3,
+    3
+  ],
+  "release": 1601244000,
+  "cv": {
+    "EN": "克莉斯蒂·凯特",
+    "CHS": "宴宁",
+    "JP": "田村由加莉",
+    "KR": "李露"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Qiqi",
+    "path": "icons/characters/UI_AvatarIcon_Qiqi.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Qiqi.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_HEAL_ADD",
+    "name": "治疗加成"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 962.8532,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 22.344,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 71.796,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 825.5596,
+            "displayValue": 825.56,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 61.56,
+            "displayValue": 61.56,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 19.15656,
+            "displayValue": 19.16,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100034,
+            "name": "琉璃袋",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100034"
+          },
+          {
+            "id": 104161,
+            "name": "哀叙冰玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104161"
+          },
+          {
+            "id": 112008,
+            "name": "导能绘卷",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112008"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1412.1414,
+            "displayValue": 1412.14,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 105.3,
+            "displayValue": 105.3,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 32.7678,
+            "displayValue": 32.77,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HEAL_ADD",
+            "name": "治疗加成",
+            "value": 0.0554,
+            "displayValue": 5.54,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100034,
+            "name": "琉璃袋",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100034"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112008,
+            "name": "导能绘卷",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112008"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2194.2505,
+            "displayValue": 2194.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 163.62,
+            "displayValue": 163.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 50.91612,
+            "displayValue": 50.92,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HEAL_ADD",
+            "name": "治疗加成",
+            "value": 0.1108,
+            "displayValue": 11.08,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100034,
+            "name": "琉璃袋",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100034"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112009,
+            "name": "封魔绘卷",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112009"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2780.8323,
+            "displayValue": 2780.83,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 207.36,
+            "displayValue": 207.36,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 64.52736,
+            "displayValue": 64.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HEAL_ADD",
+            "name": "治疗加成",
+            "value": 0.1108,
+            "displayValue": 11.08,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100034,
+            "name": "琉璃袋",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100034"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112009,
+            "name": "封魔绘卷",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112009"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3367.414,
+            "displayValue": 3367.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 251.1,
+            "displayValue": 251.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 78.1386,
+            "displayValue": 78.14,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HEAL_ADD",
+            "name": "治疗加成",
+            "value": 0.1662,
+            "displayValue": 16.62,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100034,
+            "name": "琉璃袋",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100034"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112010,
+            "name": "禁咒绘卷",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112010"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3953.9958,
+            "displayValue": 3954.0,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 294.84,
+            "displayValue": 294.84,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 91.74984,
+            "displayValue": 91.75,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HEAL_ADD",
+            "name": "治疗加成",
+            "value": 0.2215,
+            "displayValue": 22.15,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100034,
+            "name": "琉璃袋",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100034"
+          },
+          {
+            "id": 104164,
+            "name": "哀叙冰玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104164"
+          },
+          {
+            "id": 112010,
+            "name": "禁咒绘卷",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112010"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 962.85,
+      "atk": 22.34,
+      "def": 71.8
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2497.64,
+      "atk": 57.96,
+      "def": 186.24
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3323.2,
+      "atk": 77.12,
+      "def": 247.8
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4972.57,
+      "atk": 115.39,
+      "def": 370.79
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5559.15,
+      "atk": 129.0,
+      "def": 414.53,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.0554,
+        "displayValue": 5.54,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6395.87,
+      "atk": 148.42,
+      "def": 476.92,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.0554,
+        "displayValue": 5.54,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7177.98,
+      "atk": 166.57,
+      "def": 535.24,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1108,
+        "displayValue": 11.08,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8023.36,
+      "atk": 186.19,
+      "def": 598.27,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1108,
+        "displayValue": 11.08,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8609.95,
+      "atk": 199.8,
+      "def": 642.01,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1108,
+        "displayValue": 11.08,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9463.03,
+      "atk": 219.59,
+      "def": 705.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1108,
+        "displayValue": 11.08,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10049.62,
+      "atk": 233.21,
+      "def": 749.36,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1662,
+        "displayValue": 16.62,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10912.33,
+      "atk": 253.23,
+      "def": 813.69,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1662,
+        "displayValue": 16.62,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11498.91,
+      "atk": 266.84,
+      "def": 857.43,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.2215,
+        "displayValue": 22.15,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12368.37,
+      "atk": 287.01,
+      "def": 922.27,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.2215,
+        "displayValue": 22.15,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12807.43,
+      "atk": 319.3,
+      "def": 955.0,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.2215,
+        "displayValue": 22.15,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13247.45,
+      "atk": 351.59,
+      "def": 987.81,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.2215,
+        "displayValue": 22.15,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10351,
+      "kind": "normal",
+      "name": "云来古剑法",
+      "description": "普通攻击\n进行至多五段的连续剑击。\n\n重击\n消耗一定体力，瞬间向前方挥出两剑。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续剑击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，瞬间向前方挥出两剑。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "37.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "38.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "24.2%+24.2%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "24.7%+24.7%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "63.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "64.3%+64.3%",
+              "template": "重击伤害|{param6:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.37754,
+            0.38872,
+            0.24166,
+            0.24682,
+            0.63038,
+            0.64328,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104310,
+              "name": "「繁荣」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104310"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "40.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "42.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "26.1%+26.1%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "26.7%+26.7%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "68.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "69.6%+69.6%",
+              "template": "重击伤害|{param6:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.40827,
+            0.42036,
+            0.26133,
+            0.26691,
+            0.68169,
+            0.69564,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "43.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "45.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "28.1%+28.1%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "28.7%+28.7%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "73.3%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "74.8%+74.8%",
+              "template": "重击伤害|{param6:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.439,
+            0.452,
+            0.281,
+            0.287,
+            0.733,
+            0.748,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "48.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "30.9%+30.9%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "31.6%+31.6%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "80.6%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "82.3%+82.3%",
+              "template": "重击伤害|{param6:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.4829,
+            0.4972,
+            0.3091,
+            0.3157,
+            0.8063,
+            0.8228,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "32.9%+32.9%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "33.6%+33.6%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "85.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "87.5%+87.5%",
+              "template": "重击伤害|{param6:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.51363,
+            0.52884,
+            0.32877,
+            0.33579,
+            0.85761,
+            0.87516,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "54.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "35.1%+35.1%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "35.9%+35.9%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "91.6%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "93.5%+93.5%",
+              "template": "重击伤害|{param6:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.54875,
+            0.565,
+            0.35125,
+            0.35875,
+            0.91625,
+            0.935,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "59.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "61.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "38.2%+38.2%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "39.0%+39.0%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "99.7%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "102%+102%",
+              "template": "重击伤害|{param6:P}+{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.59704,
+            0.61472,
+            0.38216,
+            0.39032,
+            0.99688,
+            1.01728,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "41.3%+41.3%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "42.2%+42.2%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "108%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "110%+110%",
+              "template": "重击伤害|{param6:P}+{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.64533,
+            0.66444,
+            0.41307,
+            0.42189,
+            1.07751,
+            1.09956,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "44.4%+44.4%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "45.3%+45.3%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "116%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "118%+118%",
+              "template": "重击伤害|{param6:P}+{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.69362,
+            0.71416,
+            0.44398,
+            0.45346,
+            1.15814,
+            1.18184,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "76.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "47.8%+47.8%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "48.8%+48.8%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "125%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "127%+127%",
+              "template": "重击伤害|{param6:P}+{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.7463,
+            0.7684,
+            0.4777,
+            0.4879,
+            1.2461,
+            1.2716,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "51.1%+51.1%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "52.2%+52.2%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "133%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "136%+136%",
+              "template": "重击伤害|{param6:P}+{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.79898,
+            0.82264,
+            0.51142,
+            0.52234,
+            1.33406,
+            1.36136,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "87.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "54.5%+54.5%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "55.7%+55.7%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "142%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "145%+145%",
+              "template": "重击伤害|{param6:P}+{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.85166,
+            0.87688,
+            0.54514,
+            0.55678,
+            1.42202,
+            1.45112,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "90.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "93.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "57.9%+57.9%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "59.1%+59.1%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "151%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "154%+154%",
+              "template": "重击伤害|{param6:P}+{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.90434,
+            0.93112,
+            0.57886,
+            0.59122,
+            1.50998,
+            1.54088,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "95.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "98.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "61.3%+61.3%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "62.6%+62.6%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "160%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "163%+163%",
+              "template": "重击伤害|{param6:P}+{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.95702,
+            0.98536,
+            0.61258,
+            0.62566,
+            1.59794,
+            1.63064,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "101%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "104%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.6%+64.6%",
+              "template": "三段伤害|{param3:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "66.0%+66.0%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "169%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "172%+172%",
+              "template": "重击伤害|{param6:P}+{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.0097,
+            1.0396,
+            0.6463,
+            0.6601,
+            1.6859,
+            1.7204,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10352,
+      "kind": "skill",
+      "name": "仙法·寒病鬼差",
+      "description": "冰血化符，召唤寒病鬼差，并对周围的敌人造成冰元素伤害。\n\n寒病鬼差\n·七七的普通攻击与重击命中时，为队伍中自己的角色，以及附近的友方角色恢复生命值，回复量受益于七七的攻击力；\n·每隔一段时间，为当前场上自己的角色恢复生命值；\n·跟随角色行动，对路径上的敌人造成冰元素伤害。\n\n「这家伙主要是用来防止升温腐烂的…嗯，我说的是白先生那些精贵药材。」",
+      "descriptionRaw": "冰血化符，召唤寒病鬼差，并对周围的敌人造成<color=#99FFFFFF>冰元素伤害</color>。\\n\\n<color=#FFD780FF>寒病鬼差</color>\\n·七七的普通攻击与重击命中时，为队伍中自己的角色，以及附近的友方角色恢复生命值，回复量受益于七七的攻击力；\\n·每隔一段时间，为当前场上自己的角色恢复生命值；\\n·跟随角色行动，对路径上的敌人造成<color=#99FFFFFF>冰元素伤害</color>。\\n\\n<i>「这家伙主要是用来防止升温腐烂的…嗯，我说的是白先生那些精贵药材。」</i>",
+      "descriptionBuff": "冰血化符，召唤寒病鬼差，并对周围的敌人造成冰元素伤害。\n\n寒病鬼差\n·七七的普通攻击与重击命中时，为队伍中自己的角色，以及附近的友方角色恢复生命值，回复量受益于七七的攻击力；\n·每隔一段时间，为当前场上自己的角色恢复生命值；\n·跟随角色行动，对路径上的敌人造成冰元素伤害；\n·队伍中自己的当前场上角色的攻击命中敌人时，寒病鬼差将进行一次协同攻击，对敌人造成冰元素伤害。\n\n「这家伙主要是用来防止升温腐烂的…嗯，我说的是白先生那些精贵药材。」",
+      "icon": {
+        "name": "Skill_S_Qiqi_01",
+        "path": "icons/skills/Skill_S_Qiqi_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Qiqi_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "96%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "10.56%攻击力+67",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "69.60%攻击力+451",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "36.0%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "24.0%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.1056,
+            67.40786,
+            0.696,
+            450.5507,
+            0.36,
+            15,
+            30,
+            0.96,
+            0.24,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104310,
+              "name": "「繁荣」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104310"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "103%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "11.35%攻击力+74",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "74.82%攻击力+496",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "38.7%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "25.8%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.11352,
+            74.149574,
+            0.7482,
+            495.612,
+            0.387,
+            15,
+            30,
+            1.032,
+            0.258,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "110%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "12.14%攻击力+81",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "80.04%攻击力+544",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "41.4%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "27.6%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.12144,
+            81.45311,
+            0.8004,
+            544.42847,
+            0.414,
+            15,
+            30,
+            1.104,
+            0.276,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "120%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "13.20%攻击力+89",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "87.00%攻击力+597",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "45.0%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "30.0%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.132,
+            89.31845,
+            0.87,
+            597,
+            0.45,
+            15,
+            30,
+            1.2,
+            0.3,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "127%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "13.99%攻击力+98",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "92.22%攻击力+653",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "47.7%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "31.8%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.13992,
+            97.745605,
+            0.9222,
+            653.32666,
+            0.477,
+            15,
+            30,
+            1.272,
+            0.318,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "134%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "14.78%攻击力+107",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "97.44%攻击力+713",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "50.4%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "33.6%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.14784,
+            106.73457,
+            0.9744,
+            713.40845,
+            0.504,
+            15,
+            30,
+            1.344,
+            0.336,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "144%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "15.84%攻击力+116",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "104.40%攻击力+777",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "54.0%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "36.0%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.1584,
+            116.28535,
+            1.044,
+            777.2453,
+            0.54,
+            15,
+            30,
+            1.44,
+            0.36,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "154%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "16.90%攻击力+126",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "111.36%攻击力+845",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "57.6%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "38.4%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.16896,
+            126.39793,
+            1.1136,
+            844.83734,
+            0.576,
+            15,
+            30,
+            1.536,
+            0.384,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "163%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "17.95%攻击力+137",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "118.32%攻击力+916",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "61.2%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "40.8%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.17952,
+            137.07233,
+            1.1832,
+            916.18445,
+            0.612,
+            15,
+            30,
+            1.632,
+            0.408,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "173%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "19.01%攻击力+148",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "125.28%攻击力+991",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "64.8%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "43.2%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.19008,
+            148.30853,
+            1.2528,
+            991.2866,
+            0.648,
+            15,
+            30,
+            1.728,
+            0.432,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "182%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "20.06%攻击力+160",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "132.24%攻击力+1070",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "68.4%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "45.6%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.20064,
+            160.10654,
+            1.3224,
+            1070.1439,
+            0.684,
+            15,
+            30,
+            1.824,
+            0.456,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "192%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "21.12%攻击力+172",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "139.20%攻击力+1153",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "72.0%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "48.0%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.2112,
+            172.46637,
+            1.392,
+            1152.7563,
+            0.72,
+            15,
+            30,
+            1.92,
+            0.48,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "204%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "22.44%攻击力+185",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "147.90%攻击力+1239",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "76.5%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "51.0%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.2244,
+            185.388,
+            1.479,
+            1239.1239,
+            0.765,
+            15,
+            30,
+            2.04,
+            0.51,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "216%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "23.76%攻击力+199",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "156.60%攻击力+1329",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "81.0%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "54.0%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.2376,
+            198.87144,
+            1.566,
+            1329.2466,
+            0.81,
+            15,
+            30,
+            2.16,
+            0.54,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "228%",
+              "template": "技能伤害|{param8:P}"
+            },
+            {
+              "label": "命中治疗量",
+              "value": "25.08%攻击力+213",
+              "template": "命中治疗量|{param1:F2P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "165.30%攻击力+1423",
+              "template": "持续治疗量|{param3:F2P}攻击力+{param4:I}"
+            },
+            {
+              "label": "寒病鬼差伤害",
+              "value": "85.5%",
+              "template": "寒病鬼差伤害|{param5:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "30.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "寒病鬼差协同攻击伤害",
+              "value": "57.0%",
+              "template": "寒病鬼差协同攻击伤害|{param9:F1P}"
+            },
+            {
+              "label": "寒病鬼差协同攻击冷却时间",
+              "value": "2.2秒",
+              "template": "寒病鬼差协同攻击冷却时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            0.2508,
+            212.9167,
+            1.653,
+            1423.1244,
+            0.855,
+            15,
+            30,
+            2.28,
+            0.57,
+            2.2,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10353,
+      "kind": "burst",
+      "name": "仙法·救苦度厄",
+      "description": "七七释放体内封印的仙力，以度厄真符标记附近的敌人，并造成冰元素伤害。\n\n度厄真符\n处于度厄真符影响下的敌人受到伤害时，为造成伤害的角色恢复生命值。\n\n「真名，救苦度厄真君，起死回骸童子。」\n——七七并不能记起这句话。",
+      "descriptionRaw": "七七释放体内封印的仙力，以度厄真符标记附近的敌人，并造成<color=#99FFFFFF>冰元素伤害</color>。\\n\\n<color=#FFD780FF>度厄真符</color>\\n处于度厄真符影响下的敌人受到伤害时，为造成伤害的角色恢复生命值。\\n\\n<i>「真名，救苦度厄真君，起死回骸童子。」</i>\\n<i>——七七并不能记起这句话。</i>",
+      "descriptionBuff": "七七释放体内封印的仙力，以度厄真符标记附近的敌人，并造成冰元素伤害。\n辉映·星超导：额外造成一次视为星超导反应伤害的冰元素伤害。\n\n度厄真符\n处于度厄真符影响下的敌人受到伤害时，为造成伤害的角色恢复生命值。\n\n「真名，救苦度厄真君，起死回骸童子。」\n——七七并不能记起这句话。",
+      "icon": {
+        "name": "Skill_E_Qiqi_01",
+        "path": "icons/skills/Skill_E_Qiqi_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Qiqi_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "285%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "90.0%攻击力+577",
+              "template": "治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "297.3%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            0.9,
+            577.3388,
+            2.848,
+            15,
+            20,
+            80,
+            2.973336,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104310,
+              "name": "「繁荣」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104310"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "306%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "96.8%攻击力+635",
+              "template": "治疗量|{param1:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "319.6%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            0.9675,
+            635.0807,
+            3.0616,
+            15,
+            20,
+            80,
+            3.196336,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "328%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "103%攻击力+698",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "341.9%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            1.035,
+            697.63446,
+            3.2752,
+            15,
+            20,
+            80,
+            3.419336,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "356%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "112%攻击力+765",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "371.7%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            1.125,
+            765,
+            3.56,
+            15,
+            20,
+            80,
+            3.71667,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "377%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "119%攻击力+837",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "394.0%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            1.1925,
+            837.17737,
+            3.7736,
+            15,
+            20,
+            80,
+            3.93967,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104311,
+              "name": "「繁荣」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104311"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "399%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "126%攻击力+914",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "416.3%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            1.26,
+            914.16656,
+            3.9872,
+            15,
+            20,
+            80,
+            4.16267,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "427%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "135%攻击力+996",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "446.0%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            1.35,
+            995.96765,
+            4.272,
+            15,
+            20,
+            80,
+            4.460004,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "456%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "144%攻击力+1083",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "475.7%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            1.44,
+            1082.5804,
+            4.5568,
+            15,
+            20,
+            80,
+            4.757338,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "484%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "153%攻击力+1174",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "505.5%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            1.53,
+            1174.0051,
+            4.8416,
+            15,
+            20,
+            80,
+            5.054671,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104312,
+              "name": "「繁荣」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104312"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "513%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "162%攻击力+1270",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "535.2%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            1.62,
+            1270.2417,
+            5.1264,
+            15,
+            20,
+            80,
+            5.352005,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "541%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "171%攻击力+1371",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "564.9%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            1.71,
+            1371.29,
+            5.4112,
+            15,
+            20,
+            80,
+            5.649338,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "570%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "180%攻击力+1477",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "594.7%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            1.8,
+            1477.1501,
+            5.696,
+            15,
+            20,
+            80,
+            5.946672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "605%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "191%攻击力+1588",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "631.8%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            1.9125,
+            1587.8221,
+            6.052,
+            15,
+            20,
+            80,
+            6.318339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "641%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "202%攻击力+1703",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "669.0%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            2.025,
+            1703.3059,
+            6.408,
+            15,
+            20,
+            80,
+            6.690006,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "676%",
+              "template": "技能伤害|{param3:P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "214%攻击力+1824",
+              "template": "治疗量|{param1:P}攻击力+{param2:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            },
+            {
+              "label": "星超导伤害",
+              "value": "706.2%",
+              "template": "星超导伤害|{param7:F1P}"
+            }
+          ],
+          "params": [
+            2.1375,
+            1823.6016,
+            6.764,
+            15,
+            20,
+            80,
+            7.061673,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 3521,
+      "name": "延命妙法",
+      "description": "处于仙法·寒病鬼差状态下的角色触发元素反应时，受治疗加成提升20%，持续8秒。",
+      "descriptionRaw": "处于<color=#FFD780FF>仙法·寒病鬼差</color>状态下的角色触发元素反应时，受治疗加成提升20%，持续8秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Qiqi_05",
+        "path": "icons/talents/UI_Talent_S_Qiqi_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Qiqi_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 3522,
+      "name": "玉签偶开",
+      "description": "七七的普通攻击与重击命中敌人时，有50%的几率为敌人添加一枚度厄真符，持续6秒。该效果每30秒只能触发一次。",
+      "descriptionRaw": "七七的普通攻击与重击命中敌人时，有50%的几率为敌人添加一枚度厄真符，持续6秒。该效果每30秒只能触发一次。",
+      "descriptionBuff": "七七的普通攻击与重击命中敌人时，有50%的几率为敌人添加一枚度厄真符，持续6秒。该效果每30秒只能触发一次。\n辉映·星烁：该效果的触发几率提升至100%，且冷却时间降低至15秒。",
+      "icon": {
+        "name": "UI_Talent_S_Qiqi_06",
+        "path": "icons/talents/UI_Talent_S_Qiqi_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Qiqi_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 3523,
+      "name": "前尘旧忆",
+      "description": "在小地图上显示周围的璃月区域特产的位置。",
+      "descriptionRaw": "在小地图上显示周围的<color=#FFD780FF>璃月区域特产</color>的位置。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Collect_Local_Liyue",
+        "path": "icons/talents/UI_Talent_Collect_Local_Liyue.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Collect_Local_Liyue.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 3551,
+      "name": "七宝奉真",
+      "description": "元素战技仙法·寒病鬼差的冷却时间缩短至15秒。\n辉映·星烁：寒病鬼差持续期间，队伍中自己的角色造成的对应反应的伤害提高：\n辉映·星超导：超导、星超导反应伤害提升50%。\n辉映·星扩散：冰元素扩散、星扩散反应伤害提升50%。\n此外，处于极星辉域中时/队伍中的角色在附近触发星扩散反应后的8秒内，七七将分别进入辉映·星超导/辉映·星扩散状态。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>仙法·寒病鬼差</color>的冷却时间缩短至15秒。\\n<color=#FFD780FF>辉映·星烁</color>：寒病鬼差持续期间，队伍中自己的角色造成的对应反应的伤害提高：\\n<color=#FFD780FF>辉映·星超导</color>：超导、星超导反应伤害提升50%。\\n<color=#FFD780FF>辉映·星扩散</color>：冰元素扩散、星扩散反应伤害提升50%。\\n此外，处于{LINK#N11330003}<color=#FFD780FF>极星辉域</color>{/LINK}中时/队伍中的角色在附近触发星扩散反应后的8秒内，七七将分别进入<color=#FFD780FF>辉映·星超导</color>/<color=#FFD780FF>辉映·星扩散</color>状态。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Qiqi_08",
+        "path": "icons/talents/UI_Talent_S_Qiqi_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Qiqi_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 351,
+      "name": "寒苦回向",
+      "description": "寒病鬼差命中被度厄真符标记的敌人时，为七七恢复2点元素能量。",
+      "descriptionRaw": "寒病鬼差命中被度厄真符标记的敌人时，为七七恢复2点元素能量。",
+      "descriptionBuff": "寒病鬼差命中被度厄真符标记的敌人时，为七七恢复2点元素能量。\n辉映·星烁：寒病鬼差的攻击与协同攻击命中敌人时，还会为七七恢复6点元素能量，该效果每6秒至多触发一次。",
+      "icon": {
+        "name": "UI_Talent_S_Qiqi_01",
+        "path": "icons/constellations/UI_Talent_S_Qiqi_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Qiqi_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 352,
+      "name": "冰寒蚀骨",
+      "description": "对受到冰元素影响的敌人，七七的普通攻击与重击造成的伤害提升15%。",
+      "descriptionRaw": "对受到<color=#99FFFFFF>冰元素</color>影响的敌人，七七的普通攻击与重击造成的伤害提升15%。",
+      "descriptionBuff": "对受到冰元素影响的敌人，七七的普通攻击与重击造成的伤害提升15%。\n辉映·星烁：七七的攻击力提升50%。",
+      "icon": {
+        "name": "UI_Talent_S_Qiqi_02",
+        "path": "icons/constellations/UI_Talent_S_Qiqi_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Qiqi_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 353,
+      "name": "升天宝诰",
+      "description": "仙法·救苦度厄的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>仙法·救苦度厄</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Qiqi_01",
+        "path": "icons/constellations/UI_Talent_U_Qiqi_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Qiqi_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 354,
+      "name": "天威压众",
+      "description": "被度厄真符标记的目标，攻击力下降20%。",
+      "descriptionRaw": "被度厄真符标记的目标，攻击力下降20%。",
+      "descriptionBuff": "被度厄真符标记的目标，攻击力下降20%。\n此外，触发度厄真符的治疗效果时，还会额外为附近生命值比例最低的角色恢复一次生命值，回复量相当于七七攻击力的180%。",
+      "icon": {
+        "name": "UI_Talent_S_Qiqi_03",
+        "path": "icons/constellations/UI_Talent_S_Qiqi_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Qiqi_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 355,
+      "name": "红莲开绽",
+      "description": "仙法·寒病鬼差的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>仙法·寒病鬼差</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Qiqi_02",
+        "path": "icons/constellations/UI_Talent_U_Qiqi_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Qiqi_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 356,
+      "name": "起死回骸",
+      "description": "施放仙法·救苦度厄时，复苏附近队伍中所有倒下的角色，并将其生命值恢复至50%。\n该效果每15分钟只能触发一次。",
+      "descriptionRaw": "施放<color=#FFD780FF>仙法·救苦度厄</color>时，复苏附近队伍中所有倒下的角色，并将其生命值恢复至50%。\\n该效果每15分钟只能触发一次。",
+      "descriptionBuff": "施放仙法·救苦度厄时，复苏附近队伍中所有倒下的角色，并将其生命值恢复至50%。\n该效果每15分钟只能触发一次。\n此外，施放仙法·救苦度厄后，七七还会获得4层洞玄；除七七外的队伍中自己的当前场上角色通过天赋与技能直接造成星超导或星扩散反应伤害时，将消耗1层洞玄，提升造成的伤害，提升值相当于七七攻击力的600%。洞玄至多持续12秒，施放仙法·救苦度厄时刷新层数。",
+      "icon": {
+        "name": "UI_Talent_S_Qiqi_04",
+        "path": "icons/constellations/UI_Talent_S_Qiqi_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Qiqi_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11330003": {
+      "id": 11330003,
+      "name": "极星辉域",
+      "description": "触发星超导反应时，附近的区域会短暂变化为极星辉域；处于极星辉域中时，特定角色将会进入辉映·星超导状态，使其不同技能分别获得对应的强化效果。",
+      "descriptionRaw": "触发星超导反应时，附近的区域会短暂变化为<color=#FFD780FF>极星辉域</color>；处于极星辉域中时，特定角色将会进入<color=#FFD780FF>辉映·星超导</color>状态，使其不同技能分别获得对应的强化效果。"
+    }
+  }
+}

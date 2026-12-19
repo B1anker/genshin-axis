@@ -1,0 +1,124 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import audit from '../examples/validation/audit.json' with {type:'json'}
+import {recorded} from '../scripts/validation/recorded.mjs'
+import {observations} from '../scripts/validation/observations.mjs'
+import {cases} from '../scripts/validation/ice.mjs'
+import {controls} from '../scripts/validate-hits.mjs'
+import {align,replay,ids} from '../scripts/validation/hit-replay.mjs'
+import {fixtureBuilds,traceVideo} from '../scripts/validate-video.mjs'
+import {rosterBinaries} from '../scripts/kqm.mjs'
+import {parseSample} from '../lib/sample.mjs'
+
+const sum=(xs,get)=>xs.reduce((v,x)=>v+get(x),0)
+const near=(x,y,e=1e-5)=>assert.ok(Math.abs(x-y)<e,x+' vs '+y)
+test('P1 observations reconcile each final counter without discarding repeated rows',()=>{
+  assert.equal(observations.length,493)
+  assert.equal(sum(observations,r=>r.damage),17164657)
+  assert.deepEqual(['mark','tier','unknown'].map(s=>observations.filter(r=>r.source===s).length),[32,460,1])
+  assert.equal(audit.total-audit.observedTotal,230)
+  for(const [i,id] of ids.entries()){
+    const hits=observations.filter(r=>r.id===id)
+    assert.equal(hits.length,[142,93,135,123][i])
+    assert.equal(audit.byId[id].actual-sum(hits,h=>h.damage),[77,45,64,44][i])
+  }
+  assert.deepEqual(observations.filter(r=>r.damage===122769&&r.t>99&&r.t<101).map(r=>r.t),[99.9,100.5])
+  assert.ok(observations.filter(r=>r.id==='danica'&&[1053,1116,1114].includes(r.damage)).every(r=>r.crit))
+  assert.deepEqual(audit.bursts.map(q=>q.t),[16.5,37.44,57.27,76.62,96.36,115.08])
+})
+
+test('matching is one-to-one, ordered, and blind to damage and crit',()=>{
+  const make=t=>({t,id:'anastasya',ability:'Normal 3',damage:99,crit:true})
+  const hits=[59,72,130].map((frame,i)=>({frame,ability:'Normal 3',index:0,damage:i===1?99:1,crit:false}))
+  const a=align([make(1),make(2.2)],hits)
+  assert.deepEqual(a.pairs.map(h=>h.frame),[59,130])
+  assert.equal(a.extras[0],hits[1])
+  assert.deepEqual(align([make(1),make(1.1),make(2.2)],[hits[0]]).pairs,[hits[0],null,null])
+  assert.equal(align([make(1)],[{...hits[0],index:1}]).pairs[0],null)
+  assert.equal(align([make(4)],hits).pairs[0],null)
+})
+
+test('published totals separate signed and absolute errors and keep unresolved damage',()=>{
+  const common=audit.rows.filter(r=>r.common)
+  assert.equal(common.length,audit.comparedCount)
+  assert.ok(common.length>=485)
+  for(const r of common)assert.equal(r.crit,r.simCrit)
+  assert.equal(sum(common,r=>r.damage),audit.matchedTotal)
+  for(const key of ['before','compared']){
+    const base=sum(common,r=>r.damage)
+    near(sum(common,r=>r[key]),audit[key+'Total'])
+    near(100*sum(common,r=>Math.abs(r[key]-r.damage))/base,key==='before'?audit.beforeWape:audit.wape)
+  }
+  assert.ok(audit.wape<audit.beforeWape)
+  assert.equal(audit.rows.filter(r=>r.status==='missing').length,2)
+  assert.equal(audit.rows.filter(r=>r.status==='extra').length,audit.extraCount)
+  near(sum(audit.rows,r=>r.compared??0),audit.stages.at(-1).total)
+  const shots=common.filter(r=>r.id==='alyosha'&&['Burst','Tugarin'].includes(r.ability))
+  assert.equal(shots.length,113)
+  assert.ok(shots.every(r=>Math.abs(r.damage-r.compared)<3))
+  assert.ok(audit.bursts.every(q=>Math.abs((q.adjacent??q).verified/q.damage-1)<.0001))
+  assert.ok(audit.bursts[2].verified/audit.bursts[2].damage>1.049)
+  assert.equal(audit.fieldReadings.length,29)
+  assert.equal(audit.fieldReadings.filter(r=>r.transition).length,27)
+})
+
+test('the production observer reproduces three clips, including independent held-out contacts',()=>{
+  const live=controls()
+  for(const [i,result] of live.clips.entries()){
+    const expected=audit.production.clips[i]
+    near(result.dps,expected.dps)
+    near(result.wape,expected.wape)
+    assert.deepEqual(result.frames,expected.frames)
+    assert.equal(result.actions,expected.actions)
+  }
+  near(live.recorded.dps,audit.production.recorded.dps)
+  assert.equal(live.recorded.count,audit.production.recorded.count)
+  assert.equal(live.clips[1].matched,28)
+  assert.ok(live.clips[1].wape<.05)
+  assert.equal(live.clips[2].matched,26)
+  assert.ok(live.clips[2].wape<1.71)
+})
+
+test('fixed replay keeps gear, CDs, energy, and all matched crits and regenerates published damage',()=>{
+  assert.deepEqual(fixtureBuilds(recorded.config),fixtureBuilds(cases[0].config))
+  assert.equal(recorded.config.split('wait(')[0],cases[0].config.split('wait(')[0])
+  assert.equal(recorded.config,audit.rotation.config)
+  assert.ok(Object.values(audit.rotation.initial).every(p=>!p.energy))
+  const run=replay()
+  near(run.dps,audit.stages.at(-1).dps)
+  near(run.raw.dps,audit.stages[0].dps)
+  const shots=audit.rows.filter(r=>r.status!=='extra')
+  assert.equal(shots.length,observations.length)
+  for(const [i,h] of run.pairs.entries()){
+    const r=shots[i]
+    assert.equal(h?.frame,r.frame)
+    if(!h)continue
+    near(h.damage,r.compared)
+    assert.equal(h.crit,r.crit)
+  }
+  const casts=run.trace.decisions.filter(d=>d.cast)
+  assert.equal(casts.length,18)
+  assert.ok(casts.every(d=>d.ready&&d.value>=d.need&&d.until<=d.frame))
+  for(const index of [0,1,3]){
+    const times=casts.filter(d=>d.index===index).map(d=>d.frame)
+    assert.equal(times.length,6)
+    assert.ok(times.every((t,i)=>!i||t-times[i-1]>=18*60))
+  }
+})
+
+test('unconditioned paired strikes share a roll per target only and use no clip opening buff',()=>{
+  const target=recorded.config.match(/target lvl=.*;/)[0]
+  const trace=traceVideo({...recorded,config:recorded.config.replace(target,target+'\n'+target.replace('pos=0,0','pos=0.1,0'))},rosterBinaries().observer)
+  near(trace.players[1][0].data.stats[5],2473.05,.1)
+  const hits=parseSample(trace).hits
+  let pairs=0,independent=false
+  for(const h of hits){
+    if(!['"Wing" Dance Move','"Plume" Dance Move','Burst'].includes(h.ability)||![1,2].includes(h.index))continue
+    const star=hits.find(s=>s.frame===h.frame&&s.index===h.index&&s.target===h.target&&s.ability===h.ability+' (Stellar-Conduct)')
+    if(!star)continue
+    pairs++
+    assert.equal(h.crit,star.crit)
+    if(hits.some(s=>s.frame===h.frame&&s.index===h.index&&s.target!==h.target&&s.ability===h.ability&&s.crit!==h.crit))independent=true
+  }
+  assert.ok(pairs>60&&independent)
+})

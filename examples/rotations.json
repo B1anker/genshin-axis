@@ -1,0 +1,149 @@
+{
+  "version": "v2.52.1",
+  "cases": [
+    {
+      "preset": "奥黛塔星扩散",
+      "team": [
+        "奥黛塔",
+        "枫原万叶",
+        "砂糖",
+        "莱依拉"
+      ],
+      "seconds": 60,
+      "iterations": 48,
+      "candidates": 19,
+      "baseline": {
+        "driver": "sucrose",
+        "title": "短轴快切",
+        "order": [
+          "layla",
+          "odette",
+          "kaedeharakazuha"
+        ],
+        "dps": 20381.61028540439,
+        "sd": 359.76969815341494
+      },
+      "selected": {
+        "driver": "sucrose",
+        "title": "奥黛塔二段战技",
+        "order": [
+          "layla",
+          "odette",
+          "kaedeharakazuha"
+        ],
+        "dps": 32341.105005239802,
+        "sd": 1103.5427202759329
+      },
+      "baselineConfig": "options iteration=48 duration=60 workers=2 swap_delay=12;\ntarget lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;\n\nodette char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nodette add weapon=\"favoniussword\" refine=5 lvl=90/90;\nodette add set=\"heartofthefurnace\" count=4;\nodette add stats hp=4780 cd=0.854 cr=0.641 er=0.848 atk%=0.297 atk=344 def=19 em=61 cryo%=0.466;\n\nkaedeharakazuha char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nkaedeharakazuha add weapon=\"xiphosmoonlight\" refine=5 lvl=90/90;\nkaedeharakazuha add set=\"viridescentvenerer\" count=4;\nkaedeharakazuha add stats hp=4780 em=659 er=0.77 atk%=0.443 cr=0.167 atk=344 def=19 hp%=0.251;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats hp=4780 em=659 er=0.77 atk%=0.443 cr=0.167 atk=344 def=19 hp%=0.251;\n\nlayla char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nlayla add weapon=\"thedockhandsassistant\" refine=5 lvl=90/90;\nlayla add set=\"tenacityofthemillelith\" count=4;\nlayla add stats hp=6812 hp%=1.643 er=0.77 cr=0.132 em=141 atk=344 def=19;\n\nactive layla;\nwhile 1 {\n  if .layla.skill.ready { layla skill; }\n  if .layla.burst.ready { layla burst; }\n  if .odette.skill.ready { odette skill; }\n  if .odette.burst.ready { odette burst; }\n  if .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\n  if .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  if .sucrose.burst.ready { sucrose burst; }\n  sucrose attack:5;\n  if .sucrose.skill.ready { sucrose skill; }\n}\n",
+      "config": "options iteration=48 duration=60 workers=2 swap_delay=12;\ntarget lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;\n\nodette char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nodette add weapon=\"favoniussword\" refine=5 lvl=90/90;\nodette add set=\"heartofthefurnace\" count=4;\nodette add stats hp=4780 cd=0.854 cr=0.641 er=0.848 atk%=0.297 atk=344 def=19 em=61 cryo%=0.466;\n\nkaedeharakazuha char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nkaedeharakazuha add weapon=\"xiphosmoonlight\" refine=5 lvl=90/90;\nkaedeharakazuha add set=\"viridescentvenerer\" count=4;\nkaedeharakazuha add stats hp=4780 em=659 er=0.77 atk%=0.443 cr=0.167 atk=344 def=19 hp%=0.251;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats hp=4780 em=659 er=0.77 atk%=0.443 cr=0.167 atk=344 def=19 hp%=0.251;\n\nlayla char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nlayla add weapon=\"thedockhandsassistant\" refine=5 lvl=90/90;\nlayla add set=\"tenacityofthemillelith\" count=4;\nlayla add stats hp=6812 hp%=1.643 er=0.77 cr=0.132 em=141 atk=344 def=19;\n\nactive layla;\nwhile 1 {\n  if .layla.skill.ready { layla skill; }\n  if .layla.burst.ready { layla burst; }\n  if .odette.skill.ready { odette skill; }\n  if .odette.burst.ready { odette burst; }\n  if .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\n  if .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\n  if .odette.status.odette-skill-recast > 45 {\n    if .odette.status.odette-dance-double == 0 { odette attack; }\n    if .odette.skill.ready { odette skill; }\n  }\n  if .sucrose.skill.ready { sucrose skill; }\n  if .sucrose.burst.ready { sucrose burst; }\n  sucrose attack:5;\n  if .sucrose.skill.ready { sucrose skill; }\n}\n"
+    },
+    {
+      "preset": "菲林斯月感电",
+      "team": [
+        "菲林斯",
+        "伊涅芙",
+        "爱诺",
+        "砂糖"
+      ],
+      "seconds": 60,
+      "iterations": 48,
+      "candidates": 16,
+      "baseline": {
+        "driver": "flins",
+        "title": "短轴快切",
+        "order": [
+          "aino",
+          "ineffa",
+          "sucrose"
+        ],
+        "dps": 92524.49475236912,
+        "sd": 4061.037805724496
+      },
+      "selected": {
+        "driver": "flins",
+        "title": "菲林斯二段战技",
+        "order": [
+          "aino",
+          "ineffa",
+          "sucrose"
+        ],
+        "dps": 120598.27539243986,
+        "sd": 1893.051668019422
+      },
+      "baselineConfig": "options iteration=48 duration=60 workers=2 swap_delay=12;\ntarget lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;\n\nflins char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nflins add weapon=\"bloodsoakedruins\" refine=1 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats hp=4780 cr=0.427 cd=1.282 er=0.33 atk%=1.13 atk=344 def=19 em=101;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nineffa add weapon=\"fracturedhalo\" refine=1 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats hp=4780 cd=0.854 cr=0.641 er=0.33 atk%=1.13 atk=344 def=19 em=101;\n\naino char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\naino add weapon=\"favoniusgreatsword\" refine=5 lvl=90/90;\naino add set=\"silkenmoonsserenade\" count=4;\naino add stats hp=4780 cd=0.854 cr=0.641 er=0.848 atk%=0.297 atk=344 def=19 em=248;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats hp=4780 em=659 er=0.77 atk%=0.443 cr=0.167 atk=344 def=19 hp%=0.251;\n\nactive aino;\nwhile 1 {\n  if .aino.skill.ready { aino skill; }\n  if .aino.burst.ready { aino burst; }\n  if .ineffa.skill.ready { ineffa skill; }\n  if .ineffa.burst.ready { ineffa burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  if .sucrose.burst.ready { sucrose burst; }\n  if .flins.skill.ready { flins skill; }\n  if .flins.burst.ready { flins burst; }\n  flins attack:6;\n}\n",
+      "config": "options iteration=48 duration=60 workers=2 swap_delay=12;\ntarget lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;\n\nflins char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nflins add weapon=\"bloodsoakedruins\" refine=1 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats hp=4780 cr=0.427 cd=1.282 er=0.33 atk%=1.13 atk=344 def=19 em=101;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nineffa add weapon=\"fracturedhalo\" refine=1 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats hp=4780 cd=0.854 cr=0.641 er=0.33 atk%=1.13 atk=344 def=19 em=101;\n\naino char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\naino add weapon=\"favoniusgreatsword\" refine=5 lvl=90/90;\naino add set=\"silkenmoonsserenade\" count=4;\naino add stats hp=4780 cd=0.854 cr=0.641 er=0.848 atk%=0.297 atk=344 def=19 em=248;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats hp=4780 em=659 er=0.77 atk%=0.443 cr=0.167 atk=344 def=19 hp%=0.251;\n\nactive aino;\nwhile 1 {\n  if .aino.skill.ready { aino skill; }\n  if .aino.burst.ready { aino burst; }\n  if .ineffa.skill.ready { ineffa skill; }\n  if .ineffa.burst.ready { ineffa burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  if .sucrose.burst.ready { sucrose burst; }\n  if .flins.skill.ready { flins skill; }\n  while .flins.status.manifest-flame > 45 {\n    if .flins.skill.ready { flins skill; }\n    if .flins.status.thunderous-symphony > 45 && .flins.burst.ready { flins burst; }\n    flins attack;\n  }\n  flins attack:2;\n}\n"
+    },
+    {
+      "preset": "兹白月结晶",
+      "team": [
+        "兹白",
+        "莉奈娅",
+        "哥伦比娅",
+        "叶洛亚"
+      ],
+      "seconds": 60,
+      "iterations": 48,
+      "candidates": 17,
+      "baseline": {
+        "driver": "zibai",
+        "title": "循环补能",
+        "order": [
+          "columbina",
+          "illuga",
+          "linnea"
+        ],
+        "dps": 86115.03312277663,
+        "sd": 3289.639006496669
+      },
+      "selected": {
+        "driver": "zibai",
+        "title": "兹白四段普攻",
+        "order": [
+          "columbina",
+          "illuga",
+          "linnea"
+        ],
+        "dps": 117475.96402116556,
+        "sd": 6327.28015694074
+      },
+      "baselineConfig": "options iteration=48 duration=60 workers=2 swap_delay=12;\ntarget lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;\n\nzibai char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nzibai add weapon=\"fluteofezpitzal\" refine=5 lvl=90/90;\nzibai add set=\"nightoftheskysunveiling\" count=4;\nzibai add stats hp=4780 cr=0.427 cd=1.282 er=0.33 def%=1.414 atk=344 def=19 em=101;\n\nlinnea char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nlinnea add weapon=\"favoniuswarbow\" refine=5 lvl=90/90;\nlinnea add set=\"aubadeofmorningstarandmoon\" count=4;\nlinnea add stats hp=4780 cd=0.854 cr=0.641 er=0.33 def%=1.414 atk=344 def=19 em=101;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\ncolumbina add weapon=\"prototypeamber\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats hp=4780 cd=0.854 cr=0.641 er=0.848 hp%=0.664 atk=344 def=19 em=101;\n\nilluga char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nilluga add weapon=\"kitaincrossspear\" refine=5 lvl=90/90;\nilluga add set=\"silkenmoonsserenade\" count=4;\nilluga add stats hp=4780 em=512 er=1.178 atk%=0.443 cr=0.167 atk=344 def=19 hp%=0.251;\n\nactive columbina;\nwhile 1 {\n  let startFrame = f();\n  if .columbina.skill.ready { columbina skill; }\n  if .columbina.burst.ready { columbina burst; }\n  if .illuga.skill.ready { illuga skill; }\n  if .illuga.burst.ready { illuga burst; }\n  if .linnea.skill.ready { linnea skill; }\n  if .linnea.burst.ready { linnea burst; }\n  if .zibai.skill.ready { zibai skill; }\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:13;\n  while f() - startFrame < 1200 {\n    zibai attack;\n  }\n}\n",
+      "config": "options iteration=48 duration=60 workers=2 swap_delay=12;\ntarget lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;\n\nzibai char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nzibai add weapon=\"fluteofezpitzal\" refine=5 lvl=90/90;\nzibai add set=\"nightoftheskysunveiling\" count=4;\nzibai add stats hp=4780 cr=0.427 cd=1.282 er=0.33 def%=1.414 atk=344 def=19 em=101;\n\nlinnea char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nlinnea add weapon=\"favoniuswarbow\" refine=5 lvl=90/90;\nlinnea add set=\"aubadeofmorningstarandmoon\" count=4;\nlinnea add stats hp=4780 cd=0.854 cr=0.641 er=0.33 def%=1.414 atk=344 def=19 em=101;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\ncolumbina add weapon=\"prototypeamber\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats hp=4780 cd=0.854 cr=0.641 er=0.848 hp%=0.664 atk=344 def=19 em=101;\n\nilluga char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nilluga add weapon=\"kitaincrossspear\" refine=5 lvl=90/90;\nilluga add set=\"silkenmoonsserenade\" count=4;\nilluga add stats hp=4780 em=512 er=1.178 atk%=0.443 cr=0.167 atk=344 def=19 hp%=0.251;\n\nactive columbina;\nwhile 1 {\n  if .columbina.skill.ready { columbina skill; }\n  if .columbina.burst.ready { columbina burst; }\n  if .illuga.skill.ready { illuga skill; }\n  if .illuga.burst.ready { illuga burst; }\n  if .linnea.skill.ready { linnea skill; }\n  if .linnea.burst.ready { linnea burst; }\n  if .zibai.skill.ready { zibai skill; }\n  if .zibai.burst.ready { zibai burst; }\n  while .zibai.status.zibai-skill > 60 {\n    if .zibai.radiance >= 70 && .zibai.skill.ready { zibai skill; }\n    if .zibai.status.zibai-skill > 60 { zibai attack:4; } else { break; }\n  }\n  zibai attack;\n}\n"
+    },
+    {
+      "preset": "菈乌玛月绽放",
+      "team": [
+        "菈乌玛",
+        "哥伦比娅",
+        "纳西妲",
+        "妮露"
+      ],
+      "seconds": 60,
+      "iterations": 48,
+      "candidates": 19,
+      "baseline": {
+        "driver": "columbina",
+        "title": "短轴快切",
+        "order": [
+          "nilou",
+          "nahida",
+          "lauma"
+        ],
+        "dps": 68738.74284619842,
+        "sd": 2233.0390116019103
+      },
+      "selected": {
+        "driver": "columbina",
+        "title": "哥伦比娅月绽放",
+        "order": [
+          "nilou",
+          "nahida",
+          "lauma"
+        ],
+        "dps": 83230.3493550698,
+        "sd": 1368.202024625885
+      },
+      "baselineConfig": "options iteration=48 duration=60 workers=2 swap_delay=12;\ntarget lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;\n\nlauma char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nlauma add weapon=\"etherlightspindlelute\" refine=5 lvl=90/90;\nlauma add set=\"deepwoodmemories\" count=4;\nlauma add stats hp=4780 em=659 er=0.77 atk%=0.443 cr=0.167 atk=344 def=19 hp%=0.251;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\ncolumbina add weapon=\"prototypeamber\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats hp=4780 cd=0.854 cr=0.641 er=0.848 hp%=0.664 atk=344 def=19 em=101;\n\nnahida char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nnahida add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nnahida add set=\"deepwoodmemories\" count=4;\nnahida add stats hp=4780 cd=0.854 cr=0.641 er=0.33 em=454 atk=344 def=19 atk%=0.251;\n\nnilou char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nnilou add weapon=\"keyofkhajnisut\" refine=1 lvl=90/90;\nnilou add set=\"tenacityofthemillelith\" count=2;\nnilou add set=\"vourukashasglow\" count=2;\nnilou add stats hp=6812 hp%=1.643 er=0.77 cr=0.132 em=141 atk=344 def=19;\n\nactive nilou;\nwhile 1 {\n  if .nilou.skill.ready { nilou skill:4; }\n  if .nilou.burst.ready { nilou burst; }\n  if .nahida.skill.ready { nahida skill; }\n  if .nahida.burst.ready { nahida burst; }\n  if .lauma.skill.ready { lauma skill; }\n  if .lauma.burst.ready { lauma burst; }\n  if .columbina.skill.ready { columbina skill; }\n  if .columbina.burst.ready { columbina burst; }\n  columbina attack:6;\n}\n",
+      "config": "options iteration=48 duration=60 workers=2 swap_delay=12;\ntarget lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;\n\nlauma char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nlauma add weapon=\"etherlightspindlelute\" refine=5 lvl=90/90;\nlauma add set=\"deepwoodmemories\" count=4;\nlauma add stats hp=4780 em=659 er=0.77 atk%=0.443 cr=0.167 atk=344 def=19 hp%=0.251;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\ncolumbina add weapon=\"prototypeamber\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats hp=4780 cd=0.854 cr=0.641 er=0.848 hp%=0.664 atk=344 def=19 em=101;\n\nnahida char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nnahida add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nnahida add set=\"deepwoodmemories\" count=4;\nnahida add stats hp=4780 cd=0.854 cr=0.641 er=0.33 em=454 atk=344 def=19 atk%=0.251;\n\nnilou char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];\nnilou add weapon=\"keyofkhajnisut\" refine=1 lvl=90/90;\nnilou add set=\"tenacityofthemillelith\" count=2;\nnilou add set=\"vourukashasglow\" count=2;\nnilou add stats hp=6812 hp%=1.643 er=0.77 cr=0.132 em=141 atk=344 def=19;\n\nactive nilou;\nwhile 1 {\n  if .nilou.skill.ready { nilou skill:4; }\n  if .nilou.burst.ready { nilou burst; }\n  if .nahida.skill.ready { nahida skill; }\n  if .nahida.burst.ready { nahida burst; }\n  if .lauma.burst.ready { lauma burst; }\n  if .lauma.skill.ready {\n    if .dew > 0 { lauma skill[hold=1]; } else { lauma skill; }\n  }\n  if .columbina.skill.ready { columbina skill; }\n  if .columbina.burst.ready { columbina burst; }\n  for let i = 0; i < 5; i = i + 1 {\n    columbina attack:2;\n    if .dew > 0 && .columbina.charge.ready { columbina charge; }\n  }\n}\n"
+    }
+  ]
+}

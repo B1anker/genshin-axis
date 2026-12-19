@@ -1,0 +1,4368 @@
+{
+  "id": "kujousara",
+  "yattaId": "10000056",
+  "catalogId": "kujousara",
+  "inCatalog": true,
+  "name": "九条裟罗",
+  "originalName": "九条裟罗",
+  "route": "Kujou Sara",
+  "title": "黑羽鸣镝",
+  "detail": "「天领奉行」的大将，杀伐果断，骁勇善战。",
+  "rarity": 4,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "INAZUMA",
+  "regionName": "稻妻",
+  "native": "天领奉行",
+  "constellationName": "羽团扇座",
+  "bodyType": "LADY",
+  "birthday": [
+    7,
+    14
+  ],
+  "release": 1630443600,
+  "cv": {
+    "EN": "珍妮·迪拉多",
+    "CHS": "杨梦露",
+    "JP": "濑户麻沙美",
+    "KR": "文支映"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Sara",
+    "path": "icons/characters/UI_AvatarIcon_Sara.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Sara.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ATTACK_PERCENT",
+    "name": "攻击力"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 802.3761,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 16.38336,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 52.647,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 599.416,
+            "displayValue": 599.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 39.33,
+            "displayValue": 39.33,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 12.239496,
+            "displayValue": 12.24,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101204,
+            "name": "血斛",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101204"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112005,
+            "name": "破损的面具",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112005"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1025.3169,
+            "displayValue": 1025.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 67.275,
+            "displayValue": 67.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 20.93598,
+            "displayValue": 20.94,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101204,
+            "name": "血斛",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101204"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112005,
+            "name": "破损的面具",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112005"
+          },
+          {
+            "id": 113029,
+            "name": "雷霆数珠",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113029"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1593.1847,
+            "displayValue": 1593.18,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 104.535,
+            "displayValue": 104.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 32.531292,
+            "displayValue": 32.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101204,
+            "name": "血斛",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101204"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112006,
+            "name": "污秽的面具",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112006"
+          },
+          {
+            "id": 113029,
+            "name": "雷霆数珠",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113029"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2019.0856,
+            "displayValue": 2019.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 132.48,
+            "displayValue": 132.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 41.227776,
+            "displayValue": 41.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101204,
+            "name": "血斛",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101204"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112006,
+            "name": "污秽的面具",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112006"
+          },
+          {
+            "id": 113029,
+            "name": "雷霆数珠",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113029"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2444.9863,
+            "displayValue": 2444.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 160.425,
+            "displayValue": 160.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 49.92426,
+            "displayValue": 49.92,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101204,
+            "name": "血斛",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101204"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112007,
+            "name": "不祥的面具",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112007"
+          },
+          {
+            "id": 113029,
+            "name": "雷霆数珠",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113029"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2870.8872,
+            "displayValue": 2870.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 188.37,
+            "displayValue": 188.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 58.620743,
+            "displayValue": 58.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101204,
+            "name": "血斛",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101204"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112007,
+            "name": "不祥的面具",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112007"
+          },
+          {
+            "id": 113029,
+            "name": "雷霆数珠",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113029"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 802.38,
+      "atk": 16.38,
+      "def": 52.65
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2061.3,
+      "atk": 42.09,
+      "def": 135.25
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2660.72,
+      "atk": 54.33,
+      "def": 174.58
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 3985.44,
+      "atk": 81.38,
+      "def": 261.5
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4411.34,
+      "atk": 90.07,
+      "def": 289.45,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5074.11,
+      "atk": 103.61,
+      "def": 332.93,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5641.97,
+      "atk": 115.2,
+      "def": 370.19,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6304.74,
+      "atk": 128.73,
+      "def": 413.68,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 6730.64,
+      "atk": 137.43,
+      "def": 441.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7392.6,
+      "atk": 150.95,
+      "def": 485.06,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 7818.5,
+      "atk": 159.64,
+      "def": 513.0,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8481.26,
+      "atk": 173.18,
+      "def": 556.49,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 8907.16,
+      "atk": 181.87,
+      "def": 584.43,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 9569.93,
+      "atk": 195.41,
+      "def": 627.92,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 9900.5,
+      "atk": 220.32,
+      "def": 649.61,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 10231.89,
+      "atk": 245.26,
+      "def": 671.35,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10561,
+      "kind": "normal",
+      "name": "天狗传弓术",
+      "description": "普通攻击\n进行至多五段的连续弓箭射击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，雷霆的力量会汇聚到她的箭矢上。聚满了雷霆之力的箭矢在命中敌人时造成雷元素伤害。\n处于「乌羽护持」状态下时，蓄力完成的箭矢会在命中时留下「乌羽」。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续弓箭射击。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，雷霆的力量会汇聚到她的箭矢上。聚满了雷霆之力的箭矢在命中敌人时造成<color=#FFACFFFF>雷元素伤害</color>。\\n处于「乌羽护持」状态下时，蓄力完成的箭矢会在命中时留下「乌羽」。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "36.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "38.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "48.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "50.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "58.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "124%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.36894,
+            0.387,
+            0.48504,
+            0.50396,
+            0.5805,
+            0.4386,
+            1.24,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104323,
+              "name": "「风雅」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104323"
+            },
+            {
+              "id": 112005,
+              "name": "破损的面具",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112005"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "39.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "41.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "52.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "54.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "62.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "133%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.39897,
+            0.4185,
+            0.52452,
+            0.54498,
+            0.62775,
+            0.4743,
+            1.333,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "42.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "45.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "56.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "58.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "67.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "143%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.429,
+            0.45,
+            0.564,
+            0.586,
+            0.675,
+            0.51,
+            1.426,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "62.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "64.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "74.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "155%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.4719,
+            0.495,
+            0.6204,
+            0.6446,
+            0.7425,
+            0.561,
+            1.55,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "50.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "66.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "68.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "79.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "164%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.50193,
+            0.5265,
+            0.65988,
+            0.68562,
+            0.78975,
+            0.5967,
+            1.643,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "70.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "73.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "84.4%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "174%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.53625,
+            0.5625,
+            0.705,
+            0.7325,
+            0.84375,
+            0.6375,
+            1.736,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "61.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "76.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "79.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "91.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "186%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.58344,
+            0.612,
+            0.76704,
+            0.79696,
+            0.918,
+            0.6936,
+            1.86,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "63.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "82.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "86.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "99.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "198%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.63063,
+            0.6615,
+            0.82908,
+            0.86142,
+            0.99225,
+            0.7497,
+            1.984,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "89.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "92.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "106.7%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "211%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.67782,
+            0.711,
+            0.89112,
+            0.92588,
+            1.0665,
+            0.8058,
+            2.108,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "76.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "95.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "99.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "114.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "223%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.7293,
+            0.765,
+            0.9588,
+            0.9962,
+            1.1475,
+            0.867,
+            2.232,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "78.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "81.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "102.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "106.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "122.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "92.8%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "236%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.78078,
+            0.819,
+            1.02648,
+            1.06652,
+            1.2285,
+            0.9282,
+            2.356,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "83.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "87.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "109.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "113.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "131.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "98.9%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "248%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.83226,
+            0.873,
+            1.09416,
+            1.13684,
+            1.3095,
+            0.9894,
+            2.48,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "88.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "92.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "116.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "120.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "139.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "105.1%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "264%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.88374,
+            0.927,
+            1.16184,
+            1.20716,
+            1.3905,
+            1.0506,
+            2.635,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "93.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "98.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "123.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "127.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "147.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "111.2%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "279%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.93522,
+            0.981,
+            1.22952,
+            1.27748,
+            1.4715,
+            1.1118,
+            2.79,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "98.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "103.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "129.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "134.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "155.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "117.3%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "294%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.9867,
+            1.035,
+            1.2972,
+            1.3478,
+            1.5525,
+            1.173,
+            2.945,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10562,
+      "kind": "skill",
+      "name": "鸦羽天狗霆雷召咒",
+      "description": "以天狗之神速向后转移，并唤来乌羽的加护。\n获得持续18秒的「乌羽护持」，当九条裟罗发射完成蓄力的箭矢时，会消耗「乌羽护持」，并在命中的位置留下「乌羽」。\n「乌羽」会在短时间后引发天狗咒雷·伏，对范围内敌人造成雷元素伤害，并使其范围内的当前场上角色基于九条裟罗的基础攻击力，以一定比例获得攻击力加成。\n\n各种天狗咒雷提供的攻击力提升不能叠加，效果与持续时间由后生效的为准。\n\n天狗一族不乏获取雷元素神之眼的异士。只不过他们操作雷元素时，仍会习惯性诵咒，礼赞雷神。咒曰：\n「礼赞鸣神大权现，善信某甲，请祈黄雷。娑婆诃！」",
+      "descriptionRaw": "以天狗之神速向后转移，并唤来乌羽的加护。\\n获得持续18秒的「乌羽护持」，当九条裟罗发射完成蓄力的箭矢时，会消耗「乌羽护持」，并在命中的位置留下「乌羽」。\\n「乌羽」会在短时间后引发天狗咒雷·伏，对范围内敌人造成<color=#FFACFFFF>雷元素伤害</color>，并使其范围内的当前场上角色基于九条裟罗的基础攻击力，以一定比例获得攻击力加成。\\n\\n各种天狗咒雷提供的攻击力提升不能叠加，效果与持续时间由后生效的为准。\\n\\n<i>天狗一族不乏获取雷元素神之眼的异士。只不过他们操作雷元素时，仍会习惯性诵咒，礼赞雷神。咒曰：</i>\\n<i>「礼赞鸣神大权现，善信某甲，请祈黄雷。娑婆诃！」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Sara_01",
+        "path": "icons/skills/Skill_S_Sara_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Sara_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "125.8%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "43%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.2576,
+            0.4296,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104323,
+              "name": "「风雅」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104323"
+            },
+            {
+              "id": 112005,
+              "name": "破损的面具",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112005"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "135.2%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "46%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.35192,
+            0.46182,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "144.6%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "49%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.44624,
+            0.49404,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "157.2%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "54%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.572,
+            0.537,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "166.6%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "57%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.66632,
+            0.56922,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "176.1%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "60%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.76064,
+            0.60144,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "188.6%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "64%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.8864,
+            0.6444,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "201.2%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "69%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.01216,
+            0.68736,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "213.8%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "73%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.13792,
+            0.73032,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "226.4%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "77%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.26368,
+            0.77328,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "238.9%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "82%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.38944,
+            0.81624,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "251.5%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "86%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.5152,
+            0.8592,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "267.2%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "91%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.6724,
+            0.9129,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "283.0%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "97%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.8296,
+            0.9666,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·伏 伤害",
+              "value": "298.7%",
+              "template": "天狗咒雷·伏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "攻击力加成比例",
+              "value": "102%",
+              "template": "攻击力加成比例|{param2:P}"
+            },
+            {
+              "label": "攻击力加成持续时间",
+              "value": "6.0秒",
+              "template": "攻击力加成持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.9868,
+            1.0203,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10565,
+      "kind": "burst",
+      "name": "煌煌千道镇式",
+      "description": "在目标的位置降下天狗咒雷·金刚坏，造成雷元素范围伤害。此后，天狗咒雷·金刚坏将扩散转为4道连续的天狗咒雷·雷砾，造成雷元素范围伤害。\n天狗咒雷·金刚坏与天狗咒雷·雷砾会使其范围内的当前场上角色获得与元素战技「鸦羽天狗霆雷召咒」相同的攻击力加成。\n\n各种天狗咒雷提供的攻击力提升不能叠加，效果与持续时间由后生效的为准。\n\n裟罗背离天狗之众，又短暂对天领奉行失去了信仰。在打破迷惘之后，这是她重新所找到的，属于自己的雷光。",
+      "descriptionRaw": "在目标的位置降下天狗咒雷·金刚坏，造成<color=#FFACFFFF>雷元素范围伤害</color>。此后，天狗咒雷·金刚坏将扩散转为4道连续的天狗咒雷·雷砾，造成<color=#FFACFFFF>雷元素范围伤害</color>。\\n天狗咒雷·金刚坏与天狗咒雷·雷砾会使其范围内的当前场上角色获得与元素战技「鸦羽天狗霆雷召咒」相同的攻击力加成。\\n\\n各种天狗咒雷提供的攻击力提升不能叠加，效果与持续时间由后生效的为准。\\n\\n<i>裟罗背离天狗之众，又短暂对天领奉行失去了信仰。在打破迷惘之后，这是她重新所找到的，属于自己的雷光。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Sara_01",
+        "path": "icons/skills/Skill_E_Sara_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Sara_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "409.6%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "34.1%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.096,
+            0.3412,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104323,
+              "name": "「风雅」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104323"
+            },
+            {
+              "id": 112005,
+              "name": "破损的面具",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112005"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "440.3%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "36.7%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.4032,
+            0.36679,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "471.0%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "39.2%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.7104,
+            0.39238,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "512.0%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "42.6%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.12,
+            0.4265,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "542.7%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "45.2%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.4272,
+            0.45209,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104324,
+              "name": "「风雅」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104324"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "573.4%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "47.8%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.7344,
+            0.47768,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "614.4%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "51.2%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.144,
+            0.5118,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "655.4%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "54.6%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.5536,
+            0.54592,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "696.3%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "58.0%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.9632,
+            0.58004,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104325,
+              "name": "「风雅」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104325"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113027,
+              "name": "灰烬之心",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113027"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "737.3%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "61.4%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            7.3728,
+            0.61416,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "778.2%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "64.8%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            7.7824,
+            0.64828,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "819.2%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "68.2%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            8.192,
+            0.6824,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "870.4%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "72.5%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            8.704,
+            0.72505,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "921.6%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "76.8%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            9.216,
+            0.7677,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "天狗咒雷·金刚坏 伤害",
+              "value": "972.8%",
+              "template": "天狗咒雷·金刚坏 伤害|{param1:F1P}"
+            },
+            {
+              "label": "天狗咒雷·雷砾 伤害",
+              "value": "81.0%",
+              "template": "天狗咒雷·雷砾 伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            9.728,
+            0.81035,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 5621,
+      "name": "不动心",
+      "description": "处于鸦羽天狗霆雷召咒的「乌羽护持」状态下时，瞄准射击的所需的蓄力时间减少60%。",
+      "descriptionRaw": "处于<color=#FFD780FF>鸦羽天狗霆雷召咒</color>的「乌羽护持」状态下时，瞄准射击的所需的蓄力时间减少60%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sara_01",
+        "path": "icons/talents/UI_Talent_S_Sara_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sara_01.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 5622,
+      "name": "御公仪",
+      "description": "天狗咒雷·伏命中敌人后，将基于九条裟罗的元素充能效率，每100%为队伍中所有角色恢复1.2点元素能量。该效果每3秒至多触发一次。",
+      "descriptionRaw": "天狗咒雷·伏命中敌人后，将基于九条裟罗的元素充能效率，每100%为队伍中所有角色恢复1.2点元素能量。该效果每3秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sara_06",
+        "path": "icons/talents/UI_Talent_S_Sara_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sara_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 5623,
+      "name": "检地",
+      "description": "在稻妻执行探索派遣任务时，消耗的时间缩短25%。",
+      "descriptionRaw": "在稻妻执行探索派遣任务时，消耗的时间缩短25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sara_07",
+        "path": "icons/talents/UI_Talent_S_Sara_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sara_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 561,
+      "name": "乌眼",
+      "description": "天狗咒雷为角色施加攻击力提升效果或命中敌人后，鸦羽天狗霆雷召咒的冷却时间减少1秒。\n该效果每3秒至多触发一次。",
+      "descriptionRaw": "天狗咒雷为角色施加攻击力提升效果或命中敌人后，<color=#FFD780FF>鸦羽天狗霆雷召咒</color>的冷却时间减少1秒。\\n该效果每3秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sara_05",
+        "path": "icons/constellations/UI_Talent_S_Sara_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sara_05.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 562,
+      "name": "鸦羽",
+      "description": "施放鸦羽天狗霆雷召咒时，会在九条裟罗原本的位置留下能引发一次较弱的天狗咒雷·伏的「乌羽」，造成原本30%的伤害。",
+      "descriptionRaw": "施放<color=#FFD780FF>鸦羽天狗霆雷召咒</color>时，会在九条裟罗原本的位置留下能引发一次较弱的天狗咒雷·伏的「乌羽」，造成原本30%的伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sara_02",
+        "path": "icons/constellations/UI_Talent_S_Sara_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sara_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 563,
+      "name": "心魔",
+      "description": "煌煌千道镇式的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>煌煌千道镇式</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Sara_02",
+        "path": "icons/constellations/UI_Talent_U_Sara_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Sara_02.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 564,
+      "name": "彻证",
+      "description": "煌煌千道镇式释放的天狗咒雷·雷砾增加至6道。",
+      "descriptionRaw": "<color=#FFD780FF>煌煌千道镇式</color>释放的天狗咒雷·雷砾增加至6道。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sara_03",
+        "path": "icons/constellations/UI_Talent_S_Sara_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sara_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 565,
+      "name": "咒咏",
+      "description": "鸦羽天狗霆雷召咒的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>鸦羽天狗霆雷召咒</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Sara_01",
+        "path": "icons/constellations/UI_Talent_U_Sara_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Sara_01.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 566,
+      "name": "我界",
+      "description": "处于天狗咒雷带来的攻击力提升效果状态下的角色，其雷元素伤害的暴击伤害提高60%。",
+      "descriptionRaw": "处于天狗咒雷带来的攻击力提升效果状态下的角色，其<color=#FFACFFFF>雷元素伤害</color>的暴击伤害提高60%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sara_04",
+        "path": "icons/constellations/UI_Talent_S_Sara_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sara_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

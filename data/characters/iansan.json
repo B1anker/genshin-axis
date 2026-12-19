@@ -1,0 +1,4531 @@
+{
+  "id": "iansan",
+  "yattaId": "10000110",
+  "catalogId": "iansan",
+  "inCatalog": true,
+  "name": "伊安珊",
+  "originalName": "伊安珊",
+  "route": "Iansan",
+  "title": "熔石百炼",
+  "detail": "沃陆之邦健身俱乐部的总教练，闻名纳塔的营养师。",
+  "rarity": 4,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "NATLAN",
+  "regionName": "纳塔",
+  "native": "特特奥坎",
+  "constellationName": "牨龙座",
+  "bodyType": "LOLI",
+  "birthday": [
+    8,
+    8
+  ],
+  "release": 1742853600,
+  "cv": {
+    "EN": "卡特里娜·索尔兹伯里",
+    "CHS": "真理",
+    "JP": "大桥彩香",
+    "KR": "李在岘"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Iansan",
+    "path": "icons/characters/UI_AvatarIcon_Iansan.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Iansan.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ATTACK_PERCENT",
+    "name": "攻击力"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 893.5552,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 21.54768,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 53.505375,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 667.5315,
+            "displayValue": 667.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 39.97125,
+            "displayValue": 39.97,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 16.097597,
+            "displayValue": 16.1,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101255,
+            "name": "琉鳞石",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101255"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112104,
+            "name": "卫从的木哨",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112104"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1141.8302,
+            "displayValue": 1141.83,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 68.37187,
+            "displayValue": 68.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 27.535364,
+            "displayValue": 27.54,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101255,
+            "name": "琉鳞石",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101255"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112104,
+            "name": "卫从的木哨",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112104"
+          },
+          {
+            "id": 113067,
+            "name": "深邃纠缠的凝视",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113067"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1774.2284,
+            "displayValue": 1774.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 106.23937,
+            "displayValue": 106.24,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 42.78572,
+            "displayValue": 42.79,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101255,
+            "name": "琉鳞石",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101255"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112105,
+            "name": "战士的铁哨",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112105"
+          },
+          {
+            "id": 113067,
+            "name": "深邃纠缠的凝视",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113067"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2248.527,
+            "displayValue": 2248.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 134.64,
+            "displayValue": 134.64,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 54.223488,
+            "displayValue": 54.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101255,
+            "name": "琉鳞石",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101255"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112105,
+            "name": "战士的铁哨",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112105"
+          },
+          {
+            "id": 113067,
+            "name": "深邃纠缠的凝视",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113067"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2722.8257,
+            "displayValue": 2722.83,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 163.04062,
+            "displayValue": 163.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 65.661255,
+            "displayValue": 65.66,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101255,
+            "name": "琉鳞石",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101255"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112106,
+            "name": "龙冠武士的金哨",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112106"
+          },
+          {
+            "id": 113067,
+            "name": "深邃纠缠的凝视",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113067"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3197.1245,
+            "displayValue": 3197.12,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 191.44125,
+            "displayValue": 191.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 77.09902,
+            "displayValue": 77.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101255,
+            "name": "琉鳞石",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101255"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112106,
+            "name": "龙冠武士的金哨",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112106"
+          },
+          {
+            "id": 113067,
+            "name": "深邃纠缠的凝视",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113067"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 893.56,
+      "atk": 21.55,
+      "def": 53.51
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2295.54,
+      "atk": 55.36,
+      "def": 137.46
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2963.07,
+      "atk": 71.45,
+      "def": 177.43
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4438.33,
+      "atk": 107.03,
+      "def": 265.76
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4912.63,
+      "atk": 118.47,
+      "def": 294.16,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5650.71,
+      "atk": 136.26,
+      "def": 338.36,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6283.11,
+      "atk": 151.52,
+      "def": 376.23,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7021.18,
+      "atk": 169.31,
+      "def": 420.42,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7495.48,
+      "atk": 180.75,
+      "def": 448.82,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 8232.67,
+      "atk": 198.53,
+      "def": 492.97,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8706.96,
+      "atk": 209.97,
+      "def": 521.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9445.04,
+      "atk": 227.76,
+      "def": 565.56,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9919.34,
+      "atk": 239.2,
+      "def": 593.96,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10657.42,
+      "atk": 257.0,
+      "def": 638.16,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 11025.56,
+      "atk": 289.77,
+      "def": 660.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11394.6,
+      "atk": 322.57,
+      "def": 682.3,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11101,
+      "kind": "normal",
+      "name": "负重锥击",
+      "description": "普通攻击\n进行至多三段的连续枪击。\n\n重击\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。\n\n夜魂状态·雷霆飞缒\n在夜魂加持状态下，伊安珊的重击将转为施展豪烈的「雷霆飞缒」，消耗一定体力向前方猛踏，造成具有夜魂性质的雷元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的连续枪击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。\\n\\n<color=#FFD780FF>夜魂状态·雷霆飞缒</color>\\n在夜魂加持状态下，伊安珊的重击将转为施展豪烈的「雷霆飞缒」，消耗一定体力向前方猛踏，造成具有夜魂性质的<color=#FFACFFFF>雷元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "42.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "100.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "84.2%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.469758,
+            0.427644,
+            0.643882,
+            1.00276,
+            0.84194,
+            25,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104347,
+              "name": "「角逐」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104347"
+            },
+            {
+              "id": 112104,
+              "name": "卫从的木哨",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112104"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "50.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "46.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "108.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "91.0%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.507994,
+            0.462452,
+            0.696291,
+            1.08438,
+            0.91047,
+            25,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "54.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "116.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "97.9%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.54623,
+            0.49726,
+            0.7487,
+            1.166,
+            0.979,
+            25,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "82.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "128.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "107.7%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.600853,
+            0.546986,
+            0.82357,
+            1.2826,
+            1.0769,
+            25,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "63.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "58.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "87.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "136.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "114.5%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.639089,
+            0.581794,
+            0.875979,
+            1.36422,
+            1.14543,
+            25,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "62.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "93.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "145.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "122.4%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.682787,
+            0.621575,
+            0.935875,
+            1.4575,
+            1.22375,
+            25,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "67.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "101.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "158.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "133.1%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.742873,
+            0.676274,
+            1.018232,
+            1.58576,
+            1.33144,
+            25,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "80.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "110.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "171.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "143.9%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.802958,
+            0.730972,
+            1.100589,
+            1.71402,
+            1.43913,
+            25,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "86.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "118.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "184.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "154.7%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.863043,
+            0.785671,
+            1.182946,
+            1.84228,
+            1.54682,
+            25,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "92.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "84.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "127.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "198.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "166.4%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.928591,
+            0.845342,
+            1.27279,
+            1.9822,
+            1.6643,
+            25,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "90.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "136.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "212.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "178.2%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.994139,
+            0.905013,
+            1.362634,
+            2.12212,
+            1.78178,
+            25,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "106.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "96.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "145.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "226.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "189.9%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.059686,
+            0.964684,
+            1.452478,
+            2.26204,
+            1.89926,
+            25,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "112.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "102.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "154.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "240.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "201.7%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.125234,
+            1.024356,
+            1.542322,
+            2.40196,
+            2.01674,
+            25,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "119.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "108.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "163.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "254.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "213.4%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.190781,
+            1.084027,
+            1.632166,
+            2.54188,
+            2.13422,
+            25,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "125.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "114.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "172.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "268.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "雷霆飞缒伤害",
+              "value": "225.2%",
+              "template": "雷霆飞缒伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击与雷霆飞缒体力消耗",
+              "value": "25.0点",
+              "template": "重击与雷霆飞缒体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.256329,
+            1.143698,
+            1.72201,
+            2.6818,
+            2.2517,
+            25,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11102,
+      "kind": "skill",
+      "name": "电掣雷驰",
+      "description": "伊安珊向前突进一段距离，对路径上的敌人造成具有夜魂性质的雷元素伤害。\n施放后，伊安珊将恢复54点夜魂值，并进入夜魂加持状态。并且在突进结束后的5秒内，点按普通攻击时，伊安珊将快速施放一次不消耗体力的「雷霆飞缒」踏击。\n\n夜魂加持·伊安珊\n持续消耗夜魂值。夜魂值耗尽时，或是再次施放时，伊安珊的夜魂加持将会结束。夜魂加持状态具有如下特性：\n·提升伊安珊的移动速度；\n·长按冲刺会切换至「雷驰电掣」模式，短时间内大幅提升伊安珊的移动速度；在这种状态下伊安珊可以利用地形差进行飞跃，或额外消耗夜魂值在水面与液态燃素上移动，并免疫液态燃素的伤害。\n\n「更快，更强！平时的不懈努力就是为了这一刻。」",
+      "descriptionRaw": "伊安珊向前突进一段距离，对路径上的敌人造成具有夜魂性质的<color=#FFACFFFF>雷元素伤害</color>。\\n施放后，伊安珊将恢复54点夜魂值，并进入夜魂加持状态。并且在突进结束后的5秒内，点按普通攻击时，伊安珊将快速施放一次不消耗体力的「雷霆飞缒」踏击。\\n\\n<color=#FFD780FF>夜魂加持·伊安珊</color>\\n持续消耗夜魂值。夜魂值耗尽时，或是再次施放时，伊安珊的夜魂加持将会结束。夜魂加持状态具有如下特性：\\n·提升伊安珊的移动速度；\\n·长按冲刺会切换至「雷驰电掣」模式，短时间内大幅提升伊安珊的移动速度；在这种状态下伊安珊可以利用地形差进行飞跃，或额外消耗夜魂值在水面与液态燃素上移动，并免疫液态燃素的伤害。\\n\\n<i>「更快，更强！平时的不懈努力就是为了这一刻。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Iansan_01",
+        "path": "icons/skills/Skill_S_Iansan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Iansan_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "286.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.864,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104347,
+              "name": "「角逐」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104347"
+            },
+            {
+              "id": 112104,
+              "name": "卫从的木哨",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112104"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "307.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.0788,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "329.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.2936,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "358.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.58,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "379.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.7948,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "401.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            4.0096,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "429.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            4.296,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "458.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            4.5824,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "486.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            4.8688,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "515.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            5.1552,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "544.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            5.4416,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "572.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            5.728,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "608.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            6.086,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "644.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            6.444,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "680.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "54.0点",
+              "template": "夜魂值上限|{param2:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "16.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            6.802,
+            54,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11105,
+      "kind": "burst",
+      "name": "力的三原理",
+      "description": "以「力量」之名踏破大地，造成具有夜魂性质的雷元素范围伤害，并取出珍藏的限定版动能标示（健身用）。\n施放时，伊安珊将获得15点夜魂值，并进入夜魂加持状态。\n动能标示退场时，伊安珊的夜魂加持将会结束。\n\n动能标示\n动能标示将跟随角色行动，并根据伊安珊的夜魂值，以不同的方式使队伍中自己的当前场上角色的攻击力提升：\n·若伊安珊的夜魂值少于42点，将基于伊安珊的夜魂值与攻击力，获得攻击力加成；\n·若伊安珊拥有至少42点夜魂值，动能标示将切换至「炽烈声援！」模式，基于伊安珊的攻击力，获得更高的攻击力加成。\n此外，动能标示存在期间，将记录除伊安珊外的队伍中自己的当前场上角色的移动距离；每秒都将基于上一秒记录的移动距离，为伊安珊恢复夜魂值。\n动能标示将在伊安珊的夜魂加持结束时消失。不处于战斗状态下时，动能标示将在1秒后消失。动能标示存在期间，伊安珊处于后台时，夜魂加持也不会结束。\n\n「力量并非天生的馈赠，力量源于不懈的努力，力量需要正确的方法。」",
+      "descriptionRaw": "以「力量」之名踏破大地，造成具有夜魂性质的<color=#FFACFFFF>雷元素范围伤害</color>，并取出珍藏的限定版动能标示（健身用）。\\n施放时，伊安珊将获得15点夜魂值，并进入夜魂加持状态。\\n动能标示退场时，伊安珊的夜魂加持将会结束。\\n\\n<color=#FFD780FF>动能标示</color>\\n动能标示将跟随角色行动，并根据伊安珊的夜魂值，以不同的方式使队伍中自己的当前场上角色的攻击力提升：\\n·若伊安珊的夜魂值少于42点，将基于伊安珊的夜魂值与攻击力，获得攻击力加成；\\n·若伊安珊拥有至少42点夜魂值，动能标示将切换至「炽烈声援！」模式，基于伊安珊的攻击力，获得更高的攻击力加成。\\n此外，动能标示存在期间，将记录除伊安珊外的队伍中自己的当前场上角色的移动距离；每秒都将基于上一秒记录的移动距离，为伊安珊恢复夜魂值。\\n动能标示将在伊安珊的夜魂加持结束时消失。不处于战斗状态下时，动能标示将在1秒后消失。动能标示存在期间，伊安珊处于后台时，夜魂加持也不会结束。\\n\\n<i>「力量并非天生的馈赠，力量源于不懈的努力，力量需要正确的方法。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Iansan_01",
+        "path": "icons/skills/Skill_E_Iansan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Iansan_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "430.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "330.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            4.304,
+            0.27,
+            0.005,
+            330,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104347,
+              "name": "「角逐」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104347"
+            },
+            {
+              "id": 112104,
+              "name": "卫从的木哨",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112104"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "462.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "370.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            4.6268,
+            0.27,
+            0.005,
+            370,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "495.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "410.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            4.9496,
+            0.27,
+            0.005,
+            410,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "538.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "450.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            5.38,
+            0.27,
+            0.005,
+            450,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "570.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "490.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            5.7028,
+            0.27,
+            0.005,
+            490,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104348,
+              "name": "「角逐」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104348"
+            },
+            {
+              "id": 112105,
+              "name": "战士的铁哨",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112105"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "602.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "530.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            6.0256,
+            0.27,
+            0.005,
+            530,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "645.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "570.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            6.456,
+            0.27,
+            0.005,
+            570,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "688.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "610.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            6.8864,
+            0.27,
+            0.005,
+            610,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "731.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "650.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            7.3168,
+            0.27,
+            0.005,
+            650,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104349,
+              "name": "「角逐」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104349"
+            },
+            {
+              "id": 112106,
+              "name": "龙冠武士的金哨",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112106"
+            },
+            {
+              "id": 113062,
+              "name": "否定裁断",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113062"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "774.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "690.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            7.7472,
+            0.27,
+            0.005,
+            690,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "817.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "730.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            8.1776,
+            0.27,
+            0.005,
+            730,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "860.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "770.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            8.608,
+            0.27,
+            0.005,
+            770,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "914.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "810.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            9.146,
+            0.27,
+            0.005,
+            810,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "968.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "850.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            9.684,
+            0.27,
+            0.005,
+            850,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1022.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "高夜魂值攻击力转化率",
+              "value": "27%攻击力",
+              "template": "高夜魂值攻击力转化率|{param2:P}攻击力"
+            },
+            {
+              "label": "低夜魂值攻击力转化率",
+              "value": "每点夜魂值0.5%攻击力",
+              "template": "低夜魂值攻击力转化率|每点夜魂值{param3:F1P}攻击力"
+            },
+            {
+              "label": "最大攻击力加成",
+              "value": "890.0点",
+              "template": "最大攻击力加成|{param4:F1}点"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "非战斗状态持续时间",
+              "value": "1.0秒",
+              "template": "非战斗状态持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            10.222,
+            0.27,
+            0.005,
+            890,
+            1,
+            12,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 11021,
+      "name": "强化抗阻练习",
+      "description": "「雷霆飞缒」命中敌人后，伊安珊将获得「标准动作」效果，持续15秒。\n持续期间，伊安珊的攻击力提升20%，通过元素爆发力的三原理中的动能标示恢复夜魂值时，还会额外恢复1点夜魂值；此外，队伍中自己的当前场上角色消耗或恢复夜魂值后，伊安珊下一次通过动能标示恢复夜魂值时，额外恢复的夜魂值提升至4点，该效果每2.8秒至多触发一次。\n「标准动作」效果将在伊安珊的夜魂加持结束时消失。",
+      "descriptionRaw": "「雷霆飞缒」命中敌人后，伊安珊将获得「标准动作」效果，持续15秒。\\n持续期间，伊安珊的攻击力提升20%，通过元素爆发<color=#FFD780FF>力的三原理</color>中的动能标示恢复夜魂值时，还会额外恢复1点夜魂值；此外，队伍中自己的当前场上角色消耗或恢复夜魂值后，伊安珊下一次通过动能标示恢复夜魂值时，额外恢复的夜魂值提升至4点，该效果每2.8秒至多触发一次。\\n「标准动作」效果将在伊安珊的夜魂加持结束时消失。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Iansan_05",
+        "path": "icons/talents/UI_Talent_S_Iansan_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Iansan_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 11022,
+      "name": "动能梯度测验",
+      "description": "队伍中的附近的角色触发「夜魂迸发」时，伊安珊将获得「热身效应」，持续10秒。\n持续期间，伊安珊恢复至少1点夜魂值时，会为当前场上自己的角色恢复生命值，回复量相当于伊安珊攻击力的60%，该效果每2.8秒至多触发一次。",
+      "descriptionRaw": "队伍中的附近的角色触发「夜魂迸发」时，伊安珊将获得「热身效应」，持续10秒。\\n持续期间，伊安珊恢复至少1点夜魂值时，会为当前场上自己的角色恢复生命值，回复量相当于伊安珊攻击力的60%，该效果每2.8秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Iansan_06",
+        "path": "icons/talents/UI_Talent_S_Iansan_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Iansan_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 11023,
+      "name": "夜域赐礼·勉力传动",
+      "description": "在夜魂值耗竭后，伊安珊在场上时，将会转而消耗燃素来维持夜魂加持。\n在纳塔存在燃素机制的区域时，能够进行夜魂传递·伊安珊。当前场上角色处于冲刺或是特定天赋赋予的移动状态下时，或是位于一定高度的空中时，切换伊安珊登场时触发：伊安珊将进入夜魂加持状态，并获得25点夜魂值。自己的队伍每10秒可以触发一次夜魂传递。\n此外，在纳塔存在燃素机制的区域时，伊安珊利用地形差进行飞跃时，不会承受坠落伤害。",
+      "descriptionRaw": "在夜魂值耗竭后，伊安珊在场上时，将会转而消耗燃素来维持夜魂加持。\\n在纳塔存在燃素机制的区域时，能够进行夜魂传递·伊安珊。当前场上角色处于冲刺或是特定天赋赋予的移动状态下时，或是位于一定高度的空中时，切换伊安珊登场时触发：伊安珊将进入夜魂加持状态，并获得25点夜魂值。自己的队伍每10秒可以触发一次夜魂传递。\\n此外，在纳塔存在燃素机制的区域时，伊安珊利用地形差进行飞跃时，不会承受坠落伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varesa_07",
+        "path": "icons/talents/UI_Talent_S_Varesa_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varesa_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 11025,
+      "name": "热量均衡计划",
+      "description": "在纳塔存在燃素机制的区域时，当燃素从50%以上降低至50%以下时能恢复10点燃素，该效果每10秒至多触发一次。",
+      "descriptionRaw": "在纳塔存在燃素机制的区域时，当燃素从50%以上降低至50%以下时能恢复10点燃素，该效果每10秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Iansan_08",
+        "path": "icons/talents/UI_Talent_S_Iansan_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Iansan_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1101,
+      "name": "万事从来开头难",
+      "description": "在战斗中，伊安珊处于夜魂加持状态下时，每消耗6点夜魂值，将为伊安珊自己恢复15点元素能量，该效果每18秒至多触发一次。",
+      "descriptionRaw": "在战斗中，伊安珊处于夜魂加持状态下时，每消耗6点夜魂值，将为伊安珊自己恢复15点元素能量，该效果每18秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Iansan_01",
+        "path": "icons/constellations/UI_Talent_S_Iansan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Iansan_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1102,
+      "name": "偷懒是健身大忌!",
+      "description": "施放元素爆发力的三原理时，伊安珊也会获得突破天赋「强化抗阻练习」中的「标准动作」效果，持续15秒；此外，「标准动作」效果持续期间，若伊安珊处于队伍后台，还会使队伍中自己的当前场上角色的攻击力提升30%。该效果需要解锁突破天赋「强化抗阻练习」。",
+      "descriptionRaw": "施放元素爆发<color=#FFD780FF>力的三原理</color>时，伊安珊也会获得突破天赋「强化抗阻练习」中的「标准动作」效果，持续15秒；此外，「标准动作」效果持续期间，若伊安珊处于队伍后台，还会使队伍中自己的当前场上角色的攻击力提升30%。该效果需要解锁突破天赋「强化抗阻练习」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Iansan_02",
+        "path": "icons/constellations/UI_Talent_S_Iansan_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Iansan_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1103,
+      "name": "科学的饮食规划",
+      "description": "元素战技电掣雷驰的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>电掣雷驰</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Iansan_01",
+        "path": "icons/constellations/UI_Talent_U_Iansan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Iansan_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1104,
+      "name": "循序渐进是关键",
+      "description": "动能标示存在期间，除伊安珊外的队伍中自己的当前场上角色施放元素爆发后，伊安珊将获得两层「原力激扬」，持续至动能标示退场，每次召唤动能标示至多触发一次该效果；伊安珊通过动能标示恢复夜魂值时，将消耗一层「原力激扬」，为伊安珊额外恢复4点夜魂值。\n此外，若动能标示的夜魂值恢复量溢出，伊安珊下一次通过动能标示恢复夜魂值时，还会额外恢复相当于本次溢出量50%的夜魂值。",
+      "descriptionRaw": "动能标示存在期间，除伊安珊外的队伍中自己的当前场上角色施放元素爆发后，伊安珊将获得两层「原力激扬」，持续至动能标示退场，每次召唤动能标示至多触发一次该效果；伊安珊通过动能标示恢复夜魂值时，将消耗一层「原力激扬」，为伊安珊额外恢复4点夜魂值。\\n此外，若动能标示的夜魂值恢复量溢出，伊安珊下一次通过动能标示恢复夜魂值时，还会额外恢复相当于本次溢出量50%的夜魂值。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Iansan_03",
+        "path": "icons/constellations/UI_Talent_S_Iansan_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Iansan_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1105,
+      "name": "还没有到极限呢！",
+      "description": "元素爆发力的三原理的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>力的三原理</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Iansan_02",
+        "path": "icons/constellations/UI_Talent_U_Iansan_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Iansan_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1106,
+      "name": "「沃陆之邦」的训教",
+      "description": "动能标示的持续时间延长3秒。\n此外，伊安珊触发恢复夜魂值的效果时，若夜魂值恢复量溢出，将获得「极限发力」效果，使队伍中自己的当前场上角色造成的伤害提升25%，持续3秒。",
+      "descriptionRaw": "动能标示的持续时间延长3秒。\\n此外，伊安珊触发恢复夜魂值的效果时，若夜魂值恢复量溢出，将获得「极限发力」效果，使队伍中自己的当前场上角色造成的伤害提升25%，持续3秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Iansan_04",
+        "path": "icons/constellations/UI_Talent_S_Iansan_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Iansan_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

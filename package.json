@@ -1,0 +1,20 @@
+{
+  "name": "teyvat-dps-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "setup": "node scripts/setup.mjs && npm run trace",
+    "trace": "node scripts/trace.mjs && node scripts/kqm.mjs",
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "catalog": "node scripts/catalog.mjs",
+    "impact": "node scripts/impact.mjs",
+    "validate:hits": "node scripts/validate-hits.mjs",
+    "validate:video": "node scripts/validate-video.mjs",
+    "validate:energy": "node scripts/validate-energy.mjs",
+    "validate:policy": "node scripts/validate-policy.mjs"
+  }
+}

@@ -1,0 +1,4231 @@
+{
+  "id": "sucrose",
+  "yattaId": "10000043",
+  "catalogId": "sucrose",
+  "inCatalog": true,
+  "name": "砂糖",
+  "originalName": "砂糖",
+  "route": "Sucrose",
+  "title": "无害甜度",
+  "detail": "对万物充满好奇的炼金术士，「生物炼金」学派的研究者。",
+  "rarity": 4,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "西风骑士团",
+  "constellationName": "烧瓶座",
+  "bodyType": "GIRL",
+  "birthday": [
+    11,
+    26
+  ],
+  "release": 1601244000,
+  "cv": {
+    "EN": "玛雅·格雷顿",
+    "CHS": "小敢",
+    "JP": "藤田茜",
+    "KR": "金荷英"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Sucrose",
+    "path": "icons/characters/UI_AvatarIcon_Sucrose.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Sucrose.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_WIND_ADD_HURT",
+    "name": "风元素伤害加成"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 775.02234,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 14.2464,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 58.94175,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 578.9814,
+            "displayValue": 578.98,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 44.0325,
+            "displayValue": 44.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 10.64304,
+            "displayValue": 10.64,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112038,
+            "name": "骗骗花蜜",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112038"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 990.36285,
+            "displayValue": 990.36,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 75.31875,
+            "displayValue": 75.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 18.2052,
+            "displayValue": 18.21,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_WIND_ADD_HURT",
+            "name": "风元素伤害加成",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112038,
+            "name": "骗骗花蜜",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112038"
+          },
+          {
+            "id": 113001,
+            "name": "飓风之种",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113001"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1538.8716,
+            "displayValue": 1538.87,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 117.03375,
+            "displayValue": 117.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 28.28808,
+            "displayValue": 28.29,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_WIND_ADD_HURT",
+            "name": "风元素伤害加成",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112039,
+            "name": "微光花蜜",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112039"
+          },
+          {
+            "id": 113001,
+            "name": "飓风之种",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113001"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1950.253,
+            "displayValue": 1950.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 148.32,
+            "displayValue": 148.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 35.85024,
+            "displayValue": 35.85,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_WIND_ADD_HURT",
+            "name": "风元素伤害加成",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112039,
+            "name": "微光花蜜",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112039"
+          },
+          {
+            "id": 113001,
+            "name": "飓风之种",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113001"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2361.6345,
+            "displayValue": 2361.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 179.60625,
+            "displayValue": 179.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 43.4124,
+            "displayValue": 43.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_WIND_ADD_HURT",
+            "name": "风元素伤害加成",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112040,
+            "name": "原素花蜜",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112040"
+          },
+          {
+            "id": 113001,
+            "name": "飓风之种",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113001"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2773.016,
+            "displayValue": 2773.02,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 210.8925,
+            "displayValue": 210.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 50.97456,
+            "displayValue": 50.97,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_WIND_ADD_HURT",
+            "name": "风元素伤害加成",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112040,
+            "name": "原素花蜜",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112040"
+          },
+          {
+            "id": 113001,
+            "name": "飓风之种",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113001"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 775.02,
+      "atk": 14.25,
+      "def": 58.94
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 1991.03,
+      "atk": 36.6,
+      "def": 151.42
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2570.01,
+      "atk": 47.24,
+      "def": 195.45
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 3849.58,
+      "atk": 70.76,
+      "def": 292.77
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4260.96,
+      "atk": 78.33,
+      "def": 324.05,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 4901.13,
+      "atk": 90.09,
+      "def": 372.74,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5449.63,
+      "atk": 100.18,
+      "def": 414.45,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6089.8,
+      "atk": 111.94,
+      "def": 463.14,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 6501.18,
+      "atk": 119.51,
+      "def": 494.43,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7140.58,
+      "atk": 131.26,
+      "def": 543.05,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 7551.96,
+      "atk": 138.82,
+      "def": 574.34,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8192.13,
+      "atk": 150.59,
+      "def": 623.03,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 8603.51,
+      "atk": 158.15,
+      "def": 654.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 9243.68,
+      "atk": 169.92,
+      "def": 703.0,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 9562.99,
+      "atk": 191.59,
+      "def": 727.28,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 9883.07,
+      "atk": 213.27,
+      "def": 751.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_WIND_ADD_HURT",
+        "name": "风元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10431,
+      "kind": "normal",
+      "name": "简式风灵作成",
+      "description": "普通攻击\n进行至多四段的风灵攻击，造成风元素伤害。\n\n重击\n消耗一定体力，短暂咏唱后，造成风元素范围伤害。\n\n下落攻击\n凝聚风灵的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成风元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的风灵攻击，造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，短暂咏唱后，造成<color=#80FFD7FF>风元素范围伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n凝聚风灵的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#80FFD7FF>风元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "33.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "30.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "38.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "47.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "120%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.33464,
+            0.30616,
+            0.38448,
+            0.479176,
+            1.2016,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112038,
+              "name": "骗骗花蜜",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112038"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "36.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "32.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "41.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "51.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "129%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.359738,
+            0.329122,
+            0.413316,
+            0.515114,
+            1.29172,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "38.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "35.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "44.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "55.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "138%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.384836,
+            0.352084,
+            0.442152,
+            0.551052,
+            1.38184,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "41.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "38.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "48.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "59.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "150%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.4183,
+            0.3827,
+            0.4806,
+            0.59897,
+            1.502,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "44.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "40.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "50.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "63.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "159%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.443398,
+            0.405662,
+            0.509436,
+            0.634908,
+            1.59212,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "46.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "42.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "67.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "168%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.468496,
+            0.428624,
+            0.538272,
+            0.670846,
+            1.68224,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "50.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "45.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "57.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "71.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "180%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.50196,
+            0.45924,
+            0.57672,
+            0.718764,
+            1.8024,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "61.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "76.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "192%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.535424,
+            0.489856,
+            0.615168,
+            0.766682,
+            1.92256,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "65.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "81%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "204%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.568888,
+            0.520472,
+            0.653616,
+            0.814599,
+            2.04272,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "86%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "216%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.602352,
+            0.551088,
+            0.692064,
+            0.862517,
+            2.16288,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "63.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "58.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "73.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "91%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "228%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.635816,
+            0.581704,
+            0.730512,
+            0.910434,
+            2.28304,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "66.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "61.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "76.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "96%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "240%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.66928,
+            0.61232,
+            0.76896,
+            0.958352,
+            2.4032,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "71.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "82%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "102%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "255%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.71111,
+            0.65059,
+            0.81702,
+            1.018249,
+            2.5534,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "75.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "68.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "87%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "108%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "270%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.75294,
+            0.68886,
+            0.86508,
+            1.078146,
+            2.7036,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "72.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "91%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "114%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "285%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.79477,
+            0.72713,
+            0.91314,
+            1.138043,
+            2.8538,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10432,
+      "kind": "skill",
+      "name": "风灵作成·陆叁零捌",
+      "description": "召唤出小型风灵，将敌人与物体牵引至风灵所在位置，击飞范围内的敌人，并造成风元素伤害。\n\n说来很不好意思，虽然术式里诞生的元素生命迅速就消散了，但是在冒险里真的很好用。失败的实验也会诞生实用技术。",
+      "descriptionRaw": "召唤出小型风灵，将敌人与物体牵引至风灵所在位置，击飞范围内的敌人，并造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<i>说来很不好意思，虽然术式里诞生的元素生命迅速就消散了，但是在冒险里真的很好用。失败的实验也会诞生实用技术。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Sucrose_01",
+        "path": "icons/skills/Skill_S_Sucrose_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Sucrose_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "211%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.112,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112038,
+              "name": "骗骗花蜜",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112038"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "227%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.2704,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "243%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.4288,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "264%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.64,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "280%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.7984,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "296%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.9568,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "317%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.168,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "338%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.3792,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "359%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.5904,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "380%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.8016,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "401%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.0128,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "422%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.224,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "449%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.488,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "475%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.752,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "502%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            5.016,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10435,
+      "kind": "burst",
+      "name": "禁·风灵作成·柒伍同构贰型",
+      "description": "砂糖抛出不稳定的烧瓶，生成大型风灵。\n存在期间，大型风灵会持续牵引附近的敌人与物体，击飞附近的敌人，并造成风元素伤害。\n\n元素转化\n若风灵在技能持续期间接触了水元素/火元素/冰元素/雷元素，则会获得对应元素属性，额外造成该元素的附加伤害。\n元素转化在技能持续期间仅会发生一次。\n\n砂糖也曾经想给每一个不稳态无相之风取名字。但是其世系迅速超过了兔兔伯爵的八百九十三世。",
+      "descriptionRaw": "砂糖抛出不稳定的烧瓶，生成大型风灵。\\n存在期间，大型风灵会持续牵引附近的敌人与物体，击飞附近的敌人，并造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>元素转化</color>\\n若风灵在技能持续期间接触了<color=#80C0FFFF>水元素</color>/<color=#FF9999FF>火元素</color>/<color=#99FFFFFF>冰元素</color>/<color=#FFACFFFF>雷元素</color>，则会获得对应元素属性，额外造成该元素的附加伤害。\\n元素转化在技能持续期间仅会发生一次。\\n\\n<i>砂糖也曾经想给每一个不稳态无相之风取名字。但是其世系迅速超过了兔兔伯爵的八百九十三世。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Sucrose_01",
+        "path": "icons/skills/Skill_E_Sucrose_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Sucrose_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "148%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "44.0%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.48,
+            0.44,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112038,
+              "name": "骗骗花蜜",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112038"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "159%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "47.3%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.591,
+            0.473,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "170%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "50.6%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.702,
+            0.506,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "185%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "55.0%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.85,
+            0.55,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "196%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "58.3%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.961,
+            0.583,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "207%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "61.6%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.072,
+            0.616,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "222%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "66.0%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.22,
+            0.66,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "237%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "70.4%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.368,
+            0.704,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "252%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "74.8%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.516,
+            0.748,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113008,
+              "name": "北风的魂匣",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "266%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "79.2%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.664,
+            0.792,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "281%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "83.6%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.812,
+            0.836,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "296%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "88.0%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.96,
+            0.88,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "314%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "93.5%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.145,
+            0.935,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "333%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "99.0%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.33,
+            0.99,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "352%",
+              "template": "持续伤害|{param1:P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "104%",
+              "template": "附加元素伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "6.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.515,
+            1.045,
+            6,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 4321,
+      "name": "触媒置换术",
+      "description": "砂糖触发扩散、星扩散反应时，使队伍中所有对应元素类型的角色（不包括砂糖自己）元素精通提升50，持续8秒。",
+      "descriptionRaw": "砂糖触发扩散、星扩散反应时，使队伍中所有对应元素类型的角色（不包括砂糖自己）元素精通提升50，持续8秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sucrose_05",
+        "path": "icons/talents/UI_Talent_S_Sucrose_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sucrose_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 4322,
+      "name": "小小的慧风",
+      "description": "风灵作成·陆叁零捌或禁·风灵作成·柒伍同构贰型命中敌人时，基于砂糖元素精通的20%，为队伍中所有角色（不包括砂糖自己）提供元素精通加成，持续8秒。",
+      "descriptionRaw": "<color=#FFD780FF>风灵作成·陆叁零捌</color>或<color=#FFD780FF>禁·风灵作成·柒伍同构贰型</color>命中敌人时，基于砂糖元素精通的20%，为队伍中所有角色（不包括砂糖自己）提供元素精通加成，持续8秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sucrose_06",
+        "path": "icons/talents/UI_Talent_S_Sucrose_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sucrose_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 4323,
+      "name": "不稳定发现",
+      "description": "合成角色与武器培养素材时，有10%概率获得2倍产出。",
+      "descriptionRaw": "合成角色与武器培养素材时，有10%概率获得2倍产出。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Combine_Material",
+        "path": "icons/talents/UI_Talent_Combine_Material.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Combine_Material.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 4351,
+      "name": "魔女的前夜礼·七循之理",
+      "description": "完成魔女的课业·仙境花之题后，砂糖将成为魔导角色。队伍中编入至少2名魔导角色时，将获得魔导·秘仪效果，使魔导角色获得强化。\n\n魔导·秘仪\n·召唤小型风灵后的15秒内，队伍中附近的角色的普通攻击、重击、下落攻击、元素战技和元素爆发造成的伤害提升5.71428%。\n·召唤大型风灵后的20秒内，队伍中附近的魔导角色的普通攻击、重击、下落攻击、元素战技和元素爆发造成的伤害提升7.14285%。",
+      "descriptionRaw": "完成<color=#FFD780FF>魔女的课业·仙境花之题</color>后，砂糖将成为<color=#FFD780FF>魔导</color>角色。队伍中编入至少2名魔导角色时，将获得<color=#FFD780FF>魔导·秘仪</color>效果，使魔导角色获得强化。\\n\\n<color=#FFD780FF>魔导·秘仪</color>\\n·召唤小型风灵后的15秒内，队伍中附近的角色的普通攻击、重击、下落攻击、元素战技和元素爆发造成的伤害提升5.71428%。\\n·召唤大型风灵后的20秒内，队伍中附近的魔导角色的普通攻击、重击、下落攻击、元素战技和元素爆发造成的伤害提升7.14285%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sucrose_07",
+        "path": "icons/talents/UI_Talent_S_Sucrose_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sucrose_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 431,
+      "name": "堆叠真空域",
+      "description": "风灵作成·陆叁零捌的可使用次数增加1次。",
+      "descriptionRaw": "<color=#FFD780FF>风灵作成·陆叁零捌</color>的可使用次数增加1次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sucrose_01",
+        "path": "icons/constellations/UI_Talent_S_Sucrose_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sucrose_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 432,
+      "name": "不羁型贝特",
+      "description": "禁·风灵作成·柒伍同构贰型的技能持续时间延长2秒。",
+      "descriptionRaw": "<color=#FFD780FF>禁·风灵作成·柒伍同构贰型</color>的技能持续时间延长2秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sucrose_02",
+        "path": "icons/constellations/UI_Talent_S_Sucrose_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sucrose_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 433,
+      "name": "零失误少女",
+      "description": "风灵作成·陆叁零捌的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>风灵作成·陆叁零捌</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Sucrose_01",
+        "path": "icons/constellations/UI_Talent_U_Sucrose_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Sucrose_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 434,
+      "name": "炼金的偏执",
+      "description": "砂糖的普通攻击或者重击累计命中敌人7次，风灵作成·陆叁零捌的冷却时间就会随机减少1-7秒。\n每0.1秒至多计数一次。",
+      "descriptionRaw": "砂糖的普通攻击或者重击累计命中敌人7次，<color=#FFD780FF>风灵作成·陆叁零捌</color>的冷却时间就会随机减少1-7秒。\\n每0.1秒至多计数一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sucrose_03",
+        "path": "icons/constellations/UI_Talent_S_Sucrose_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sucrose_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 435,
+      "name": "认真普通瓶",
+      "description": "禁·风灵作成·柒伍同构贰型的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>禁·风灵作成·柒伍同构贰型</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Sucrose_02",
+        "path": "icons/constellations/UI_Talent_U_Sucrose_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Sucrose_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 436,
+      "name": "混元熵增论",
+      "description": "禁·风灵作成·柒伍同构贰型如果发生了元素转化，则使队伍中所有角色在技能持续时间内获得20%的对应元素伤害加成。",
+      "descriptionRaw": "<color=#FFD780FF>禁·风灵作成·柒伍同构贰型</color>如果发生了元素转化，则使队伍中所有角色在技能持续时间内获得20%的对应元素伤害加成。",
+      "descriptionBuff": "禁·风灵作成·柒伍同构贰型如果发生了元素转化，则使队伍中所有角色在技能持续时间内获得20%的对应元素伤害加成，并使队伍中附近的魔导角色额外获得8.57142%的对应元素伤害加成。",
+      "icon": {
+        "name": "UI_Talent_S_Sucrose_04",
+        "path": "icons/constellations/UI_Talent_S_Sucrose_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sucrose_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>提瓦特演算室 · 原神配队 DPS 计算器</title>
+  <link rel="icon" href="/star.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/hits.css">
+  <link rel="stylesheet" href="/panel.css">
+  <link rel="stylesheet" href="/sets.css">
+  <link rel="stylesheet" href="/gear.css">
+  <link rel="stylesheet" href="/timeline.css">
+  <link rel="stylesheet" href="/energy.css">
+  <link rel="stylesheet" href="/energy-log.css">
+  <link rel="stylesheet" href="/aura-log.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="wrap flex">
+    <div class="brand"><img src="/star.svg" width="34" height="34" alt="">提瓦特演算室</div>
+    <span class="subbrand">原神配队 DPS 计算器</span>
+    <nav class="flex end"><a href="/video.html" target="_blank" rel="noopener">实机核验</a><button id="archive">我的队伍</button><button id="help">计算说明</button></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="flex title">
+    <h1>队伍配置</h1>
+    <select id="preset" aria-label="切换示例队伍"></select>
+    <button class="end" id="save">保存队伍</button>
+  </div>
+  <section id="team" aria-label="四名角色"></section>
+  <section id="mechanics" aria-label="配队加成与机制"></section>
+  <section id="techniques" aria-label="角色手法" hidden></section>
+  <section class="settings flex">
+    <button id="settings"></button>
+    <div id="facts" class="flex"></div>
+    <label class="zero-toggle flex end" title="全队切换，逐人设置请打开战斗设置"><input type="checkbox" id="zeroStart" aria-label="全队零能量开局"><span id="zeroText">零能量开局</span></label>
+    <button class="primary" id="run">开始模拟</button>
+  </section>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <section id="results" hidden>
+    <div id="overview"></div>
+    <div class="panel lower">
+      <div class="tabs flex" id="tabs"></div>
+      <div id="details"></div>
+    </div>
+  </section>
+  <footer>非官方模拟工具 · <a href="https://github.com/genshinsim/gcsim/releases/tag/v2.52.1" target="_blank" rel="noreferrer">gcsim v2.52.1</a> · <a href="https://github.com/KQM-git/kqmsim/tree/9ce7ab83049dbabffbb456e9a29ada595f8e96c2" target="_blank" rel="noreferrer">KQMSim</a> 本地扩展 · 模拟结果受手法与目标设置影响</footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>

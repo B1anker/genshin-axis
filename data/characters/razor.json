@@ -1,0 +1,4906 @@
+{
+  "id": "razor",
+  "yattaId": "10000020",
+  "catalogId": "razor",
+  "inCatalog": true,
+  "name": "雷泽",
+  "originalName": "雷泽",
+  "route": "Razor",
+  "title": "狼少年",
+  "detail": "住在蒙德地区奔狼领，远离城市与人群，和狼一同生活的少年。直觉锐利，身姿迅捷。",
+  "rarity": 4,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "claymore",
+  "weaponTypeName": "双手剑",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "奔狼领",
+  "constellationName": "小狼座",
+  "bodyType": "BOY",
+  "birthday": [
+    9,
+    9
+  ],
+  "release": 1601244000,
+  "cv": {
+    "EN": "托德·哈伯空",
+    "CHS": "周帅",
+    "JP": "内山昂辉",
+    "KR": "金徐暎"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Razor",
+    "path": "icons/characters/UI_AvatarIcon_Razor.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Razor.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+    "name": "物理伤害加成"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1002.9701,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 19.5888,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 62.9475,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 749.27,
+            "displayValue": 749.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 47.025,
+            "displayValue": 47.02,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 14.63418,
+            "displayValue": 14.63,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112005,
+            "name": "破损的面具",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112005"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1281.6461,
+            "displayValue": 1281.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 80.4375,
+            "displayValue": 80.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 25.03215,
+            "displayValue": 25.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+            "name": "物理伤害加成",
+            "value": 0.075,
+            "displayValue": 7.5,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112005,
+            "name": "破损的面具",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112005"
+          },
+          {
+            "id": 113002,
+            "name": "雷光棱镜",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113002"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1991.4808,
+            "displayValue": 1991.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 124.9875,
+            "displayValue": 124.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 38.89611,
+            "displayValue": 38.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+            "name": "物理伤害加成",
+            "value": 0.15,
+            "displayValue": 15.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112006,
+            "name": "污秽的面具",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112006"
+          },
+          {
+            "id": 113002,
+            "name": "雷光棱镜",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113002"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2523.857,
+            "displayValue": 2523.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 158.4,
+            "displayValue": 158.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 49.29408,
+            "displayValue": 49.29,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+            "name": "物理伤害加成",
+            "value": 0.15,
+            "displayValue": 15.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112006,
+            "name": "污秽的面具",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112006"
+          },
+          {
+            "id": 113002,
+            "name": "雷光棱镜",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113002"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3056.233,
+            "displayValue": 3056.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 191.8125,
+            "displayValue": 191.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 59.69205,
+            "displayValue": 59.69,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+            "name": "物理伤害加成",
+            "value": 0.225,
+            "displayValue": 22.5,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112007,
+            "name": "不祥的面具",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112007"
+          },
+          {
+            "id": 113002,
+            "name": "雷光棱镜",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113002"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3588.6091,
+            "displayValue": 3588.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 225.225,
+            "displayValue": 225.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 70.09002,
+            "displayValue": 70.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+            "name": "物理伤害加成",
+            "value": 0.3,
+            "displayValue": 30.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112007,
+            "name": "不祥的面具",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112007"
+          },
+          {
+            "id": 113002,
+            "name": "雷光棱镜",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113002"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1002.97,
+      "atk": 19.59,
+      "def": 62.95
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2576.63,
+      "atk": 50.32,
+      "def": 161.71
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3325.9,
+      "atk": 64.96,
+      "def": 208.74
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4981.8,
+      "atk": 97.3,
+      "def": 312.66
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5514.18,
+      "atk": 107.7,
+      "def": 346.08,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.075,
+        "displayValue": 7.5,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6342.63,
+      "atk": 123.88,
+      "def": 398.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.075,
+        "displayValue": 7.5,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7052.47,
+      "atk": 137.74,
+      "def": 442.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.15,
+        "displayValue": 15.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7880.92,
+      "atk": 153.92,
+      "def": 494.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.15,
+        "displayValue": 15.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8413.3,
+      "atk": 164.32,
+      "def": 528.03,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.15,
+        "displayValue": 15.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9240.75,
+      "atk": 180.48,
+      "def": 579.96,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.15,
+        "displayValue": 15.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 9773.12,
+      "atk": 190.88,
+      "def": 613.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.225,
+        "displayValue": 22.5,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10601.58,
+      "atk": 207.06,
+      "def": 665.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.225,
+        "displayValue": 22.5,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11133.95,
+      "atk": 217.46,
+      "def": 698.78,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.3,
+        "displayValue": 30.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 11962.41,
+      "atk": 233.64,
+      "def": 750.77,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.3,
+        "displayValue": 30.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12375.63,
+      "atk": 263.43,
+      "def": 776.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.3,
+        "displayValue": 30.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 12789.86,
+      "atk": 293.25,
+      "def": 802.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+        "name": "物理伤害加成",
+        "value": 0.3,
+        "displayValue": 30.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10201,
+      "kind": "normal",
+      "name": "钢脊",
+      "description": "普通攻击\n进行至多四段的连续挥砍。\n\n重击\n持续消耗体力，旋转大剑攻击周围的敌人。\n停止旋转时，会进行一次格外有力的挥砍。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续挥砍。\\n\\n<color=#FFD780FF>重击</color>\\n持续消耗体力，旋转大剑攻击周围的敌人。\\n停止旋转时，会进行一次格外有力的挥砍。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_04",
+        "path": "icons/skills/Skill_A_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_04.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "95.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "103%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "136%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "62.5%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "113%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/205%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.9592,
+            0.82632,
+            1.03312,
+            1.36048,
+            0.625392,
+            1.1309,
+            40,
+            5,
+            0.820466,
+            1.640584,
+            2.049178,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104304,
+              "name": "「抗争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104304"
+            },
+            {
+              "id": 112005,
+              "name": "破损的面具",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112005"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "102%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "110%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "145%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "67.6%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "122%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "88.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "177%/222%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.0246,
+            0.88266,
+            1.10356,
+            1.45324,
+            0.676296,
+            1.22295,
+            40,
+            5,
+            0.887248,
+            1.77412,
+            2.215971,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "109%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "93.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "117%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "155%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "72.7%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "132%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "95.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "191%/238%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.09,
+            0.939,
+            1.174,
+            1.546,
+            0.7272,
+            1.315,
+            40,
+            5,
+            0.95403,
+            1.907656,
+            2.382765,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "118%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "127%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "167%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "80.0%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "145%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "210%/262%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.1772,
+            1.01412,
+            1.26792,
+            1.66968,
+            0.79992,
+            1.4465,
+            40,
+            5,
+            1.049433,
+            2.098421,
+            2.621042,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "124%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "107%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "134%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "176%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "85.1%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "154%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "111.6%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "223%/279%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.2426,
+            1.07046,
+            1.33836,
+            1.76244,
+            0.850824,
+            1.53855,
+            40,
+            5,
+            1.116215,
+            2.231957,
+            2.787835,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "132%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "114%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "142%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "187%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "90.9%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "164%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "119.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "238%/298%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.3189,
+            1.13619,
+            1.42054,
+            1.87066,
+            0.909,
+            1.64375,
+            40,
+            5,
+            1.192538,
+            2.38457,
+            2.978456,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "142%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "122%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "153%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "201%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "98.9%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "179%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "129.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "259%/324%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.417,
+            1.2207,
+            1.5262,
+            2.0098,
+            0.988992,
+            1.7884,
+            40,
+            5,
+            1.297481,
+            2.594412,
+            3.24056,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "152%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "131%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "163%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "215%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "107%",
+              "template": "重击循环伤害|{param5:P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "193%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "140.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "280%/350%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.5151,
+            1.30521,
+            1.63186,
+            2.14894,
+            1.068984,
+            1.93305,
+            40,
+            5,
+            1.402424,
+            2.804254,
+            3.502665,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "161%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "139%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "174%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "229%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "115%",
+              "template": "重击循环伤害|{param5:P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "208%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "150.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "301%/376%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.6132,
+            1.38972,
+            1.73752,
+            2.28808,
+            1.148976,
+            2.0777,
+            40,
+            5,
+            1.507367,
+            3.014096,
+            3.764769,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "171%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "147%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "184%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "243%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "124%",
+              "template": "重击循环伤害|{param5:P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "224%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.7113,
+            1.47423,
+            1.84318,
+            2.42722,
+            1.23624,
+            2.2355,
+            40,
+            5,
+            1.621851,
+            3.243015,
+            4.050701,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "181%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "156%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "195%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "257%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "132%",
+              "template": "重击循环伤害|{param5:P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "239%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "173.6%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "347%/434%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.8094,
+            1.55874,
+            1.94884,
+            2.56636,
+            1.323504,
+            2.3933,
+            40,
+            5,
+            1.736335,
+            3.471933,
+            4.336632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "191%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "164%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "205%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "271%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "141%",
+              "template": "重击循环伤害|{param5:P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "255%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "185.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "370%/462%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.9075,
+            1.64325,
+            2.0545,
+            2.7055,
+            1.410768,
+            2.5511,
+            40,
+            5,
+            1.850818,
+            3.700852,
+            4.622564,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "201%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "173%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "216%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "284%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "150%",
+              "template": "重击循环伤害|{param5:P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "271%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "196.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "393%/491%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            2.0056,
+            1.72776,
+            2.16016,
+            2.84464,
+            1.498032,
+            2.7089,
+            40,
+            5,
+            1.965302,
+            3.929771,
+            4.908496,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "210%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "181%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "227%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "298%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "159%",
+              "template": "重击循环伤害|{param5:P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "287%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "208.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "416%/519%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            2.1037,
+            1.81227,
+            2.26582,
+            2.98378,
+            1.585296,
+            2.8667,
+            40,
+            5,
+            2.079785,
+            4.15869,
+            5.194428,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "220%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "190%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "237%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "312%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "167%",
+              "template": "重击循环伤害|{param5:P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "302%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "219.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "439%/548%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            2.2018,
+            1.89678,
+            2.37148,
+            3.12292,
+            1.67256,
+            3.0245,
+            40,
+            5,
+            2.194269,
+            4.387608,
+            5.48036,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10202,
+      "kind": "skill",
+      "name": "利爪与苍雷",
+      "description": "用师父与他的「家人」教他的方法，来解决猎物。\n\n点按\n向前挥动雷狼之爪，对前方的敌人造成雷元素伤害。\n若命中敌人，则会为雷泽积攒一个雷之印，提高雷泽的元素充能效率。\n最多同时存在3个雷之印，叠加刷新持续时间。\n\n长按\n积聚雷电力量引发小范围的雷爆，造成大量雷元素伤害，并清除已有的雷之印。\n每个因此被清除的雷之印，都会转为雷泽的元素能量。\n\n雷击落下的一瞬，偶尔能瞥见雷泽灵魂深处那头狼打量猎物的眼神。",
+      "descriptionRaw": "用师父与他的「家人」教他的方法，来解决猎物。\\n\\n<color=#FFD780FF>点按</color>\\n向前挥动雷狼之爪，对前方的敌人造成<color=#FFACFFFF>雷元素伤害</color>。\\n若命中敌人，则会为雷泽积攒一个雷之印，提高雷泽的元素充能效率。\\n最多同时存在3个雷之印，叠加刷新持续时间。\\n\\n<color=#FFD780FF>长按</color>\\n积聚雷电力量引发小范围的雷爆，造成大量<color=#FFACFFFF>雷元素伤害</color>，并清除已有的雷之印。\\n每个因此被清除的雷之印，都会转为雷泽的元素能量。\\n\\n<i>雷击落下的一瞬，偶尔能瞥见雷泽灵魂深处那头狼打量猎物的眼神。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Razor_01",
+        "path": "icons/skills/Skill_S_Razor_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Razor_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "199%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "295%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.992,
+            2.952,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104304,
+              "name": "「抗争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104304"
+            },
+            {
+              "id": 112005,
+              "name": "破损的面具",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112005"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "214%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "317%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.1414,
+            3.1734,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "229%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "339%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.2908,
+            3.3948,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "249%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "369%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.49,
+            3.69,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "264%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "391%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.6394,
+            3.9114,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "279%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "413%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.7888,
+            4.1328,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "299%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "443%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.988,
+            4.428,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "319%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "472%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            3.1872,
+            4.7232,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "339%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "502%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            3.3864,
+            5.0184,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "359%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "531%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            3.5856,
+            5.3136,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "378%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "561%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            3.7848,
+            5.6088,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "398%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "590%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            3.984,
+            5.904,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "423%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "627%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            4.233,
+            6.273,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "448%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "664%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            4.482,
+            6.642,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按技能伤害",
+              "value": "473%",
+              "template": "点按技能伤害|{param1:P}"
+            },
+            {
+              "label": "长按技能伤害",
+              "value": "701%",
+              "template": "长按技能伤害|{param2:P}"
+            },
+            {
+              "label": "雷之印充能效率提升",
+              "value": "每个20%",
+              "template": "雷之印充能效率提升|每个{param3:P}"
+            },
+            {
+              "label": "雷之印吸收恢复能量",
+              "value": "每个5.0点",
+              "template": "雷之印吸收恢复能量|每个{param4:F1}点"
+            },
+            {
+              "label": "雷之印持续时间",
+              "value": "18.0秒",
+              "template": "雷之印持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "10.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            4.731,
+            7.011,
+            0.2,
+            5,
+            18,
+            6,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10203,
+      "kind": "burst",
+      "name": "雷牙",
+      "description": "唤醒无形的雷狼守护自己，对周围的敌人造成雷元素伤害，并消耗所有雷之印，为雷泽恢复元素能量。\n雷狼存在期间，会与雷泽共同战斗。\n\n雷狼\n·会随雷泽的普通攻击协同攻击，造成雷元素伤害；\n·提高雷泽的攻击速度、雷元素抗性；\n·使雷泽免疫感电反应的伤害；\n·无法施放重击；\n·提高雷泽的抗打断能力。\n\n效果将在雷泽退场时解除。\n退场时，会依据剩余的持续时间，返还至多10点元素能量。\n\n狼苏醒了。狩猎的时候到了。",
+      "descriptionRaw": "唤醒无形的雷狼守护自己，对周围的敌人造成<color=#FFACFFFF>雷元素伤害</color>，并消耗所有雷之印，为雷泽恢复元素能量。\\n雷狼存在期间，会与雷泽共同战斗。\\n\\n<color=#FFD780FF>雷狼</color>\\n·会随雷泽的普通攻击协同攻击，造成<color=#FFACFFFF>雷元素伤害</color>；\\n·提高雷泽的攻击速度、<color=#FFACFFFF>雷元素抗性</color>；\\n·使雷泽免疫<color=#FFACFFFF>感电</color>反应的伤害；\\n·无法施放重击；\\n·提高雷泽的抗打断能力。\\n\\n效果将在雷泽退场时解除。\\n退场时，会依据剩余的持续时间，返还至多10点元素能量。\\n\\n<i>狼苏醒了。狩猎的时候到了。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Razor_01",
+        "path": "icons/skills/Skill_E_Razor_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Razor_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "160%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "24.0%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "26%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.6,
+            0.24,
+            0.26,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104304,
+              "name": "「抗争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104304"
+            },
+            {
+              "id": 112005,
+              "name": "破损的面具",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112005"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "172%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "25.8%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "28%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.72,
+            0.258,
+            0.28,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "184%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "27.6%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "30%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.84,
+            0.276,
+            0.3,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "200%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "30.0%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "32%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2,
+            0.3,
+            0.32,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "212%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "31.8%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "34%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.12,
+            0.318,
+            0.34,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104305,
+              "name": "「抗争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104305"
+            },
+            {
+              "id": 112006,
+              "name": "污秽的面具",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "224%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "33.6%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "36%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.24,
+            0.336,
+            0.36,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "240%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "36.0%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "37%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.4,
+            0.36,
+            0.37,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "256%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "38.4%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "38%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.56,
+            0.384,
+            0.38,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "272%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "40.8%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "39%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.72,
+            0.408,
+            0.39,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104306,
+              "name": "「抗争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104306"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112007,
+              "name": "不祥的面具",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112007"
+            },
+            {
+              "id": 113004,
+              "name": "东风之爪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113004"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "288%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "43.2%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "40%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.88,
+            0.432,
+            0.4,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "304%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "45.6%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "40%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            3.04,
+            0.456,
+            0.4,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "320%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "48.0%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "40%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            3.2,
+            0.48,
+            0.4,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "340%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "51.0%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "40%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            3.4,
+            0.51,
+            0.4,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "360%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "54.0%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "40%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            3.6,
+            0.54,
+            0.4,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "380%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "狼魂伤害",
+              "value": "57.0%普通攻击伤害",
+              "template": "狼魂伤害|{param2:F1P}普通攻击伤害"
+            },
+            {
+              "label": "普通攻击速度提升",
+              "value": "40%",
+              "template": "普通攻击速度提升|{param3:P}"
+            },
+            {
+              "label": "雷元素抗性提升",
+              "value": "80%",
+              "template": "雷元素抗性提升|{param4:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            3.8,
+            0.57,
+            0.4,
+            0.8,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 2021,
+      "name": "觉醒",
+      "description": "利爪与苍雷的冷却时间减少18%。\n施放雷牙时，重置利爪与苍雷的冷却时间。",
+      "descriptionRaw": "<color=#FFD780FF>利爪与苍雷</color>的冷却时间减少18%。\\n施放<color=#FFD780FF>雷牙</color>时，重置<color=#FFD780FF>利爪与苍雷</color>的冷却时间。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Razor_05",
+        "path": "icons/talents/UI_Talent_S_Razor_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Razor_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 2022,
+      "name": "饥饿",
+      "description": "雷泽的元素能量在50%以下时，元素充能效率提高30%。",
+      "descriptionRaw": "雷泽的元素能量在50%以下时，元素充能效率提高30%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Razor_06",
+        "path": "icons/talents/UI_Talent_S_Razor_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Razor_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 2023,
+      "name": "奔狼",
+      "description": "队伍中自己的角色冲刺消耗的体力降低20%。\n无法与效果完全相同的固有天赋叠加。",
+      "descriptionRaw": "队伍中自己的角色冲刺消耗的体力降低20%。\\n无法与效果完全相同的固有天赋叠加。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Explosion_Sprint",
+        "path": "icons/talents/UI_Talent_Explosion_Sprint.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Explosion_Sprint.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 2051,
+      "name": "魔女的前夜礼·苍雷奔涌",
+      "description": "完成魔女的课业·小狼众之题后，雷泽将成为魔导角色。队伍中编入至少2名魔导角色时，将获得魔导·秘仪效果，使魔导角色获得强化。\n此外，雷泽的元素爆发雷牙获得强化：雷狼造成的伤害提升，提升值相当于雷泽的攻击力的70%。\n\n魔导·秘仪\n元素爆发雷牙唤醒的雷狼存在期间，如果雷泽积攒元素战技利爪与苍雷中的雷之印时发生溢出，雷狼将会引下落雷攻击附近的敌人，造成相当于雷泽150%攻击力的雷元素范围伤害，并为雷泽恢复7点元素能量。每1秒至多触发一次该效果。",
+      "descriptionRaw": "完成<color=#FFD780FF>魔女的课业·小狼众之题</color>后，雷泽将成为<color=#FFD780FF>魔导</color>角色。队伍中编入至少2名魔导角色时，将获得<color=#FFD780FF>魔导·秘仪</color>效果，使魔导角色获得强化。\\n此外，雷泽的元素爆发<color=#FFD780FF>雷牙</color>获得强化：<color=#FFD780FF>雷狼</color>造成的伤害提升，提升值相当于雷泽的攻击力的70%。\\n\\n<color=#FFD780FF>魔导·秘仪</color>\\n元素爆发<color=#FFD780FF>雷牙</color>唤醒的雷狼存在期间，如果雷泽积攒元素战技<color=#FFD780FF>利爪与苍雷</color>中的雷之印时发生溢出，雷狼将会引下落雷攻击附近的敌人，造成相当于雷泽150%攻击力的雷元素范围伤害，并为雷泽恢复7点元素能量。每1秒至多触发一次该效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Razor_07",
+        "path": "icons/talents/UI_Talent_S_Razor_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Razor_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 201,
+      "name": "狼性",
+      "description": "雷泽获取元素晶球或元素微粒后的8秒内，造成的伤害提高10%。",
+      "descriptionRaw": "雷泽获取元素晶球或元素微粒后的8秒内，造成的伤害提高10%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Razor_01",
+        "path": "icons/constellations/UI_Talent_S_Razor_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Razor_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 202,
+      "name": "压制",
+      "description": "雷泽攻击生命值低于30%的敌人时，暴击率提高10%。",
+      "descriptionRaw": "雷泽攻击生命值低于30%的敌人时，暴击率提高10%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Razor_02",
+        "path": "icons/constellations/UI_Talent_S_Razor_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Razor_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 203,
+      "name": "兽魂",
+      "description": "雷牙的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>雷牙</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Razor_02",
+        "path": "icons/constellations/UI_Talent_U_Razor_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Razor_02.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 204,
+      "name": "撕咬",
+      "description": "利爪与苍雷点按时，会使命中的敌人防御力降低15%，持续7秒。",
+      "descriptionRaw": "<color=#FFD780FF>利爪与苍雷</color>点按时，会使命中的敌人防御力降低15%，持续7秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Razor_03",
+        "path": "icons/constellations/UI_Talent_S_Razor_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Razor_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 205,
+      "name": "利爪",
+      "description": "利爪与苍雷的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>利爪与苍雷</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Razor_01",
+        "path": "icons/constellations/UI_Talent_U_Razor_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Razor_01.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 206,
+      "name": "天狼",
+      "description": "每10秒，雷泽的大剑将自动充能，使下一次普通攻击引发落雷，造成100%攻击力的雷元素伤害。\n不处于雷牙状态下时，若落雷击中敌人，会为雷泽积攒一个利爪与苍雷的雷之印。",
+      "descriptionRaw": "每10秒，雷泽的大剑将自动充能，使下一次普通攻击引发落雷，造成100%攻击力的<color=#FFACFFFF>雷元素伤害</color>。\\n不处于<color=#FFD780FF>雷牙</color>状态下时，若落雷击中敌人，会为雷泽积攒一个<color=#FFD780FF>利爪与苍雷</color>的雷之印。",
+      "descriptionBuff": "每10秒，雷泽的大剑将自动充能，使下一次普通攻击引发落雷，造成100%攻击力的雷元素伤害。\n不处于雷牙状态下时，若落雷击中敌人，会为雷泽积攒三个元素战技利爪与苍雷中的雷之印。\n此外，雷泽通过元素战技利爪与苍雷积攒雷之印时，会改为为雷泽积攒三个雷之印。\n消耗雷之印后的15秒内，雷泽的暴击率提升10%，暴击伤害提升50%。",
+      "icon": {
+        "name": "UI_Talent_S_Razor_04",
+        "path": "icons/constellations/UI_Talent_S_Razor_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Razor_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

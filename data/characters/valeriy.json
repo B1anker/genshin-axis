@@ -1,0 +1,4481 @@
+{
+  "id": "valeriy",
+  "yattaId": "10000137",
+  "catalogId": "valeriy",
+  "inCatalog": true,
+  "name": "瓦列里",
+  "originalName": "瓦列里",
+  "route": "Valeriy",
+  "title": "霆骇军垒",
+  "detail": "「特殊任务营」领队，善于保护要员和推进计划的军人。",
+  "rarity": 4,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "SNEZHNAYA",
+  "regionName": "至冬",
+  "native": "愚人众第一近卫掷弹兵团",
+  "constellationName": "熊罴座",
+  "bodyType": "MALE",
+  "birthday": [
+    3,
+    24
+  ],
+  "release": 1793656800,
+  "cv": {
+    "EN": "乔丹·雷诺兹",
+    "CHS": "淦子齐",
+    "JP": "古川慎",
+    "KR": "朴鲁植"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Valeriy",
+    "path": "icons/characters/UI_AvatarIcon_Valeriy.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Valeriy.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ATTACK_PERCENT",
+    "name": "攻击力"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 838.8477,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 21.3696,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 58.94175,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 626.6622,
+            "displayValue": 626.66,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 44.0325,
+            "displayValue": 44.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 15.96456,
+            "displayValue": 15.96,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101273,
+            "name": "妖精绿艾",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101273"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112146,
+            "name": "幻造萤屑",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112146"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1071.9221,
+            "displayValue": 1071.92,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 75.31875,
+            "displayValue": 75.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 27.3078,
+            "displayValue": 27.31,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101273,
+            "name": "妖精绿艾",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101273"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112146,
+            "name": "幻造萤屑",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112146"
+          },
+          {
+            "id": 113091,
+            "name": "游空之物的断尾",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113091"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1665.6022,
+            "displayValue": 1665.6,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 117.03375,
+            "displayValue": 117.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 42.43212,
+            "displayValue": 42.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101273,
+            "name": "妖精绿艾",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101273"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112147,
+            "name": "幻造裂晶",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112147"
+          },
+          {
+            "id": 113091,
+            "name": "游空之物的断尾",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113091"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2110.862,
+            "displayValue": 2110.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 148.32,
+            "displayValue": 148.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 53.77536,
+            "displayValue": 53.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101273,
+            "name": "妖精绿艾",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101273"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112147,
+            "name": "幻造裂晶",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112147"
+          },
+          {
+            "id": 113091,
+            "name": "游空之物的断尾",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113091"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2556.122,
+            "displayValue": 2556.12,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 179.60625,
+            "displayValue": 179.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 65.1186,
+            "displayValue": 65.12,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101273,
+            "name": "妖精绿艾",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101273"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112148,
+            "name": "幻造晶鳞石",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112148"
+          },
+          {
+            "id": 113091,
+            "name": "游空之物的断尾",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113091"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3001.382,
+            "displayValue": 3001.38,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 210.8925,
+            "displayValue": 210.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 76.46184,
+            "displayValue": 76.46,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101273,
+            "name": "妖精绿艾",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101273"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112148,
+            "name": "幻造晶鳞石",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112148"
+          },
+          {
+            "id": 113091,
+            "name": "游空之物的断尾",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113091"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 838.85,
+      "atk": 21.37,
+      "def": 58.94
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2155.0,
+      "atk": 54.9,
+      "def": 151.42
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2781.66,
+      "atk": 70.86,
+      "def": 195.45
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4166.6,
+      "atk": 106.14,
+      "def": 292.77
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4611.86,
+      "atk": 117.49,
+      "def": 324.05,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5304.75,
+      "atk": 135.14,
+      "def": 372.74,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5898.43,
+      "atk": 150.26,
+      "def": 414.45,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6591.32,
+      "atk": 167.91,
+      "def": 463.14,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7036.58,
+      "atk": 179.26,
+      "def": 494.43,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7728.63,
+      "atk": 196.89,
+      "def": 543.05,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8173.89,
+      "atk": 208.23,
+      "def": 574.34,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8866.77,
+      "atk": 225.88,
+      "def": 623.03,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9312.03,
+      "atk": 237.23,
+      "def": 654.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10004.92,
+      "atk": 254.88,
+      "def": 703.0,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 10350.53,
+      "atk": 287.38,
+      "def": 727.28,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 10696.97,
+      "atk": 319.9,
+      "def": 751.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 30601,
+      "kind": "normal",
+      "name": "近卫战法·盾剑攻斥",
+      "description": "普通攻击\n进行至多三段的连续剑击。\n\n重击\n消耗一定体力，向前方跃起，并砸击地面，对附近的敌人造成物理伤害。\n瓦列里拥有至少40点冲击势能时，将消耗所有冲击势能，改为进行特殊重击臼炮直射·抵近轰击。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的连续剑击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方跃起，并砸击地面，对附近的敌人造成物理伤害。\\n瓦列里拥有至少40点<color=#FFD780FF>{LINK#N11370003}冲击势能{/LINK}</color>时，将消耗所有<color=#FFD780FF>冲击势能</color>，改为进行特殊重击<color=#FFD780FF>{LINK#N11370001}臼炮直射·抵近轰击{/LINK}</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。{LINK#N11370002}{/LINK}",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "32.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "29.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "45.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "100.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "229.2%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "24.32%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "72.96%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "127.8%/159.7%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.324839,
+            0.29326,
+            0.454175,
+            1.00276,
+            2.292,
+            20,
+            0.2432,
+            0.7296,
+            15,
+            18,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104371,
+              "name": "「荣光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104371"
+            },
+            {
+              "id": 112146,
+              "name": "幻造萤屑",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112146"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "35.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "31.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "49.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "108.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "246.4%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "26.14%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "78.43%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138.2%/172.7%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.35128,
+            0.31713,
+            0.491142,
+            1.08438,
+            2.4639,
+            20,
+            0.26144,
+            0.78432,
+            15,
+            18,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "37.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "34.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "52.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "116.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "263.6%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "27.97%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "83.90%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "148.6%/185.7%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.37772,
+            0.341,
+            0.52811,
+            1.166,
+            2.6358,
+            20,
+            0.27968,
+            0.83904,
+            15,
+            18,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "41.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "37.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "58.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "128.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "286.5%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "30.40%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "91.20%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "163.5%/204.2%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.415492,
+            0.3751,
+            0.580921,
+            1.2826,
+            2.865,
+            20,
+            0.304,
+            0.912,
+            15,
+            18,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "44.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "39.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "61.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "136.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "303.7%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "32.22%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "96.67%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "173.9%/217.2%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.441932,
+            0.39897,
+            0.617889,
+            1.36422,
+            3.0369,
+            20,
+            0.32224,
+            0.96672,
+            15,
+            18,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "42.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "66.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "145.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "320.9%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "34.05%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "102.14%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "185.8%/232.1%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.47215,
+            0.42625,
+            0.660137,
+            1.4575,
+            3.2088,
+            20,
+            0.34048,
+            1.02144,
+            15,
+            18,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "46.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "71.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "158.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "343.8%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "36.48%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "109.44%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202.2%/252.5%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.513699,
+            0.46376,
+            0.71823,
+            1.58576,
+            3.438,
+            20,
+            0.3648,
+            1.0944,
+            15,
+            18,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "77.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "171.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "366.7%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "38.91%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "116.74%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "218.5%/272.9%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.555248,
+            0.50127,
+            0.776322,
+            1.71402,
+            3.6672,
+            20,
+            0.38912,
+            1.16736,
+            15,
+            18,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "59.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "53.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "83.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "184.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "389.6%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "41.34%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "124.03%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "234.9%/293.4%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.596798,
+            0.53878,
+            0.834414,
+            1.84228,
+            3.8964,
+            20,
+            0.41344,
+            1.24032,
+            15,
+            18,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "58.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "89.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "198.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "412.6%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "43.78%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "131.33%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "252.7%/315.6%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.642124,
+            0.5797,
+            0.897787,
+            1.9822,
+            4.1256,
+            20,
+            0.43776,
+            1.31328,
+            15,
+            18,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "62.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "96.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "212.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "435.5%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "46.21%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "138.62%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "270.5%/337.9%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.68745,
+            0.62062,
+            0.96116,
+            2.12212,
+            4.3548,
+            20,
+            0.46208,
+            1.38624,
+            15,
+            18,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "73.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "102.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "226.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "458.4%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "48.64%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "145.92%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288.4%/360.2%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.732777,
+            0.66154,
+            1.024533,
+            2.26204,
+            4.584,
+            20,
+            0.4864,
+            1.4592,
+            15,
+            18,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "77.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "108.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "240.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "487.0%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "51.68%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "155.04%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306.2%/382.5%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.778103,
+            0.70246,
+            1.087907,
+            2.40196,
+            4.8705,
+            20,
+            0.5168,
+            1.5504,
+            15,
+            18,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "74.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "115.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "254.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "515.7%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "54.72%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "164.16%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324.1%/404.8%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.82343,
+            0.74338,
+            1.15128,
+            2.54188,
+            5.157,
+            20,
+            0.5472,
+            1.6416,
+            15,
+            18,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "86.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "121.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "268.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "臼炮直射·抵近轰击伤害",
+              "value": "544.4%",
+              "template": "臼炮直射·抵近轰击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "雷元素伤害增加",
+              "value": "57.76%攻击力",
+              "template": "雷元素伤害增加|{param7:F2P}攻击力"
+            },
+            {
+              "label": "星超导反应伤害增加",
+              "value": "173.28%攻击力",
+              "template": "星超导反应伤害增加|{param8:F2P}攻击力"
+            },
+            {
+              "label": "攻斥指令层数",
+              "value": "15层",
+              "template": "攻斥指令层数|{param9:I}层"
+            },
+            {
+              "label": "攻斥指令持续时间",
+              "value": "18.0秒",
+              "template": "攻斥指令持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param11:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "341.9%/427.0%",
+              "template": "低空/高空坠地冲击伤害|{param12:F1P}/{param13:F1P}"
+            }
+          ],
+          "params": [
+            0.868756,
+            0.7843,
+            1.214653,
+            2.6818,
+            5.4435,
+            20,
+            0.5776,
+            1.7328,
+            15,
+            18,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 30602,
+      "kind": "skill",
+      "name": "攻势防御·堡垒骤进",
+      "description": "举盾并向前冲刺，造成雷元素范围伤害，获得40点冲击势能，并展开蓄雷护盾。\n蓄雷护盾的伤害吸收量受益于瓦列里的攻击力，对雷元素伤害有250%的吸收效果。",
+      "descriptionRaw": "举盾并向前冲刺，造成<color=#FFACFFFF>雷元素范围伤害</color>，获得40点<color=#FFD780FF>{LINK#N11370003}冲击势能{/LINK}</color>，并展开蓄雷护盾。\\n蓄雷护盾的伤害吸收量受益于瓦列里的攻击力，对<color=#FFACFFFF>雷元素伤害</color>有250%的吸收效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Valeriy_01",
+        "path": "icons/skills/Skill_S_Valeriy_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Valeriy_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "166.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "208.9%攻击力+1310",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.66,
+            2.08896,
+            1309.6384,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104371,
+              "name": "「荣光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104371"
+            },
+            {
+              "id": 112146,
+              "name": "幻造萤屑",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112146"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "178.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "224.6%攻击力+1441",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.7845,
+            2.245632,
+            1440.6204,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "190.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "240.2%攻击力+1583",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.909,
+            2.402304,
+            1582.5176,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "207.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "261.1%攻击力+1735",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.075,
+            2.6112,
+            1735.33,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "219.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "276.8%攻击力+1899",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.1995,
+            2.767872,
+            1899.0575,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "232.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "292.5%攻击力+2074",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.324,
+            2.924544,
+            2073.7002,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "249.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "313.3%攻击力+2259",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.49,
+            3.13344,
+            2259.258,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "265.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "334.2%攻击力+2456",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.656,
+            3.342336,
+            2455.7312,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "282.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "355.1%攻击力+2663",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.822,
+            3.551232,
+            2663.1194,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "298.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "376.0%攻击力+2881",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.988,
+            3.760128,
+            2881.4229,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "315.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "396.9%攻击力+3111",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.154,
+            3.969024,
+            3110.6414,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "332.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "417.8%攻击力+3351",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.32,
+            4.17792,
+            3350.7751,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "352.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "443.9%攻击力+3602",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.5275,
+            4.43904,
+            3601.824,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "373.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "470.0%攻击力+3864",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.735,
+            4.70016,
+            3863.788,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "394.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "496.1%攻击力+4137",
+              "template": "护盾吸收量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "18.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "10.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.9425,
+            4.96128,
+            4136.6675,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 30605,
+      "kind": "burst",
+      "name": "火力焦点·雷霰急袭",
+      "description": "对附近的敌人造成雷元素范围伤害，并向高空发射雷霰重弹。雷霰重弹会分散成大量弹幕坠向地面，对附近的敌人造成雷元素范围伤害。",
+      "descriptionRaw": "对附近的敌人造成<color=#FFACFFFF>雷元素范围伤害</color>，并向高空发射<color=#FFD780FF>雷霰重弹</color>。<color=#FFD780FF>雷霰重弹</color>会分散成大量弹幕坠向地面，对附近的敌人造成<color=#FFACFFFF>雷元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Valeriy_01",
+        "path": "icons/skills/Skill_E_Valeriy_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Valeriy_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "135.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "31.5%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.3512,
+            0.3152,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104371,
+              "name": "「荣光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104371"
+            },
+            {
+              "id": 112146,
+              "name": "幻造萤屑",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112146"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "145.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "33.9%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.45254,
+            0.33884,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "155.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "36.2%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.55388,
+            0.36248,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "168.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "39.4%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.689,
+            0.394,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "179.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "41.8%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.79034,
+            0.41764,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "189.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "44.1%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.89168,
+            0.44128,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "202.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "47.3%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.0268,
+            0.4728,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "216.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "50.4%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.16192,
+            0.50432,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "229.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "53.6%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.29704,
+            0.53584,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113087,
+              "name": "赝作的树脂",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113087"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "243.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "56.7%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.43216,
+            0.56736,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "256.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "59.9%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.56728,
+            0.59888,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "270.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "63.0%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.7024,
+            0.6304,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "287.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "67.0%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.8713,
+            0.6698,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "304.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "70.9%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.0402,
+            0.7092,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "320.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "雷霰重弹伤害",
+              "value": "74.9%",
+              "template": "雷霰重弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.2091,
+            0.7486,
+            12,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 13721,
+      "name": "与徐进弹幕为伴",
+      "description": "元素爆发火力焦点·雷霰急袭中的雷霰重弹下坠期间，队伍中附近的当前场上其他角色的元素类型为雷元素的攻击命中敌人时，瓦列里将获得5点冲击势能。每次施放元素爆发后，至多通过这种方式获得80点冲击势能。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S30605}火力焦点·雷霰急袭{/LINK}</color>中的<color=#FFD780FF>雷霰重弹</color>下坠期间，队伍中附近的当前场上其他角色的元素类型为<color=#FFACFFFF>雷元素</color>的攻击命中敌人时，瓦列里将获得5点<color=#FFD780FF>{LINK#N11370003}冲击势能{/LINK}</color>。每次施放元素爆发后，至多通过这种方式获得80点<color=#FFD780FF>冲击势能</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Valeriy_05",
+        "path": "icons/talents/UI_Talent_S_Valeriy_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Valeriy_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 13722,
+      "name": "向防线缺口突击",
+      "description": "攻斥指令获得强化：依据进行特殊重击臼炮直射·抵近轰击时消耗的冲击势能，每消耗一点冲击势能，都会使攻斥指令的伤害加成效果进一步提升。若瓦列里：\n·处于辉映·星超导状态：每点消耗的冲击势能都会使攻斥指令的伤害加成效果提升，提升值相当于瓦列里攻击力的0.9%；\n·不处于辉映·星超导状态：每点消耗的冲击势能都会使攻斥指令的伤害加成效果提升，提升值相当于瓦列里攻击力的0.3%。",
+      "descriptionRaw": "<color=#FFD780FF>{LINK#N11370002}攻斥指令{/LINK}</color>获得强化：依据进行特殊重击<color=#FFD780FF>{LINK#N11370001}臼炮直射·抵近轰击{/LINK}</color>时消耗的<color=#FFD780FF>{LINK#N11370003}冲击势能{/LINK}</color>，每消耗一点<color=#FFD780FF>冲击势能</color>，都会使<color=#FFD780FF>攻斥指令</color>的伤害加成效果进一步提升。若瓦列里：\\n·处于<color=#FFD780FF>辉映·星超导</color>状态：每点消耗的<color=#FFD780FF>冲击势能</color>都会使<color=#FFD780FF>攻斥指令</color>的伤害加成效果提升，提升值相当于瓦列里攻击力的0.9%；\\n·不处于<color=#FFD780FF>辉映·星超导</color>状态：每点消耗的<color=#FFD780FF>冲击势能</color>都会使<color=#FFD780FF>攻斥指令</color>的伤害加成效果提升，提升值相当于瓦列里攻击力的0.3%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Valeriy_06",
+        "path": "icons/talents/UI_Talent_S_Valeriy_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Valeriy_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 13723,
+      "name": "极寒应变惯性",
+      "description": "处于极星辉域中时，瓦列里将会进入辉映·星超导状态。",
+      "descriptionRaw": "处于{LINK#N11330003}<color=#FFD780FF>极星辉域</color>{/LINK}中时，瓦列里将会进入<color=#FFD780FF>辉映·星超导</color>状态。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Valeriy_08",
+        "path": "icons/talents/UI_Talent_S_Valeriy_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Valeriy_08.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 13725,
+      "name": "冰原行动情报",
+      "description": "在至冬（挪德卡莱除外）执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionRaw": "在至冬（挪德卡莱除外）执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Valeriy_07",
+        "path": "icons/talents/UI_Talent_S_Valeriy_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Valeriy_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1371,
+      "name": "持续压制的时序",
+      "description": "进行特殊重击臼炮直射·抵近轰击后，会为瓦列里恢复6点元素能量。依据进行特殊重击时消耗的冲击势能，超过40点的部分，每消耗10点，都会使瓦列里额外恢复1.5点元素能量。每次进行特殊重击臼炮直射·抵近轰击，至多通过这种方式为瓦列里恢复15点元素能量。该效果每15秒至多触发一次。\n此外，每次进入战斗状态时，瓦列里首次施放元素战技攻势防御·堡垒骤进时，还会额外获得相当于原本150%的冲击势能。",
+      "descriptionRaw": "进行特殊重击<color=#FFD780FF>{LINK#N11370001}臼炮直射·抵近轰击{/LINK}</color>后，会为瓦列里恢复6点元素能量。依据进行特殊重击时消耗的<color=#FFD780FF>{LINK#N11370003}冲击势能{/LINK}</color>，超过40点的部分，每消耗10点，都会使瓦列里额外恢复1.5点元素能量。每次进行特殊重击<color=#FFD780FF>臼炮直射·抵近轰击</color>，至多通过这种方式为瓦列里恢复15点元素能量。该效果每15秒至多触发一次。\\n此外，每次进入战斗状态时，瓦列里首次施放元素战技<color=#FFD780FF>{LINK#S30602}攻势防御·堡垒骤进{/LINK}</color>时，还会额外获得相当于原本150%的<color=#FFD780FF>冲击势能</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Valeriy_01",
+        "path": "icons/constellations/UI_Talent_S_Valeriy_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Valeriy_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1372,
+      "name": "伴随冲阵的队型",
+      "description": "施放元素战技攻势防御·堡垒骤进后的18秒内，队伍中附近的所有角色的元素精通提升100点。\n此外，处于蓄雷护盾庇护下时，若瓦列里的冲击势能已达到上限，触发获取冲击势能的效果时，将转为提升蓄雷护盾的伤害吸收量，每1点溢出的冲击势能都会使蓄雷护盾的伤害吸收量提升瓦列里攻击力的8%，至多通过这种方式转化20点溢出的冲击势能。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>{LINK#S30602}攻势防御·堡垒骤进{/LINK}</color>后的18秒内，队伍中附近的所有角色的元素精通提升100点。\\n此外，处于蓄雷护盾庇护下时，若瓦列里的<color=#FFD780FF>{LINK#N11370003}冲击势能{/LINK}</color>已达到上限，触发获取<color=#FFD780FF>冲击势能</color>的效果时，将转为提升蓄雷护盾的伤害吸收量，每1点溢出的<color=#FFD780FF>冲击势能</color>都会使蓄雷护盾的伤害吸收量提升瓦列里攻击力的8%，至多通过这种方式转化20点溢出的<color=#FFD780FF>冲击势能</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Valeriy_02",
+        "path": "icons/constellations/UI_Talent_S_Valeriy_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Valeriy_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1373,
+      "name": "白刃对决的戒备",
+      "description": "普通攻击近卫战法·盾剑攻斥的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "普通攻击<color=#FFD780FF>{LINK#S30601}近卫战法·盾剑攻斥{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Valeriy_01",
+        "path": "icons/constellations/UI_Talent_U_Valeriy_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Valeriy_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1374,
+      "name": "不惧折损的韧性",
+      "description": "冲击势能的上限提升30点，且获取效率提升30%。\n此外，突破天赋与徐进弹幕为伴的效果获得强化：每次施放元素爆发后，至多可以通过该天赋获得104点冲击势能。需要解锁突破天赋与徐进弹幕为伴。",
+      "descriptionRaw": "<color=#FFD780FF>{LINK#N11370003}冲击势能{/LINK}</color>的上限提升30点，且获取效率提升30%。\\n此外，突破天赋<color=#FFD780FF>{LINK#P1372101}与徐进弹幕为伴{/LINK}</color>的效果获得强化：每次施放元素爆发后，至多可以通过该天赋获得104点<color=#FFD780FF>冲击势能</color>。需要解锁突破天赋<color=#FFD780FF>与徐进弹幕为伴</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Valeriy_03",
+        "path": "icons/constellations/UI_Talent_S_Valeriy_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Valeriy_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1375,
+      "name": "分割歼灭的专意",
+      "description": "元素战技攻势防御·堡垒骤进的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S30602}攻势防御·堡垒骤进{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Valeriy_02",
+        "path": "icons/constellations/UI_Talent_U_Valeriy_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Valeriy_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1376,
+      "name": "穿透敌阵的威能",
+      "description": "特殊重击臼炮直射·抵近轰击与元素爆发火力焦点·雷霰急袭中的雷霰重弹获得强化：造成的伤害提升100%，并且在命中敌人后的7秒内，使其受到的雷元素伤害的暴击率提升10%；若受到的雷元素伤害为星超导反应伤害，则该伤害的暴击伤害也会提升40%。",
+      "descriptionRaw": "特殊重击<color=#FFD780FF>{LINK#N11370001}臼炮直射·抵近轰击{/LINK}</color>与元素爆发<color=#FFD780FF>{LINK#S30605}火力焦点·雷霰急袭{/LINK}</color>中的<color=#FFD780FF>雷霰重弹</color>获得强化：造成的伤害提升100%，并且在命中敌人后的7秒内，使其受到的<color=#FFACFFFF>雷元素伤害</color>的暴击率提升10%；若受到的<color=#FFACFFFF>雷元素伤害</color>为星超导反应伤害，则该伤害的暴击伤害也会提升40%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Valeriy_04",
+        "path": "icons/constellations/UI_Talent_S_Valeriy_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Valeriy_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11370003": {
+      "id": 11370003,
+      "name": "冲击势能",
+      "description": "瓦列里用于强化战斗的特殊能量，初始上限为100点。拥有至少40点冲击势能时，可以进行特殊重击臼炮直射·抵近轰击。\n瓦列里可以通过以下方式获取冲击势能：\n·施放元素战技攻势防御·堡垒骤进时；\n·解锁突破天赋「与徐进弹幕为伴」后，元素爆发火力焦点·雷霰急袭持续期间，队伍中附近的当前场上角色的元素类型为雷元素的攻击命中敌人时。",
+      "descriptionRaw": "瓦列里用于强化战斗的特殊能量，初始上限为100点。拥有至少40点<color=#FFD780FF>冲击势能</color>时，可以进行特殊重击<color=#FFD780FF>臼炮直射·抵近轰击</color>。\\n瓦列里可以通过以下方式获取<color=#FFD780FF>冲击势能</color>：\\n·施放元素战技<color=#FFD780FF>攻势防御·堡垒骤进</color>时；\\n·解锁突破天赋「与徐进弹幕为伴」后，元素爆发<color=#FFD780FF>火力焦点·雷霰急袭</color>持续期间，队伍中附近的当前场上角色的元素类型为<color=#FFACFFFF>雷元素</color>的攻击命中敌人时。"
+    },
+    "N11370001": {
+      "id": 11370001,
+      "name": "臼炮直射·抵近轰击",
+      "description": "瓦列里的特殊重击。拥有至少40点冲击势能时进行重击，会消耗所有冲击势能，改为进行该特殊重击，对前方造成雷元素范围伤害，并获得15层攻斥指令。\n再次施放特殊重击时，攻斥指令的层数将会刷新。\n施放元素战技攻势防御·堡垒骤进或元素爆发火力焦点·雷霰急袭后的0.8秒内，若瓦列里拥有至少40点冲击势能，则瓦列里进行的下一次普通攻击将会转为进行特殊重击臼炮直射·抵近轰击。",
+      "descriptionRaw": "瓦列里的特殊重击。拥有至少40点<color=#FFD780FF>冲击势能</color>时进行重击，会消耗所有<color=#FFD780FF>冲击势能</color>，改为进行该特殊重击，对前方造成<color=#FFACFFFF>雷元素范围伤害</color>，并获得15层<color=#FFD780FF>攻斥指令</color>。\\n再次施放特殊重击时，<color=#FFD780FF>攻斥指令</color>的层数将会刷新。\\n施放元素战技<color=#FFD780FF>攻势防御·堡垒骤进</color>或元素爆发<color=#FFD780FF>火力焦点·雷霰急袭</color>后的0.8秒内，若瓦列里拥有至少40点<color=#FFD780FF>冲击势能</color>，则瓦列里进行的下一次普通攻击将会转为进行特殊重击<color=#FFD780FF>臼炮直射·抵近轰击</color>。"
+    },
+    "N11370002": {
+      "id": 11370002,
+      "name": "攻斥指令",
+      "description": "瓦列里进行特殊重击臼炮直射·抵近轰击后，会获得的特殊效果。依据瓦列里是否处于辉映·星超导状态，提升不同类型的雷元素伤害。若瓦列里：\n·处于辉映·星超导状态：队伍中附近的当前场上角色的普通攻击、重击、下落攻击、元素战技或元素爆发对敌人造成视为星超导反应伤害的雷元素伤害时，将消耗一层攻斥指令，提升造成的伤害，提升值基于瓦列里的攻击力；\n·不处于辉映·星超导状态：队伍中附近的当前场上角色的普通攻击、重击、下落攻击、元素战技或元素爆发对敌人造成雷元素伤害时，将消耗一层攻斥指令，提升造成的伤害，提升值基于瓦列里的攻击力。\n一次雷元素伤害同时命中多名敌人时，会依据命中敌人的数量消耗攻斥指令的层数。",
+      "descriptionRaw": "瓦列里进行特殊重击<color=#FFD780FF>臼炮直射·抵近轰击</color>后，会获得的特殊效果。依据瓦列里是否处于<color=#FFD780FF>辉映·星超导</color>状态，提升不同类型的<color=#FFACFFFF>雷元素伤害</color>。若瓦列里：\\n·处于<color=#FFD780FF>辉映·星超导</color>状态：队伍中附近的当前场上角色的普通攻击、重击、下落攻击、元素战技或元素爆发对敌人造成视为星超导反应伤害的<color=#FFACFFFF>雷元素伤害</color>时，将消耗一层<color=#FFD780FF>攻斥指令</color>，提升造成的伤害，提升值基于瓦列里的攻击力；\\n·不处于<color=#FFD780FF>辉映·星超导</color>状态：队伍中附近的当前场上角色的普通攻击、重击、下落攻击、元素战技或元素爆发对敌人造成<color=#FFACFFFF>雷元素伤害</color>时，将消耗一层<color=#FFD780FF>攻斥指令</color>，提升造成的伤害，提升值基于瓦列里的攻击力。\\n一次<color=#FFACFFFF>雷元素伤害</color>同时命中多名敌人时，会依据命中敌人的数量消耗<color=#FFD780FF>攻斥指令</color>的层数。"
+    },
+    "N11330003": {
+      "id": 11330003,
+      "name": "极星辉域",
+      "description": "触发星超导反应时，附近的区域会短暂变化为极星辉域；处于极星辉域中时，特定角色将会进入辉映·星超导状态，使其不同技能分别获得对应的强化效果。",
+      "descriptionRaw": "触发星超导反应时，附近的区域会短暂变化为<color=#FFD780FF>极星辉域</color>；处于极星辉域中时，特定角色将会进入<color=#FFD780FF>辉映·星超导</color>状态，使其不同技能分别获得对应的强化效果。"
+    }
+  }
+}

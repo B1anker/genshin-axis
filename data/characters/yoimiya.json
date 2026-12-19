@@ -1,0 +1,4443 @@
+{
+  "id": "yoimiya",
+  "yattaId": "10000049",
+  "catalogId": "yoimiya",
+  "inCatalog": true,
+  "name": "宵宫",
+  "originalName": "宵宫",
+  "route": "Yoimiya",
+  "title": "琉焰华舞",
+  "detail": "「长野原烟花店」店长，「夏祭的女王」，将人们的愿望寄托于烟花中的能工巧匠。",
+  "rarity": 5,
+  "element": "pyro",
+  "elementName": "火",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "INAZUMA",
+  "regionName": "稻妻",
+  "native": "长野原烟花店",
+  "constellationName": "琉金座",
+  "bodyType": "GIRL",
+  "birthday": [
+    6,
+    21
+  ],
+  "release": 1628607600,
+  "cv": {
+    "EN": "珍妮·橫堀",
+    "CHS": "金娜",
+    "JP": "植田佳奈",
+    "KR": "朴信姬"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Yoimiya",
+    "path": "icons/characters/UI_AvatarIcon_Yoimiya.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Yoimiya.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 791.2556,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 25.137,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 47.864,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 678.4301,
+            "displayValue": 678.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 41.04,
+            "displayValue": 41.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 21.55113,
+            "displayValue": 21.55,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104111,
+            "name": "燃愿玛瑙碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104111"
+          },
+          {
+            "id": 112008,
+            "name": "导能绘卷",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112008"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1160.4725,
+            "displayValue": 1160.47,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 70.2,
+            "displayValue": 70.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 36.863773,
+            "displayValue": 36.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112008,
+            "name": "导能绘卷",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112008"
+          },
+          {
+            "id": 113024,
+            "name": "阴燃之珠",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113024"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1803.1959,
+            "displayValue": 1803.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 109.08,
+            "displayValue": 109.08,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 57.280636,
+            "displayValue": 57.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112009,
+            "name": "封魔绘卷",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112009"
+          },
+          {
+            "id": 113024,
+            "name": "阴燃之珠",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113024"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2285.2383,
+            "displayValue": 2285.24,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 138.24,
+            "displayValue": 138.24,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 72.59328,
+            "displayValue": 72.59,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112009,
+            "name": "封魔绘卷",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112009"
+          },
+          {
+            "id": 113024,
+            "name": "阴燃之珠",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113024"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2767.2808,
+            "displayValue": 2767.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 167.4,
+            "displayValue": 167.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 87.90592,
+            "displayValue": 87.91,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112010,
+            "name": "禁咒绘卷",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112010"
+          },
+          {
+            "id": 113024,
+            "name": "阴燃之珠",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113024"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3249.3232,
+            "displayValue": 3249.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 196.56,
+            "displayValue": 196.56,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 103.21857,
+            "displayValue": 103.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101205,
+            "name": "鸣草",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101205"
+          },
+          {
+            "id": 104114,
+            "name": "燃愿玛瑙",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104114"
+          },
+          {
+            "id": 112010,
+            "name": "禁咒绘卷",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112010"
+          },
+          {
+            "id": 113024,
+            "name": "阴燃之珠",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113024"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 791.26,
+      "atk": 25.14,
+      "def": 47.86
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2052.52,
+      "atk": 65.21,
+      "def": 124.16
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2730.95,
+      "atk": 86.76,
+      "def": 165.2
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4086.37,
+      "atk": 129.82,
+      "def": 247.19
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4568.41,
+      "atk": 145.13,
+      "def": 276.35,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5256.01,
+      "atk": 166.97,
+      "def": 317.94,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5898.73,
+      "atk": 187.39,
+      "def": 356.82,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6593.46,
+      "atk": 209.46,
+      "def": 398.85,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7075.5,
+      "atk": 224.77,
+      "def": 428.01,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7776.55,
+      "atk": 247.04,
+      "def": 470.42,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8258.59,
+      "atk": 262.36,
+      "def": 499.58,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8967.56,
+      "atk": 284.88,
+      "def": 542.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9449.6,
+      "atk": 300.19,
+      "def": 571.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10164.11,
+      "atk": 322.89,
+      "def": 614.84,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 10524.92,
+      "atk": 359.21,
+      "def": 636.67,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 10886.52,
+      "atk": 395.54,
+      "def": 658.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10491,
+      "kind": "normal",
+      "name": "烟火打扬",
+      "description": "普通攻击\n进行至多五段的连续弓箭射击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，火焰会在箭矢上持续积聚，并随攻击发射出去。根据蓄力时间长短，能造成不同的效果：\n·一段蓄力：射出附有烈焰的箭矢，造成火元素伤害；\n·二段蓄力：依据蓄力时间，产生至多3枚焰硝矢，随宵宫这次瞄准射击释放。焰硝矢会自行追踪附近的敌人，并在命中时造成火元素伤害。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续弓箭射击。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，火焰会在箭矢上持续积聚，并随攻击发射出去。根据蓄力时间长短，能造成不同的效果：\\n·一段蓄力：射出附有烈焰的箭矢，造成<color=#FF9999FF>火元素伤害</color>；\\n·二段蓄力：依据蓄力时间，产生至多3枚焰硝矢，随宵宫这次瞄准射击释放。焰硝矢会自行追踪附近的敌人，并在命中时造成<color=#FF9999FF>火元素伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "35.6%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "68.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "88.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "46.4%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "105.9%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "124%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "16%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.3564,
+            0.68376,
+            0.888888,
+            0.4642,
+            1.05864,
+            0.4386,
+            1.24,
+            0.164,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104320,
+              "name": "「浮世」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104320"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "38.1%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "94.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "49.6%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "113.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "133%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "18%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.3807,
+            0.73038,
+            0.949494,
+            0.49585,
+            1.13082,
+            0.4743,
+            1.333,
+            0.1763,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "40.5%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "101.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "52.8%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "120.3%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "143%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "19%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.405,
+            0.777,
+            1.0101,
+            0.5275,
+            1.203,
+            0.51,
+            1.426,
+            0.1886,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "43.7%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "83.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "109.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "57.0%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "129.9%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "155%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "20%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.4374,
+            0.83916,
+            1.090908,
+            0.5697,
+            1.29924,
+            0.561,
+            1.55,
+            0.205,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "46.2%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "115.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "60.1%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "137.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "164%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "22%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.4617,
+            0.88578,
+            1.151514,
+            0.60135,
+            1.37142,
+            0.5967,
+            1.643,
+            0.2173,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "49.0%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "122.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "63.8%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "145.6%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "174%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "23%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.49005,
+            0.94017,
+            1.222221,
+            0.638275,
+            1.45563,
+            0.6375,
+            1.736,
+            0.2296,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.6%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "131.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "68.6%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "156.4%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "186%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "25%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.5265,
+            1.0101,
+            1.31313,
+            0.68575,
+            1.5639,
+            0.6936,
+            1.86,
+            0.246,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.3%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "108.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "140.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "73.3%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "167.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "198%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "26%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.56295,
+            1.08003,
+            1.404039,
+            0.733225,
+            1.67217,
+            0.7497,
+            1.984,
+            0.2624,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "59.9%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "115.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "149.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "78.1%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "178.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "211%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "28%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.5994,
+            1.14996,
+            1.494948,
+            0.7807,
+            1.78044,
+            0.8058,
+            2.108,
+            0.2788,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "63.6%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "122.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "158.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "82.8%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "188.9%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "223%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "30%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.63585,
+            1.21989,
+            1.585857,
+            0.828175,
+            1.88871,
+            0.867,
+            2.232,
+            0.2952,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.2%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "129.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "167.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "87.6%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "199.7%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "92.8%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "236%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "31%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.6723,
+            1.28982,
+            1.676766,
+            0.87565,
+            1.99698,
+            0.9282,
+            2.356,
+            0.3116,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.9%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "136.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "176.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "92.3%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "210.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "98.9%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "248%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "33%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.70875,
+            1.35975,
+            1.767675,
+            0.923125,
+            2.10525,
+            0.9894,
+            2.48,
+            0.328,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.5%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "143.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "185.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "97.1%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "221.4%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "105.1%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "264%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "35%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.7452,
+            1.42968,
+            1.858584,
+            0.9706,
+            2.21352,
+            1.0506,
+            2.635,
+            0.3485,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "78.2%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "150.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "194.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "101.8%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "232.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "111.2%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "279%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "37%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.78165,
+            1.49961,
+            1.949493,
+            1.018075,
+            2.32179,
+            1.1118,
+            2.79,
+            0.369,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "81.8%*2",
+              "template": "一段伤害|{param1:F1P}*2"
+            },
+            {
+              "label": "二段伤害",
+              "value": "157.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "204.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "106.6%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "243.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "117.3%",
+              "template": "瞄准射击|{param6:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "294%",
+              "template": "满蓄力瞄准射击|{param7:P}"
+            },
+            {
+              "label": "焰硝矢伤害",
+              "value": "39%",
+              "template": "焰硝矢伤害|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.8181,
+            1.56954,
+            2.040402,
+            1.06555,
+            2.43006,
+            1.173,
+            2.945,
+            0.3895,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10492,
+      "kind": "skill",
+      "name": "焰硝庭火舞",
+      "description": "舞动线香烟火，让用于烟火的焰硝环绕在宵宫的身边。\n\n庭火焰硝\n在持续期间内，将宵宫的普通攻击发射的箭矢转为炽焰箭，造成的伤害转为火元素伤害，并提高普通攻击造成的伤害；「普通攻击·烟火打扬」的二段蓄力在持续期间内无法再产生焰硝矢。\n\n效果将在宵宫退场时解除。\n\n「庭火」是宵宫自己开发的线香烟火，不需要事前准备与训练就能燃放，因此很受欢迎。天领奉行在多次祝融事件后下令禁止在城内燃放庭火，但小小的明亮火星仍然常常在夜里亮起。如果从高处看，或许会像闪烁的星光一样。",
+      "descriptionRaw": "舞动线香烟火，让用于烟火的焰硝环绕在宵宫的身边。\\n\\n<color=#FFD780FF>庭火焰硝</color>\\n在持续期间内，将宵宫的普通攻击发射的箭矢转为炽焰箭，造成的伤害转为<color=#FF9999FF>火元素伤害</color>，并提高普通攻击造成的伤害；「普通攻击·烟火打扬」的二段蓄力在持续期间内无法再产生焰硝矢。\\n\\n效果将在宵宫退场时解除。\\n\\n<i>「庭火」是宵宫自己开发的线香烟火，不需要事前准备与训练就能燃放，因此很受欢迎。天领奉行在多次祝融事件后下令禁止在城内燃放庭火，但小小的明亮火星仍然常常在夜里亮起。如果从高处看，或许会像闪烁的星光一样。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Yoimiya_01",
+        "path": "icons/skills/Skill_S_Yoimiya_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Yoimiya_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "137.9%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.37909,
+            10,
+            18,
+            1.37909,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104320,
+              "name": "「浮世」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104320"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "140.2%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.40179,
+            10,
+            18,
+            1.40179,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "142.4%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.42449,
+            10,
+            18,
+            1.42449,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "145.4%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.454,
+            10,
+            18,
+            1.454,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "147.7%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.4767,
+            10,
+            18,
+            1.4767,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "149.9%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.4994,
+            10,
+            18,
+            1.4994,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "152.9%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.52891,
+            10,
+            18,
+            1.52891,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "155.8%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.55842,
+            10,
+            18,
+            1.55842,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "158.8%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.58793,
+            10,
+            18,
+            1.58793,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "161.7%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.61744,
+            10,
+            18,
+            1.61744,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "164.7%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.64695,
+            10,
+            18,
+            1.64695,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "167.6%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.67646,
+            10,
+            18,
+            1.67646,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "170.6%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.70597,
+            10,
+            18,
+            1.70597,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "173.5%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.73548,
+            10,
+            18,
+            1.73548,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "炽焰箭伤害",
+              "value": "176.5%普通攻击伤害",
+              "template": "炽焰箭伤害|{param4:F1P}普通攻击伤害"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.76499,
+            10,
+            18,
+            1.76499,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10495,
+      "kind": "burst",
+      "name": "琉金云间草",
+      "description": "宵宫随着自创的烟火「琉金云间草」腾跃至空中，向前发射满载惊喜的焰火箭，造成火元素范围伤害，并对命中的其中一名敌人附上「琉金火光」。\n\n琉金火光\n队伍中所有角色（不包括宵宫自己）的普通攻击、重击、下落攻击、元素战技、元素爆发命中处于琉金火光影响下的敌人，会引发爆炸，造成火元素范围伤害。\n处于琉金火光影响下的敌人在持续期间内被击败时，琉金火光将转移至附近的另一名敌人，并继承持续时间。\n\n琉金火光每2秒至多引发一次爆炸。宵宫倒下时，由宵宫自己的技能产生的琉金火光效果会解除。\n\n烟火是人造的星光、向天而行的彗星。即使只能停留一瞬间，煌煌的光也能在大家的心中长留吧。",
+      "descriptionRaw": "宵宫随着自创的烟火「琉金云间草」腾跃至空中，向前发射满载惊喜的焰火箭，造成<color=#FF9999FF>火元素范围伤害</color>，并对命中的其中一名敌人附上「琉金火光」。\\n\\n<color=#FFD780FF>琉金火光</color>\\n队伍中所有角色（不包括宵宫自己）的普通攻击、重击、下落攻击、元素战技、元素爆发命中处于琉金火光影响下的敌人，会引发爆炸，造成<color=#FF9999FF>火元素范围伤害</color>。\\n处于琉金火光影响下的敌人在持续期间内被击败时，琉金火光将转移至附近的另一名敌人，并继承持续时间。\\n\\n琉金火光每2秒至多引发一次爆炸。宵宫倒下时，由宵宫自己的技能产生的琉金火光效果会解除。\\n\\n<i>烟火是人造的星光、向天而行的彗星。即使只能停留一瞬间，煌煌的光也能在大家的心中长留吧。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Yoimiya_01",
+        "path": "icons/skills/Skill_E_Yoimiya_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Yoimiya_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "127%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "122%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.272,
+            1.22,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104320,
+              "name": "「浮世」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104320"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "137%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "131%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.3674,
+            1.3115,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "146%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "140%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.4628,
+            1.403,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "159%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "152%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.59,
+            1.525,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "169%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "162%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.6854,
+            1.6165,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "178%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "171%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.7808,
+            1.708,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "191%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "183%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.908,
+            1.83,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "204%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "195%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.0352,
+            1.952,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "216%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "207%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.1624,
+            2.074,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113017,
+              "name": "龙王之冕",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113017"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "229%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "220%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.2896,
+            2.196,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "242%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "232%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.4168,
+            2.318,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "254%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "244%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.544,
+            2.44,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "270%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "259%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.703,
+            2.5925,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "286%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "274%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.862,
+            2.745,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "302%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "琉金火光爆炸伤害",
+              "value": "290%",
+              "template": "琉金火光爆炸伤害|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "10.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.021,
+            2.8975,
+            2,
+            10,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 4921,
+      "name": "袖火百景图",
+      "description": "在焰硝庭火舞的持续期间内，宵宫的普通攻击命中后，将为宵宫提供2%火元素伤害加成。该效果持续3秒，至多叠加10次。",
+      "descriptionRaw": "在<color=#FFD780FF>焰硝庭火舞</color>的持续期间内，宵宫的普通攻击命中后，将为宵宫提供2%<color=#FF9999FF>火元素伤害加成</color>。该效果持续3秒，至多叠加10次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yoimiya_05",
+        "path": "icons/talents/UI_Talent_S_Yoimiya_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yoimiya_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 4922,
+      "name": "炎昼风物诗",
+      "description": "施放琉金云间草后的15秒内，附近的队伍中所有其他角色（不包括宵宫自己）攻击力提高10%。此外，依据宵宫自己施放琉金云间草时突破天赋「袖火百景图」的叠加层数，将额外提升上述的攻击力效果，每层提升1%攻击力。",
+      "descriptionRaw": "施放<color=#FFD780FF>琉金云间草</color>后的15秒内，附近的队伍中所有其他角色（不包括宵宫自己）攻击力提高10%。此外，依据宵宫自己施放<color=#FFD780FF>琉金云间草</color>时突破天赋「袖火百景图」的叠加层数，将额外提升上述的攻击力效果，每层提升1%攻击力。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yoimiya_06",
+        "path": "icons/talents/UI_Talent_S_Yoimiya_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yoimiya_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 4923,
+      "name": "炎色配比法",
+      "description": "制作装潢、摆件、景观类摆设时，有100%概率返还部分材料。",
+      "descriptionRaw": "制作装潢、摆件、景观类摆设时，有100%概率返还部分材料。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yoimiya_07",
+        "path": "icons/talents/UI_Talent_S_Yoimiya_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yoimiya_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 491,
+      "name": "赤玉琉金",
+      "description": "琉金云间草的琉金火光持续时间延长4秒。\n此外，处于宵宫自己的琉金火光影响下的敌人在持续期间内被击败时，宵宫的攻击力提高20%，持续20秒。",
+      "descriptionRaw": "<color=#FFD780FF>琉金云间草</color>的琉金火光持续时间延长4秒。\\n此外，处于宵宫自己的琉金火光影响下的敌人在持续期间内被击败时，宵宫的攻击力提高20%，持续20秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yoimiya_01",
+        "path": "icons/constellations/UI_Talent_S_Yoimiya_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yoimiya_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 492,
+      "name": "万灯送火",
+      "description": "宵宫的火元素伤害造成暴击后的6秒内，宵宫获得25%火元素伤害加成。\n宵宫处于队伍后台时，同样能获得该效果。",
+      "descriptionRaw": "宵宫的<color=#FF9999FF>火元素伤害</color>造成暴击后的6秒内，宵宫获得25%<color=#FF9999FF>火元素伤害加成</color>。\\n宵宫处于队伍后台时，同样能获得该效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yoimiya_02",
+        "path": "icons/constellations/UI_Talent_S_Yoimiya_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yoimiya_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 493,
+      "name": "鼠火戏法",
+      "description": "焰硝庭火舞的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>焰硝庭火舞</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Yoimiya_01",
+        "path": "icons/constellations/UI_Talent_U_Yoimiya_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Yoimiya_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 494,
+      "name": "花火职人心得",
+      "description": "宵宫自己的琉金火光发生爆炸时，焰硝庭火舞的冷却时间减少1.2秒。",
+      "descriptionRaw": "宵宫自己的琉金火光发生爆炸时，<color=#FFD780FF>焰硝庭火舞</color>的冷却时间减少1.2秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yoimiya_03",
+        "path": "icons/constellations/UI_Talent_S_Yoimiya_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yoimiya_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 495,
+      "name": "真夏宵祭锦绘",
+      "description": "琉金云间草的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>琉金云间草</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Yoimiya_02",
+        "path": "icons/constellations/UI_Talent_U_Yoimiya_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Yoimiya_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 496,
+      "name": "长野原龙势流星群",
+      "description": "在焰硝庭火舞的持续期间内，宵宫主动进行普通攻击时，有50%几率发射一枚额外的炽焰箭，造成原本60%的伤害。该伤害视为普通攻击伤害。",
+      "descriptionRaw": "在<color=#FFD780FF>焰硝庭火舞</color>的持续期间内，宵宫主动进行普通攻击时，有50%几率发射一枚额外的炽焰箭，造成原本60%的伤害。该伤害视为普通攻击伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yoimiya_04",
+        "path": "icons/constellations/UI_Talent_S_Yoimiya_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yoimiya_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

@@ -1,0 +1,5144 @@
+{
+  "id": "flins",
+  "yattaId": "10000120",
+  "catalogId": "flins",
+  "inCatalog": true,
+  "name": "菲林斯",
+  "originalName": "菲林斯",
+  "route": "Flins",
+  "title": "诡灯陌影",
+  "detail": "挪德卡莱的「执灯人」，看守着北方小岛上的灯塔与墓地。一位言行举止极富修养的神秘绅士。",
+  "rarity": 5,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "NODKRAI",
+  "regionName": "挪德卡莱",
+  "native": "执灯人",
+  "constellationName": "夜行灯座",
+  "bodyType": "MALE",
+  "birthday": [
+    10,
+    31
+  ],
+  "release": 1759244400,
+  "cv": {
+    "EN": "尼克·奥尔森",
+    "CHS": "马正阳",
+    "JP": "中村悠一",
+    "KR": "慎镛友"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Flins",
+    "path": "icons/characters/UI_AvatarIcon_Flins.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Flins.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL_HURT",
+    "name": "暴击伤害"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 972.3864,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 27.3714,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 62.94116,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 833.7334,
+            "displayValue": 833.73,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 53.9676,
+            "displayValue": 53.97,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.466785,
+            "displayValue": 23.47,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112122,
+            "name": "毁损机轴",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112122"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1426.1229,
+            "displayValue": 1426.12,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 92.313,
+            "displayValue": 92.31,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.140556,
+            "displayValue": 40.14,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112122,
+            "name": "毁损机轴",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112122"
+          },
+          {
+            "id": 113077,
+            "name": "精密型月矩力冲鸭模具",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113077"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2215.9756,
+            "displayValue": 2215.98,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 143.4402,
+            "displayValue": 143.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 62.372246,
+            "displayValue": 62.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112123,
+            "name": "加固机轴",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112123"
+          },
+          {
+            "id": 113077,
+            "name": "精密型月矩力冲鸭模具",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113077"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2808.3652,
+            "displayValue": 2808.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 181.7856,
+            "displayValue": 181.79,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 79.04601,
+            "displayValue": 79.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112123,
+            "name": "加固机轴",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112123"
+          },
+          {
+            "id": 113077,
+            "name": "精密型月矩力冲鸭模具",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113077"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3400.7546,
+            "displayValue": 3400.75,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 220.131,
+            "displayValue": 220.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 95.71979,
+            "displayValue": 95.72,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112124,
+            "name": "精制机轴",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112124"
+          },
+          {
+            "id": 113077,
+            "name": "精密型月矩力冲鸭模具",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113077"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3993.1443,
+            "displayValue": 3993.14,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 258.4764,
+            "displayValue": 258.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 112.393555,
+            "displayValue": 112.39,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.384,
+            "displayValue": 38.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112124,
+            "name": "精制机轴",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112124"
+          },
+          {
+            "id": 113077,
+            "name": "精密型月矩力冲鸭模具",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113077"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 972.39,
+      "atk": 27.37,
+      "def": 62.94
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2522.37,
+      "atk": 71.0,
+      "def": 163.27
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3356.1,
+      "atk": 94.47,
+      "def": 217.24
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5021.8,
+      "atk": 141.36,
+      "def": 325.06
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5614.19,
+      "atk": 158.03,
+      "def": 363.4,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6459.19,
+      "atk": 181.81,
+      "def": 418.1,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7249.05,
+      "atk": 204.05,
+      "def": 469.22,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8102.8,
+      "atk": 228.08,
+      "def": 524.49,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8695.19,
+      "atk": 244.75,
+      "def": 562.83,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9556.73,
+      "atk": 269.0,
+      "def": 618.6,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10149.12,
+      "atk": 285.68,
+      "def": 656.94,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11020.37,
+      "atk": 310.2,
+      "def": 713.34,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11612.76,
+      "atk": 326.88,
+      "def": 751.68,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12490.83,
+      "atk": 351.59,
+      "def": 808.52,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12934.24,
+      "atk": 391.14,
+      "def": 837.22,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13378.62,
+      "atk": 430.7,
+      "def": 865.98,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11201,
+      "kind": "normal",
+      "name": "扈圣魔枪",
+      "description": "普通攻击\n进行至多五段的连续枪击。\n\n重击\n消耗一定体力，进行向前的投枪攻击。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续枪击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，进行向前的投枪攻击。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "44.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "45.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "32.0%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "76.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "103.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.44726,
+            0.451483,
+            0.559198,
+            0.320389,
+            0.767946,
+            1.03028,
+            25,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104362,
+              "name": "「浪迹」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104362"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "48.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "60.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "34.6%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "83.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "111.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.483665,
+            0.488231,
+            0.604714,
+            0.346467,
+            0.830453,
+            1.11414,
+            25,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "65.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "37.3%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "89.3%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "119.8%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.52007,
+            0.52498,
+            0.65023,
+            0.372545,
+            0.89296,
+            1.198,
+            25,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "57.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "57.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "71.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "41.0%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "98.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "131.8%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.572077,
+            0.577478,
+            0.715253,
+            0.4098,
+            0.982256,
+            1.3178,
+            25,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "61.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "76.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "43.6%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "104.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "140.2%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.608482,
+            0.614227,
+            0.760769,
+            0.435878,
+            1.044763,
+            1.40166,
+            25,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "81.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "46.6%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "111.6%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "149.8%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.650088,
+            0.656225,
+            0.812787,
+            0.465681,
+            1.1162,
+            1.4975,
+            25,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "88.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "50.7%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "121.4%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "162.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.707295,
+            0.713973,
+            0.884313,
+            0.506661,
+            1.214426,
+            1.62928,
+            25,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "95.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "54.8%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "131.3%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "176.1%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.764503,
+            0.771721,
+            0.955838,
+            0.547641,
+            1.312651,
+            1.76106,
+            25,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "102.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "58.9%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "141.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "189.3%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.821711,
+            0.829468,
+            1.027363,
+            0.588621,
+            1.410877,
+            1.89284,
+            25,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "88.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "110.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "63.3%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "151.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "203.7%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.884119,
+            0.892466,
+            1.105391,
+            0.633327,
+            1.518032,
+            2.0366,
+            25,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "94.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "95.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "118.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "67.8%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "162.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "218.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.946527,
+            0.955464,
+            1.183419,
+            0.678032,
+            1.625187,
+            2.18036,
+            25,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "100.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "126.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "72.3%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "173.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "232.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.008936,
+            1.018461,
+            1.261446,
+            0.722737,
+            1.732342,
+            2.32412,
+            25,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "107.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "108.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "133.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "76.7%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "183.9%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "246.8%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.071344,
+            1.081459,
+            1.339474,
+            0.767443,
+            1.839498,
+            2.46788,
+            25,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "113.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "114.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "141.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "81.2%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "194.7%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "261.2%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.133753,
+            1.144456,
+            1.417501,
+            0.812148,
+            1.946653,
+            2.61164,
+            25,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "119.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "120.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "149.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "85.7%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "205.4%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "275.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.196161,
+            1.207454,
+            1.495529,
+            0.856853,
+            2.053808,
+            2.7554,
+            25,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11202,
+      "kind": "skill",
+      "name": "古律·孤灯遗秘",
+      "description": "菲林斯唤出提灯中古老的力量，切换至幽焰显迹模式。该模式具有以下特性：\n·菲林斯的普通攻击与重击将转为造成无法被附魔覆盖的雷元素伤害，无法进行下落攻击；\n·提升菲林斯的抗打断能力；\n·元素战技古律·孤灯遗秘将会被替换为特殊的元素战技北国枪阵。\n\n北国枪阵\n菲林斯在前方唤出枪阵，造成雷元素范围伤害，并在接下来6秒内，使菲林斯的元素爆发旧仪·夜客致访替换为特殊的元素爆发雷霆交响。\n北国枪阵的基础冷却时间为6秒，该冷却时间不会受到其他效果影响。",
+      "descriptionRaw": "菲林斯唤出提灯中古老的力量，切换至<color=#FFD780FF>幽焰显迹</color>模式。该模式具有以下特性：\\n·菲林斯的普通攻击与重击将转为造成无法被附魔覆盖的<color=#FFACFFFF>雷元素伤害</color>，无法进行下落攻击；\\n·提升菲林斯的抗打断能力；\\n·元素战技<color=#FFD780FF>古律·孤灯遗秘</color>将会被替换为特殊的元素战技<color=#FFD780FF>北国枪阵</color>。\\n\\n<color=#FFD780FF>北国枪阵</color>\\n菲林斯在前方唤出枪阵，造成<color=#FFACFFFF>雷元素范围伤害</color>，并在接下来6秒内，使菲林斯的元素爆发<color=#FFD780FF>旧仪·夜客致访</color>替换为特殊的元素爆发{LINK#N11200001}<color=#FFD780FF>雷霆交响</color>{/LINK}。\\n<color=#FFD780FF>北国枪阵</color>的基础冷却时间为6秒，该冷却时间不会受到其他效果影响。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Flins_01",
+        "path": "icons/skills/Skill_S_Flins_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Flins_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "58.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "72.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "41.7%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "100.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "115.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "178.4%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.58248,
+            0.587976,
+            0.728256,
+            0.417252,
+            1.000112,
+            1.1496,
+            1.784,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104362,
+              "name": "「浪迹」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104362"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "62.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "78.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "44.9%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "107.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "123.6%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "191.8%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.626166,
+            0.632074,
+            0.782875,
+            0.448546,
+            1.07512,
+            1.23582,
+            1.9178,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "67.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "83.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "48.0%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "115.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "132.2%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "205.2%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.669852,
+            0.676172,
+            0.837494,
+            0.47984,
+            1.150129,
+            1.32204,
+            2.0516,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "91.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "52.2%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "125.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "143.7%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "223.0%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.7281,
+            0.73497,
+            0.91032,
+            0.521565,
+            1.25014,
+            1.437,
+            2.23,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "77.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "96.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "55.3%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "132.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "152.3%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "236.4%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.771786,
+            0.779068,
+            0.964939,
+            0.552859,
+            1.325148,
+            1.52322,
+            2.3638,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "81.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "102.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "58.4%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "140.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "160.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "249.8%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.815472,
+            0.823166,
+            1.019558,
+            0.584153,
+            1.400157,
+            1.60944,
+            2.4976,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "87.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "109.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "62.6%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "150.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "172.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "267.6%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.87372,
+            0.881964,
+            1.092384,
+            0.625878,
+            1.500168,
+            1.7244,
+            2.676,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "93.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "116.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "66.8%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "160.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "183.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "285.4%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.931968,
+            0.940762,
+            1.16521,
+            0.667603,
+            1.600179,
+            1.83936,
+            2.8544,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "100.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "123.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "70.9%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "170.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "195.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "303.3%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            0.990216,
+            0.999559,
+            1.238035,
+            0.709328,
+            1.70019,
+            1.95432,
+            3.0328,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "104.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "105.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "131.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "75.1%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "180.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "206.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "321.1%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.048464,
+            1.058357,
+            1.310861,
+            0.751054,
+            1.800202,
+            2.06928,
+            3.2112,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "110.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "111.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "138.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "79.3%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "190.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "218.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "339.0%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.106712,
+            1.117154,
+            1.383686,
+            0.792779,
+            1.900213,
+            2.18424,
+            3.3896,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "116.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "117.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "145.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "83.5%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "200.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "229.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "356.8%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.16496,
+            1.175952,
+            1.456512,
+            0.834504,
+            2.000224,
+            2.2992,
+            3.568,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "123.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "124.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "154.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "88.7%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "212.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "244.3%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "379.1%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.23777,
+            1.249449,
+            1.547544,
+            0.88666,
+            2.125238,
+            2.4429,
+            3.791,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "131.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "132.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "163.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "93.9%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "225.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "258.7%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "401.4%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.31058,
+            1.322946,
+            1.638576,
+            0.938817,
+            2.250252,
+            2.5866,
+            4.014,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "138.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "139.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "173.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "99.1%*2",
+              "template": "四段伤害|{param4:F1P}*2"
+            },
+            {
+              "label": "五段伤害",
+              "value": "237.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "273.0%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "北国枪阵伤害",
+              "value": "423.7%",
+              "template": "北国枪阵伤害 |{param7:F1P}"
+            },
+            {
+              "label": "北国枪阵冷却时间",
+              "value": "6.0秒",
+              "template": "北国枪阵冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "幽焰显迹持续时间",
+              "value": "10.0秒",
+              "template": "幽焰显迹持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "16.0秒",
+              "template": "技能冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.38339,
+            1.396443,
+            1.729608,
+            0.990973,
+            2.375266,
+            2.7303,
+            4.237,
+            6,
+            10,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11205,
+      "kind": "burst",
+      "name": "旧仪·夜客致访",
+      "description": "菲林斯解放提灯中真正的力量，造成雷元素范围伤害，并在短暂间隔后，分别造成2次中间段、以及一次最终段的视为月感电反应伤害的雷元素范围伤害。\n月兆·满辉：技能获得强化：若附近存在雷暴云，还会额外造成2次中间段的视为月感电反应伤害的雷元素范围伤害。\n\n施放特殊元素战技北国枪阵后6秒内，菲林斯的元素爆发旧仪·夜客致访将会被替换为特殊的元素爆发雷霆交响。\n\n雷霆交响\n消耗更少的元素能量便可以施放的特殊元素爆发。菲林斯造成一次视为月感电反应伤害的雷元素范围伤害。\n月兆·满辉：技能获得强化：若附近存在雷暴云，还会额外造成一次视为月感电反应伤害的雷元素范围伤害。",
+      "descriptionRaw": "菲林斯解放提灯中真正的力量，造成<color=#FFACFFFF>雷元素范围伤害</color>，并在短暂间隔后，分别造成2次中间段、以及一次最终段的视为月感电反应伤害的<color=#FFACFFFF>雷元素范围伤害</color>。\\n<color=#FFD780FF>月兆·满辉</color>：技能获得强化：若附近存在雷暴云，还会额外造成2次中间段的视为月感电反应伤害的<color=#FFACFFFF>雷元素范围伤害</color>。\\n\\n施放特殊元素战技<color=#FFD780FF>北国枪阵</color>后6秒内，菲林斯的元素爆发<color=#FFD780FF>旧仪·夜客致访</color>将会被替换为特殊的元素爆发<color=#FFD780FF>雷霆交响</color>。\\n\\n<color=#FFD780FF>雷霆交响</color>\\n消耗更少的元素能量便可以施放的特殊元素爆发。菲林斯造成一次视为月感电反应伤害的<color=#FFACFFFF>雷元素范围伤害</color>。\\n<color=#FFD780FF>月兆·满辉</color>：技能获得强化：若附近存在雷暴云，还会额外造成一次视为月感电反应伤害的<color=#FFACFFFF>雷元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Flins_01",
+        "path": "icons/skills/Skill_E_Flins_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Flins_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "259.8%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "16.2%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "116.9%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "71.5%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "103.9%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2.5984,
+            0.1624,
+            1.16928,
+            80,
+            20,
+            0.71456,
+            1.03936,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104362,
+              "name": "「浪迹」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104362"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "279.3%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "17.5%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "125.7%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "76.8%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "111.7%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2.79328,
+            0.17458,
+            1.256976,
+            80,
+            20,
+            0.768152,
+            1.117312,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "298.8%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "18.7%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "134.5%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "82.2%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "119.5%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2.98816,
+            0.18676,
+            1.344672,
+            80,
+            20,
+            0.821744,
+            1.195264,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "324.8%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "20.3%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "146.2%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "89.3%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "129.9%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            3.248,
+            0.203,
+            1.4616,
+            80,
+            20,
+            0.8932,
+            1.2992,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "344.3%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "21.5%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "154.9%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "94.7%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "137.7%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            3.44288,
+            0.21518,
+            1.549296,
+            80,
+            20,
+            0.946792,
+            1.377152,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "363.8%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "22.7%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "163.7%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "100.0%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "145.5%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            3.63776,
+            0.22736,
+            1.636992,
+            80,
+            20,
+            1.000384,
+            1.455104,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "389.8%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "24.4%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "175.4%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "107.2%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "155.9%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            3.8976,
+            0.2436,
+            1.75392,
+            80,
+            20,
+            1.07184,
+            1.55904,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "415.7%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "26.0%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "187.1%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "114.3%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "166.3%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            4.15744,
+            0.25984,
+            1.870848,
+            80,
+            20,
+            1.143296,
+            1.662976,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "441.7%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "27.6%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "198.8%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "121.5%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "176.7%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            4.41728,
+            0.27608,
+            1.987776,
+            80,
+            20,
+            1.214752,
+            1.766912,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "467.7%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "29.2%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "210.5%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "128.6%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "187.1%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            4.67712,
+            0.29232,
+            2.104704,
+            80,
+            20,
+            1.286208,
+            1.870848,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "493.7%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "30.9%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "222.2%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "135.8%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "197.5%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            4.93696,
+            0.30856,
+            2.221632,
+            80,
+            20,
+            1.357664,
+            1.974784,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "519.7%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "32.5%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "233.9%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "142.9%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "207.9%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            5.1968,
+            0.3248,
+            2.33856,
+            80,
+            20,
+            1.42912,
+            2.07872,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "552.2%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "34.5%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "248.5%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "151.8%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "220.9%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            5.5216,
+            0.3451,
+            2.48472,
+            80,
+            20,
+            1.51844,
+            2.20864,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "584.6%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "36.5%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "263.1%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "160.8%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "233.9%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            5.8464,
+            0.3654,
+            2.63088,
+            80,
+            20,
+            1.60776,
+            2.33856,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能初始伤害",
+              "value": "617.1%",
+              "template": "技能初始伤害|{param1:F1P}"
+            },
+            {
+              "label": "中间段月感电伤害",
+              "value": "38.6%",
+              "template": "中间段月感电伤害|{param2:F1P}"
+            },
+            {
+              "label": "最终段月感电伤害",
+              "value": "277.7%",
+              "template": "最终段月感电伤害|{param3:F1P}"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "雷霆交响伤害",
+              "value": "169.7%",
+              "template": "雷霆交响伤害|{param6:F1P}"
+            },
+            {
+              "label": "雷霆交响额外伤害",
+              "value": "246.8%",
+              "template": "雷霆交响额外伤害|{param7:F1P}"
+            },
+            {
+              "label": "雷霆交响元素能量",
+              "value": "30",
+              "template": "雷霆交响元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            6.1712,
+            0.3857,
+            2.77704,
+            80,
+            20,
+            1.69708,
+            2.46848,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 12021,
+      "name": "寒冬的交响",
+      "description": "依据队伍的月兆，菲林斯将获得对应的强化效果。\n\n月兆·满辉：菲林斯触发的月感电反应造成的伤害提升20%。",
+      "descriptionRaw": "依据队伍的<color=#FFD780FF>月兆</color>，菲林斯将获得对应的强化效果。\\n\\n<color=#FFD780FF>月兆·满辉</color>：菲林斯触发的月感电反应造成的伤害提升20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Flins_05",
+        "path": "icons/talents/UI_Talent_S_Flins_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Flins_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 12022,
+      "name": "幽焰的呢喃",
+      "description": "菲林斯的元素精通提升，提升值相当于菲林斯的攻击力的8%。通过这种方式，至多使菲林斯的元素精通提升160点。",
+      "descriptionRaw": "菲林斯的元素精通提升，提升值相当于菲林斯的攻击力的8%。通过这种方式，至多使菲林斯的元素精通提升160点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Flins_06",
+        "path": "icons/talents/UI_Talent_S_Flins_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Flins_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 12023,
+      "name": "月兆祝赐·旧世潜藏",
+      "description": "队伍中的角色触发感电反应时，将转为触发月感电反应，且基于菲林斯的攻击力，提升月感电反应的基础伤害：每100点攻击力都将提升0.7%基础伤害，至多通过这种方式提升14%伤害。\n\n此外，菲林斯在队伍中时，队伍的月兆将会上升一级。",
+      "descriptionRaw": "队伍中的角色触发感电反应时，将转为触发月感电反应，且基于菲林斯的攻击力，提升月感电反应的基础伤害：每100点攻击力都将提升0.7%基础伤害，至多通过这种方式提升14%伤害。\\n\\n此外，菲林斯在队伍中时，队伍的<color=#FFD780FF>月兆</color>将会上升一级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Flins_07",
+        "path": "icons/talents/UI_Talent_S_Flins_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Flins_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 12025,
+      "name": "掌灯暗行",
+      "description": "在小地图上显示周围的挪德卡莱区域特产的位置。\n此外，菲林斯似乎能听懂狂猎的低语…",
+      "descriptionRaw": "在小地图上显示周围的<color=#FFD780FF>挪德卡莱区域特产</color>的位置。\\n此外，菲林斯似乎能听懂狂猎的低语…",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Flins_08",
+        "path": "icons/talents/UI_Talent_S_Flins_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Flins_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1201,
+      "name": "拨开雪翳之幕",
+      "description": "特殊元素战技北国枪阵的基础冷却时间缩短为4秒。\n此外，队伍中的角色触发月感电反应时，还会为菲林斯恢复8点元素能量，该效果每5.5秒至多触发一次。",
+      "descriptionRaw": "特殊元素战技<color=#FFD780FF>北国枪阵</color>的基础冷却时间缩短为4秒。\\n此外，队伍中的角色触发月感电反应时，还会为菲林斯恢复8点元素能量，该效果每5.5秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Flins_01",
+        "path": "icons/constellations/UI_Talent_S_Flins_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Flins_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1202,
+      "name": "渡越魍魉之墙",
+      "description": "施放特殊元素战技北国枪阵后的6秒内，菲林斯的下一次普通攻击命中敌人时，还会额外造成相当于菲林斯攻击力50%的雷元素范围伤害，该伤害视为月感电反应造成的伤害。\n月兆·满辉：菲林斯在场上时，菲林斯的元素类型为雷元素的攻击命中敌人后，该敌人的雷元素抗性降低25%，持续7秒。",
+      "descriptionRaw": "施放特殊元素战技<color=#FFD780FF>北国枪阵</color>后的6秒内，菲林斯的下一次普通攻击命中敌人时，还会额外造成相当于菲林斯攻击力50%的<color=#FFACFFFF>雷元素范围伤害</color>，该伤害视为月感电反应造成的伤害。\\n<color=#FFD780FF>月兆·满辉</color>：菲林斯在场上时，菲林斯的元素类型为<color=#FFACFFFF>雷元素</color>的攻击命中敌人后，该敌人的<color=#FFACFFFF>雷元素抗性</color>降低25%，持续7秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Flins_02",
+        "path": "icons/constellations/UI_Talent_S_Flins_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Flins_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1203,
+      "name": "夜访陌客之沼",
+      "description": "元素爆发旧仪·夜客致访的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发{LINK#S11205}<color=#FFD780FF>旧仪·夜客致访</color>{/LINK}的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Flins_02",
+        "path": "icons/constellations/UI_Talent_U_Flins_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Flins_02.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1204,
+      "name": "荒山嘶啭之夜",
+      "description": "菲林斯的攻击力提升20%。\n此外，突破天赋「幽焰的呢喃」获得强化：菲林斯的元素精通提升，提升值相当于菲林斯的攻击力的10%。通过这种方式，至多使菲林斯的元素精通提升220点。",
+      "descriptionRaw": "菲林斯的攻击力提升20%。\\n此外，突破天赋{LINK#P1202201}<color=#FFD780FF>「幽焰的呢喃」</color>{/LINK}获得强化：菲林斯的元素精通提升，提升值相当于菲林斯的攻击力的10%。通过这种方式，至多使菲林斯的元素精通提升220点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Flins_03",
+        "path": "icons/constellations/UI_Talent_S_Flins_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Flins_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1205,
+      "name": "逐远避世之影",
+      "description": "元素战技古律·孤灯遗秘的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技{LINK#S11202}<color=#FFD780FF>古律·孤灯遗秘</color>{/LINK}的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Flins_01",
+        "path": "icons/constellations/UI_Talent_U_Flins_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Flins_01.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1206,
+      "name": "歌与亡者之舞",
+      "description": "菲林斯对敌人造成的月感电反应伤害擢升35%。\n月兆·满辉：队伍中附近的所有角色造成的月感电反应伤害擢升10%。",
+      "descriptionRaw": "菲林斯对敌人造成的月感电反应伤害{LINK#N11190007}<color=#FFD780FF>擢升</color>{/LINK}35%。\\n<color=#FFD780FF>月兆·满辉</color>：队伍中附近的所有角色造成的月感电反应伤害<color=#FFD780FF>擢升</color>10%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Flins_04",
+        "path": "icons/constellations/UI_Talent_S_Flins_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Flins_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11200001": {
+      "id": 11200001,
+      "name": "雷霆交响",
+      "description": "消耗更少的元素能量便可以施放的特殊元素爆发。菲林斯造成一次视为月感电反应伤害的雷元素范围伤害。\n月兆·满辉：若附近存在雷暴云，还会额外造成一次视为月感电反应伤害的雷元素范围伤害。",
+      "descriptionRaw": "消耗更少的元素能量便可以施放的特殊元素爆发。菲林斯造成一次视为月感电反应伤害的<color=#FFACFFFF>雷元素范围伤害</color>。\\n<color=#FFD780FF>月兆·满辉</color>：若附近存在雷暴云，还会额外造成一次视为月感电反应伤害的<color=#FFACFFFF>雷元素范围伤害</color>。"
+    },
+    "N11190007": {
+      "id": 11190007,
+      "name": "擢升",
+      "description": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。",
+      "descriptionRaw": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。"
+    }
+  }
+}

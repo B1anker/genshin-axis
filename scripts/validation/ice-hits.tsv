@@ -1,0 +1,493 @@
+60	0.75	d	1749	Normal 0	c	mark
+60	1.35	d	1878	Skill	c	mark
+120	2.52	a	14624	Skill	n	mark
+120	2.61	d	670	Skill (Coordinated)	n	tier
+120	3.39	a	629	Normal 0	n	mark
+120	3.81	a	634	Normal 1	n	mark
+215	5.46	a	2964	Burst	n	tier
+215	5.76	o	2326	Adagio: Phantom Night Dancers	n	tier
+215	5.94	d	2269	Skill (Coordinated)	c	tier
+215	6.18	a	2131	Tugarin	n	tier
+215	6.27	o	9813	Coda at Dawn's Tolling	c	tier
+215	6.42	o	9813	Coda at Dawn's Tolling	c	tier
+215	6.63	o	9813	Coda at Dawn's Tolling	c	tier
+215	7.14	o	325452	Coda at Dawn's Tolling (Stellar-Conduct)	c	tier
+262	7.44	a	3181	Burst	n	tier
+262	8.01	o	4132	"Plume" Dance Move	c	tier
+262	8.01	o	24732	"Plume" Dance Move (Stellar-Conduct)	c	tier
+262	8.07	a	2131	Tugarin	n	tier
+262	8.31	d	38246	Skill Entry	c	mark
+291	9.21	d	4966	Storm Anchor Normal 1	c	mark
+291	9.42	a	3181	Burst	n	tier
+346	9.87	d	2265	Storm Anchor Normal 2	n	mark
+346	9.87	o	2091	"Wing" Dance Move	n	tier
+346	9.87	o	12477	"Wing" Dance Move (Stellar-Conduct)	n	tier
+346	10.05	a	2131	Tugarin	n	tier
+346	11.37	a	3181	Burst	n	tier
+398	11.64	d	20963	Burst (Stellar-Conduct)	n	tier
+398	11.64	d	3232	Burst	n	tier
+398	11.79	d	510	Burst	n	tier
+398	11.94	d	510	Burst	n	tier
+398	11.97	o	1749	"Plume" Dance Move	n	tier
+398	11.97	o	8796	"Plume" Dance Move (Stellar-Conduct)	n	tier
+398	12.06	a	2131	Tugarin	n	tier
+398	12.21	d	1053	Burst	c	tier
+398	13.11	d	21196	Burst (Stellar-Conduct)	n	tier
+398	13.11	d	3348	Burst	n	tier
+433	13.20	i	18650	Skill (Hold)	c	tier
+433	13.29	d	1145	Skill (Coordinated)	n	tier
+433	13.38	a	3181	Burst	n	tier
+433	13.65	i	67587	Normal 0 (Stellar-Conduct)	c	tier
+433	13.89	o	6073	"Wing" Dance Move	c	tier
+433	13.89	o	32436	"Wing" Dance Move (Stellar-Conduct)	c	tier
+433	13.98	i	4173	Normal 1	c	tier
+433	14.04	a	2131	Tugarin	n	tier
+433	14.28	i	76891	Normal 1 (Stellar-Conduct)	c	tier
+525	15.36	a	6033	Burst	c	tier
+525	15.96	o	5079	"Plume" Dance Move	c	tier
+525	15.96	o	27127	"Plume" Dance Move (Stellar-Conduct)	c	tier
+525	15.99	a	2131	Tugarin	n	tier
+525	16.50	i	602233	The Evernight Yields to Dawn (Stellar-Conduct)	c	tier
+525	16.62	i	74842	Normal 0 (Stellar-Conduct)	c	tier
+525	16.77	d	2568	Skill (Coordinated)	c	tier
+525	16.98	i	4481	Normal 1	c	tier
+525	17.25	i	82565	Normal 1 (Stellar-Conduct)	c	tier
+525	17.37	a	6033	Burst	c	tier
+545	17.70	i	100225	Normal 2 (Stellar-Conduct)	c	tier
+545	17.82	o	2107	"Wing" Dance Move	n	tier
+545	17.82	o	10818	"Wing" Dance Move (Stellar-Conduct)	n	tier
+545	18.03	a	2131	Tugarin	n	tier
+570	18.24	i	3954	Normal 3	c	tier
+570	18.42	d	2663	Skill (Coordinated)	c	tier
+570	18.45	i	1243	Normal 3	n	tier
+570	18.75	i	108524	Normal 3 (Stellar-Conduct)	c	tier
+599	19.38	a	6033	Burst	c	tier
+599	19.44	i	4763	Normal 4	c	tier
+599	19.59	i	4763	Normal 4	c	tier
+599	19.74	i	3816	Doom 1	c	tier
+599	19.83	i	3816	Doom 1	c	tier
+599	19.92	i	3816	Doom 1	c	tier
+625	19.92	o	4538	"Plume" Dance Move	c	tier
+625	19.92	o	23303	"Plume" Dance Move (Stellar-Conduct)	c	tier
+625	20.01	i	3816	Doom 1	c	tier
+625	20.04	a	2131	Tugarin	n	tier
+625	20.13	i	3816	Doom 1	c	tier
+625	20.22	i	122257	Doom 1 (Stellar-Conduct)	c	tier
+673	20.43	d	2663	Skill (Coordinated)	c	tier
+673	20.88	i	203763	Doom 2 (Stellar-Conduct)	c	tier
+673	21.36	a	6033	Burst	c	tier
+673	21.78	o	2014	"Wing" Dance Move	n	tier
+673	21.78	o	10963	"Wing" Dance Move (Stellar-Conduct)	n	tier
+673	22.05	a	2131	Tugarin	n	tier
+679	22.56	i	309040	Doom 3 (Stellar-Conduct)	c	tier
+686	22.74	d	2721	Skill (Coordinated)	c	tier
+720	23.34	a	3181	Burst	n	tier
+720	23.64	a	21289	Skill	n	mark
+720	23.88	o	4339	"Plume" Dance Move	c	tier
+720	23.88	o	23616	"Plume" Dance Move (Stellar-Conduct)	c	tier
+755	24.03	a	2131	Tugarin	n	tier
+755	24.42	a	1683	Normal 0	c	mark
+755	24.87	a	894	Normal 1	n	mark
+780	25.71	o	5289	"Wing" Dance Move	c	tier
+780	25.71	o	26032	"Wing" Dance Move (Stellar-Conduct)	c	tier
+803	26.31	a	4800	Burst	n	tier
+803	26.64	o	12663	Adagio: Phantom Night Dancers	c	tier
+828	26.76	d	1136	Skill (Coordinated)	n	tier
+828	26.97	a	3216	Tugarin	n	tier
+828	27.12	o	11764	Coda at Dawn's Tolling	c	tier
+828	27.24	o	11764	Coda at Dawn's Tolling	c	tier
+828	27.42	o	11764	Coda at Dawn's Tolling	c	tier
+854	27.99	o	551850	Coda at Dawn's Tolling (Stellar-Conduct)	c	tier
+854	28.29	a	4800	Burst	n	tier
+887	28.89	o	4932	"Plume" Dance Move	c	tier
+887	28.89	o	31056	"Plume" Dance Move (Stellar-Conduct)	c	tier
+887	29.01	a	3216	Tugarin	n	tier
+887	29.31	d	19913	Skill Entry	n	mark
+985	30.30	a	4800	Burst	n	tier
+985	30.30	d	5507	Storm Anchor Normal 1	c	mark
+985	30.72	o	2107	"Wing" Dance Move	n	tier
+985	30.72	o	12834	"Wing" Dance Move (Stellar-Conduct)	n	tier
+985	30.90	a	6098	Tugarin	c	tier
+985	32.25	a	4800	Burst	n	tier
+985	32.37	d	21562	Burst (Stellar-Conduct)	n	tier
+985	32.37	d	3256	Burst	n	tier
+985	32.49	d	514	Burst	n	tier
+985	32.61	d	1248	Burst	c	tier
+1008	32.82	o	1762	"Plume" Dance Move	n	tier
+1008	32.82	o	9047	"Plume" Dance Move (Stellar-Conduct)	n	tier
+1008	32.85	d	1116	Burst	c	tier
+1008	33.03	a	3216	Tugarin	n	tier
+1025	33.66	d	52936	Burst (Stellar-Conduct)	c	tier
+1025	33.66	d	8190	Burst	c	tier
+1025	33.75	i	18789	Skill (Hold)	c	tier
+1025	33.90	d	1153	Skill (Coordinated)	n	tier
+1039	34.05	i	69518	Normal 0 (Stellar-Conduct)	c	tier
+1039	34.29	a	9102	Burst	c	tier
+1059	34.44	i	4112	Normal 1	c	tier
+1059	34.80	i	72844	Normal 1 (Stellar-Conduct)	c	tier
+1059	34.80	o	5985	"Wing" Dance Move	c	tier
+1059	34.80	o	30728	"Wing" Dance Move (Stellar-Conduct)	c	tier
+1059	35.01	a	6098	Tugarin	c	tier
+1059	35.19	i	88425	Normal 2 (Stellar-Conduct)	c	tier
+1130	36.30	a	9102	Burst	c	tier
+1130	36.81	o	5005	"Plume" Dance Move	c	tier
+1130	36.81	o	25699	"Plume" Dance Move (Stellar-Conduct)	c	tier
+1130	36.99	a	6098	Tugarin	c	tier
+1178	37.44	i	541912	The Evernight Yields to Dawn (Stellar-Conduct)	c	tier
+1178	37.65	d	1104	Skill (Coordinated)	n	tier
+1178	37.71	i	72873	Normal 0 (Stellar-Conduct)	c	tier
+1178	38.04	i	4448	Normal 1	c	tier
+1178	38.28	a	4800	Burst	n	tier
+1178	38.28	i	80392	Normal 1 (Stellar-Conduct)	c	tier
+1178	38.67	o	5467	"Wing" Dance Move	c	tier
+1178	38.67	o	28637	"Wing" Dance Move (Stellar-Conduct)	c	tier
+1178	38.85	i	97587	Normal 2 (Stellar-Conduct)	c	tier
+1178	38.97	a	3216	Tugarin	n	tier
+1199	39.39	i	3983	Normal 3	c	tier
+1199	39.54	d	2682	Skill (Coordinated)	c	tier
+1199	39.63	i	3983	Normal 3	c	tier
+1199	39.75	i	111538	Normal 3 (Stellar-Conduct)	c	tier
+1232	40.29	a	4800	Burst	n	tier
+1232	40.62	i	4798	Normal 4	c	tier
+1232	40.77	i	4798	Normal 4	c	tier
+1232	40.80	o	4572	"Plume" Dance Move	c	tier
+1232	40.80	o	23950	"Plume" Dance Move (Stellar-Conduct)	c	tier
+1232	40.95	i	136092	Normal 4 (Stellar-Conduct)	c	tier
+1254	40.95	i	3844	Doom 1	c	tier
+1254	41.01	a	3216	Tugarin	n	tier
+1254	41.13	i	1209	Doom 1	n	tier
+1254	41.22	i	3844	Doom 1	c	tier
+1254	41.34	i	3844	Doom 1	c	tier
+1254	41.37	d	1162	Skill (Coordinated)	n	tier
+1254	41.43	i	3844	Doom 1	c	tier
+1254	41.52	i	39515	Doom 1 (Stellar-Conduct)	n	tier
+1319	42.15	i	226403	Doom 2 (Stellar-Conduct)	c	tier
+1319	42.27	a	4800	Burst	n	tier
+1319	42.69	o	2029	"Wing" Dance Move	n	tier
+1319	42.69	o	11244	"Wing" Dance Move (Stellar-Conduct)	n	tier
+1319	43.08	a	6098	Tugarin	c	tier
+1319	43.86	i	316965	Doom 3 (Stellar-Conduct)	c	tier
+1335	44.04	d	1187	Skill (Coordinated)	n	tier
+1335	44.31	a	9102	Burst	c	tier
+1375	44.79	o	4370	"Plume" Dance Move	c	tier
+1375	44.79	o	24222	"Plume" Dance Move (Stellar-Conduct)	c	tier
+1375	44.91	a	6098	Tugarin	c	mark
+1375	45.24	a	21391	Skill	n	mark
+1420	46.62	o	6017	"Wing" Dance Move	c	tier
+1420	46.62	o	42952	"Wing" Dance Move (Stellar-Conduct)	c	tier
+1420	46.77	d	1202	Skill (Coordinated)	n	tier
+1420	46.83	a	8943	Burst	c	tier
+1450	47.49	a	3159	Tugarin	n	tier
+1450	47.97	o	11852	Coda at Dawn's Tolling	c	tier
+1450	48.15	o	11852	Coda at Dawn's Tolling	c	tier
+1450	48.27	o	11852	Coda at Dawn's Tolling	c	tier
+1480	48.36	d	2774	Skill (Coordinated)	c	tier
+1480	48.81	a	4716	Burst	n	tier
+1480	48.84	o	568081	Coda at Dawn's Tolling (Stellar-Conduct)	c	tier
+1505	49.41	a	3159	Tugarin	n	tier
+1505	49.62	o	5391	"Plume" Dance Move	c	tier
+1505	49.62	o	34689	"Plume" Dance Move (Stellar-Conduct)	c	tier
+1580	50.16	d	21906	Skill Entry	n	mark
+1580	50.79	a	4716	Burst	n	tier
+1580	51.42	a	3159	Tugarin	n	tier
+1580	51.48	o	6472	"Wing" Dance Move	c	tier
+1580	51.48	o	38611	"Wing" Dance Move (Stellar-Conduct)	c	tier
+1580	52.17	d	19922	Burst (Stellar-Conduct)	n	mark
+1580	52.17	d	3247	Burst	n	mark
+1580	52.29	d	512	Burst	n	tier
+1580	52.41	d	512	Burst	n	tier
+1595	52.65	d	2488	Storm Anchor Normal 1	n	mark
+1595	52.65	d	512	Burst	n	tier
+1595	52.80	a	4716	Burst	n	tier
+1630	53.25	d	51721	Burst (Stellar-Conduct)	c	tier
+1630	53.25	d	8170	Burst	c	tier
+1630	53.61	a	3159	Tugarin	n	tier
+1630	53.61	o	5236	"Plume" Dance Move	c	tier
+1630	53.61	o	27428	"Plume" Dance Move (Stellar-Conduct)	c	tier
+1630	53.67	i	19006	Skill (Hold)	c	tier
+1630	53.82	d	2836	Skill (Coordinated)	c	tier
+1630	53.91	i	68321	Normal 0 (Stellar-Conduct)	c	tier
+1718	54.36	i	1475	Normal 1	n	tier
+1718	54.60	i	75166	Normal 1 (Stellar-Conduct)	c	tier
+1718	54.81	a	4716	Burst	n	tier
+1718	55.02	i	32357	Normal 2 (Stellar-Conduct)	n	tier
+1718	55.50	o	6568	"Wing" Dance Move	c	tier
+1718	55.50	o	34406	"Wing" Dance Move (Stellar-Conduct)	c	tier
+1718	55.50	a	5992	Tugarin	c	tier
+1718	56.79	a	8943	Burst	c	tier
+1739	57.27	i	588838	The Evernight Yields to Dawn (Stellar-Conduct)	c	tier
+1739	57.39	i	77043	Normal 0 (Stellar-Conduct)	c	tier
+1739	57.60	d	2676	Skill (Coordinated)	c	tier
+1739	57.60	a	5992	Tugarin	c	tier
+1739	57.60	o	1928	"Plume" Dance Move	n	tier
+1739	57.60	o	9900	"Plume" Dance Move (Stellar-Conduct)	n	tier
+1744	57.78	i	4656	Normal 1	c	tier
+1780	58.08	i	78546	Normal 1 (Stellar-Conduct)	c	tier
+1780	58.53	i	95347	Normal 2 (Stellar-Conduct)	c	tier
+1780	58.80	a	4716	Burst	n	tier
+1780	59.10	i	3971	Normal 3	c	tier
+1780	59.28	d	2676	Skill (Coordinated)	c	tier
+1805	59.37	i	3971	Normal 3	c	tier
+1805	59.49	o	5938	"Wing" Dance Move	c	tier
+1805	59.49	o	30488	"Wing" Dance Move (Stellar-Conduct)	c	tier
+1805	59.54	i	108978	Normal 3 (Stellar-Conduct)	c	tier
+1805	59.58	a	3159	Tugarin	n	tier
+1834	60.27	i	4783	Normal 4	c	tier
+1834	60.48	i	4783	Normal 4	c	tier
+1834	60.60	i	132967	Normal 4 (Stellar-Conduct)	c	tier
+1834	60.66	i	3832	Doom 1	c	tier
+1834	60.78	i	3832	Doom 1	c	tier
+1834	60.81	a	8943	Burst	c	tier
+1855	60.87	i	3832	Doom 1	c	tier
+1855	61.08	i	3832	Doom 1	c	tier
+1855	61.17	i	3832	Doom 1	c	tier
+1855	61.17	d	1159	Skill (Coordinated)	n	tier
+1855	61.20	i	122769	Doom 1 (Stellar-Conduct)	c	tier
+1855	61.62	o	5112	"Plume" Dance Move	c	tier
+1855	61.62	o	28331	"Plume" Dance Move (Stellar-Conduct)	c	tier
+1855	61.65	a	3159	Tugarin	n	tier
+1932	61.89	i	227350	Doom 2 (Stellar-Conduct)	c	tier
+1932	62.85	a	4716	Burst	n	tier
+1932	63.45	o	5752	"Wing" Dance Move	c	tier
+1932	63.45	o	31878	"Wing" Dance Move (Stellar-Conduct)	c	tier
+1932	63.57	a	3159	Tugarin	n	tier
+1932	63.69	i	318290	Doom 3 (Stellar-Conduct)	c	tier
+1932	63.87	d	2754	Skill (Coordinated)	c	tier
+1975	64.62	a	40750	Skill	c	mark
+1975	64.86	a	4716	Burst	n	tier
+1975	65.55	o	4477	"Plume" Dance Move	c	tier
+1975	65.55	o	22516	"Plume" Dance Move (Stellar-Conduct)	c	tier
+2025	66.15	a	4842	Burst	n	tier
+2025	66.48	o	13418	Adagio: Phantom Night Dancers	c	tier
+2025	66.63	d	2787	Skill (Coordinated)	c	tier
+2025	66.87	a	3244	Tugarin	n	tier
+2025	67.02	o	4619	Coda at Dawn's Tolling	n	tier
+2025	67.17	o	11898	Coda at Dawn's Tolling	c	tier
+2025	67.29	o	11898	Coda at Dawn's Tolling	c	tier
+2050	67.89	o	211562	Coda at Dawn's Tolling (Stellar-Conduct)	n	tier
+2075	68.13	a	9182	Burst	c	tier
+2075	68.76	o	4990	"Plume" Dance Move	c	tier
+2075	68.76	o	32109	"Plume" Dance Move (Stellar-Conduct)	c	tier
+2075	68.85	a	6152	Tugarin	c	tier
+2075	69.03	d	20586	Skill Entry	n	mark
+2150	70.14	a	4842	Burst	n	tier
+2150	70.62	o	5706	"Wing" Dance Move	c	tier
+2150	70.62	o	34754	"Wing" Dance Move (Stellar-Conduct)	c	tier
+2150	70.71	a	6152	Tugarin	c	tier
+2150	71.07	d	20491	Burst (Stellar-Conduct)	n	mark
+2150	71.07	d	3271	Burst	n	mark
+2150	71.22	d	1254	Burst	c	mark
+2150	71.34	d	1254	Burst	c	tier
+2150	71.58	d	516	Burst	n	tier
+2175	72.12	a	4842	Burst	n	tier
+2200	72.48	d	21910	Burst (Stellar-Conduct)	n	tier
+2200	72.48	d	3390	Burst	n	tier
+2200	72.57	i	6690	Skill (Hold)	n	tier
+2200	72.81	d	1159	Skill (Coordinated)	n	tier
+2200	72.81	o	4772	"Plume" Dance Move	c	tier
+2200	72.81	o	24500	"Plume" Dance Move (Stellar-Conduct)	c	tier
+2200	72.96	a	3244	Tugarin	n	tier
+2200	73.02	i	69795	Normal 0 (Stellar-Conduct)	c	tier
+2295	73.35	i	4129	Normal 1	c	tier
+2295	73.62	i	79229	Normal 1 (Stellar-Conduct)	c	tier
+2295	74.13	i	96175	Normal 2 (Stellar-Conduct)	c	tier
+2295	74.13	a	4842	Burst	n	tier
+2295	74.58	o	6144	"Wing" Dance Move	c	tier
+2295	74.58	o	33434	"Wing" Dance Move (Stellar-Conduct)	c	tier
+2295	74.70	i	3779	Normal 3	c	tier
+2295	74.76	a	6152	Tugarin	c	tier
+2295	74.88	d	3019	Skill (Coordinated)	c	tier
+2295	76.11	a	4842	Burst	n	tier
+2352	76.62	i	651677	The Evernight Yields to Dawn (Stellar-Conduct)	c	tier
+2352	76.65	o	4909	"Plume" Dance Move	c	tier
+2352	76.65	o	26718	"Plume" Dance Move (Stellar-Conduct)	c	tier
+2352	76.83	d	2870	Skill (Coordinated)	c	tier
+2352	76.83	a	3244	Tugarin	n	tier
+2352	77.01	i	85265	Normal 0 (Stellar-Conduct)	c	tier
+2352	77.25	i	1425	Normal 1	n	tier
+2352	77.64	i	24701	Normal 1 (Stellar-Conduct)	n	tier
+2352	77.91	i	95347	Normal 2 (Stellar-Conduct)	c	tier
+2352	78.15	a	4842	Burst	n	tier
+2377	78.48	i	3971	Normal 3	c	tier
+2377	78.54	o	5452	"Wing" Dance Move	c	tier
+2377	78.54	o	27990	"Wing" Dance Move (Stellar-Conduct)	c	tier
+2377	78.69	d	1159	Skill (Coordinated)	n	tier
+2377	78.75	i	3971	Normal 3	c	tier
+2377	78.87	a	3244	Tugarin	n	tier
+2377	78.90	i	34270	Normal 3 (Stellar-Conduct)	n	tier
+2399	79.65	i	4783	Normal 4	c	tier
+2399	79.83	i	4783	Normal 4	c	tier
+2399	79.92	i	132967	Normal 4 (Stellar-Conduct)	c	tier
+2423	80.01	i	3832	Doom 1	c	tier
+2423	80.13	i	1205	Doom 1	n	tier
+2423	80.13	a	9182	Burst	c	tier
+2423	80.22	i	3832	Doom 1	c	tier
+2423	80.34	i	3832	Doom 1	c	tier
+2423	80.34	d	2676	Skill (Coordinated)	c	tier
+2423	80.43	i	3832	Doom 1	c	tier
+2423	80.55	i	122769	Doom 1 (Stellar-Conduct)	c	tier
+2477	80.67	o	4559	"Plume" Dance Move	c	tier
+2477	80.67	o	23410	"Plume" Dance Move (Stellar-Conduct)	c	tier
+2477	80.94	a	6152	Tugarin	c	tier
+2477	81.03	i	204615	Doom 2 (Stellar-Conduct)	c	tier
+2477	82.11	a	4842	Burst	n	tier
+2503	82.53	o	5214	"Wing" Dance Move	c	tier
+2503	82.53	o	28376	"Wing" Dance Move (Stellar-Conduct)	c	tier
+2503	82.74	i	310333	Doom 3 (Stellar-Conduct)	c	tier
+2503	82.83	a	3244	Tugarin	n	tier
+2503	82.89	d	2735	Skill (Coordinated)	c	tier
+2574	84.12	a	4842	Burst	n	mark
+2574	84.48	a	40556	Skill	c	mark
+2574	84.57	d	1185	Skill (Coordinated)	n	tier
+2574	84.67	o	4361	"Plume" Dance Move	c	tier
+2574	84.67	o	23732	"Plume" Dance Move (Stellar-Conduct)	c	tier
+2574	84.75	a	3244	Tugarin	n	tier
+2610	85.98	a	4821	Burst	n	tier
+2610	86.55	o	13517	Adagio: Phantom Night Dancers	c	tier
+2610	86.70	d	1216	Skill (Coordinated)	n	tier
+2610	86.70	a	6125	Tugarin	c	tier
+2648	87.24	o	4653	Coda at Dawn's Tolling	n	tier
+2648	87.39	o	11986	Coda at Dawn's Tolling	c	tier
+2648	87.54	o	11986	Coda at Dawn's Tolling	c	tier
+2648	87.96	a	4821	Burst	n	tier
+2648	88.05	o	586582	Coda at Dawn's Tolling (Stellar-Conduct)	c	tier
+2670	88.71	a	3230	Tugarin	n	tier
+2670	88.77	o	1865	"Plume" Dance Move	n	tier
+2670	88.80	o	12252	"Plume" Dance Move (Stellar-Conduct)	n	tier
+2676	89.19	d	21174	Skill Entry	n	mark
+2753	90.00	a	9142	Burst	c	tier
+2753	90.63	o	2101	"Wing" Dance Move	n	tier
+2753	90.63	o	12534	"Wing" Dance Move (Stellar-Conduct)	n	tier
+2753	90.75	a	3230	Tugarin	n	tier
+2753	91.26	d	48372	Burst (Stellar-Conduct)	c	mark
+2753	91.26	d	7884	Burst	c	mark
+2753	91.41	d	512	Burst	n	tier
+2753	91.53	d	512	Burst	n	tier
+2792	91.80	d	1114	Burst	c	tier
+2792	91.95	a	9142	Burst	c	tier
+2792	92.61	d	21302	Burst (Stellar-Conduct)	n	tier
+2792	92.61	d	3365	Burst	n	tier
+2792	92.70	a	6125	Tugarin	c	tier
+2792	92.76	o	4737	"Plume" Dance Move	c	tier
+2792	92.76	o	23820	"Plume" Dance Move (Stellar-Conduct)	c	tier
+2815	92.82	i	18728	Skill (Hold)	c	tier
+2815	92.94	d	1151	Skill (Coordinated)	n	tier
+2815	93.09	i	67857	Normal 0 (Stellar-Conduct)	c	tier
+2815	93.45	i	4189	Normal 1	c	tier
+2815	93.69	i	77197	Normal 1 (Stellar-Conduct)	c	tier
+2823	93.96	a	9142	Burst	c	tier
+2827	94.20	i	93709	Normal 2 (Stellar-Conduct)	c	tier
+2910	94.62	a	6125	Tugarin	c	tier
+2910	94.65	o	6099	"Wing" Dance Move	c	tier
+2927	94.65	o	32577	"Wing" Dance Move (Stellar-Conduct)	c	tier
+2927	95.97	a	9142	Burst	c	tier
+2940	96.36	i	604752	The Evernight Yields to Dawn (Stellar-Conduct)	c	tier
+2950	96.51	i	79125	Normal 0 (Stellar-Conduct)	c	tier
+2950	96.60	d	1176	Skill (Coordinated)	n	tier
+2950	96.75	a	3230	Tugarin	n	tier
+2950	96.75	o	4874	"Plume" Dance Move	c	tier
+2950	96.75	o	24710	"Plume" Dance Move (Stellar-Conduct)	c	tier
+2950	96.93	i	4724	Normal 1	c	tier
+2950	97.17	i	82910	Normal 1 (Stellar-Conduct)	c	tier
+2950	97.74	i	95347	Normal 2 (Stellar-Conduct)	c	tier
+2950	97.95	a	4821	Burst	n	tier
+2984	98.28	i	3971	Normal 3	c	tier
+2984	98.46	d	2676	Skill (Coordinated)	c	tier
+2984	98.52	i	3971	Normal 3	c	tier
+2984	98.61	a	3230	Tugarin	n	tier
+2984	98.61	o	5452	"Wing" Dance Move	c	tier
+2984	98.61	o	27990	"Wing" Dance Move (Stellar-Conduct)	c	tier
+2984	98.67	i	108978	Normal 3 (Stellar-Conduct)	c	tier
+3004	99.54	i	4783	Normal 4	c	tier
+3004	99.69	i	4783	Normal 4	c	tier
+3004	99.87	i	132967	Normal 4 (Stellar-Conduct)	c	tier
+3004	99.90	i	122769	Unknown	?	unknown
+3004	99.90	i	3832	Doom 1	c	tier
+3010	99.99	a	4821	Burst	n	tier
+3010	100.08	i	3832	Doom 1	c	tier
+3010	100.17	i	3832	Doom 1	c	tier
+3024	100.23	d	2676	Skill (Coordinated)	c	tier
+3024	100.26	i	3832	Doom 1	c	tier
+3024	100.35	i	3832	Doom 1	c	tier
+3024	100.50	i	122769	Doom 1 (Stellar-Conduct)	c	tier
+3074	100.71	a	6125	Tugarin	c	tier
+3074	100.77	o	4559	"Plume" Dance Move	c	tier
+3074	100.77	o	23410	"Plume" Dance Move (Stellar-Conduct)	c	tier
+3074	101.04	i	204615	Doom 2 (Stellar-Conduct)	c	tier
+3090	102.00	a	9142	Burst	c	tier
+3090	102.60	a	3230	Tugarin	n	tier
+3090	102.63	o	5214	"Wing" Dance Move	c	tier
+3090	102.63	o	28376	"Wing" Dance Move (Stellar-Conduct)	c	tier
+3090	102.90	i	310333	Doom 3 (Stellar-Conduct)	c	tier
+3110	102.99	d	1185	Skill (Coordinated)	n	tier
+3162	103.92	a	21387	Skill	n	mark
+3162	103.98	a	9142	Burst	c	mark
+3162	104.70	o	4610	"Plume" Dance Move	c	tier
+3162	104.70	o	25089	"Plume" Dance Move (Stellar-Conduct)	c	tier
+3194	105.51	a	9142	Burst	c	tier
+3194	106.02	o	13318	Adagio: Phantom Night Dancers	c	tier
+3194	106.14	d	1198	Skill (Coordinated)	n	tier
+3194	106.17	a	3230	Tugarin	n	tier
+3256	106.53	o	4585	Coda at Dawn's Tolling	n	tier
+3256	106.68	o	11810	Coda at Dawn's Tolling	c	tier
+3256	106.83	o	11810	Coda at Dawn's Tolling	c	tier
+3256	107.40	o	205518	Coda at Dawn's Tolling (Stellar-Conduct)	n	tier
+3256	107.49	a	4821	Burst	n	tier
+3256	108.21	a	3230	Tugarin	n	tier
+3256	108.24	o	4953	"Plume" Dance Move	c	tier
+3256	108.24	o	31192	"Plume" Dance Move (Stellar-Conduct)	c	tier
+3336	108.63	d	48556	Skill Entry	c	mark
+3336	109.47	a	4821	Burst	n	tier
+3336	110.10	o	2101	"Wing" Dance Move	n	tier
+3336	110.10	o	12534	"Wing" Dance Move (Stellar-Conduct)	n	tier
+3336	110.16	a	3230	Tugarin	n	tier
+3336	110.55	d	48372	Burst (Stellar-Conduct)	c	tier
+3336	110.55	d	7884	Burst	c	tier
+3336	110.64	d	512	Burst	n	tier
+3336	110.79	d	1244	Burst	c	tier
+3336	111.06	d	1114	Burst	c	tier
+3370	111.51	a	4821	Burst	n	tier
+3370	111.72	d	21302	Burst (Stellar-Conduct)	n	tier
+3370	111.72	d	3365	Burst	n	tier
+3370	111.96	i	18728	Skill (Hold)	c	tier
+3370	112.05	d	2794	Skill (Coordinated)	c	tier
+3370	112.17	a	3230	Tugarin	n	tier
+3370	112.23	i	67857	Normal 0 (Stellar-Conduct)	c	tier
+3390	112.26	o	4990	"Plume" Dance Move	c	tier
+3390	112.26	o	25094	"Plume" Dance Move (Stellar-Conduct)	c	tier
+3390	112.56	i	4098	Normal 1	c	tier
+3390	112.83	i	71103	Normal 1 (Stellar-Conduct)	c	tier
+3469	113.25	i	96175	Normal 2 (Stellar-Conduct)	c	tier
+3469	113.49	a	4821	Burst	n	tier
+3475	114.09	o	6144	"Wing" Dance Move	c	tier
+3495	114.09	o	33434	"Wing" Dance Move (Stellar-Conduct)	c	tier
+3495	114.21	a	6125	Tugarin	c	tier
+3495	115.08	i	651677	The Evernight Yields to Dawn (Stellar-Conduct)	c	tier
+3495	115.26	i	85265	Normal 0 (Stellar-Conduct)	c	tier
+3495	115.29	d	1243	Skill (Coordinated)	n	tier
+3495	115.59	a	4821	Burst	n	tier
+3495	115.74	i	4758	Normal 1	c	tier
+3495	115.98	i	89343	Normal 1 (Stellar-Conduct)	c	tier
+3495	116.25	o	4909	"Plume" Dance Move	c	tier
+3495	116.25	o	26718	"Plume" Dance Move (Stellar-Conduct)	c	tier
+3495	116.28	a	3230	Tugarin	n	tier
+3495	116.46	i	108453	Normal 2 (Stellar-Conduct)	c	tier
+3540	116.97	i	4059	Normal 3	c	tier
+3540	117.21	i	4059	Normal 3	c	tier
+3540	117.39	i	108978	Normal 3 (Stellar-Conduct)	c	tier
+3540	117.45	d	1159	Skill (Coordinated)	n	tier
+3540	117.51	a	4821	Burst	n	tier
+3556	118.08	o	2116	"Wing" Dance Move	n	tier
+3556	118.08	o	10867	"Wing" Dance Move (Stellar-Conduct)	n	tier
+3556	118.11	i	4783	Normal 4	c	tier
+3556	118.17	a	3230	Tugarin	n	tier
+3629	118.32	i	4783	Normal 4	c	tier
+3629	118.41	i	3832	Doom 1	c	tier
+3629	118.53	i	3832	Doom 1	c	tier
+3629	118.62	i	3832	Doom 1	c	tier
+3629	118.71	i	3832	Doom 1	c	tier
+3629	118.80	i	3832	Doom 1	c	tier
+3629	118.89	i	122769	Doom 1 (Stellar-Conduct)	c	tier
+3629	119.52	a	9142	Burst	c	tier
+3629	119.55	i	204615	Doom 2 (Stellar-Conduct)	c	tier
+3629	119.76	d	1159	Skill (Coordinated)	n	tier

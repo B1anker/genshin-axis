@@ -1,0 +1,5069 @@
+{
+  "id": "varka",
+  "yattaId": "10000128",
+  "catalogId": "varka",
+  "inCatalog": true,
+  "name": "法尔伽",
+  "originalName": "法尔伽",
+  "route": "Varka",
+  "title": "北风骑士",
+  "detail": "西风骑士团大团长，守护蒙德的北风骑士。",
+  "rarity": 5,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "claymore",
+  "weaponTypeName": "双手剑",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "西风骑士团",
+  "constellationName": "天狼座",
+  "bodyType": "MALE",
+  "birthday": [
+    2,
+    17
+  ],
+  "release": 1771884000,
+  "cv": {
+    "EN": "约瑟夫·梅",
+    "CHS": "郝祥海",
+    "JP": "杉田智和",
+    "KR": "朴相薰"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Varka",
+    "path": "icons/characters/UI_AvatarIcon_Varka.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Varka.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL_HURT",
+    "name": "暴击伤害"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 981.9196,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 27.4645,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 61.92405,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 841.9073,
+            "displayValue": 841.91,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 53.0955,
+            "displayValue": 53.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.546604,
+            "displayValue": 23.55,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112122,
+            "name": "毁损机轴",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112122"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1440.1045,
+            "displayValue": 1440.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 90.82125,
+            "displayValue": 90.82,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.27709,
+            "displayValue": 40.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112122,
+            "name": "毁损机轴",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112122"
+          },
+          {
+            "id": 113085,
+            "name": "棱光的断尾",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113085"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2237.701,
+            "displayValue": 2237.7,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 141.12225,
+            "displayValue": 141.12,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 62.584396,
+            "displayValue": 62.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112123,
+            "name": "加固机轴",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112123"
+          },
+          {
+            "id": 113085,
+            "name": "棱光的断尾",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113085"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2835.8982,
+            "displayValue": 2835.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 178.848,
+            "displayValue": 178.85,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 79.31488,
+            "displayValue": 79.31,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112123,
+            "name": "加固机轴",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112123"
+          },
+          {
+            "id": 113085,
+            "name": "棱光的断尾",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113085"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3434.0955,
+            "displayValue": 3434.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 216.57375,
+            "displayValue": 216.57,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 96.045364,
+            "displayValue": 96.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112124,
+            "name": "精制机轴",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112124"
+          },
+          {
+            "id": 113085,
+            "name": "棱光的断尾",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113085"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4032.2927,
+            "displayValue": 4032.29,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 254.2995,
+            "displayValue": 254.3,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 112.77585,
+            "displayValue": 112.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.384,
+            "displayValue": 38.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100021,
+            "name": "钩钩果",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100021"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112124,
+            "name": "精制机轴",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112124"
+          },
+          {
+            "id": 113085,
+            "name": "棱光的断尾",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113085"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 981.92,
+      "atk": 27.46,
+      "def": 61.92
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2547.1,
+      "atk": 71.24,
+      "def": 160.63
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3389.01,
+      "atk": 94.79,
+      "def": 213.73
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5071.04,
+      "atk": 141.84,
+      "def": 319.8
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5669.23,
+      "atk": 158.57,
+      "def": 357.53,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6522.52,
+      "atk": 182.43,
+      "def": 411.34,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7320.12,
+      "atk": 204.74,
+      "def": 461.64,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8182.24,
+      "atk": 228.85,
+      "def": 516.01,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8780.44,
+      "atk": 245.58,
+      "def": 553.74,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9650.42,
+      "atk": 269.92,
+      "def": 608.6,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10248.62,
+      "atk": 286.65,
+      "def": 646.33,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11128.42,
+      "atk": 311.26,
+      "def": 701.81,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11726.61,
+      "atk": 327.99,
+      "def": 739.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12613.29,
+      "atk": 352.79,
+      "def": 795.45,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13061.04,
+      "atk": 392.47,
+      "def": 823.69,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13509.78,
+      "atk": 432.16,
+      "def": 851.99,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11281,
+      "kind": "normal",
+      "name": "西风剑术·流光之舞",
+      "description": "普通攻击\n仿拟古代骑士的战舞，双持大剑进行至多五段的连续攻击。\n\n重击\n消耗一定体力，向前方突进后，进行一次格外有力的双剑挥砍。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n仿拟古代骑士的战舞，双持大剑进行至多五段的连续攻击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方突进后，进行一次格外有力的双剑挥砍。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_04",
+        "path": "icons/skills/Skill_A_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_04.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "24.0%+44.6%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "32.4%+60.2%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "55.4%+29.8%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "69.7%+37.6%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "85.6%+46.1%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.6%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            0.654598,
+            0.445501,
+            0.239885,
+            0.60239,
+            0.324364,
+            0.554316,
+            0.298478,
+            0.697498,
+            0.375576,
+            0.856388,
+            0.461132,
+            50,
+            0.745878,
+            1.49144,
+            1.862889,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "25.9%+48.2%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "35.1%+65.1%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "59.9%+32.3%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "75.4%+40.6%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "92.6%+49.9%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "80.7%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "161%/201%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            0.707879,
+            0.481762,
+            0.25941,
+            0.651421,
+            0.350765,
+            0.599434,
+            0.322772,
+            0.754271,
+            0.406146,
+            0.926094,
+            0.498666,
+            50,
+            0.806589,
+            1.612836,
+            2.01452,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "27.9%+51.8%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "37.7%+70.0%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "64.5%+34.7%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "81.1%+43.7%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "99.6%+53.6%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "86.7%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "173%/217%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            0.76116,
+            0.518024,
+            0.278936,
+            0.700453,
+            0.377167,
+            0.644553,
+            0.347067,
+            0.811044,
+            0.436716,
+            0.9958,
+            0.5362,
+            50,
+            0.8673,
+            1.734233,
+            2.16615,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "83.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "30.7%+57.0%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "41.5%+77.0%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "70.9%+38.2%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "89.2%+48.0%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "109.5%+59.0%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "95.4%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "191%/238%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            0.837276,
+            0.569826,
+            0.30683,
+            0.770498,
+            0.414884,
+            0.709008,
+            0.381774,
+            0.892148,
+            0.480388,
+            1.09538,
+            0.58982,
+            50,
+            0.95403,
+            1.907656,
+            2.382765,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "89.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "32.6%+60.6%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "44.1%+82.0%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "75.4%+40.6%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "94.9%+51.1%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "116.5%+62.7%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.5%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "203%/253%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            0.890557,
+            0.606088,
+            0.326355,
+            0.81953,
+            0.441285,
+            0.754127,
+            0.406068,
+            0.948921,
+            0.510958,
+            1.165086,
+            0.627354,
+            50,
+            1.014741,
+            2.029052,
+            2.534396,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "95.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "34.9%+64.8%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "47.1%+87.6%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "80.6%+43.4%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "101.4%+54.6%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "124.5%+67.0%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "108.4%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "217%/271%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            0.95145,
+            0.64753,
+            0.34867,
+            0.875566,
+            0.471459,
+            0.805691,
+            0.433834,
+            1.013805,
+            0.545895,
+            1.24475,
+            0.67025,
+            50,
+            1.084125,
+            2.167791,
+            2.707688,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "103.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "37.9%+70.5%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "51.3%+95.3%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "87.7%+47.2%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "110.3%+59.4%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "135.4%+72.9%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "118.0%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "236%/295%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            1.035178,
+            0.704513,
+            0.379353,
+            0.952616,
+            0.512947,
+            0.876592,
+            0.472011,
+            1.10302,
+            0.593934,
+            1.354288,
+            0.729232,
+            50,
+            1.179528,
+            2.358556,
+            2.945964,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "111.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "41.0%+76.1%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.4%+103.0%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "94.7%+51.0%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "119.2%+64.2%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "146.4%+78.8%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "127.5%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "255%/318%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            1.118905,
+            0.761495,
+            0.410036,
+            1.029666,
+            0.554435,
+            0.947493,
+            0.510188,
+            1.192235,
+            0.641973,
+            1.463826,
+            0.788214,
+            50,
+            1.274931,
+            2.549322,
+            3.184241,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "120.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "44.1%+81.8%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "59.6%+110.7%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "101.8%+54.8%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "128.1%+69.0%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "157.3%+84.7%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "137.0%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "274%/342%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            1.202633,
+            0.818478,
+            0.440719,
+            1.106716,
+            0.595924,
+            1.018394,
+            0.548366,
+            1.28145,
+            0.690011,
+            1.573364,
+            0.847196,
+            50,
+            1.370334,
+            2.740087,
+            3.422517,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "129.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.4%+88.1%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.1%+119.1%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "109.6%+59.0%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "137.9%+74.2%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "169.3%+91.2%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "147.4%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "295%/368%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            1.293972,
+            0.880641,
+            0.474191,
+            1.19077,
+            0.641184,
+            1.09574,
+            0.590014,
+            1.378775,
+            0.742417,
+            1.69286,
+            0.91154,
+            50,
+            1.47441,
+            2.948195,
+            3.682455,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "138.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.8%+94.3%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "68.6%+127.5%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "117.3%+63.2%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "147.6%+79.5%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "181.2%+97.6%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "157.8%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "316%/394%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            1.385311,
+            0.942804,
+            0.507664,
+            1.274824,
+            0.686444,
+            1.173086,
+            0.631662,
+            1.4761,
+            0.794823,
+            1.812356,
+            0.975884,
+            50,
+            1.578486,
+            3.156303,
+            3.942393,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "147.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.1%+100.5%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "73.2%+135.9%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "125.0%+67.3%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "157.3%+84.7%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "193.2%+104.0%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "168.3%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "336%/420%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            1.47665,
+            1.004967,
+            0.541136,
+            1.358879,
+            0.731704,
+            1.250433,
+            0.67331,
+            1.573425,
+            0.847229,
+            1.931852,
+            1.040228,
+            50,
+            1.682562,
+            3.364411,
+            4.202331,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "156.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "57.5%+106.7%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "77.7%+144.3%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "132.8%+71.5%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "167.1%+90.0%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "205.1%+110.5%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "178.7%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "357%/446%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            1.56799,
+            1.067129,
+            0.574608,
+            1.442933,
+            0.776964,
+            1.327779,
+            0.714958,
+            1.670751,
+            0.899635,
+            2.051348,
+            1.104572,
+            50,
+            1.786638,
+            3.572519,
+            4.462269,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "165.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.8%+112.9%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "82.2%+152.7%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "140.5%+75.7%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "176.8%+95.2%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "217.1%+116.9%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "189.1%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "378%/472%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            1.659329,
+            1.129292,
+            0.60808,
+            1.526988,
+            0.822224,
+            1.405126,
+            0.756606,
+            1.768076,
+            0.952041,
+            2.170844,
+            1.168916,
+            50,
+            1.890714,
+            3.780627,
+            4.722207,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "175.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "64.2%+119.1%",
+              "template": "二段伤害|{param3:F1P}+{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "86.7%+161.1%",
+              "template": "三段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "148.2%+79.8%",
+              "template": "四段伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "186.5%+100.4%",
+              "template": "五段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "229.0%+123.3%",
+              "template": "重击伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param12:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "199.5%",
+              "template": "下坠期间伤害|{param13:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "399%/498%",
+              "template": "低空/高空坠地冲击伤害|{param14:P}/{param15:P}"
+            }
+          ],
+          "params": [
+            1.750668,
+            1.191455,
+            0.641553,
+            1.611042,
+            0.867484,
+            1.482472,
+            0.798254,
+            1.865401,
+            1.004447,
+            2.29034,
+            1.23326,
+            50,
+            1.99479,
+            3.988735,
+            4.982145,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11282,
+      "kind": "skill",
+      "name": "烈风终坠",
+      "description": "以绝对的力量，呈现西风剑术的真髓，依据点按、长按，以不同的方式产生效果。\n\n点按\n向前方腾跃而起并顺势劈斩，造成风元素范围伤害，并切换至狂飙突进模式。\n处于狂飙突进模式下时，法尔伽的普通攻击与重击造成的伤害提高，无法进行下落攻击，且进行普通攻击与重击时，将根据队伍中角色的元素类型，使双持的大剑分别造成无法被附魔覆盖的对应元素伤害。\n此外，处于狂飙突进模式下时，若队伍中存在火元素、水元素、雷元素或冰元素角色，法尔伽的元素战技烈风终坠将会被替换为特殊的元素战技四风将起，造成对应元素伤害与风元素伤害；此外，法尔伽还可以消耗特殊元素战技四风将起的可使用次数，进行不消耗体力的特殊重击苍噬，造成对应元素伤害与风元素伤害。\n\n长按\n进行蓄力后，向前方腾跃而起，蓄力时间会提升腾跃距离。",
+      "descriptionRaw": "以绝对的力量，呈现西风剑术的真髓，依据点按、长按，以不同的方式产生效果。\\n\\n<color=#FFD780FF>点按</color>\\n向前方腾跃而起并顺势劈斩，造成<color=#80FFD7FF>风元素范围伤害</color>，并切换至{LINK#N11280001}<color=#FFD780FF>狂飙突进</color>{/LINK}模式。\\n处于<color=#FFD780FF>狂飙突进</color>模式下时，法尔伽的普通攻击与重击造成的伤害提高，无法进行下落攻击，且进行普通攻击与重击时，将根据队伍中角色的元素类型，使双持的大剑分别造成无法被附魔覆盖的对应元素伤害。\\n此外，处于<color=#FFD780FF>狂飙突进</color>模式下时，若队伍中存在<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>角色，法尔伽的元素战技<color=#FFD780FF>烈风终坠</color>将会被替换为特殊的元素战技{LINK#N11280002}<color=#FFD780FF>四风将起</color>{/LINK}，造成对应元素伤害与<color=#80FFD7FF>风元素伤害</color>；此外，法尔伽还可以消耗特殊元素战技<color=#FFD780FF>四风将起</color>的可使用次数，进行不消耗体力的特殊重击<color=#FFD780FF>苍噬</color>，造成对应元素伤害与<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>长按</color>\\n进行蓄力后，向前方腾跃而起，蓄力时间会提升腾跃距离。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Varka_01",
+        "path": "icons/skills/Skill_S_Varka_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Varka_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "278.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "81.8%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "30.0%+55.7%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "40.5%+75.3%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "69.3%+37.3%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "87.2%+46.9%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "107.0%+57.6%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "175.8%+94.6%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "93.6%*2+50.4%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            2.784,
+            12,
+            0.818247,
+            0.556876,
+            0.299856,
+            0.752987,
+            0.405455,
+            0.692894,
+            0.373097,
+            0.871872,
+            0.46947,
+            1.070485,
+            0.576415,
+            1.7576,
+            0.9464,
+            0.936,
+            0.504,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "299.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "88.5%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "32.4%+60.2%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "43.8%+81.4%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "74.9%+40.3%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "94.3%+50.8%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "115.8%+62.3%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "188.9%+101.7%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "100.6%*2+54.2%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            2.9928,
+            12,
+            0.884848,
+            0.602203,
+            0.324263,
+            0.814277,
+            0.438457,
+            0.749293,
+            0.403465,
+            0.942839,
+            0.507682,
+            1.157618,
+            0.623333,
+            1.88942,
+            1.01738,
+            1.0062,
+            0.5418,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "320.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "95.1%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "34.9%+64.8%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "47.1%+87.6%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "80.6%+43.4%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "101.4%+54.6%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "124.5%+67.0%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "202.1%+108.8%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "107.6%*2+58.0%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            3.2016,
+            12,
+            0.95145,
+            0.64753,
+            0.34867,
+            0.875566,
+            0.471459,
+            0.805691,
+            0.433834,
+            1.013805,
+            0.545895,
+            1.24475,
+            0.67025,
+            2.02124,
+            1.08836,
+            1.0764,
+            0.5796,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "348.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "104.7%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "38.4%+71.2%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "51.9%+96.3%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "88.6%+47.7%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "111.5%+60.0%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "136.9%+73.7%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "219.7%+118.3%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "117.0%*2+63.0%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            3.48,
+            12,
+            1.046595,
+            0.712283,
+            0.383537,
+            0.963123,
+            0.518605,
+            0.88626,
+            0.477217,
+            1.115186,
+            0.600485,
+            1.369225,
+            0.737275,
+            2.197,
+            1.183,
+            1.17,
+            0.63,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "368.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "111.3%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "40.8%+75.8%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "55.2%+102.4%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "94.3%+50.8%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "118.6%+63.9%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "145.6%+78.4%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "232.9%+125.4%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "124.0%*2+66.8%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            3.6888,
+            12,
+            1.113196,
+            0.75761,
+            0.407944,
+            1.024413,
+            0.551607,
+            0.942659,
+            0.507585,
+            1.186152,
+            0.638697,
+            1.456357,
+            0.784192,
+            2.32882,
+            1.25398,
+            1.2402,
+            0.6678,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "389.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "118.9%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "43.6%+80.9%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "58.9%+109.4%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "100.7%+54.2%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "126.7%+68.2%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "155.6%+83.8%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "246.1%+132.5%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "131.0%*2+70.6%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            3.8976,
+            12,
+            1.189312,
+            0.809413,
+            0.435837,
+            1.094458,
+            0.589323,
+            1.007114,
+            0.542292,
+            1.267256,
+            0.682369,
+            1.555937,
+            0.837813,
+            2.46064,
+            1.32496,
+            1.3104,
+            0.7056,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "417.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "129.4%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "47.4%+88.1%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "64.1%+119.1%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "109.6%+59.0%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "137.9%+74.2%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "169.3%+91.2%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "263.6%+142.0%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "140.4%*2+75.6%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            4.176,
+            12,
+            1.293972,
+            0.880641,
+            0.474191,
+            1.19077,
+            0.641184,
+            1.09574,
+            0.590014,
+            1.378775,
+            0.742417,
+            1.69286,
+            0.91154,
+            2.6364,
+            1.4196,
+            1.404,
+            0.756,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "445.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "139.9%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "51.3%+95.2%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "69.3%+128.7%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "118.4%+63.8%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "149.0%+80.2%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "183.0%+98.5%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "281.2%+151.4%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "149.8%*2+80.6%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            4.4544,
+            12,
+            1.398631,
+            0.951869,
+            0.512545,
+            1.287082,
+            0.693044,
+            1.184366,
+            0.637736,
+            1.490293,
+            0.802466,
+            1.829783,
+            0.985267,
+            2.81216,
+            1.51424,
+            1.4976,
+            0.8064,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "473.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "150.3%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "55.1%+102.3%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "74.5%+138.3%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "127.3%+68.5%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "160.2%+86.3%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "196.7%+105.9%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "298.8%+160.9%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "159.1%*2+85.7%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            4.7328,
+            12,
+            1.503291,
+            1.023097,
+            0.550899,
+            1.383395,
+            0.744905,
+            1.272992,
+            0.685457,
+            1.601812,
+            0.862514,
+            1.966705,
+            1.058995,
+            2.98792,
+            1.60888,
+            1.5912,
+            0.8568,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "501.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "161.7%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "59.3%+110.1%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "80.1%+148.8%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "137.0%+73.8%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "172.3%+92.8%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "211.6%+113.9%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "316.4%+170.4%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "168.5%*2+90.7%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            5.0112,
+            12,
+            1.617465,
+            1.100801,
+            0.592739,
+            1.488463,
+            0.80148,
+            1.369675,
+            0.737517,
+            1.723469,
+            0.928022,
+            2.116075,
+            1.139425,
+            3.16368,
+            1.70352,
+            1.6848,
+            0.9072,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "529.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "173.2%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "63.5%+117.9%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "85.8%+159.4%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "146.6%+79.0%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "184.5%+99.4%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "226.5%+122.0%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "333.9%+179.8%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "177.8%*2+95.8%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            5.2896,
+            12,
+            1.731639,
+            1.178505,
+            0.634579,
+            1.593531,
+            0.858055,
+            1.466358,
+            0.789577,
+            1.845125,
+            0.993529,
+            2.265445,
+            1.219855,
+            3.33944,
+            1.79816,
+            1.7784,
+            0.9576,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "556.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "184.6%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "67.6%+125.6%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "91.5%+169.9%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "156.3%+84.2%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "196.7%+105.9%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "241.5%+130.0%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "351.5%+189.3%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "187.2%*2+100.8%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            5.568,
+            12,
+            1.845813,
+            1.256208,
+            0.67642,
+            1.698599,
+            0.91463,
+            1.563041,
+            0.841637,
+            1.966782,
+            1.059036,
+            2.414815,
+            1.300285,
+            3.5152,
+            1.8928,
+            1.872,
+            1.008,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "591.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "196.0%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "71.8%+133.4%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "97.1%+180.4%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "166.0%+89.4%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "208.8%+112.5%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "256.4%+138.1%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "373.5%+201.1%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "198.9%*2+107.1%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            5.916,
+            12,
+            1.959987,
+            1.333912,
+            0.71826,
+            1.803666,
+            0.971205,
+            1.659724,
+            0.893698,
+            2.088438,
+            1.124544,
+            2.564185,
+            1.380715,
+            3.7349,
+            2.0111,
+            1.989,
+            1.071,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "626.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "207.4%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "76.0%+141.2%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "102.8%+190.9%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "175.6%+94.6%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "221.0%+119.0%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "271.4%+146.1%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "395.5%+212.9%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "210.6%*2+113.4%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            6.264,
+            12,
+            2.074161,
+            1.411615,
+            0.760101,
+            1.908734,
+            1.02778,
+            1.756407,
+            0.945758,
+            2.210095,
+            1.190051,
+            2.713555,
+            1.461145,
+            3.9546,
+            2.1294,
+            2.106,
+            1.134,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "661.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "16.0秒",
+              "template": "点按冷却时间|{param19:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "8.0秒",
+              "template": "长按冷却时间|{param20:F1}秒"
+            },
+            {
+              "label": "狂飙突进·持续时间",
+              "value": "12.0秒",
+              "template": "狂飙突进·持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "狂飙突进·一段伤害",
+              "value": "218.8%",
+              "template": "狂飙突进·一段伤害|{param3:F1P}"
+            },
+            {
+              "label": "狂飙突进·二段伤害",
+              "value": "80.2%+148.9%",
+              "template": "狂飙突进·二段伤害|{param5:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "狂飙突进·三段伤害",
+              "value": "108.4%+201.4%",
+              "template": "狂飙突进·三段伤害|{param7:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "狂飙突进·四段伤害",
+              "value": "185.3%+99.8%",
+              "template": "狂飙突进·四段伤害|{param8:F1P}+{param9:F1P}"
+            },
+            {
+              "label": "狂飙突进·五段伤害",
+              "value": "233.2%+125.6%",
+              "template": "狂飙突进·五段伤害|{param10:F1P}+{param11:F1P}"
+            },
+            {
+              "label": "狂飙突进·重击伤害",
+              "value": "286.3%+154.2%",
+              "template": "狂飙突进·重击伤害|{param12:F1P}+{param13:F1P}"
+            },
+            {
+              "label": "四风将起伤害",
+              "value": "417.4%+224.8%",
+              "template": "四风将起伤害|{param14:F1P}+{param15:F1P}"
+            },
+            {
+              "label": "苍噬伤害",
+              "value": "222.3%*2+119.7%*2",
+              "template": "苍噬伤害|{param16:F1P}*2+{param17:F1P}*2"
+            },
+            {
+              "label": "四风将起冷却时间",
+              "value": "11.0秒",
+              "template": "四风将起冷却时间|{param18:F1}秒"
+            }
+          ],
+          "params": [
+            6.612,
+            12,
+            2.188335,
+            1.489319,
+            0.801941,
+            2.013802,
+            1.084355,
+            1.85309,
+            0.997818,
+            2.331751,
+            1.255559,
+            2.862925,
+            1.541575,
+            4.1743,
+            2.2477,
+            2.223,
+            1.197,
+            11,
+            16,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11285,
+      "kind": "burst",
+      "name": "我即朔风",
+      "description": "以最强的北风骑士之名，向前方挥出强力的二连斩，造成两次风元素伤害。\n若队伍中存在火元素、水元素、雷元素或冰元素角色，则第一次斩击将会按照上述元素类型的优先级，转为造成对应元素伤害。",
+      "descriptionRaw": "以最强的北风骑士之名，向前方挥出强力的二连斩，造成两次<color=#80FFD7FF>风元素伤害</color>。\\n若队伍中存在<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>角色，则第一次斩击将会按照上述元素类型的优先级，转为造成对应元素伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Varka_01",
+        "path": "icons/skills/Skill_E_Varka_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Varka_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "337.0%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "181.4%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.3696,
+            1.8144,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "362.2%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "195.0%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.62232,
+            1.95048,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "387.5%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "208.7%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.87504,
+            2.08656,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "421.2%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "226.8%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.212,
+            2.268,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "446.5%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "240.4%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.46472,
+            2.40408,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "471.7%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "254.0%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.71744,
+            2.54016,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "505.4%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "272.2%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.0544,
+            2.7216,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "539.1%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "290.3%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.39136,
+            2.90304,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "572.8%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "308.4%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.72832,
+            3.08448,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "606.5%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "326.6%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.06528,
+            3.26592,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "640.2%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "344.7%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.40224,
+            3.44736,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "673.9%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "362.9%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.7392,
+            3.6288,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "716.0%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "385.6%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            7.1604,
+            3.8556,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "758.2%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "408.2%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            7.5816,
+            4.0824,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能第一段伤害",
+              "value": "800.3%",
+              "template": "技能第一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能第二段伤害",
+              "value": "430.9%",
+              "template": "技能第二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            8.0028,
+            4.3092,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 12821,
+      "name": "晓风的行军",
+      "description": "队伍中存在火元素、水元素、雷元素或冰元素角色时，按照上述元素类型的优先级，基于法尔伽的攻击力，每1000点攻击力都将使法尔伽获得10%风元素伤害加成与对应元素伤害加成（上述元素类型中，至多有一种元素类型可以通过这种方式获得伤害加成），至多通过这种方式获得25%。\n\n此外，如果队伍中存在至少2名风元素角色，或存在至少2名元素类型相同的火元素、水元素、雷元素或冰元素角色，法尔伽在狂飙突进模式下进行的普通攻击、重击、特殊重击苍噬与施放的特殊元素战技四风将起将造成原本140%的伤害；若队伍中同时存在至少2名风元素角色与至少2名元素类型相同的火元素、水元素、雷元素或冰元素角色，则会使上述效果提升至220%。",
+      "descriptionRaw": "队伍中存在<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>角色时，按照上述元素类型的优先级，基于法尔伽的攻击力，每1000点攻击力都将使法尔伽获得10%<color=#80FFD7FF>风元素伤害加成</color>与对应元素伤害加成（上述元素类型中，至多有一种元素类型可以通过这种方式获得伤害加成），至多通过这种方式获得25%。\\n\\n此外，如果队伍中存在至少2名<color=#80FFD7FF>风元素</color>角色，或存在至少2名元素类型相同的<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>角色，法尔伽在{LINK#N11280001}<color=#FFD780FF>狂飙突进</color>{/LINK}模式下进行的普通攻击、重击、特殊重击<color=#FFD780FF>苍噬</color>与施放的特殊元素战技{LINK#N11280002}<color=#FFD780FF>四风将起</color>{/LINK}将造成原本140%的伤害；若队伍中同时存在至少2名<color=#80FFD7FF>风元素</color>角色与至少2名元素类型相同的<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>角色，则会使上述效果提升至220%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varka_06",
+        "path": "icons/talents/UI_Talent_S_Varka_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varka_06.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 12822,
+      "name": "风帜的先引",
+      "description": "队伍中附近的角色触发扩散或星扩散反应时，法尔伽将获得一层「苍牙之誓」，使法尔伽的普通攻击、重击、特殊重击苍噬与施放的特殊元素战技四风将起造成的伤害提升7.5%。该效果持续8秒，至多叠加4层，每名角色每1秒至多通过这种方式使法尔伽获得一层「苍牙之誓」。",
+      "descriptionRaw": "队伍中附近的角色触发扩散或星扩散反应时，法尔伽将获得一层<color=#FFD780FF>「苍牙之誓」</color>，使法尔伽的普通攻击、重击、特殊重击<color=#FFD780FF>苍噬</color>与施放的特殊元素战技{LINK#N11280002}<color=#FFD780FF>四风将起</color>{/LINK}造成的伤害提升7.5%。该效果持续8秒，至多叠加4层，每名角色每1秒至多通过这种方式使法尔伽获得一层<color=#FFD780FF>「苍牙之誓」</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varka_05",
+        "path": "icons/talents/UI_Talent_S_Varka_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varka_05.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 12823,
+      "name": "归风的凯歌",
+      "description": "队伍中每有一名蒙德角色，通过长按施放的元素战技烈风终坠的冷却时间就会缩短5%。\n该效果在秘境、征讨领域、深境螺旋中无效。",
+      "descriptionRaw": "队伍中每有一名蒙德角色，通过长按施放的元素战技<color=#FFD780FF>烈风终坠</color>的冷却时间就会缩短5%。\\n该效果在秘境、征讨领域、深境螺旋中无效。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varka_07",
+        "path": "icons/talents/UI_Talent_S_Varka_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varka_07.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 12851,
+      "name": "魔女的前夜礼·重光临晨",
+      "description": "完成魔女的课业·无题之题后，法尔伽将成为魔导角色。队伍中编入至少2名魔导角色时，将获得魔导·秘仪效果，使魔导角色获得强化。\n\n魔导·秘仪\n特殊元素战技四风将起获得强化：法尔伽在狂飙突进模式下的普通攻击命中敌人时，四风将起的冷却时间将会转为缩短1秒。",
+      "descriptionRaw": "完成<color=#FFD780FF>魔女的课业·无题之题</color>后，法尔伽将成为<color=#FFD780FF>魔导</color>角色。队伍中编入至少2名魔导角色时，将获得<color=#FFD780FF>魔导·秘仪</color>效果，使魔导角色获得强化。\\n\\n<color=#FFD780FF>魔导·秘仪</color>\\n特殊元素战技{LINK#N11280002}<color=#FFD780FF>四风将起</color>{/LINK}获得强化：法尔伽在{LINK#N11280001}<color=#FFD780FF>狂飙突进</color>{/LINK}模式下的普通攻击命中敌人时，<color=#FFD780FF>四风将起</color>的冷却时间将会转为缩短1秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varka_08",
+        "path": "icons/talents/UI_Talent_S_Varka_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varka_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1281,
+      "name": "「来吧，朋友，让我们在月下共舞」",
+      "description": "法尔伽切换至狂飙突进模式时，将额外获得一次特殊元素战技四风将起的可用次数。\n此外，切换至狂飙突进模式后，法尔伽将获得「歌中的佳酿」效果：施放特殊元素战技四风将起时，或进行特殊重击苍噬时，将消耗该效果，使四风将起或苍噬造成原本200%的伤害。",
+      "descriptionRaw": "法尔伽切换至{LINK#N11280001}<color=#FFD780FF>狂飙突进</color>{/LINK}模式时，将额外获得一次特殊元素战技{LINK#N11280002}<color=#FFD780FF>四风将起</color>{/LINK}的可用次数。\\n此外，切换至<color=#FFD780FF>狂飙突进</color>模式后，法尔伽将获得<color=#FFD780FF>「歌中的佳酿」</color>效果：施放特殊元素战技<color=#FFD780FF>四风将起</color>时，或进行特殊重击<color=#FFD780FF>苍噬</color>时，将消耗该效果，使<color=#FFD780FF>四风将起</color>或<color=#FFD780FF>苍噬</color>造成原本200%的伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varka_01",
+        "path": "icons/constellations/UI_Talent_S_Varka_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varka_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1282,
+      "name": "「待天光破晓，我们便要踏上征途」",
+      "description": "施放特殊元素战技四风将起时，或进行特殊重击苍噬时，法尔伽将会进行一次额外攻击，造成800%攻击力的风元素范围伤害。",
+      "descriptionRaw": "施放特殊元素战技{LINK#N11280002}<color=#FFD780FF>四风将起</color>{/LINK}时，或进行特殊重击<color=#FFD780FF>苍噬</color>时，法尔伽将会进行一次额外攻击，造成800%攻击力的<color=#80FFD7FF>风元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varka_02",
+        "path": "icons/constellations/UI_Talent_S_Varka_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varka_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1283,
+      "name": "「朋友，莫要再饮令人落泪的苦酒」",
+      "description": "元素战技烈风终坠的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11282}烈风终坠{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Varka_01",
+        "path": "icons/constellations/UI_Talent_U_Varka_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Varka_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1284,
+      "name": "「因为无人能夺去我们歌唱的自由」",
+      "description": "法尔伽触发扩散或星扩散反应时，依据参与反应的元素类型，使队伍中附近的所有角色分别获得20%风元素伤害加成与对应元素伤害加成，持续10秒。",
+      "descriptionRaw": "法尔伽触发扩散或星扩散反应时，依据参与反应的元素类型，使队伍中附近的所有角色分别获得20%<color=#80FFD7FF>风元素伤害加成</color>与对应元素伤害加成，持续10秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varka_03",
+        "path": "icons/constellations/UI_Talent_S_Varka_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varka_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1285,
+      "name": "「斟满杯中佳酿吧，暴君来了又去」",
+      "description": "元素爆发我即朔风的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11285}我即朔风{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Varka_02",
+        "path": "icons/constellations/UI_Talent_U_Varka_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Varka_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1286,
+      "name": "「我心爱的蒙德呀，依然屹立如初」",
+      "description": "狂飙突进模式获得强化：\n·施放特殊元素战技四风将起后的短暂时间内，法尔伽可以点按元素战技或长按普通攻击，不消耗四风将起的可用次数，进行一次额外的特殊重击苍噬；\n·进行特殊重击苍噬后的短暂时间内，法尔伽可以点按元素战技，不消耗四风将起的可用次数，施放一次额外的四风将起。\n通过上述方式进行额外的特殊重击苍噬或施放额外的特殊元素战技四风将起时，无法触发上述效果。\n\n此外，突破天赋「风帜的先引」中「苍牙之誓」的效果获得强化：每层「苍牙之誓」还会使法尔伽的暴击伤害提升20%。",
+      "descriptionRaw": "{LINK#N11280001}<color=#FFD780FF>狂飙突进</color>{/LINK}模式获得强化：\\n·施放特殊元素战技{LINK#N11280002}<color=#FFD780FF>四风将起</color>{/LINK}后的短暂时间内，法尔伽可以点按元素战技或长按普通攻击，不消耗四风将起的可用次数，进行一次额外的特殊重击<color=#FFD780FF>苍噬</color>；\\n·进行特殊重击<color=#FFD780FF>苍噬</color>后的短暂时间内，法尔伽可以点按元素战技，不消耗四风将起的可用次数，施放一次额外的<color=#FFD780FF>四风将起</color>。\\n通过上述方式进行额外的特殊重击苍噬或施放额外的特殊元素战技四风将起时，无法触发上述效果。\\n\\n此外，突破天赋<color=#FFD780FF>{LINK#P1282201}「风帜的先引」{/LINK}</color>中<color=#FFD780FF>「苍牙之誓」</color>的效果获得强化：每层<color=#FFD780FF>「苍牙之誓」</color>还会使法尔伽的暴击伤害提升20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varka_04",
+        "path": "icons/constellations/UI_Talent_S_Varka_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varka_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11280001": {
+      "id": 11280001,
+      "name": "狂飙突进",
+      "description": "点按施放元素战技烈风终坠后，法尔伽将切换至该模式。\n处于该模式下时，法尔伽的普通攻击与重击造成的伤害提高，无法进行下落攻击；法尔伽进行普通攻击与重击时，将根据队伍中角色的元素类型，使双持的大剑分别造成无法被附魔覆盖的对应元素伤害：\n·左手持握的大剑将转为造成无法被附魔覆盖的风元素伤害；\n·队伍中存在火元素、水元素、雷元素或冰元素角色时，右手持握的大剑将按照上述元素类型的优先级，造成无法被附魔覆盖的对应元素伤害。\n\n此外，处于该模式下时，若队伍中存在火元素、水元素、雷元素或冰元素角色，法尔伽的元素战技烈风终坠将会被替换为特殊的元素战技四风将起。",
+      "descriptionRaw": "点按施放元素战技<color=#FFD780FF>烈风终坠</color>后，法尔伽将切换至该模式。\\n处于该模式下时，法尔伽的普通攻击与重击造成的伤害提高，无法进行下落攻击；法尔伽进行普通攻击与重击时，将根据队伍中角色的元素类型，使双持的大剑分别造成无法被附魔覆盖的对应元素伤害：\\n·左手持握的大剑将转为造成无法被附魔覆盖的<color=#80FFD7FF>风元素伤害</color>；\\n·队伍中存在<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>角色时，右手持握的大剑将按照上述元素类型的优先级，造成无法被附魔覆盖的对应元素伤害。\\n\\n此外，处于该模式下时，若队伍中存在<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>角色，法尔伽的元素战技<color=#FFD780FF>烈风终坠</color>将会被替换为特殊的元素战技<color=#FFD780FF>四风将起</color>。"
+    },
+    "N11280002": {
+      "id": 11280002,
+      "name": "四风将起",
+      "description": "法尔伽的特殊元素战技，对敌人造成无法被附魔覆盖的右手持握大剑的对应元素范围伤害与风元素范围伤害。\n初始处于冷却，至多拥有2次可使用次数。\n法尔伽在狂飙突进模式下的普通攻击命中敌人时，四风将起的冷却时间将会缩短0.5秒；每次切换至狂飙突进模式后，该效果至多触发15次。\n此外，法尔伽可以消耗四风将起的可使用次数，进行不消耗体力的特殊重击苍噬，造成2次无法被附魔覆盖的右手持握大剑的对应元素伤害与2次风元素伤害。",
+      "descriptionRaw": "法尔伽的特殊元素战技，对敌人造成无法被附魔覆盖的右手持握大剑的对应元素范围伤害与<color=#80FFD7FF>风元素范围伤害</color>。\\n初始处于冷却，至多拥有2次可使用次数。\\n法尔伽在<color=#FFD780FF>狂飙突进</color>模式下的普通攻击命中敌人时，<color=#FFD780FF>四风将起</color>的冷却时间将会缩短0.5秒；每次切换至<color=#FFD780FF>狂飙突进</color>模式后，该效果至多触发15次。\\n此外，法尔伽可以消耗<color=#FFD780FF>四风将起</color>的可使用次数，进行不消耗体力的特殊重击<color=#FFD780FF>苍噬</color>，造成2次无法被附魔覆盖的右手持握大剑的对应元素伤害与2次<color=#80FFD7FF>风元素伤害</color>。"
+    }
+  }
+}

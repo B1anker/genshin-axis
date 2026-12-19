@@ -1,0 +1,4143 @@
+{
+  "id": "yanfei",
+  "yattaId": "10000048",
+  "catalogId": "yanfei",
+  "inCatalog": true,
+  "name": "烟绯",
+  "originalName": "烟绯",
+  "route": "Yanfei",
+  "title": "智明无邪",
+  "detail": "活跃在璃月港的知名律法咨询师，混有仙兽血脉的精明少女。",
+  "rarity": 4,
+  "element": "pyro",
+  "elementName": "火",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "LIYUE",
+  "regionName": "璃月",
+  "native": "烟绯律法咨询事务所",
+  "constellationName": "法兽座",
+  "bodyType": "GIRL",
+  "birthday": [
+    7,
+    28
+  ],
+  "release": 1619470800,
+  "cv": {
+    "EN": "莉琪·弗里曼",
+    "CHS": "苏子芜",
+    "JP": "花守由美里",
+    "KR": "赵京洢"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Feiyan",
+    "path": "icons/characters/UI_AvatarIcon_Feiyan.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Feiyan.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_FIRE_ADD_HURT",
+    "name": "火元素伤害加成"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 784.14026,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 20.12304,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 49.2135,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 585.7929,
+            "displayValue": 585.79,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 36.765,
+            "displayValue": 36.77,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 15.033294,
+            "displayValue": 15.03,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100028,
+            "name": "夜泊石",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100028"
+          },
+          {
+            "id": 104111,
+            "name": "燃愿玛瑙碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104111"
+          },
+          {
+            "id": 112035,
+            "name": "寻宝鸦印",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112035"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1002.0142,
+            "displayValue": 1002.01,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 62.8875,
+            "displayValue": 62.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 25.714846,
+            "displayValue": 25.71,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_FIRE_ADD_HURT",
+            "name": "火元素伤害加成",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100028,
+            "name": "夜泊石",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100028"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112035,
+            "name": "寻宝鸦印",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112035"
+          },
+          {
+            "id": 113016,
+            "name": "未熟之玉",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113016"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1556.976,
+            "displayValue": 1556.98,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 97.7175,
+            "displayValue": 97.72,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 39.956913,
+            "displayValue": 39.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_FIRE_ADD_HURT",
+            "name": "火元素伤害加成",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100028,
+            "name": "夜泊石",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100028"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112036,
+            "name": "藏银鸦印",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112036"
+          },
+          {
+            "id": 113016,
+            "name": "未熟之玉",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113016"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1973.1973,
+            "displayValue": 1973.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 123.84,
+            "displayValue": 123.84,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 50.638466,
+            "displayValue": 50.64,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_FIRE_ADD_HURT",
+            "name": "火元素伤害加成",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100028,
+            "name": "夜泊石",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100028"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112036,
+            "name": "藏银鸦印",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112036"
+          },
+          {
+            "id": 113016,
+            "name": "未熟之玉",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113016"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2389.4185,
+            "displayValue": 2389.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 149.9625,
+            "displayValue": 149.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 61.320015,
+            "displayValue": 61.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_FIRE_ADD_HURT",
+            "name": "火元素伤害加成",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100028,
+            "name": "夜泊石",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100028"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112037,
+            "name": "攫金鸦印",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112037"
+          },
+          {
+            "id": 113016,
+            "name": "未熟之玉",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113016"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2805.64,
+            "displayValue": 2805.64,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 176.085,
+            "displayValue": 176.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 72.001564,
+            "displayValue": 72.0,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_FIRE_ADD_HURT",
+            "name": "火元素伤害加成",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100028,
+            "name": "夜泊石",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100028"
+          },
+          {
+            "id": 104114,
+            "name": "燃愿玛瑙",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104114"
+          },
+          {
+            "id": 112037,
+            "name": "攫金鸦印",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112037"
+          },
+          {
+            "id": 113016,
+            "name": "未熟之玉",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113016"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 784.14,
+      "atk": 20.12,
+      "def": 49.21
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2014.46,
+      "atk": 51.7,
+      "def": 126.43
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2600.25,
+      "atk": 66.73,
+      "def": 163.19
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 3894.86,
+      "atk": 99.95,
+      "def": 244.45
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4311.09,
+      "atk": 110.63,
+      "def": 270.57,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 4958.79,
+      "atk": 127.26,
+      "def": 311.22,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5513.75,
+      "atk": 141.5,
+      "def": 346.05,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6161.45,
+      "atk": 158.12,
+      "def": 386.7,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 6577.67,
+      "atk": 168.8,
+      "def": 412.82,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7224.58,
+      "atk": 185.4,
+      "def": 453.42,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 7640.81,
+      "atk": 196.08,
+      "def": 479.55,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8288.51,
+      "atk": 212.71,
+      "def": 520.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 8704.73,
+      "atk": 223.39,
+      "def": 546.32,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 9352.43,
+      "atk": 240.01,
+      "def": 586.97,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 9675.49,
+      "atk": 270.62,
+      "def": 607.24,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 9999.34,
+      "atk": 301.24,
+      "def": 627.57,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_FIRE_ADD_HURT",
+        "name": "火元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10481,
+      "kind": "normal",
+      "name": "火漆制印",
+      "description": "普通攻击\n连续发射火球，造成最多三段的火元素伤害。\n普通攻击命中敌人时，会赋予烟绯一枚丹火印。初始最多持有三枚丹火印，每次触发都会刷新已有的丹火印持续时间。\n每枚丹火印都会降低烟绯的体力消耗，并会在烟绯退场时消失。\n\n重击\n消耗体力，短暂咏唱后，消耗所有的丹火印，在前方造成火元素范围伤害。\n根据被消耗的丹火印数量，强化这次重击的范围与伤害。\n\n下落攻击\n凝聚火元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成火元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n连续发射火球，造成最多三段的<color=#FF9999FF>火元素伤害</color>。\\n普通攻击命中敌人时，会赋予烟绯一枚丹火印。初始最多持有三枚丹火印，每次触发都会刷新已有的丹火印持续时间。\\n每枚丹火印都会降低烟绯的体力消耗，并会在烟绯退场时消失。\\n\\n<color=#FFD780FF>重击</color>\\n消耗体力，短暂咏唱后，消耗所有的丹火印，在前方造成<color=#FF9999FF>火元素范围伤害</color>。\\n根据被消耗的丹火印数量，强化这次重击的范围与伤害。\\n\\n<color=#FFD780FF>下落攻击</color>\\n凝聚火元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#FF9999FF>火元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "76.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "98%/116%/133%/150%/168%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            0.583416,
+            0.521256,
+            0.760128,
+            0.982294,
+            1.15564,
+            1.328986,
+            1.502332,
+            1.675678,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            0.568288,
+            1.136335,
+            1.419344,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104316,
+              "name": "「黄金」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104316"
+            },
+            {
+              "id": 112035,
+              "name": "寻宝鸦印",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112035"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "62.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "81.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "104%/122%/141%/159%/178%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            0.627172,
+            0.56035,
+            0.817138,
+            1.041114,
+            1.22484,
+            1.408566,
+            1.592292,
+            1.776018,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            0.614544,
+            1.228828,
+            1.534872,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "87.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "110%/129%/149%/168%/188%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            0.670928,
+            0.599444,
+            0.874147,
+            1.099934,
+            1.29404,
+            1.488146,
+            1.682252,
+            1.876358,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            0.6608,
+            1.32132,
+            1.6504,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "95.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "118%/138%/159%/180%/201%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            0.72927,
+            0.65157,
+            0.95016,
+            1.1764,
+            1.384,
+            1.5916,
+            1.7992,
+            2.0068,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            0.72688,
+            1.453452,
+            1.81544,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "77.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "100.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "124%/145%/167%/189%/211%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            0.773026,
+            0.690664,
+            1.00717,
+            1.23522,
+            1.4532,
+            1.67118,
+            1.88916,
+            2.10714,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            0.773136,
+            1.545944,
+            1.930968,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "81.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "106.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "129%/152%/175%/198%/221%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            0.816782,
+            0.729758,
+            1.064179,
+            1.29404,
+            1.5224,
+            1.75076,
+            1.97912,
+            2.20748,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            0.826,
+            1.65165,
+            2.063,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "87.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "114.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "137%/161%/185%/210%/234%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            0.875124,
+            0.781884,
+            1.140192,
+            1.370506,
+            1.61236,
+            1.854214,
+            2.096068,
+            2.337922,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            0.898688,
+            1.796995,
+            2.244544,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "93.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "83.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "121.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "145%/170%/196%/221%/247%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            0.933466,
+            0.83401,
+            1.216205,
+            1.446972,
+            1.70232,
+            1.957668,
+            2.213016,
+            2.468364,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            0.971376,
+            1.94234,
+            2.426088,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "129.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "152%/179%/206%/233%/260%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            0.991807,
+            0.886135,
+            1.292218,
+            1.523438,
+            1.79228,
+            2.061122,
+            2.329964,
+            2.598806,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            1.044064,
+            2.087686,
+            2.607632,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "105.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "93.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "136.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "160%/188%/216%/245%/273%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            1.050149,
+            0.938261,
+            1.36823,
+            1.599904,
+            1.88224,
+            2.164576,
+            2.446912,
+            2.729248,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            1.12336,
+            2.246244,
+            2.80568,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "110.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "99.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "144.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "168%/197%/227%/256%/286%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            1.10849,
+            0.990386,
+            1.444243,
+            1.67637,
+            1.9722,
+            2.26803,
+            2.56386,
+            2.85969,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            1.202656,
+            2.404802,
+            3.003728,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "116.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "104.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "152.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "175%/206%/237%/268%/299%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            1.166832,
+            1.042512,
+            1.520256,
+            1.752836,
+            2.06216,
+            2.371484,
+            2.680808,
+            2.990132,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            1.281952,
+            2.563361,
+            3.201776,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "124.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "110.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "161.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "183%/215%/247%/280%/312%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            1.239759,
+            1.107669,
+            1.615272,
+            1.829302,
+            2.15212,
+            2.474938,
+            2.797756,
+            3.120574,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            1.361248,
+            2.721919,
+            3.399824,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "131.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "117.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "171.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "191%/224%/258%/291%/325%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            1.312686,
+            1.172826,
+            1.710288,
+            1.905768,
+            2.24208,
+            2.578392,
+            2.914704,
+            3.251016,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            1.440544,
+            2.880478,
+            3.597872,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "138.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "123.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "180.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "198%/233%/268%/303%/338%",
+              "template": "重击伤害|{param4:P}/{param5:P}/{param6:P}/{param7:P}/{param8:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param14:F1}点"
+            },
+            {
+              "label": "丹火印降低体力消耗",
+              "value": "每枚15.0%",
+              "template": "丹火印降低体力消耗|每枚{param15:F1P}"
+            },
+            {
+              "label": "丹火印持续时间",
+              "value": "10.0秒",
+              "template": "丹火印持续时间|{param19:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param16:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param17:P}/{param18:P}"
+            }
+          ],
+          "params": [
+            1.385613,
+            1.237983,
+            1.805304,
+            1.982234,
+            2.33204,
+            2.681846,
+            3.031652,
+            3.381458,
+            2.5,
+            3,
+            3.5,
+            4,
+            4,
+            50,
+            0.15,
+            1.51984,
+            3.039036,
+            3.79592,
+            10,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10482,
+      "kind": "skill",
+      "name": "丹书立约",
+      "description": "唤出烈焰，造成火元素范围伤害。\n命中敌人后，会为烟绯赋予最大数量的丹火印。\n\n以火烧制的印除了法律效应之外，还带着烟绯自己的附加条款。毕竟自然法则只靠总务司是改不掉的。",
+      "descriptionRaw": "唤出烈焰，造成<color=#FF9999FF>火元素范围伤害</color>。\\n命中敌人后，会为烟绯赋予最大数量的丹火印。\\n\\n<i>以火烧制的印除了法律效应之外，还带着烟绯自己的附加条款。毕竟自然法则只靠总务司是改不掉的。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Feiyan_01",
+        "path": "icons/skills/Skill_S_Feiyan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Feiyan_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "170%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            1.696,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104316,
+              "name": "「黄金」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104316"
+            },
+            {
+              "id": 112035,
+              "name": "寻宝鸦印",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112035"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "182%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            1.8232,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "195%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            1.9504,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "212%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.12,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "225%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.2472,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "237%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.3744,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "254%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.544,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "271%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.7136,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "288%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.8832,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "305%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.0528,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "322%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.2224,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "339%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.392,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "360%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.604,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "382%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.816,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "403%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.028,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10485,
+      "kind": "burst",
+      "name": "凭此结契",
+      "description": "引发喷薄爆发的烈火，冲击周围的敌人，造成火元素范围伤害，并为烟绯自己赋予最大数量的丹火印与灼灼效果。\n\n灼灼\n具有如下效果：\n·每间隔一段时间，为烟绯赋予一枚丹火印；\n·提高重击造成的伤害。\n灼灼效果会在烟绯退场与倒下时移除。\n\n「条款齐备，依此立下生死之契。当然，是你死我生啦！」",
+      "descriptionRaw": "引发喷薄爆发的烈火，冲击周围的敌人，造成<color=#FF9999FF>火元素范围伤害</color>，并为烟绯自己赋予最大数量的丹火印与灼灼效果。\\n\\n<color=#FFD780FF>灼灼</color>\\n具有如下效果：\\n·每间隔一段时间，为烟绯赋予一枚丹火印；\\n·提高重击造成的伤害。\\n灼灼效果会在烟绯退场与倒下时移除。\\n\\n<i>「条款齐备，依此立下生死之契。当然，是你死我生啦！」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Feiyan_01",
+        "path": "icons/skills/Skill_E_Feiyan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Feiyan_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "182%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "33%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.824,
+            0.334,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104316,
+              "name": "「黄金」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104316"
+            },
+            {
+              "id": 112035,
+              "name": "寻宝鸦印",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112035"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "196%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "35%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.9608,
+            0.354,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "210%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "37%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.0976,
+            0.374,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "228%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "40%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.28,
+            0.4,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "242%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "42%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.4168,
+            0.42,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104317,
+              "name": "「黄金」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104317"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "255%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "44%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.5536,
+            0.44,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "274%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "47%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.736,
+            0.466,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "292%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "49%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.9184,
+            0.492,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "310%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "52%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.1008,
+            0.518,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104318,
+              "name": "「黄金」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104318"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "328%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "54%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.2832,
+            0.544,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "347%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "57%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.4656,
+            0.57,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "365%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "60%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.648,
+            0.596,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "388%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "62%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.876,
+            0.622,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "410%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "65%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            4.104,
+            0.648,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "433%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "丹火印赋予间隔",
+              "value": "1.0秒",
+              "template": "丹火印赋予间隔|{param4:F1}秒"
+            },
+            {
+              "label": "重击伤害提升",
+              "value": "67%",
+              "template": "重击伤害提升|{param2:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "15.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            4.332,
+            0.674,
+            15,
+            1,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 4821,
+      "name": "关联条款",
+      "description": "烟绯通过重击消耗丹火印时，每枚丹火印会提升烟绯5%的火元素伤害加成，持续6秒。在该效果的持续时间内再次施放重击时，会先移除原有的效果。",
+      "descriptionRaw": "烟绯通过重击消耗丹火印时，每枚丹火印会提升烟绯5%的<color=#FF9999FF>火元素伤害加成</color>，持续6秒。在该效果的持续时间内再次施放重击时，会先移除原有的效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Feiyan_05",
+        "path": "icons/talents/UI_Talent_S_Feiyan_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Feiyan_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 4822,
+      "name": "法兽灼眼",
+      "description": "烟绯主动施放的重击对敌人造成暴击时，会额外造成一次80%攻击力的火元素范围伤害。该伤害视为重击伤害。",
+      "descriptionRaw": "烟绯主动施放的重击对敌人造成暴击时，会额外造成一次80%攻击力的<color=#FF9999FF>火元素范围伤害</color>。该伤害视为重击伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Feiyan_06",
+        "path": "icons/talents/UI_Talent_S_Feiyan_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Feiyan_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 4823,
+      "name": "博闻强记",
+      "description": "在小地图上显示周围的璃月区域特产的位置。",
+      "descriptionRaw": "在小地图上显示周围的<color=#FFD780FF>璃月区域特产</color>的位置。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Collect_Local_Liyue",
+        "path": "icons/talents/UI_Talent_Collect_Local_Liyue.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Collect_Local_Liyue.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 481,
+      "name": "占理不饶人",
+      "description": "烟绯进行重击时，每持有一枚丹火印，都会提高烟绯在咏唱期间的抗打断能力，并额外降低本次重击10%的体力消耗。",
+      "descriptionRaw": "烟绯进行重击时，每持有一枚丹火印，都会提高烟绯在咏唱期间的抗打断能力，并额外降低本次重击10%的体力消耗。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Feiyan_01",
+        "path": "icons/constellations/UI_Talent_S_Feiyan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Feiyan_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 482,
+      "name": "最终解释权",
+      "description": "烟绯的重击对于生命值低于50%的敌人，暴击率提高20%。",
+      "descriptionRaw": "烟绯的重击对于生命值低于50%的敌人，暴击率提高20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Feiyan_02",
+        "path": "icons/constellations/UI_Talent_S_Feiyan_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Feiyan_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 483,
+      "name": "真火炼宝印",
+      "description": "丹书立约的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>丹书立约</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Feiyan_01",
+        "path": "icons/constellations/UI_Talent_U_Feiyan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Feiyan_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 484,
+      "name": "丹书金铁券",
+      "description": "施放凭此结契时：\n生成一个伤害吸收量等于生命值上限45%的护盾，持续15秒。\n该护盾对火元素伤害有250%的吸收效果。",
+      "descriptionRaw": "施放<color=#FFD780FF>凭此结契</color>时：\\n生成一个伤害吸收量等于生命值上限45%的护盾，持续15秒。\\n该护盾对<color=#FF9999FF>火元素伤害</color>有250%的吸收效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Feiyan_03",
+        "path": "icons/constellations/UI_Talent_S_Feiyan_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Feiyan_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 485,
+      "name": "遵法切结书",
+      "description": "凭此结契的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>凭此结契</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Feiyan_02",
+        "path": "icons/constellations/UI_Talent_U_Feiyan_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Feiyan_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 486,
+      "name": "是额外条款",
+      "description": "烟绯持有的丹火印最大数量增加一枚。",
+      "descriptionRaw": "烟绯持有的丹火印最大数量增加一枚。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Feiyan_04",
+        "path": "icons/constellations/UI_Talent_S_Feiyan_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Feiyan_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

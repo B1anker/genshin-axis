@@ -1,0 +1,4893 @@
+{
+  "id": "sayu",
+  "yattaId": "10000053",
+  "catalogId": "sayu",
+  "inCatalog": true,
+  "name": "早柚",
+  "originalName": "早柚",
+  "route": "Sayu",
+  "title": "忍里之貉",
+  "detail": "隶属于「终末番」的忍者。身形小巧，总像没睡饱一样。",
+  "rarity": 4,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "claymore",
+  "weaponTypeName": "双手剑",
+  "region": "INAZUMA",
+  "regionName": "稻妻",
+  "native": "终末番",
+  "constellationName": "小貉座",
+  "bodyType": "LOLI",
+  "birthday": [
+    10,
+    19
+  ],
+  "release": 1628607600,
+  "cv": {
+    "EN": "莉莉·奇",
+    "CHS": "Sakula小舞",
+    "JP": "洲崎绫",
+    "KR": "李智贤"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Sayu",
+    "path": "icons/characters/UI_AvatarIcon_Sayu.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Sayu.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ELEMENT_MASTERY",
+    "name": "元素精通"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 993.8522,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 20.4792,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 62.432476,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 742.4585,
+            "displayValue": 742.46,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 46.64025,
+            "displayValue": 46.64,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 15.29937,
+            "displayValue": 15.3,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101203,
+            "name": "晶化骨髓",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101203"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112038,
+            "name": "骗骗花蜜",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112038"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1269.9948,
+            "displayValue": 1269.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 79.77937,
+            "displayValue": 79.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 26.169975,
+            "displayValue": 26.17,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 24,
+            "displayValue": 24,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101203,
+            "name": "晶化骨髓",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101203"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112038,
+            "name": "骗骗花蜜",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112038"
+          },
+          {
+            "id": 113022,
+            "name": "魔偶机心",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113022"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1973.3765,
+            "displayValue": 1973.38,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 123.964874,
+            "displayValue": 123.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.664116,
+            "displayValue": 40.66,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 48,
+            "displayValue": 48,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101203,
+            "name": "晶化骨髓",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101203"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112039,
+            "name": "微光花蜜",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112039"
+          },
+          {
+            "id": 113022,
+            "name": "魔偶机心",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113022"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2500.9128,
+            "displayValue": 2500.91,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 157.104,
+            "displayValue": 157.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 51.53472,
+            "displayValue": 51.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 48,
+            "displayValue": 48,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101203,
+            "name": "晶化骨髓",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101203"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112039,
+            "name": "微光花蜜",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112039"
+          },
+          {
+            "id": 113022,
+            "name": "魔偶机心",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113022"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3028.449,
+            "displayValue": 3028.45,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 190.24312,
+            "displayValue": 190.24,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 62.405327,
+            "displayValue": 62.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 72,
+            "displayValue": 72,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101203,
+            "name": "晶化骨髓",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101203"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112040,
+            "name": "原素花蜜",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112040"
+          },
+          {
+            "id": 113022,
+            "name": "魔偶机心",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113022"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3555.9854,
+            "displayValue": 3555.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 223.38225,
+            "displayValue": 223.38,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 73.27593,
+            "displayValue": 73.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 96,
+            "displayValue": 96,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101203,
+            "name": "晶化骨髓",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101203"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112040,
+            "name": "原素花蜜",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112040"
+          },
+          {
+            "id": 113022,
+            "name": "魔偶机心",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113022"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 993.85,
+      "atk": 20.48,
+      "def": 62.43
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2553.21,
+      "atk": 52.61,
+      "def": 160.39
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3295.66,
+      "atk": 67.91,
+      "def": 207.03
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4936.51,
+      "atk": 101.72,
+      "def": 310.11
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5464.05,
+      "atk": 112.59,
+      "def": 343.24,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 24.0,
+        "displayValue": 24.0,
+        "isPercent": false
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6284.97,
+      "atk": 129.51,
+      "def": 394.81,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 24.0,
+        "displayValue": 24.0,
+        "isPercent": false
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6988.35,
+      "atk": 144.0,
+      "def": 439.0,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7809.28,
+      "atk": 160.92,
+      "def": 490.57,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8336.81,
+      "atk": 171.79,
+      "def": 523.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9156.74,
+      "atk": 188.68,
+      "def": 575.21,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 9684.28,
+      "atk": 199.55,
+      "def": 608.35,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 72.0,
+        "displayValue": 72.0,
+        "isPercent": false
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10505.2,
+      "atk": 216.47,
+      "def": 659.92,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 72.0,
+        "displayValue": 72.0,
+        "isPercent": false
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11032.74,
+      "atk": 227.34,
+      "def": 693.06,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 11853.66,
+      "atk": 244.26,
+      "def": 744.63,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12263.12,
+      "atk": 275.41,
+      "def": 770.35,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 12673.59,
+      "atk": 306.57,
+      "def": 796.14,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10531,
+      "kind": "normal",
+      "name": "忍刀·终末番",
+      "description": "普通攻击\n进行至多四段的连续挥砍。\n\n重击\n持续消耗体力，旋转大剑攻击周围的敌人。\n停止旋转时，会进行一次格外有力的挥砍。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续挥砍。\\n\\n<color=#FFD780FF>重击</color>\\n持续消耗体力，旋转大剑攻击周围的敌人。\\n停止旋转时，会进行一次格外有力的挥砍。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_04",
+        "path": "icons/skills/Skill_A_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_04.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "43.4%+43.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "98.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "62.5%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "113%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.6%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.7224,
+            0.7138,
+            0.4343,
+            0.4343,
+            0.98126,
+            0.625455,
+            1.1309,
+            40,
+            5,
+            0.745878,
+            1.49144,
+            1.862889,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104326,
+              "name": "「天光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104326"
+            },
+            {
+              "id": 112038,
+              "name": "骗骗花蜜",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112038"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "78.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "47.0%+47.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "106.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "67.6%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "122%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "80.7%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "161%/201%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.7812,
+            0.7719,
+            0.46965,
+            0.46965,
+            1.06113,
+            0.676364,
+            1.22295,
+            40,
+            5,
+            0.806589,
+            1.612836,
+            2.01452,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "84.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "83.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "50.5%+50.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "114.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "72.7%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "132%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "86.7%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "173%/217%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.84,
+            0.83,
+            0.505,
+            0.505,
+            1.141,
+            0.727273,
+            1.315,
+            40,
+            5,
+            0.8673,
+            1.734233,
+            2.16615,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "92.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "91.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.5%+55.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "125.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "80.0%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "145%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "95.4%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "191%/238%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.924,
+            0.913,
+            0.5555,
+            0.5555,
+            1.2551,
+            0.8,
+            1.4465,
+            40,
+            5,
+            0.95403,
+            1.907656,
+            2.382765,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "98.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "97.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "59.1%+59.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "133.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "85.1%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "154%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.5%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "203%/253%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.9828,
+            0.9711,
+            0.59085,
+            0.59085,
+            1.33497,
+            0.850909,
+            1.53855,
+            40,
+            5,
+            1.014741,
+            2.029052,
+            2.534396,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "105.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "103.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "63.1%+63.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "142.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "90.9%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "164%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "108.4%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "217%/271%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.05,
+            1.0375,
+            0.63125,
+            0.63125,
+            1.42625,
+            0.909091,
+            1.64375,
+            40,
+            5,
+            1.084125,
+            2.167791,
+            2.707688,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "114.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "112.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "68.7%+68.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "155.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "98.9%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "179%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "118.0%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "236%/295%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.1424,
+            1.1288,
+            0.6868,
+            0.6868,
+            1.55176,
+            0.989091,
+            1.7884,
+            40,
+            5,
+            1.179528,
+            2.358556,
+            2.945964,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "123.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "122.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.2%+74.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "167.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "106.9%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "193%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "127.5%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "255%/318%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.2348,
+            1.2201,
+            0.74235,
+            0.74235,
+            1.67727,
+            1.069091,
+            1.93305,
+            40,
+            5,
+            1.274931,
+            2.549322,
+            3.184241,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "132.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "131.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "79.8%+79.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "180.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "114.9%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "208%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "137.0%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "274%/342%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.3272,
+            1.3114,
+            0.7979,
+            0.7979,
+            1.80278,
+            1.149091,
+            2.0777,
+            40,
+            5,
+            1.370334,
+            2.740087,
+            3.422517,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "142.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "141.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "85.9%+85.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "194.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "123.6%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "224%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "147.4%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "295%/368%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.428,
+            1.411,
+            0.8585,
+            0.8585,
+            1.9397,
+            1.236364,
+            2.2355,
+            40,
+            5,
+            1.47441,
+            2.948195,
+            3.682455,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "154.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "152.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "92.8%+92.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "209.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "133.6%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "242%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "157.8%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "316%/394%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.5435,
+            1.525125,
+            0.927937,
+            0.927937,
+            2.096588,
+            1.336364,
+            2.416313,
+            40,
+            5,
+            1.578486,
+            3.156303,
+            3.942393,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "167.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "165.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "101.0%+101.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "228.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "145.4%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "263%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "168.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "336%/420%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.679328,
+            1.659336,
+            1.009596,
+            1.009596,
+            2.281087,
+            1.453964,
+            2.628948,
+            40,
+            5,
+            1.682562,
+            3.364411,
+            4.202331,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "181.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "179.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "109.1%+109.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "246.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "157.2%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "284%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "178.7%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "357%/446%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.815156,
+            1.793547,
+            1.091255,
+            1.091255,
+            2.465587,
+            1.571564,
+            2.841584,
+            40,
+            5,
+            1.786638,
+            3.572519,
+            4.462269,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "195.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "192.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "117.3%+117.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "265.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "168.9%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "305%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "189.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "378%/472%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.950984,
+            1.927758,
+            1.172913,
+            1.172913,
+            2.650087,
+            1.689164,
+            3.054219,
+            40,
+            5,
+            1.890714,
+            3.780627,
+            4.722207,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "209.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "207.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "126.2%+126.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "285.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "181.7%",
+              "template": "重击循环伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "329%",
+              "template": "重击终结伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param8:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "199.5%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "399%/498%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            2.09916,
+            2.07417,
+            1.261995,
+            1.261995,
+            2.851359,
+            1.817455,
+            3.286185,
+            40,
+            5,
+            1.99479,
+            3.988735,
+            4.982145,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10532,
+      "kind": "skill",
+      "name": "呜呼流·风隐急进",
+      "description": "忍法·呜呼流的独创奥义！以风驰电掣之势席卷战场的绝技！\n蜷缩成高速滚动的风风轮，冲撞触及的敌人造成风元素伤害，并在结束时使出风风轮舞踢，造成风元素范围伤害。\n\n点按\n进入风风轮状态，向前滚动一小段距离，并使出风风轮舞踢。\n\n长按\n以风风轮之姿持续滚动，并在该状态下提高早柚的抗打断能力。\n期间，早柚可以控制滚动的方向，并能通过再次施放技能，提前结束状态使出相比点按更为强大的风风轮舞踢。\n该技能通过长按施放时，能发生元素转化。\n\n持续至多10秒。效果结束时，技能将进入冷却。在风风轮状态下持续的时间越长，冷却时间越长。\n\n元素转化\n若早柚在风风轮状态下，接触了水元素/火元素/冰元素/雷元素，则会获得对应元素属性，使风风轮与风风轮舞踢额外造成该元素的附加伤害。\n元素转化在技能持续期间仅会发生一次。\n\n早柚闭着眼睛都能熟练施展出来。原本用于逃跑，有了神之眼之后，终于能趁机让敌人吃些苦头了。",
+      "descriptionRaw": "忍法·呜呼流的独创奥义！以风驰电掣之势席卷战场的绝技！\\n蜷缩成高速滚动的风风轮，冲撞触及的敌人造成<color=#80FFD7FF>风元素伤害</color>，并在结束时使出风风轮舞踢，造成<color=#80FFD7FF>风元素范围伤害</color>。\\n\\n<color=#FFD780FF>点按</color>\\n进入风风轮状态，向前滚动一小段距离，并使出风风轮舞踢。\\n\\n<color=#FFD780FF>长按</color>\\n以风风轮之姿持续滚动，并在该状态下提高早柚的抗打断能力。\\n期间，早柚可以控制滚动的方向，并能通过再次施放技能，提前结束状态使出相比点按更为强大的风风轮舞踢。\\n该技能通过长按施放时，能发生元素转化。\\n\\n持续至多10秒。效果结束时，技能将进入冷却。在风风轮状态下持续的时间越长，冷却时间越长。\\n\\n<color=#FFD780FF>元素转化</color>\\n若早柚在风风轮状态下，接触了<color=#80C0FFFF>水元素</color>/<color=#FF9999FF>火元素</color>/<color=#99FFFFFF>冰元素</color>/<color=#FFACFFFF>雷元素</color>，则会获得对应元素属性，使风风轮与风风轮舞踢额外造成该元素的附加伤害。\\n元素转化在技能持续期间仅会发生一次。\\n\\n<i>早柚闭着眼睛都能熟练施展出来。原本用于逃跑，有了神之眼之后，终于能趁机让敌人吃些苦头了。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Sayu_01",
+        "path": "icons/skills/Skill_S_Sayu_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Sayu_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "36.0%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "158.4%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "217.6%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "16.8%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "76.2%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.36,
+            0.168,
+            1.584,
+            2.176,
+            0.7616,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104326,
+              "name": "「天光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104326"
+            },
+            {
+              "id": 112038,
+              "name": "骗骗花蜜",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112038"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "38.7%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "170.3%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "233.9%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "18.1%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "81.9%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.387,
+            0.1806,
+            1.7028,
+            2.3392,
+            0.81872,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "41.4%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "182.2%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "250.2%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "19.3%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "87.6%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.414,
+            0.1932,
+            1.8216,
+            2.5024,
+            0.87584,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "45.0%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "198.0%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "272.0%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "21.0%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "95.2%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.45,
+            0.21,
+            1.98,
+            2.72,
+            0.952,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "47.7%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "209.9%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "288.3%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "22.3%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "100.9%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.477,
+            0.2226,
+            2.0988,
+            2.8832,
+            1.00912,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "50.4%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "221.8%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "304.6%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "23.5%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "106.6%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.504,
+            0.2352,
+            2.2176,
+            3.0464,
+            1.06624,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "54.0%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "237.6%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "326.4%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "25.2%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "114.2%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.54,
+            0.252,
+            2.376,
+            3.264,
+            1.1424,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "57.6%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "253.4%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "348.2%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "26.9%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "121.9%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.576,
+            0.2688,
+            2.5344,
+            3.4816,
+            1.21856,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "61.2%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "269.3%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "369.9%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "28.6%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "129.5%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.612,
+            0.2856,
+            2.6928,
+            3.6992,
+            1.29472,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "64.8%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "285.1%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "391.7%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "30.2%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "137.1%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.648,
+            0.3024,
+            2.8512,
+            3.9168,
+            1.37088,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "68.4%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "301.0%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "413.4%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "31.9%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "144.7%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.684,
+            0.3192,
+            3.0096,
+            4.1344,
+            1.44704,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "72.0%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "316.8%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "435.2%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "33.6%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "152.3%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.72,
+            0.336,
+            3.168,
+            4.352,
+            1.5232,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "76.5%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "336.6%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "462.4%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "35.7%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "161.8%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.765,
+            0.357,
+            3.366,
+            4.624,
+            1.6184,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "81.0%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "356.4%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "489.6%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "37.8%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "171.4%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.81,
+            0.378,
+            3.564,
+            4.896,
+            1.7136,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "风风轮伤害",
+              "value": "85.5%",
+              "template": "风风轮伤害|{param1:F1P}"
+            },
+            {
+              "label": "风风轮舞踢点按伤害",
+              "value": "376.2%",
+              "template": "风风轮舞踢点按伤害|{param3:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按伤害",
+              "value": "516.8%",
+              "template": "风风轮舞踢长按伤害|{param4:F1P}"
+            },
+            {
+              "label": "风风轮附带元素伤害",
+              "value": "39.9%",
+              "template": "风风轮附带元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "风风轮舞踢长按附带元素伤害",
+              "value": "180.9%",
+              "template": "风风轮舞踢长按附带元素伤害|{param5:F1P}"
+            },
+            {
+              "label": "长按最大持续时间",
+              "value": "10.0秒",
+              "template": "长按最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0到11.0秒",
+              "template": "冷却时间|{param7:F1}到{param8:F1}秒"
+            }
+          ],
+          "params": [
+            0.855,
+            0.399,
+            3.762,
+            5.168,
+            1.8088,
+            10,
+            6,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10535,
+      "kind": "burst",
+      "name": "呜呼流·影貉缭乱",
+      "description": "忍法·呜呼流的另一个独创奥义！能创造出替早柚干活的帮手！\n对身边的敌人造成风元素伤害，为队伍中附近的所有角色恢复生命值，回复量受益于早柚的攻击力，并召唤出「不倒貉貉」。\n\n不倒貉貉\n周期性地根据附近的状况，采取其中一种行动：\n·附近的角色如果生命值均高于70%，不倒貉貉会攻击附近的一名敌人，造成风元素伤害；\n·附近场上如果存在生命值低于或等于70%的角色，会为附近场上生命值百分比最低的角色恢复生命值，回复量受益于早柚的攻击力。若附近不存在敌人，即使角色的生命值均高于70%，也会为角色恢复生命值。\n\n不懂忍术的人都非常希望早柚能多多展示一下这个，也有人试图找早柚学习。可早柚只想睡觉，不想被打扰。",
+      "descriptionRaw": "忍法·呜呼流的另一个独创奥义！能创造出替早柚干活的帮手！\\n对身边的敌人造成<color=#80FFD7FF>风元素伤害</color>，为队伍中附近的所有角色恢复生命值，回复量受益于早柚的攻击力，并召唤出「不倒貉貉」。\\n\\n<color=#FFD780FF>不倒貉貉</color>\\n周期性地根据附近的状况，采取其中一种行动：\\n·附近的角色如果生命值均高于70%，不倒貉貉会攻击附近的一名敌人，造成<color=#80FFD7FF>风元素伤害</color>；\\n·附近场上如果存在生命值低于或等于70%的角色，会为附近场上生命值百分比最低的角色恢复生命值，回复量受益于早柚的攻击力。若附近不存在敌人，即使角色的生命值均高于70%，也会为角色恢复生命值。\\n\\n<i>不懂忍术的人都非常希望早柚能多多展示一下这个，也有人试图找早柚学习。可早柚只想睡觉，不想被打扰。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Sayu_01",
+        "path": "icons/skills/Skill_E_Sayu_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Sayu_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "117%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "92.2%攻击力+577",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "52%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "79.9%攻击力+500",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.168,
+            577.3388,
+            0.9216,
+            0.52,
+            500.3603,
+            0.79872,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104326,
+              "name": "「天光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104326"
+            },
+            {
+              "id": 112038,
+              "name": "骗骗花蜜",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112038"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "126%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "99.1%攻击力+635",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "56%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "85.9%攻击力+550",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.2556,
+            635.0807,
+            0.99072,
+            0.559,
+            550.40326,
+            0.858624,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "134%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "106.0%攻击力+698",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "60%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "91.9%攻击力+605",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.3432,
+            697.63446,
+            1.05984,
+            0.598,
+            604.6165,
+            0.918528,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "146%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "115.2%攻击力+765",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "65%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "99.8%攻击力+663",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.46,
+            765,
+            1.152,
+            0.65,
+            663,
+            0.9984,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "155%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "122.1%攻击力+837",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "69%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "105.8%攻击力+726",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.5476,
+            837.17737,
+            1.22112,
+            0.689,
+            725.5537,
+            1.058304,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104327,
+              "name": "「天光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104327"
+            },
+            {
+              "id": 112039,
+              "name": "微光花蜜",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112039"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "164%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "129.0%攻击力+914",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "73%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "111.8%攻击力+792",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.6352,
+            914.16656,
+            1.29024,
+            0.728,
+            792.2777,
+            1.118208,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "175%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "138.2%攻击力+996",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "78%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "119.8%攻击力+863",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.752,
+            995.96765,
+            1.3824,
+            0.78,
+            863.17194,
+            1.19808,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "187%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "147.5%攻击力+1083",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "83%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "127.8%攻击力+938",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.8688,
+            1082.5804,
+            1.47456,
+            0.832,
+            938.2364,
+            1.277952,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "199%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "156.7%攻击力+1174",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "88%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "135.8%攻击力+1017",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.9856,
+            1174.0051,
+            1.56672,
+            0.884,
+            1017.4711,
+            1.357824,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104328,
+              "name": "「天光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104328"
+            },
+            {
+              "id": 112040,
+              "name": "原素花蜜",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112040"
+            },
+            {
+              "id": 113019,
+              "name": "鎏金之鳞",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113019"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "210%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "165.9%攻击力+1270",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "94%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "143.8%攻击力+1101",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.1024,
+            1270.2417,
+            1.65888,
+            0.936,
+            1100.8761,
+            1.437696,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "222%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "175.1%攻击力+1371",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "99%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "151.8%攻击力+1188",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.2192,
+            1371.29,
+            1.75104,
+            0.988,
+            1188.4513,
+            1.517568,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "234%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "184.3%攻击力+1477",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "104%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "159.7%攻击力+1280",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.336,
+            1477.1501,
+            1.8432,
+            1.04,
+            1280.1968,
+            1.59744,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "248%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "195.8%攻击力+1588",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "110%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "169.7%攻击力+1376",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.482,
+            1587.8221,
+            1.9584,
+            1.105,
+            1376.1125,
+            1.69728,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "263%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "207.4%攻击力+1703",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "117%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "179.7%攻击力+1476",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.628,
+            1703.3059,
+            2.0736,
+            1.17,
+            1476.1985,
+            1.79712,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能发动伤害",
+              "value": "277%",
+              "template": "技能发动伤害|{param1:P}"
+            },
+            {
+              "label": "技能发动治疗量",
+              "value": "218.9%攻击力+1824",
+              "template": "技能发动治疗量|{param3:F1P}攻击力+{param2:I}"
+            },
+            {
+              "label": "不倒貉貉伤害",
+              "value": "124%",
+              "template": "不倒貉貉伤害|{param4:P}"
+            },
+            {
+              "label": "不倒貉貉治疗量",
+              "value": "189.7%攻击力+1580",
+              "template": "不倒貉貉治疗量|{param6:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.774,
+            1823.6016,
+            2.1888,
+            1.235,
+            1580.4547,
+            1.89696,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 5321,
+      "name": "更加合适的人选",
+      "description": "早柚在场上触发扩散或星扩散反应时，为队伍中自己的角色以及附近的友方角色恢复300点生命值。除此之外，早柚的每点元素精通将额外恢复1.2点生命值。\n该效果每2秒只能触发一次。",
+      "descriptionRaw": "早柚在场上触发扩散或星扩散反应时，为队伍中自己的角色以及附近的友方角色恢复300点生命值。除此之外，早柚的每点元素精通将额外恢复1.2点生命值。\\n该效果每2秒只能触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sayu_05",
+        "path": "icons/talents/UI_Talent_S_Sayu_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sayu_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 5322,
+      "name": "早柚不用工作啦",
+      "description": "呜呼流·影貉缭乱的不倒貉貉获得如下效果：\n·为角色恢复生命值时，将为该角色身边的其他场上角色恢复相当于回复量20%的生命值；\n·攻击敌人时，扩大造成伤害的范围。",
+      "descriptionRaw": "<color=#FFD780FF>呜呼流·影貉缭乱</color>的不倒貉貉获得如下效果：\\n·为角色恢复生命值时，将为该角色身边的其他场上角色恢复相当于回复量20%的生命值；\\n·攻击敌人时，扩大造成伤害的范围。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sayu_06",
+        "path": "icons/talents/UI_Talent_S_Sayu_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sayu_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 5323,
+      "name": "呜呼流·屏息秘传",
+      "description": "早柚在队伍中时，队伍中自己的角色接近晶蝶等部分生物时，不会惊动它们。\n有效对象可参考图鉴中「生物志 / 野生动物」的「其他」分类。",
+      "descriptionRaw": "早柚在队伍中时，队伍中自己的角色接近晶蝶等部分生物时，不会惊动它们。\\n有效对象可参考图鉴中「生物志 / 野生动物」的「其他」分类。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sayu_07",
+        "path": "icons/talents/UI_Talent_S_Sayu_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sayu_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 531,
+      "name": "一心二用之术",
+      "description": "呜呼流·影貉缭乱的不倒貉貉的行动将忽视生命值限制，能同时攻击附近的敌人并为角色恢复生命值。",
+      "descriptionRaw": "<color=#FFD780FF>呜呼流·影貉缭乱</color>的不倒貉貉的行动将忽视生命值限制，能同时攻击附近的敌人并为角色恢复生命值。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sayu_01",
+        "path": "icons/constellations/UI_Talent_S_Sayu_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sayu_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 532,
+      "name": "理清逃跑路线",
+      "description": "呜呼流·风隐急进获得如下效果：\n·点按施放时，风风轮舞踢造成的伤害提高3.3%；\n·处于长按施放后的风风轮状态下时，每0.5秒，就会使这次施展的风风轮舞踢造成的伤害提高3.3%。通过这种方式，风风轮舞踢造成的伤害至多可以提高66%。",
+      "descriptionRaw": "<color=#FFD780FF>呜呼流·风隐急进</color>获得如下效果：\\n·点按施放时，风风轮舞踢造成的伤害提高3.3%；\\n·处于长按施放后的风风轮状态下时，每0.5秒，就会使这次施展的风风轮舞踢造成的伤害提高3.3%。通过这种方式，风风轮舞踢造成的伤害至多可以提高66%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sayu_02",
+        "path": "icons/constellations/UI_Talent_S_Sayu_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sayu_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 533,
+      "name": "都交给分身吧",
+      "description": "呜呼流·影貉缭乱的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>呜呼流·影貉缭乱</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Sayu_02",
+        "path": "icons/constellations/UI_Talent_U_Sayu_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Sayu_02.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 534,
+      "name": "偷懒的新方法",
+      "description": "早柚在场上触发扩散或星扩散反应时，将恢复1.2点元素能量。\n该效果每2秒只能触发一次。",
+      "descriptionRaw": "早柚在场上触发扩散或星扩散反应时，将恢复1.2点元素能量。\\n该效果每2秒只能触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sayu_03",
+        "path": "icons/constellations/UI_Talent_S_Sayu_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sayu_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 535,
+      "name": "快是第一奥义",
+      "description": "呜呼流·风隐急进的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>呜呼流·风隐急进</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Sayu_01",
+        "path": "icons/constellations/UI_Talent_U_Sayu_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Sayu_01.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 536,
+      "name": "呼呼大睡时间",
+      "description": "早柚自己通过呜呼流·影貉缭乱召唤的不倒貉貉的攻击与回复量，受益于早柚的元素精通。早柚的每点元素精通，能产生如下效果：\n·使不倒貉貉的攻击额外造成0.2%攻击力的伤害。通过这种方式至多额外造成400%攻击力的伤害；\n·使不倒貉貉的回复量提高3点。通过这种方式，至多提高6000点回复量。",
+      "descriptionRaw": "早柚自己通过<color=#FFD780FF>呜呼流·影貉缭乱</color>召唤的不倒貉貉的攻击与回复量，受益于早柚的元素精通。早柚的每点元素精通，能产生如下效果：\\n·使不倒貉貉的攻击额外造成0.2%攻击力的伤害。通过这种方式至多额外造成400%攻击力的伤害；\\n·使不倒貉貉的回复量提高3点。通过这种方式，至多提高6000点回复量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Sayu_04",
+        "path": "icons/constellations/UI_Talent_S_Sayu_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Sayu_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

@@ -1,0 +1,4443 @@
+{
+  "id": "dori",
+  "yattaId": "10000068",
+  "catalogId": "dori",
+  "inCatalog": true,
+  "name": "多莉",
+  "originalName": "多莉",
+  "route": "Dori",
+  "title": "梦园藏金",
+  "detail": "神出鬼没的旅行百货商人，最喜欢亮闪闪的摩拉。",
+  "rarity": 4,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "claymore",
+  "weaponTypeName": "双手剑",
+  "region": "SUMERU",
+  "regionName": "须弥",
+  "native": "艾尔卡萨扎莱宫",
+  "constellationName": "神灯座",
+  "bodyType": "LOLI",
+  "birthday": [
+    12,
+    21
+  ],
+  "release": 1662735600,
+  "cv": {
+    "EN": "安洁丽·库娜帕内妮",
+    "CHS": "王晓彤",
+    "JP": "金田朋子",
+    "KR": "李明浩"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Dori",
+    "path": "icons/characters/UI_AvatarIcon_Dori.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Dori.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_HP_PERCENT",
+    "name": "生命值"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1039.4418,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 18.6984,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 60.6585,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 776.5162,
+            "displayValue": 776.52,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 45.315,
+            "displayValue": 45.31,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 13.96899,
+            "displayValue": 13.97,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112065,
+            "name": "褪色红绸",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112065"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1328.2513,
+            "displayValue": 1328.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 77.5125,
+            "displayValue": 77.51,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.894325,
+            "displayValue": 23.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112065,
+            "name": "褪色红绸",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112065"
+          },
+          {
+            "id": 113037,
+            "name": "藏雷野实",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113037"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2063.8984,
+            "displayValue": 2063.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 120.4425,
+            "displayValue": 120.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 37.128105,
+            "displayValue": 37.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112066,
+            "name": "镶边红绸",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112066"
+          },
+          {
+            "id": 113037,
+            "name": "藏雷野实",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113037"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2615.6335,
+            "displayValue": 2615.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 152.64,
+            "displayValue": 152.64,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 47.05344,
+            "displayValue": 47.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112066,
+            "name": "镶边红绸",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112066"
+          },
+          {
+            "id": 113037,
+            "name": "藏雷野实",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113037"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3167.3687,
+            "displayValue": 3167.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 184.8375,
+            "displayValue": 184.84,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 56.978775,
+            "displayValue": 56.98,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112067,
+            "name": "织金红绸",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112067"
+          },
+          {
+            "id": 113037,
+            "name": "藏雷野实",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113037"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3719.104,
+            "displayValue": 3719.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 217.035,
+            "displayValue": 217.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 66.90411,
+            "displayValue": 66.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101217,
+            "name": "劫波莲",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101217"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112067,
+            "name": "织金红绸",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112067"
+          },
+          {
+            "id": 113037,
+            "name": "藏雷野实",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113037"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1039.44,
+      "atk": 18.7,
+      "def": 60.66
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2670.33,
+      "atk": 48.04,
+      "def": 155.83
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3446.84,
+      "atk": 62.01,
+      "def": 201.15
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5162.96,
+      "atk": 92.88,
+      "def": 301.29
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5714.7,
+      "atk": 102.8,
+      "def": 333.49,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6573.27,
+      "atk": 118.25,
+      "def": 383.6,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7308.92,
+      "atk": 131.48,
+      "def": 426.53,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8167.5,
+      "atk": 146.93,
+      "def": 476.63,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8719.24,
+      "atk": 156.85,
+      "def": 508.83,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9576.78,
+      "atk": 172.28,
+      "def": 558.87,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10128.51,
+      "atk": 182.2,
+      "def": 591.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10987.09,
+      "atk": 197.65,
+      "def": 641.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11538.82,
+      "atk": 207.57,
+      "def": 673.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12397.4,
+      "atk": 223.02,
+      "def": 723.47,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12825.65,
+      "atk": 251.46,
+      "def": 748.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13254.94,
+      "atk": 279.92,
+      "def": 773.52,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10681,
+      "kind": "normal",
+      "name": "妙显剑舞·改",
+      "description": "普通攻击\n进行至多三段的连续挥砍。\n\n重击\n持续消耗体力，旋转大剑攻击周围的敌人。\n停止旋转时，会进行一次格外有力的挥砍。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的连续挥砍。\\n\\n<color=#FFD780FF>重击</color>\\n持续消耗体力，旋转大剑攻击周围的敌人。\\n停止旋转时，会进行一次格外有力的挥砍。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_04",
+        "path": "icons/skills/Skill_A_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_04.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "90.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "41.1%+43.1%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "128.4%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "62.5%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "113%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.6%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.90214,
+            0.410736,
+            0.431204,
+            1.28398,
+            0.625455,
+            1.1309,
+            40,
+            5,
+            0.745878,
+            1.49144,
+            1.862889,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112065,
+              "name": "褪色红绸",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112065"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "97.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "44.4%+46.6%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "138.8%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "67.6%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "122%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "80.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "161%/201%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.97557,
+            0.444168,
+            0.466302,
+            1.38849,
+            0.676364,
+            1.22295,
+            40,
+            5,
+            0.806589,
+            1.612836,
+            2.01452,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "104.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.8%+50.1%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "149.3%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "72.7%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "132%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "86.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "173%/217%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.049,
+            0.4776,
+            0.5014,
+            1.493,
+            0.727273,
+            1.315,
+            40,
+            5,
+            0.8673,
+            1.734233,
+            2.16615,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "115.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.5%+55.2%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "164.2%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "80.0%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "145%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "95.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "191%/238%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.1539,
+            0.52536,
+            0.55154,
+            1.6423,
+            0.8,
+            1.4465,
+            40,
+            5,
+            0.95403,
+            1.907656,
+            2.382765,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "122.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.9%+58.7%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "174.7%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "85.1%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "154%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "203%/253%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.22733,
+            0.558792,
+            0.586638,
+            1.74681,
+            0.850909,
+            1.53855,
+            40,
+            5,
+            1.014741,
+            2.029052,
+            2.534396,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "131.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.7%+62.7%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "186.6%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "90.9%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "164%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "108.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "217%/271%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.31125,
+            0.597,
+            0.62675,
+            1.86625,
+            0.909091,
+            1.64375,
+            40,
+            5,
+            1.084125,
+            2.167791,
+            2.707688,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "142.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.0%+68.2%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "203.0%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "98.9%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "179%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "118.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "236%/295%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.42664,
+            0.649536,
+            0.681904,
+            2.03048,
+            0.989091,
+            1.7884,
+            40,
+            5,
+            1.179528,
+            2.358556,
+            2.945964,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "154.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.2%+73.7%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "219.5%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "106.9%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "193%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "127.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "255%/318%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.54203,
+            0.702072,
+            0.737058,
+            2.19471,
+            1.069091,
+            1.93305,
+            40,
+            5,
+            1.274931,
+            2.549322,
+            3.184241,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "165.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.5%+79.2%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "235.9%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "114.9%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "208%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "137.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "274%/342%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.65742,
+            0.754608,
+            0.792212,
+            2.35894,
+            1.149091,
+            2.0777,
+            40,
+            5,
+            1.370334,
+            2.740087,
+            3.422517,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "178.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "81.2%+85.2%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "253.8%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "123.6%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "224%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "147.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "295%/368%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.7833,
+            0.81192,
+            0.85238,
+            2.5381,
+            1.236364,
+            2.2355,
+            40,
+            5,
+            1.47441,
+            2.948195,
+            3.682455,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "190.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "86.9%+91.3%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "271.7%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "133.6%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "242%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "157.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "316%/394%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.90918,
+            0.869232,
+            0.912548,
+            2.71726,
+            1.336364,
+            2.416313,
+            40,
+            5,
+            1.578486,
+            3.156303,
+            3.942393,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "203.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "92.7%+97.3%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "289.6%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "145.4%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "263%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "168.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "336%/420%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            2.03506,
+            0.926544,
+            0.972716,
+            2.89642,
+            1.453964,
+            2.628948,
+            40,
+            5,
+            1.682562,
+            3.364411,
+            4.202331,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "216.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "98.4%+103.3%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "307.6%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "157.2%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "284%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "178.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "357%/446%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            2.16094,
+            0.983856,
+            1.032884,
+            3.07558,
+            1.571564,
+            2.841584,
+            40,
+            5,
+            1.786638,
+            3.572519,
+            4.462269,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "228.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "104.1%+109.3%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "325.5%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "168.9%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "305%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "189.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "378%/472%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            2.28682,
+            1.041168,
+            1.093052,
+            3.25474,
+            1.689164,
+            3.054219,
+            40,
+            5,
+            1.890714,
+            3.780627,
+            4.722207,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "241.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "109.8%+115.3%",
+              "template": "二段伤害|{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "343.4%",
+              "template": "三段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "181.7%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "329%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "199.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "399%/498%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            2.4127,
+            1.09848,
+            1.15322,
+            3.4339,
+            1.817455,
+            3.286185,
+            40,
+            5,
+            1.99479,
+            3.988735,
+            4.982145,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10682,
+      "kind": "skill",
+      "name": "镇灵之灯·烦恼解决炮",
+      "description": "示意镇灵之灯向敌人发射断除烦恼炮，造成雷元素伤害。\n断除烦恼炮命中后，将会产生2枚能自行追踪附近敌人的售后服务弹，造成雷元素伤害。\n\n据说，无论想要解决什么样的烦恼，只要出价足够合适，多莉都能办得到。",
+      "descriptionRaw": "示意镇灵之灯向敌人发射断除烦恼炮，造成<color=#FFACFFFF>雷元素伤害</color>。\\n断除烦恼炮命中后，将会产生2枚能自行追踪附近敌人的售后服务弹，造成<color=#FFACFFFF>雷元素伤害</color>。\\n\\n<i>据说，无论想要解决什么样的烦恼，只要出价足够合适，多莉都能办得到。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Dori_01",
+        "path": "icons/skills/Skill_S_Dori_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Dori_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "147.3%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "31.6%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.4728,
+            0.3156,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112065,
+              "name": "褪色红绸",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112065"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "158.3%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "33.9%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.58326,
+            0.33927,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "169.4%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "36.3%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.69372,
+            0.36294,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "184.1%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "39.5%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.841,
+            0.3945,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "195.1%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "41.8%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.95146,
+            0.41817,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "206.2%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "44.2%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.06192,
+            0.44184,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "220.9%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "47.3%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.2092,
+            0.4734,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "235.6%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "50.5%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.35648,
+            0.50496,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "250.4%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "53.7%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.50376,
+            0.53652,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "265.1%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "56.8%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.65104,
+            0.56808,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "279.8%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "60.0%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.79832,
+            0.59964,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "294.6%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "63.1%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.9456,
+            0.6312,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "313.0%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "67.1%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.1297,
+            0.67065,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "331.4%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "71.0%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.3138,
+            0.7101,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "断除烦恼炮伤害",
+              "value": "349.8%",
+              "template": "断除烦恼炮伤害|{param1:F1P}"
+            },
+            {
+              "label": "售后服务弹伤害",
+              "value": "75.0%",
+              "template": "售后服务弹伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            3.4979,
+            0.74955,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10685,
+      "kind": "burst",
+      "name": "卡萨扎莱宫的无微不至",
+      "description": "召唤灯中幽精，为顾客提供形形色色的帮助。\n\n灯中幽精\n会与附近的角色相连。与灯中幽精相连的角色将会：\n·持续恢复生命值，回复量受益于多莉的生命值上限；\n·持续获得元素能量；\n·处于雷元素附着状态下。\n\n此外，角色与灯中幽精之间的连接触碰敌人时，将每0.4秒对敌人造成一次雷元素伤害。\n\n同时只能存在一个灯中幽精。\n\n「嗯？客人是挑中了这盏灯吗？哎呀…您的品味还真好呢！只不过，这个可是无价之宝。就比如说，不管别人出多少摩拉，客人您也不会把您旁边那个小吉祥物卖出去吧？」",
+      "descriptionRaw": "召唤灯中幽精，为顾客提供形形色色的帮助。\\n\\n<color=#FFD780FF>灯中幽精</color>\\n会与附近的角色相连。与灯中幽精相连的角色将会：\\n·持续恢复生命值，回复量受益于多莉的生命值上限；\\n·持续获得元素能量；\\n·处于<color=#FFACFFFF>雷元素附着</color>状态下。\\n\\n此外，角色与灯中幽精之间的连接触碰敌人时，将每0.4秒对敌人造成一次<color=#FFACFFFF>雷元素伤害</color>。\\n\\n同时只能存在一个灯中幽精。\\n\\n<i>「嗯？客人是挑中了这盏灯吗？哎呀…您的品味还真好呢！只不过，这个可是无价之宝。就比如说，不管别人出多少摩拉，客人您也不会把您旁边那个小吉祥物卖出去吧？」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Dori_01",
+        "path": "icons/skills/Skill_E_Dori_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Dori_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "16%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "6.7%生命值上限+642",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "1.6",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.158824,
+            0.0667,
+            641.97955,
+            1.6,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112065,
+              "name": "褪色红绸",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112065"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "17%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "7.2%生命值上限+706",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "1.7",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.170736,
+            0.071702,
+            706.18646,
+            1.7,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "18%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "7.7%生命值上限+776",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "1.8",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.182648,
+            0.076705,
+            775.7439,
+            1.8,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "20%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "8.3%生命值上限+851",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "1.9",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.19853,
+            0.083375,
+            850.6519,
+            1.9,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "21%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "8.8%生命值上限+931",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "2.0",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.210442,
+            0.088377,
+            930.9105,
+            2,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "22%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "9.3%生命值上限+1017",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "2.1",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.222354,
+            0.09338,
+            1016.5197,
+            2.1,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "24%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "10.0%生命值上限+1107",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "2.2",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.238236,
+            0.10005,
+            1107.4795,
+            2.2,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "25%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "10.7%生命值上限+1204",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "2.3",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.254118,
+            0.10672,
+            1203.7898,
+            2.3,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "27%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "11.3%生命值上限+1305",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "2.4",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.270001,
+            0.11339,
+            1305.4507,
+            2.4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113018,
+              "name": "血玉之枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113018"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "29%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "12.0%生命值上限+1412",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "2.5",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.285883,
+            0.12006,
+            1412.4622,
+            2.5,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "30%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "12.7%生命值上限+1525",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "2.5",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.301766,
+            0.12673,
+            1524.8242,
+            2.5,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "32%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "13.3%生命值上限+1643",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "2.5",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.317648,
+            0.1334,
+            1642.5369,
+            2.5,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "34%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "14.2%生命值上限+1766",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "2.5",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.337501,
+            0.141737,
+            1765.6,
+            2.5,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "36%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "15.0%生命值上限+1894",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "2.5",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.357354,
+            0.150075,
+            1894.0138,
+            2.5,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "连接伤害",
+              "value": "38%",
+              "template": "连接伤害|{param1:P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "15.8%生命值上限+2028",
+              "template": "持续治疗量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "2.5",
+              "template": "元素能量恢复|{param4:F1}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.377207,
+            0.158412,
+            2027.7781,
+            2.5,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 6821,
+      "name": "披沙沥金",
+      "description": "与灯中幽精相连的角色在触发感电、月感电、超导、星超导、超载、原激化、超激化、超绽放、雷元素扩散或雷元素结晶反应后，镇灵之灯·烦恼解决炮的冷却时间缩短1秒。\n该效果每3秒至多触发一次。",
+      "descriptionRaw": "与<color=#FFD780FF>灯中幽精</color>相连的角色在触发感电、月感电、超导、星超导、超载、原激化、超激化、超绽放、雷元素扩散或雷元素结晶反应后，<color=#FFD780FF>镇灵之灯·烦恼解决炮</color>的冷却时间缩短1秒。\\n该效果每3秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Dori_05",
+        "path": "icons/talents/UI_Talent_S_Dori_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Dori_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 6822,
+      "name": "利上加利",
+      "description": "镇灵之灯·烦恼解决炮的断除烦恼炮或售后服务弹命中敌人时，基于多莉的元素充能效率，每100%为多莉恢复5点元素能量。\n每次施放镇灵之灯·烦恼解决炮只能通过这种方式恢复一次元素能量，并至多恢复15点元素能量。",
+      "descriptionRaw": "<color=#FFD780FF>镇灵之灯·烦恼解决炮</color>的断除烦恼炮或售后服务弹命中敌人时，基于多莉的元素充能效率，每100%为多莉恢复5点元素能量。\\n每次施放镇灵之灯·烦恼解决炮只能通过这种方式恢复一次元素能量，并至多恢复15点元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Dori_06",
+        "path": "icons/talents/UI_Talent_S_Dori_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Dori_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 6823,
+      "name": "意外订单",
+      "description": "合成角色与武器培养素材时，有25%的概率返还部分合成材料。",
+      "descriptionRaw": "合成角色与武器培养素材时，有25%的概率返还部分合成材料。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Dori_07",
+        "path": "icons/talents/UI_Talent_S_Dori_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Dori_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 681,
+      "name": "追加投资",
+      "description": "断除烦恼炮命中后产生的售后服务弹增加1枚。",
+      "descriptionRaw": "<color=#FFD780FF>断除烦恼炮</color>命中后产生的售后服务弹增加1枚。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Dori_01",
+        "path": "icons/constellations/UI_Talent_S_Dori_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Dori_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 682,
+      "name": "特许经营",
+      "description": "在战斗状态中，当灯中幽精为相连的角色进行治疗时，将从该角色处发射一枚镇灵炮，造成相当于多莉攻击力50%的伤害。",
+      "descriptionRaw": "在战斗状态中，当<color=#FFD780FF>灯中幽精</color>为相连的角色进行治疗时，将从该角色处发射一枚镇灵炮，造成相当于多莉攻击力50%的伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Dori_02",
+        "path": "icons/constellations/UI_Talent_S_Dori_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Dori_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 683,
+      "name": "百巧千奇",
+      "description": "卡萨扎莱宫的无微不至的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>卡萨扎莱宫的无微不至</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Dori_02",
+        "path": "icons/constellations/UI_Talent_U_Dori_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Dori_02.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 684,
+      "name": "酌盈剂虚",
+      "description": "与灯中幽精相连的角色，依据当前的生命值与元素能量，获得以下提升：\n·生命值低于50%时，提升50%受治疗加成；\n·元素能量低于50%时，提升30%元素充能效率。",
+      "descriptionRaw": "与<color=#FFD780FF>灯中幽精</color>相连的角色，依据当前的生命值与元素能量，获得以下提升：\\n·生命值低于50%时，提升50%受治疗加成；\\n·元素能量低于50%时，提升30%元素充能效率。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Dori_03",
+        "path": "icons/constellations/UI_Talent_S_Dori_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Dori_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 685,
+      "name": "物超所值",
+      "description": "镇灵之灯·烦恼解决炮的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>镇灵之灯·烦恼解决炮</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Dori_01",
+        "path": "icons/constellations/UI_Talent_U_Dori_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Dori_01.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 686,
+      "name": "漫掷万镒",
+      "description": "多莉施放镇灵之灯·烦恼解决炮后的3秒内，将获得以下效果：\n·雷元素附魔；\n·普通攻击命中敌人时，为队伍中附近的所有角色恢复相当于多莉生命值上限4%的生命值，每0.1秒至多通过这种方式恢复一次生命值。",
+      "descriptionRaw": "多莉施放<color=#FFD780FF>镇灵之灯·烦恼解决炮</color>后的3秒内，将获得以下效果：\\n·<color=#FFACFFFF>雷元素附魔</color>；\\n·普通攻击命中敌人时，为队伍中附近的所有角色恢复相当于多莉生命值上限4%的生命值，每0.1秒至多通过这种方式恢复一次生命值。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Dori_04",
+        "path": "icons/constellations/UI_Talent_S_Dori_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Dori_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

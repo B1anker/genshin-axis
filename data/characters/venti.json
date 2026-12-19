@@ -1,0 +1,4606 @@
+{
+  "id": "venti",
+  "yattaId": "10000022",
+  "catalogId": "venti",
+  "inCatalog": true,
+  "name": "温迪",
+  "originalName": "温迪",
+  "route": "Venti",
+  "title": "风色诗人",
+  "detail": "蒙德城诸多吟游诗人中的一位，自由自在地穿行在街头巷尾。",
+  "rarity": 5,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "蒙德城",
+  "constellationName": "歌仙座",
+  "bodyType": "BOY",
+  "birthday": [
+    6,
+    16
+  ],
+  "release": 1601244000,
+  "cv": {
+    "EN": "艾丽卡·哈拉彻",
+    "CHS": "喵酱",
+    "JP": "村濑步",
+    "KR": "郑侑廷"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Venti",
+    "path": "icons/characters/UI_AvatarIcon_Venti.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Venti.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+    "name": "元素充能效率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 819.8552,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 20.482,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 52.0521,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 702.9517,
+            "displayValue": 702.95,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 44.631,
+            "displayValue": 44.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 17.56018,
+            "displayValue": 17.56,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112002,
+            "name": "史莱姆凝液",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112002"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1202.4174,
+            "displayValue": 1202.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 76.3425,
+            "displayValue": 76.34,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 30.03715,
+            "displayValue": 30.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.08,
+            "displayValue": 8.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112002,
+            "name": "史莱姆凝液",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112002"
+          },
+          {
+            "id": 113001,
+            "name": "飓风之种",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113001"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1868.3716,
+            "displayValue": 1868.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 118.6245,
+            "displayValue": 118.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 46.67311,
+            "displayValue": 46.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.16,
+            "displayValue": 16.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112003,
+            "name": "史莱姆清",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112003"
+          },
+          {
+            "id": 113001,
+            "name": "飓风之种",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113001"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2367.8374,
+            "displayValue": 2367.84,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 150.336,
+            "displayValue": 150.34,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 59.15008,
+            "displayValue": 59.15,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.16,
+            "displayValue": 16.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112003,
+            "name": "史莱姆清",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112003"
+          },
+          {
+            "id": 113001,
+            "name": "飓风之种",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113001"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2867.303,
+            "displayValue": 2867.3,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 182.0475,
+            "displayValue": 182.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 71.62705,
+            "displayValue": 71.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112004,
+            "name": "史莱姆原浆",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112004"
+          },
+          {
+            "id": 113001,
+            "name": "飓风之种",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113001"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3366.7688,
+            "displayValue": 3366.77,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 213.759,
+            "displayValue": 213.76,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 84.10402,
+            "displayValue": 84.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "name": "元素充能效率",
+            "value": 0.32,
+            "displayValue": 32.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112004,
+            "name": "史莱姆原浆",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112004"
+          },
+          {
+            "id": 113001,
+            "name": "飓风之种",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113001"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 819.86,
+      "atk": 20.48,
+      "def": 52.05
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2126.7,
+      "atk": 53.13,
+      "def": 135.02
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2829.66,
+      "atk": 70.69,
+      "def": 179.65
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4234.07,
+      "atk": 105.78,
+      "def": 268.82
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4733.53,
+      "atk": 118.25,
+      "def": 300.53,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.08,
+        "displayValue": 8.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5445.99,
+      "atk": 136.05,
+      "def": 345.76,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.08,
+        "displayValue": 8.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6111.94,
+      "atk": 152.69,
+      "def": 388.05,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.16,
+        "displayValue": 16.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6831.77,
+      "atk": 170.67,
+      "def": 433.75,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.16,
+        "displayValue": 16.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7331.24,
+      "atk": 183.15,
+      "def": 465.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.16,
+        "displayValue": 16.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 8057.63,
+      "atk": 201.3,
+      "def": 511.58,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.16,
+        "displayValue": 16.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8557.1,
+      "atk": 213.77,
+      "def": 543.29,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9291.69,
+      "atk": 232.12,
+      "def": 589.93,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9791.15,
+      "atk": 244.6,
+      "def": 621.64,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.32,
+        "displayValue": 32.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10531.48,
+      "atk": 263.1,
+      "def": 668.64,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.32,
+        "displayValue": 32.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 10905.34,
+      "atk": 292.69,
+      "def": 692.38,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.32,
+        "displayValue": 32.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11280.01,
+      "atk": 322.29,
+      "def": 716.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CHARGE_EFFICIENCY",
+        "name": "元素充能效率",
+        "value": 0.32,
+        "displayValue": 32.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10221,
+      "kind": "normal",
+      "name": "神代射术",
+      "description": "普通攻击\n进行至多六段的连续弓箭射击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，眷顾天地的风会在箭矢上持续积聚。聚满了风之力的箭矢会造成风元素伤害。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多六段的连续弓箭射击。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，眷顾天地的风会在箭矢上持续积聚。聚满了风之力的箭矢会造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionBuff": "普通攻击\n进行至多六段的连续弓箭射击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，眷顾天地的风会在箭矢上持续积聚。聚满了风之力的箭矢会造成风元素伤害。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。\n\n魔导·秘仪\n元素爆发风神之诗创造的暴风之眼存在期间，温迪将获得额外的强化效果：\n·温迪的普通攻击将转为发射能穿透敌人的飓风箭，对路径上的敌人造成更高的风元素伤害。\n·温迪的普通攻击命中敌人时，将使暴风之眼的持续时间延长1秒，冷却时间延长0.5秒；该效果每0.1秒至多触发一次，每次施放元素爆发风神之诗后至多触发2次。",
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "20.4%+20.4%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "44.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "52.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "26.1%+26.1%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "50.7%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "71.0%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "124%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "160.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.20382,
+            0.44376,
+            0.52374,
+            0.26058,
+            0.50654,
+            0.7095,
+            0.4386,
+            1.24,
+            0.568288,
+            1.136335,
+            1.419344,
+            1.6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112002,
+              "name": "史莱姆凝液",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112002"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "22.0%+22.0%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "56.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "28.2%+28.2%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "54.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "76.7%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "133%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "170.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.22041,
+            0.47988,
+            0.56637,
+            0.28179,
+            0.54777,
+            0.76725,
+            0.4743,
+            1.333,
+            0.614544,
+            1.228828,
+            1.534872,
+            1.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "23.7%+23.7%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "60.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "30.3%+30.3%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "58.9%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "82.5%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "143%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "180.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.237,
+            0.516,
+            0.609,
+            0.303,
+            0.589,
+            0.825,
+            0.51,
+            1.426,
+            0.6608,
+            1.32132,
+            1.6504,
+            1.8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "26.1%+26.1%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "67.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "33.3%+33.3%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "64.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "90.8%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "155%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "190.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.2607,
+            0.5676,
+            0.6699,
+            0.3333,
+            0.6479,
+            0.9075,
+            0.561,
+            1.55,
+            0.72688,
+            1.453452,
+            1.81544,
+            1.9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "27.7%+27.7%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "71.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "35.5%+35.5%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "68.9%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "96.5%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "164%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "200.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.27729,
+            0.60372,
+            0.71253,
+            0.35451,
+            0.68913,
+            0.96525,
+            0.5967,
+            1.643,
+            0.773136,
+            1.545944,
+            1.930968,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "29.6%+29.6%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "64.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "76.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "37.9%+37.9%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "73.6%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "103%",
+              "template": "六段伤害|{param6:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "174%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "210.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.29625,
+            0.645,
+            0.76125,
+            0.37875,
+            0.73625,
+            1.03125,
+            0.6375,
+            1.736,
+            0.826,
+            1.65165,
+            2.063,
+            2.1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "32.2%+32.2%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "82.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "41.2%+41.2%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "80.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "112%",
+              "template": "六段伤害|{param6:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "186%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "220.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.32232,
+            0.70176,
+            0.82824,
+            0.41208,
+            0.80104,
+            1.122,
+            0.6936,
+            1.86,
+            0.898688,
+            1.796995,
+            2.244544,
+            2.2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "34.8%+34.8%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "89.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "44.5%+44.5%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "86.6%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "121%",
+              "template": "六段伤害|{param6:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "198%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "230.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.34839,
+            0.75852,
+            0.89523,
+            0.44541,
+            0.86583,
+            1.21275,
+            0.7497,
+            1.984,
+            0.971376,
+            1.94234,
+            2.426088,
+            2.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "37.4%+37.4%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "81.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "96.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "47.9%+47.9%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "93.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "130%",
+              "template": "六段伤害|{param6:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "211%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "240.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.37446,
+            0.81528,
+            0.96222,
+            0.47874,
+            0.93062,
+            1.3035,
+            0.8058,
+            2.108,
+            1.044064,
+            2.087686,
+            2.607632,
+            2.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "40.3%+40.3%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "87.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "104%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "51.5%+51.5%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "100%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "140%",
+              "template": "六段伤害|{param6:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "223%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "250.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.4029,
+            0.8772,
+            1.0353,
+            0.5151,
+            1.0013,
+            1.4025,
+            0.867,
+            2.232,
+            1.12336,
+            2.246244,
+            2.80568,
+            2.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "43.5%+43.5%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "112%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "55.7%+55.7%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "108%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "152%",
+              "template": "六段伤害|{param6:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "93.7%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "236%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "260.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.435487,
+            0.94815,
+            1.119037,
+            0.556762,
+            1.082288,
+            1.515937,
+            0.937125,
+            2.36096,
+            1.202656,
+            2.404802,
+            3.003728,
+            2.6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.4%+47.4%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "103%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "122%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "60.6%+60.6%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "118%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "165%",
+              "template": "六段伤害|{param6:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "102%",
+              "template": "瞄准射击|{param7:P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "253%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "270.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.47381,
+            1.031587,
+            1.217513,
+            0.605758,
+            1.177529,
+            1.64934,
+            1.019592,
+            2.5296,
+            1.281952,
+            2.563361,
+            3.201776,
+            2.7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.2%+51.2%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "112%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "132%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "65.5%+65.5%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "127%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "178%",
+              "template": "六段伤害|{param6:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "110%",
+              "template": "瞄准射击|{param7:P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "270%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "280.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.512133,
+            1.115024,
+            1.315988,
+            0.654753,
+            1.27277,
+            1.782742,
+            1.102059,
+            2.69824,
+            1.361248,
+            2.721919,
+            3.399824,
+            2.8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.0%+55.0%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "120%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "141%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "70.4%+70.4%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "137%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "192%",
+              "template": "六段伤害|{param6:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "118%",
+              "template": "瞄准射击|{param7:P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "287%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "290.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.550456,
+            1.198462,
+            1.414463,
+            0.703748,
+            1.368011,
+            1.916145,
+            1.184526,
+            2.86688,
+            1.440544,
+            2.880478,
+            3.597872,
+            2.9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "59.2%+59.2%",
+              "template": "一段伤害|{param1:F1P}+{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "129%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "152%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "75.7%+75.7%",
+              "template": "四段伤害|{param4:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "147%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "206%",
+              "template": "六段伤害|{param6:P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "127%",
+              "template": "瞄准射击|{param7:P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "304%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            },
+            {
+              "label": "飓风箭伤害",
+              "value": "300.0%普通攻击伤害",
+              "template": "飓风箭伤害|{param12:F1P}普通攻击伤害"
+            }
+          ],
+          "params": [
+            0.592263,
+            1.289484,
+            1.521891,
+            0.757197,
+            1.471911,
+            2.061675,
+            1.27449,
+            3.03552,
+            1.51984,
+            3.039036,
+            3.79592,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10224,
+      "kind": "skill",
+      "name": "高天之歌",
+      "description": "呼唤与诗和乐协鸣的风，将在尘泥中行走的事物送上高空吧。\n\n点按\n在敌人所在的位置唤出风域，造成风元素范围伤害，并击飞其中的敌人。\n\n长按\n以自身为中心，唤出更大的风域，造成风元素范围伤害，并击飞其中的敌人。\n长按施放后，温迪会乘风飞到空中。\n\n被高天之歌击飞的敌人，在短时间内会缓慢坠落。\n\n在人与神还同行于大地的时代，无数的歌曲传遍四方的天空。这是早已被遗忘的曲调。",
+      "descriptionRaw": "呼唤与诗和乐协鸣的风，将在尘泥中行走的事物送上高空吧。\\n\\n<color=#FFD780FF>点按</color>\\n在敌人所在的位置唤出风域，造成<color=#80FFD7FF>风元素范围伤害</color>，并击飞其中的敌人。\\n\\n<color=#FFD780FF>长按</color>\\n以自身为中心，唤出更大的风域，造成<color=#80FFD7FF>风元素范围伤害</color>，并击飞其中的敌人。\\n长按施放后，温迪会乘风飞到空中。\\n\\n被高天之歌击飞的敌人，在短时间内会缓慢坠落。\\n\\n<i>在人与神还同行于大地的时代，无数的歌曲传遍四方的天空。这是早已被遗忘的曲调。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Venti_01",
+        "path": "icons/skills/Skill_S_Venti_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Venti_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "276%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "380%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.76,
+            6,
+            3.8,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112002,
+              "name": "史莱姆凝液",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112002"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "297%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "408%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.967,
+            6,
+            4.085,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "317%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "437%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            3.174,
+            6,
+            4.37,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "345%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "475%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            3.45,
+            6,
+            4.75,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "366%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "504%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            3.657,
+            6,
+            5.035,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "386%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "532%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            3.864,
+            6,
+            5.32,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "414%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "570%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            4.14,
+            6,
+            5.7,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "442%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "608%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            4.416,
+            6,
+            6.08,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "469%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "646%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            4.692,
+            6,
+            6.46,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "497%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "684%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            4.968,
+            6,
+            6.84,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "524%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "722%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            5.244,
+            6,
+            7.22,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "552%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "760%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            5.52,
+            6,
+            7.6,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "586%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "807%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            5.865,
+            6,
+            8.075,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "621%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "855%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            6.21,
+            6,
+            8.55,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "656%",
+              "template": "点按伤害|{param1:P}"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param2:F1}秒"
+            },
+            {
+              "label": "长按伤害",
+              "value": "902%",
+              "template": "长按伤害|{param3:P}"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            6.555,
+            6,
+            9.025,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10225,
+      "kind": "burst",
+      "name": "风神之诗",
+      "description": "射出千风汇聚而成的箭矢，在前方造出巨大的暴风之眼，将敌人卷入，持续造成风元素伤害。\n\n元素转化\n若暴风之眼在技能持续期间接触了水元素/火元素/冰元素/雷元素，则会获得对应元素属性，额外造成该元素的附加伤害。\n元素转化在技能持续期间仅会发生一次。\n\n称颂风之神的诗篇有许多已经佚失。其中这一首描述的是他与风的力量。",
+      "descriptionRaw": "射出千风汇聚而成的箭矢，在前方造出巨大的暴风之眼，将敌人卷入，持续造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>元素转化</color>\\n若暴风之眼在技能持续期间接触了<color=#80C0FFFF>水元素</color>/<color=#FF9999FF>火元素</color>/<color=#99FFFFFF>冰元素</color>/<color=#FFACFFFF>雷元素</color>，则会获得对应元素属性，额外造成该元素的附加伤害。\\n元素转化在技能持续期间仅会发生一次。\\n\\n<i>称颂风之神的诗篇有许多已经佚失。其中这一首描述的是他与风的力量。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Venti_01",
+        "path": "icons/skills/Skill_E_Venti_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Venti_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "37.6%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "18.8%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.376,
+            0.188,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112002,
+              "name": "史莱姆凝液",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112002"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "40.4%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "20.2%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.4042,
+            0.2021,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "43.2%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "21.6%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.4324,
+            0.2162,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "47.0%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "23.5%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.47,
+            0.235,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "49.8%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "24.9%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.4982,
+            0.2491,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112003,
+              "name": "史莱姆清",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112003"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "52.6%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "26.3%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.5264,
+            0.2632,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "56.4%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "28.2%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.564,
+            0.282,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "60.2%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "30.1%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.6016,
+            0.3008,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "63.9%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "32.0%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.6392,
+            0.3196,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112004,
+              "name": "史莱姆原浆",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112004"
+            },
+            {
+              "id": 113006,
+              "name": "北风之尾",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113006"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "67.7%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "33.8%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.6768,
+            0.3384,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "71.4%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "35.7%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.7144,
+            0.3572,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "75.2%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "37.6%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.752,
+            0.376,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "79.9%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "40.0%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.799,
+            0.3995,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "84.6%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "42.3%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.846,
+            0.423,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "持续伤害",
+              "value": "89.3%",
+              "template": "持续伤害|{param1:F1P}"
+            },
+            {
+              "label": "附加元素伤害",
+              "value": "44.6%",
+              "template": "附加元素伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            0.893,
+            0.4465,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 2221,
+      "name": "绪风之拥",
+      "description": "长按高天之歌后，会产生上升气流，持续20秒。",
+      "descriptionRaw": "长按<color=#FFD780FF>高天之歌</color>后，会产生上升气流，持续20秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Venti_05",
+        "path": "icons/talents/UI_Talent_S_Venti_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Venti_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 2222,
+      "name": "暴风之眼",
+      "description": "风神之诗效果结束后，会为温迪恢复15点元素能量；\n若产生了元素转化，则同样为队伍中所有对应元素的角色恢复15点元素能量。",
+      "descriptionRaw": "<color=#FFD780FF>风神之诗</color>效果结束后，会为温迪恢复15点元素能量；\\n若产生了元素转化，则同样为队伍中所有对应元素的角色恢复15点元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Venti_06",
+        "path": "icons/talents/UI_Talent_S_Venti_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Venti_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 2223,
+      "name": "恒风随行",
+      "description": "队伍中自己的角色滑翔消耗的体力降低20%。\n无法与效果完全相同的固有天赋叠加。",
+      "descriptionRaw": "队伍中自己的角色滑翔消耗的体力降低20%。\\n无法与效果完全相同的固有天赋叠加。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Explosion_Glide",
+        "path": "icons/talents/UI_Talent_Explosion_Glide.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Explosion_Glide.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 2251,
+      "name": "魔女的前夜礼·颂时风若",
+      "description": "完成魔女的课业·风起之题后，温迪将成为魔导角色。队伍中编入至少2名魔导角色时，将获得魔导·秘仪效果，使魔导角色获得强化。\n\n魔导·秘仪\n元素爆发风神之诗创造的暴风之眼存在期间，附近的当前场上角色触发扩散或星扩散反应后的4秒内，该角色造成的伤害提升50%，并使温迪自己的暴风之眼造成原本135%的伤害。",
+      "descriptionRaw": "完成<color=#FFD780FF>魔女的课业·风起之题</color>后，温迪将成为<color=#FFD780FF>魔导</color>角色。队伍中编入至少2名魔导角色时，将获得<color=#FFD780FF>魔导·秘仪</color>效果，使魔导角色获得强化。\\n\\n<color=#FFD780FF>魔导·秘仪</color>\\n元素爆发<color=#FFD780FF>风神之诗</color>创造的暴风之眼存在期间，附近的当前场上角色触发扩散或星扩散反应后的4秒内，该角色造成的伤害提升50%，并使温迪自己的暴风之眼造成原本135%的伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Venti_07",
+        "path": "icons/talents/UI_Talent_S_Venti_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Venti_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 221,
+      "name": "弦发的苍风",
+      "description": "瞄准射击会额外发射两枚分裂箭，分别造成原本33%的伤害。",
+      "descriptionRaw": "<color=#FFD780FF>瞄准射击</color>会额外发射两枚分裂箭，分别造成原本33%的伤害。",
+      "descriptionBuff": "瞄准射击会额外发射两枚分裂箭，分别造成原本33%的伤害。\n此外，飓风箭也会额外发射两枚能追踪敌人的箭矢，分别造成原本20%的伤害，该效果每0.25秒至多触发一次。",
+      "icon": {
+        "name": "UI_Talent_S_Venti_01",
+        "path": "icons/constellations/UI_Talent_S_Venti_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Venti_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 222,
+      "name": "眷恋的泠风",
+      "description": "高天之歌会使敌人的风元素抗性与物理抗性降低12%，持续10秒。\n被高天之歌击飞的敌人在落地前，风元素抗性与物理抗性额外降低12%。",
+      "descriptionRaw": "<color=#FFD780FF>高天之歌</color>会使敌人的<color=#80FFD7FF>风元素抗性</color>与物理抗性降低12%，持续10秒。\\n被<color=#FFD780FF>高天之歌</color>击飞的敌人在落地前，<color=#80FFD7FF>风元素抗性</color>与物理抗性额外降低12%。",
+      "descriptionBuff": "高天之歌会使敌人的风元素抗性与物理抗性降低24%，持续10秒。\n此外，施放元素爆发风神之诗后，温迪将获得风起之时效果，并刷新元素战技高天之歌的冷却时间；飓风箭命中敌人后，也会有25%概率使温迪获得风起之时效果。\n\n风起之时\n点按施放元素战技高天之歌时，将造成原本300%的伤害。该效果持续15秒，并将在温迪点按施放元素战技高天之歌后移除。",
+      "icon": {
+        "name": "UI_Talent_S_Venti_02",
+        "path": "icons/constellations/UI_Talent_S_Venti_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Venti_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 223,
+      "name": "千风的诗篇",
+      "description": "风神之诗的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>风神之诗</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Venti_02",
+        "path": "icons/constellations/UI_Talent_U_Venti_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Venti_02.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 224,
+      "name": "自由的凛风",
+      "description": "温迪获取元素晶球或元素微粒后，获得25%风元素伤害加成，持续10秒。",
+      "descriptionRaw": "温迪获取元素晶球或元素微粒后，获得25%<color=#80FFD7FF>风元素伤害加成</color>，持续10秒。",
+      "descriptionBuff": "温迪施放元素战技高天之歌或元素爆发风神之诗后，温迪与队伍中自己的当前场上其他角色获得25%风元素伤害加成，持续10秒。",
+      "icon": {
+        "name": "UI_Talent_S_Venti_03",
+        "path": "icons/constellations/UI_Talent_S_Venti_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Venti_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 225,
+      "name": "高天的协奏",
+      "description": "高天之歌的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>高天之歌</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Venti_01",
+        "path": "icons/constellations/UI_Talent_U_Venti_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Venti_01.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 226,
+      "name": "抗争的暴风",
+      "description": "受风神之诗伤害的敌人，风元素抗性降低20%；\n若产生了元素转化，则使转换的元素抗性也降低20%。",
+      "descriptionRaw": "受<color=#FFD780FF>风神之诗</color>伤害的敌人，<color=#80FFD7FF>风元素抗性</color>降低20%；\\n若产生了元素转化，则使转换的元素抗性也降低20%。",
+      "descriptionBuff": "受风神之诗伤害的敌人，风元素抗性降低20%；\n若产生了元素转化，则使转换的元素抗性也降低20%。\n此外，温迪对这些敌人造成的伤害，还会获得100%暴击伤害加成。",
+      "icon": {
+        "name": "UI_Talent_S_Venti_04",
+        "path": "icons/constellations/UI_Talent_S_Venti_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Venti_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

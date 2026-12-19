@@ -1,0 +1,62 @@
+{
+  "source": "https://gi.yatta.moe/api/v2/chs",
+  "iconSources": [
+    "https://gi.yatta.moe/assets/UI",
+    "https://enka.network/ui"
+  ],
+  "generatedAt": "2026-12-19T03:40:36.816801+00:00",
+  "counts": {
+    "characters": 140,
+    "charactersInCatalog": 136,
+    "skills": 426,
+    "passives": 473,
+    "constellations": 828,
+    "weapons": 256,
+    "weaponsInCatalog": 255,
+    "weaponSkins": 26,
+    "artifacts": 65,
+    "artifactsInCatalog": 57
+  },
+  "icons": {
+    "byCategory": {
+      "artifacts": {
+        "total": 65,
+        "downloaded": 0,
+        "cached": 65,
+        "missing": 0
+      },
+      "characters": {
+        "total": 128,
+        "downloaded": 0,
+        "cached": 128,
+        "missing": 0
+      },
+      "constellations": {
+        "total": 781,
+        "downloaded": 0,
+        "cached": 781,
+        "missing": 0
+      },
+      "skills": {
+        "total": 275,
+        "downloaded": 0,
+        "cached": 275,
+        "missing": 0
+      },
+      "talents": {
+        "total": 416,
+        "downloaded": 0,
+        "cached": 416,
+        "missing": 0
+      },
+      "weapons": {
+        "total": 256,
+        "downloaded": 0,
+        "cached": 256,
+        "missing": 0
+      }
+    },
+    "total": 1921,
+    "missing": []
+  }
+}

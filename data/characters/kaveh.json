@@ -1,0 +1,4368 @@
+{
+  "id": "kaveh",
+  "yattaId": "10000081",
+  "catalogId": "kaveh",
+  "inCatalog": true,
+  "name": "卡维",
+  "originalName": "卡维",
+  "route": "Kaveh",
+  "title": "天穹之镜",
+  "detail": "须弥著名建筑设计师，对太多事物抱有过度关怀心。美学主义者，为现实所困扰。",
+  "rarity": 4,
+  "element": "dendro",
+  "elementName": "草",
+  "weaponType": "claymore",
+  "weaponTypeName": "双手剑",
+  "region": "SUMERU",
+  "regionName": "须弥",
+  "native": "独立设计工作室",
+  "constellationName": "天堂鸟座",
+  "bodyType": "MALE",
+  "birthday": [
+    7,
+    9
+  ],
+  "release": 1683039600,
+  "cv": {
+    "EN": "本·巴尔马塞达",
+    "CHS": "刘三木",
+    "JP": "内田雄马",
+    "KR": "李桢敏"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Kaveh",
+    "path": "icons/characters/UI_AvatarIcon_Kaveh.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Kaveh.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ELEMENT_MASTERY",
+    "name": "元素精通"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1002.9701,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 19.5888,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 62.9475,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 749.27,
+            "displayValue": 749.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 47.025,
+            "displayValue": 47.02,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 14.63418,
+            "displayValue": 14.63,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101223,
+            "name": "悼灵花",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101223"
+          },
+          {
+            "id": 104131,
+            "name": "生长碧翡碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104131"
+          },
+          {
+            "id": 112059,
+            "name": "蕈兽孢子",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112059"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1281.6461,
+            "displayValue": 1281.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 80.4375,
+            "displayValue": 80.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 25.03215,
+            "displayValue": 25.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 24,
+            "displayValue": 24,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101223,
+            "name": "悼灵花",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101223"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112059,
+            "name": "蕈兽孢子",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112059"
+          },
+          {
+            "id": 113040,
+            "name": "灭诤草蔓",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113040"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1991.4808,
+            "displayValue": 1991.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 124.9875,
+            "displayValue": 124.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 38.89611,
+            "displayValue": 38.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 48,
+            "displayValue": 48,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101223,
+            "name": "悼灵花",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101223"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112060,
+            "name": "荧光孢粉",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112060"
+          },
+          {
+            "id": 113040,
+            "name": "灭诤草蔓",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113040"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2523.857,
+            "displayValue": 2523.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 158.4,
+            "displayValue": 158.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 49.29408,
+            "displayValue": 49.29,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 48,
+            "displayValue": 48,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101223,
+            "name": "悼灵花",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101223"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112060,
+            "name": "荧光孢粉",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112060"
+          },
+          {
+            "id": 113040,
+            "name": "灭诤草蔓",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113040"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3056.233,
+            "displayValue": 3056.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 191.8125,
+            "displayValue": 191.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 59.69205,
+            "displayValue": 59.69,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 72,
+            "displayValue": 72,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101223,
+            "name": "悼灵花",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101223"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112061,
+            "name": "孢囊晶尘",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112061"
+          },
+          {
+            "id": 113040,
+            "name": "灭诤草蔓",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113040"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3588.6091,
+            "displayValue": 3588.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 225.225,
+            "displayValue": 225.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 70.09002,
+            "displayValue": 70.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 96,
+            "displayValue": 96,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101223,
+            "name": "悼灵花",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101223"
+          },
+          {
+            "id": 104134,
+            "name": "生长碧翡",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104134"
+          },
+          {
+            "id": 112061,
+            "name": "孢囊晶尘",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112061"
+          },
+          {
+            "id": 113040,
+            "name": "灭诤草蔓",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113040"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1002.97,
+      "atk": 19.59,
+      "def": 62.95
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2576.63,
+      "atk": 50.32,
+      "def": 161.71
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3325.9,
+      "atk": 64.96,
+      "def": 208.74
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4981.8,
+      "atk": 97.3,
+      "def": 312.66
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5514.18,
+      "atk": 107.7,
+      "def": 346.08,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 24.0,
+        "displayValue": 24.0,
+        "isPercent": false
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6342.63,
+      "atk": 123.88,
+      "def": 398.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 24.0,
+        "displayValue": 24.0,
+        "isPercent": false
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7052.47,
+      "atk": 137.74,
+      "def": 442.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7880.92,
+      "atk": 153.92,
+      "def": 494.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8413.3,
+      "atk": 164.32,
+      "def": 528.03,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9240.75,
+      "atk": 180.48,
+      "def": 579.96,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 9773.12,
+      "atk": 190.88,
+      "def": 613.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 72.0,
+        "displayValue": 72.0,
+        "isPercent": false
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10601.58,
+      "atk": 207.06,
+      "def": 665.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 72.0,
+        "displayValue": 72.0,
+        "isPercent": false
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11133.95,
+      "atk": 217.46,
+      "def": 698.78,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 11962.41,
+      "atk": 233.64,
+      "def": 750.77,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12375.63,
+      "atk": 263.43,
+      "def": 776.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 12789.86,
+      "atk": 293.25,
+      "def": 802.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10811,
+      "kind": "normal",
+      "name": "旋规设矩",
+      "description": "普通攻击\n驱动「梅赫拉克」，进行至多四段的连续攻击。\n\n重击\n持续消耗体力，快速进行连续的斩击。\n重击结束时，会进行一次格外有力的挥砍。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n驱动「梅赫拉克」，进行至多四段的连续攻击。\\n\\n<color=#FFD780FF>重击</color>\\n持续消耗体力，快速进行连续的斩击。\\n重击结束时，会进行一次格外有力的挥砍。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_04",
+        "path": "icons/skills/Skill_A_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_04.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "84.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "102.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "53.1%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "96%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.6%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.761857,
+            0.696385,
+            0.842611,
+            1.026883,
+            0.53148,
+            0.96148,
+            40,
+            5,
+            0.745878,
+            1.49144,
+            1.862889,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112059,
+              "name": "蕈兽孢子",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112059"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "91.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "111.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "57.5%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "104%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "80.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "161%/201%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.823868,
+            0.753068,
+            0.911195,
+            1.110467,
+            0.57474,
+            1.03974,
+            40,
+            5,
+            0.806589,
+            1.612836,
+            2.01452,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "88.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "81.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "98.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "119.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "61.8%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "112%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "86.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "173%/217%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.88588,
+            0.80975,
+            0.97978,
+            1.19405,
+            0.618,
+            1.118,
+            40,
+            5,
+            0.8673,
+            1.734233,
+            2.16615,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "97.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "107.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "131.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "68.0%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "123%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "95.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "191%/238%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.974468,
+            0.890725,
+            1.077758,
+            1.313455,
+            0.6798,
+            1.2298,
+            40,
+            5,
+            0.95403,
+            1.907656,
+            2.382765,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "103.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "114.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "139.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "72.3%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "131%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "203%/253%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.03648,
+            0.947407,
+            1.146343,
+            1.397039,
+            0.72306,
+            1.30806,
+            40,
+            5,
+            1.014741,
+            2.029052,
+            2.534396,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "110.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "122.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "149.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "77.2%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "140%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "108.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "217%/271%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.10735,
+            1.012188,
+            1.224725,
+            1.492563,
+            0.7725,
+            1.3975,
+            40,
+            5,
+            1.084125,
+            2.167791,
+            2.707688,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "120.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "110.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "133.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "162.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "84.0%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "152%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "118.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "236%/295%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.204797,
+            1.10126,
+            1.332501,
+            1.623908,
+            0.84048,
+            1.52048,
+            40,
+            5,
+            1.179528,
+            2.358556,
+            2.945964,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "130.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "119.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "144.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "175.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "90.8%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "164%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "127.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "255%/318%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.302244,
+            1.190333,
+            1.440277,
+            1.755254,
+            0.90846,
+            1.64346,
+            40,
+            5,
+            1.274931,
+            2.549322,
+            3.184241,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "140.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "127.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "154.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "188.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "97.6%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "177%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "137.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "274%/342%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.39969,
+            1.279405,
+            1.548052,
+            1.886599,
+            0.97644,
+            1.76644,
+            40,
+            5,
+            1.370334,
+            2.740087,
+            3.422517,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "150.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "137.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "166.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "203.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "105.1%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "190%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "147.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "295%/368%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.505996,
+            1.376575,
+            1.665626,
+            2.029885,
+            1.0506,
+            1.9006,
+            40,
+            5,
+            1.47441,
+            2.948195,
+            3.682455,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "161.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "147.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "178.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "217.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "112.5%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "203%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "157.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "316%/394%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.612302,
+            1.473745,
+            1.7832,
+            2.173171,
+            1.12476,
+            2.03476,
+            40,
+            5,
+            1.578486,
+            3.156303,
+            3.942393,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "171.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "157.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "190.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "231.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "119.9%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "217%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "168.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "336%/420%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.718607,
+            1.570915,
+            1.900773,
+            2.316457,
+            1.19892,
+            2.16892,
+            40,
+            5,
+            1.682562,
+            3.364411,
+            4.202331,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "182.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "166.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "201.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "246.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "127.3%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "230%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "178.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "357%/446%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.824913,
+            1.668085,
+            2.018347,
+            2.459743,
+            1.27308,
+            2.30308,
+            40,
+            5,
+            1.786638,
+            3.572519,
+            4.462269,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "193.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "176.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "213.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "260.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "134.7%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "244%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "189.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "378%/472%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.931218,
+            1.765255,
+            2.13592,
+            2.603029,
+            1.34724,
+            2.43724,
+            40,
+            5,
+            1.890714,
+            3.780627,
+            4.722207,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "203.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "186.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "225.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "274.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击循环伤害",
+              "value": "142.1%",
+              "template": "重击循环伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击终结伤害",
+              "value": "257%",
+              "template": "重击终结伤害|{param6:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "每秒40.0点",
+              "template": "重击体力消耗|每秒{param7:F1}点"
+            },
+            {
+              "label": "最大持续时间",
+              "value": "5.0秒",
+              "template": "最大持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "199.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "399%/498%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            2.037524,
+            1.862425,
+            2.253494,
+            2.746315,
+            1.4214,
+            2.5714,
+            40,
+            5,
+            1.99479,
+            3.988735,
+            4.982145,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10812,
+      "kind": "skill",
+      "name": "画则巧施",
+      "description": "将「梅赫拉克」的测绘能量转为攻势用途，进行圆状扫描，造成草元素范围伤害，并使扫描范围内的所有草原核立即迸发。\n\n「梅赫拉克」是在古代科技的基础上改造而成的，因此除了能辅助完成测绘之类的工作外，说不定还有什么其他的功能…",
+      "descriptionRaw": "将「梅赫拉克」的测绘能量转为攻势用途，进行圆状扫描，造成<color=#99FF88FF>草元素范围伤害</color>，并使扫描范围内的所有草原核立即迸发。\\n\\n<i>「梅赫拉克」是在古代科技的基础上改造而成的，因此除了能辅助完成测绘之类的工作外，说不定还有什么其他的功能…</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Kaveh_01",
+        "path": "icons/skills/Skill_S_Kaveh_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Kaveh_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "204.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.04,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112059,
+              "name": "蕈兽孢子",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112059"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "219.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.193,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "234.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.346,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "255.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.55,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "270.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.703,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "285.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            2.856,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "306.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.06,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "326.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.264,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "346.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.468,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "367.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.672,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "387.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            3.876,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "408.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.08,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "433.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.335,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "459.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.59,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "484.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param2:F1}秒"
+            }
+          ],
+          "params": [
+            4.845,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10815,
+      "kind": "burst",
+      "name": "繁绘隅穹",
+      "description": "完全释放「梅赫拉克」的能量，划分立方体状的测绘空间，对空间内的敌人造成草元素范围伤害，使范围内的所有草原核立即迸发，并在一定时间内强化卡维的作战能力：\n·提高卡维的普通攻击、重击与下落攻击的攻击范围，并将攻击伤害转为无法被附魔覆盖的草元素伤害；\n·队伍中自己的角色触发绽放或月绽放反应产生的草原核，在迸发时造成的伤害提升；\n·提高卡维的抗打断能力。\n效果将在卡维退场时解除。\n\n「每一种建筑形式都包含了建造者对于世界的独特思考，从这一角度而言，可以说建筑本身就是人们凝固的记忆。」",
+      "descriptionRaw": "完全释放「梅赫拉克」的能量，划分立方体状的测绘空间，对空间内的敌人造成<color=#99FF88FF>草元素范围伤害</color>，使范围内的所有草原核立即迸发，并在一定时间内强化卡维的作战能力：\\n·提高卡维的普通攻击、重击与下落攻击的攻击范围，并将攻击伤害转为无法被附魔覆盖的<color=#99FF88FF>草元素伤害</color>；\\n·队伍中自己的角色触发绽放或月绽放反应产生的草原核，在迸发时造成的伤害提升；\\n·提高卡维的抗打断能力。\\n效果将在卡维退场时解除。\\n\\n<i>「每一种建筑形式都包含了建造者对于世界的独特思考，从这一角度而言，可以说建筑本身就是人们凝固的记忆。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Kaveh_01",
+        "path": "icons/skills/Skill_E_Kaveh_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Kaveh_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "160.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "27.5%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.6,
+            12,
+            0.27488,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112059,
+              "name": "蕈兽孢子",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112059"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "172.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "29.5%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.72,
+            12,
+            0.295496,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "184.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "31.6%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.84,
+            12,
+            0.316112,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "200.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "34.4%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2,
+            12,
+            0.3436,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "212.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "36.4%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.12,
+            12,
+            0.364216,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "224.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "38.5%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.24,
+            12,
+            0.384832,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "240.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "41.2%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.4,
+            12,
+            0.41232,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "256.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "44.0%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.56,
+            12,
+            0.439808,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "272.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "46.7%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.72,
+            12,
+            0.467296,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "288.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "49.5%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.88,
+            12,
+            0.494784,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "304.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "52.2%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.04,
+            12,
+            0.522272,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "320.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "55.0%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.2,
+            12,
+            0.54976,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "340.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "58.4%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.4,
+            12,
+            0.58412,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "360.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "61.8%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.6,
+            12,
+            0.61848,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "380.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "草原核迸发伤害加成",
+              "value": "65.3%",
+              "template": "草原核迸发伤害加成|{param3:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.8,
+            12,
+            0.65284,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 8121,
+      "name": "营造者的担当",
+      "description": "草原核造成的伤害（包含烈绽放、超绽放）命中卡维时，卡维将恢复生命值，回复量相当于卡维元素精通的300%。该效果每0.5秒至多触发一次。",
+      "descriptionRaw": "草原核造成的伤害（包含烈绽放、超绽放）命中卡维时，卡维将恢复生命值，回复量相当于卡维元素精通的300%。该效果每0.5秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kaveh_05",
+        "path": "icons/talents/UI_Talent_S_Kaveh_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kaveh_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 8122,
+      "name": "工艺家的奇想",
+      "description": "在繁绘隅穹持续期间，卡维在普通攻击、重击或下落攻击命中敌人后，元素精通将提升25点。该效果每0.1秒至多触发一次，至多叠加4层。\n在繁绘隅穹效果结束时，该效果将被移除。",
+      "descriptionRaw": "在<color=#FFD780FF>繁绘隅穹</color>持续期间，卡维在普通攻击、重击或下落攻击命中敌人后，元素精通将提升25点。该效果每0.1秒至多触发一次，至多叠加4层。\\n在繁绘隅穹效果结束时，该效果将被移除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kaveh_06",
+        "path": "icons/talents/UI_Talent_S_Kaveh_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kaveh_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 8123,
+      "name": "预算师的技艺",
+      "description": "制作景观、建筑、庭院类摆设时，有100%概率返还部分材料。",
+      "descriptionRaw": "制作景观、建筑、庭院类摆设时，有100%概率返还部分材料。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yoimiya_07",
+        "path": "icons/talents/UI_Talent_S_Yoimiya_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yoimiya_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 811,
+      "name": "高门的谒礼",
+      "description": "施放画则巧施后的3秒内，卡维的草元素抗性提升50%，受治疗加成提升25%。",
+      "descriptionRaw": "施放<color=#FFD780FF>画则巧施</color>后的3秒内，卡维的<color=#99FF88FF>草元素抗性</color>提升50%，受治疗加成提升25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kaveh_01",
+        "path": "icons/constellations/UI_Talent_S_Kaveh_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kaveh_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 812,
+      "name": "御驿的径迹",
+      "description": "在繁绘隅穹持续期间，卡维普通攻击的攻击速度提升15%。",
+      "descriptionRaw": "在<color=#FFD780FF>繁绘隅穹</color>持续期间，卡维普通攻击的攻击速度提升15%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kaveh_02",
+        "path": "icons/constellations/UI_Talent_S_Kaveh_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kaveh_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 813,
+      "name": "金塔的香献",
+      "description": "繁绘隅穹的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>繁绘隅穹</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Kaveh_02",
+        "path": "icons/constellations/UI_Talent_U_Kaveh_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Kaveh_02.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 814,
+      "name": "百柱的酣宴",
+      "description": "卡维触发绽放或月绽放反应产生的草原核在迸发时造成的伤害提升60%。",
+      "descriptionRaw": "卡维触发绽放或月绽放反应产生的草原核在迸发时造成的伤害提升60%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kaveh_03",
+        "path": "icons/constellations/UI_Talent_S_Kaveh_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kaveh_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 815,
+      "name": "圣古的库藏",
+      "description": "画则巧施的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>画则巧施</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Kaveh_01",
+        "path": "icons/constellations/UI_Talent_U_Kaveh_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Kaveh_01.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 816,
+      "name": "天园的理想",
+      "description": "在繁绘隅穹持续期间，卡维的普通攻击、重击或下落攻击命中敌人时，将在敌人的位置释放天园之光，造成卡维攻击力61.8%的草元素范围伤害，并使影响范围内的所有草原核迸发。该效果每3秒最多触发一次。",
+      "descriptionRaw": "在<color=#FFD780FF>繁绘隅穹</color>持续期间，卡维的普通攻击、重击或下落攻击命中敌人时，将在敌人的位置释放天园之光，造成卡维攻击力61.8%的<color=#99FF88FF>草元素范围伤害</color>，并使影响范围内的所有草原核迸发。该效果每3秒最多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Kaveh_04",
+        "path": "icons/constellations/UI_Talent_S_Kaveh_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Kaveh_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

@@ -1,0 +1,4456 @@
+{
+  "id": "escoffier",
+  "yattaId": "10000112",
+  "catalogId": "escoffier",
+  "inCatalog": true,
+  "name": "爱可菲",
+  "originalName": "爱可菲",
+  "route": "Escoffier",
+  "title": "明绚千韵",
+  "detail": "闻名枫丹的前德波大饭店主厨，有着「甜点大校」荣誉的「技术料理」先驱，对烹饪的要求无比严格。",
+  "rarity": 5,
+  "element": "cryo",
+  "elementName": "冰",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "FONTAINE",
+  "regionName": "枫丹",
+  "native": "枫丹",
+  "constellationName": "香糕塔座",
+  "bodyType": "GIRL",
+  "birthday": [
+    6,
+    8
+  ],
+  "release": 1746478800,
+  "cv": {
+    "EN": "埃米莉·卡斯",
+    "CHS": "蔡海婷",
+    "JP": "佐藤聪美",
+    "KR": "孙廷旼"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Escoffier",
+    "path": "icons/characters/UI_AvatarIcon_Escoffier.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Escoffier.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1039.1188,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 26.999,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 56.95816,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 890.95044,
+            "displayValue": 890.95,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 48.8376,
+            "displayValue": 48.84,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.14751,
+            "displayValue": 23.15,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104161,
+            "name": "哀叙冰玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104161"
+          },
+          {
+            "id": 112083,
+            "name": "啮合齿轮",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112083"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1523.9941,
+            "displayValue": 1523.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 83.538,
+            "displayValue": 83.54,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 39.594425,
+            "displayValue": 39.59,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112083,
+            "name": "啮合齿轮",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112083"
+          },
+          {
+            "id": 113076,
+            "name": "秘源积气喉",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113076"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2368.0525,
+            "displayValue": 2368.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 129.8052,
+            "displayValue": 129.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 61.523643,
+            "displayValue": 61.52,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112084,
+            "name": "机关正齿轮",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112084"
+          },
+          {
+            "id": 113076,
+            "name": "秘源积气喉",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113076"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3001.0962,
+            "displayValue": 3001.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 164.5056,
+            "displayValue": 164.51,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 77.97056,
+            "displayValue": 77.97,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112084,
+            "name": "机关正齿轮",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112084"
+          },
+          {
+            "id": 113076,
+            "name": "秘源积气喉",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113076"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3634.14,
+            "displayValue": 3634.14,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 199.206,
+            "displayValue": 199.21,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 94.41747,
+            "displayValue": 94.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112085,
+            "name": "奇械机芯齿轮",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112085"
+          },
+          {
+            "id": 113076,
+            "name": "秘源积气喉",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113076"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4267.1836,
+            "displayValue": 4267.18,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 233.9064,
+            "displayValue": 233.91,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 110.86439,
+            "displayValue": 110.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101232,
+            "name": "苍晶螺",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101232"
+          },
+          {
+            "id": 104164,
+            "name": "哀叙冰玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104164"
+          },
+          {
+            "id": 112085,
+            "name": "奇械机芯齿轮",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112085"
+          },
+          {
+            "id": 113076,
+            "name": "秘源积气喉",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113076"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1039.12,
+      "atk": 27.0,
+      "def": 56.96
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2695.47,
+      "atk": 70.04,
+      "def": 147.75
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3586.42,
+      "atk": 93.18,
+      "def": 196.59
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5366.44,
+      "atk": 139.43,
+      "def": 294.16
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5999.48,
+      "atk": 155.88,
+      "def": 328.86,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6902.47,
+      "atk": 179.34,
+      "def": 378.35,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7746.53,
+      "atk": 201.27,
+      "def": 424.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8658.88,
+      "atk": 224.98,
+      "def": 474.63,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 9291.92,
+      "atk": 241.42,
+      "def": 509.33,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 10212.58,
+      "atk": 265.34,
+      "def": 559.8,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10845.62,
+      "atk": 281.79,
+      "def": 594.5,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11776.67,
+      "atk": 305.98,
+      "def": 645.53,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 12409.72,
+      "atk": 322.43,
+      "def": 680.23,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 13348.04,
+      "atk": 346.81,
+      "def": 731.66,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13821.88,
+      "atk": 385.82,
+      "def": 757.64,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 14296.76,
+      "atk": 424.84,
+      "def": 783.67,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11121,
+      "kind": "normal",
+      "name": "后厨手艺",
+      "description": "普通攻击\n进行至多三段的连续枪击。\n\n重击\n消耗一定体力，进行上挑攻击。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的连续枪击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，进行上挑攻击。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "33.0%+40.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "115.4%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.51551,
+            0.475933,
+            0.329995,
+            0.403327,
+            1.15412,
+            25,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104341,
+              "name": "「正义」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104341"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "35.7%+43.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "124.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.55747,
+            0.514671,
+            0.356855,
+            0.436156,
+            1.24806,
+            25,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "59.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "38.4%+46.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "134.2%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.59943,
+            0.55341,
+            0.383715,
+            0.468985,
+            1.342,
+            25,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "42.2%+51.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "147.6%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.659373,
+            0.608751,
+            0.422087,
+            0.515884,
+            1.4762,
+            25,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "64.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "44.9%+54.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "157.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.701333,
+            0.64749,
+            0.448947,
+            0.548712,
+            1.57014,
+            25,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "48.0%+58.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "167.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.749287,
+            0.691762,
+            0.479644,
+            0.586231,
+            1.6775,
+            25,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "81.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "52.2%+63.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "182.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.815225,
+            0.752638,
+            0.521852,
+            0.63782,
+            1.82512,
+            25,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "88.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "81.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "56.4%+68.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "197.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.881162,
+            0.813513,
+            0.564061,
+            0.689408,
+            1.97274,
+            25,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "94.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "87.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "60.6%+74.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "212.0%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.947099,
+            0.874388,
+            0.60627,
+            0.740996,
+            2.12036,
+            25,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "101.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "65.2%+79.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "228.1%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.019031,
+            0.940797,
+            0.652316,
+            0.797274,
+            2.2814,
+            25,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "109.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "100.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.8%+85.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "244.2%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.090963,
+            1.007206,
+            0.698361,
+            0.853553,
+            2.44244,
+            25,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "116.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "107.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.4%+91.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "260.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.162894,
+            1.073615,
+            0.744407,
+            0.909831,
+            2.60348,
+            25,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "123.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "114.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "79.0%+96.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "276.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.234826,
+            1.140025,
+            0.790453,
+            0.966109,
+            2.76452,
+            25,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "130.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "120.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "83.6%+102.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "292.6%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.306757,
+            1.206434,
+            0.836499,
+            1.022387,
+            2.92556,
+            25,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "137.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "127.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "88.3%+107.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "308.7%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.378689,
+            1.272843,
+            0.882544,
+            1.078666,
+            3.0866,
+            25,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11122,
+      "kind": "skill",
+      "name": "低温烹饪",
+      "description": "敬请见证「料理」的真意！依据点按、长按，以不同的方式展现枫丹引以为傲的厨艺。\n\n点按\n以「低温冷藏」模式启动全频谱多重任务厨艺机关，对周围的敌人造成冰元素范围伤害。\n\n厨艺机关·低温冷藏模式\n将跟随当前场上角色，并将间歇性对附近的敌人发射「冻霜芭菲」，造成冰元素伤害。\n\n始基力：荒性\n每隔一段时间，爱可菲以「低温冷藏」模式启动厨艺机关时，将唤出流涌之刃，造成具有荒性的冰元素范围伤害。\n\n长按\n以即兴烹饪模式启动全频谱多重任务厨艺机关。",
+      "descriptionRaw": "敬请见证「料理」的真意！依据点按、长按，以不同的方式展现枫丹引以为傲的厨艺。\\n\\n<color=#FFD780FF>点按</color>\\n以「低温冷藏」模式启动全频谱多重任务厨艺机关，对周围的敌人造成<color=#99FFFFFF>冰元素范围伤害</color>。\\n\\n<color=#FFD780FF>厨艺机关·低温冷藏模式</color>\\n将跟随当前场上角色，并将间歇性对附近的敌人发射「冻霜芭菲」，造成<color=#99FFFFFF>冰元素伤害</color>。\\n\\n<color=#FFD780FF>始基力：荒性</color>\\n每隔一段时间，爱可菲以「低温冷藏」模式启动厨艺机关时，将唤出流涌之刃，造成具有荒性的<color=#99FFFFFF>冰元素范围伤害</color>。\\n\\n<color=#FFD780FF>长按</color>\\n以{LINK#N11120002}<color=#FFD780FF>即兴烹饪模式</color>{/LINK}启动全频谱多重任务厨艺机关。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Escoffier_01",
+        "path": "icons/skills/Skill_S_Escoffier_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Escoffier_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "50.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "120.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "33.6%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.504,
+            1.2,
+            20,
+            0.336,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104341,
+              "name": "「正义」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104341"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "54.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "129.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "36.1%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.5418,
+            1.29,
+            20,
+            0.3612,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "58.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "138.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "38.6%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.5796,
+            1.38,
+            20,
+            0.3864,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "63.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "150.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "42.0%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.63,
+            1.5,
+            20,
+            0.42,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "66.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "159.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "44.5%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.6678,
+            1.59,
+            20,
+            0.4452,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "70.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "168.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "47.0%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.7056,
+            1.68,
+            20,
+            0.4704,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "75.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "180.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "50.4%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.756,
+            1.8,
+            20,
+            0.504,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "80.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "192.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "53.8%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.8064,
+            1.92,
+            20,
+            0.5376,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "85.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "204.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "57.1%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.8568,
+            2.04,
+            20,
+            0.5712,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "90.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "216.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "60.5%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.9072,
+            2.16,
+            20,
+            0.6048,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "95.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "228.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "63.8%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            0.9576,
+            2.28,
+            20,
+            0.6384,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "100.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "240.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "67.2%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.008,
+            2.4,
+            20,
+            0.672,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "107.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "255.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "71.4%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.071,
+            2.55,
+            20,
+            0.714,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "113.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "270.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "75.6%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.134,
+            2.7,
+            20,
+            0.756,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "119.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冻霜芭菲伤害",
+              "value": "285.0%",
+              "template": "冻霜芭菲伤害|{param2:F1P}"
+            },
+            {
+              "label": "低温冷藏模式持续时间",
+              "value": "20.0秒",
+              "template": "低温冷藏模式持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "流涌之刃伤害",
+              "value": "79.8%",
+              "template": "流涌之刃伤害|{param4:F1P}"
+            },
+            {
+              "label": "流涌之刃冷却间隔",
+              "value": "10.0秒",
+              "template": "流涌之刃冷却间隔|{param5:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "15.0秒",
+              "template": "点按冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "6.0秒",
+              "template": "长按冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.197,
+            2.85,
+            20,
+            0.798,
+            10,
+            15,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11125,
+      "kind": "burst",
+      "name": "花刀技法",
+      "description": "展现极致的刀工，造成冰元素范围伤害，并为队伍中附近的所有角色恢复生命值，回复量受益于爱可菲的攻击力。",
+      "descriptionRaw": "展现极致的刀工，造成<color=#99FFFFFF>冰元素范围伤害</color>，并为队伍中附近的所有角色恢复生命值，回复量受益于爱可菲的攻击力。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Escoffier_01",
+        "path": "icons/skills/Skill_E_Escoffier_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Escoffier_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "592.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "172.0%攻击力+1079",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            5.928,
+            1.72032,
+            1078.5255,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104341,
+              "name": "「正义」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104341"
+            },
+            {
+              "id": 112083,
+              "name": "啮合齿轮",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112083"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "637.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "184.9%攻击力+1186",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            6.3726,
+            1.849344,
+            1186.3931,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "681.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "197.8%攻击力+1303",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            6.8172,
+            1.978368,
+            1303.2495,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "741.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "215.0%攻击力+1429",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            7.41,
+            2.1504,
+            1429.095,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "785.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "227.9%攻击力+1564",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            7.8546,
+            2.279424,
+            1563.9294,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104342,
+              "name": "「正义」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104342"
+            },
+            {
+              "id": 112084,
+              "name": "机关正齿轮",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112084"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "829.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "240.8%攻击力+1708",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            8.2992,
+            2.408448,
+            1707.7528,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "889.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "258.0%攻击力+1861",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            8.892,
+            2.58048,
+            1860.5652,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "948.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "275.3%攻击力+2022",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            9.4848,
+            2.752512,
+            2022.3665,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1007.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "292.5%攻击力+2193",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            10.0776,
+            2.924544,
+            2193.1567,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104343,
+              "name": "「正义」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104343"
+            },
+            {
+              "id": 112085,
+              "name": "奇械机芯齿轮",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112085"
+            },
+            {
+              "id": 113068,
+              "name": "蚀灭的灵犀",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113068"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1067.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "309.7%攻击力+2373",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            10.6704,
+            3.096576,
+            2372.936,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1126.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "326.9%攻击力+2562",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            11.2632,
+            3.268608,
+            2561.704,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1185.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "344.1%攻击力+2759",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            11.856,
+            3.44064,
+            2759.4614,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1259.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "365.6%攻击力+2966",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            12.597,
+            3.65568,
+            2966.2075,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1333.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "387.1%攻击力+3182",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            13.338,
+            3.87072,
+            3181.9426,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1407.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "治疗量",
+              "value": "408.6%攻击力+3407",
+              "template": "治疗量|{param2:F1P}攻击力+{param3:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            14.079,
+            4.08576,
+            3406.6665,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 11221,
+      "name": "美食胜过良药",
+      "description": "施放元素爆发花刀技法后，爱可菲将获得「康复食疗」效果，持续9秒：每1秒为附近的当前场上角色恢复生命值，回复值受益于爱可菲自己攻击力的138.24%。",
+      "descriptionRaw": "施放元素爆发<color=#FFD780FF>{LINK#S11125}花刀技法{/LINK}</color>后，爱可菲将获得「康复食疗」效果，持续9秒：每1秒为附近的当前场上角色恢复生命值，回复值受益于爱可菲自己攻击力的138.24%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Escoffier_05",
+        "path": "icons/talents/UI_Talent_S_Escoffier_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Escoffier_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 11222,
+      "name": "灵感浸入调味",
+      "description": "当队伍中存在1/2/3/4名水元素或冰元素角色时，爱可菲的元素战技低温烹饪或元素爆发花刀技法命中敌人时，将使该敌人的水元素抗性与冰元素抗性降低5%/10%/15%/55%，持续12秒。",
+      "descriptionRaw": "当队伍中存在1/2/3/4名<color=#80C0FFFF>水元素</color>或<color=#99FFFFFF>冰元素</color>角色时，爱可菲的元素战技<color=#FFD780FF>{LINK#S11122}低温烹饪{/LINK}</color>或元素爆发<color=#FFD780FF>{LINK#S11125}花刀技法{/LINK}</color>命中敌人时，将使该敌人的<color=#80C0FFFF>水元素抗性</color>与<color=#99FFFFFF>冰元素抗性</color>降低5%/10%/15%/55%，持续12秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Escoffier_06",
+        "path": "icons/talents/UI_Talent_S_Escoffier_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Escoffier_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 11223,
+      "name": "时时刻刻的即兴料理",
+      "description": "长按施放元素战技低温烹饪时，将以「即兴烹饪」模式启动全频谱多重任务厨艺机关。\n\n厨艺机关·即兴烹饪模式\n·在场上放置厨艺机关。厨艺机关可以吸收元素攻击。吸收的元素能量达到临界值时，将使爱可菲事先放入其中的食材转化为美食。\n·爱可菲需要时间采购新的食材，每周只能通过这种方式制作一定数量的料理。制作料理的次数每周一凌晨4点重置。",
+      "descriptionRaw": "#长按施放元素战技<color=#FFD780FF>{LINK#S11122}低温烹饪{/LINK}</color>时，将以「即兴烹饪」模式启动全频谱多重任务厨艺机关。\\n\\n<color=#FFD780FF>厨艺机关·即兴烹饪模式</color>\\n·在场上放置厨艺机关。厨艺机关可以吸收元素攻击。吸收的元素能量达到临界值时，将使爱可菲事先放入其中的食材转化为美食。\\n·爱可菲需要时间采购新的食材，每周只能通过这种方式制作一定数量的料理。制作料理的次数每周一凌晨4点重置。{TIMEZONE}",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Escoffier_08",
+        "path": "icons/talents/UI_Talent_S_Escoffier_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Escoffier_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1121,
+      "name": "味蕾绽放的餐前旋舞",
+      "description": "队伍中4名角色的元素类型均为水元素或冰元素时，爱可菲施放元素战技低温烹饪或元素爆发花刀技法后的15秒内，队伍中附近的所有角色造成冰元素伤害时的暴击伤害提升60%。\n需要解锁突破天赋「灵感浸入调味」。",
+      "descriptionRaw": "队伍中4名角色的元素类型均为<color=#80C0FFFF>水元素</color>或<color=#99FFFFFF>冰元素</color>时，爱可菲施放元素战技<color=#FFD780FF>{LINK#S11122}低温烹饪{/LINK}</color>或元素爆发<color=#FFD780FF>{LINK#S11125}花刀技法{/LINK}</color>后的15秒内，队伍中附近的所有角色造成<color=#99FFFFFF>冰元素伤害</color>时的暴击伤害提升60%。\\n需要解锁突破天赋「灵感浸入调味」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Escoffier_01",
+        "path": "icons/constellations/UI_Talent_S_Escoffier_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Escoffier_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1122,
+      "name": "鲜香味腴的炖煮艺术",
+      "description": "爱可菲以低温冷藏模式启动厨艺机关时，将获得「现制名肴」效果，持续15秒：持续期间，爱可菲获得5层「冷煮」，除爱可菲外的附近的当前场上角色普通攻击、重击、下落攻击、元素战技和元素爆发对敌人造成冰元素伤害时，将消耗1层「冷煮」，提升造成的伤害，提升值相当于爱可菲攻击力的240%。\n一次冰元素伤害同时命中多名敌人时，会依据命中敌人的数量消耗「冷煮」的层数。",
+      "descriptionRaw": "爱可菲以{LINK#N11120001}<color=#FFD780FF>低温冷藏模式</color>{/LINK}启动厨艺机关时，将获得「现制名肴」效果，持续15秒：持续期间，爱可菲获得5层「冷煮」，除爱可菲外的附近的当前场上角色普通攻击、重击、下落攻击、元素战技和元素爆发对敌人造成<color=#99FFFFFF>冰元素伤害</color>时，将消耗1层「冷煮」，提升造成的伤害，提升值相当于爱可菲攻击力的240%。\\n一次<color=#99FFFFFF>冰元素伤害</color>同时命中多名敌人时，会依据命中敌人的数量消耗「冷煮」的层数。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Escoffier_02",
+        "path": "icons/constellations/UI_Talent_S_Escoffier_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Escoffier_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1123,
+      "name": "焦糖褐变的烘烤魔法",
+      "description": "元素战技低温烹饪的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11122}低温烹饪{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Escoffier_01",
+        "path": "icons/constellations/UI_Talent_U_Escoffier_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Escoffier_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1124,
+      "name": "迷迭生香的配比秘方",
+      "description": "康复食疗的持续时间延长6秒。持续期间，通过康复食疗触发治疗时，有几率使治疗量提升100%，并为爱可菲恢复2点元素能量，几率相当于爱可菲自己的暴击率。一次康复食疗持续期间，该效果至多触发7次。\n需要解锁突破天赋「美食胜过良药」。",
+      "descriptionRaw": "{LINK#P1122101}<color=#FFD780FF>康复食疗</color>{/LINK}的持续时间延长6秒。持续期间，通过<color=#FFD780FF>康复食疗</color>触发治疗时，有几率使治疗量提升100%，并为爱可菲恢复2点元素能量，几率相当于爱可菲自己的暴击率。一次<color=#FFD780FF>康复食疗</color>持续期间，该效果至多触发7次。\\n需要解锁突破天赋「美食胜过良药」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Escoffier_03",
+        "path": "icons/constellations/UI_Talent_S_Escoffier_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Escoffier_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1125,
+      "name": "千种酱汁的风味交响",
+      "description": "元素爆发花刀技法的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11125}花刀技法{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Escoffier_02",
+        "path": "icons/constellations/UI_Talent_U_Escoffier_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Escoffier_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1126,
+      "name": "虹彩缤纷的甜点茶话",
+      "description": "厨艺机关·低温冷藏模式获得强化：\n·队伍中自己的当前场上角色的普通攻击、重击或下落攻击命中敌人时，厨艺机关·低温冷藏模式将发射一枚额外的特级冻霜芭菲，造成爱可菲500%攻击力的冰元素范围伤害。该伤害视为元素战技伤害。\n该效果每0.5秒至多触发一次，一次厨艺机关·低温冷藏模式持续期间，该效果至多触发6次。",
+      "descriptionRaw": "{LINK#N11120001}<color=#FFD780FF>厨艺机关·低温冷藏模式</color>{/LINK}获得强化：\\n·队伍中自己的当前场上角色的普通攻击、重击或下落攻击命中敌人时，厨艺机关·低温冷藏模式将发射一枚额外的特级冻霜芭菲，造成爱可菲500%攻击力的<color=#99FFFFFF>冰元素范围伤害</color>。该伤害视为元素战技伤害。\\n该效果每0.5秒至多触发一次，一次厨艺机关·低温冷藏模式持续期间，该效果至多触发6次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Escoffier_04",
+        "path": "icons/constellations/UI_Talent_S_Escoffier_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Escoffier_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11120002": {
+      "id": 11120002,
+      "name": "即兴烹饪模式",
+      "description": "厨艺机关·即兴烹饪模式\n·在场上放置厨艺机关。厨艺机关可以吸收元素攻击。吸收的元素能量达到临界值时，将使爱可菲事先放入其中的食材转化为美食。\n·爱可菲需要时间采购新的食材，每周只能通过这种方式制作一定数量的料理。制作料理的次数每周一凌晨4点重置。",
+      "descriptionRaw": "<color=#FFD780FF>厨艺机关·即兴烹饪模式</color>\\n·在场上放置厨艺机关。厨艺机关可以吸收元素攻击。吸收的元素能量达到临界值时，将使爱可菲事先放入其中的食材转化为美食。\\n·爱可菲需要时间采购新的食材，每周只能通过这种方式制作一定数量的料理。制作料理的次数每周一凌晨4点重置。"
+    },
+    "N11120001": {
+      "id": 11120001,
+      "name": "低温冷藏模式",
+      "description": "点按\n以「低温冷藏」模式启动全频谱多重任务厨艺机关，对周围的敌人造成冰元素范围伤害。\n\n厨艺机关·低温冷藏模式\n将跟随当前场上角色，并将间歇性对附近的敌人发射「冻霜芭菲」，造成冰元素伤害。",
+      "descriptionRaw": "<color=#FFD780FF>点按</color>\\n以「低温冷藏」模式启动全频谱多重任务厨艺机关，对周围的敌人造成<color=#99FFFFFF>冰元素范围伤害</color>。\\n\\n<color=#FFD780FF>厨艺机关·低温冷藏模式</color>\\n将跟随当前场上角色，并将间歇性对附近的敌人发射「冻霜芭菲」，造成<color=#99FFFFFF>冰元素伤害</color>。"
+    }
+  }
+}

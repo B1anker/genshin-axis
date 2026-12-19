@@ -1,0 +1,5162 @@
+{
+  "id": "lauma",
+  "yattaId": "10000119",
+  "catalogId": "lauma",
+  "inCatalog": true,
+  "name": "菈乌玛",
+  "originalName": "菈乌玛",
+  "route": "Lauma",
+  "title": "永月的祀歌",
+  "detail": "被月光与森林祝福的圣女，一个诞生在「霜月之子」中的希望。",
+  "rarity": 5,
+  "element": "dendro",
+  "elementName": "草",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "NODKRAI",
+  "regionName": "挪德卡莱",
+  "native": "霜月之子",
+  "constellationName": "银鹿座",
+  "bodyType": "LADY",
+  "birthday": [
+    3,
+    1
+  ],
+  "release": 1757365200,
+  "cv": {
+    "EN": "亚历山德拉·格尔夫",
+    "CHS": "张安琪",
+    "JP": "桑岛法子",
+    "KR": "张䌽延"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Lauma",
+    "path": "icons/characters/UI_AvatarIcon_Lauma.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Lauma.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ELEMENT_MASTERY",
+    "name": "元素精通"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 829.3884,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 19.84892,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 52.0521,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 711.12555,
+            "displayValue": 711.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 44.631,
+            "displayValue": 44.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 17.01741,
+            "displayValue": 17.02,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104131,
+            "name": "生长碧翡碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104131"
+          },
+          {
+            "id": 112125,
+            "name": "磨损的执凭",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112125"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1216.3989,
+            "displayValue": 1216.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 76.3425,
+            "displayValue": 76.34,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 29.108728,
+            "displayValue": 29.11,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 28.8,
+            "displayValue": 28.8,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112125,
+            "name": "磨损的执凭",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112125"
+          },
+          {
+            "id": 113078,
+            "name": "承光的鳞羽",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113078"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1890.0969,
+            "displayValue": 1890.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 118.6245,
+            "displayValue": 118.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 45.230488,
+            "displayValue": 45.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 57.6,
+            "displayValue": 57.6,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112126,
+            "name": "精致的执凭",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112126"
+          },
+          {
+            "id": 113078,
+            "name": "承光的鳞羽",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113078"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2395.3704,
+            "displayValue": 2395.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 150.336,
+            "displayValue": 150.34,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 57.321804,
+            "displayValue": 57.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 57.6,
+            "displayValue": 57.6,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112126,
+            "name": "精致的执凭",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112126"
+          },
+          {
+            "id": 113078,
+            "name": "承光的鳞羽",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113078"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2900.6438,
+            "displayValue": 2900.64,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 182.0475,
+            "displayValue": 182.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 69.413124,
+            "displayValue": 69.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 86.4,
+            "displayValue": 86.4,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112127,
+            "name": "霜镌的执凭",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112127"
+          },
+          {
+            "id": 113078,
+            "name": "承光的鳞羽",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113078"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3405.9172,
+            "displayValue": 3405.92,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 213.759,
+            "displayValue": 213.76,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 81.50444,
+            "displayValue": 81.5,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 115.2,
+            "displayValue": 115.2,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104134,
+            "name": "生长碧翡",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104134"
+          },
+          {
+            "id": 112127,
+            "name": "霜镌的执凭",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112127"
+          },
+          {
+            "id": 113078,
+            "name": "承光的鳞羽",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113078"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 829.39,
+      "atk": 19.85,
+      "def": 52.05
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2151.43,
+      "atk": 51.49,
+      "def": 135.02
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2862.56,
+      "atk": 68.51,
+      "def": 179.65
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4283.3,
+      "atk": 102.51,
+      "def": 268.82
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4788.57,
+      "atk": 114.6,
+      "def": 300.53,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 28.8,
+        "displayValue": 28.8,
+        "isPercent": false
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5509.31,
+      "atk": 131.85,
+      "def": 345.76,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 28.8,
+        "displayValue": 28.8,
+        "isPercent": false
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6183.01,
+      "atk": 147.97,
+      "def": 388.05,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6911.21,
+      "atk": 165.4,
+      "def": 433.75,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7416.49,
+      "atk": 177.49,
+      "def": 465.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 8151.33,
+      "atk": 195.07,
+      "def": 511.58,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 57.6,
+        "displayValue": 57.6,
+        "isPercent": false
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8656.6,
+      "atk": 207.16,
+      "def": 543.29,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 86.4,
+        "displayValue": 86.4,
+        "isPercent": false
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9399.73,
+      "atk": 224.95,
+      "def": 589.93,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 86.4,
+        "displayValue": 86.4,
+        "isPercent": false
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9905.0,
+      "atk": 237.04,
+      "def": 621.64,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10653.94,
+      "atk": 254.96,
+      "def": 668.64,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 11032.14,
+      "atk": 283.65,
+      "def": 692.38,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11411.17,
+      "atk": 312.33,
+      "def": 716.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 115.2,
+        "displayValue": 115.2,
+        "isPercent": false
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11191,
+      "kind": "normal",
+      "name": "林麓旅踏",
+      "description": "普通攻击\n进行至多三段的攻击，造成草元素伤害。\n\n重击\n施展「灵使化形」。菈乌玛化形为谧林的灵使，以消耗体力为代价，进行至多10秒的奔行。在该状态下，提高菈乌玛的抗打断能力，并可以额外消耗体力，进行至多两段的连续跳跃。\n退出灵使状态时，「灵使化形」将进入冷却，期间菈乌玛的重击将转为进行「唤灵之祷」：消耗一定体力，短暂咏唱后，对前方区域造成草元素范围伤害。\n\n下落攻击\n凝聚草元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成草元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的攻击，造成<color=#99FF88FF>草元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n施展「灵使化形」。菈乌玛化形为谧林的灵使，以消耗体力为代价，进行至多10秒的奔行。在该状态下，提高菈乌玛的抗打断能力，并可以额外消耗体力，进行至多两段的连续跳跃。\\n退出灵使状态时，「灵使化形」将进入冷却，期间菈乌玛的重击将转为进行「唤灵之祷」：消耗一定体力，短暂咏唱后，对前方区域造成<color=#99FF88FF>草元素范围伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n凝聚草元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#99FF88FF>草元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "33.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "31.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "44.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "129.0%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.337024,
+            0.318048,
+            0.444968,
+            25,
+            10,
+            10,
+            4,
+            50,
+            1.2904,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104356,
+              "name": "「月光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104356"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "36.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "34.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "47.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "138.7%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.362301,
+            0.341902,
+            0.478341,
+            25,
+            10,
+            10,
+            4,
+            50,
+            1.38718,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "38.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "36.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "51.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "148.4%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.387578,
+            0.365755,
+            0.511713,
+            25,
+            10,
+            10,
+            4,
+            50,
+            1.48396,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "42.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "39.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "161.3%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.42128,
+            0.39756,
+            0.55621,
+            25,
+            10,
+            10,
+            4,
+            50,
+            1.613,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "44.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "42.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "59.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "171.0%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.446557,
+            0.421414,
+            0.589583,
+            25,
+            10,
+            10,
+            4,
+            50,
+            1.70978,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "44.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "62.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "180.7%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.471834,
+            0.445267,
+            0.622955,
+            25,
+            10,
+            10,
+            4,
+            50,
+            1.80656,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "50.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "66.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "193.6%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.505536,
+            0.477072,
+            0.667452,
+            25,
+            10,
+            10,
+            4,
+            50,
+            1.9356,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "71.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "206.5%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.539238,
+            0.508877,
+            0.711949,
+            25,
+            10,
+            10,
+            4,
+            50,
+            2.06464,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "57.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "75.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "219.4%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.572941,
+            0.540682,
+            0.756446,
+            25,
+            10,
+            10,
+            4,
+            50,
+            2.19368,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "57.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "80.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "232.3%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.606643,
+            0.572486,
+            0.800942,
+            25,
+            10,
+            10,
+            4,
+            50,
+            2.32272,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "84.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "245.2%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.640346,
+            0.604291,
+            0.845439,
+            25,
+            10,
+            10,
+            4,
+            50,
+            2.45176,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "89.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "258.1%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.674048,
+            0.636096,
+            0.889936,
+            25,
+            10,
+            10,
+            4,
+            50,
+            2.5808,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "71.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "67.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "94.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "274.2%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.716176,
+            0.675852,
+            0.945557,
+            25,
+            10,
+            10,
+            4,
+            50,
+            2.7421,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "75.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "100.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "290.3%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.758304,
+            0.715608,
+            1.001178,
+            25,
+            10,
+            10,
+            4,
+            50,
+            2.9034,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "80.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "105.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "灵使形态移动体力消耗",
+              "value": "每秒25.0点",
+              "template": "灵使形态移动体力消耗|每秒{param4:F1}点"
+            },
+            {
+              "label": "灵使形态跳跃体力消耗",
+              "value": "10.0点",
+              "template": "灵使形态跳跃体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "灵使形态最大持续时间",
+              "value": "10.0秒",
+              "template": "灵使形态最大持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "灵使化形冷却时间",
+              "value": "4.0秒",
+              "template": "灵使化形冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "唤灵之祷体力消耗",
+              "value": "50.0点",
+              "template": "唤灵之祷体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "唤灵之祷伤害",
+              "value": "306.5%",
+              "template": "唤灵之祷伤害|{param9:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.800432,
+            0.755364,
+            1.056799,
+            25,
+            10,
+            10,
+            4,
+            50,
+            3.0647,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11192,
+      "kind": "skill",
+      "name": "圣言述咏·终宵永眠",
+      "description": "默咏古老的祷歌，展开霜林圣域，并依据点按、长按，以不同的方式产生效果。\n\n点按\n咏唱狩猎的祷歌，造成草元素范围伤害。\n\n长按\n拥有至少1枚草露时可以施放。菈乌玛将消耗所有草露，咏唱永眠的祷歌，造成一次草元素范围伤害与一次视为月绽放反应伤害的草元素范围伤害。依据消耗的草露数，每一枚草露还会使菈乌玛获得一层「月咏」，每次长按施放元素战技时，至多通过这种方式消耗3枚草露。\n\n此外，菈乌玛的元素战技或霜林圣域的攻击命中敌人时，将使该敌人的草元素抗性与水元素抗性降低，持续10秒。",
+      "descriptionRaw": "默咏古老的祷歌，展开{LINK#N11190001}<color=#FFD780FF>霜林圣域</color>{/LINK}，并依据点按、长按，以不同的方式产生效果。\\n\\n<color=#FFD780FF>点按</color>\\n咏唱狩猎的祷歌，造成<color=#99FF88FF>草元素范围伤害</color>。\\n\\n<color=#FFD780FF>长按</color>\\n拥有至少1枚{LINK#N11190008}<color=#FFD780FF>草露</color>{/LINK}时可以施放。菈乌玛将消耗所有草露，咏唱永眠的祷歌，造成一次<color=#99FF88FF>草元素范围伤害</color>与一次视为月绽放反应伤害的<color=#99FF88FF>草元素范围伤害</color>。依据消耗的草露数，每一枚草露还会使菈乌玛获得一层{LINK#N11190002}<color=#FFD780FF>「月咏」</color>{/LINK}，每次长按施放元素战技时，至多通过这种方式消耗3枚草露。\\n\\n此外，菈乌玛的元素战技或霜林圣域的攻击命中敌人时，将使该敌人的<color=#99FF88FF>草元素抗性</color>与<color=#80C0FFFF>水元素抗性</color>降低，持续10秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Lauma_01",
+        "path": "icons/skills/Skill_S_Lauma_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Lauma_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "121.6%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "158.1%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露152.0%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "96.0%攻击力+192.0%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "2.5%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.216,
+            1.5808,
+            1.52,
+            0.96,
+            1.92,
+            15,
+            15,
+            0.025,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104356,
+              "name": "「月光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104356"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "130.7%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "169.9%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露163.4%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "103.2%攻击力+206.4%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "5.0%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.3072,
+            1.69936,
+            1.634,
+            1.032,
+            2.064,
+            15,
+            15,
+            0.05,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "139.8%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "181.8%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露174.8%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "110.4%攻击力+220.8%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "7.5%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.3984,
+            1.81792,
+            1.748,
+            1.104,
+            2.208,
+            15,
+            15,
+            0.075,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "152.0%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "197.6%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露190.0%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "120.0%攻击力+240.0%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "10.0%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.52,
+            1.976,
+            1.9,
+            1.2,
+            2.4,
+            15,
+            15,
+            0.1,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "161.1%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "209.5%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露201.4%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "127.2%攻击力+254.4%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "12.5%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.6112,
+            2.09456,
+            2.014,
+            1.272,
+            2.544,
+            15,
+            15,
+            0.125,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "170.2%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "221.3%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露212.8%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "134.4%攻击力+268.8%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "15.0%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.7024,
+            2.21312,
+            2.128,
+            1.344,
+            2.688,
+            15,
+            15,
+            0.15,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "182.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "237.1%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露228.0%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "144.0%攻击力+288.0%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "17.5%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.824,
+            2.3712,
+            2.28,
+            1.44,
+            2.88,
+            15,
+            15,
+            0.175,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "194.6%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "252.9%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露243.2%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "153.6%攻击力+307.2%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "20.0%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            1.9456,
+            2.52928,
+            2.432,
+            1.536,
+            3.072,
+            15,
+            15,
+            0.2,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "206.7%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "268.7%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露258.4%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "163.2%攻击力+326.4%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "22.5%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            2.0672,
+            2.68736,
+            2.584,
+            1.632,
+            3.264,
+            15,
+            15,
+            0.225,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "218.9%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "284.5%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露273.6%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "172.8%攻击力+345.6%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "25.0%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            2.1888,
+            2.84544,
+            2.736,
+            1.728,
+            3.456,
+            15,
+            15,
+            0.25,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "231.0%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "300.4%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露288.8%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "182.4%攻击力+364.8%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "28.0%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            2.3104,
+            3.00352,
+            2.888,
+            1.824,
+            3.648,
+            15,
+            15,
+            0.28,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "243.2%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "316.2%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露304.0%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "192.0%攻击力+384.0%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "31.0%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            2.432,
+            3.1616,
+            3.04,
+            1.92,
+            3.84,
+            15,
+            15,
+            0.31,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "258.4%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "335.9%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露323.0%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "204.0%攻击力+408.0%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "34.0%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            2.584,
+            3.3592,
+            3.23,
+            2.04,
+            4.08,
+            15,
+            15,
+            0.34,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "273.6%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "355.7%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露342.0%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "216.0%攻击力+432.0%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "37.0%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            2.736,
+            3.5568,
+            3.42,
+            2.16,
+            4.32,
+            15,
+            15,
+            0.37,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "点按伤害",
+              "value": "288.8%",
+              "template": "点按伤害|{param1:F1P}"
+            },
+            {
+              "label": "长按一段伤害",
+              "value": "375.4%",
+              "template": "长按一段伤害|{param2:F1P}"
+            },
+            {
+              "label": "长按二段伤害",
+              "value": "每枚草露361.0%元素精通",
+              "template": "长按二段伤害|每枚草露{param3:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域攻击伤害",
+              "value": "228.0%攻击力+456.0%元素精通",
+              "template": "霜林圣域攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "霜林圣域持续时间",
+              "value": "15.0秒",
+              "template": "霜林圣域持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "月咏持续时间",
+              "value": "15.0秒",
+              "template": "月咏持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素抗性降低",
+              "value": "40.0%",
+              "template": "元素抗性降低|{param8:F1P}"
+            },
+            {
+              "label": "元素抗性降低持续时间",
+              "value": "10.0秒",
+              "template": "元素抗性降低持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param10:F1}秒"
+            }
+          ],
+          "params": [
+            2.888,
+            3.7544,
+            3.61,
+            2.28,
+            4.56,
+            15,
+            15,
+            0.4,
+            10,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11195,
+      "kind": "burst",
+      "name": "圣言述咏·众心为月",
+      "description": "让众生的心愿，成为照亮大地的月光。菈乌玛默咏终北的圣歌，并获得18层「苍色祷歌」。\n此外，菈乌玛在拥有「月咏」的情况下施放元素爆发时，或是在施放元素爆发后的15秒内获得「月咏」时，菈乌玛将消耗所有的「月咏」，并依据消耗的层数，每层使菈乌玛获得6层「苍色祷歌」。每次施放元素爆发以及施放元素爆发后的15秒内，该效果至多触发一次。\n\n苍色祷歌\n队伍中附近的角色造成绽放、超绽放、烈绽放、月绽放反应伤害时，将消耗一层「苍色祷歌」，提升造成的伤害，提升值基于菈乌玛的元素精通。上述伤害同时命中多名敌人时，会依据命中敌人的数量消耗「苍色祷歌」层数。\n每层「苍色祷歌」独立计算持续时间。",
+      "descriptionRaw": "让众生的心愿，成为照亮大地的月光。菈乌玛默咏终北的圣歌，并获得18层{LINK#N11190003}<color=#FFD780FF>「苍色祷歌」</color>{/LINK}。\\n此外，菈乌玛在拥有{LINK#N11190002}<color=#FFD780FF>「月咏」</color>{/LINK}的情况下施放元素爆发时，或是在施放元素爆发后的15秒内获得「月咏」时，菈乌玛将消耗所有的「月咏」，并依据消耗的层数，每层使菈乌玛获得6层「苍色祷歌」。每次施放元素爆发以及施放元素爆发后的15秒内，该效果至多触发一次。\\n\\n<color=#FFD780FF>苍色祷歌</color>\\n队伍中附近的角色造成绽放、超绽放、烈绽放、月绽放反应伤害时，将消耗一层「苍色祷歌」，提升造成的伤害，提升值基于菈乌玛的元素精通。上述伤害同时命中多名敌人时，会依据命中敌人的数量消耗「苍色祷歌」层数。\\n每层「苍色祷歌」独立计算持续时间。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Lauma_01",
+        "path": "icons/skills/Skill_E_Lauma_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Lauma_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "277.8%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "222.2%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            2.7776,
+            2.2224,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104356,
+              "name": "「月光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104356"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "298.6%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "238.9%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            2.98592,
+            2.38908,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "319.4%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "255.6%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            3.19424,
+            2.55576,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "347.2%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "277.8%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            3.472,
+            2.778,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "368.0%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "294.5%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            3.68032,
+            2.94468,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104357,
+              "name": "「月光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104357"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "388.9%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "311.1%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            3.88864,
+            3.11136,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "416.6%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "333.4%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            4.1664,
+            3.3336,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "444.4%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "355.6%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            4.44416,
+            3.55584,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "472.2%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "377.8%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            4.72192,
+            3.77808,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104358,
+              "name": "「月光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104358"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "500.0%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "400.0%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            4.99968,
+            4.00032,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "527.7%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "422.3%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            5.27744,
+            4.22256,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "555.5%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "444.5%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            5.5552,
+            4.4448,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "590.2%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "472.3%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            5.9024,
+            4.7226,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "625.0%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "500.0%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            6.2496,
+            5.0004,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "施放元素爆发时获得苍色祷歌",
+              "value": "18层",
+              "template": "施放元素爆发时获得苍色祷歌|{param1:I}层"
+            },
+            {
+              "label": "月咏转化为苍色祷歌",
+              "value": "每层月咏/6层",
+              "template": "月咏转化为苍色祷歌|每层月咏/{param2:I}层"
+            },
+            {
+              "label": "绽放、超绽放、烈绽放反应伤害提升",
+              "value": "659.7%元素精通",
+              "template": "绽放、超绽放、烈绽放反应伤害提升|{param3:F1P}元素精通"
+            },
+            {
+              "label": "月绽放反应伤害提升",
+              "value": "527.8%元素精通",
+              "template": "月绽放反应伤害提升|{param4:F1P}元素精通"
+            },
+            {
+              "label": "苍色祷歌持续时间",
+              "value": "15.0秒",
+              "template": "苍色祷歌持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            18,
+            6,
+            6.5968,
+            5.2782,
+            15,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 11921,
+      "name": "奉向霜夜的明光",
+      "description": "菈乌玛施放元素战技圣言述咏·终宵永眠后的20秒内，将依据队伍的月兆，分别产生不同的强化效果，不同月兆等级提供的强化效果无法叠加。\n\n月兆·初辉\n队伍中附近的所有角色触发的绽放、超绽放、烈绽放反应造成的伤害能够造成暴击，暴击率固定为15%，暴击伤害固定为100%。该效果提供的暴击率可以与使对应元素反应能够造成暴击的同类效果提供的暴击率叠加。\n\n月兆·满辉\n队伍中附近的所有角色造成的月绽放反应伤害，暴击率提升10%，暴击伤害提升20%。",
+      "descriptionRaw": "菈乌玛施放元素战技<color=#FFD780FF>{LINK#S11192}圣言述咏·终宵永眠{/LINK}</color>后的20秒内，将依据队伍的<color=#FFD780FF>月兆</color>，分别产生不同的强化效果，不同月兆等级提供的强化效果无法叠加。\\n\\n<color=#FFD780FF>月兆·初辉</color>\\n队伍中附近的所有角色触发的绽放、超绽放、烈绽放反应造成的伤害能够造成暴击，暴击率固定为15%，暴击伤害固定为100%。该效果提供的暴击率可以与使对应元素反应能够造成暴击的同类效果提供的暴击率叠加。\\n\\n<color=#FFD780FF>月兆·满辉</color>\\n队伍中附近的所有角色造成的月绽放反应伤害，暴击率提升10%，暴击伤害提升20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Lauma_05",
+        "path": "icons/talents/UI_Talent_S_Lauma_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Lauma_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 11922,
+      "name": "奉向甘泉的沐濯",
+      "description": "菈乌玛的每点元素精通，都会使菈乌玛获得以下增益效果：\n·元素战技造成的伤害提升0.04%，通过这种方式至多提升32%；\n·重击「灵使化形」的冷却时间缩短0.02%，通过这种方式至多使「灵使化形」的冷却时间缩短20%。",
+      "descriptionRaw": "菈乌玛的每点元素精通，都会使菈乌玛获得以下增益效果：\\n·元素战技造成的伤害提升0.04%，通过这种方式至多提升32%；\\n·重击<color=#FFD780FF>「灵使化形」</color>的冷却时间缩短0.02%，通过这种方式至多使「灵使化形」的冷却时间缩短20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Lauma_06",
+        "path": "icons/talents/UI_Talent_S_Lauma_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Lauma_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 11923,
+      "name": "月兆祝赐·千籁恩宠",
+      "description": "队伍中的角色触发绽放反应时，将转为触发月绽放反应，且基于菈乌玛的元素精通，提升队伍中角色造成的月绽放反应的基础伤害：每点元素精通都将提升0.0175%月绽放反应的基础伤害，至多通过这种方式提升14%伤害。\n\n此外，菈乌玛在队伍中时，队伍的月兆将会上升一级。",
+      "descriptionRaw": "队伍中的角色触发绽放反应时，将转为触发月绽放反应，且基于菈乌玛的元素精通，提升队伍中角色造成的月绽放反应的基础伤害：每点元素精通都将提升0.0175%月绽放反应的基础伤害，至多通过这种方式提升14%伤害。\\n\\n此外，菈乌玛在队伍中时，队伍的<color=#FFD780FF>月兆</color>将会上升一级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Lauma_07",
+        "path": "icons/talents/UI_Talent_S_Lauma_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Lauma_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 11925,
+      "name": "奉向苍林的祷言",
+      "description": "在小地图上显示周围的挪德卡莱区域特产的位置。\n此外，对受到月矩力影响的部分小动物，菈乌玛似乎有着特殊的亲和力…",
+      "descriptionRaw": "在小地图上显示周围的<color=#FFD780FF>挪德卡莱区域特产</color>的位置。\\n此外，对受到月矩力影响的部分小动物，菈乌玛似乎有着特殊的亲和力…",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Lauma_08",
+        "path": "icons/talents/UI_Talent_S_Lauma_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Lauma_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1191,
+      "name": "「唇啊，为我纺出歌与吟哦」",
+      "description": "菈乌玛施放元素战技圣言述咏·终宵永眠或元素爆发圣言述咏·众心为月后，将获得「生之纺线」，持续20秒。\n持续期间，队伍中附近的角色触发月绽放反应时，为附近的当前场上角色恢复生命值，回复量相当于菈乌玛元素精通的500%，该效果每1.9秒至多触发一次。\n此外，菈乌玛的灵使形态消耗的体力减少40%，最大持续时间延长5秒。",
+      "descriptionRaw": "菈乌玛施放元素战技<color=#FFD780FF>{LINK#S11192}圣言述咏·终宵永眠{/LINK}</color>或元素爆发<color=#FFD780FF>{LINK#S11195}圣言述咏·众心为月{/LINK}</color>后，将获得「生之纺线」，持续20秒。\\n持续期间，队伍中附近的角色触发月绽放反应时，为附近的当前场上角色恢复生命值，回复量相当于菈乌玛元素精通的500%，该效果每1.9秒至多触发一次。\\n此外，菈乌玛的灵使形态消耗的体力减少40%，最大持续时间延长5秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Lauma_01",
+        "path": "icons/constellations/UI_Talent_S_Lauma_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Lauma_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1192,
+      "name": "「纺出那终北的告诫与述说」",
+      "description": "元素爆发圣言述咏·众心为月获得强化：\n·「苍色祷歌」的效果提升：队伍中附近的所有角色触发绽放、超绽放、烈绽放反应时造成的伤害额外提升，提升值相当于菈乌玛元素精通的500%；队伍中附近的所有角色造成的月绽放反应伤害额外提升，提升值相当于菈乌玛元素精通的400%。\n\n月兆·满辉：队伍中附近的所有角色造成的月绽放反应伤害提升40%。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11195}圣言述咏·众心为月{/LINK}</color>获得强化：\\n·{LINK#N11190003}<color=#FFD780FF>「苍色祷歌」</color>{/LINK}的效果提升：队伍中附近的所有角色触发绽放、超绽放、烈绽放反应时造成的伤害额外提升，提升值相当于菈乌玛元素精通的500%；队伍中附近的所有角色造成的月绽放反应伤害额外提升，提升值相当于菈乌玛元素精通的400%。\\n\\n<color=#FFD780FF>月兆·满辉</color>：队伍中附近的所有角色造成的月绽放反应伤害提升40%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Lauma_02",
+        "path": "icons/constellations/UI_Talent_S_Lauma_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Lauma_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1193,
+      "name": "「汝、切莫贪求狡狐的小径」",
+      "description": "元素爆发圣言述咏·众心为月的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11195}圣言述咏·众心为月{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Lauma_01",
+        "path": "icons/constellations/UI_Talent_U_Lauma_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Lauma_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1194,
+      "name": "「汝、切莫贪恋巨熊的权柄」",
+      "description": "元素战技圣言述咏·终宵永眠中的霜林圣域的攻击命中敌人时，将为菈乌玛恢复4点元素能量，该效果每5秒至多触发一次。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11192}圣言述咏·终宵永眠{/LINK}</color>中的{LINK#N11190001}<color=#FFD780FF>霜林圣域</color>{/LINK}的攻击命中敌人时，将为菈乌玛恢复4点元素能量，该效果每5秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Lauma_03",
+        "path": "icons/constellations/UI_Talent_S_Lauma_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Lauma_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1195,
+      "name": "「若是得以将真实之物见证」",
+      "description": "元素战技圣言述咏·终宵永眠的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11192}圣言述咏·终宵永眠{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Lauma_02",
+        "path": "icons/constellations/UI_Talent_U_Lauma_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Lauma_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1196,
+      "name": "「我愿将这血与泪奉予月明」",
+      "description": "霜林圣域攻击敌人时，会额外造成一次视为月绽放反应伤害的草元素范围伤害。该伤害基于菈乌玛元素精通的185%，不会消耗「苍色祷歌」，而是会使菈乌玛获得2层「苍色祷歌」，并刷新通过这种方式获得的「苍色祷歌」的持续时间。\n一次霜林圣域持续期间，该效果至多触发8次；施放元素战技圣言述咏·终宵永眠时，将清除通过这种方式获得的「苍色祷歌」。\n\n此外，菈乌玛在拥有「苍色祷歌」的情况下进行普通攻击时，会消耗一层「苍色祷歌」，转为造成相当于菈乌玛元素精通150%的草元素伤害，该伤害视为月绽放反应造成的伤害。\n\n月兆·满辉：队伍中附近的所有角色造成的月绽放反应伤害擢升25%。",
+      "descriptionRaw": "{LINK#N11190001}<color=#FFD780FF>霜林圣域</color>{/LINK}攻击敌人时，会额外造成一次视为月绽放反应伤害的<color=#99FF88FF>草元素范围伤害</color>。该伤害基于菈乌玛元素精通的185%，不会消耗{LINK#N11190003}<color=#FFD780FF>「苍色祷歌」</color>{/LINK}，而是会使菈乌玛获得2层「苍色祷歌」，并刷新通过这种方式获得的「苍色祷歌」的持续时间。\\n一次霜林圣域持续期间，该效果至多触发8次；施放元素战技<color=#FFD780FF>{LINK#S11192}圣言述咏·终宵永眠{/LINK}</color>时，将清除通过这种方式获得的「苍色祷歌」。\\n\\n此外，菈乌玛在拥有「苍色祷歌」的情况下进行普通攻击时，会消耗一层「苍色祷歌」，转为造成相当于菈乌玛元素精通150%的<color=#99FF88FF>草元素伤害</color>，该伤害视为月绽放反应造成的伤害。\\n\\n<color=#FFD780FF>月兆·满辉</color>：队伍中附近的所有角色造成的月绽放反应伤害{LINK#N11190007}<color=#FFD780FF>擢升</color>{/LINK}25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Lauma_04",
+        "path": "icons/constellations/UI_Talent_S_Lauma_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Lauma_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11190001": {
+      "id": 11190001,
+      "name": "霜林圣域",
+      "description": "用以护守咏月使的术阵，通过施放元素战技圣言述咏·终宵永眠唤出。\n霜林圣域将跟随当前场上角色，每2秒对术阵中的敌人造成一次草元素范围伤害，该伤害视为元素战技伤害。",
+      "descriptionRaw": "用以护守咏月使的术阵，通过施放元素战技<color=#FFD780FF>圣言述咏·终宵永眠</color>唤出。\\n霜林圣域将跟随当前场上角色，每2秒对术阵中的敌人造成一次<color=#99FF88FF>草元素范围伤害</color>，该伤害视为元素战技伤害。"
+    },
+    "N11190008": {
+      "id": 11190008,
+      "name": "草露",
+      "description": "队伍中的角色触发月绽放反应后，会为队伍提供的资源。\n触发月绽放反应后的2.5秒内，每2.5秒便会为队伍提供一枚草露，草露上限为三枚。持续期间，再次触发月绽放反应时，将刷新上述效果的持续时间。",
+      "descriptionRaw": "队伍中的角色触发月绽放反应后，会为队伍提供的资源。\\n触发月绽放反应后的2.5秒内，每2.5秒便会为队伍提供一枚草露，草露上限为三枚。持续期间，再次触发月绽放反应时，将刷新上述效果的持续时间。"
+    },
+    "N11190002": {
+      "id": 11190002,
+      "name": "月咏",
+      "description": "用以纺出祷歌的乐节，可以在施放元素爆发时或施放元素爆发后的一段时间内转化为提升绽放、超绽放、烈绽放、月绽放反应伤害的苍色祷歌。\n菈乌玛消耗草露以长按施放元素战技圣言述咏·终宵永眠时，依据消耗的草露数，每一枚草露都会使菈乌玛获得一层「月咏」。",
+      "descriptionRaw": "用以纺出祷歌的乐节，可以在施放元素爆发时或施放元素爆发后的一段时间内转化为提升绽放、超绽放、烈绽放、月绽放反应伤害的苍色祷歌。\\n菈乌玛消耗草露以长按施放元素战技<color=#FFD780FF>圣言述咏·终宵永眠</color>时，依据消耗的草露数，每一枚草露都会使菈乌玛获得一层「月咏」。"
+    },
+    "N11190003": {
+      "id": 11190003,
+      "name": "苍色祷歌",
+      "description": "咏月使世代传承的祷歌，能够提升绽放、超绽放、烈绽放、月绽放反应造成的伤害。\n\n菈乌玛可以通过以下方式获得苍色祷歌：\n·施放元素爆发圣言述咏·众心为月时；\n·触发元素爆发圣言述咏·众心为月中消耗「月咏」的效果时；\n·触发命之座「我愿将这血与泪奉予月明」中霜林圣域的效果时。\n\n队伍中的角色造成绽放、超绽放、烈绽放、月绽放反应伤害时，将消耗一层「苍色祷歌」，提升造成的伤害，提升值基于菈乌玛的元素精通。上述伤害同时命中多名敌人时，会依据命中敌人的数量消耗「苍色祷歌」层数。\n每层「苍色祷歌」独立计算持续时间。",
+      "descriptionRaw": "咏月使世代传承的祷歌，能够提升绽放、超绽放、烈绽放、月绽放反应造成的伤害。\\n\\n菈乌玛可以通过以下方式获得苍色祷歌：\\n·施放元素爆发<color=#FFD780FF>圣言述咏·众心为月</color>时；\\n·触发元素爆发<color=#FFD780FF>圣言述咏·众心为月</color>中消耗「月咏」的效果时；\\n·触发命之座<color=#FFD780FF>「我愿将这血与泪奉予月明」</color>中霜林圣域的效果时。\\n\\n队伍中的角色造成绽放、超绽放、烈绽放、月绽放反应伤害时，将消耗一层「苍色祷歌」，提升造成的伤害，提升值基于菈乌玛的元素精通。上述伤害同时命中多名敌人时，会依据命中敌人的数量消耗「苍色祷歌」层数。\\n每层「苍色祷歌」独立计算持续时间。"
+    },
+    "N11190007": {
+      "id": 11190007,
+      "name": "擢升",
+      "description": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。",
+      "descriptionRaw": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。"
+    }
+  }
+}

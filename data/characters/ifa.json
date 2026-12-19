@@ -1,0 +1,4256 @@
+{
+  "id": "ifa",
+  "yattaId": "10000113",
+  "catalogId": "ifa",
+  "inCatalog": true,
+  "name": "伊法",
+  "originalName": "伊法",
+  "route": "Ifa",
+  "title": "蔚风引灵",
+  "detail": "来自花羽会的兽医，由衷热爱着与人、动物，以及其他生灵为伴的生活。",
+  "rarity": 4,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "NATLAN",
+  "regionName": "纳塔",
+  "native": "特拉洛坎",
+  "constellationName": "佩链座",
+  "bodyType": "MALE",
+  "birthday": [
+    3,
+    23
+  ],
+  "release": 1746478800,
+  "cv": {
+    "EN": "乔尼·罗夸斯妥&多米尼克·卡特兰博内",
+    "CHS": "吕书君",
+    "JP": "寺岛惇太&小松昌平",
+    "KR": "朴基旭"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Ifa",
+    "path": "icons/characters/UI_AvatarIcon_Ifa.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Ifa.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ELEMENT_MASTERY",
+    "name": "元素精通"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 845.2303,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 14.95872,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 50.758575,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 631.4303,
+            "displayValue": 631.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 37.91925,
+            "displayValue": 37.92,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 11.175192,
+            "displayValue": 11.18,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112101,
+            "name": "稚嫩的尖齿",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112101"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1080.0781,
+            "displayValue": 1080.08,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 64.86188,
+            "displayValue": 64.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 19.11546,
+            "displayValue": 19.12,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 24,
+            "displayValue": 24,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112101,
+            "name": "稚嫩的尖齿",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112101"
+          },
+          {
+            "id": 113072,
+            "name": "龙像的无智核",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113072"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1678.2753,
+            "displayValue": 1678.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 100.78538,
+            "displayValue": 100.79,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 29.702484,
+            "displayValue": 29.7,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 48,
+            "displayValue": 48,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112102,
+            "name": "老练的坚齿",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112102"
+          },
+          {
+            "id": 113072,
+            "name": "龙像的无智核",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113072"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2126.923,
+            "displayValue": 2126.92,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 127.728,
+            "displayValue": 127.73,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 37.642754,
+            "displayValue": 37.64,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 48,
+            "displayValue": 48,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112102,
+            "name": "老练的坚齿",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112102"
+          },
+          {
+            "id": 113072,
+            "name": "龙像的无智核",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113072"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2575.5708,
+            "displayValue": 2575.57,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 154.67062,
+            "displayValue": 154.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 45.58302,
+            "displayValue": 45.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 72,
+            "displayValue": 72,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112103,
+            "name": "横行霸者的利齿",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112103"
+          },
+          {
+            "id": 113072,
+            "name": "龙像的无智核",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113072"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3024.2188,
+            "displayValue": 3024.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 181.61325,
+            "displayValue": 181.61,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 53.52329,
+            "displayValue": 53.52,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ELEMENT_MASTERY",
+            "name": "元素精通",
+            "value": 96,
+            "displayValue": 96,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101250,
+            "name": "肉龙掌",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101250"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112103,
+            "name": "横行霸者的利齿",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112103"
+          },
+          {
+            "id": 113072,
+            "name": "龙像的无智核",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113072"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 845.23,
+      "atk": 14.96,
+      "def": 50.76
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2171.4,
+      "atk": 38.43,
+      "def": 130.4
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2802.83,
+      "atk": 49.6,
+      "def": 168.32
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4198.3,
+      "atk": 74.3,
+      "def": 252.12
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4646.95,
+      "atk": 82.24,
+      "def": 279.06,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 24.0,
+        "displayValue": 24.0,
+        "isPercent": false
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5345.11,
+      "atk": 94.6,
+      "def": 320.99,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 24.0,
+        "displayValue": 24.0,
+        "isPercent": false
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5943.31,
+      "atk": 105.18,
+      "def": 356.91,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6641.47,
+      "atk": 117.54,
+      "def": 398.84,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7090.12,
+      "atk": 125.48,
+      "def": 425.78,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7787.43,
+      "atk": 137.82,
+      "def": 467.66,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 48.0,
+        "displayValue": 48.0,
+        "isPercent": false
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8236.08,
+      "atk": 145.76,
+      "def": 494.6,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 72.0,
+        "displayValue": 72.0,
+        "isPercent": false
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8934.24,
+      "atk": 158.12,
+      "def": 536.53,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 72.0,
+        "displayValue": 72.0,
+        "isPercent": false
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9382.89,
+      "atk": 166.06,
+      "def": 563.47,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10081.05,
+      "atk": 178.41,
+      "def": 605.4,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 10429.28,
+      "atk": 201.17,
+      "def": 626.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 10778.36,
+      "atk": 223.93,
+      "def": 647.27,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ELEMENT_MASTERY",
+        "name": "元素精通",
+        "value": 96.0,
+        "displayValue": 96.0,
+        "isPercent": false
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11131,
+      "kind": "normal",
+      "name": "祛风妙仪",
+      "description": "普通攻击\n进行至多三段的攻击，造成风元素伤害。\n\n重击\n消耗一定体力，向前方射击，造成风元素范围伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成风元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的攻击，造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方射击，造成<color=#80FFD7FF>风元素范围伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#80FFD7FF>风元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "147.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.536072,
+            0.474672,
+            0.747584,
+            1.4704,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104353,
+              "name": "「纷争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104353"
+            },
+            {
+              "id": 112101,
+              "name": "稚嫩的尖齿",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112101"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "57.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "80.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "158.1%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.576277,
+            0.510272,
+            0.803653,
+            1.58068,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "61.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "86.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "169.1%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.616483,
+            0.545873,
+            0.859722,
+            1.69096,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "93.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "183.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.67009,
+            0.59334,
+            0.93448,
+            1.838,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "71.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "62.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "99.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "194.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.710295,
+            0.62894,
+            0.990549,
+            1.94828,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "75.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "104.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "205.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.750501,
+            0.664541,
+            1.046618,
+            2.05856,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "80.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "112.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "220.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.804108,
+            0.712008,
+            1.121376,
+            2.2056,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "119.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "235.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.857715,
+            0.759475,
+            1.196134,
+            2.35264,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "91.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "80.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "127.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "250.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.911322,
+            0.806942,
+            1.270893,
+            2.49968,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "96.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "85.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "134.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "264.7%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.96493,
+            0.85441,
+            1.345651,
+            2.64672,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "101.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "90.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "142.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "279.4%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.018537,
+            0.901877,
+            1.42041,
+            2.79376,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "107.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "149.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "294.1%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.072144,
+            0.949344,
+            1.495168,
+            2.9408,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "113.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "100.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "158.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "312.5%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.139153,
+            1.008678,
+            1.588616,
+            3.1246,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "120.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "106.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "168.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "330.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.206162,
+            1.068012,
+            1.682064,
+            3.3084,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "127.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "112.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "177.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "349.2%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.273171,
+            1.127346,
+            1.775512,
+            3.4922,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11132,
+      "kind": "skill",
+      "name": "空天疾护",
+      "description": "到好哥们出场的时候了，哥们！伊法唤来咔库库一同战斗。\n施放后，伊法将获得80点夜魂值，并进入夜魂加持状态。夜魂加持状态期间，伊法将在咔库库的帮助下悬浮，进行普通攻击时，将依据点按、长按，转为以不同的方式进行「援护射击」，发射能够为队伍中所有角色恢复生命值的秘药弹。\n\n此外，在夜魂加持状态下，长按施放元素战技空天疾护时，伊法将转为进行具有夜魂性质的下落攻击，松开技能时可以中断下落攻击，并维持悬浮状态；在下落攻击过程中落地时，伊法的夜魂加持将会结束。",
+      "descriptionRaw": "到好哥们出场的时候了，哥们！伊法唤来咔库库一同战斗。\\n施放后，伊法将获得80点夜魂值，并进入{LINK#N11130003}<color=#FFD780FF>夜魂加持</color>{/LINK}状态。夜魂加持状态期间，伊法将在咔库库的帮助下悬浮，进行普通攻击时，将依据点按、长按，转为以不同的方式进行{LINK#N11130001}<color=#FFD780FF>「援护射击」</color>{/LINK}，发射能够为队伍中所有角色恢复生命值的秘药弹。\\n\\n此外，在夜魂加持状态下，长按施放元素战技<color=#FFD780FF>空天疾护</color>时，伊法将转为进行具有夜魂性质的下落攻击，松开技能时可以中断下落攻击，并维持悬浮状态；在下落攻击过程中落地时，伊法的夜魂加持将会结束。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Ifa_01",
+        "path": "icons/skills/Skill_S_Ifa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Ifa_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "133.4%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "20.2%元素精通+48.1",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.3336,
+            0.2016,
+            48.14847,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104353,
+              "name": "「纷争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104353"
+            },
+            {
+              "id": 112101,
+              "name": "稚嫩的尖齿",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112101"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "143.4%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "21.7%元素精通+53.0",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.43362,
+            0.21672,
+            52.96399,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "153.4%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "23.2%元素精通+58.2",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.53364,
+            0.23184,
+            58.180798,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "166.7%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "25.2%元素精通+63.8",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.667,
+            0.252,
+            63.7989,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "176.7%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "26.7%元素精通+69.8",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.76702,
+            0.26712,
+            69.8183,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "186.7%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "28.2%元素精通+76.2",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.86704,
+            0.28224,
+            76.23898,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "200.0%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "30.2%元素精通+83.1",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.0004,
+            0.3024,
+            83.06097,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "213.4%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "32.3%元素精通+90.3",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.13376,
+            0.32256,
+            90.28424,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "226.7%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "34.3%元素精通+97.9",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.26712,
+            0.34272,
+            97.908806,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "240.0%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "36.3%元素精通+105.9",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.40048,
+            0.36288,
+            105.93467,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "253.4%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "38.3%元素精通+114.4",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.53384,
+            0.38304,
+            114.361824,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "266.7%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "40.3%元素精通+123.2",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.6672,
+            0.4032,
+            123.19027,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "283.4%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "42.8%元素精通+132.4",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.8339,
+            0.4284,
+            132.42001,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "300.1%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "45.4%元素精通+142.1",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.0006,
+            0.4536,
+            142.05104,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "秘药弹伤害",
+              "value": "316.7%",
+              "template": "秘药弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘药弹命中治疗量",
+              "value": "47.9%元素精通+152.1",
+              "template": "秘药弹命中治疗量|{param2:F1P}元素精通+{param3:F1}"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "80.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "7.5秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.1673,
+            0.4788,
+            152.08337,
+            80,
+            7.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11135,
+      "kind": "burst",
+      "name": "复合镇静域",
+      "description": "向（暂时还没有冷静下来的）敌人发射一枚疗域镇静剂。疗域镇静剂将在命中时炸裂，产生固缚风场，牵引附近的物品与敌人，并造成具有夜魂性质的风元素范围伤害。\n疗域镇静剂命中处于水元素/火元素/冰元素/雷元素附着下的敌人时，会为这些敌人施加「镇静标记」效果。",
+      "descriptionRaw": "向（暂时还没有冷静下来的）敌人发射一枚疗域镇静剂。疗域镇静剂将在命中时炸裂，产生固缚风场，牵引附近的物品与敌人，并造成具有夜魂性质的<color=#80FFD7FF>风元素范围伤害</color>。\\n疗域镇静剂命中处于<color=#80C0FFFF>水元素</color>/<color=#FF9999FF>火元素</color>/<color=#99FFFFFF>冰元素</color>/<color=#FFACFFFF>雷元素</color>附着下的敌人时，会为这些敌人施加{LINK#N11130004}<color=#FFD780FF>「镇静标记」</color>{/LINK}效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Ifa_01",
+        "path": "icons/skills/Skill_E_Ifa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Ifa_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "508.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "109.0%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.0848,
+            1.0896,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104353,
+              "name": "「纷争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104353"
+            },
+            {
+              "id": 112101,
+              "name": "稚嫩的尖齿",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112101"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "546.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "117.1%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.46616,
+            1.17132,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "584.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "125.3%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.84752,
+            1.25304,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "635.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "136.2%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.356,
+            1.362,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "673.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "144.4%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.73736,
+            1.44372,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "711.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "152.5%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            7.11872,
+            1.52544,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "762.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "163.4%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            7.6272,
+            1.6344,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "813.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "174.3%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            8.13568,
+            1.74336,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "864.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "185.2%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            8.64416,
+            1.85232,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "915.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "196.1%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            9.15264,
+            1.96128,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "966.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "207.0%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            9.66112,
+            2.07024,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1017.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "217.9%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            10.1696,
+            2.1792,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1080.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "231.5%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            10.8052,
+            2.3154,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1144.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "245.2%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            11.4408,
+            2.4516,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "1207.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "镇静标记伤害",
+              "value": "258.8%",
+              "template": "镇静标记伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            12.0764,
+            2.5878,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 11321,
+      "name": "场中医者视野",
+      "description": "伊法处于夜魂加持状态下时，将基于队伍中所有角色当前夜魂值的总和，每1点夜魂值都将使伊法获得1点「救援要义」。救援要义可以提升队伍中附近的角色触发的扩散、星扩散、感电、月感电反应造成的伤害。",
+      "descriptionRaw": "伊法处于夜魂加持状态下时，将基于队伍中所有角色当前夜魂值的总和，每1点夜魂值都将使伊法获得1点{LINK#N11130002}<color=#FFD780FF>「救援要义」</color>{/LINK}。救援要义可以提升队伍中附近的角色触发的扩散、星扩散、感电、月感电反应造成的伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Ifa_05",
+        "path": "icons/talents/UI_Talent_S_Ifa_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Ifa_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 11322,
+      "name": "互助救援协议",
+      "description": "队伍中的附近的角色触发「夜魂迸发」时，伊法的元素精通提升80点，持续10秒。",
+      "descriptionRaw": "队伍中的附近的角色触发「夜魂迸发」时，伊法的元素精通提升80点，持续10秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Ifa_06",
+        "path": "icons/talents/UI_Talent_S_Ifa_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Ifa_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 11323,
+      "name": "夜域赐礼·集念急救",
+      "description": "在夜魂值耗竭后，伊法将会转而消耗燃素来维持夜魂加持。\n在纳塔存在燃素机制的区域时，能够进行夜魂传递·伊法。当前场上角色位于一定高度的空中时，切换伊法登场时触发：伊法将进入夜魂加持状态，并获得32点夜魂值。自己的队伍每10秒可以触发一次夜魂传递。",
+      "descriptionRaw": "在夜魂值耗竭后，伊法将会转而消耗燃素来维持夜魂加持。\\n在纳塔存在燃素机制的区域时，能够进行夜魂传递·伊法。当前场上角色位于一定高度的空中时，切换伊法登场时触发：伊法将进入夜魂加持状态，并获得32点夜魂值。自己的队伍每10秒可以触发一次夜魂传递。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Ifa_07",
+        "path": "icons/talents/UI_Talent_S_Ifa_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Ifa_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 11325,
+      "name": "温敷战术包扎",
+      "description": "在纳塔存在燃素机制的区域时，队伍中自己的当前场上角色或受魂附的龙生命值低于40%时，伊法将消耗10点燃素为其恢复40%生命值。该效果每10秒至多触发一次，在秘境、征讨领域、深境螺旋中无效。",
+      "descriptionRaw": "在纳塔存在燃素机制的区域时，队伍中自己的当前场上角色或受魂附的龙生命值低于40%时，伊法将消耗10点燃素为其恢复40%生命值。该效果每10秒至多触发一次，在秘境、征讨领域、深境螺旋中无效。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Ifa_08",
+        "path": "icons/talents/UI_Talent_S_Ifa_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Ifa_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1131,
+      "name": "藤典药剂的备制",
+      "description": "「援护射击」命中敌人时，将为伊法恢复6点元素能量。每8秒至多通过这种方式恢复一次元素能量。",
+      "descriptionRaw": "{LINK#N11130001}<color=#FFD780FF>「援护射击」</color>{/LINK}命中敌人时，将为伊法恢复6点元素能量。每8秒至多通过这种方式恢复一次元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Ifa_01",
+        "path": "icons/constellations/UI_Talent_S_Ifa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Ifa_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1132,
+      "name": "祈祷弹道的助灵",
+      "description": "伊法处于夜魂加持状态下时，基于队伍中所有角色当前夜魂值的总和超过60点的部分，每1点夜魂值都将使伊法额外获得4点「救援要义」。\n此外，伊法持有「救援要义」的上限提升50点。\n需要解锁突破天赋场中医者视野。",
+      "descriptionRaw": "伊法处于夜魂加持状态下时，基于队伍中所有角色当前夜魂值的总和超过60点的部分，每1点夜魂值都将使伊法额外获得4点{LINK#N11130002}<color=#FFD780FF>「救援要义」</color>{/LINK}。\\n此外，伊法持有「救援要义」的上限提升50点。\\n需要解锁突破天赋{LINK#P1132101}<color=#FFD780FF>场中医者视野</color>{/LINK}。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Ifa_02",
+        "path": "icons/constellations/UI_Talent_S_Ifa_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Ifa_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1133,
+      "name": "与夜谈判的驳词",
+      "description": "元素战技空天疾护的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11132}空天疾护{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Ifa_01",
+        "path": "icons/constellations/UI_Talent_U_Ifa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Ifa_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1134,
+      "name": "糜烂应体的置换",
+      "description": "元素爆发复合镇静域产生的固缚风场的持续时间延长至3秒。\n此外，施放元素爆发复合镇静域后，伊法的元素精通提升100点，持续15秒。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11135}复合镇静域{/LINK}</color>产生的固缚风场的持续时间延长至3秒。\\n此外，施放元素爆发<color=#FFD780FF>复合镇静域</color>后，伊法的元素精通提升100点，持续15秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Ifa_03",
+        "path": "icons/constellations/UI_Talent_S_Ifa_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Ifa_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1135,
+      "name": "万物同生的共誓",
+      "description": "元素爆发复合镇静域的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11135}复合镇静域{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Ifa_02",
+        "path": "icons/constellations/UI_Talent_U_Ifa_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Ifa_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1136,
+      "name": "羽结所庇的诺言",
+      "description": "伊法长按进行「援护射击」时，有50%几率发射一枚额外的秘药弹，造成相当于伊法攻击力120%的风元素伤害。该伤害视为普通攻击伤害。\n此外，不处于战斗状态下时，伊法的夜魂加持状态消耗的夜魂值与燃素降低20%。",
+      "descriptionRaw": "伊法长按进行{LINK#N11130001}<color=#FFD780FF>「援护射击」</color>{/LINK}时，有50%几率发射一枚额外的秘药弹，造成相当于伊法攻击力120%的风元素伤害。该伤害视为普通攻击伤害。\\n此外，不处于战斗状态下时，伊法的夜魂加持状态消耗的夜魂值与燃素降低20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Ifa_04",
+        "path": "icons/constellations/UI_Talent_S_Ifa_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Ifa_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11130003": {
+      "id": 11130003,
+      "name": "夜魂加持·伊法",
+      "description": "持续消耗夜魂值。夜魂值耗尽时，或是再次施放时，伊法的夜魂加持将会结束。夜魂加持状态具有如下特性：\n·在咔库库的帮助下悬浮，提升伊法的移动速度与抗打断能力，在这种状态下，伊法将持续消耗夜魂值，维持悬浮状态，进行冲刺或抬升高度时，将额外消耗夜魂值。\n·进行普通攻击时，将依据点按、长按，转为以不同的方式进行「援护射击」。",
+      "descriptionRaw": "持续消耗夜魂值。夜魂值耗尽时，或是再次施放时，伊法的夜魂加持将会结束。夜魂加持状态具有如下特性：\\n·在咔库库的帮助下悬浮，提升伊法的移动速度与抗打断能力，在这种状态下，伊法将持续消耗夜魂值，维持悬浮状态，进行冲刺或抬升高度时，将额外消耗夜魂值。\\n·进行普通攻击时，将依据点按、长按，转为以不同的方式进行「援护射击」。"
+    },
+    "N11130001": {
+      "id": 11130001,
+      "name": "援护射击",
+      "description": "在夜魂加持状态下，伊法的普通攻击将会转为进行援护射击。\n点按\n发射秘药弹。\n长按\n持续发射秘药弹。\n秘药弹\n造成具有夜魂性质的风元素伤害，并在命中敌人时为队伍中附近的所有角色恢复生命值，回复量受益于伊法自己的元素精通。",
+      "descriptionRaw": "在夜魂加持状态下，伊法的普通攻击将会转为进行援护射击。\\n<color=#FFD780FF>点按</color>\\n发射秘药弹。\\n<color=#FFD780FF>长按</color>\\n持续发射秘药弹。\\n<color=#FFD780FF>秘药弹</color>\\n造成具有夜魂性质的<color=#80FFD7FF>风元素伤害</color>，并在命中敌人时为队伍中附近的所有角色恢复生命值，回复量受益于伊法自己的元素精通。"
+    },
+    "N11130004": {
+      "id": 11130004,
+      "name": "镇静标记",
+      "description": "该效果会在片刻后爆发消失，并造成对应元素属性的范围伤害。至多对4名命中的敌人施加「镇静标记」；敌人无法同时处于多种元素属性的「镇静标记」状态下。",
+      "descriptionRaw": "该效果会在片刻后爆发消失，并造成对应元素属性的范围伤害。至多对4名命中的敌人施加「镇静标记」；敌人无法同时处于多种元素属性的「镇静标记」状态下。"
+    },
+    "N11130002": {
+      "id": 11130002,
+      "name": "救援要义",
+      "description": "上限为150点。基于伊法持有的救援要义，每1点救援要义会使队伍中附近的角色触发的扩散反应与感电反应造成的伤害提升1.5%，月感电反应造成的伤害提升0.2%，星扩散反应造成的伤害提升0.24%。救援要义将在伊法的夜魂加持结束时被移除。",
+      "descriptionRaw": "上限为150点。基于伊法持有的救援要义，每1点救援要义会使队伍中附近的角色触发的扩散反应与感电反应造成的伤害提升1.5%，月感电反应造成的伤害提升0.2%，星扩散反应造成的伤害提升{PARAM#P1132101|5S100}%。救援要义将在伊法的夜魂加持结束时被移除。"
+    }
+  }
+}

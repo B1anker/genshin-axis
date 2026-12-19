@@ -1,0 +1,4593 @@
+{
+  "id": "thoma",
+  "yattaId": "10000050",
+  "catalogId": "thoma",
+  "inCatalog": true,
+  "name": "托马",
+  "originalName": "托马",
+  "route": "Thoma",
+  "title": "渡来介者",
+  "detail": "神里家的家政官，活跃在稻妻的「地头蛇」。",
+  "rarity": 4,
+  "element": "pyro",
+  "elementName": "火",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "INAZUMA",
+  "regionName": "稻妻",
+  "native": "社奉行",
+  "constellationName": "赤楯座",
+  "bodyType": "MALE",
+  "birthday": [
+    1,
+    9
+  ],
+  "release": 1635868800,
+  "cv": {
+    "EN": "克里斯蒂安·巴纳斯",
+    "CHS": "张沛",
+    "JP": "森田成一",
+    "KR": "柳承坤"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Tohma",
+    "path": "icons/characters/UI_AvatarIcon_Tohma.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Tohma.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ATTACK_PERCENT",
+    "name": "攻击力"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 866.2015,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 16.9176,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 62.9475,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 647.0968,
+            "displayValue": 647.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 47.025,
+            "displayValue": 47.02,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 12.63861,
+            "displayValue": 12.64,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101209,
+            "name": "幽灯蕈",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101209"
+          },
+          {
+            "id": 104111,
+            "name": "燃愿玛瑙碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104111"
+          },
+          {
+            "id": 112035,
+            "name": "寻宝鸦印",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112035"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1106.8762,
+            "displayValue": 1106.88,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 80.4375,
+            "displayValue": 80.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 21.618675,
+            "displayValue": 21.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101209,
+            "name": "幽灯蕈",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101209"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112035,
+            "name": "寻宝鸦印",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112035"
+          },
+          {
+            "id": 113024,
+            "name": "阴燃之珠",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113024"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1719.9153,
+            "displayValue": 1719.92,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 124.9875,
+            "displayValue": 124.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 33.592094,
+            "displayValue": 33.59,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101209,
+            "name": "幽灯蕈",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101209"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112036,
+            "name": "藏银鸦印",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112036"
+          },
+          {
+            "id": 113024,
+            "name": "阴燃之珠",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113024"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2179.6946,
+            "displayValue": 2179.69,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 158.4,
+            "displayValue": 158.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 42.57216,
+            "displayValue": 42.57,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101209,
+            "name": "幽灯蕈",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101209"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112036,
+            "name": "藏银鸦印",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112036"
+          },
+          {
+            "id": 113024,
+            "name": "阴燃之珠",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113024"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2639.4739,
+            "displayValue": 2639.47,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 191.8125,
+            "displayValue": 191.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 51.552223,
+            "displayValue": 51.55,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101209,
+            "name": "幽灯蕈",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101209"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112037,
+            "name": "攫金鸦印",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112037"
+          },
+          {
+            "id": 113024,
+            "name": "阴燃之珠",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113024"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3099.2532,
+            "displayValue": 3099.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 225.225,
+            "displayValue": 225.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 60.53229,
+            "displayValue": 60.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101209,
+            "name": "幽灯蕈",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101209"
+          },
+          {
+            "id": 104114,
+            "name": "燃愿玛瑙",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104114"
+          },
+          {
+            "id": 112037,
+            "name": "攫金鸦印",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112037"
+          },
+          {
+            "id": 113024,
+            "name": "阴燃之珠",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113024"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 866.2,
+      "atk": 16.92,
+      "def": 62.95
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2225.27,
+      "atk": 43.46,
+      "def": 161.71
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2872.37,
+      "atk": 56.1,
+      "def": 208.74
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4302.47,
+      "atk": 84.03,
+      "def": 312.66
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4762.25,
+      "atk": 93.01,
+      "def": 346.08,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5477.73,
+      "atk": 106.98,
+      "def": 398.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6090.77,
+      "atk": 118.96,
+      "def": 442.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6806.25,
+      "atk": 132.93,
+      "def": 494.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7266.03,
+      "atk": 141.91,
+      "def": 528.03,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7980.65,
+      "atk": 155.87,
+      "def": 579.96,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8440.43,
+      "atk": 164.85,
+      "def": 613.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9155.91,
+      "atk": 178.82,
+      "def": 665.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 9615.69,
+      "atk": 187.8,
+      "def": 698.78,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10331.17,
+      "atk": 201.78,
+      "def": 750.77,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 10688.04,
+      "atk": 227.51,
+      "def": 776.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11045.79,
+      "atk": 253.26,
+      "def": 802.71,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10501,
+      "kind": "normal",
+      "name": "迅破枪势",
+      "description": "普通攻击\n进行至多四段的连续枪击。\n\n重击\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续枪击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "44.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "43.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "26.8%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "67.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "113%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.443932,
+            0.436278,
+            0.26789,
+            0.673552,
+            1.12746,
+            25,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104320,
+              "name": "「浮世」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104320"
+            },
+            {
+              "id": 112035,
+              "name": "寻宝鸦印",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112035"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "48.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "29.0%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "72.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "122%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.480066,
+            0.471789,
+            0.289695,
+            0.728376,
+            1.21923,
+            25,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "31.1%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "78.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "131%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.5162,
+            0.5073,
+            0.3115,
+            0.7832,
+            1.311,
+            25,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "34.3%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "86.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "144%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.56782,
+            0.55803,
+            0.34265,
+            0.86152,
+            1.4421,
+            25,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "36.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "91.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "153%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.603954,
+            0.593541,
+            0.364455,
+            0.916344,
+            1.53387,
+            25,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "38.9%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "97.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "164%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.64525,
+            0.634125,
+            0.389375,
+            0.979,
+            1.63875,
+            25,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "42.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "106.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "178%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.702032,
+            0.689928,
+            0.42364,
+            1.065152,
+            1.78296,
+            25,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "75.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "74.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "45.8%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "115.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "193%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.758814,
+            0.745731,
+            0.457905,
+            1.151304,
+            1.92717,
+            25,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "81.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "80.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "49.2%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "123.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "207%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.815596,
+            0.801534,
+            0.49217,
+            1.237456,
+            2.07138,
+            25,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "87.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "86.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.0%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "133.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "223%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.87754,
+            0.86241,
+            0.52955,
+            1.33144,
+            2.2287,
+            25,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "93.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "92.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "56.7%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "142.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "239%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.939484,
+            0.923286,
+            0.56693,
+            1.425424,
+            2.38602,
+            25,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "100.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "98.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "60.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "151.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "254%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.001428,
+            0.984162,
+            0.60431,
+            1.519408,
+            2.54334,
+            25,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "106.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "104.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.2%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "161.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "270%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.063372,
+            1.045038,
+            0.64169,
+            1.613392,
+            2.70066,
+            25,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "112.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "110.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "67.9%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "170.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "286%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.125316,
+            1.105914,
+            0.67907,
+            1.707376,
+            2.85798,
+            25,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "118.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "116.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "71.6%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "180.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "302%",
+              "template": "重击伤害|{param5:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.18726,
+            1.16679,
+            0.71645,
+            1.80136,
+            3.0153,
+            25,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10502,
+      "kind": "skill",
+      "name": "烈烧佑命之侍护",
+      "description": "托马以枪尖刺地作为支点，倾注燃焰之力，向前迅猛踢击，造成火元素范围伤害，唤出护体的烈烧佑命护盾，并在施放的瞬间，为托马施加火元素附着。\n护盾的伤害吸收量受益于托马的生命值上限。\n烈烧佑命护盾具有如下特性：\n·对火元素伤害有250%的吸收效果；\n·护盾剩余的伤害吸收量在获取新的烈烧佑命护盾时将会叠加，并刷新持续时间。\n\n护盾的伤害吸收量至多不超过托马生命值上限的一定比例。\n\n作为异乡来客，唯有点燃最为炽烈的盛情之火，才能习得精湛且纯粹的稻妻枪术。而托马的成就远远不止于「最速学成出师」与「枪术豪杰」，有着「守护」信念的他，还将御敌的技巧与甲胄的特性融入了自己的枪术之中。",
+      "descriptionRaw": "托马以枪尖刺地作为支点，倾注燃焰之力，向前迅猛踢击，造成<color=#FF9999FF>火元素范围伤害</color>，唤出护体的烈烧佑命护盾，并在施放的瞬间，为托马施加<color=#FF9999FF>火元素附着</color>。\\n护盾的伤害吸收量受益于托马的生命值上限。\\n烈烧佑命护盾具有如下特性：\\n·对<color=#FF9999FF>火元素伤害</color>有250%的吸收效果；\\n·护盾剩余的伤害吸收量在获取新的烈烧佑命护盾时将会叠加，并刷新持续时间。\\n\\n护盾的伤害吸收量至多不超过托马生命值上限的一定比例。\\n\\n<i>作为异乡来客，唯有点燃最为炽烈的盛情之火，才能习得精湛且纯粹的稻妻枪术。而托马的成就远远不止于「最速学成出师」与「枪术豪杰」，有着「守护」信念的他，还将御敌的技巧与甲胄的特性融入了自己的枪术之中。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Tohma_01",
+        "path": "icons/skills/Skill_S_Tohma_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Tohma_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "146%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "7.2%生命值上限+693",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "19.6%生命值上限+1887",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.464,
+            0.072,
+            693.33484,
+            8,
+            0.196,
+            1887.4199,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104320,
+              "name": "「浮世」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104320"
+            },
+            {
+              "id": 112035,
+              "name": "寻宝鸦印",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112035"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "157%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "7.7%生命值上限+763",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "21.1%生命值上限+2076",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.5738,
+            0.0774,
+            762.678,
+            8,
+            0.2107,
+            2076.1882,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "168%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "8.3%生命值上限+838",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "22.5%生命值上限+2281",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.6836,
+            0.0828,
+            837.7997,
+            8,
+            0.2254,
+            2280.687,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "183%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "9.0%生命值上限+919",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "24.5%生命值上限+2501",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.83,
+            0.09,
+            918.7,
+            8,
+            0.245,
+            2500.9167,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "194%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "9.5%生命值上限+1005",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "26.0%生命值上限+2737",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            1.9398,
+            0.0954,
+            1005.3789,
+            8,
+            0.2597,
+            2736.877,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "205%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "10.1%生命值上限+1098",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "27.4%生命值上限+2989",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.0496,
+            0.1008,
+            1097.8364,
+            8,
+            0.2744,
+            2988.5679,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "220%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "10.8%生命值上限+1196",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "29.4%生命值上限+3256",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.196,
+            0.108,
+            1196.0725,
+            8,
+            0.294,
+            3255.9897,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "234%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "11.5%生命值上限+1300",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "31.4%生命值上限+3539",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.3424,
+            0.1152,
+            1300.0872,
+            8,
+            0.3136,
+            3539.142,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "249%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "12.2%生命值上限+1410",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "33.3%生命值上限+3838",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.4888,
+            0.1224,
+            1409.8805,
+            8,
+            0.3332,
+            3838.025,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "264%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "13.0%生命值上限+1525",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "35.3%生命值上限+4153",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.6352,
+            0.1296,
+            1525.4523,
+            8,
+            0.3528,
+            4152.6387,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "278%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "13.7%生命值上限+1647",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "37.2%生命值上限+4483",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.7816,
+            0.1368,
+            1646.8027,
+            8,
+            0.3724,
+            4482.983,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "293%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "14.4%生命值上限+1774",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "39.2%生命值上限+4829",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            2.928,
+            0.144,
+            1773.9319,
+            8,
+            0.392,
+            4829.058,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "311%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "15.3%生命值上限+1907",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "41.6%生命值上限+5191",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            3.111,
+            0.153,
+            1906.8395,
+            8,
+            0.4165,
+            5190.8643,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "329%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "16.2%生命值上限+2046",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "44.1%生命值上限+5568",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            3.294,
+            0.162,
+            2045.5258,
+            8,
+            0.441,
+            5568.4004,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "348%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "17.1%生命值上限+2190",
+              "template": "护盾吸收量|{param2:F1P}生命值上限+{param3:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "护盾吸收量上限",
+              "value": "46.6%生命值上限+5962",
+              "template": "护盾吸收量上限|{param5:F1P}生命值上限+{param6:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            }
+          ],
+          "params": [
+            3.477,
+            0.171,
+            2189.9905,
+            8,
+            0.4655,
+            5961.6675,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10505,
+      "kind": "burst",
+      "name": "真红炽火之大铠",
+      "description": "托马旋转长枪，以炽烈的燃焰挥斩周围的敌人，造成火元素范围伤害，并产生炽火大铠。\n\n炽火大铠\n处于炽火大铠效果下的当前场上角色进行普通攻击时，将触发炽火崩破，造成火元素范围伤害，并唤出护体的烈烧佑命护盾。\n炽火崩破每1秒至多触发一次。\n\n产生的护盾，除伤害吸收量以外，特性与元素战技「烈烧佑命之侍护」的护盾相同：\n·对火元素伤害有250%的吸收效果；\n·护盾剩余的伤害吸收量在获取新的烈烧佑命护盾时将会叠加，并刷新持续时间。\n\n护盾的伤害吸收量至多不超过托马生命值上限的一定比例。\n\n托马倒下时，将会清除炽火大铠的效果。\n\n「我绝不会忘记当初的承诺，所以这股烈火，必将守护我珍视的人，永不熄灭。」",
+      "descriptionRaw": "托马旋转长枪，以炽烈的燃焰挥斩周围的敌人，造成<color=#FF9999FF>火元素范围伤害</color>，并产生炽火大铠。\\n\\n<color=#FFD780FF>炽火大铠</color>\\n处于炽火大铠效果下的当前场上角色进行普通攻击时，将触发炽火崩破，造成<color=#FF9999FF>火元素范围伤害</color>，并唤出护体的烈烧佑命护盾。\\n炽火崩破每1秒至多触发一次。\\n\\n产生的护盾，除伤害吸收量以外，特性与元素战技「烈烧佑命之侍护」的护盾相同：\\n·对<color=#FF9999FF>火元素伤害</color>有250%的吸收效果；\\n·护盾剩余的伤害吸收量在获取新的烈烧佑命护盾时将会叠加，并刷新持续时间。\\n\\n护盾的伤害吸收量至多不超过托马生命值上限的一定比例。\\n\\n托马倒下时，将会清除炽火大铠的效果。\\n\\n<i>「我绝不会忘记当初的承诺，所以这股烈火，必将守护我珍视的人，永不熄灭。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Tohma_01",
+        "path": "icons/skills/Skill_E_Tohma_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Tohma_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "88%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "58%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "1.1%生命值上限+110",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.88,
+            0.58,
+            0.01144,
+            110.03398,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104320,
+              "name": "「浮世」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104320"
+            },
+            {
+              "id": 112035,
+              "name": "寻宝鸦印",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112035"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "95%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "62%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "1.2%生命值上限+121",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            0.946,
+            0.6235,
+            0.012298,
+            121.03891,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "101%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "67%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "1.3%生命值上限+133",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.012,
+            0.667,
+            0.013156,
+            132.96092,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "110%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "72%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "1.4%生命值上限+146",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.1,
+            0.725,
+            0.0143,
+            145.8,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "117%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "77%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "1.5%生命值上限+160",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.166,
+            0.7685,
+            0.015158,
+            159.55617,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104321,
+              "name": "「浮世」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104321"
+            },
+            {
+              "id": 112036,
+              "name": "藏银鸦印",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112036"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "123%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "81%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "1.6%生命值上限+174",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.232,
+            0.812,
+            0.016016,
+            174.2294,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "132%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "87%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "1.7%生命值上限+190",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.32,
+            0.87,
+            0.01716,
+            189.81972,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "141%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "93%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "1.8%生命值上限+206",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.408,
+            0.928,
+            0.018304,
+            206.3271,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "150%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "99%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "1.9%生命值上限+224",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.496,
+            0.986,
+            0.019448,
+            223.75157,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104322,
+              "name": "「浮世」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104322"
+            },
+            {
+              "id": 112037,
+              "name": "攫金鸦印",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112037"
+            },
+            {
+              "id": 113026,
+              "name": "狱火之蝶",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113026"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "158%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "104%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "2.1%生命值上限+242",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.584,
+            1.044,
+            0.020592,
+            242.09312,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "167%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "110%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "2.2%生命值上限+261",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.672,
+            1.102,
+            0.021736,
+            261.35175,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "176%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "116%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "2.3%生命值上限+282",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.76,
+            1.16,
+            0.02288,
+            281.52744,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "187%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "123%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "2.4%生命值上限+303",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.87,
+            1.2325,
+            0.02431,
+            302.6202,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "198%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "130%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "2.6%生命值上限+325",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            1.98,
+            1.305,
+            0.02574,
+            324.63007,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "209%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "炽火崩破伤害",
+              "value": "138%",
+              "template": "炽火崩破伤害|{param2:P}"
+            },
+            {
+              "label": "护盾吸收量",
+              "value": "2.7%生命值上限+348",
+              "template": "护盾吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "8.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "炽火大铠持续时间",
+              "value": "15.0秒",
+              "template": "炽火大铠持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.09,
+            1.3775,
+            0.02717,
+            347.557,
+            8,
+            1,
+            15,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 5021,
+      "name": "甲衣交叠",
+      "description": "当前场上自己的角色获取或刷新烈烧佑命护盾时，护盾强效提升5%，持续时间6秒。\n此效果每0.3秒至多触发一次，至多叠加5次。",
+      "descriptionRaw": "当前场上自己的角色获取或刷新<color=#FFD780FF>烈烧佑命护盾</color>时，护盾强效提升5%，持续时间6秒。\\n此效果每0.3秒至多触发一次，至多叠加5次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Tohma_05",
+        "path": "icons/talents/UI_Talent_S_Tohma_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Tohma_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 5022,
+      "name": "烈火攻燔",
+      "description": "真红炽火之大铠的炽火崩破造成的伤害提高，提高值相当于托马生命值上限的2.2%。",
+      "descriptionRaw": "<color=#FFD780FF>真红炽火之大铠</color>的炽火崩破造成的伤害提高，提高值相当于托马生命值上限的2.2%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Tohma_06",
+        "path": "icons/talents/UI_Talent_S_Tohma_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Tohma_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 5023,
+      "name": "悬鲷狩",
+      "description": "旅行者在稻妻成功钓鱼时，因为托马的帮助，有20%概率获得2倍产出。",
+      "descriptionRaw": "旅行者在稻妻成功<color=#FFD780FF>钓鱼</color>时，因为托马的帮助，有20%概率获得2倍产出。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Tohma_07",
+        "path": "icons/talents/UI_Talent_S_Tohma_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Tohma_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 501,
+      "name": "同袍的义理",
+      "description": "处于托马自己的烈烧佑命护盾庇护下的角色（除了托马自己）受到攻击时，托马自己的烈烧佑命之侍护的冷却时间减少3秒，真红炽火之大铠的冷却时间减少3秒。\n该效果每20秒至多触发一次。",
+      "descriptionRaw": "处于托马自己的<color=#FFD780FF>烈烧佑命护盾</color>庇护下的角色（除了托马自己）受到攻击时，托马自己的<color=#FFD780FF>烈烧佑命之侍护</color>的冷却时间减少3秒，<color=#FFD780FF>真红炽火之大铠</color>的冷却时间减少3秒。\\n该效果每20秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Tohma_01",
+        "path": "icons/constellations/UI_Talent_S_Tohma_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Tohma_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 502,
+      "name": "僚佐的才巧",
+      "description": "真红炽火之大铠的持续时间延长3秒。",
+      "descriptionRaw": "<color=#FFD780FF>真红炽火之大铠</color>的持续时间延长3秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Tohma_02",
+        "path": "icons/constellations/UI_Talent_S_Tohma_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Tohma_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 503,
+      "name": "御敌的执定",
+      "description": "烈烧佑命之侍护的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>烈烧佑命之侍护</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Tohma_01",
+        "path": "icons/constellations/UI_Talent_U_Tohma_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Tohma_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 504,
+      "name": "用臣的久计",
+      "description": "施放真红炽火之大铠后，为托马恢复15点元素能量。",
+      "descriptionRaw": "施放<color=#FFD780FF>真红炽火之大铠</color>后，为托马恢复15点元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Tohma_03",
+        "path": "icons/constellations/UI_Talent_S_Tohma_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Tohma_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 505,
+      "name": "野火的豪烈",
+      "description": "真红炽火之大铠的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>真红炽火之大铠</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Tohma_02",
+        "path": "icons/constellations/UI_Talent_U_Tohma_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Tohma_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 506,
+      "name": "炽烧的至心",
+      "description": "获取或刷新烈烧佑命护盾时，队伍中所有角色的普通攻击，重击与下落攻击造成的伤害提升15%，持续6秒。",
+      "descriptionRaw": "获取或刷新<color=#FFD780FF>烈烧佑命护盾</color>时，队伍中所有角色的普通攻击，重击与下落攻击造成的伤害提升15%，持续6秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Tohma_04",
+        "path": "icons/constellations/UI_Talent_S_Tohma_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Tohma_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

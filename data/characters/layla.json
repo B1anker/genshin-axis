@@ -1,0 +1,4293 @@
+{
+  "id": "layla",
+  "yattaId": "10000074",
+  "catalogId": "layla",
+  "inCatalog": true,
+  "name": "莱依拉",
+  "originalName": "莱依拉",
+  "route": "Layla",
+  "title": "绮思晚星",
+  "detail": "专攻理论星相学的梨多梵谛学院学生。时常梦游，长期缺觉，饱受睡眠问题困扰。",
+  "rarity": 4,
+  "element": "cryo",
+  "elementName": "冰",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "SUMERU",
+  "regionName": "须弥",
+  "native": "梨多梵谛学院",
+  "constellationName": "夜莺座",
+  "bodyType": "GIRL",
+  "birthday": [
+    12,
+    19
+  ],
+  "release": 1668787200,
+  "cv": {
+    "EN": "阿希礼·比斯琪",
+    "CHS": "侯小菲",
+    "JP": "富田美忧",
+    "KR": "姜新春"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Layla",
+    "path": "icons/characters/UI_AvatarIcon_Layla.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Layla.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_HP_PERCENT",
+    "name": "生命值"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 930.0268,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 18.16416,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 54.936,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 694.77765,
+            "displayValue": 694.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 41.04,
+            "displayValue": 41.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 13.569876,
+            "displayValue": 13.57,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101215,
+            "name": "月莲",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101215"
+          },
+          {
+            "id": 104161,
+            "name": "哀叙冰玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104161"
+          },
+          {
+            "id": 112008,
+            "name": "导能绘卷",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112008"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1188.4354,
+            "displayValue": 1188.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 70.2,
+            "displayValue": 70.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.21163,
+            "displayValue": 23.21,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101215,
+            "name": "月莲",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101215"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112008,
+            "name": "导能绘卷",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112008"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1846.6459,
+            "displayValue": 1846.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 109.08,
+            "displayValue": 109.08,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 36.067303,
+            "displayValue": 36.07,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101215,
+            "name": "月莲",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101215"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112009,
+            "name": "封魔绘卷",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112009"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2340.3037,
+            "displayValue": 2340.3,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 138.24,
+            "displayValue": 138.24,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 45.709057,
+            "displayValue": 45.71,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101215,
+            "name": "月莲",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101215"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112009,
+            "name": "封魔绘卷",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112009"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2833.9614,
+            "displayValue": 2833.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 167.4,
+            "displayValue": 167.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 55.35081,
+            "displayValue": 55.35,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101215,
+            "name": "月莲",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101215"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112010,
+            "name": "禁咒绘卷",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112010"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3327.6194,
+            "displayValue": 3327.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 196.56,
+            "displayValue": 196.56,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 64.99256,
+            "displayValue": 64.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101215,
+            "name": "月莲",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101215"
+          },
+          {
+            "id": 104164,
+            "name": "哀叙冰玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104164"
+          },
+          {
+            "id": 112010,
+            "name": "禁咒绘卷",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112010"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 930.03,
+      "atk": 18.16,
+      "def": 54.94
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2389.24,
+      "atk": 46.66,
+      "def": 141.13
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3084.02,
+      "atk": 60.23,
+      "def": 182.17
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4619.49,
+      "atk": 90.22,
+      "def": 272.87
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5113.15,
+      "atk": 99.86,
+      "def": 302.03,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5881.35,
+      "atk": 114.87,
+      "def": 347.41,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6539.56,
+      "atk": 127.72,
+      "def": 386.29,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7307.76,
+      "atk": 142.73,
+      "def": 431.66,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7801.42,
+      "atk": 152.37,
+      "def": 460.82,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 8568.69,
+      "atk": 167.35,
+      "def": 506.15,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 9062.35,
+      "atk": 177.0,
+      "def": 535.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9830.55,
+      "atk": 192.0,
+      "def": 580.68,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 10324.21,
+      "atk": 201.64,
+      "def": 609.84,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 11092.41,
+      "atk": 216.65,
+      "def": 655.22,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 11475.58,
+      "atk": 244.27,
+      "def": 677.85,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11859.69,
+      "atk": 271.92,
+      "def": 700.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10741,
+      "kind": "normal",
+      "name": "熠辉轨度剑",
+      "description": "普通攻击\n进行至多三段的连续剑击。\n\n重击\n消耗一定体力，瞬间向前方挥出两剑。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的连续剑击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，瞬间向前方挥出两剑。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "73.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "47.7%+52.5%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.512173,
+            0.484834,
+            0.729736,
+            0.4773,
+            0.52546,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "78.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "51.6%+56.8%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.553862,
+            0.524297,
+            0.789133,
+            0.51615,
+            0.56823,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "59.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "84.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "55.5%+61.1%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.59555,
+            0.56376,
+            0.84853,
+            0.555,
+            0.611,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "62.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "93.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "61.1%+67.2%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.655105,
+            0.620136,
+            0.933383,
+            0.6105,
+            0.6721,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "99.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "64.9%+71.5%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.696793,
+            0.659599,
+            0.99278,
+            0.64935,
+            0.71487,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "106.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "69.4%+76.4%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.744438,
+            0.7047,
+            1.060663,
+            0.69375,
+            0.76375,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "81.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "76.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "115.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "75.5%+83.1%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.809948,
+            0.766714,
+            1.154001,
+            0.7548,
+            0.83096,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "87.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "82.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "124.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "81.6%+89.8%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.875459,
+            0.828727,
+            1.247339,
+            0.81585,
+            0.89817,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "94.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "134.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "87.7%+96.5%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.940969,
+            0.890741,
+            1.340677,
+            0.8769,
+            0.96538,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "101.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "95.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "144.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "94.3%+103.9%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.012435,
+            0.958392,
+            1.442501,
+            0.9435,
+            1.0387,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "108.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "102.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "154.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "101.0%+111.2%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.083901,
+            1.026043,
+            1.544325,
+            1.0101,
+            1.11202,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "115.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "109.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "164.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "107.7%+118.5%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.155367,
+            1.093694,
+            1.646148,
+            1.0767,
+            1.18534,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "122.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "116.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "174.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "114.3%+125.9%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.226833,
+            1.161346,
+            1.747972,
+            1.1433,
+            1.25866,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "129.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "122.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "185.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "121.0%+133.2%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.298299,
+            1.228997,
+            1.849795,
+            1.2099,
+            1.33198,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "137.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "129.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "195.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "127.6%+140.5%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.369765,
+            1.296648,
+            1.951619,
+            1.2765,
+            1.4053,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10742,
+      "kind": "skill",
+      "name": "垂裳端凝之夜",
+      "description": "展开安眠帷幕护盾，并造成冰元素范围伤害。\n安眠帷幕护盾的伤害吸收量受益于莱依拉的生命值上限，并对冰元素伤害有250%的吸收效果。展开护盾时，为莱依拉施加短暂的冰元素附着。\n\n晚星与飞星\n安眠帷幕护盾在持续期间内，将每1.5秒产生1枚依附其上的晚星；处于该护盾庇护下的角色施放元素战技时，也将产生2枚晚星，每0.3秒至多通过这种方式产生一次晚星，至多同时拥有4枚晚星。\n安眠帷幕护盾的晚星达到4枚后，若附近存在敌人，晚星将转化为自行索敌的飞星依次发射，对命中的敌人造成冰元素伤害。\n安眠帷幕护盾持续时间结束或被破坏时，晚星将会一同消失。若已经转换为飞星开始发射，飞星将继续存在直至这一轮发射完毕。\n\n一轮飞星全部发射完成之前无法产生新的晚星。\n\n「我与她像两位未曾谋面的神匠，同坐在一个椅垫上，同描绣一朵梦之花。」",
+      "descriptionRaw": "展开安眠帷幕护盾，并造成<color=#99FFFFFF>冰元素范围伤害</color>。\\n安眠帷幕护盾的伤害吸收量受益于莱依拉的生命值上限，并对<color=#99FFFFFF>冰元素伤害</color>有250%的吸收效果。展开护盾时，为莱依拉施加短暂的<color=#99FFFFFF>冰元素附着</color>。\\n\\n<color=#FFD780FF>晚星与飞星</color>\\n安眠帷幕护盾在持续期间内，将每1.5秒产生1枚依附其上的晚星；处于该护盾庇护下的角色施放元素战技时，也将产生2枚晚星，每0.3秒至多通过这种方式产生一次晚星，至多同时拥有4枚晚星。\\n安眠帷幕护盾的晚星达到4枚后，若附近存在敌人，晚星将转化为自行索敌的飞星依次发射，对命中的敌人造成<color=#99FFFFFF>冰元素伤害</color>。\\n安眠帷幕护盾持续时间结束或被破坏时，晚星将会一同消失。若已经转换为飞星开始发射，飞星将继续存在直至这一轮发射完毕。\\n\\n一轮飞星全部发射完成之前无法产生新的晚星。\\n\\n<i>「我与她像两位未曾谋面的神匠，同坐在一个椅垫上，同描绣一朵梦之花。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Layla_01",
+        "path": "icons/skills/Skill_S_Layla_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Layla_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "12.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "14.7%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "10.8%生命值上限+1040",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.128,
+            0.1472,
+            0.108,
+            1040.007,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "13.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "15.8%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "11.6%生命值上限+1144",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.1376,
+            0.15824,
+            0.1161,
+            1144.0221,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "14.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "16.9%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "12.4%生命值上限+1257",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.1472,
+            0.16928,
+            0.1242,
+            1256.7052,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "16.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "18.4%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "13.5%生命值上限+1378",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.16,
+            0.184,
+            0.135,
+            1378.0562,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "17.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "19.5%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "14.3%生命值上限+1508",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.1696,
+            0.19504,
+            0.1431,
+            1508.0751,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "17.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "20.6%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "15.1%生命值上限+1647",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.1792,
+            0.20608,
+            0.1512,
+            1646.762,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "19.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "22.1%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "16.2%生命值上限+1794",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.192,
+            0.2208,
+            0.162,
+            1794.1167,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "20.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "23.6%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "17.3%生命值上限+1950",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.2048,
+            0.23552,
+            0.1728,
+            1950.1394,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "21.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "25.0%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "18.4%生命值上限+2115",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.2176,
+            0.25024,
+            0.1836,
+            2114.83,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "23.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "26.5%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "19.4%生命值上限+2288",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.2304,
+            0.26496,
+            0.1944,
+            2288.1887,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "24.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "28.0%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "20.5%生命值上限+2470",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.2432,
+            0.27968,
+            0.2052,
+            2470.215,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "25.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "29.4%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "21.6%生命值上限+2661",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.256,
+            0.2944,
+            0.216,
+            2660.9097,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "27.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "31.3%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "22.9%生命值上限+2860",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.272,
+            0.3128,
+            0.2295,
+            2860.272,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "28.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "33.1%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "24.3%生命值上限+3068",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.288,
+            0.3312,
+            0.243,
+            3068.3022,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "30.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "飞星伤害",
+              "value": "35.0%",
+              "template": "飞星伤害|{param2:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "25.7%生命值上限+3285",
+              "template": "护盾基础吸收量|{param3:F1P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "护盾持续时间",
+              "value": "12.0秒",
+              "template": "护盾持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            0.304,
+            0.3496,
+            0.2565,
+            3285.0005,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10745,
+      "kind": "burst",
+      "name": "星流摇床之梦",
+      "description": "释放帮助入眠的饰梦天球，持续发射星光弹攻击领域内的敌人，造成冰元素伤害。\n星光弹命中后，将为附近的安眠帷幕护盾产生1枚晚星。每个安眠帷幕护盾每0.5秒至多通过这种方式获得1枚晚星。\n\n「睡吧，睡吧，我知道那诸多星轨在你梦中，诸多命运在你朦胧的睡眼前展露。」",
+      "descriptionRaw": "释放帮助入眠的饰梦天球，持续发射星光弹攻击领域内的敌人，造成<color=#99FFFFFF>冰元素伤害</color>。\\n星光弹命中后，将为附近的安眠帷幕护盾产生1枚晚星。每个安眠帷幕护盾每0.5秒至多通过这种方式获得1枚晚星。\\n\\n<i>「睡吧，睡吧，我知道那诸多星轨在你梦中，诸多命运在你朦胧的睡眼前展露。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Layla_01",
+        "path": "icons/skills/Skill_E_Layla_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Layla_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "4.6%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.046488,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "5.0%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.049975,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "5.3%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.053461,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "5.8%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.05811,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "6.2%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.061597,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "6.5%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.065083,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "7.0%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.069732,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "7.4%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.074381,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "7.9%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.07903,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "8.4%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.083678,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "8.8%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.088327,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "9.3%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.092976,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "9.9%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.098787,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "10.5%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.104598,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "星光弹伤害",
+              "value": "11.0%生命值上限",
+              "template": "星光弹伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param2:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.110409,
+            12,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 7421,
+      "name": "如光骤现",
+      "description": "安眠帷幕护盾在存在期间，每获得一枚晚星时，将产生深眠效果：\n·处于安眠帷幕护盾庇护下的角色，护盾强效提升6%；\n·该效果至多叠加4次，持续直到安眠帷幕护盾消失。",
+      "descriptionRaw": "<color=#FFD780FF>安眠帷幕护盾</color>在存在期间，每获得一枚晚星时，将产生深眠效果：\\n·处于安眠帷幕护盾庇护下的角色，护盾强效提升6%；\\n·该效果至多叠加4次，持续直到安眠帷幕护盾消失。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Layla_05",
+        "path": "icons/talents/UI_Talent_S_Layla_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Layla_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 7422,
+      "name": "勿扰沉眠",
+      "description": "垂裳端凝之夜发射的飞星造成的伤害提高，提高值相当于莱依拉生命值上限的1.5%。",
+      "descriptionRaw": "<color=#FFD780FF>垂裳端凝之夜</color>发射的飞星造成的伤害提高，提高值相当于莱依拉生命值上限的1.5%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Layla_06",
+        "path": "icons/talents/UI_Talent_S_Layla_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Layla_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 7423,
+      "name": "叠影的梦兆",
+      "description": "合成角色天赋素材时，有10%概率获得2倍产出。",
+      "descriptionRaw": "合成角色天赋素材时，有10%概率获得2倍产出。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Eula_Combine",
+        "path": "icons/talents/UI_Talent_Eula_Combine.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Eula_Combine.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 741,
+      "name": "寐领围垣",
+      "description": "垂裳端凝之夜的安眠帷幕护盾的伤害吸收量提高20%。\n此外，施放垂裳端凝之夜时，将为队伍中附近不处于安眠帷幕护盾庇护下的所有角色生成伤害吸收量为安眠帷幕护盾35%的护盾，该护盾持续12秒，对冰元素伤害有250%的吸收效果。",
+      "descriptionRaw": "<color=#FFD780FF>垂裳端凝之夜</color>的安眠帷幕护盾的伤害吸收量提高20%。\\n此外，施放垂裳端凝之夜时，将为队伍中附近不处于安眠帷幕护盾庇护下的所有角色生成伤害吸收量为安眠帷幕护盾35%的护盾，该护盾持续12秒，对<color=#99FFFFFF>冰元素伤害</color>有250%的吸收效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Layla_01",
+        "path": "icons/constellations/UI_Talent_S_Layla_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Layla_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 742,
+      "name": "归芒携信",
+      "description": "垂裳端凝之夜发射的飞星命中敌人时，为莱依拉恢复1点能量。每枚飞星至多通过这种方式为莱依拉恢复一次能量。",
+      "descriptionRaw": "<color=#FFD780FF>垂裳端凝之夜</color>发射的飞星命中敌人时，为莱依拉恢复1点能量。每枚飞星至多通过这种方式为莱依拉恢复一次能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Layla_02",
+        "path": "icons/constellations/UI_Talent_S_Layla_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Layla_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 743,
+      "name": "长宵宣秘",
+      "description": "垂裳端凝之夜的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>垂裳端凝之夜</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Layla_01",
+        "path": "icons/constellations/UI_Talent_U_Layla_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Layla_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 744,
+      "name": "星示昭明",
+      "description": "垂裳端凝之夜开始发射一轮飞星时，将为附近的队伍中所有角色赋予「启明」效果，使普通攻击与重击造成的伤害提升，提升值相当于莱依拉生命值上限的5%。\n「启明」效果至多持续3秒，将在造成普通攻击或重击伤害后的0.05秒后移除。",
+      "descriptionRaw": "<color=#FFD780FF>垂裳端凝之夜</color>开始发射一轮飞星时，将为附近的队伍中所有角色赋予「启明」效果，使普通攻击与重击造成的伤害提升，提升值相当于莱依拉生命值上限的5%。\\n「启明」效果至多持续3秒，将在造成普通攻击或重击伤害后的0.05秒后移除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Layla_03",
+        "path": "icons/constellations/UI_Talent_S_Layla_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Layla_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 745,
+      "name": "悬神系流",
+      "description": "星流摇床之梦的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>星流摇床之梦</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Layla_02",
+        "path": "icons/constellations/UI_Talent_U_Layla_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Layla_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 746,
+      "name": "曜光灵炬",
+      "description": "垂裳端凝之夜的飞星造成的伤害提升40%，星流摇床之梦的星光弹造成的伤害提升40%。\n此外，垂裳端凝之夜产生晚星的间隔时间减少20%。",
+      "descriptionRaw": "<color=#FFD780FF>垂裳端凝之夜</color>的飞星造成的伤害提升40%，<color=#FFD780FF>星流摇床之梦</color>的星光弹造成的伤害提升40%。\\n此外，垂裳端凝之夜产生晚星的间隔时间减少20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Layla_04",
+        "path": "icons/constellations/UI_Talent_S_Layla_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Layla_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

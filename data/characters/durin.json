@@ -1,0 +1,4613 @@
+{
+  "id": "durin",
+  "yattaId": "10000123",
+  "catalogId": "durin",
+  "inCatalog": true,
+  "name": "杜林",
+  "originalName": "杜林",
+  "route": "Durin",
+  "title": "「不熄灭的火」",
+  "detail": "在魔女M笔下诞生的龙，最终来到了人类的世界。而他的「故事」，也仍在继续。",
+  "rarity": 5,
+  "element": "pyro",
+  "elementName": "火",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "魔女会",
+  "constellationName": "赤龙座",
+  "bodyType": "BOY",
+  "birthday": [
+    3,
+    14
+  ],
+  "release": 1764626400,
+  "cv": {
+    "EN": "劳利·基纳斯顿",
+    "CHS": "陶典",
+    "JP": "小林千晃",
+    "KR": "金祉汩"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Durin",
+    "path": "icons/characters/UI_AvatarIcon_Durin.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Durin.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL_HURT",
+    "name": "暴击伤害"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 967.6198,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 26.999,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 64.0181,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 829.6465,
+            "displayValue": 829.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 54.891,
+            "displayValue": 54.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.14751,
+            "displayValue": 23.15,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104111,
+            "name": "燃愿玛瑙碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104111"
+          },
+          {
+            "id": 112125,
+            "name": "磨损的执凭",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112125"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1419.1322,
+            "displayValue": 1419.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 93.8925,
+            "displayValue": 93.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 39.594425,
+            "displayValue": 39.59,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112125,
+            "name": "磨损的执凭",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112125"
+          },
+          {
+            "id": 113080,
+            "name": "循环式军用月矩核心",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113080"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2205.113,
+            "displayValue": 2205.11,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 145.8945,
+            "displayValue": 145.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 61.523643,
+            "displayValue": 61.52,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112126,
+            "name": "精致的执凭",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112126"
+          },
+          {
+            "id": 113080,
+            "name": "循环式军用月矩核心",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113080"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2794.5986,
+            "displayValue": 2794.6,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 184.896,
+            "displayValue": 184.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 77.97056,
+            "displayValue": 77.97,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112126,
+            "name": "精致的执凭",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112126"
+          },
+          {
+            "id": 113080,
+            "name": "循环式军用月矩核心",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113080"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3384.0842,
+            "displayValue": 3384.08,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 223.8975,
+            "displayValue": 223.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 94.41747,
+            "displayValue": 94.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112127,
+            "name": "霜镌的执凭",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112127"
+          },
+          {
+            "id": 113080,
+            "name": "循环式军用月矩核心",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113080"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3973.57,
+            "displayValue": 3973.57,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 262.899,
+            "displayValue": 262.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 110.86439,
+            "displayValue": 110.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.384,
+            "displayValue": 38.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101261,
+            "name": "霜盏花",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101261"
+          },
+          {
+            "id": 104114,
+            "name": "燃愿玛瑙",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104114"
+          },
+          {
+            "id": 112127,
+            "name": "霜镌的执凭",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112127"
+          },
+          {
+            "id": 113080,
+            "name": "循环式军用月矩核心",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113080"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 967.62,
+      "atk": 27.0,
+      "def": 64.02
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2510.01,
+      "atk": 70.04,
+      "def": 166.06
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3339.65,
+      "atk": 93.18,
+      "def": 220.95
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4997.18,
+      "atk": 139.43,
+      "def": 330.62
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5586.67,
+      "atk": 155.88,
+      "def": 369.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6427.53,
+      "atk": 179.34,
+      "def": 425.25,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7213.51,
+      "atk": 201.27,
+      "def": 477.25,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8063.08,
+      "atk": 224.98,
+      "def": 533.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8652.57,
+      "atk": 241.42,
+      "def": 572.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9509.88,
+      "atk": 265.34,
+      "def": 629.18,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10099.37,
+      "atk": 281.79,
+      "def": 668.18,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10966.35,
+      "atk": 305.98,
+      "def": 725.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11555.84,
+      "atk": 322.43,
+      "def": 764.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12429.6,
+      "atk": 346.81,
+      "def": 822.35,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12870.83,
+      "atk": 385.82,
+      "def": 851.55,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13313.04,
+      "atk": 424.84,
+      "def": 880.8,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11231,
+      "kind": "normal",
+      "name": "芒焰之翼斩",
+      "description": "普通攻击\n进行至多四段的连续剑击。\n\n重击\n消耗一定体力，向前方进行一次斩击。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续剑击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方进行一次斩击。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "45.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "41.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "29.2%+29.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "71.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "113.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.456505,
+            0.410048,
+            0.291617,
+            0.291617,
+            0.711521,
+            1.13434,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "49.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "44.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "31.5%+31.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "76.9%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "122.7%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.493663,
+            0.443424,
+            0.315354,
+            0.315354,
+            0.769436,
+            1.22667,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "33.9%+33.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "82.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "131.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.53082,
+            0.4768,
+            0.33909,
+            0.33909,
+            0.82735,
+            1.319,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "37.3%+37.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "91.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "145.1%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.583902,
+            0.52448,
+            0.372999,
+            0.372999,
+            0.910085,
+            1.4509,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "62.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "39.7%+39.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "96.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "154.3%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.621059,
+            0.557856,
+            0.396735,
+            0.396735,
+            0.968,
+            1.54323,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "66.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "42.4%+42.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "103.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "164.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.663525,
+            0.596,
+            0.423863,
+            0.423863,
+            1.034188,
+            1.64875,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "64.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "46.1%+46.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "112.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "179.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.721915,
+            0.648448,
+            0.461162,
+            0.461162,
+            1.125196,
+            1.79384,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "78.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "49.8%+49.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "121.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "193.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.780305,
+            0.700896,
+            0.498462,
+            0.498462,
+            1.216205,
+            1.93893,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "83.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.6%+53.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "130.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "208.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.838696,
+            0.753344,
+            0.535762,
+            0.535762,
+            1.307213,
+            2.08402,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "90.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "81.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "57.6%+57.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "140.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "224.2%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.902394,
+            0.81056,
+            0.576453,
+            0.576453,
+            1.406495,
+            2.2423,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "96.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "86.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "61.7%+61.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "150.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "240.1%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.966092,
+            0.867776,
+            0.617144,
+            0.617144,
+            1.505777,
+            2.40058,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "103.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "92.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "65.8%+65.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "160.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "255.9%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.029791,
+            0.924992,
+            0.657835,
+            0.657835,
+            1.605059,
+            2.55886,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "109.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "98.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.9%+69.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "170.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "271.7%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.093489,
+            0.982208,
+            0.698525,
+            0.698525,
+            1.704341,
+            2.71714,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "115.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "103.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "73.9%+73.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "180.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "287.5%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.157188,
+            1.039424,
+            0.739216,
+            0.739216,
+            1.803623,
+            2.87542,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "122.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "109.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "78.0%+78.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "190.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "303.4%",
+              "template": "重击伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            1.220886,
+            1.09664,
+            0.779907,
+            0.779907,
+            1.902905,
+            3.0337,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11232,
+      "kind": "skill",
+      "name": "二元式·聚分熔炼",
+      "description": "将灵魂与愿望的质料纯化，进行精质转变。期间，杜林的元素战技二元式·聚分熔炼将会被替换为特殊的元素战技转变·白化之是，普通攻击芒焰之翼斩将会被替换为特殊的元素战技转变·黑度之否。\n\n转变·白化之是\n对附近的敌人造成一次火元素范围伤害，解除精质转变，并进入白化之是状态，持续30秒。\n\n转变·黑度之否\n对前方的敌人连续造成三次火元素伤害，解除精质转变，并进入黑度之否状态，持续30秒。\n\n处于战斗状态下时，杜林进入白化之是或黑度之否状态时，还会为杜林恢复一定的元素能量，每6秒至多通过这种方式恢复一次元素能量。",
+      "descriptionRaw": "将灵魂与愿望的质料纯化，进行{LINK#N11230001}<color=#FFD780FF>精质转变</color>{/LINK}。期间，杜林的元素战技<color=#FFD780FF>二元式·聚分熔炼</color>将会被替换为特殊的元素战技<color=#FFD780FF>转变·白化之是</color>，普通攻击<color=#FFD780FF>芒焰之翼斩</color>将会被替换为特殊的元素战技<color=#FFD780FF>转变·黑度之否</color>。\\n\\n<color=#FFD780FF>转变·白化之是</color>\\n对附近的敌人造成一次<color=#FF9999FF>火元素范围伤害</color>，解除精质转变，并进入<color=#FFD780FF>白化之是</color>状态，持续30秒。\\n\\n<color=#FFD780FF>转变·黑度之否</color>\\n对前方的敌人连续造成三次<color=#FF9999FF>火元素伤害</color>，解除精质转变，并进入<color=#FFD780FF>黑度之否</color>状态，持续30秒。\\n\\n处于战斗状态下时，杜林进入<color=#FFD780FF>白化之是</color>或<color=#FFD780FF>黑度之否</color>状态时，还会为杜林恢复一定的元素能量，每6秒至多通过这种方式恢复一次元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Durin_01",
+        "path": "icons/skills/Skill_S_Durin_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Durin_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "105.6%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "72.2%+53.2%+64.6%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "6.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.056,
+            0.7224,
+            0.532,
+            0.6464,
+            6,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "113.5%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "77.7%+57.2%+69.5%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "9.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.1352,
+            0.77658,
+            0.5719,
+            0.69488,
+            9,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "121.4%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "83.1%+61.2%+74.3%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "12.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.2144,
+            0.83076,
+            0.6118,
+            0.74336,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "132.0%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "90.3%+66.5%+80.8%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "15.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.32,
+            0.903,
+            0.665,
+            0.808,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "139.9%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "95.7%+70.5%+85.6%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "18.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.3992,
+            0.95718,
+            0.7049,
+            0.85648,
+            18,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "147.8%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "101.1%+74.5%+90.5%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "21.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.4784,
+            1.01136,
+            0.7448,
+            0.90496,
+            21,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "158.4%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "108.4%+79.8%+97.0%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "24.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.584,
+            1.0836,
+            0.798,
+            0.9696,
+            24,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "169.0%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "115.6%+85.1%+103.4%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "27.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.6896,
+            1.15584,
+            0.8512,
+            1.03424,
+            27,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "179.5%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "122.8%+90.4%+109.9%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "30.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.7952,
+            1.22808,
+            0.9044,
+            1.09888,
+            30,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "190.1%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "130.0%+95.8%+116.4%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "33.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.9008,
+            1.30032,
+            0.9576,
+            1.16352,
+            33,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "200.6%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "137.3%+101.1%+122.8%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "36.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.0064,
+            1.37256,
+            1.0108,
+            1.22816,
+            36,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "211.2%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "144.5%+106.4%+129.3%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "39.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.112,
+            1.4448,
+            1.064,
+            1.2928,
+            39,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "224.4%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "153.5%+113.1%+137.4%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "42.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.244,
+            1.5351,
+            1.1305,
+            1.3736,
+            42,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "237.6%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "162.5%+119.7%+145.4%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "45.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.376,
+            1.6254,
+            1.197,
+            1.4544,
+            45,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "转变·白化之是伤害",
+              "value": "250.8%",
+              "template": "转变·白化之是伤害|{param1:F1P}"
+            },
+            {
+              "label": "转变·黑度之否伤害",
+              "value": "171.6%+126.4%+153.5%",
+              "template": "转变·黑度之否伤害|{param2:F1P}+{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "元素能量恢复",
+              "value": "48.0",
+              "template": "元素能量恢复|{param5:F1}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.508,
+            1.7157,
+            1.2635,
+            1.5352,
+            48,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11235,
+      "kind": "burst",
+      "name": "白化法·如光流变",
+      "description": "以不同的方式解放「兽」的力量。依据杜林的精质转变状态，杜林可以施放不同的元素爆发。\n\n白化法·如光流变\n若杜林处于白化之是状态，将施放元素爆发白化法·如光流变，对前方的敌人造成三次火元素范围伤害，并将自身的力量以「白焰之龙」的形态显现。「白焰之龙」将跟随当前场上角色，并间歇性攻击周围的敌人，造成火元素范围伤害，该伤害视为元素爆发伤害。\n\n黑度法·如星阴燃\n若杜林处于黑度之否状态，将转为施放元素爆发黑度法·如星阴燃，对前方的敌人造成三次火元素范围伤害，并将自身的力量以「黑蚀之龙」的形态显现。「黑蚀之龙」将跟随当前场上角色，并间歇性对周围一名敌人发起攻击，造成火元素伤害，该伤害视为元素爆发伤害。\n\n此外，若杜林不处于精质转变的特殊状态，将施放元素爆发白化法·如光流变。",
+      "descriptionRaw": "以不同的方式解放「兽」的力量。依据杜林的{LINK#N11230001}<color=#FFD780FF>精质转变</color>{/LINK}状态，杜林可以施放不同的元素爆发。\\n\\n<color=#FFD780FF>白化法·如光流变</color>\\n若杜林处于<color=#FFD780FF>白化之是</color>状态，将施放元素爆发<color=#FFD780FF>白化法·如光流变</color>，对前方的敌人造成三次<color=#FF9999FF>火元素范围伤害</color>，并将自身的力量以<color=#FFD780FF>「白焰之龙」</color>的形态显现。「白焰之龙」将跟随当前场上角色，并间歇性攻击周围的敌人，造成<color=#FF9999FF>火元素范围伤害</color>，该伤害视为元素爆发伤害。\\n\\n<color=#FFD780FF>黑度法·如星阴燃</color>\\n若杜林处于<color=#FFD780FF>黑度之否</color>状态，将转为施放元素爆发<color=#FFD780FF>黑度法·如星阴燃</color>，对前方的敌人造成三次<color=#FF9999FF>火元素范围伤害</color>，并将自身的力量以<color=#FFD780FF>「黑蚀之龙」</color>的形态显现。「黑蚀之龙」将跟随当前场上角色，并间歇性对周围一名敌人发起攻击，造成<color=#FF9999FF>火元素伤害</color>，该伤害视为元素爆发伤害。\\n\\n此外，若杜林不处于精质转变的特殊状态，将施放元素爆发<color=#FFD780FF>白化法·如光流变</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Durin_01",
+        "path": "icons/skills/Skill_E_Durin_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Durin_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "119.0%+96.4%+111.8%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "125.4%+101.8%+111.8%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "94.6%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "129.8%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            1.1896,
+            0.964,
+            1.1184,
+            1.2544,
+            1.0176,
+            1.1184,
+            0.9464,
+            1.2984,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "127.9%+103.6%+120.2%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "134.8%+109.4%+120.2%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "101.7%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "139.6%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            1.27882,
+            1.0363,
+            1.20228,
+            1.34848,
+            1.09392,
+            1.20228,
+            1.01738,
+            1.39578,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "136.8%+110.9%+128.6%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "144.3%+117.0%+128.6%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "108.8%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "149.3%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            1.36804,
+            1.1086,
+            1.28616,
+            1.44256,
+            1.17024,
+            1.28616,
+            1.08836,
+            1.49316,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "148.7%+120.5%+139.8%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "156.8%+127.2%+139.8%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "118.3%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "162.3%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            1.487,
+            1.205,
+            1.398,
+            1.568,
+            1.272,
+            1.398,
+            1.183,
+            1.623,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "157.6%+127.7%+148.2%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "166.2%+134.8%+148.2%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "125.4%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "172.0%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            1.57622,
+            1.2773,
+            1.48188,
+            1.66208,
+            1.34832,
+            1.48188,
+            1.25398,
+            1.72038,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "166.5%+135.0%+156.6%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "175.6%+142.5%+156.6%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "132.5%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "181.8%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            1.66544,
+            1.3496,
+            1.56576,
+            1.75616,
+            1.42464,
+            1.56576,
+            1.32496,
+            1.81776,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "178.4%+144.6%+167.8%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "188.2%+152.6%+167.8%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "142.0%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "194.8%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            1.7844,
+            1.446,
+            1.6776,
+            1.8816,
+            1.5264,
+            1.6776,
+            1.4196,
+            1.9476,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "190.3%+154.2%+178.9%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "200.7%+162.8%+178.9%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "151.4%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "207.7%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            1.90336,
+            1.5424,
+            1.78944,
+            2.00704,
+            1.62816,
+            1.78944,
+            1.51424,
+            2.07744,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "202.2%+163.9%+190.1%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "213.2%+173.0%+190.1%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "160.9%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "220.7%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            2.02232,
+            1.6388,
+            1.90128,
+            2.13248,
+            1.72992,
+            1.90128,
+            1.60888,
+            2.20728,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113069,
+              "name": "蚀灭的阳焰",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113069"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "214.1%+173.5%+201.3%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "225.8%+183.2%+201.3%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "170.4%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "233.7%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            2.14128,
+            1.7352,
+            2.01312,
+            2.25792,
+            1.83168,
+            2.01312,
+            1.70352,
+            2.33712,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "226.0%+183.2%+212.5%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "238.3%+193.3%+212.5%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "179.8%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "246.7%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            2.26024,
+            1.8316,
+            2.12496,
+            2.38336,
+            1.93344,
+            2.12496,
+            1.79816,
+            2.46696,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "237.9%+192.8%+223.7%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "250.9%+203.5%+223.7%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "189.3%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "259.7%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            2.3792,
+            1.928,
+            2.2368,
+            2.5088,
+            2.0352,
+            2.2368,
+            1.8928,
+            2.5968,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "252.8%+204.9%+237.7%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "266.6%+216.2%+237.7%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "201.1%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "275.9%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            2.5279,
+            2.0485,
+            2.3766,
+            2.6656,
+            2.1624,
+            2.3766,
+            2.0111,
+            2.7591,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "267.7%+216.9%+251.6%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "282.2%+229.0%+251.6%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "212.9%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "292.1%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            2.6766,
+            2.169,
+            2.5164,
+            2.8224,
+            2.2896,
+            2.5164,
+            2.1294,
+            2.9214,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "白化法·如光流变伤害",
+              "value": "282.5%+228.9%+265.6%",
+              "template": "白化法·如光流变伤害|{param1:F1P}+{param2:F1P}+{param3:F1P}"
+            },
+            {
+              "label": "黑度法·如星阴燃伤害",
+              "value": "297.9%+241.7%+265.6%",
+              "template": "黑度法·如星阴燃伤害|{param4:F1P}+{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "白焰之龙伤害",
+              "value": "224.8%",
+              "template": "白焰之龙伤害|{param7:F1P}"
+            },
+            {
+              "label": "黑蚀之龙伤害",
+              "value": "308.4%",
+              "template": "黑蚀之龙伤害|{param8:F1P}"
+            },
+            {
+              "label": "白焰之龙持续时间",
+              "value": "20.0秒",
+              "template": "白焰之龙持续时间|{param9:F1}秒"
+            },
+            {
+              "label": "黑蚀之龙持续时间",
+              "value": "20.0秒",
+              "template": "黑蚀之龙持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param12:I}"
+            }
+          ],
+          "params": [
+            2.8253,
+            2.2895,
+            2.6562,
+            2.9792,
+            2.4168,
+            2.6562,
+            2.2477,
+            3.0837,
+            20,
+            20,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 12321,
+      "name": "光灵遵神数显现",
+      "description": "依据杜林施放元素爆发显现的力量形态，分别产生不同的强化效果。若杜林的力量显现为：\n\n白焰之龙\n队伍中附近的角色对敌人触发燃烧、超载、火元素扩散、火元素结晶反应后，或对处于燃烧状态下的敌人造成火元素伤害或草元素伤害时，该敌人的火元素抗性与参与反应的对应元素抗性降低20%，持续6秒。\n\n黑蚀之龙\n杜林触发的蒸发反应造成的伤害提升40%，融化反应造成的伤害提升40%。",
+      "descriptionRaw": "依据杜林施放元素爆发显现的力量形态，分别产生不同的强化效果。若杜林的力量显现为：\\n\\n<color=#FFD780FF>白焰之龙</color>\\n队伍中附近的角色对敌人触发燃烧、超载、火元素扩散、火元素结晶反应后，或对处于燃烧状态下的敌人造成<color=#FF9999FF>火元素伤害</color>或<color=#99FF88FF>草元素伤害</color>时，该敌人的<color=#FF9999FF>火元素抗性</color>与参与反应的对应元素抗性降低20%，持续6秒。\\n\\n<color=#FFD780FF>黑蚀之龙</color>\\n杜林触发的蒸发反应造成的伤害提升40%，融化反应造成的伤害提升40%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Durin_01",
+        "path": "icons/talents/UI_Talent_S_Durin_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Durin_01.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 12322,
+      "name": "混沌如黑夜构成",
+      "description": "施放元素爆发后的20秒内，杜林将获得「肇象熔炼」效果：持续期间，杜林将获得10层「肇象」，白焰之龙与黑蚀之龙的间歇性攻击造成伤害时，将消耗1层「肇象」，提升造成的伤害，每100点攻击力都将额外造成相当于原本3%的伤害，至多通过这种方式额外造成相当于原本75%的伤害。一次白焰之龙与黑蚀之龙同时命中多名敌人时，只会消耗一层「肇象」。\n再次施放元素爆发时，「肇象」的层数将会刷新。",
+      "descriptionRaw": "施放元素爆发后的20秒内，杜林将获得「肇象熔炼」效果：持续期间，杜林将获得10层「肇象」，<color=#FFD780FF>白焰之龙</color>与<color=#FFD780FF>黑蚀之龙</color>的间歇性攻击造成伤害时，将消耗1层「肇象」，提升造成的伤害，每100点攻击力都将额外造成相当于原本3%的伤害，至多通过这种方式额外造成相当于原本75%的伤害。一次<color=#FFD780FF>白焰之龙</color>与<color=#FFD780FF>黑蚀之龙</color>同时命中多名敌人时，只会消耗一层「肇象」。\\n再次施放元素爆发时，「肇象」的层数将会刷新。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Durin_02",
+        "path": "icons/talents/UI_Talent_S_Durin_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Durin_02.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 12323,
+      "name": "地涌的回音",
+      "description": "在蒙德执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionRaw": "在蒙德执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Durin_07",
+        "path": "icons/talents/UI_Talent_S_Durin_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Durin_07.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 12351,
+      "name": "魔女的前夜礼·升华赞歌",
+      "description": "完成魔女的课业·此世之题后，杜林将成为魔导角色。队伍中编入至少2名魔导角色时，将获得魔导·秘仪效果，使魔导角色获得强化。\n\n魔导·秘仪\n除持续时间外，突破天赋「光灵遵神数显现」中的所有效果提升75%。",
+      "descriptionRaw": "完成<color=#FFD780FF>魔女的课业·此世之题</color>后，杜林将成为<color=#FFD780FF>魔导</color>角色。队伍中编入至少2名魔导角色时，将获得<color=#FFD780FF>魔导·秘仪</color>效果，使魔导角色获得强化。\\n\\n<color=#FFD780FF>魔导·秘仪</color>\\n除持续时间外，突破天赋{LINK#P1232101}<color=#FFD780FF>「光灵遵神数显现」</color>{/LINK}中的所有效果提升75%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Durin_03",
+        "path": "icons/talents/UI_Talent_S_Durin_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Durin_03.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1231,
+      "name": "红土之逆",
+      "description": "施放元素爆发后，依据杜林施放的元素爆发，会分别造成不同的效果：\n·白化法·如光流变：队伍中附近的所有其他角色获得20层「轮变启迪」，持续20秒。拥有「轮变启迪」的当前场上角色的普通攻击、重击、下落攻击、元素战技或元素爆发造成伤害时，将消耗1层「轮变启迪」，提升造成的伤害，提升值相当于杜林攻击力的60%。队伍中拥有「轮变启迪」的角色，其生效次数单独计算。\n·黑度法·如星阴燃：杜林获得20层「轮变启迪」，持续20秒。杜林造成元素爆发伤害时，将消耗2层「轮变启迪」，提升造成的伤害，提升值相当于杜林攻击力的150%。\n\n施放元素爆发时，「轮变启迪」的层数将会刷新。",
+      "descriptionRaw": "施放元素爆发后，依据杜林施放的元素爆发，会分别造成不同的效果：\\n·<color=#FFD780FF>白化法·如光流变</color>：队伍中附近的所有其他角色获得20层<color=#FFD780FF>「轮变启迪」</color>，持续20秒。拥有「轮变启迪」的当前场上角色的普通攻击、重击、下落攻击、元素战技或元素爆发造成伤害时，将消耗1层「轮变启迪」，提升造成的伤害，提升值相当于杜林攻击力的60%。队伍中拥有「轮变启迪」的角色，其生效次数单独计算。\\n·<color=#FFD780FF>黑度法·如星阴燃</color>：杜林获得20层<color=#FFD780FF>「轮变启迪」</color>，持续20秒。杜林造成元素爆发伤害时，将消耗2层「轮变启迪」，提升造成的伤害，提升值相当于杜林攻击力的150%。\\n\\n施放元素爆发时，<color=#FFD780FF>「轮变启迪」</color>的层数将会刷新。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Durin_03",
+        "path": "icons/constellations/UI_Talent_S_Durin_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Durin_03.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1232,
+      "name": "无底之想",
+      "description": "杜林施放元素爆发后的20秒内，队伍中附近的角色对敌人触发蒸发、融化、燃烧、超载、火元素扩散或火元素结晶反应后，或对处于燃烧状态下的敌人造成火元素伤害或草元素伤害时，队伍中附近的角色造成的火元素伤害与参与反应的对应元素伤害提升50%，持续6秒。",
+      "descriptionRaw": "杜林施放元素爆发后的20秒内，队伍中附近的角色对敌人触发蒸发、融化、燃烧、超载、火元素扩散或火元素结晶反应后，或对处于燃烧状态下的敌人造成<color=#FF9999FF>火元素伤害</color>或<color=#99FF88FF>草元素伤害</color>时，队伍中附近的角色造成的<color=#FF9999FF>火元素伤害</color>与参与反应的对应元素伤害提升50%，持续6秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Durin_04",
+        "path": "icons/constellations/UI_Talent_S_Durin_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Durin_04.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1233,
+      "name": "焰镜之显",
+      "description": "元素爆发白化法·如光流变的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11235}白化法·如光流变{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Durin_01",
+        "path": "icons/constellations/UI_Talent_U_Durin_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Durin_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1234,
+      "name": "流溢之原",
+      "description": "杜林造成的元素爆发伤害提升40%。此外，触发命之座「红土之逆」中消耗「轮变启迪」的效果时，有30%几率不会消耗「轮变启迪」。",
+      "descriptionRaw": "杜林造成的元素爆发伤害提升40%。此外，触发命之座<color=#FFD780FF>{LINK#T1231}「红土之逆」{/LINK}</color>中消耗<color=#FFD780FF>「轮变启迪」</color>的效果时，有30%几率不会消耗「轮变启迪」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Durin_05",
+        "path": "icons/constellations/UI_Talent_S_Durin_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Durin_05.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1235,
+      "name": "苦火之裂",
+      "description": "元素战技二元式·聚分熔炼的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11232}二元式·聚分熔炼{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Durin_02",
+        "path": "icons/constellations/UI_Talent_U_Durin_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Durin_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1236,
+      "name": "双重诞生",
+      "description": "杜林造成的元素爆发伤害将无视敌人30%的防御力。\n此外，杜林的元素爆发白化法·如光流变与黑度法·如星阴燃分别获得强化：\n·元素爆发白化法·如光流变与「白焰之龙」命中敌人时，该敌人的防御力降低30%，持续6秒；\n·元素爆发黑度法·如星阴燃与「黑蚀之龙」造成的伤害将额外无视敌人40%的防御力。",
+      "descriptionRaw": "杜林造成的元素爆发伤害将无视敌人30%的防御力。\\n此外，杜林的元素爆发<color=#FFD780FF>白化法·如光流变</color>与<color=#FFD780FF>黑度法·如星阴燃</color>分别获得强化：\\n·元素爆发<color=#FFD780FF>白化法·如光流变</color>与<color=#FFD780FF>「白焰之龙」</color>命中敌人时，该敌人的防御力降低30%，持续6秒；\\n·元素爆发<color=#FFD780FF>黑度法·如星阴燃</color>与<color=#FFD780FF>「黑蚀之龙」</color>造成的伤害将额外无视敌人40%的防御力。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Durin_06",
+        "path": "icons/constellations/UI_Talent_S_Durin_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Durin_06.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11230001": {
+      "id": 11230001,
+      "name": "精质转变",
+      "description": "杜林施放元素战技二元式·聚分熔炼后获得的效果，持续6秒。\n持续期间，杜林可以通过点按元素战技进入白化之是状态，或是通过点按普通攻击进入黑度之否状态。\n在两种状态下，杜林会获得不同的强化效果，并可以分别施放不同的元素爆发。",
+      "descriptionRaw": "杜林施放元素战技<color=#FFD780FF>二元式·聚分熔炼</color>后获得的效果，持续6秒。\\n持续期间，杜林可以通过点按元素战技进入<color=#FFD780FF>白化之是</color>状态，或是通过点按普通攻击进入<color=#FFD780FF>黑度之否</color>状态。\\n在两种状态下，杜林会获得不同的强化效果，并可以分别施放不同的元素爆发。"
+    }
+  }
+}

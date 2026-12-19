@@ -1,0 +1,4381 @@
+{
+  "id": "albedo",
+  "yattaId": "10000038",
+  "catalogId": "albedo",
+  "inCatalog": true,
+  "name": "阿贝多",
+  "originalName": "阿贝多",
+  "route": "Albedo",
+  "title": "白垩之子",
+  "detail": "西风骑士团首席炼金术士兼调查小队队长，被称做「白垩之子」的天才。",
+  "rarity": 5,
+  "element": "geo",
+  "elementName": "岩",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "西风骑士团",
+  "constellationName": "白垩之子座",
+  "bodyType": "BOY",
+  "birthday": [
+    9,
+    13
+  ],
+  "release": 1608588000,
+  "cv": {
+    "EN": "科伊·道",
+    "CHS": "Mace",
+    "JP": "野岛健儿",
+    "KR": "金明俊"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Albedo",
+    "path": "icons/characters/UI_AvatarIcon_Albedo.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Albedo.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ROCK_ADD_HURT",
+    "name": "岩元素伤害加成"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1029.5856,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 19.551,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 68.2062,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 882.77655,
+            "displayValue": 882.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 58.482,
+            "displayValue": 58.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 16.76199,
+            "displayValue": 16.76,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104171,
+            "name": "坚牢黄玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104171"
+          },
+          {
+            "id": 112008,
+            "name": "导能绘卷",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112008"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1510.0126,
+            "displayValue": 1510.01,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 100.035,
+            "displayValue": 100.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 28.671825,
+            "displayValue": 28.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ROCK_ADD_HURT",
+            "name": "岩元素伤害加成",
+            "value": 0.072,
+            "displayValue": 7.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112008,
+            "name": "导能绘卷",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112008"
+          },
+          {
+            "id": 113009,
+            "name": "玄岩之塔",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113009"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2346.3271,
+            "displayValue": 2346.33,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 155.439,
+            "displayValue": 155.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 44.551605,
+            "displayValue": 44.55,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ROCK_ADD_HURT",
+            "name": "岩元素伤害加成",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104172,
+            "name": "坚牢黄玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104172"
+          },
+          {
+            "id": 112009,
+            "name": "封魔绘卷",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112009"
+          },
+          {
+            "id": 113009,
+            "name": "玄岩之塔",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113009"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2973.5632,
+            "displayValue": 2973.56,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 196.992,
+            "displayValue": 196.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 56.46144,
+            "displayValue": 56.46,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ROCK_ADD_HURT",
+            "name": "岩元素伤害加成",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112009,
+            "name": "封魔绘卷",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112009"
+          },
+          {
+            "id": 113009,
+            "name": "玄岩之塔",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113009"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3600.799,
+            "displayValue": 3600.8,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 238.545,
+            "displayValue": 238.54,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 68.37128,
+            "displayValue": 68.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ROCK_ADD_HURT",
+            "name": "岩元素伤害加成",
+            "value": 0.216,
+            "displayValue": 21.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104173,
+            "name": "坚牢黄玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104173"
+          },
+          {
+            "id": 112010,
+            "name": "禁咒绘卷",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112010"
+          },
+          {
+            "id": 113009,
+            "name": "玄岩之塔",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113009"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4228.035,
+            "displayValue": 4228.03,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 280.098,
+            "displayValue": 280.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 80.28111,
+            "displayValue": 80.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ROCK_ADD_HURT",
+            "name": "岩元素伤害加成",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100023,
+            "name": "塞西莉亚花",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100023"
+          },
+          {
+            "id": 104174,
+            "name": "坚牢黄玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104174"
+          },
+          {
+            "id": 112010,
+            "name": "禁咒绘卷",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112010"
+          },
+          {
+            "id": 113009,
+            "name": "玄岩之塔",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113009"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1029.59,
+      "atk": 19.55,
+      "def": 68.21
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2670.75,
+      "atk": 50.72,
+      "def": 176.93
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3553.52,
+      "atk": 67.48,
+      "def": 235.41
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5317.2,
+      "atk": 100.97,
+      "def": 352.25
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5944.44,
+      "atk": 112.88,
+      "def": 393.8,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6839.15,
+      "atk": 129.87,
+      "def": 453.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7675.46,
+      "atk": 145.75,
+      "def": 508.47,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8579.44,
+      "atk": 162.91,
+      "def": 568.36,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 9206.67,
+      "atk": 174.82,
+      "def": 609.91,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 10118.89,
+      "atk": 192.15,
+      "def": 670.34,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10746.12,
+      "atk": 204.06,
+      "def": 711.9,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11668.63,
+      "atk": 221.57,
+      "def": 773.01,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 12295.87,
+      "atk": 233.48,
+      "def": 814.56,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 13225.58,
+      "atk": 251.14,
+      "def": 876.15,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13695.07,
+      "atk": 279.39,
+      "def": 907.25,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 14165.6,
+      "atk": 307.64,
+      "def": 938.42,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ROCK_ADD_HURT",
+        "name": "岩元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10386,
+      "kind": "normal",
+      "name": "西风剑术·白",
+      "description": "普通攻击\n进行至多五段的连续剑击。\n\n重击\n消耗一定体力，瞬间向前方挥出两剑。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续剑击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，瞬间向前方挥出两剑。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "36.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "36.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "47.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "49.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "62.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "47.3%+60.2%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.367392,
+            0.367392,
+            0.474548,
+            0.49751,
+            0.620739,
+            0.473,
+            0.602,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "39.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "39.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "51.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "53.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "67.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "51.1%+65.1%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.397296,
+            0.397296,
+            0.513174,
+            0.538005,
+            0.671265,
+            0.5115,
+            0.651,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "42.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "42.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "57.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "72.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "55.0%+70.0%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.4272,
+            0.4272,
+            0.5518,
+            0.5785,
+            0.72179,
+            0.55,
+            0.7,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "60.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "63.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "79.4%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "60.5%+77.0%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.46992,
+            0.46992,
+            0.60698,
+            0.63635,
+            0.793969,
+            0.605,
+            0.77,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "50.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "67.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "84.4%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "64.3%+81.9%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.499824,
+            0.499824,
+            0.645606,
+            0.676845,
+            0.844494,
+            0.6435,
+            0.819,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "53.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "72.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "90.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "68.8%+87.5%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.534,
+            0.534,
+            0.68975,
+            0.723125,
+            0.902238,
+            0.6875,
+            0.875,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "58.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "75.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "78.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "98.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "74.8%+95.2%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.580992,
+            0.580992,
+            0.750448,
+            0.78676,
+            0.981634,
+            0.748,
+            0.952,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "62.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "62.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "81.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "85.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "106.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "80.8%+102.9%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.627984,
+            0.627984,
+            0.811146,
+            0.850395,
+            1.061031,
+            0.8085,
+            1.029,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "67.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "87.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "91.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "114.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "86.9%+110.6%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.674976,
+            0.674976,
+            0.871844,
+            0.91403,
+            1.140428,
+            0.869,
+            1.106,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "72.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "93.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "98.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "122.7%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "93.5%+119.0%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.72624,
+            0.72624,
+            0.93806,
+            0.98345,
+            1.227043,
+            0.935,
+            1.19,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "78.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "101.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "106.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "132.6%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "101.1%+128.6%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.78498,
+            0.78498,
+            1.013932,
+            1.062994,
+            1.326289,
+            1.010625,
+            1.28625,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "85.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "110.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "115.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "144.3%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "110.0%+139.9%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.854058,
+            0.854058,
+            1.103159,
+            1.156537,
+            1.443003,
+            1.09956,
+            1.39944,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "92.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "92.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "119.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "125.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "156.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "118.8%+151.3%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.923136,
+            0.923136,
+            1.192385,
+            1.250081,
+            1.559716,
+            1.188495,
+            1.51263,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "99.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "128.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "134.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "167.6%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "127.7%+162.6%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.992215,
+            0.992215,
+            1.281611,
+            1.343624,
+            1.676429,
+            1.27743,
+            1.62582,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "106.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "106.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "137.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "144.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "180.4%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "137.4%+174.9%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.067573,
+            1.067573,
+            1.378948,
+            1.445671,
+            1.803753,
+            1.37445,
+            1.7493,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10387,
+      "kind": "skill",
+      "name": "创生法·拟造阳华",
+      "description": "炼成阳华，造成岩元素范围伤害。\n\n阳华\n具有如下特性：\n·以阳华为中心的领域中的敌人受到伤害时，阳华将会生成刹那之花，绽放造成岩元素范围伤害，伤害基于阿贝多的防御力。\n·每2秒只能生成一次刹那之花。\n·角色处在阳华上时，阳华将会凝聚岩元素的力量，形成将角色托起至一定高度的晶台。同时只能存在一个晶台。\n·同时只能存在一个由阿贝多自己创造的阳华，视为岩元素创造物。\n\n长按\n可以调整技能生效位置。\n\n这种岩花有着奇异的特性，和炼金术的目的一致。诞生自大地，却一直希望上升至高天，化作太阳。",
+      "descriptionRaw": "炼成阳华，造成<color=#FFE699FF>岩元素范围伤害</color>。\\n\\n<color=#FFD780FF>阳华</color>\\n具有如下特性：\\n·以阳华为中心的领域中的敌人受到伤害时，阳华将会生成刹那之花，绽放造成<color=#FFE699FF>岩元素范围伤害</color>，伤害基于阿贝多的防御力。\\n·每2秒只能生成一次刹那之花。\\n·角色处在阳华上时，阳华将会凝聚岩元素的力量，形成将角色托起至一定高度的晶台。同时只能存在一个晶台。\\n·同时只能存在一个由阿贝多自己创造的阳华，视为<color=#FFE699FF>岩元素创造物</color>。\\n\\n<color=#FFD780FF>长按</color>\\n可以调整技能生效位置。\\n\\n<i>这种岩花有着奇异的特性，和炼金术的目的一致。诞生自大地，却一直希望上升至高天，化作太阳。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Albedo_01",
+        "path": "icons/skills/Skill_S_Albedo_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Albedo_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "130%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "134%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.304,
+            1.336,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "140%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "144%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.4018,
+            1.4362,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "150%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "154%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.4996,
+            1.5364,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "163%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "167%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.63,
+            1.67,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "173%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "177%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.7278,
+            1.7702,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "183%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "187%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.8256,
+            1.8704,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "196%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "200%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            1.956,
+            2.004,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "209%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "214%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.0864,
+            2.1376,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "222%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "227%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.2168,
+            2.2712,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "235%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "240%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.3472,
+            2.4048,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "248%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "254%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.4776,
+            2.5384,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "261%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "267%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.608,
+            2.672,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "277%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "284%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.771,
+            2.839,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "293%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "301%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            2.934,
+            3.006,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "310%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "刹那之花伤害",
+              "value": "317%防御力",
+              "template": "刹那之花伤害|{param2:P}防御力"
+            },
+            {
+              "label": "持续时间",
+              "value": "30.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "技能冷却",
+              "value": "4.0秒",
+              "template": "技能冷却|{param4:F1}秒"
+            }
+          ],
+          "params": [
+            3.097,
+            3.173,
+            30,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10388,
+      "kind": "burst",
+      "name": "诞生式·大地之潮",
+      "description": "岩晶在阿贝多的指示下涌动爆发，在阿贝多前方造成岩元素范围伤害。\n场上存在阿贝多自己创造的阳华时，会在阳华的领域内生成7朵生灭之花，猛烈绽放并造成岩元素范围伤害。\n\n爆发伤害与生灭之花的伤害不会生成刹那之花。\n\n在白垩色王子的命令之下，大地的造物之潮翻涌了起来。",
+      "descriptionRaw": "岩晶在阿贝多的指示下涌动爆发，在阿贝多前方造成<color=#FFE699FF>岩元素范围伤害</color>。\\n场上存在阿贝多自己创造的阳华时，会在阳华的领域内生成7朵生灭之花，猛烈绽放并造成<color=#FFE699FF>岩元素范围伤害</color>。\\n\\n爆发伤害与生灭之花的伤害不会生成刹那之花。\\n\\n<i>在白垩色王子的命令之下，大地的造物之潮翻涌了起来。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Albedo_01",
+        "path": "icons/skills/Skill_E_Albedo_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Albedo_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "367%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵72.0%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.672,
+            0.72,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112008,
+              "name": "导能绘卷",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112008"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "395%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵77.4%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.9474,
+            0.774,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "422%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵82.8%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.2228,
+            0.828,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "459%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵90.0%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.59,
+            0.9,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "487%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵95.4%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.8654,
+            0.954,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112009,
+              "name": "封魔绘卷",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112009"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "514%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵100.8%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.1408,
+            1.008,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "551%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵108.0%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.508,
+            1.08,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "588%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵115.2%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.8752,
+            1.152,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "624%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵122.4%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.2424,
+            1.224,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112010,
+              "name": "禁咒绘卷",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112010"
+            },
+            {
+              "id": 113013,
+              "name": "吞天之鲸·只角",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113013"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "661%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵129.6%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.6096,
+            1.296,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "698%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵136.8%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.9768,
+            1.368,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "734%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵144.0%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            7.344,
+            1.44,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "780%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵153.0%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            7.803,
+            1.53,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "826%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵162.0%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            8.262,
+            1.62,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "爆发伤害",
+              "value": "872%",
+              "template": "爆发伤害|{param1:P}"
+            },
+            {
+              "label": "生灭之花伤害",
+              "value": "每朵171.0%",
+              "template": "生灭之花伤害|每朵{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "12.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "40",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            8.721,
+            1.71,
+            12,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 3821,
+      "name": "白垩色的威压",
+      "description": "创生法·拟造阳华的刹那之花对生命值低于50%的敌人造成的伤害提高25%。",
+      "descriptionRaw": "<color=#FFD780FF>创生法·拟造阳华</color>的刹那之花对生命值低于50%的敌人造成的伤害提高25%。",
+      "descriptionBuff": "元素战技创生法·拟造阳华中，由阳华生成的刹那之花对生命值低于50%的敌人造成的伤害提高25%。\n此外，若场上存在由阿贝多自己创造的瑰银，还会提升本次造成的伤害，提升值相当于阿贝多防御力的240%。",
+      "icon": {
+        "name": "UI_Talent_S_Albedo_05",
+        "path": "icons/talents/UI_Talent_S_Albedo_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Albedo_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 3822,
+      "name": "瓶中人的天慧",
+      "description": "施放诞生式·大地之潮时，使附近的队伍中角色的元素精通提高125点，持续10秒。",
+      "descriptionRaw": "施放<color=#FFD780FF>诞生式·大地之潮</color>时，使附近的队伍中角色的元素精通提高125点，持续10秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Albedo_06",
+        "path": "icons/talents/UI_Talent_S_Albedo_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Albedo_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 3823,
+      "name": "天才的发现",
+      "description": "合成武器突破素材时，有10%概率获得2倍产出。",
+      "descriptionRaw": "合成武器突破素材时，有10%概率获得2倍产出。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Combine_Weapon_Double",
+        "path": "icons/talents/UI_Talent_Combine_Weapon_Double.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Combine_Weapon_Double.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 3851,
+      "name": "魔女的前夜礼·白芒之书",
+      "description": "完成魔女的课业·题外之题后，阿贝多将成为魔导角色。队伍中编入至少2名魔导角色时，将获得魔导·秘仪效果，使魔导角色获得强化。\n\n魔导·秘仪\n·施放元素战技后的20秒内，阿贝多的元素战技命中敌人时，将会在敌人附近炼成瑰银，持续10秒；场上不存在阿贝多自己创造的阳华时，如果阿贝多没有倒下，一枚瑰银将会获得与阳华相同的、生成刹那之花的效果。同时只能存在两个由阿贝多自己创造的瑰银。\n·炼成阳华后的20秒内，基于阿贝多的防御力，提升队伍中附近的角色的普通攻击、重击、下落攻击、元素战技和元素爆发造成的伤害：每1000点防御力都将提升4%伤害，至多通过这种方式提升12%伤害。\n·炼成瑰银后的20秒内，基于阿贝多的防御力，提升队伍中附近的魔导角色的普通攻击、重击、下落攻击、元素战技和元素爆发造成的伤害：每1000点防御力都将提升10%伤害，至多通过这种方式提升30%伤害。",
+      "descriptionRaw": "完成<color=#FFD780FF>魔女的课业·题外之题</color>后，阿贝多将成为<color=#FFD780FF>魔导</color>角色。队伍中编入至少2名魔导角色时，将获得<color=#FFD780FF>魔导·秘仪</color>效果，使魔导角色获得强化。\\n\\n<color=#FFD780FF>魔导·秘仪</color>\\n·施放元素战技后的20秒内，阿贝多的元素战技命中敌人时，将会在敌人附近炼成<color=#FFD780FF>瑰银</color>，持续10秒；场上不存在阿贝多自己创造的阳华时，如果阿贝多没有倒下，一枚瑰银将会获得与阳华相同的、生成刹那之花的效果。同时只能存在两个由阿贝多自己创造的瑰银。\\n·炼成阳华后的20秒内，基于阿贝多的防御力，提升队伍中附近的角色的普通攻击、重击、下落攻击、元素战技和元素爆发造成的伤害：每1000点防御力都将提升4%伤害，至多通过这种方式提升12%伤害。\\n·炼成瑰银后的20秒内，基于阿贝多的防御力，提升队伍中附近的魔导角色的普通攻击、重击、下落攻击、元素战技和元素爆发造成的伤害：每1000点防御力都将提升10%伤害，至多通过这种方式提升30%伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Albedo_07",
+        "path": "icons/talents/UI_Talent_S_Albedo_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Albedo_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 381,
+      "name": "伊甸之花",
+      "description": "阿贝多的创生法·拟造阳华生成的刹那之花绽放时，为阿贝多自己回复1.2点元素能量。",
+      "descriptionRaw": "阿贝多的<color=#FFD780FF>创生法·拟造阳华</color>生成的刹那之花绽放时，为阿贝多自己回复1.2点元素能量。",
+      "descriptionBuff": "阿贝多的元素战技创生法·拟造阳华中，由阳华生成的刹那之花绽放时，为阿贝多自己回复1.2点元素能量。\n此外，阿贝多施放元素战技创生法·拟造阳华后的20秒内，自身的防御力提升50%。",
+      "icon": {
+        "name": "UI_Talent_S_Albedo_01",
+        "path": "icons/constellations/UI_Talent_S_Albedo_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Albedo_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 382,
+      "name": "显生之宙",
+      "description": "创生法·拟造阳华的刹那之花绽放时，会为阿贝多赋予生灭计数效果，持续30秒：\n·施放诞生式·大地之潮时，清除所有生灭计数效果，并根据清除的层数，提高诞生式·大地之潮的爆发伤害与生灭之花造成的伤害；\n·每层生灭计数，会提高等同于阿贝多防御力的30%的伤害；\n·该效果至多叠加4次。",
+      "descriptionRaw": "<color=#FFD780FF>创生法·拟造阳华</color>的刹那之花绽放时，会为阿贝多赋予生灭计数效果，持续30秒：\\n·施放<color=#FFD780FF>诞生式·大地之潮</color>时，清除所有生灭计数效果，并根据清除的层数，提高诞生式·大地之潮的爆发伤害与生灭之花造成的伤害；\\n·每层生灭计数，会提高等同于阿贝多防御力的30%的伤害；\\n·该效果至多叠加4次。",
+      "descriptionBuff": "元素战技创生法·拟造阳华中的刹那之花绽放时，会为阿贝多赋予生灭计数效果，持续30秒：\n·施放元素爆发诞生式·大地之潮时，清除所有生灭计数效果，并根据清除的层数，提高诞生式·大地之潮的爆发伤害与生灭之花造成的伤害；\n·每层生灭计数，会提高等同于阿贝多防御力的30%的伤害；\n·该效果至多叠加4次；\n\n此外，当阿贝多处于后台且生灭计数叠加至4层时，将清除所有生灭计数效果，并在当前场上自己的角色附近生成3朵生灭之花，猛烈绽放并造成岩元素范围伤害，该伤害基于阿贝多防御力的300%，并视为元素爆发伤害。解锁固有天赋「瓶中人的天慧」后，还会触发该固有天赋中的效果，使附近的队伍中角色的元素精通提升125点，持续10秒。",
+      "icon": {
+        "name": "UI_Talent_S_Albedo_02",
+        "path": "icons/constellations/UI_Talent_S_Albedo_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Albedo_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 383,
+      "name": "太阳之华",
+      "description": "创生法·拟造阳华的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>创生法·拟造阳华</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Albedo_01",
+        "path": "icons/constellations/UI_Talent_U_Albedo_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Albedo_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 384,
+      "name": "神性之陨",
+      "description": "处于阳华的领域中的队伍中当前场上角色，造成的下落攻击伤害提高30%。",
+      "descriptionRaw": "处于阳华的领域中的队伍中当前场上角色，造成的下落攻击伤害提高30%。",
+      "descriptionBuff": "处于阳华的领域中的队伍中当前场上角色，下落攻击造成的伤害提高30%。\n此外，队伍中附近的当前场上角色在瑰银附近跳跃时，将会摧毁瑰银，大幅提升本次跳跃的高度，并在接下来的3秒内，使该角色的下落攻击坠地冲击造成的伤害提升30%。该效果将在下落攻击坠地冲击造成伤害后的0.1秒后解除。",
+      "icon": {
+        "name": "UI_Talent_S_Albedo_03",
+        "path": "icons/constellations/UI_Talent_S_Albedo_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Albedo_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 385,
+      "name": "冥古之潮",
+      "description": "诞生式·大地之潮的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>诞生式·大地之潮</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Albedo_02",
+        "path": "icons/constellations/UI_Talent_U_Albedo_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Albedo_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 386,
+      "name": "无垢之土",
+      "description": "处在阳华的领域中的队伍中当前场上角色，若处于结晶反应产生的护盾庇护下，或阳华的领域中存在月笼时，造成的伤害提高17%。",
+      "descriptionRaw": "处在阳华的领域中的队伍中当前场上角色，若处于结晶反应产生的护盾庇护下，或阳华的领域中存在月笼时，造成的伤害提高17%。",
+      "descriptionBuff": "处于阳华的领域中的队伍中当前场上角色，若处于结晶反应产生的护盾庇护下，或阳华的领域中存在月笼时，造成的伤害提升17%。\n此外，施放元素爆发诞生式·大地之潮时，还会摧毁场上所有的瑰银；通过这种方式摧毁瑰银时，本次元素爆发将会视为清除了4层命之座显生之宙中的生灭计数，并在接下来的20秒内，使生灭之花造成的伤害提升，提升值相当于阿贝多防御力的250%。",
+      "icon": {
+        "name": "UI_Talent_S_Albedo_04",
+        "path": "icons/constellations/UI_Talent_S_Albedo_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Albedo_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

@@ -1,0 +1,4892 @@
+{
+  "id": "vesna",
+  "yattaId": "10000143",
+  "catalogId": "vesna",
+  "inCatalog": true,
+  "name": "薇斯纳",
+  "originalName": "薇斯纳",
+  "route": "Vesna",
+  "title": "雪宴之锋",
+  "detail": "「冬契军」司令官、女皇的锋刃。",
+  "rarity": 5,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "SNEZHNAYA_STAR",
+  "regionName": "至冬",
+  "native": "冬契军",
+  "constellationName": "花序座",
+  "bodyType": "GIRL",
+  "birthday": [
+    2,
+    4
+  ],
+  "release": 1790024400,
+  "cv": {
+    "EN": "阿莉.特雷什",
+    "CHS": "龟娘",
+    "JP": "平野绫",
+    "KR": "朱艺瑨"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Vesna",
+    "path": "icons/characters/UI_AvatarIcon_Vesna.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Vesna.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1032.4456,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 27.5576,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 56.8385,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 885.2287,
+            "displayValue": 885.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 48.735,
+            "displayValue": 48.73,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.626425,
+            "displayValue": 23.63,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101277,
+            "name": "金蕨",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101277"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112146,
+            "name": "幻造萤屑",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112146"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1514.207,
+            "displayValue": 1514.21,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 83.3625,
+            "displayValue": 83.36,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.41362,
+            "displayValue": 40.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101277,
+            "name": "金蕨",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101277"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112146,
+            "name": "幻造萤屑",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112146"
+          },
+          {
+            "id": 113092,
+            "name": "游离者的裂甲",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113092"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2352.8447,
+            "displayValue": 2352.84,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 129.5325,
+            "displayValue": 129.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 62.796547,
+            "displayValue": 62.8,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101277,
+            "name": "金蕨",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101277"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112147,
+            "name": "幻造裂晶",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112147"
+          },
+          {
+            "id": 113092,
+            "name": "游离者的裂甲",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113092"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2981.823,
+            "displayValue": 2981.82,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 164.16,
+            "displayValue": 164.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 79.58374,
+            "displayValue": 79.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101277,
+            "name": "金蕨",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101277"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112147,
+            "name": "幻造裂晶",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112147"
+          },
+          {
+            "id": 113092,
+            "name": "游离者的裂甲",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113092"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3610.8013,
+            "displayValue": 3610.8,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 198.7875,
+            "displayValue": 198.79,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 96.37094,
+            "displayValue": 96.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101277,
+            "name": "金蕨",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101277"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112148,
+            "name": "幻造晶鳞石",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112148"
+          },
+          {
+            "id": 113092,
+            "name": "游离者的裂甲",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113092"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4239.78,
+            "displayValue": 4239.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 233.415,
+            "displayValue": 233.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 113.158134,
+            "displayValue": 113.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101277,
+            "name": "金蕨",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101277"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112148,
+            "name": "幻造晶鳞石",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112148"
+          },
+          {
+            "id": 113092,
+            "name": "游离者的裂甲",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113092"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1032.45,
+      "atk": 27.56,
+      "def": 56.84
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2678.16,
+      "atk": 71.48,
+      "def": 147.44
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3563.39,
+      "atk": 95.11,
+      "def": 196.17
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5331.97,
+      "atk": 142.32,
+      "def": 293.54
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5960.95,
+      "atk": 159.1,
+      "def": 328.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6858.15,
+      "atk": 183.05,
+      "def": 377.56,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7696.78,
+      "atk": 205.43,
+      "def": 423.73,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8603.27,
+      "atk": 229.63,
+      "def": 473.63,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 9232.25,
+      "atk": 246.42,
+      "def": 508.26,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 10147.0,
+      "atk": 270.83,
+      "def": 558.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10775.97,
+      "atk": 287.62,
+      "def": 593.25,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11701.05,
+      "atk": 312.31,
+      "def": 644.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 12330.02,
+      "atk": 329.1,
+      "def": 678.8,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 13262.32,
+      "atk": 353.98,
+      "def": 730.13,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13733.12,
+      "atk": 393.8,
+      "def": 756.05,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 14204.94,
+      "atk": 433.63,
+      "def": 782.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11431,
+      "kind": "normal",
+      "name": "巡风剑舞",
+      "description": "普通攻击\n进行至多六段的连续攻击。\n\n重击\n消耗一定体力，踏击前方的敌人。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多六段的连续攻击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，踏击前方的敌人。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "40.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "28.1%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "59.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "62.4%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "72.2%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "133.0%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.4042,
+            0.48676,
+            0.28079,
+            0.59168,
+            0.62436,
+            0.7224,
+            1.33042,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104371,
+              "name": "「荣光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104371"
+            },
+            {
+              "id": 112146,
+              "name": "幻造萤屑",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112146"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "43.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "30.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "64.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "67.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "78.1%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "143.9%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.4371,
+            0.52638,
+            0.303645,
+            0.63984,
+            0.67518,
+            0.7812,
+            1.43871,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "32.6%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "68.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "72.6%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "84.0%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "154.7%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.47,
+            0.566,
+            0.3265,
+            0.688,
+            0.726,
+            0.84,
+            1.547,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "62.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "35.9%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "75.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "79.9%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "92.4%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "170.2%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.517,
+            0.6226,
+            0.35915,
+            0.7568,
+            0.7986,
+            0.924,
+            1.7017,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "55.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "38.2%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "80.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "84.9%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "98.3%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "181.0%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.5499,
+            0.66222,
+            0.382005,
+            0.80496,
+            0.84942,
+            0.9828,
+            1.80999,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "40.8%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "86.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "90.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "105.0%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "193.4%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.5875,
+            0.7075,
+            0.408125,
+            0.86,
+            0.9075,
+            1.05,
+            1.93375,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "63.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "44.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "93.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "98.7%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "114.2%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "210.4%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.6392,
+            0.76976,
+            0.44404,
+            0.93568,
+            0.98736,
+            1.1424,
+            2.10392,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "69.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "83.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "48.0%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "101.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "106.7%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "123.5%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "227.4%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.6909,
+            0.83202,
+            0.479955,
+            1.01136,
+            1.06722,
+            1.2348,
+            2.27409,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "51.6%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "108.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "114.7%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "132.7%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "244.4%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.7426,
+            0.89428,
+            0.51587,
+            1.08704,
+            1.14708,
+            1.3272,
+            2.44426,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "96.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.5%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "117.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "123.4%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "142.8%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "263.0%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.799,
+            0.9622,
+            0.55505,
+            1.1696,
+            1.2342,
+            1.428,
+            2.6299,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "103.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "59.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "125.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "132.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "152.9%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "281.6%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.8554,
+            1.03012,
+            0.59423,
+            1.25216,
+            1.32132,
+            1.5288,
+            2.81554,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "91.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "109.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "63.3%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "133.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "140.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "163.0%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "300.1%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.9118,
+            1.09804,
+            0.63341,
+            1.33472,
+            1.40844,
+            1.6296,
+            3.00118,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "96.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "116.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "67.3%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "141.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "149.6%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "173.0%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "318.7%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.9682,
+            1.16596,
+            0.67259,
+            1.41728,
+            1.49556,
+            1.7304,
+            3.18682,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "102.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "123.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "71.2%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "150.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "158.3%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "183.1%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "337.2%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.0246,
+            1.23388,
+            0.71177,
+            1.49984,
+            1.58268,
+            1.8312,
+            3.37246,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "108.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "130.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "75.1%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "158.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "167.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "六段伤害",
+              "value": "193.2%",
+              "template": "六段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "355.8%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.081,
+            1.3018,
+            0.75095,
+            1.5824,
+            1.6698,
+            1.932,
+            3.5581,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11432,
+      "kind": "skill",
+      "name": "操典·制胜有道",
+      "description": "唤起风仙一族传承的灵剑，造成风元素范围伤害，切换至巡风列装模式，并获得两层「剑气」。\n\n巡风列装\n薇斯纳进行普通攻击、重击与下落攻击时，将转为造成无法被附魔覆盖的风元素伤害，并唤出风翎协同攻击敌人，造成额外的风元素伤害；每次唤出风翎时，都会为薇斯纳恢复一定的剑气。\n薇斯纳可以消耗剑气，施放特殊的元素战技翔风剑，对敌人造成风元素伤害。\n每次施放特殊元素战技翔风剑后，本次巡风列装模式持续期间，其境界都会提升，造成更高的风元素伤害；翔风剑的初始境界为一阶，至多提升至三阶；施放境界提升后的翔风剑时，还会唤出灵剑，对敌人造成风元素伤害。\n持续时间结束时，或施放三次最高境界的翔风剑后，薇斯纳将退出该模式，并清除所有剑气。\n此外，在该模式下，薇斯纳的抗打断能力将会提升。\n辉映·星扩散：灵剑转为造成视为星扩散反应伤害的风元素伤害。",
+      "descriptionRaw": "唤起风仙一族传承的灵剑，造成<color=#80FFD7FF>风元素范围伤害</color>，切换至<color=#FFD780FF>{LINK#N11430001}巡风列装{/LINK}</color>模式，并获得两层<color=#FFD780FF>{LINK#N11430002}「剑气」{/LINK}</color>。\\n\\n<color=#FFD780FF>巡风列装</color>\\n薇斯纳进行普通攻击、重击与下落攻击时，将转为造成无法被附魔覆盖的<color=#80FFD7FF>风元素伤害</color>，并唤出风翎协同攻击敌人，造成额外的<color=#80FFD7FF>风元素伤害</color>；每次唤出风翎时，都会为薇斯纳恢复一定的<color=#FFD780FF>剑气</color>。\\n薇斯纳可以消耗<color=#FFD780FF>剑气</color>，施放特殊的元素战技<color=#FFD780FF>{LINK#N11430003}翔风剑{/LINK}</color>，对敌人造成<color=#80FFD7FF>风元素伤害</color>。\\n每次施放特殊元素战技<color=#FFD780FF>翔风剑</color>后，本次<color=#FFD780FF>巡风列装</color>模式持续期间，其境界都会提升，造成更高的<color=#80FFD7FF>风元素伤害</color>；<color=#FFD780FF>翔风剑</color>的初始境界为一阶，至多提升至三阶；施放境界提升后的<color=#FFD780FF>翔风剑</color>时，还会唤出<color=#FFD780FF>{LINK#N11430004}灵剑{/LINK}</color>，对敌人造成<color=#80FFD7FF>风元素伤害</color>。\\n持续时间结束时，或施放三次最高境界的<color=#FFD780FF>翔风剑</color>后，薇斯纳将退出该模式，并清除所有<color=#FFD780FF>剑气</color>。\\n此外，在该模式下，薇斯纳的抗打断能力将会提升。\\n<color=#FFD780FF>辉映·星扩散</color>：<color=#FFD780FF>灵剑</color>转为造成视为星扩散反应伤害的<color=#80FFD7FF>风元素伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Vesna_01",
+        "path": "icons/skills/Skill_S_Vesna_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Vesna_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "40.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "40.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "60.0%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "112.0%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "44.8%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "156.8%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "112.0%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "44.8%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "156.8%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "10.4%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.4,
+            0.4,
+            0.6,
+            1.12,
+            1.12,
+            0.448,
+            0.448,
+            1.568,
+            1.568,
+            0.104,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104371,
+              "name": "「荣光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104371"
+            },
+            {
+              "id": 112146,
+              "name": "幻造萤屑",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112146"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "43.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "43.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "64.5%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "120.4%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "48.2%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "168.6%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "120.4%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "48.2%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "168.6%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "11.2%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.43,
+            0.43,
+            0.645,
+            1.204,
+            1.204,
+            0.4816,
+            0.4816,
+            1.6856,
+            1.6856,
+            0.1118,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "46.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "46.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "69.0%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "128.8%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "51.5%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "180.3%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "128.8%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "51.5%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "180.3%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "12.0%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.46,
+            0.46,
+            0.69,
+            1.288,
+            1.288,
+            0.5152,
+            0.5152,
+            1.8032,
+            1.8032,
+            0.1196,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "50.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "50.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "75.0%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "140.0%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "56.0%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "196.0%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "140.0%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "56.0%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "196.0%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "13.0%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.5,
+            0.5,
+            0.75,
+            1.4,
+            1.4,
+            0.56,
+            0.56,
+            1.96,
+            1.96,
+            0.13,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "53.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "53.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "79.5%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "148.4%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "59.4%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "207.8%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "148.4%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "59.4%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "207.8%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "13.8%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.53,
+            0.53,
+            0.795,
+            1.484,
+            1.484,
+            0.5936,
+            0.5936,
+            2.0776,
+            2.0776,
+            0.1378,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "56.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "56.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "84.0%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "156.8%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "62.7%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "219.5%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "156.8%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "62.7%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "219.5%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "14.6%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.56,
+            0.56,
+            0.84,
+            1.568,
+            1.568,
+            0.6272,
+            0.6272,
+            2.1952,
+            2.1952,
+            0.1456,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "60.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "60.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "90.0%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "168.0%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "67.2%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "235.2%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "168.0%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "67.2%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "235.2%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "15.6%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.6,
+            0.6,
+            0.9,
+            1.68,
+            1.68,
+            0.672,
+            0.672,
+            2.352,
+            2.352,
+            0.156,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "64.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "64.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "96.0%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "179.2%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "71.7%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "250.9%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "179.2%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "71.7%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "250.9%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "16.6%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.64,
+            0.64,
+            0.96,
+            1.792,
+            1.792,
+            0.7168,
+            0.7168,
+            2.5088,
+            2.5088,
+            0.1664,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "68.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "68.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "102.0%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "190.4%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "76.2%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "266.6%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "190.4%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "76.2%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "266.6%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "17.7%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.68,
+            0.68,
+            1.02,
+            1.904,
+            1.904,
+            0.7616,
+            0.7616,
+            2.6656,
+            2.6656,
+            0.1768,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "72.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "72.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "108.0%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "201.6%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "80.6%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "282.2%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "201.6%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "80.6%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "282.2%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "18.7%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.72,
+            0.72,
+            1.08,
+            2.016,
+            2.016,
+            0.8064,
+            0.8064,
+            2.8224,
+            2.8224,
+            0.1872,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "76.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "76.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "114.0%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "212.8%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "85.1%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "297.9%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "212.8%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "85.1%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "297.9%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "19.8%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.76,
+            0.76,
+            1.14,
+            2.128,
+            2.128,
+            0.8512,
+            0.8512,
+            2.9792,
+            2.9792,
+            0.1976,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "80.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "80.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "120.0%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "224.0%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "89.6%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "313.6%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "224.0%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "89.6%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "313.6%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "20.8%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.8,
+            0.8,
+            1.2,
+            2.24,
+            2.24,
+            0.896,
+            0.896,
+            3.136,
+            3.136,
+            0.208,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "85.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "85.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "127.5%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "238.0%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "95.2%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "333.2%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "238.0%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "95.2%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "333.2%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "22.1%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.85,
+            0.85,
+            1.275,
+            2.38,
+            2.38,
+            0.952,
+            0.952,
+            3.332,
+            3.332,
+            0.221,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "90.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "90.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "135.0%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "252.0%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "100.8%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "352.8%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "252.0%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "100.8%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "352.8%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "23.4%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.9,
+            0.9,
+            1.35,
+            2.52,
+            2.52,
+            1.008,
+            1.008,
+            3.528,
+            3.528,
+            0.234,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "95.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "翔风剑一阶伤害",
+              "value": "95.0%",
+              "template": "翔风剑一阶伤害|{param2:F1P}"
+            },
+            {
+              "label": "翔风剑二阶伤害",
+              "value": "142.5%",
+              "template": "翔风剑二阶伤害|{param3:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑伤害",
+              "value": "266.0%",
+              "template": "翔风剑二阶灵剑伤害|{param4:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑伤害",
+              "value": "106.4%*4",
+              "template": "翔风剑三阶灵剑伤害|{param6:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段伤害",
+              "value": "372.4%",
+              "template": "翔风剑三阶灵剑最终段伤害|{param8:F1P}"
+            },
+            {
+              "label": "翔风剑二阶灵剑星扩散伤害",
+              "value": "266.0%",
+              "template": "翔风剑二阶灵剑星扩散伤害|{param5:F1P}"
+            },
+            {
+              "label": "翔风剑三阶灵剑星扩散伤害",
+              "value": "106.4%*4",
+              "template": "翔风剑三阶灵剑星扩散伤害|{param7:F1P}*4"
+            },
+            {
+              "label": "翔风剑三阶灵剑最终段星扩散伤害",
+              "value": "372.4%",
+              "template": "翔风剑三阶灵剑最终段星扩散伤害|{param9:F1P}"
+            },
+            {
+              "label": "风翎伤害",
+              "value": "24.7%",
+              "template": "风翎伤害|{param10:F1P}"
+            },
+            {
+              "label": "巡风列装持续时间",
+              "value": "15.0秒",
+              "template": "巡风列装持续时间|{param12:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param14:F1}秒"
+            }
+          ],
+          "params": [
+            0.95,
+            0.95,
+            1.425,
+            2.66,
+            2.66,
+            1.064,
+            1.064,
+            3.724,
+            3.724,
+            0.247,
+            0,
+            15,
+            5,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "skillId": 114310,
+      "kind": "special",
+      "name": "",
+      "description": "",
+      "descriptionRaw": "",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Btn_Sprint",
+        "path": "icons/skills/Btn_Sprint.png",
+        "url": "https://gi.yatta.moe/assets/UI/Btn_Sprint.png"
+      },
+      "levels": []
+    },
+    {
+      "slot": 3,
+      "skillId": 114311,
+      "kind": "special",
+      "name": "",
+      "description": "",
+      "descriptionRaw": "",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Btn_Jump",
+        "path": "icons/skills/Btn_Jump.png",
+        "url": "https://gi.yatta.moe/assets/UI/Btn_Jump.png"
+      },
+      "levels": []
+    },
+    {
+      "slot": 5,
+      "skillId": 11435,
+      "kind": "burst",
+      "name": "致礼·献予女皇陛下",
+      "description": "召唤众多灵剑，造成风元素范围伤害，并获得一层「剑气」。",
+      "descriptionRaw": "召唤众多<color=#FFD780FF>{LINK#N11430004}灵剑{/LINK}</color>，造成<color=#80FFD7FF>风元素范围伤害</color>，并获得一层<color=#FFD780FF>{LINK#N11430002}「剑气」{/LINK}</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Vesna_01",
+        "path": "icons/skills/Skill_E_Vesna_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Vesna_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "263.2%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "263.2%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.632,
+            2.632,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104371,
+              "name": "「荣光」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104371"
+            },
+            {
+              "id": 112146,
+              "name": "幻造萤屑",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112146"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "282.9%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "282.9%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            2.8294,
+            2.8294,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "302.7%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "302.7%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.0268,
+            3.0268,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "329.0%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "329.0%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.29,
+            3.29,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "348.7%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "348.7%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.4874,
+            3.4874,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "368.5%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "368.5%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.6848,
+            3.6848,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "394.8%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "394.8%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            3.948,
+            3.948,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "421.1%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "421.1%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.2112,
+            4.2112,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "447.4%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "447.4%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.4744,
+            4.4744,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113089,
+              "name": "亵渎的新芽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113089"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "473.8%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "473.8%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            4.7376,
+            4.7376,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "500.1%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "500.1%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.0008,
+            5.0008,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "526.4%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "526.4%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.264,
+            5.264,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "559.3%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "559.3%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.593,
+            5.593,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "592.2%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "592.2%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            5.922,
+            5.922,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "灵剑伤害",
+              "value": "625.1%",
+              "template": "灵剑伤害|{param1:F1P}"
+            },
+            {
+              "label": "灵剑星扩散伤害",
+              "value": "625.1%",
+              "template": "灵剑星扩散伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            6.251,
+            6.251,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 6,
+      "skillId": 14321,
+      "name": "仪典·春之行列",
+      "description": "薇斯纳施放特殊元素战技翔风剑或元素爆发致礼·献予女皇陛下后，还会获得一层「整肃」，持续20秒，至多叠加6层，每层独立计算持续时间。\n拥有整肃时，薇斯纳召唤的灵剑将会造成原本100%+整肃层数*10%的伤害；施放元素战技操典·制胜有道或退场时，清除薇斯纳拥有的整肃。",
+      "descriptionRaw": "薇斯纳施放特殊元素战技<color=#FFD780FF>{LINK#N11430003}翔风剑{/LINK}</color>或元素爆发<color=#FFD780FF>{LINK#S11435}致礼·献予女皇陛下{/LINK}</color>后，还会获得一层<color=#FFD780FF>「整肃」</color>，持续20秒，至多叠加6层，每层独立计算持续时间。\\n拥有<color=#FFD780FF>整肃</color>时，薇斯纳召唤的<color=#FFD780FF>{LINK#N11430004}灵剑{/LINK}</color>将会造成原本100%+整肃层数*10%的伤害；施放元素战技<color=#FFD780FF>操典·制胜有道</color>或退场时，清除薇斯纳拥有的<color=#FFD780FF>整肃</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vesna_05",
+        "path": "icons/talents/UI_Talent_S_Vesna_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vesna_05.png"
+      }
+    },
+    {
+      "slot": 7,
+      "skillId": 14322,
+      "name": "理典·冬之凯风",
+      "description": "辉映·星扩散：依据队伍中角色的元素类型，薇斯纳将获得对应效果。当前队伍中：\n·每有一位元素类型为冰元素或风元素的角色：薇斯纳的攻击力提升6%；\n·每有一位不为上述元素类型的角色：薇斯纳的元素精通提升25点。",
+      "descriptionRaw": "<color=#FFD780FF>辉映·星扩散</color>：依据队伍中角色的元素类型，薇斯纳将获得对应效果。当前队伍中：\\n·每有一位元素类型为<color=#99FFFFFF>冰元素</color>或<color=#80FFD7FF>风元素</color>的角色：薇斯纳的攻击力提升6%；\\n·每有一位不为上述元素类型的角色：薇斯纳的元素精通提升25点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vesna_06",
+        "path": "icons/talents/UI_Talent_S_Vesna_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vesna_06.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 14323,
+      "name": "星耀祝礼·散华序饰",
+      "description": "队伍中的角色触发冰元素扩散反应时，将转为触发星扩散反应，且基于薇斯纳的攻击力，提升队伍中角色造成的星扩散反应的基础伤害：每100点攻击力都将提升0.7%星扩散反应的基础伤害，至多通过这种方式提升14%伤害。\n队伍中的角色在附近触发星扩散反应后的8秒内，薇斯纳将会进入辉映·星扩散状态。",
+      "descriptionRaw": "队伍中的角色触发冰元素扩散反应时，将转为触发星扩散反应，且基于薇斯纳的攻击力，提升队伍中角色造成的星扩散反应的基础伤害：每100点攻击力都将提升0.7%星扩散反应的基础伤害，至多通过这种方式提升14%伤害。\\n队伍中的角色在附近触发星扩散反应后的8秒内，薇斯纳将会进入<color=#FFD780FF>辉映·星扩散</color>状态。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vesna_08",
+        "path": "icons/talents/UI_Talent_S_Vesna_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vesna_08.png"
+      }
+    },
+    {
+      "slot": 10,
+      "skillId": 14325,
+      "name": "宝魄巡行",
+      "description": "不处于战斗状态下时，薇斯纳可以通过长按冲刺或跳跃进入「巡游」状态。\n\n巡游\n持续消耗体力，维持悬浮状态；进行冲刺或点按跳跃抬升高度时，将额外消耗体力。包括长按跳跃进入巡游状态在内，每次巡游至多抬升三次高度。\n\n此外，在至冬地区（挪德卡莱除外），不处于战斗状态下时，队伍中的当前场上角色位于空中时，切换薇斯纳登场时，薇斯纳将直接进入巡游状态，并恢复50点体力；该效果每10秒至多触发一次，且该效果在秘境、征讨领域、深境螺旋中无效。",
+      "descriptionRaw": "不处于战斗状态下时，薇斯纳可以通过长按冲刺或跳跃进入<color=#FFD780FF>「巡游」</color>状态。\\n\\n<color=#FFD780FF>巡游</color>\\n持续消耗体力，维持悬浮状态；进行冲刺或点按跳跃抬升高度时，将额外消耗体力。包括长按跳跃进入<color=#FFD780FF>巡游</color>状态在内，每次<color=#FFD780FF>巡游</color>至多抬升三次高度。\\n\\n此外，在至冬地区（挪德卡莱除外），不处于战斗状态下时，队伍中的当前场上角色位于空中时，切换薇斯纳登场时，薇斯纳将直接进入<color=#FFD780FF>巡游</color>状态，并恢复50点体力；该效果每10秒至多触发一次，且该效果在秘境、征讨领域、深境螺旋中无效。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vesna_07",
+        "path": "icons/talents/UI_Talent_S_Vesna_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vesna_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1431,
+      "name": "送冬的华宴",
+      "description": "巡风列装模式下，薇斯纳至多可以施放四次最高境界的翔风剑，而非三次，且每次进入巡风列装模式后，首次施放最高境界的翔风剑不消耗「剑气」。\n此外，薇斯纳在巡风列装模式下造成的星扩散反应伤害提升20%。",
+      "descriptionRaw": "<color=#FFD780FF>{LINK#N11430001}巡风列装{/LINK}</color>模式下，薇斯纳至多可以施放四次最高境界的<color=#FFD780FF>{LINK#N11430003}翔风剑{/LINK}</color>，而非三次，且每次进入<color=#FFD780FF>巡风列装</color>模式后，首次施放最高境界的<color=#FFD780FF>翔风剑</color>不消耗<color=#FFD780FF>{LINK#N11430002}「剑气」{/LINK}</color>。\\n此外，薇斯纳在<color=#FFD780FF>巡风列装</color>模式下造成的星扩散反应伤害提升20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vesna_01",
+        "path": "icons/constellations/UI_Talent_S_Vesna_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vesna_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1432,
+      "name": "迎春的轮舞",
+      "description": "突破天赋「仪典·春之行列」获得强化：薇斯纳进入巡风列装模式时，会获得最大层数的整肃；拥有最大层数的整肃时，薇斯纳的攻击力提升40%。\n上述效果需要解锁突破天赋「仪典·春之行列」。",
+      "descriptionRaw": "突破天赋<color=#FFD780FF>{LINK#P1432101}「仪典·春之行列」{/LINK}</color>获得强化：薇斯纳进入<color=#FFD780FF>{LINK#N11430001}巡风列装{/LINK}</color>模式时，会获得最大层数的<color=#FFD780FF>整肃</color>；拥有最大层数的<color=#FFD780FF>整肃</color>时，薇斯纳的攻击力提升40%。\\n上述效果需要解锁突破天赋「仪典·春之行列」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vesna_02",
+        "path": "icons/constellations/UI_Talent_S_Vesna_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vesna_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1433,
+      "name": "燔燎的献礼",
+      "description": "元素战技操典·制胜有道的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11432}操典·制胜有道{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Vesna_01",
+        "path": "icons/constellations/UI_Talent_U_Vesna_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Vesna_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1434,
+      "name": "先代的荣膺",
+      "description": "突破天赋「理典·冬之凯风」获得强化：攻击力提升与元素精通提升的效果改为原本的三倍。",
+      "descriptionRaw": "突破天赋<color=#FFD780FF>{LINK#P1432201}「理典·冬之凯风」{/LINK}</color>获得强化：攻击力提升与元素精通提升的效果改为原本的三倍。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vesna_03",
+        "path": "icons/constellations/UI_Talent_S_Vesna_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vesna_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1435,
+      "name": "贵种的职守",
+      "description": "元素爆发致礼·献予女皇陛下的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11435}致礼·献予女皇陛下{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Vesna_02",
+        "path": "icons/constellations/UI_Talent_U_Vesna_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Vesna_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1436,
+      "name": "不移的赤忱",
+      "description": "施放最高境界翔风剑后的5秒内，薇斯纳可以点按普通攻击或元素战技，施放风仙一族秘传的翔风剑·变移：造成薇斯纳150%攻击力的风元素伤害，并召唤出灵剑，额外造成薇斯纳200%攻击力的风元素伤害。若薇斯纳处于巡风列装模式，还会额外唤出风翎协同攻击敌人。\n此外，薇斯纳造成的星扩散反应伤害擢升20%。",
+      "descriptionRaw": "施放最高境界<color=#FFD780FF>{LINK#N11430003}翔风剑{/LINK}</color>后的5秒内，薇斯纳可以点按普通攻击或元素战技，施放风仙一族秘传的<color=#FFD780FF>翔风剑·变移</color>：造成薇斯纳150%攻击力的<color=#80FFD7FF>风元素伤害</color>，并召唤出<color=#FFD780FF>{LINK#N11430004}灵剑{/LINK}</color>，额外造成薇斯纳200%攻击力的<color=#80FFD7FF>风元素伤害</color>。若薇斯纳处于<color=#FFD780FF>{LINK#N11430001}巡风列装{/LINK}</color>模式，还会额外唤出风翎协同攻击敌人。\\n此外，薇斯纳造成的星扩散反应伤害{LINK#N11190007}<color=#FFD780FF>擢升</color>{/LINK}20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Vesna_04",
+        "path": "icons/constellations/UI_Talent_S_Vesna_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Vesna_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11430001": {
+      "id": 11430001,
+      "name": "巡风列装",
+      "description": "施放元素战技操典·制胜有道后，薇斯纳将切换至该模式。该模式至多持续15秒，并具有如下特性：\n·提升薇斯纳的抗打断能力。\n·薇斯纳进行普通攻击、重击与下落攻击时，将转为造成无法被附魔覆盖的风元素伤害，并唤出风翎协同攻击敌人，造成额外的风元素伤害；每次唤出风翎时，都会为薇斯纳恢复一定的剑气。\n·薇斯纳可以消耗剑气，施放特殊的元素战技翔风剑，对敌人造成风元素伤害。\n·持续时间结束时，或施放三次最高境界的翔风剑后，薇斯纳将退出该模式，并清除所有剑气。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>操典·制胜有道</color>后，薇斯纳将切换至该模式。该模式至多持续15秒，并具有如下特性：\\n·提升薇斯纳的抗打断能力。\\n·薇斯纳进行普通攻击、重击与下落攻击时，将转为造成无法被附魔覆盖的<color=#80FFD7FF>风元素伤害</color>，并唤出风翎协同攻击敌人，造成额外的<color=#80FFD7FF>风元素伤害</color>；每次唤出风翎时，都会为薇斯纳恢复一定的<color=#FFD780FF>剑气</color>。\\n·薇斯纳可以消耗<color=#FFD780FF>剑气</color>，施放特殊的元素战技<color=#FFD780FF>翔风剑</color>，对敌人造成<color=#80FFD7FF>风元素伤害</color>。\\n·持续时间结束时，或施放三次最高境界的<color=#FFD780FF>翔风剑</color>后，薇斯纳将退出该模式，并清除所有<color=#FFD780FF>剑气</color>。"
+    },
+    "N11430002": {
+      "id": 11430002,
+      "name": "剑气",
+      "description": "用于在巡风列装模式下施放特殊元素战技翔风剑的能量。\n薇斯纳可以通过以下方式积攒剑气：\n·在巡风列装模式下，进行普通攻击、重击、下落攻击，或施放命之座「不移的赤忱」中的翔风剑·变移；\n·施放元素战技操典·制胜有道；\n·施放元素爆发致礼·献予女皇陛下。",
+      "descriptionRaw": "用于在<color=#FFD780FF>巡风列装</color>模式下施放特殊元素战技<color=#FFD780FF>翔风剑</color>的能量。\\n薇斯纳可以通过以下方式积攒剑气：\\n·在<color=#FFD780FF>巡风列装</color>模式下，进行普通攻击、重击、下落攻击，或施放命之座<color=#FFD780FF>「不移的赤忱」</color>中的<color=#FFD780FF>翔风剑·变移</color>；\\n·施放元素战技<color=#FFD780FF>操典·制胜有道</color>；\\n·施放元素爆发<color=#FFD780FF>致礼·献予女皇陛下</color>。"
+    },
+    "N11430003": {
+      "id": 11430003,
+      "name": "翔风剑",
+      "description": "在巡风列装模式下，薇斯纳可以消耗剑气，施放该特殊元素战技，造成风元素伤害。\n每次施放特殊元素战技翔风剑后，本次巡风列装模式持续期间，其境界都会提升；翔风剑的初始境界为一阶，至多提升至三阶。\n施放境界提升后的翔风剑时，还会唤出灵剑，对敌人造成风元素伤害。",
+      "descriptionRaw": "在<color=#FFD780FF>巡风列装</color>模式下，薇斯纳可以消耗<color=#FFD780FF>剑气</color>，施放该特殊元素战技，造成<color=#80FFD7FF>风元素伤害</color>。\\n每次施放特殊元素战技<color=#FFD780FF>翔风剑</color>后，本次<color=#FFD780FF>巡风列装</color>模式持续期间，其境界都会提升；<color=#FFD780FF>翔风剑</color>的初始境界为一阶，至多提升至三阶。\\n施放境界提升后的<color=#FFD780FF>翔风剑</color>时，还会唤出<color=#FFD780FF>灵剑</color>，对敌人造成<color=#80FFD7FF>风元素伤害</color>。"
+    },
+    "N11430004": {
+      "id": 11430004,
+      "name": "灵剑",
+      "description": "薇斯纳召唤出的灵体武器，会协同薇斯纳对敌人进行攻击，造成风元素伤害。\n薇斯纳可以通过以下方式召唤出灵剑：\n·施放境界提升的特殊元素战技翔风剑；\n·施放元素爆发致礼·献予女皇陛下；\n·施放命之座「不移的赤忱」中的翔风剑·变移。\n\n辉映·星扩散：灵剑转为造成视为星扩散反应伤害的风元素伤害。",
+      "descriptionRaw": "薇斯纳召唤出的灵体武器，会协同薇斯纳对敌人进行攻击，造成<color=#80FFD7FF>风元素伤害</color>。\\n薇斯纳可以通过以下方式召唤出灵剑：\\n·施放境界提升的特殊元素战技<color=#FFD780FF>翔风剑</color>；\\n·施放元素爆发<color=#FFD780FF>致礼·献予女皇陛下</color>；\\n·施放命之座<color=#FFD780FF>「不移的赤忱」</color>中的<color=#FFD780FF>翔风剑·变移</color>。\\n\\n<color=#FFD780FF>辉映·星扩散</color>：<color=#FFD780FF>灵剑</color>转为造成视为星扩散反应伤害的<color=#80FFD7FF>风元素伤害</color>。"
+    },
+    "N11190007": {
+      "id": 11190007,
+      "name": "擢升",
+      "description": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。",
+      "descriptionRaw": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。"
+    }
+  }
+}

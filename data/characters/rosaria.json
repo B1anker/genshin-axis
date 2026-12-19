@@ -1,0 +1,4293 @@
+{
+  "id": "rosaria",
+  "yattaId": "10000045",
+  "catalogId": "rosaria",
+  "inCatalog": true,
+  "name": "罗莎莉亚",
+  "originalName": "罗莎莉亚",
+  "route": "Rosaria",
+  "title": "棘冠恩典",
+  "detail": "除了打扮哪里都不像神职人员的修女。冷淡的言行中透着锐利。总是单独行动。",
+  "rarity": 4,
+  "element": "cryo",
+  "elementName": "冰",
+  "weaponType": "polearm",
+  "weaponTypeName": "长柄武器",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "西风教会",
+  "constellationName": "荆冠座",
+  "bodyType": "LADY",
+  "birthday": [
+    1,
+    24
+  ],
+  "release": 1617721200,
+  "cv": {
+    "EN": "伊丽莎白·麦克斯韦",
+    "CHS": "张安琪",
+    "JP": "加隈亚衣",
+    "KR": "金洑娜"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Rosaria",
+    "path": "icons/characters/UI_AvatarIcon_Rosaria.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Rosaria.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ATTACK_PERCENT",
+    "name": "攻击力"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1030.3239,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 20.12304,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 59.514,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 769.70465,
+            "displayValue": 769.7,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 44.46,
+            "displayValue": 44.46,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 15.033294,
+            "displayValue": 15.03,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100022,
+            "name": "落落莓",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100022"
+          },
+          {
+            "id": 104161,
+            "name": "哀叙冰玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104161"
+          },
+          {
+            "id": 112032,
+            "name": "新兵的徽记",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112032"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1316.6001,
+            "displayValue": 1316.6,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 76.05,
+            "displayValue": 76.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 25.714846,
+            "displayValue": 25.71,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100022,
+            "name": "落落莓",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100022"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112032,
+            "name": "新兵的徽记",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112032"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2045.794,
+            "displayValue": 2045.79,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 118.17,
+            "displayValue": 118.17,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 39.956913,
+            "displayValue": 39.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100022,
+            "name": "落落莓",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100022"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112033,
+            "name": "士官的徽记",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112033"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2592.6895,
+            "displayValue": 2592.69,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 149.76,
+            "displayValue": 149.76,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 50.638466,
+            "displayValue": 50.64,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100022,
+            "name": "落落莓",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100022"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112033,
+            "name": "士官的徽记",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112033"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3139.5847,
+            "displayValue": 3139.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 181.35,
+            "displayValue": 181.35,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 61.320015,
+            "displayValue": 61.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100022,
+            "name": "落落莓",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100022"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112034,
+            "name": "尉官的徽记",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112034"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3686.4802,
+            "displayValue": 3686.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 212.94,
+            "displayValue": 212.94,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 72.001564,
+            "displayValue": 72.0,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100022,
+            "name": "落落莓",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100022"
+          },
+          {
+            "id": 104164,
+            "name": "哀叙冰玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104164"
+          },
+          {
+            "id": 112034,
+            "name": "尉官的徽记",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112034"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1030.32,
+      "atk": 20.12,
+      "def": 59.51
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2646.9,
+      "atk": 51.7,
+      "def": 152.89
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3416.61,
+      "atk": 66.73,
+      "def": 197.35
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5117.67,
+      "atk": 99.95,
+      "def": 295.61
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5664.57,
+      "atk": 110.63,
+      "def": 327.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6515.61,
+      "atk": 127.26,
+      "def": 376.36,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7244.81,
+      "atk": 141.5,
+      "def": 418.48,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8095.86,
+      "atk": 158.12,
+      "def": 467.64,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8642.75,
+      "atk": 168.8,
+      "def": 499.23,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9492.77,
+      "atk": 185.4,
+      "def": 548.33,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10039.66,
+      "atk": 196.08,
+      "def": 579.92,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 10890.71,
+      "atk": 212.71,
+      "def": 629.07,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11437.61,
+      "atk": 223.39,
+      "def": 660.66,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12288.65,
+      "atk": 240.01,
+      "def": 709.82,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 12713.15,
+      "atk": 270.62,
+      "def": 734.34,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13138.67,
+      "atk": 301.24,
+      "def": 758.92,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10451,
+      "kind": "normal",
+      "name": "教会枪术",
+      "description": "普通攻击\n进行至多五段的连续枪击。\n\n重击\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续枪击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方突进，对路径上的敌人造成伤害。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_03",
+        "path": "icons/skills/Skill_A_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_03.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "31.8%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "69.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "41.6%+43.0%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "137%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.5246,
+            0.516,
+            0.3182,
+            0.6966,
+            0.41624,
+            0.43,
+            1.3674,
+            25,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "34.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "75.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "45.0%+46.5%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "148%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.5673,
+            0.558,
+            0.3441,
+            0.7533,
+            0.45012,
+            0.465,
+            1.4787,
+            25,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "61.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "37.0%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "81.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "48.4%+50.0%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "159%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.61,
+            0.6,
+            0.37,
+            0.81,
+            0.484,
+            0.5,
+            1.59,
+            25,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "40.7%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "89.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "53.2%+55.0%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "175%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.671,
+            0.66,
+            0.407,
+            0.891,
+            0.5324,
+            0.55,
+            1.749,
+            25,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "71.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "43.3%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "94.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "56.6%+58.5%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "186%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.7137,
+            0.702,
+            0.4329,
+            0.9477,
+            0.56628,
+            0.585,
+            1.8603,
+            25,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "46.2%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "101.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "60.5%+62.5%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "199%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.7625,
+            0.75,
+            0.4625,
+            1.0125,
+            0.605,
+            0.625,
+            1.9875,
+            25,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "83.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "81.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "50.3%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "110.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "65.8%+68.0%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "216%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.8296,
+            0.816,
+            0.5032,
+            1.1016,
+            0.65824,
+            0.68,
+            2.1624,
+            25,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "89.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "54.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "119.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "71.1%+73.5%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "234%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.8967,
+            0.882,
+            0.5439,
+            1.1907,
+            0.71148,
+            0.735,
+            2.3373,
+            25,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "96.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "58.5%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "128.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "76.5%+79.0%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "251%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.9638,
+            0.948,
+            0.5846,
+            1.2798,
+            0.76472,
+            0.79,
+            2.5122,
+            25,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "103.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "102.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "62.9%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "137.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "82.3%+85.0%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "270%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.037,
+            1.02,
+            0.629,
+            1.377,
+            0.8228,
+            0.85,
+            2.703,
+            25,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "111.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "109.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "67.3%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "147.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "88.1%+91.0%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "289%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.1102,
+            1.092,
+            0.6734,
+            1.4742,
+            0.88088,
+            0.91,
+            2.8938,
+            25,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "118.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "116.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "71.8%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "157.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "93.9%+97.0%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "308%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.1834,
+            1.164,
+            0.7178,
+            1.5714,
+            0.93896,
+            0.97,
+            3.0846,
+            25,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "125.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "123.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "76.2%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "166.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "99.7%+103.0%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "328%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.2566,
+            1.236,
+            0.7622,
+            1.6686,
+            0.99704,
+            1.03,
+            3.2754,
+            25,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "133.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "130.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "80.7%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "176.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "105.5%+109.0%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "347%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.3298,
+            1.308,
+            0.8066,
+            1.7658,
+            1.05512,
+            1.09,
+            3.4662,
+            25,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "140.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "138.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "85.1%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "186.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "111.3%+115.0%",
+              "template": "五段伤害|{param5:F1P}+{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "366%",
+              "template": "重击伤害|{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "25.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.403,
+            1.38,
+            0.851,
+            1.863,
+            1.1132,
+            1.15,
+            3.657,
+            25,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10452,
+      "kind": "skill",
+      "name": "噬罪的告解",
+      "description": "罗莎莉亚快速移动至目标敌人身后，进行长枪穿刺与挥砍，造成冰元素伤害。\n无法通过施放时的快速移动，转移至体型较大的敌人身后。\n\n对着修女罗莎莉亚的告解并不能获得赦罪。相反，罪孽越深，降罚的冰寒就越是刺骨。",
+      "descriptionRaw": "罗莎莉亚快速移动至目标敌人身后，进行长枪穿刺与挥砍，造成<color=#99FFFFFF>冰元素伤害</color>。\\n无法通过施放时的快速移动，转移至体型较大的敌人身后。\\n\\n<i>对着修女罗莎莉亚的告解并不能获得赦罪。相反，罪孽越深，降罚的冰寒就越是刺骨。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Rosaria_01",
+        "path": "icons/skills/Skill_S_Rosaria_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Rosaria_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "58%+136%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.584,
+            1.36,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "63%+146%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.6278,
+            1.462,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "67%+156%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.6716,
+            1.564,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "73%+170%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.73,
+            1.7,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "77%+180%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.7738,
+            1.802,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "82%+190%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.8176,
+            1.904,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "88%+204%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.876,
+            2.04,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "93%+218%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.9344,
+            2.176,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "99%+231%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.9928,
+            2.312,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "105%+245%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.0512,
+            2.448,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "111%+258%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.1096,
+            2.584,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "117%+272%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.168,
+            2.72,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "124%+289%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.241,
+            2.89,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "131%+306%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.314,
+            3.06,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "139%+323%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.387,
+            3.23,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10453,
+      "kind": "burst",
+      "name": "终命的圣礼",
+      "description": "这是罗莎莉亚专属的领祷仪式。挥舞武器扫击身边的敌人后，凝聚极寒的冰枪击向地面，分别造成冰元素伤害。\n冰枪在存在期间内，会间歇性释放寒气，对附近的敌人造成冰元素伤害。\n\n审判这件事很麻烦，所以越过审判直接执行临终祈礼吧。罗莎莉亚本就不信奉风神，这件事因此格外轻松。",
+      "descriptionRaw": "这是罗莎莉亚专属的领祷仪式。挥舞武器扫击身边的敌人后，凝聚极寒的冰枪击向地面，分别造成<color=#99FFFFFF>冰元素伤害</color>。\\n冰枪在存在期间内，会间歇性释放寒气，对附近的敌人造成<color=#99FFFFFF>冰元素伤害</color>。\\n\\n<i>审判这件事很麻烦，所以越过审判直接执行临终祈礼吧。罗莎莉亚本就不信奉风神，这件事因此格外轻松。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Rosaria_01",
+        "path": "icons/skills/Skill_E_Rosaria_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Rosaria_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "104%+152%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "132%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.04,
+            1.52,
+            1.32,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104307,
+              "name": "「诗文」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104307"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "112%+163%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "142%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.118,
+            1.634,
+            1.419,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "120%+175%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "152%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.196,
+            1.748,
+            1.518,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "130%+190%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "165%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.3,
+            1.9,
+            1.65,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "138%+201%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "175%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.378,
+            2.014,
+            1.749,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104308,
+              "name": "「诗文」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104308"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "146%+213%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "185%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.456,
+            2.128,
+            1.848,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "156%+228%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "198%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.56,
+            2.28,
+            1.98,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "166%+243%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "211%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.664,
+            2.432,
+            2.112,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "177%+258%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "224%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.768,
+            2.584,
+            2.244,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104309,
+              "name": "「诗文」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104309"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113015,
+              "name": "武炼之魂·孤影",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113015"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "187%+274%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "238%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.872,
+            2.736,
+            2.376,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "198%+289%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "251%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.976,
+            2.888,
+            2.508,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "208%+304%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "264%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.08,
+            3.04,
+            2.64,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "221%+323%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "280%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.21,
+            3.23,
+            2.805,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "234%+342%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "297%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.34,
+            3.42,
+            2.97,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "247%+361%",
+              "template": "技能伤害|{param1:P}+{param2:P}"
+            },
+            {
+              "label": "冰枪持续伤害",
+              "value": "314%",
+              "template": "冰枪持续伤害|{param3:P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "8.0秒",
+              "template": "持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            2.47,
+            3.61,
+            3.135,
+            8,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 4521,
+      "name": "聆听忏悔的幽影",
+      "description": "噬罪的告解从技能目标的背后攻击时，罗莎莉亚的暴击率提升12%，持续5秒。",
+      "descriptionRaw": "<color=#FFD780FF>噬罪的告解</color>从技能目标的背后攻击时，罗莎莉亚的暴击率提升12%，持续5秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Rosaria_05",
+        "path": "icons/talents/UI_Talent_S_Rosaria_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Rosaria_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 4522,
+      "name": "暗中支援的黯色",
+      "description": "施放终命的圣礼时，基于自身暴击率的15%，提高附近的队伍中所有角色（不包括罗莎莉亚自己）的暴击率，持续10秒。\n通过这种方式获得的暴击率提升，无法超过15%。",
+      "descriptionRaw": "施放<color=#FFD780FF>终命的圣礼</color>时，基于自身暴击率的15%，提高附近的队伍中所有角色（不包括罗莎莉亚自己）的暴击率，持续10秒。\\n通过这种方式获得的暴击率提升，无法超过15%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Rosaria_06",
+        "path": "icons/talents/UI_Talent_S_Rosaria_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Rosaria_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 4523,
+      "name": "夜行",
+      "description": "在夜间（18时至6时），队伍中自己的角色获得迅行效果：移动速度提高10%。\n该效果在秘境、征讨领域、深境螺旋中无效，迅行效果无法叠加。",
+      "descriptionRaw": "在夜间（18时至6时），队伍中自己的角色获得迅行效果：移动速度提高10%。\\n该效果在秘境、征讨领域、深境螺旋中无效，迅行效果无法叠加。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Rosaria_NightRunner",
+        "path": "icons/talents/UI_Talent_Rosaria_NightRunner.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Rosaria_NightRunner.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 451,
+      "name": "罪之导引",
+      "description": "罗莎莉亚的攻击造成暴击后，自身攻击速度提升10%，普通攻击造成的伤害提升10%，持续4秒。",
+      "descriptionRaw": "罗莎莉亚的攻击造成暴击后，自身攻击速度提升10%，普通攻击造成的伤害提升10%，持续4秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Rosaria_01",
+        "path": "icons/constellations/UI_Talent_S_Rosaria_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Rosaria_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 452,
+      "name": "无福之地",
+      "description": "终命的圣礼创造的冰枪持续时间延长4秒。",
+      "descriptionRaw": "<color=#FFD780FF>终命的圣礼</color>创造的冰枪持续时间延长4秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Rosaria_02",
+        "path": "icons/constellations/UI_Talent_S_Rosaria_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Rosaria_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 453,
+      "name": "告解之仪",
+      "description": "噬罪的告解的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>噬罪的告解</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Rosaria_01",
+        "path": "icons/constellations/UI_Talent_U_Rosaria_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Rosaria_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 454,
+      "name": "苦痛恩典",
+      "description": "噬罪的告解造成暴击时，为罗莎莉亚自己恢复5点元素能量。\n每次噬罪的告解至多触发1次该效果。",
+      "descriptionRaw": "<color=#FFD780FF>噬罪的告解</color>造成暴击时，为罗莎莉亚自己恢复5点元素能量。\\n每次噬罪的告解至多触发1次该效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Rosaria_03",
+        "path": "icons/constellations/UI_Talent_S_Rosaria_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Rosaria_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 455,
+      "name": "临终祈礼",
+      "description": "终命的圣礼的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>终命的圣礼</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Rosaria_02",
+        "path": "icons/constellations/UI_Talent_U_Rosaria_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Rosaria_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 456,
+      "name": "代行裁判",
+      "description": "终命的圣礼的攻击会使敌人的物理抗性降低20%，持续10秒。",
+      "descriptionRaw": "<color=#FFD780FF>终命的圣礼</color>的攻击会使敌人的物理抗性降低20%，持续10秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Rosaria_04",
+        "path": "icons/constellations/UI_Talent_S_Rosaria_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Rosaria_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

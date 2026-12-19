@@ -1,0 +1,4619 @@
+{
+  "id": "jahoda",
+  "yattaId": "10000124",
+  "catalogId": "jahoda",
+  "inCatalog": true,
+  "name": "雅珂达",
+  "originalName": "雅珂达",
+  "route": "Jahoda",
+  "title": "系风攘影",
+  "detail": "十分可靠，无所不能（自称）的「秘闻馆」员工。",
+  "rarity": 4,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "NODKRAI",
+  "regionName": "挪德卡莱",
+  "native": "秘闻馆",
+  "constellationName": "莓果座",
+  "bodyType": "GIRL",
+  "birthday": [
+    1,
+    5
+  ],
+  "release": 1764626400,
+  "cv": {
+    "EN": "桑妮雅·克鲁格",
+    "CHS": "韩娇娇",
+    "JP": "稻垣好",
+    "KR": "吴捞妸"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Jahoda",
+    "path": "icons/characters/UI_AvatarIcon_Jahoda.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Jahoda.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_HEAL_ADD",
+    "name": "治疗加成"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 808.7586,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 18.6984,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 48.64125,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 604.1841,
+            "displayValue": 604.18,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 36.3375,
+            "displayValue": 36.34,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 13.96899,
+            "displayValue": 13.97,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112122,
+            "name": "毁损机轴",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112122"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1033.4728,
+            "displayValue": 1033.47,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 62.15625,
+            "displayValue": 62.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.894325,
+            "displayValue": 23.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HEAL_ADD",
+            "name": "治疗加成",
+            "value": 0.0462,
+            "displayValue": 4.62,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112122,
+            "name": "毁损机轴",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112122"
+          },
+          {
+            "id": 113078,
+            "name": "承光的鳞羽",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113078"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1605.8577,
+            "displayValue": 1605.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 96.58125,
+            "displayValue": 96.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 37.128105,
+            "displayValue": 37.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HEAL_ADD",
+            "name": "治疗加成",
+            "value": 0.0923,
+            "displayValue": 9.23,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112123,
+            "name": "加固机轴",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112123"
+          },
+          {
+            "id": 113078,
+            "name": "承光的鳞羽",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113078"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2035.1465,
+            "displayValue": 2035.15,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 122.4,
+            "displayValue": 122.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 47.05344,
+            "displayValue": 47.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HEAL_ADD",
+            "name": "治疗加成",
+            "value": 0.0923,
+            "displayValue": 9.23,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112123,
+            "name": "加固机轴",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112123"
+          },
+          {
+            "id": 113078,
+            "name": "承光的鳞羽",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113078"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2464.435,
+            "displayValue": 2464.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 148.21875,
+            "displayValue": 148.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 56.978775,
+            "displayValue": 56.98,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HEAL_ADD",
+            "name": "治疗加成",
+            "value": 0.1385,
+            "displayValue": 13.85,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112124,
+            "name": "精制机轴",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112124"
+          },
+          {
+            "id": 113078,
+            "name": "承光的鳞羽",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113078"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2893.7239,
+            "displayValue": 2893.72,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 174.0375,
+            "displayValue": 174.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 66.90411,
+            "displayValue": 66.9,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HEAL_ADD",
+            "name": "治疗加成",
+            "value": 0.1846,
+            "displayValue": 18.46,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101257,
+            "name": "便携轴承",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101257"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112124,
+            "name": "精制机轴",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112124"
+          },
+          {
+            "id": 113078,
+            "name": "承光的鳞羽",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113078"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 808.76,
+      "atk": 18.7,
+      "def": 48.64
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2077.7,
+      "atk": 48.04,
+      "def": 124.96
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2681.88,
+      "atk": 62.01,
+      "def": 161.3
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4017.15,
+      "atk": 92.88,
+      "def": 241.6
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4446.43,
+      "atk": 102.8,
+      "def": 267.42,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.0462,
+        "displayValue": 4.62,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5114.47,
+      "atk": 118.25,
+      "def": 307.6,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.0462,
+        "displayValue": 4.62,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5686.85,
+      "atk": 131.48,
+      "def": 342.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.0923,
+        "displayValue": 9.23,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6354.89,
+      "atk": 146.93,
+      "def": 382.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.0923,
+        "displayValue": 9.23,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 6784.18,
+      "atk": 156.85,
+      "def": 408.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.0923,
+        "displayValue": 9.23,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7451.4,
+      "atk": 172.28,
+      "def": 448.15,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.0923,
+        "displayValue": 9.23,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 7880.69,
+      "atk": 182.2,
+      "def": 473.97,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1385,
+        "displayValue": 13.85,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8548.73,
+      "atk": 197.65,
+      "def": 514.15,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1385,
+        "displayValue": 13.85,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 8978.01,
+      "atk": 207.57,
+      "def": 539.97,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1846,
+        "displayValue": 18.46,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 9646.05,
+      "atk": 223.02,
+      "def": 580.14,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1846,
+        "displayValue": 18.46,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 9979.26,
+      "atk": 251.46,
+      "def": 600.18,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1846,
+        "displayValue": 18.46,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 10313.28,
+      "atk": 279.92,
+      "def": 620.27,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HEAL_ADD",
+        "name": "治疗加成",
+        "value": 0.1846,
+        "displayValue": 18.46,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11241,
+      "kind": "normal",
+      "name": "见机行矢",
+      "description": "普通攻击\n进行至多三段的连续弓箭射击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，强风会在箭矢上持续积聚。聚满了强风之力的箭矢会造成风元素伤害。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，攻击下落路径上的敌人，在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的连续弓箭射击。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，强风会在箭矢上持续积聚。聚满了强风之力的箭矢会造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，攻击下落路径上的敌人，在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "41.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "19.2%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "51.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "124%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.416739,
+            0.192313,
+            0.511975,
+            0.4386,
+            1.24,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104362,
+              "name": "「浪迹」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104362"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "45.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "20.8%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "133%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.450659,
+            0.207967,
+            0.553648,
+            0.4743,
+            1.333,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "48.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "22.4%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "59.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "143%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.48458,
+            0.22362,
+            0.59532,
+            0.51,
+            1.426,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "24.6%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "65.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "155%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.533038,
+            0.245982,
+            0.654852,
+            0.561,
+            1.55,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "26.2%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "164%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.566959,
+            0.261635,
+            0.696524,
+            0.5967,
+            1.643,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "28.0%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "174%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.605725,
+            0.279525,
+            0.74415,
+            0.6375,
+            1.736,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "30.4%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "81.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "186%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.659029,
+            0.304123,
+            0.809635,
+            0.6936,
+            1.86,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "71.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "32.9%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "87.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "198%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.712333,
+            0.328721,
+            0.87512,
+            0.7497,
+            1.984,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "35.3%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "94.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "211%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.765636,
+            0.35332,
+            0.940606,
+            0.8058,
+            2.108,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "38.0%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "101.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "223%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.823786,
+            0.380154,
+            1.012044,
+            0.867,
+            2.232,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "88.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "40.7%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "108.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "92.8%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "236%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.881936,
+            0.406988,
+            1.083482,
+            0.9282,
+            2.356,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "94.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "43.4%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "115.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "98.9%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "248%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.940085,
+            0.433823,
+            1.154921,
+            0.9894,
+            2.48,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "46.1%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "122.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "105.1%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "264%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            0.998235,
+            0.460657,
+            1.226359,
+            1.0506,
+            2.635,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "105.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.7%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "129.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "111.2%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "279%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.056384,
+            0.487492,
+            1.297798,
+            1.1118,
+            2.79,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "111.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.4%*2",
+              "template": "二段伤害|{param2:F1P}*2"
+            },
+            {
+              "label": "三段伤害",
+              "value": "136.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "117.3%",
+              "template": "瞄准射击|{param4:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "294%",
+              "template": "满蓄力瞄准射击|{param5:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            }
+          ],
+          "params": [
+            1.114534,
+            0.514326,
+            1.369236,
+            1.173,
+            2.945,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11242,
+      "kind": "skill",
+      "name": "奇策·财富分配方案",
+      "description": "雅珂达向敌人突进，并在触及敌人时进入「掠影追袭」状态。处于该状态下时，雅珂达将持续快速移动；若附近的敌人处于火元素、水元素、雷元素或冰元素附着下，雅珂达还会偷偷将随身携带的呼噜噜秘藏瓶转换成对应的元素属性，并持续进行装填。持续时间结束或再次施放时，雅珂达将会清空呼噜噜秘藏瓶，并对附近的敌人造成一次风元素伤害；呼噜噜秘藏瓶装满时，雅珂达也会清空呼噜噜秘藏瓶，退出掠影追袭状态，并对附近的敌人造成一次伤害更高的风元素伤害。\n如果雅珂达的突进没有触及敌人，雅珂达会在原地投掷下一枚烟雾弹，对身边的敌人造成一次风元素伤害。\n\n月兆·满辉：呼噜噜秘藏瓶装满时，雅珂达不会立刻清空呼噜噜秘藏瓶，而是会在接下来的一段时间内，持续消耗瓶中装填的元素，并间歇性向附近的敌人发射软绒绒猫猫球，造成呼噜噜秘藏瓶对应元素类型的伤害。软绒绒猫猫球命中敌人时，还会为雅珂达恢复2点元素能量，该效果每3.5秒至多触发一次。\n\n世上分配财富的方式很多，但对挪德卡莱的宝藏猎人与盗宝团而言，效率最高的分配方式从来都只有一种。",
+      "descriptionRaw": "雅珂达向敌人突进，并在触及敌人时进入「掠影追袭」状态。处于该状态下时，雅珂达将持续快速移动；若附近的敌人处于<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>附着下，雅珂达还会偷偷将随身携带的{LINK#N11240001}<color=#FFD780FF>呼噜噜秘藏瓶</color>{/LINK}转换成对应的元素属性，并持续进行装填。持续时间结束或再次施放时，雅珂达将会清空<color=#FFD780FF>呼噜噜秘藏瓶</color>，并对附近的敌人造成一次<color=#80FFD7FF>风元素伤害</color>；<color=#FFD780FF>呼噜噜秘藏瓶</color>装满时，雅珂达也会清空<color=#FFD780FF>呼噜噜秘藏瓶</color>，退出掠影追袭状态，并对附近的敌人造成一次伤害更高的<color=#80FFD7FF>风元素伤害</color>。\\n如果雅珂达的突进没有触及敌人，雅珂达会在原地投掷下一枚烟雾弹，对身边的敌人造成一次<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>月兆·满辉</color>：<color=#FFD780FF>呼噜噜秘藏瓶</color>装满时，雅珂达不会立刻清空<color=#FFD780FF>呼噜噜秘藏瓶</color>，而是会在接下来的一段时间内，持续消耗瓶中装填的元素，并间歇性向附近的敌人发射<color=#FFD780FF>软绒绒猫猫球</color>，造成<color=#FFD780FF>呼噜噜秘藏瓶</color>对应元素类型的伤害。<color=#FFD780FF>软绒绒猫猫球</color>命中敌人时，还会为雅珂达恢复2点元素能量，该效果每3.5秒至多触发一次。\\n\\n<i>世上分配财富的方式很多，但对挪德卡莱的宝藏猎人与盗宝团而言，效率最高的分配方式从来都只有一种。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Jahoda_01",
+        "path": "icons/skills/Skill_S_Jahoda_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Jahoda_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "159.0%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "190.8%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "212.0%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "128.0%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.59,
+            1.908,
+            2.12,
+            20,
+            1.28,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104362,
+              "name": "「浪迹」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104362"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "170.9%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "205.1%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "227.9%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "137.6%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.70925,
+            2.0511,
+            2.279,
+            20,
+            1.376,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "182.8%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "219.4%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "243.8%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "147.2%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.8285,
+            2.1942,
+            2.438,
+            20,
+            1.472,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "198.8%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "238.5%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "265.0%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "160.0%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            1.9875,
+            2.385,
+            2.65,
+            20,
+            1.6,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "210.7%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "252.8%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "280.9%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "169.6%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.10675,
+            2.5281,
+            2.809,
+            20,
+            1.696,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "222.6%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "267.1%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "296.8%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "179.2%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.226,
+            2.6712,
+            2.968,
+            20,
+            1.792,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "238.5%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "286.2%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "318.0%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "192.0%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.385,
+            2.862,
+            3.18,
+            20,
+            1.92,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "254.4%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "305.3%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "339.2%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "204.8%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.544,
+            3.0528,
+            3.392,
+            20,
+            2.048,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "270.3%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "324.4%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "360.4%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "217.6%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.703,
+            3.2436,
+            3.604,
+            20,
+            2.176,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "286.2%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "343.4%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "381.6%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "230.4%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            2.862,
+            3.4344,
+            3.816,
+            20,
+            2.304,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "302.1%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "362.5%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "402.8%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "243.2%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            3.021,
+            3.6252,
+            4.028,
+            20,
+            2.432,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "318.0%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "381.6%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "424.0%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "256.0%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            3.18,
+            3.816,
+            4.24,
+            20,
+            2.56,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "337.9%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "405.4%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "450.5%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "272.0%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            3.37875,
+            4.0545,
+            4.505,
+            20,
+            2.72,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "357.8%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "429.3%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "477.0%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "288.0%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            3.5775,
+            4.293,
+            4.77,
+            20,
+            2.88,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "烟雾弹伤害",
+              "value": "377.6%",
+              "template": "烟雾弹伤害|{param1:F1P}"
+            },
+            {
+              "label": "秘藏瓶未装满伤害",
+              "value": "453.2%",
+              "template": "秘藏瓶未装满伤害|{param2:F1P}"
+            },
+            {
+              "label": "秘藏瓶装满伤害",
+              "value": "503.5%",
+              "template": "秘藏瓶装满伤害|{param3:F1P}"
+            },
+            {
+              "label": "秘藏瓶持续时间",
+              "value": "20.0秒",
+              "template": "秘藏瓶持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "猫猫球伤害",
+              "value": "304.0%",
+              "template": "猫猫球伤害|{param5:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            }
+          ],
+          "params": [
+            3.77625,
+            4.5315,
+            5.035,
+            20,
+            3.04,
+            15,
+            2,
+            10.5,
+            2,
+            3.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11245,
+      "kind": "burst",
+      "name": "秘器·猎人的七道具",
+      "description": "压箱底的秘藏只能在这里用掉啦！雅珂达取出两枚猫型家用互助协调器，并对附近的敌人造成一次风元素伤害。\n\n「所谓互助协调嘛，就是你掏出摩拉互助，我们负责协调。怎么样，很合理吧？」",
+      "descriptionRaw": "压箱底的秘藏只能在这里用掉啦！雅珂达取出两枚{LINK#N11240002}<color=#FFD780FF>猫型家用互助协调器</color>{/LINK}，并对附近的敌人造成一次<color=#80FFD7FF>风元素伤害</color>。\\n\\n<i>「所谓互助协调嘛，就是你掏出摩拉互助，我们负责协调。怎么样，很合理吧？」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Jahoda_01",
+        "path": "icons/skills/Skill_E_Jahoda_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Jahoda_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "207.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "17.3%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "79.9%攻击力+501",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "30.7%攻击力+193",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.072,
+            0.172664,
+            12,
+            0.79872,
+            500.73764,
+            0.3072,
+            192.59721,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104362,
+              "name": "「浪迹」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104362"
+            },
+            {
+              "id": 112122,
+              "name": "毁损机轴",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112122"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "222.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "18.6%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "85.9%攻击力+551",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "33.0%攻击力+212",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.2274,
+            0.185614,
+            12,
+            0.858624,
+            550.81836,
+            0.33024,
+            211.8596,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "238.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "19.9%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "91.9%攻击力+605",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "35.3%攻击力+233",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.3828,
+            0.198564,
+            12,
+            0.918528,
+            605.0725,
+            0.35328,
+            232.7272,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "259.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "21.6%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "99.8%攻击力+664",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "38.4%攻击力+255",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.59,
+            0.21583,
+            12,
+            0.9984,
+            663.5,
+            0.384,
+            255.2,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "274.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "22.9%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "105.8%攻击力+726",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "40.7%攻击力+279",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.7454,
+            0.22878,
+            12,
+            1.058304,
+            726.1009,
+            0.40704,
+            279.27798,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104363,
+              "name": "「浪迹」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104363"
+            },
+            {
+              "id": 112123,
+              "name": "加固机轴",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112123"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "290.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "24.2%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "111.8%攻击力+793",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "43.0%攻击力+305",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            2.9008,
+            0.24173,
+            12,
+            1.118208,
+            792.8752,
+            0.43008,
+            304.96118,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "310.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "25.9%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "119.8%攻击力+864",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "46.1%攻击力+332",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            3.108,
+            0.258996,
+            12,
+            1.19808,
+            863.8229,
+            0.4608,
+            332.2496,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "331.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "27.6%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "127.8%攻击力+939",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "49.2%攻击力+361",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            3.3152,
+            0.276262,
+            12,
+            1.277952,
+            938.944,
+            0.49152,
+            361.1432,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "352.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "29.4%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "135.8%攻击力+1018",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "52.2%攻击力+392",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            3.5224,
+            0.293529,
+            12,
+            1.357824,
+            1018.23846,
+            0.52224,
+            391.642,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104364,
+              "name": "「浪迹」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104364"
+            },
+            {
+              "id": 112124,
+              "name": "精制机轴",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112124"
+            },
+            {
+              "id": 113073,
+              "name": "升扬样本·骑士",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113073"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "373.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "31.1%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "143.8%攻击力+1102",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "55.3%攻击力+424",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            3.7296,
+            0.310795,
+            12,
+            1.437696,
+            1101.7063,
+            0.55296,
+            423.74597,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "393.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "32.8%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "151.8%攻击力+1189",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "58.4%攻击力+457",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            3.9368,
+            0.328062,
+            12,
+            1.517568,
+            1189.3477,
+            0.58368,
+            457.45517,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "414.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "34.5%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "159.7%攻击力+1281",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "61.4%攻击力+493",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            4.144,
+            0.345328,
+            12,
+            1.59744,
+            1281.1622,
+            0.6144,
+            492.76956,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "440.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "36.7%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "169.7%攻击力+1377",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "65.3%攻击力+530",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            4.403,
+            0.366911,
+            12,
+            1.69728,
+            1377.1503,
+            0.6528,
+            529.68915,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "466.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "38.8%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "179.7%攻击力+1477",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "69.1%攻击力+568",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            4.662,
+            0.388494,
+            12,
+            1.79712,
+            1477.3118,
+            0.6912,
+            568.214,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "492.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器伤害",
+              "value": "41.0%",
+              "template": "猫型家用互助协调器伤害|{param2:F1P}"
+            },
+            {
+              "label": "猫型家用互助协调器持续时间",
+              "value": "12.0秒",
+              "template": "猫型家用互助协调器持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "猫型家用互助协调器治疗量",
+              "value": "189.7%攻击力+1582",
+              "template": "猫型家用互助协调器治疗量|{param4:F1P}攻击力+{param5:I}"
+            },
+            {
+              "label": "最低生命值角色额外治疗量",
+              "value": "73.0%攻击力+608",
+              "template": "最低生命值角色额外治疗量|{param6:F1P}攻击力+{param7:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param8:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param9:I}"
+            }
+          ],
+          "params": [
+            4.921,
+            0.410077,
+            12,
+            1.89696,
+            1581.6466,
+            0.7296,
+            608.34393,
+            18,
+            70,
+            2.4,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 12421,
+      "name": "索酬的巧计",
+      "description": "当队伍中存在至少1名元素类型为火元素、水元素、雷元素或冰元素的角色时，将依据对应元素类型的角色数量，使元素爆发秘器·猎人的七道具中的猫型家用互助协调器获得强化。\n雅珂达会偷偷记录队伍中上述元素类型的角色。在这些角色中，若角色数量最多的元素类型为：\n·火元素：猫型家用互助协调器造成原本130%的伤害；\n·水元素：猫型家用互助协调器造成原本120%的治疗量；\n·雷元素：猫型家用互助协调器的数量增加一个；\n·冰元素：猫型家用互助协调器的攻击间隔减少10%。\n\n若上述元素类型的角色数量相同，则按照火元素、水元素、雷元素、冰元素的顺序进行记录。初始至多只有一种元素类型对应的效果生效。",
+      "descriptionRaw": "当队伍中存在至少1名元素类型为<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>的角色时，将依据对应元素类型的角色数量，使元素爆发<color=#FFD780FF>秘器·猎人的七道具</color>中的{LINK#N11240002}<color=#FFD780FF>猫型家用互助协调器</color>{/LINK}获得强化。\\n雅珂达会偷偷记录队伍中上述元素类型的角色。在这些角色中，若角色数量最多的元素类型为：\\n·<color=#FF9999FF>火元素</color>：<color=#FFD780FF>猫型家用互助协调器</color>造成原本130%的伤害；\\n·<color=#80C0FFFF>水元素</color>：<color=#FFD780FF>猫型家用互助协调器</color>造成原本120%的治疗量；\\n·<color=#FFACFFFF>雷元素</color>：<color=#FFD780FF>猫型家用互助协调器</color>的数量增加一个；\\n·<color=#99FFFFFF>冰元素</color>：<color=#FFD780FF>猫型家用互助协调器</color>的攻击间隔减少10%。\\n\\n若上述元素类型的角色数量相同，则按照<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>、<color=#99FFFFFF>冰元素</color>的顺序进行记录。初始至多只有一种元素类型对应的效果生效。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Jahoda_05",
+        "path": "icons/talents/UI_Talent_S_Jahoda_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Jahoda_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 12422,
+      "name": "蜜莓的嘉赏",
+      "description": "元素爆发秘器·猎人的七道具中的猫型家用互助协调器对队伍中自己的当前场上角色触发治疗时，若受到治疗的角色生命值高于70%，则该角色的元素精通提升100点，持续6秒。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>秘器·猎人的七道具</color>中的{LINK#N11240002}<color=#FFD780FF>猫型家用互助协调器</color>{/LINK}对队伍中自己的当前场上角色触发治疗时，若受到治疗的角色生命值高于70%，则该角色的元素精通提升100点，持续6秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Jahoda_06",
+        "path": "icons/talents/UI_Talent_S_Jahoda_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Jahoda_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 12423,
+      "name": "月兆祝赐·檐上趱行",
+      "description": "雅珂达在队伍中时，队伍的月兆将会上升一级。",
+      "descriptionRaw": "雅珂达在队伍中时，队伍的<color=#FFD780FF>月兆</color>将会上升一级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Jahoda_07",
+        "path": "icons/talents/UI_Talent_S_Jahoda_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Jahoda_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 12425,
+      "name": "暗巷的黠慧",
+      "description": "在挪德卡莱执行探索派遣任务时，消耗的时间缩短25%。",
+      "descriptionRaw": "在挪德卡莱执行探索派遣任务时，消耗的时间缩短25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Jahoda_08",
+        "path": "icons/talents/UI_Talent_S_Jahoda_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Jahoda_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1241,
+      "name": "再来一瓶！",
+      "description": "元素战技奇策·财富分配方案中，呼噜噜秘藏瓶发射的软绒绒猫猫球命中敌人时，有50%的概率进行一次弹跳，对附近的敌人造成对应元素伤害。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>奇策·财富分配方案</color>中，{LINK#N11240001}<color=#FFD780FF>呼噜噜秘藏瓶</color>{/LINK}发射的<color=#FFD780FF>软绒绒猫猫球</color>命中敌人时，有50%的概率进行一次弹跳，对附近的敌人造成对应元素伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Jahoda_03",
+        "path": "icons/constellations/UI_Talent_S_Jahoda_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Jahoda_03.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1242,
+      "name": "律贼的临机应变",
+      "description": "月兆·满辉：突破天赋「索酬的巧计」中，除角色数量最多的元素类型外，雅珂达还可以偷偷记录剩余元素类型中角色数量最多的元素类型，并使至多两种元素类型对应的效果生效。该效果需要解锁突破天赋「索酬的巧计」。",
+      "descriptionRaw": "<color=#FFD780FF>月兆·满辉</color>：突破天赋{LINK#P1242101}<color=#FFD780FF>「索酬的巧计」</color>{/LINK}中，除角色数量最多的元素类型外，雅珂达还可以偷偷记录剩余元素类型中角色数量最多的元素类型，并使至多两种元素类型对应的效果生效。该效果需要解锁突破天赋「索酬的巧计」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Jahoda_02",
+        "path": "icons/constellations/UI_Talent_S_Jahoda_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Jahoda_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1243,
+      "name": "无所依归的豪赌",
+      "description": "元素爆发秘器·猎人的七道具的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11245}秘器·猎人的七道具{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Jahoda_01",
+        "path": "icons/constellations/UI_Talent_U_Jahoda_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Jahoda_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1244,
+      "name": "尘沙之上的野莓",
+      "description": "元素爆发秘器·猎人的七道具中的猫型家用互助协调器发生元素转化时，将会为雅珂达回复4点元素能量。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>秘器·猎人的七道具</color>中的{LINK#N11240002}<color=#FFD780FF>猫型家用互助协调器</color>{/LINK}发生元素转化时，将会为雅珂达回复4点元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Jahoda_01",
+        "path": "icons/constellations/UI_Talent_S_Jahoda_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Jahoda_01.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1245,
+      "name": "最伟大的财宝",
+      "description": "元素战技奇策·财富分配方案的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11242}奇策·财富分配方案{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Jahoda_02",
+        "path": "icons/constellations/UI_Talent_U_Jahoda_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Jahoda_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1246,
+      "name": "最渺小的幸运",
+      "description": "月兆·满辉：元素战技奇策·财富分配方案中的呼噜噜秘藏瓶装满后的20秒内，队伍中附近的月兆角色的暴击率提升5%，暴击伤害提升40%。",
+      "descriptionRaw": "<color=#FFD780FF>月兆·满辉</color>：元素战技<color=#FFD780FF>奇策·财富分配方案</color>中的{LINK#N11240001}<color=#FFD780FF>呼噜噜秘藏瓶</color>{/LINK}装满后的20秒内，队伍中附近的月兆角色的暴击率提升5%，暴击伤害提升40%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Jahoda_04",
+        "path": "icons/constellations/UI_Talent_S_Jahoda_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Jahoda_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11240001": {
+      "id": 11240001,
+      "name": "呼噜噜秘藏瓶",
+      "description": "雅珂达施放元素战技奇策·财富分配方案后取出的小型元素瓶。\n雅珂达处于「掠影追袭」状态下时，若附近的敌人处于火元素、水元素、雷元素或冰元素附着下，呼噜噜秘藏瓶会转化为对应的元素类型，并持续进行装填，且会按照火元素、水元素、雷元素、冰元素的优先级进行转化。每次施放元素战技后，呼噜噜秘藏瓶至多能进行一次转化。\n呼噜噜秘藏瓶装满时，雅珂达将会退出「掠影追袭」状态，对附近的敌人造成一次风元素伤害，并清空呼噜噜秘藏瓶。\n每次施放元素战技时，雅珂达都会重新取出一个新的呼噜噜秘藏瓶。\n\n月兆·满辉：呼噜噜秘藏瓶装满时，雅珂达不会立刻清空呼噜噜秘藏瓶，而是会在接下来的一段时间内，持续消耗瓶中装填的元素，并间歇性向附近的敌人发射软绒绒猫猫球，造成呼噜噜秘藏瓶对应元素类型的伤害。",
+      "descriptionRaw": "雅珂达施放元素战技<color=#FFD780FF>奇策·财富分配方案</color>后取出的小型元素瓶。\\n雅珂达处于「掠影追袭」状态下时，若附近的敌人处于<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>附着下，呼噜噜秘藏瓶会转化为对应的元素类型，并持续进行装填，且会按照<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>、<color=#99FFFFFF>冰元素</color>的优先级进行转化。每次施放元素战技后，呼噜噜秘藏瓶至多能进行一次转化。\\n呼噜噜秘藏瓶装满时，雅珂达将会退出「掠影追袭」状态，对附近的敌人造成一次<color=#80FFD7FF>风元素伤害</color>，并清空呼噜噜秘藏瓶。\\n每次施放元素战技时，雅珂达都会重新取出一个新的呼噜噜秘藏瓶。\\n\\n<color=#FFD780FF>月兆·满辉</color>：<color=#FFD780FF>呼噜噜秘藏瓶</color>装满时，雅珂达不会立刻清空<color=#FFD780FF>呼噜噜秘藏瓶</color>，而是会在接下来的一段时间内，持续消耗瓶中装填的元素，并间歇性向附近的敌人发射<color=#FFD780FF>软绒绒猫猫球</color>，造成<color=#FFD780FF>呼噜噜秘藏瓶</color>对应元素类型的伤害。"
+    },
+    "N11240002": {
+      "id": 11240002,
+      "name": "猫型家用互助协调器",
+      "description": "曾是宝藏猎人的雅珂达随身携带的小道具之一，施放元素爆发秘器·猎人的七道具后取出。\n猫型家用互助协调器将会持续为队伍中自己的当前场上角色恢复生命值；如果受到治疗的角色生命值高于70%，还会同时为队伍中附近生命值最低的角色恢复生命值。\n\n月兆·满辉：若附近的敌人处于火元素、水元素、雷元素或冰元素附着下，猫型家用互助协调器将会转化为对应的元素类型，并会按照火元素、水元素、雷元素、冰元素的优先级进行转化。每次取出猫型家用互助协调器后，至多通过这种方式进行一次元素转化。触发元素转化后，猫型家用互助协调器将会间歇性攻击附近至多3名敌人，造成对应元素伤害。",
+      "descriptionRaw": "曾是宝藏猎人的雅珂达随身携带的小道具之一，施放元素爆发<color=#FFD780FF>秘器·猎人的七道具</color>后取出。\\n猫型家用互助协调器将会持续为队伍中自己的当前场上角色恢复生命值；如果受到治疗的角色生命值高于70%，还会同时为队伍中附近生命值最低的角色恢复生命值。\\n\\n<color=#FFD780FF>月兆·满辉</color>：若附近的敌人处于<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>或<color=#99FFFFFF>冰元素</color>附着下，猫型家用互助协调器将会转化为对应的元素类型，并会按照<color=#FF9999FF>火元素</color>、<color=#80C0FFFF>水元素</color>、<color=#FFACFFFF>雷元素</color>、<color=#99FFFFFF>冰元素</color>的优先级进行转化。每次取出猫型家用互助协调器后，至多通过这种方式进行一次元素转化。触发元素转化后，猫型家用互助协调器将会间歇性攻击附近至多3名敌人，造成对应元素伤害。"
+    }
+  }
+}

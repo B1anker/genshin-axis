@@ -1,0 +1,4756 @@
+{
+  "id": "varesa",
+  "yattaId": "10000111",
+  "catalogId": "varesa",
+  "inCatalog": true,
+  "name": "瓦雷莎",
+  "originalName": "瓦雷莎",
+  "route": "Varesa",
+  "title": "悠暇豪劲",
+  "detail": "悠悠哉哉，无比松弛的「沃陆之邦」战士兼果园主，喜欢充满力量的英雄，还有巨量美食！",
+  "rarity": 5,
+  "element": "electro",
+  "elementName": "雷",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "NATLAN",
+  "regionName": "纳塔",
+  "native": "特特奥坎",
+  "constellationName": "斗士假面座",
+  "bodyType": "GIRL",
+  "birthday": [
+    11,
+    15
+  ],
+  "release": 1742853600,
+  "cv": {
+    "EN": "简·杰克逊",
+    "CHS": "乔苏",
+    "JP": "M・A・O",
+    "KR": "金叡临"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Varesa",
+    "path": "icons/characters/UI_AvatarIcon_Varesa.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Varesa.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 988.59283,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 27.7438,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 60.84711,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 847.62897,
+            "displayValue": 847.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 52.1721,
+            "displayValue": 52.17,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 23.786062,
+            "displayValue": 23.79,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104141,
+            "name": "最胜紫晶碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104141"
+          },
+          {
+            "id": 112101,
+            "name": "稚嫩的尖齿",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112101"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1449.8916,
+            "displayValue": 1449.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 89.24175,
+            "displayValue": 89.24,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.686684,
+            "displayValue": 40.69,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112101,
+            "name": "稚嫩的尖齿",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112101"
+          },
+          {
+            "id": 113072,
+            "name": "龙像的无智核",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113072"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2252.9087,
+            "displayValue": 2252.91,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 138.66795,
+            "displayValue": 138.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 63.220848,
+            "displayValue": 63.22,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104142,
+            "name": "最胜紫晶断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104142"
+          },
+          {
+            "id": 112102,
+            "name": "老练的坚齿",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112102"
+          },
+          {
+            "id": 113072,
+            "name": "龙像的无智核",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113072"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2855.1714,
+            "displayValue": 2855.17,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 175.7376,
+            "displayValue": 175.74,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 80.121475,
+            "displayValue": 80.12,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112102,
+            "name": "老练的坚齿",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112102"
+          },
+          {
+            "id": 113072,
+            "name": "龙像的无智核",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113072"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3457.434,
+            "displayValue": 3457.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 212.80725,
+            "displayValue": 212.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 97.022095,
+            "displayValue": 97.02,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104143,
+            "name": "最胜紫晶块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104143"
+          },
+          {
+            "id": 112103,
+            "name": "横行霸者的利齿",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112103"
+          },
+          {
+            "id": 113072,
+            "name": "龙像的无智核",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113072"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4059.6965,
+            "displayValue": 4059.7,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 249.8769,
+            "displayValue": 249.88,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 113.922714,
+            "displayValue": 113.92,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101254,
+            "name": "云岩裂叶",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101254"
+          },
+          {
+            "id": 104144,
+            "name": "最胜紫晶",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104144"
+          },
+          {
+            "id": 112103,
+            "name": "横行霸者的利齿",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112103"
+          },
+          {
+            "id": 113072,
+            "name": "龙像的无智核",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113072"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 988.59,
+      "atk": 27.74,
+      "def": 60.85
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2564.41,
+      "atk": 71.97,
+      "def": 157.84
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3412.04,
+      "atk": 95.75,
+      "def": 210.01
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5105.5,
+      "atk": 143.28,
+      "def": 314.24
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5707.76,
+      "atk": 160.18,
+      "def": 351.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6566.85,
+      "atk": 184.29,
+      "def": 404.19,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7369.87,
+      "atk": 206.82,
+      "def": 453.61,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8237.85,
+      "atk": 231.18,
+      "def": 507.04,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8840.11,
+      "atk": 248.08,
+      "def": 544.11,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9716.01,
+      "atk": 272.66,
+      "def": 598.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10318.27,
+      "atk": 289.56,
+      "def": 635.09,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11204.05,
+      "atk": 314.42,
+      "def": 689.61,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11806.31,
+      "atk": 331.32,
+      "def": 726.67,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12699.01,
+      "atk": 356.38,
+      "def": 781.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13149.81,
+      "atk": 396.47,
+      "def": 809.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13601.59,
+      "atk": 436.56,
+      "def": 837.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11111,
+      "kind": "normal",
+      "name": "角力搏摔",
+      "description": "普通攻击\n要…要努力像厉害的摔角冠军那样战斗！进行至多三段的搏击，造成雷元素伤害。\n\n重击\n消耗一定体力，以头槌向前撞击敌人，造成具有夜魂性质的雷元素伤害，并借势腾跃而起。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成具有夜魂性质的雷元素范围伤害；若此时瓦雷莎处于战斗状态，或本次坠地冲击命中了敌人，则瓦雷莎获得25点夜魂值；通过这种方式使夜魂值达到上限时，瓦雷莎将进入「炽热激情」状态。\n\n炽热激情\n在这种状态下，瓦雷莎的普通攻击、重击和下落攻击将得到对应的强化：\n\n普通攻击\n如同明星摔角冠军那样无畏战斗！进行至多三段的猛烈搏击，造成伤害更高的雷元素伤害。\n\n重击\n消耗一定体力，猛烈前冲撞击敌人，造成伤害更高的、具有夜魂性质的雷元素伤害，并借势腾跃而起。\n\n下落攻击\n消耗全部夜魂值，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成伤害更高的、具有夜魂性质的雷元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n要…要努力像厉害的摔角冠军那样战斗！进行至多三段的搏击，造成<color=#FFACFFFF>雷元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，以头槌向前撞击敌人，造成具有夜魂性质的<color=#FFACFFFF>雷元素伤害</color>，并借势腾跃而起。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成具有夜魂性质的<color=#FFACFFFF>雷元素范围伤害</color>；若此时瓦雷莎处于战斗状态，或本次坠地冲击命中了敌人，则瓦雷莎获得25点夜魂值；通过这种方式使夜魂值达到上限时，瓦雷莎将进入「炽热激情」状态。\\n\\n<color=#FFD780FF>炽热激情</color>\\n在这种状态下，瓦雷莎的普通攻击、重击和下落攻击将得到对应的强化：\\n\\n<color=#FFD780FF>普通攻击</color>\\n如同明星摔角冠军那样无畏战斗！进行至多三段的猛烈搏击，造成伤害更高的<color=#FFACFFFF>雷元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，猛烈前冲撞击敌人，造成伤害更高的、具有夜魂性质的<color=#FFACFFFF>雷元素伤害</color>，并借势腾跃而起。\\n\\n<color=#FFD780FF>下落攻击</color>\\n消耗全部夜魂值，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成伤害更高的、具有夜魂性质的<color=#FFACFFFF>雷元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "46.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "40.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "56.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "89.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "54.4%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "52.0%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "73.6%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "92.6%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "74.6%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "224%/279%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.467784,
+            0.40028,
+            0.563128,
+            0.8928,
+            50,
+            0.745878,
+            1.49144,
+            1.862889,
+            0.544072,
+            0.520288,
+            0.735864,
+            0.9264,
+            50,
+            0.745878,
+            2.23716,
+            2.794334,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104353,
+              "name": "「纷争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104353"
+            },
+            {
+              "id": 112101,
+              "name": "稚嫩的尖齿",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112101"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "50.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "43.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "60.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "96.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "80.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "161%/201%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "58.5%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "55.9%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "79.1%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "99.6%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "80.7%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "242%/302%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.502868,
+            0.430301,
+            0.605363,
+            0.95976,
+            50,
+            0.806589,
+            1.612836,
+            2.01452,
+            0.584877,
+            0.55931,
+            0.791054,
+            0.99588,
+            50,
+            0.806589,
+            2.419254,
+            3.021779,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "46.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "102.7%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "86.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "173%/217%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "62.6%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "59.8%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "84.6%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "106.5%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "86.7%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "260%/325%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.537952,
+            0.460322,
+            0.647597,
+            1.02672,
+            50,
+            0.8673,
+            1.734233,
+            2.16615,
+            0.625683,
+            0.598331,
+            0.846244,
+            1.06536,
+            50,
+            0.8673,
+            2.601349,
+            3.249225,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "70.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "111.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "95.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "191%/238%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "68.0%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "65.0%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "92.0%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "115.8%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "95.4%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "286%/357%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.58473,
+            0.50035,
+            0.70391,
+            1.116,
+            50,
+            0.95403,
+            1.907656,
+            2.382765,
+            0.68009,
+            0.65036,
+            0.91983,
+            1.158,
+            50,
+            0.95403,
+            2.861484,
+            3.574148,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "62.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "53.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "74.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "118.3%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "203%/253%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "72.1%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "68.9%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "97.5%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "122.7%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "101.5%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.619814,
+            0.530371,
+            0.746145,
+            1.18296,
+            50,
+            1.014741,
+            2.029052,
+            2.534396,
+            0.720895,
+            0.689382,
+            0.97502,
+            1.22748,
+            50,
+            1.014741,
+            3.043578,
+            3.801593,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "78.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "125.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "108.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "217%/271%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "76.2%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "72.8%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "103.0%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "129.7%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "108.4%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "325%/406%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.654898,
+            0.560392,
+            0.788379,
+            1.24992,
+            50,
+            1.084125,
+            2.167791,
+            2.707688,
+            0.761701,
+            0.728403,
+            1.03021,
+            1.29696,
+            50,
+            1.084125,
+            3.251686,
+            4.061531,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "84.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "133.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "118.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "236%/295%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "81.6%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "78.0%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "110.4%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "139.0%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "118.0%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "354%/442%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.701676,
+            0.60042,
+            0.844692,
+            1.3392,
+            50,
+            1.179528,
+            2.358556,
+            2.945964,
+            0.816108,
+            0.780432,
+            1.103796,
+            1.3896,
+            50,
+            1.179528,
+            3.537834,
+            4.418946,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "74.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "64.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "90.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "142.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "127.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "255%/318%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "87.1%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "83.2%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "117.7%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "148.2%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "127.5%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "382%/478%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.748454,
+            0.640448,
+            0.901005,
+            1.42848,
+            50,
+            1.274931,
+            2.549322,
+            3.184241,
+            0.870515,
+            0.832461,
+            1.177382,
+            1.48224,
+            50,
+            1.274931,
+            3.823983,
+            4.776361,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "68.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "95.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "151.8%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "137.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "274%/342%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "92.5%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "88.4%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "125.1%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "157.5%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "137.0%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "411%/513%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.795233,
+            0.680476,
+            0.957318,
+            1.51776,
+            50,
+            1.370334,
+            2.740087,
+            3.422517,
+            0.924922,
+            0.88449,
+            1.250969,
+            1.57488,
+            50,
+            1.370334,
+            4.110131,
+            5.133776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "84.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "72.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "101.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "160.7%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "147.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "295%/368%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "97.9%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "93.7%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "132.5%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "166.8%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "147.4%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "442%/552%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.842011,
+            0.720504,
+            1.01363,
+            1.60704,
+            50,
+            1.47441,
+            2.948195,
+            3.682455,
+            0.97933,
+            0.936518,
+            1.324555,
+            1.66752,
+            50,
+            1.47441,
+            4.422293,
+            5.523683,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "88.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "76.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "107.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "169.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "157.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "316%/394%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "103.4%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "98.9%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "139.8%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "176.0%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "157.8%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "473%/591%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.88879,
+            0.760532,
+            1.069943,
+            1.69632,
+            50,
+            1.578486,
+            3.156303,
+            3.942393,
+            1.033737,
+            0.988547,
+            1.398142,
+            1.76016,
+            50,
+            1.578486,
+            4.734455,
+            5.91359,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "93.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "80.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "112.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "178.6%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "168.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "336%/420%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "108.8%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "104.1%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "147.2%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "185.3%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "168.3%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "505%/630%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.935568,
+            0.80056,
+            1.126256,
+            1.7856,
+            50,
+            1.682562,
+            3.364411,
+            4.202331,
+            1.088144,
+            1.040576,
+            1.471728,
+            1.8528,
+            50,
+            1.682562,
+            5.046617,
+            6.303497,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "85.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "119.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "189.7%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "178.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "357%/446%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "115.6%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "110.6%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "156.4%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "196.9%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "178.7%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "536%/669%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            0.994041,
+            0.850595,
+            1.196647,
+            1.8972,
+            50,
+            1.786638,
+            3.572519,
+            4.462269,
+            1.156153,
+            1.105612,
+            1.563711,
+            1.9686,
+            50,
+            1.786638,
+            5.358778,
+            6.693404,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "105.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "90.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "126.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "200.9%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "189.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "378%/472%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "122.4%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "117.1%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "165.6%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "208.4%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "189.1%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "567%/708%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            1.052514,
+            0.90063,
+            1.267038,
+            2.0088,
+            50,
+            1.890714,
+            3.780627,
+            4.722207,
+            1.224162,
+            1.170648,
+            1.655694,
+            2.0844,
+            50,
+            1.890714,
+            5.67094,
+            7.083311,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "111.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "95.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "133.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "212.0%",
+              "template": "重击伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param5:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "199.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "399%/498%",
+              "template": "低空/高空坠地冲击伤害|{param7:P}/{param8:P}"
+            },
+            {
+              "label": "炽热激情状态一段伤害",
+              "value": "129.2%",
+              "template": "炽热激情状态一段伤害|{param9:F1P}"
+            },
+            {
+              "label": "炽热激情状态二段伤害",
+              "value": "123.6%",
+              "template": "炽热激情状态二段伤害|{param10:F1P}"
+            },
+            {
+              "label": "炽热激情状态三段伤害",
+              "value": "174.8%",
+              "template": "炽热激情状态三段伤害|{param11:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击伤害",
+              "value": "220.0%",
+              "template": "炽热激情状态重击伤害|{param12:F1P}"
+            },
+            {
+              "label": "炽热激情状态重击体力消耗",
+              "value": "50.0点",
+              "template": "炽热激情状态重击体力消耗|{param13:F1}点"
+            },
+            {
+              "label": "炽热激情状态下坠期间伤害",
+              "value": "199.5%",
+              "template": "炽热激情状态下坠期间伤害|{param14:F1P}"
+            },
+            {
+              "label": "炽热激情状态低空/高空坠地冲击伤害",
+              "value": "598%/747%",
+              "template": "炽热激情状态低空/高空坠地冲击伤害|{param15:P}/{param16:P}"
+            }
+          ],
+          "params": [
+            1.110987,
+            0.950665,
+            1.337429,
+            2.1204,
+            50,
+            1.99479,
+            3.988735,
+            4.982145,
+            1.292171,
+            1.235684,
+            1.747677,
+            2.2002,
+            50,
+            1.99479,
+            5.983102,
+            7.473218,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11112,
+      "kind": "skill",
+      "name": "夜虹逐跃",
+      "description": "以迅捷如电、豪烈如雷的步法，展现摔角的真意。瓦雷莎向前方突进一段距离，对路径上的敌人造成具有夜魂性质的雷元素伤害。\n施放后，瓦雷莎将获得20点夜魂值，并获得「逐击」效果：持续期间，瓦雷莎的抗打断能力提高，点按普通攻击时，瓦雷莎将快速进行重击，并且该次重击不会消耗体力；「逐击」效果将在进行重击后消除。\n依据点按、长按，以不同的方式展现摔角的风格。\n\n点按\n向前方迅速突进一段距离。 \n\n长按\n瓦雷莎进入夜魂加持状态，并切换至「突驰烈进」模式。\n\n突驰烈进\n持续消耗夜魂值。在这种状态下，瓦雷莎的移动速度与抗打断能力提高，并且可以利用地形差进行飞跃，或额外消耗夜魂值在水面与液态燃素上移动，并免疫液态燃素的伤害。\n\n夜魂加持·瓦雷莎\n夜魂值耗尽时，瓦雷莎的夜魂加持将会结束。瓦雷莎在突驰烈进模式或炽热激情状态下时，将始终视为处于夜魂加持状态。\n\n拥有2次可使用次数。当瓦雷莎进入炽热激情状态时，将额外获得一次短按施放的元素战技可用次数，并提高元素战技造成的伤害。\n\n炽热激情\n·不处于炽热激情状态下时，瓦雷莎可以通过下落攻击恢复夜魂值；通过这种方式使夜魂值达到上限时，或是施放元素爆发闪烈降临！时，瓦雷莎将进入炽热激情状态。\n·在炽热激情状态下，瓦雷莎的普通攻击、元素战技和元素爆发会分别得到对应的强化，并能在进行下落攻击后的短暂时间内，施放特殊的元素爆发。\n·炽热激情状态至多持续15秒，并将在消耗夜魂值后、或是脱离战斗状态一段时间后结束。\n\n「现在，我便是我的英雄。」",
+      "descriptionRaw": "以迅捷如电、豪烈如雷的步法，展现摔角的真意。瓦雷莎向前方突进一段距离，对路径上的敌人造成具有夜魂性质的<color=#FFACFFFF>雷元素伤害</color>。\\n施放后，瓦雷莎将获得20点夜魂值，并获得「逐击」效果：持续期间，瓦雷莎的抗打断能力提高，点按普通攻击时，瓦雷莎将快速进行重击，并且该次重击不会消耗体力；「逐击」效果将在进行重击后消除。\\n依据点按、长按，以不同的方式展现摔角的风格。\\n\\n<color=#FFD780FF>点按</color>\\n向前方迅速突进一段距离。 \\n\\n<color=#FFD780FF>长按</color>\\n瓦雷莎进入夜魂加持状态，并切换至「突驰烈进」模式。\\n\\n<color=#FFD780FF>突驰烈进</color>\\n持续消耗夜魂值。在这种状态下，瓦雷莎的移动速度与抗打断能力提高，并且可以利用地形差进行飞跃，或额外消耗夜魂值在水面与液态燃素上移动，并免疫液态燃素的伤害。\\n\\n<color=#FFD780FF>夜魂加持·瓦雷莎</color>\\n夜魂值耗尽时，瓦雷莎的夜魂加持将会结束。瓦雷莎在突驰烈进模式或炽热激情状态下时，将始终视为处于夜魂加持状态。\\n\\n拥有2次可使用次数。当瓦雷莎进入炽热激情状态时，将额外获得一次短按施放的元素战技可用次数，并提高元素战技造成的伤害。\\n\\n<color=#FFD780FF>炽热激情</color>\\n·不处于炽热激情状态下时，瓦雷莎可以通过下落攻击恢复夜魂值；通过这种方式使夜魂值达到上限时，或是施放元素爆发<color=#FFD780FF>闪烈降临！</color>时，瓦雷莎将进入炽热激情状态。\\n·在炽热激情状态下，瓦雷莎的普通攻击、元素战技和元素爆发会分别得到对应的强化，并能在进行下落攻击后的短暂时间内，施放特殊的元素爆发。\\n·炽热激情状态至多持续15秒，并将在消耗夜魂值后、或是脱离战斗状态一段时间后结束。\\n\\n<i>「现在，我便是我的英雄。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Varesa_01",
+        "path": "icons/skills/Skill_S_Varesa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Varesa_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "74.5%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "106.4%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.7448,
+            1.064,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104353,
+              "name": "「纷争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104353"
+            },
+            {
+              "id": 112101,
+              "name": "稚嫩的尖齿",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112101"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "80.1%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "114.4%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.80066,
+            1.1438,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "85.7%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "122.4%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.85652,
+            1.2236,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "93.1%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "133.0%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.931,
+            1.33,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "98.7%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "141.0%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.98686,
+            1.4098,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "104.3%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "149.0%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.04272,
+            1.4896,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "111.7%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "159.6%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.1172,
+            1.596,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "119.2%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "170.2%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.19168,
+            1.7024,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "126.6%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "180.9%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.26616,
+            1.8088,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "134.1%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "191.5%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.34064,
+            1.9152,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "141.5%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "202.2%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.41512,
+            2.0216,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "149.0%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "212.8%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.4896,
+            2.128,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "158.3%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "226.1%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.5827,
+            2.261,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "167.6%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "239.4%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.6758,
+            2.394,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进伤害",
+              "value": "176.9%",
+              "template": "突进伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态突进伤害",
+              "value": "252.7%",
+              "template": "炽热激情状态突进伤害|{param2:F1P}"
+            },
+            {
+              "label": "逐击持续时间",
+              "value": "5.0秒",
+              "template": "逐击持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "夜魂值上限",
+              "value": "40.0点",
+              "template": "夜魂值上限|{param4:F1}点"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.7689,
+            2.527,
+            5,
+            40,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11115,
+      "kind": "burst",
+      "name": "闪烈降临！",
+      "description": "如同面向孩子们的织卷中描绘的正义英雄那般，腾跃至高空，并借助下落的冲击力使出强力的飞踢，对敌人造成具有夜魂性质的雷元素范围伤害。\n施放后，瓦雷莎将恢复夜魂值至上限，并进入炽热激情状态。\n\n在炽热激情状态下，瓦雷莎的元素爆发将转为对敌人造成伤害更高的、具有夜魂性质的雷元素范围伤害。\n\n此外，瓦雷莎在炽热激情状态下进行下落攻击后，将在短暂时间内进入「极限驱动」状态。\n\n极限驱动\n提高瓦雷莎的抗打断能力。在这种状态下，瓦雷莎将能够无视元素爆发的冷却时间，消耗更少的元素能量，施放特殊的元素爆发「闪烈降临·大火山崩落」：进行格外强力的下落攻击·大火山狂雷怒卷，在落地时造成具有夜魂性质的雷元素范围伤害，并退出极限驱动状态。该伤害视为下落攻击伤害。\n施放元素战技后，将会退出极限驱动状态。\n\n其实瓦雷莎一开始给这一招起的名字是「最终超必杀绝技·闪电空烈正义英雄降临究极无敌音速爆裂飞踢」，只是这个名字实在是太长了，而她就算戴上面具，也不太好意思在大庭广众之下大声喊出这个名字，所以最后还是选用了现在的叫法。",
+      "descriptionRaw": "如同面向孩子们的织卷中描绘的正义英雄那般，腾跃至高空，并借助下落的冲击力使出强力的飞踢，对敌人造成具有夜魂性质的<color=#FFACFFFF>雷元素范围伤害</color>。\\n施放后，瓦雷莎将恢复夜魂值至上限，并进入炽热激情状态。\\n\\n在炽热激情状态下，瓦雷莎的元素爆发将转为对敌人造成伤害更高的、具有夜魂性质的<color=#FFACFFFF>雷元素范围伤害</color>。\\n\\n此外，瓦雷莎在炽热激情状态下进行下落攻击后，将在短暂时间内进入「极限驱动」状态。\\n\\n<color=#FFD780FF>极限驱动</color>\\n提高瓦雷莎的抗打断能力。在这种状态下，瓦雷莎将能够无视元素爆发的冷却时间，消耗更少的元素能量，施放特殊的元素爆发「闪烈降临·大火山崩落」：进行格外强力的下落攻击·大火山狂雷怒卷，在落地时造成具有夜魂性质的<color=#FFACFFFF>雷元素范围伤害</color>，并退出极限驱动状态。该伤害视为下落攻击伤害。\\n施放元素战技后，将会退出极限驱动状态。\\n\\n<i>其实瓦雷莎一开始给这一招起的名字是「最终超必杀绝技·闪电空烈正义英雄降临究极无敌音速爆裂飞踢」，只是这个名字实在是太长了，而她就算戴上面具，也不太好意思在大庭广众之下大声喊出这个名字，所以最后还是选用了现在的叫法。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Varesa_01",
+        "path": "icons/skills/Skill_E_Varesa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Varesa_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "345.1%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "575.2%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "402.6%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.4512,
+            5.752,
+            18,
+            70,
+            4.0264,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104353,
+              "name": "「纷争」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104353"
+            },
+            {
+              "id": 112101,
+              "name": "稚嫩的尖齿",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112101"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "371.0%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "618.3%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "432.8%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.71004,
+            6.1834,
+            18,
+            70,
+            4.32838,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "396.9%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "661.5%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "463.0%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            3.96888,
+            6.6148,
+            18,
+            70,
+            4.63036,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "431.4%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "719.0%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "503.3%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            4.314,
+            7.19,
+            18,
+            70,
+            5.033,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "457.3%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "762.1%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "533.5%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            4.57284,
+            7.6214,
+            18,
+            70,
+            5.33498,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104354,
+              "name": "「纷争」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104354"
+            },
+            {
+              "id": 112102,
+              "name": "老练的坚齿",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112102"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "483.2%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "805.3%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "563.7%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            4.83168,
+            8.0528,
+            18,
+            70,
+            5.63696,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "517.7%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "862.8%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "604.0%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            5.1768,
+            8.628,
+            18,
+            70,
+            6.0396,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "552.2%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "920.3%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "644.2%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            5.52192,
+            9.2032,
+            18,
+            70,
+            6.44224,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "586.7%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "977.8%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "684.5%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            5.86704,
+            9.7784,
+            18,
+            70,
+            6.84488,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104355,
+              "name": "「纷争」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104355"
+            },
+            {
+              "id": 112103,
+              "name": "横行霸者的利齿",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112103"
+            },
+            {
+              "id": 113070,
+              "name": "蚀灭的鳞羽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113070"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "621.2%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "1035.4%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "724.8%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            6.21216,
+            10.3536,
+            18,
+            70,
+            7.24752,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "655.7%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "1092.9%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "765.0%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            6.55728,
+            10.9288,
+            18,
+            70,
+            7.65016,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "690.2%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "1150.4%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "805.3%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            6.9024,
+            11.504,
+            18,
+            70,
+            8.0528,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "733.4%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "1222.3%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "855.6%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            7.3338,
+            12.223,
+            18,
+            70,
+            8.5561,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "776.5%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "1294.2%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "905.9%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            7.7652,
+            12.942,
+            18,
+            70,
+            9.0594,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "飞踢伤害",
+              "value": "819.7%",
+              "template": "飞踢伤害|{param1:F1P}"
+            },
+            {
+              "label": "炽热激情状态飞踢伤害",
+              "value": "1366.1%",
+              "template": "炽热激情状态飞踢伤害|{param2:F1P}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            },
+            {
+              "label": "「大火山崩落」伤害",
+              "value": "956.3%",
+              "template": "「大火山崩落」伤害|{param5:F1P}"
+            },
+            {
+              "label": "「大火山崩落」元素能量",
+              "value": "30",
+              "template": "「大火山崩落」元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            8.1966,
+            13.661,
+            18,
+            70,
+            9.5627,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 11121,
+      "name": "连势，三重腾跃！",
+      "description": "施放元素战技夜虹逐跃后，瓦雷莎获得「虹色坠击」，持续5秒。\n持续期间，瓦雷莎进行下落攻击时，坠地冲击能额外造成50%攻击力的伤害；若瓦雷莎处于炽热激情状态，则坠地冲击改为能额外造成180%攻击力的伤害。\n\n「虹色坠击」效果将在坠地冲击命中敌人或持续时间结束时解除。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>夜虹逐跃</color>后，瓦雷莎获得「虹色坠击」，持续5秒。\\n持续期间，瓦雷莎进行下落攻击时，坠地冲击能额外造成50%攻击力的伤害；若瓦雷莎处于炽热激情状态，则坠地冲击改为能额外造成180%攻击力的伤害。\\n\\n「虹色坠击」效果将在坠地冲击命中敌人或持续时间结束时解除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varesa_05",
+        "path": "icons/talents/UI_Talent_S_Varesa_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varesa_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 11122,
+      "name": "英雄，二度归来！",
+      "description": "队伍中的附近的角色触发「夜魂迸发」时，瓦雷莎的攻击力提升35%，持续12秒。该效果至多叠加两层，每层独立计算持续时间。",
+      "descriptionRaw": "队伍中的附近的角色触发「夜魂迸发」时，瓦雷莎的攻击力提升35%，持续12秒。该效果至多叠加两层，每层独立计算持续时间。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varesa_06",
+        "path": "icons/talents/UI_Talent_S_Varesa_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varesa_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 11123,
+      "name": "夜域赐礼·炬照焚恶",
+      "description": "在夜魂值耗竭后，瓦雷莎将会转而消耗燃素来维持夜魂加持状态下的「突驰烈进」模式。\n在纳塔存在燃素机制的区域时，能够进行夜魂传递·瓦雷莎。当前场上角色处于冲刺或是特定天赋赋予的移动状态下，或是位于一定高度的空中时，切换瓦雷莎登场时触发：瓦雷莎将进入夜魂加持状态，切换至「突驰烈进」模式，并获得20点夜魂值。自己的队伍每10秒可以触发一次夜魂传递。\n此外，在纳塔存在燃素机制的区域时，瓦雷莎利用地形差进行飞跃时，不会承受坠落伤害。",
+      "descriptionRaw": "在夜魂值耗竭后，瓦雷莎将会转而消耗燃素来维持夜魂加持状态下的「突驰烈进」模式。\\n在纳塔存在燃素机制的区域时，能够进行夜魂传递·瓦雷莎。当前场上角色处于冲刺或是特定天赋赋予的移动状态下，或是位于一定高度的空中时，切换瓦雷莎登场时触发：瓦雷莎将进入夜魂加持状态，切换至「突驰烈进」模式，并获得20点夜魂值。自己的队伍每10秒可以触发一次夜魂传递。\\n此外，在纳塔存在燃素机制的区域时，瓦雷莎利用地形差进行飞跃时，不会承受坠落伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varesa_07",
+        "path": "icons/talents/UI_Talent_S_Varesa_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varesa_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 11125,
+      "name": "炽心，一往直前！",
+      "description": "瓦雷莎的冲刺速度获得提升，不处于战斗状态下时，冲刺消耗的体力也会提升。\n此外，在纳塔存在燃素机制的区域时，队伍中自己的角色使用食物能恢复20点燃素，该效果每10秒至多触发一次，在秘境、征讨领域、深境螺旋中无效。",
+      "descriptionRaw": "瓦雷莎的冲刺速度获得提升，不处于战斗状态下时，冲刺消耗的体力也会提升。\\n此外，在纳塔存在燃素机制的区域时，队伍中自己的角色使用食物能恢复20点燃素，该效果每10秒至多触发一次，在秘境、征讨领域、深境螺旋中无效。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varesa_08",
+        "path": "icons/talents/UI_Talent_S_Varesa_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varesa_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1111,
+      "name": "终始不熄的热诚",
+      "description": "突破天赋「连势，三重腾跃！」的效果获得强化：\n进行特殊下落攻击·大火山狂雷怒卷时，瓦雷莎也会获得「虹色坠击」，持续5秒；\n「虹色坠击」持续期间，无论瓦雷莎是否处于炽热激情状态，进行下落攻击时，坠地冲击都会改为额外造成180%攻击力的伤害。该效果需要解锁突破天赋「连势，三重腾跃！」。\n\n此外，当瓦雷莎处于夜魂加持状态下的「突驰烈进」模式时，消耗的夜魂值或燃素降低30%。",
+      "descriptionRaw": "突破天赋「连势，三重腾跃！」的效果获得强化：\\n进行特殊下落攻击·大火山狂雷怒卷时，瓦雷莎也会获得「虹色坠击」，持续5秒；\\n「虹色坠击」持续期间，无论瓦雷莎是否处于炽热激情状态，进行下落攻击时，坠地冲击都会改为额外造成180%攻击力的伤害。该效果需要解锁突破天赋「连势，三重腾跃！」。\\n\\n此外，当瓦雷莎处于夜魂加持状态下的「突驰烈进」模式时，消耗的夜魂值或燃素降低30%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varesa_01",
+        "path": "icons/constellations/UI_Talent_S_Varesa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varesa_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1112,
+      "name": "逾越天光的极限",
+      "description": "无论是否处于炽热激情状态，瓦雷莎进行下落攻击后，都会进入极限驱动状态。\n处于极限驱动状态下时，瓦雷莎的抗打断能力还会进一步提升。\n此外，瓦雷莎进行下落攻击时的坠地冲击命中敌人时，会为瓦雷莎恢复11.5点元素能量。",
+      "descriptionRaw": "无论是否处于炽热激情状态，瓦雷莎进行下落攻击后，都会进入极限驱动状态。\\n处于极限驱动状态下时，瓦雷莎的抗打断能力还会进一步提升。\\n此外，瓦雷莎进行下落攻击时的坠地冲击命中敌人时，会为瓦雷莎恢复11.5点元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varesa_02",
+        "path": "icons/constellations/UI_Talent_S_Varesa_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varesa_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1113,
+      "name": "百折不摧的决意",
+      "description": "元素爆发闪烈降临！的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>闪烈降临！</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Varesa_01",
+        "path": "icons/constellations/UI_Talent_U_Varesa_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Varesa_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1114,
+      "name": "直面前路的勇气",
+      "description": "施放元素爆发闪烈降临！时，依据瓦雷莎的状态，将分别产生对应的强化效果。若瓦雷莎：\n·不处于炽热激情状态或极限驱动状态：瓦雷莎获得「精进勇猛」效果，持续15秒，基于瓦雷莎攻击力的500%，提升瓦雷莎进行下落攻击时坠地冲击造成的伤害，至多通过这种方式提升20000；该效果将在坠地冲击命中敌人或持续时间结束时解除。\n·处于炽热激情状态或极限驱动状态：本次元素爆发闪烈降临！造成的伤害提升100%。",
+      "descriptionRaw": "施放元素爆发<color=#FFD780FF>闪烈降临！</color>时，依据瓦雷莎的状态，将分别产生对应的强化效果。若瓦雷莎：\\n·不处于炽热激情状态或极限驱动状态：瓦雷莎获得「精进勇猛」效果，持续15秒，基于瓦雷莎攻击力的500%，提升瓦雷莎进行下落攻击时坠地冲击造成的伤害，至多通过这种方式提升20000；该效果将在坠地冲击命中敌人或持续时间结束时解除。\\n·处于炽热激情状态或极限驱动状态：本次元素爆发<color=#FFD780FF>闪烈降临！</color>造成的伤害提升100%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varesa_03",
+        "path": "icons/constellations/UI_Talent_S_Varesa_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varesa_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1115,
+      "name": "暖风浮漾的心念",
+      "description": "普通攻击·角力搏摔的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击·角力搏摔</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Varesa_02",
+        "path": "icons/constellations/UI_Talent_U_Varesa_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Varesa_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1116,
+      "name": "正义英雄的凯旋",
+      "description": "进入极限驱动状态时，将为瓦雷莎恢复30点元素能量。\n瓦雷莎的下落攻击与元素爆发闪烈降临！的暴击率提升10%，暴击伤害提升100%。\n此外，瓦雷莎长按施放元素战技夜虹逐跃时，或是在「突驰烈进」模式下点按施放元素战技时，瓦雷莎将恢复夜魂值至上限。",
+      "descriptionRaw": "进入极限驱动状态时，将为瓦雷莎恢复30点元素能量。\\n瓦雷莎的下落攻击与元素爆发<color=#FFD780FF>闪烈降临！</color>的暴击率提升10%，暴击伤害提升100%。\\n此外，瓦雷莎长按施放元素战技<color=#FFD780FF>夜虹逐跃</color>时，或是在「突驰烈进」模式下点按施放元素战技时，瓦雷莎将恢复夜魂值至上限。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Varesa_04",
+        "path": "icons/constellations/UI_Talent_S_Varesa_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Varesa_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

@@ -1,0 +1,4613 @@
+{
+  "id": "diona",
+  "yattaId": "10000039",
+  "catalogId": "diona",
+  "inCatalog": true,
+  "name": "迪奥娜",
+  "originalName": "迪奥娜",
+  "route": "Diona",
+  "title": "猫尾特调",
+  "detail": "遗传了稀薄的「非人」血统的少女，「猫尾酒馆」的超人气调酒师。",
+  "rarity": 4,
+  "element": "cryo",
+  "elementName": "冰",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "MONDSTADT",
+  "regionName": "蒙德",
+  "native": "猫尾酒馆",
+  "constellationName": "小猫座",
+  "bodyType": "LOLI",
+  "birthday": [
+    1,
+    18
+  ],
+  "release": 1605060000,
+  "cv": {
+    "EN": "蒂娜·谢尔曼",
+    "CHS": "诺亚",
+    "JP": "井泽诗织",
+    "KR": "禹贞信"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Diona",
+    "path": "icons/characters/UI_AvatarIcon_Diona.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Diona.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ICE_ADD_HURT",
+    "name": "冰元素伤害加成"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 802.3761,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 17.808,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 50.358,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 599.416,
+            "displayValue": 599.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 37.62,
+            "displayValue": 37.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 13.3038,
+            "displayValue": 13.3,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100056,
+            "name": "嘟嘟莲",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100056"
+          },
+          {
+            "id": 104161,
+            "name": "哀叙冰玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104161"
+          },
+          {
+            "id": 112011,
+            "name": "牢固的箭簇",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112011"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1025.3169,
+            "displayValue": 1025.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 64.35,
+            "displayValue": 64.35,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 22.7565,
+            "displayValue": 22.76,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ICE_ADD_HURT",
+            "name": "冰元素伤害加成",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100056,
+            "name": "嘟嘟莲",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100056"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112011,
+            "name": "牢固的箭簇",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112011"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1593.1847,
+            "displayValue": 1593.18,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 99.99,
+            "displayValue": 99.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 35.3601,
+            "displayValue": 35.36,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ICE_ADD_HURT",
+            "name": "冰元素伤害加成",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100056,
+            "name": "嘟嘟莲",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100056"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112012,
+            "name": "锐利的箭簇",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112012"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2019.0854,
+            "displayValue": 2019.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 126.72,
+            "displayValue": 126.72,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 44.8128,
+            "displayValue": 44.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ICE_ADD_HURT",
+            "name": "冰元素伤害加成",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100056,
+            "name": "嘟嘟莲",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100056"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112012,
+            "name": "锐利的箭簇",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112012"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2444.9863,
+            "displayValue": 2444.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 153.45,
+            "displayValue": 153.45,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 54.2655,
+            "displayValue": 54.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ICE_ADD_HURT",
+            "name": "冰元素伤害加成",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100056,
+            "name": "嘟嘟莲",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100056"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112013,
+            "name": "历战的箭簇",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112013"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2870.8872,
+            "displayValue": 2870.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 180.18,
+            "displayValue": 180.18,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 63.7182,
+            "displayValue": 63.72,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ICE_ADD_HURT",
+            "name": "冰元素伤害加成",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100056,
+            "name": "嘟嘟莲",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100056"
+          },
+          {
+            "id": 104164,
+            "name": "哀叙冰玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104164"
+          },
+          {
+            "id": 112013,
+            "name": "历战的箭簇",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112013"
+          },
+          {
+            "id": 113010,
+            "name": "极寒之核",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113010"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 802.38,
+      "atk": 17.81,
+      "def": 50.36
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2061.3,
+      "atk": 45.75,
+      "def": 129.37
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2660.72,
+      "atk": 59.05,
+      "def": 166.99
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 3985.44,
+      "atk": 88.45,
+      "def": 250.13
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4411.34,
+      "atk": 97.91,
+      "def": 276.86,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5074.11,
+      "atk": 112.62,
+      "def": 318.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5641.97,
+      "atk": 125.22,
+      "def": 354.1,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6304.74,
+      "atk": 139.93,
+      "def": 395.69,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 6730.64,
+      "atk": 149.38,
+      "def": 422.42,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7392.6,
+      "atk": 164.07,
+      "def": 463.97,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 7818.5,
+      "atk": 173.53,
+      "def": 490.7,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8481.26,
+      "atk": 188.24,
+      "def": 532.29,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 8907.16,
+      "atk": 197.69,
+      "def": 559.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 9569.93,
+      "atk": 212.4,
+      "def": 600.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 9900.5,
+      "atk": 239.48,
+      "def": 621.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 10231.89,
+      "atk": 266.59,
+      "def": 642.16,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ICE_ADD_HURT",
+        "name": "冰元素伤害加成",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10391,
+      "kind": "normal",
+      "name": "猎人射术",
+      "description": "普通攻击\n进行至多五段的连续弓箭射击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，冰霜散发的寒气会凭附在箭矢上。聚满了寒气的箭矢会造成冰元素伤害。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续弓箭射击。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，冰霜散发的寒气会凭附在箭矢上。聚满了寒气的箭矢会造成<color=#99FFFFFF>冰元素伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "36.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "33.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "45.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "43.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "53.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "124%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.3612,
+            0.3354,
+            0.4558,
+            0.43,
+            0.5375,
+            0,
+            0.4386,
+            1.24,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112011,
+              "name": "牢固的箭簇",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112011"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "39.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "36.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "49.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "46.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "58.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "133%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.3906,
+            0.3627,
+            0.4929,
+            0.465,
+            0.58125,
+            0,
+            0.4743,
+            1.333,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "42.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "39.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "50.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "62.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "143%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.42,
+            0.39,
+            0.53,
+            0.5,
+            0.625,
+            0,
+            0.51,
+            1.426,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "46.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "42.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "58.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "55.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "68.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "155%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.462,
+            0.429,
+            0.583,
+            0.55,
+            0.6875,
+            0,
+            0.561,
+            1.55,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "49.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "45.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "62.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "58.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "73.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "164%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.4914,
+            0.4563,
+            0.6201,
+            0.585,
+            0.73125,
+            0,
+            0.5967,
+            1.643,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "66.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "62.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "78.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "174%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.525,
+            0.4875,
+            0.6625,
+            0.625,
+            0.78125,
+            0,
+            0.6375,
+            1.736,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "57.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "53.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "72.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "68.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "85.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "186%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.5712,
+            0.5304,
+            0.7208,
+            0.68,
+            0.85,
+            0,
+            0.6936,
+            1.86,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "61.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "57.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "77.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "73.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "91.9%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "198%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.6174,
+            0.5733,
+            0.7791,
+            0.735,
+            0.91875,
+            0,
+            0.7497,
+            1.984,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "66.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "61.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "83.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "79.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "98.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "211%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.6636,
+            0.6162,
+            0.8374,
+            0.79,
+            0.9875,
+            0,
+            0.8058,
+            2.108,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "71.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "90.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "85.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "106.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "223%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.714,
+            0.663,
+            0.901,
+            0.85,
+            1.0625,
+            0,
+            0.867,
+            2.232,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "77.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "97.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "91.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "114.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "93.7%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "236%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.77175,
+            0.716625,
+            0.973875,
+            0.91875,
+            1.148438,
+            0,
+            0.937125,
+            2.36096,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "84.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "78.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "106.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "100.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "125.0%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "102.0%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "253%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.839664,
+            0.779688,
+            1.059576,
+            0.9996,
+            1.2495,
+            0,
+            1.019592,
+            2.5296,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "90.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "84.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "114.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "108.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "135.1%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "110.2%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "270%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.907578,
+            0.842751,
+            1.145277,
+            1.08045,
+            1.350562,
+            0,
+            1.102059,
+            2.69824,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "97.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "90.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "123.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "116.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "145.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "118.5%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "287%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.975492,
+            0.905814,
+            1.230978,
+            1.1613,
+            1.451625,
+            0,
+            1.184526,
+            2.86688,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "105.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "97.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "132.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "125.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "156.2%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "127.4%",
+              "template": "瞄准射击|{param7:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "304%",
+              "template": "满蓄力瞄准射击|{param8:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.04958,
+            0.97461,
+            1.32447,
+            1.2495,
+            1.561875,
+            0,
+            1.27449,
+            3.03552,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10392,
+      "kind": "skill",
+      "name": "猫爪冻冻",
+      "description": "发射冻冻猫猫爪，对敌人造成冰元素伤害，并在命中时形成护盾。\n护盾的伤害吸收量受益于迪奥娜的生命值上限，持续时间基于命中的冻冻猫猫爪数目。\n\n点按\n快速发射二枚冻冻猫猫爪。\n\n长按\n迅速后撤，并发射五枚冻冻猫猫爪。\n通过长按产生的护盾获得75%伤害吸收量加成。\n\n护盾对冰元素伤害有250%的吸收效果，并会在形成时，为当前角色施加短暂的冰元素附着。\n\n一开始，酒里加多少冰也伤害不了酒鬼。直到迪奥娜有了神之眼，然后就有了这些冻得人太阳穴疼的冰。好评！",
+      "descriptionRaw": "发射冻冻猫猫爪，对敌人造成<color=#99FFFFFF>冰元素伤害</color>，并在命中时形成护盾。\\n护盾的伤害吸收量受益于迪奥娜的生命值上限，持续时间基于命中的冻冻猫猫爪数目。\\n\\n<color=#FFD780FF>点按</color>\\n快速发射二枚冻冻猫猫爪。\\n\\n<color=#FFD780FF>长按</color>\\n迅速后撤，并发射五枚冻冻猫猫爪。\\n通过长按产生的护盾获得75%伤害吸收量加成。\\n\\n护盾对<color=#99FFFFFF>冰元素伤害</color>有250%的吸收效果，并会在形成时，为当前角色施加短暂的<color=#99FFFFFF>冰元素附着</color>。\\n\\n<i>一开始，酒里加多少冰也伤害不了酒鬼。直到迪奥娜有了神之眼，然后就有了这些冻得人太阳穴疼的冰。好评！</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Diona_01",
+        "path": "icons/skills/Skill_S_Diona_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Diona_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个41.9%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "7.2%最大生命值+693",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪1.8秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.4192,
+            0.072,
+            692.8066,
+            6,
+            15,
+            1.8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112011,
+              "name": "牢固的箭簇",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112011"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个45.1%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "7.7%最大生命值+762",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪1.9秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.45064,
+            0.0774,
+            762.09686,
+            6,
+            15,
+            1.9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个48.2%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "8.3%最大生命值+837",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.0秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.48208,
+            0.0828,
+            837.1613,
+            6,
+            15,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个52.4%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "9.0%最大生命值+918",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.1秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.524,
+            0.09,
+            918,
+            6,
+            15,
+            2.1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个55.5%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "9.5%最大生命值+1005",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.2秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.55544,
+            0.0954,
+            1004.61285,
+            6,
+            15,
+            2.2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个58.7%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "10.1%最大生命值+1097",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.3秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.58688,
+            0.1008,
+            1096.9999,
+            6,
+            15,
+            2.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个62.9%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "10.8%最大生命值+1195",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.4秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.6288,
+            0.108,
+            1195.1611,
+            6,
+            15,
+            2.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个67.1%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "11.5%最大生命值+1299",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.4秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.67072,
+            0.1152,
+            1299.0966,
+            6,
+            15,
+            2.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个71.3%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "12.2%最大生命值+1409",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.4秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.71264,
+            0.1224,
+            1408.8062,
+            6,
+            15,
+            2.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个75.5%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "13.0%最大生命值+1524",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.4秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.75456,
+            0.1296,
+            1524.29,
+            6,
+            15,
+            2.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个79.6%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "13.7%最大生命值+1646",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.4秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.79648,
+            0.1368,
+            1645.548,
+            6,
+            15,
+            2.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个83.8%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "14.4%最大生命值+1773",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.4秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.8384,
+            0.144,
+            1772.5802,
+            6,
+            15,
+            2.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个89.1%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "15.3%最大生命值+1905",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.4秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.8908,
+            0.153,
+            1905.3866,
+            6,
+            15,
+            2.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个94.3%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "16.2%最大生命值+2044",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.4秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.9432,
+            0.162,
+            2043.9672,
+            6,
+            15,
+            2.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "猫爪伤害",
+              "value": "每个99.6%",
+              "template": "猫爪伤害|每个{param1:F1P}"
+            },
+            {
+              "label": "护盾基础吸收量",
+              "value": "17.1%最大生命值+2188",
+              "template": "护盾基础吸收量|{param2:F1P}最大生命值+{param3:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "每个猫爪2.4秒",
+              "template": "持续时间|每个猫爪{param6:F1}秒"
+            },
+            {
+              "label": "点按冷却时间",
+              "value": "6.0秒",
+              "template": "点按冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "长按冷却时间",
+              "value": "15.0秒",
+              "template": "长按冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            0.9956,
+            0.171,
+            2188.322,
+            6,
+            15,
+            2.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10395,
+      "kind": "burst",
+      "name": "最烈特调",
+      "description": "抛出特别调制的冰酿烈调，造成冰元素范围伤害，并产生冰气酒雾领域。\n\n冰气酒雾领域\n·对其中的敌人持续造成冰元素伤害；\n·为其中的角色持续恢复生命值。\n\n迪奥娜自己都觉得不人道的恐怖配方。前味恐怖，推荐留给敌人；后劲清冽，可惜只能用鼻子和皮肤享用。",
+      "descriptionRaw": "抛出特别调制的冰酿烈调，造成<color=#99FFFFFF>冰元素范围伤害</color>，并产生冰气酒雾领域。\\n\\n<color=#FFD780FF>冰气酒雾领域</color>\\n·对其中的敌人持续造成<color=#99FFFFFF>冰元素伤害</color>；\\n·为其中的角色持续恢复生命值。\\n\\n<i>迪奥娜自己都觉得不人道的恐怖配方。前味恐怖，推荐留给敌人；后劲清冽，可惜只能用鼻子和皮肤享用。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Diona_01",
+        "path": "icons/skills/Skill_E_Diona_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Diona_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "80%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "52.6%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "5.34%生命值上限+513",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.8,
+            0.5264,
+            0.05336,
+            513.19006,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104301,
+              "name": "「自由」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104301"
+            },
+            {
+              "id": 112011,
+              "name": "牢固的箭簇",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112011"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "86%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "56.6%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "5.74%生命值上限+565",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.86,
+            0.56588,
+            0.057362,
+            564.5162,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "92%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "60.5%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "6.14%生命值上限+620",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            0.92,
+            0.60536,
+            0.061364,
+            620.1195,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "100%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "65.8%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "6.67%生命值上限+680",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1,
+            0.658,
+            0.0667,
+            680,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "106%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "69.7%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "7.07%生命值上限+744",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.06,
+            0.69748,
+            0.070702,
+            744.15765,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104302,
+              "name": "「自由」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104302"
+            },
+            {
+              "id": 112012,
+              "name": "锐利的箭簇",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112012"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "112%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "73.7%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "7.47%生命值上限+813",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.12,
+            0.73696,
+            0.074704,
+            812.5925,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "120%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "79.0%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "8.00%生命值上限+885",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.2,
+            0.7896,
+            0.08004,
+            885.30457,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "128%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "84.2%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "8.54%生命值上限+962",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.28,
+            0.84224,
+            0.085376,
+            962.29376,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "136%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "89.5%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "9.07%生命值上限+1044",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.36,
+            0.89488,
+            0.090712,
+            1043.5602,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104303,
+              "name": "「自由」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104303"
+            },
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 112013,
+              "name": "历战的箭簇",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112013"
+            },
+            {
+              "id": 113014,
+              "name": "魔王之刃·残片",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113014"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "144%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "94.8%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "9.60%生命值上限+1129",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.44,
+            0.94752,
+            0.096048,
+            1129.1038,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "152%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "100.0%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "10.14%生命值上限+1219",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.52,
+            1.00016,
+            0.101384,
+            1218.9244,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "160%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "105.3%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "10.67%生命值上限+1313",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.6,
+            1.0528,
+            0.10672,
+            1313.0223,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "170%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "111.9%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "11.34%生命值上限+1411",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.7,
+            1.1186,
+            0.11339,
+            1411.3975,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "180%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "118.4%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "12.01%生命值上限+1514",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.8,
+            1.1844,
+            0.12006,
+            1514.0498,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "190%",
+              "template": "技能伤害|{param1:P}"
+            },
+            {
+              "label": "领域持续伤害",
+              "value": "125.0%",
+              "template": "领域持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续治疗量",
+              "value": "12.67%生命值上限+1621",
+              "template": "持续治疗量|{param3:F2P}生命值上限+{param4:I}"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param7:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param6:I}"
+            }
+          ],
+          "params": [
+            1.9,
+            1.2502,
+            0.12673,
+            1620.9792,
+            20,
+            80,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 3921,
+      "name": "猫尾隐藏菜单",
+      "description": "处于猫爪冻冻的护盾保护下的角色，移动速度提升10%，体力消耗降低10%。",
+      "descriptionRaw": "处于<color=#FFD780FF>猫爪冻冻</color>的护盾保护下的角色，移动速度提升10%，体力消耗降低10%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Diona_05",
+        "path": "icons/talents/UI_Talent_S_Diona_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Diona_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 3922,
+      "name": "滑稽百出的醉相",
+      "description": "敌人进入最烈特调的领域后的15秒内，攻击力降低10%。",
+      "descriptionRaw": "敌人进入<color=#FFD780FF>最烈特调</color>的领域后的15秒内，攻击力降低10%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Diona_06",
+        "path": "icons/talents/UI_Talent_S_Diona_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Diona_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 3923,
+      "name": "附赠的下酒菜",
+      "description": "完美烹饪恢复类食物时，有12%概率获得2倍产出。",
+      "descriptionRaw": "完美烹饪恢复类食物时，有12%概率获得2倍产出。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_Cook_Heal",
+        "path": "icons/talents/UI_Talent_Cook_Heal.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_Cook_Heal.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 3951,
+      "name": "珍选秘藏",
+      "description": "施放元素战技猫爪冻冻后的20秒内，队伍中的角色触发星超导、超导、冰元素扩散、星扩散反应时，迪奥娜还会协同发射3枚冻冻猫猫爪；通过这种方式发射的冻冻猫猫爪无法产生元素微粒，在命中敌人时也无法产生护盾。该效果每3.5秒至多触发一次。\n此外，处于极星辉域中时/队伍中的角色在附近触发星扩散反应后的8秒内，迪奥娜将分别进入辉映·星超导/辉映·星扩散状态。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>猫爪冻冻</color>后的20秒内，队伍中的角色触发星超导、超导、冰元素扩散、星扩散反应时，迪奥娜还会协同发射3枚<color=#FFD780FF>冻冻猫猫爪</color>；通过这种方式发射的<color=#FFD780FF>冻冻猫猫爪</color>无法产生元素微粒，在命中敌人时也无法产生护盾。该效果每3.5秒至多触发一次。\\n此外，处于{LINK#N11330003}<color=#FFD780FF>极星辉域</color>{/LINK}中时/队伍中的角色在附近触发星扩散反应后的8秒内，迪奥娜将分别进入<color=#FFD780FF>辉映·星超导</color>/<color=#FFD780FF>辉映·星扩散</color>状态。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Diona_08",
+        "path": "icons/talents/UI_Talent_S_Diona_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Diona_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 391,
+      "name": "特调的余韵",
+      "description": "最烈特调的效果结束时，为迪奥娜恢复15点元素能量。",
+      "descriptionRaw": "<color=#FFD780FF>最烈特调</color>的效果结束时，为迪奥娜恢复15点元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Diona_01",
+        "path": "icons/constellations/UI_Talent_S_Diona_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Diona_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 392,
+      "name": "猫爪冰摇",
+      "description": "猫爪冻冻造成的伤害提高15%，护盾的伤害吸收量提高15%；\n此外，命中时，将为附近的当前其他场上角色生成一个伤害吸收量为猫爪冻冻50%的护盾，持续5秒。",
+      "descriptionRaw": "<color=#FFD780FF>猫爪冻冻</color>造成的伤害提高15%，护盾的伤害吸收量提高15%；\\n此外，命中时，将为附近的当前其他场上角色生成一个伤害吸收量为<color=#FFD780FF>猫爪冻冻</color>50%的护盾，持续5秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Diona_02",
+        "path": "icons/constellations/UI_Talent_S_Diona_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Diona_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 393,
+      "name": "还、还要续杯？",
+      "description": "最烈特调的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>最烈特调</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Diona_01",
+        "path": "icons/constellations/UI_Talent_U_Diona_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Diona_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 394,
+      "name": "「酒业杀手」",
+      "description": "在最烈特调的领域内，迪奥娜的瞄准射击的所需的蓄力时间减少60%。",
+      "descriptionRaw": "在<color=#FFD780FF>最烈特调</color>的领域内，迪奥娜的瞄准射击的所需的蓄力时间减少60%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Diona_03",
+        "path": "icons/constellations/UI_Talent_S_Diona_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Diona_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 395,
+      "name": "双份加冰",
+      "description": "猫爪冻冻的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>猫爪冻冻</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Diona_02",
+        "path": "icons/constellations/UI_Talent_U_Diona_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Diona_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 396,
+      "name": "猫尾打烊之时",
+      "description": "处在最烈特调领域内的角色，依据生命值获得如下效果：\n·生命值低于或等于50%时，受治疗加成提升30%；\n·生命值高于50%时，元素精通提升200。",
+      "descriptionRaw": "处在<color=#FFD780FF>最烈特调</color>领域内的角色，依据生命值获得如下效果：\\n·生命值低于或等于50%时，受治疗加成提升30%；\\n·生命值高于50%时，元素精通提升200。",
+      "descriptionBuff": "处在最烈特调领域内的角色，依据生命值获得如下效果：\n·生命值低于或等于50%时，受治疗加成提升30%；\n·生命值高于50%时，元素精通提升200。\n\n此外，迪奥娜的生命值上限提升25%。\n辉映·星烁：处于最烈特调领域内的角色造成的对应反应的伤害提高：\n辉映·星超导：超导、星超导反应伤害提升40%；\n辉映·星扩散：冰元素扩散、星扩散反应伤害提升40%。",
+      "icon": {
+        "name": "UI_Talent_S_Diona_04",
+        "path": "icons/constellations/UI_Talent_S_Diona_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Diona_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11330003": {
+      "id": 11330003,
+      "name": "极星辉域",
+      "description": "触发星超导反应时，附近的区域会短暂变化为极星辉域；处于极星辉域中时，特定角色将会进入辉映·星超导状态，使其不同技能分别获得对应的强化效果。",
+      "descriptionRaw": "触发星超导反应时，附近的区域会短暂变化为<color=#FFD780FF>极星辉域</color>；处于极星辉域中时，特定角色将会进入<color=#FFD780FF>辉映·星超导</color>状态，使其不同技能分别获得对应的强化效果。"
+    }
+  }
+}

@@ -1,0 +1,4821 @@
+{
+  "id": "luminecryo",
+  "yattaId": "10000007-cryo",
+  "catalogId": "luminecryo",
+  "inCatalog": true,
+  "name": "荧 (冰元素)",
+  "originalName": "旅行者",
+  "route": "Cryo Traveler Girl",
+  "title": "",
+  "detail": "从世界之外漂流而来的旅行者，被神带走血亲，自此踏上寻找七神之路。",
+  "rarity": 5,
+  "element": "cryo",
+  "elementName": "冰",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "MAINACTOR",
+  "regionName": "主角",
+  "native": "——",
+  "constellationName": "旅人座",
+  "bodyType": "GIRL",
+  "birthday": [
+    0,
+    0
+  ],
+  "release": 1786561200,
+  "cv": {
+    "EN": "莎拉·米勒-克鲁斯等",
+    "CHS": "宴宁&多多poi",
+    "JP": "悠木碧&古贺葵",
+    "KR": "李诗雅&金佳泠"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_PlayerGirl",
+    "path": "icons/characters/UI_AvatarIcon_PlayerGirl.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_PlayerGirl.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ATTACK_PERCENT",
+    "name": "攻击力"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 911.791,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 17.808,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 57.225,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 681.15454,
+            "displayValue": 681.15,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 42.75,
+            "displayValue": 42.75,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 13.3038,
+            "displayValue": 13.3,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104101,
+            "name": "璀璨原钻碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104101"
+          },
+          {
+            "id": 112005,
+            "name": "破损的面具",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112005"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1165.1328,
+            "displayValue": 1165.13,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 73.125,
+            "displayValue": 73.12,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 22.7565,
+            "displayValue": 22.76,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104102,
+            "name": "璀璨原钻断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104102"
+          },
+          {
+            "id": 112005,
+            "name": "破损的面具",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112005"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1810.4371,
+            "displayValue": 1810.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 113.625,
+            "displayValue": 113.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 35.3601,
+            "displayValue": 35.36,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104102,
+            "name": "璀璨原钻断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104102"
+          },
+          {
+            "id": 112006,
+            "name": "污秽的面具",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112006"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2294.4153,
+            "displayValue": 2294.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 144,
+            "displayValue": 144,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 44.8128,
+            "displayValue": 44.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104103,
+            "name": "璀璨原钻块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104103"
+          },
+          {
+            "id": 112006,
+            "name": "污秽的面具",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112006"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2778.3936,
+            "displayValue": 2778.39,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 174.375,
+            "displayValue": 174.38,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 54.2655,
+            "displayValue": 54.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104103,
+            "name": "璀璨原钻块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104103"
+          },
+          {
+            "id": 112007,
+            "name": "不祥的面具",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112007"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3262.3718,
+            "displayValue": 3262.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 204.75,
+            "displayValue": 204.75,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 63.7182,
+            "displayValue": 63.72,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 100024,
+            "name": "风车菊",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_100024"
+          },
+          {
+            "id": 104104,
+            "name": "璀璨原钻",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104104"
+          },
+          {
+            "id": 112007,
+            "name": "不祥的面具",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112007"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 911.79,
+      "atk": 17.81,
+      "def": 57.23
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2342.39,
+      "atk": 45.75,
+      "def": 147.01
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3023.55,
+      "atk": 59.05,
+      "def": 189.76
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4528.91,
+      "atk": 88.45,
+      "def": 284.24
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5012.89,
+      "atk": 97.91,
+      "def": 314.61,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5766.03,
+      "atk": 112.62,
+      "def": 361.88,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6411.33,
+      "atk": 125.22,
+      "def": 402.38,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7164.47,
+      "atk": 139.93,
+      "def": 449.65,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7648.45,
+      "atk": 149.38,
+      "def": 480.03,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 8400.68,
+      "atk": 164.07,
+      "def": 527.24,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8884.66,
+      "atk": 173.53,
+      "def": 557.61,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9637.8,
+      "atk": 188.24,
+      "def": 604.88,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 10121.78,
+      "atk": 197.69,
+      "def": 635.25,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 10874.91,
+      "atk": 212.4,
+      "def": 682.52,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 11250.57,
+      "atk": 239.48,
+      "def": 706.1,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11627.14,
+      "atk": 266.59,
+      "def": 729.73,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 100554,
+      "kind": "normal",
+      "name": "异邦寒芒",
+      "description": "普通攻击\n进行至多五段的连续剑击。\n\n重击\n消耗一定体力，瞬间向前方挥出两剑。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续剑击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，瞬间向前方挥出两剑。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "44.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "43.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "58.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "70.8%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "55.9%+72.2%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.44462,
+            0.4343,
+            0.52976,
+            0.58308,
+            0.70778,
+            0.559,
+            0.7224,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104365,
+              "name": "「慈爱」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104365"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "48.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "57.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "63.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "76.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "60.5%+78.1%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.48081,
+            0.46965,
+            0.57288,
+            0.63054,
+            0.76539,
+            0.6045,
+            0.7812,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "61.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "67.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "82.3%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "65.0%+84.0%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.517,
+            0.505,
+            0.616,
+            0.678,
+            0.823,
+            0.65,
+            0.84,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "67.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "74.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "90.5%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "71.5%+92.4%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.5687,
+            0.5555,
+            0.6776,
+            0.7458,
+            0.9053,
+            0.715,
+            0.924,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "72.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "79.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "96.3%",
+              "template": "五段伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "76.0%+98.3%",
+              "template": "重击伤害|{param6:F1P}+{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.60489,
+            0.59085,
+            0.72072,
+            0.79326,
+            0.96291,
+            0.7605,
+            0.9828,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "77.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "84.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "103%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "81.2%+105%",
+              "template": "重击伤害|{param6:F1P}+{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.64625,
+            0.63125,
+            0.77,
+            0.8475,
+            1.02875,
+            0.8125,
+            1.05,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "68.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "83.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "92.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "112%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "88.4%+114%",
+              "template": "重击伤害|{param6:F1P}+{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.70312,
+            0.6868,
+            0.83776,
+            0.92208,
+            1.11928,
+            0.884,
+            1.1424,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "74.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "90.6%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "99.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "121%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "95.5%+123%",
+              "template": "重击伤害|{param6:F1P}+{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.75999,
+            0.74235,
+            0.90552,
+            0.99666,
+            1.20981,
+            0.9555,
+            1.2348,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "81.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "79.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "97.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "107%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "130%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "103%+133%",
+              "template": "重击伤害|{param6:P}+{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.81686,
+            0.7979,
+            0.97328,
+            1.07124,
+            1.30034,
+            1.027,
+            1.3272,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "87.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "85.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "105%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "115%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "140%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "110%+143%",
+              "template": "重击伤害|{param6:P}+{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.8789,
+            0.8585,
+            1.0472,
+            1.1526,
+            1.3991,
+            1.105,
+            1.428,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "94.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "91.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "112%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "123%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "150%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "118%+153%",
+              "template": "重击伤害|{param6:P}+{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.94094,
+            0.9191,
+            1.12112,
+            1.23396,
+            1.49786,
+            1.183,
+            1.5288,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "100%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "98.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "120%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "132%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "160%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "126%+163%",
+              "template": "重击伤害|{param6:P}+{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.00298,
+            0.9797,
+            1.19504,
+            1.31532,
+            1.59662,
+            1.261,
+            1.6296,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "107%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "104%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "127%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "140%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "170%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "134%+173%",
+              "template": "重击伤害|{param6:P}+{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.06502,
+            1.0403,
+            1.26896,
+            1.39668,
+            1.69538,
+            1.339,
+            1.7304,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "113%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "110%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "134%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "148%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "179%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "142%+183%",
+              "template": "重击伤害|{param6:P}+{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.12706,
+            1.1009,
+            1.34288,
+            1.47804,
+            1.79414,
+            1.417,
+            1.8312,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "119%",
+              "template": "一段伤害|{param1:P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "116%",
+              "template": "二段伤害|{param2:P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "142%",
+              "template": "三段伤害|{param3:P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "156%",
+              "template": "四段伤害|{param4:P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "189%",
+              "template": "五段伤害|{param5:P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "150%+193%",
+              "template": "重击伤害|{param6:P}+{param7:P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.1891,
+            1.1615,
+            1.4168,
+            1.5594,
+            1.8929,
+            1.495,
+            1.932,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10127,
+      "kind": "skill",
+      "name": "冰雾剑",
+      "description": "挥动武器向前刺击，释放极寒冰雾，对前方造成冰元素伤害，并在身旁凝结栗烈寒星。\n\n栗烈寒星\n·将跟随队伍中自己的角色，并间歇性发射冰晶攻击附近的敌人，造成冰元素伤害。\n辉映·星超导：栗烈寒星将不再间歇性发射冰晶，而是会在旅行者的普通攻击、重击或下落攻击命中敌人时，发射一枚冰晶，协同攻击敌人，每0.2秒最多触发一次。\n·冰晶命中敌人时，将为旅行者积攒1层寒辉，该效果至多积攒8层。\n·不处于战斗状态下时，寒辉将在30秒后清除。\n\n和派蒙一起观察过雾凇的凝成。",
+      "descriptionRaw": "挥动武器向前刺击，释放极寒冰雾，对前方造成<color=#99FFFFFF>冰元素伤害</color>，并在身旁凝结栗烈寒星。\\n\\n<color=#FFD780FF>栗烈寒星</color>\\n·将跟随队伍中自己的角色，并间歇性发射冰晶攻击附近的敌人，造成<color=#99FFFFFF>冰元素伤害</color>。\\n<color=#FFD780FF>辉映·星超导</color>：栗烈寒星将不再间歇性发射冰晶，而是会在旅行者的普通攻击、重击或下落攻击命中敌人时，发射一枚冰晶，协同攻击敌人，每0.2秒最多触发一次。\\n·冰晶命中敌人时，将为旅行者积攒1层{LINK#N10050002}<color=#FFD780FF>寒辉</color>{/LINK}，该效果至多积攒8层。\\n·不处于战斗状态下时，<color=#FFD780FF>寒辉</color>将在30秒后清除。\\n\\n<i>和派蒙一起观察过雾凇的凝成。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_PlayerIce_01",
+        "path": "icons/skills/Skill_E_PlayerIce_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_PlayerIce_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "91.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "21.4%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.9168,
+            0.21392,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104365,
+              "name": "「慈爱」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104365"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "98.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "23.0%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            0.98556,
+            0.229964,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "105.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "24.6%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.05432,
+            0.246008,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "114.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "26.7%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.146,
+            0.2674,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "121.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "28.3%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.21476,
+            0.283444,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "128.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "29.9%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.28352,
+            0.299488,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "137.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "32.1%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.3752,
+            0.32088,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "146.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "34.2%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.46688,
+            0.342272,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "155.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "36.4%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.55856,
+            0.363664,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "165.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "38.5%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.65024,
+            0.385056,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "174.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "40.6%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.74192,
+            0.406448,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "183.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "42.8%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.8336,
+            0.42784,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "194.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "45.5%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            1.9482,
+            0.45458,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "206.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "48.1%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.0628,
+            0.48132,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "217.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "冰晶伤害",
+              "value": "50.8%",
+              "template": "冰晶伤害|{param2:F1P}"
+            },
+            {
+              "label": "栗烈寒星持续时间",
+              "value": "12.0秒",
+              "template": "栗烈寒星持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            }
+          ],
+          "params": [
+            2.1774,
+            0.50806,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10128,
+      "kind": "burst",
+      "name": "聚冰成锋",
+      "description": "使用冰元素之力凝聚投矛，向敌人掷出，造成多次冰元素伤害。\n施放时，旅行者会消耗所有寒辉层数，提升本次元素爆发造成的伤害；若消耗了8层寒辉，还会使投矛造成伤害的次数提升。\n\n辉映·星烁：本次元素爆发改为造成视为对应星烁反应伤害的冰元素伤害。\n\n和派蒙一起感受过冰凌的锋利。",
+      "descriptionRaw": "使用冰元素之力凝聚投矛，向敌人掷出，造成多次<color=#99FFFFFF>冰元素伤害</color>。\\n施放时，旅行者会消耗所有{LINK#N10050002}<color=#FFD780FF>寒辉</color>{/LINK}层数，提升本次元素爆发造成的伤害；若消耗了8层<color=#FFD780FF>寒辉</color>，还会使投矛造成伤害的次数提升。\\n\\n{LINK#N11500004}<color=#FFD780FF>辉映·星烁</color>{/LINK}：本次元素爆发改为造成视为对应星烁反应伤害的<color=#99FFFFFF>冰元素伤害</color>。\\n\\n<i>和派蒙一起感受过冰凌的锋利。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_PlayerIce_01",
+        "path": "icons/skills/Skill_S_PlayerIce_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_PlayerIce_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "55.1%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "2.8%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "36.8%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "1.8%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "55.1%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "2.8%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.55131,
+            0.027565,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.36754,
+            0.018377,
+            0.55131,
+            0.027565,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104365,
+              "name": "「慈爱」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104365"
+            },
+            {
+              "id": 112149,
+              "name": "嵌合种",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112149"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "59.3%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "3.0%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "39.5%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "2.0%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "59.3%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "3.0%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.592658,
+            0.029633,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.395105,
+            0.019755,
+            0.592658,
+            0.029633,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "63.4%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "3.2%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "42.3%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "2.1%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "63.4%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "3.2%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.634007,
+            0.0317,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.422671,
+            0.021134,
+            0.634007,
+            0.0317,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104372,
+              "name": "「荣光」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104372"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "68.9%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "3.4%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "45.9%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "2.3%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "68.9%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "3.4%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.689137,
+            0.034457,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.459425,
+            0.022971,
+            0.689137,
+            0.034457,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "73.0%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "3.7%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "48.7%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "2.4%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "73.0%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "3.7%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.730486,
+            0.036524,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.48699,
+            0.02435,
+            0.730486,
+            0.036524,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104369,
+              "name": "「坚忍」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104369"
+            },
+            {
+              "id": 112150,
+              "name": "并生嵌合胞",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112150"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "77.2%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "3.9%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "51.5%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "2.6%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "77.2%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "3.9%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.771834,
+            0.038592,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.514556,
+            0.025728,
+            0.771834,
+            0.038592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "82.7%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "4.1%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "55.1%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "2.8%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "82.7%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "4.1%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.826965,
+            0.041348,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.55131,
+            0.027565,
+            0.826965,
+            0.041348,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "88.2%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "4.4%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "58.8%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "2.9%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "88.2%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "4.4%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.882096,
+            0.044105,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.588064,
+            0.029403,
+            0.882096,
+            0.044105,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104370,
+              "name": "「坚忍」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104370"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "93.7%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "4.7%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "62.5%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "3.1%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "93.7%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "4.7%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.937227,
+            0.046861,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.624818,
+            0.031241,
+            0.937227,
+            0.046861,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104373,
+              "name": "「荣光」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104373"
+            },
+            {
+              "id": 112151,
+              "name": "源生嵌合体",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112151"
+            },
+            {
+              "id": 113075,
+              "name": "升扬样本·王族",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113075"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "99.2%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "5.0%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "66.2%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "3.3%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "99.2%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "5.0%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            0.992358,
+            0.049618,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.661572,
+            0.033079,
+            0.992358,
+            0.049618,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "104.7%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "5.2%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "69.8%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "3.5%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "104.7%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "5.2%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.047489,
+            0.052374,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.698326,
+            0.034916,
+            1.047489,
+            0.052374,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "110.3%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "5.5%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "73.5%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "3.7%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "110.3%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "5.5%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.10262,
+            0.055131,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.73508,
+            0.036754,
+            1.10262,
+            0.055131,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "117.2%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "5.9%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "78.1%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "3.9%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "117.2%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "5.9%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.171534,
+            0.058577,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.781022,
+            0.039051,
+            1.171534,
+            0.058577,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "124.0%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "6.2%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "82.7%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "4.1%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "124.0%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "6.2%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.240447,
+            0.062022,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.826965,
+            0.041348,
+            1.240447,
+            0.062022,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "投矛单段伤害",
+              "value": "130.9%",
+              "template": "投矛单段伤害|{param1:F1P}"
+            },
+            {
+              "label": "寒辉伤害提升",
+              "value": "6.5%",
+              "template": "寒辉伤害提升|{param2:F1P}"
+            },
+            {
+              "label": "星超导投矛单段伤害",
+              "value": "87.3%",
+              "template": "星超导投矛单段伤害|{param8:F1P}"
+            },
+            {
+              "label": "星超导寒辉伤害提升",
+              "value": "4.4%",
+              "template": "星超导寒辉伤害提升|{param9:F1P}"
+            },
+            {
+              "label": "星扩散投矛单段伤害",
+              "value": "130.9%",
+              "template": "星扩散投矛单段伤害|{param10:F1P}"
+            },
+            {
+              "label": "星扩散寒辉伤害提升",
+              "value": "6.5%",
+              "template": "星扩散寒辉伤害提升|{param11:F1P}"
+            },
+            {
+              "label": "攻击段数",
+              "value": "3",
+              "template": "攻击段数|{param3:I}"
+            },
+            {
+              "label": "满层寒辉额外攻击段数",
+              "value": "2",
+              "template": "满层寒辉额外攻击段数|{param4:I}"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.309361,
+            0.065468,
+            3,
+            2,
+            8,
+            15,
+            60,
+            0.872907,
+            0.043645,
+            1.309361,
+            0.065468,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 821,
+      "name": "自锐的凛冰",
+      "description": "辉映·星超导：栗烈寒星存在期间，旅行者的普通攻击、重击、下落攻击将转为造成无法被附魔覆盖的冰元素伤害，且造成的伤害提升，提升值相当于旅行者攻击力的80%。",
+      "descriptionRaw": "<color=#FFD780FF>辉映·星超导</color>：<color=#FFD780FF>栗烈寒星</color>存在期间，旅行者的普通攻击、重击、下落攻击将转为造成无法被附魔覆盖的<color=#99FFFFFF>冰元素伤害</color>，且造成的伤害提升，提升值相当于旅行者攻击力的80%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_PlayerIce_05",
+        "path": "icons/talents/UI_Talent_S_PlayerIce_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_PlayerIce_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 822,
+      "name": "通明的冽冰",
+      "description": "旅行者的元素精通提升，提升值相当于旅行者攻击力的8%。通过这种方式，至多使旅行者的元素精通提升160点。",
+      "descriptionRaw": "旅行者的元素精通提升，提升值相当于旅行者攻击力的8%。通过这种方式，至多使旅行者的元素精通提升160点。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_PlayerIce_06",
+        "path": "icons/talents/UI_Talent_S_PlayerIce_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_PlayerIce_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 823,
+      "name": "星耀祝礼·幻变冰镜",
+      "description": "处于极星辉域中时/队伍中的角色在附近触发星扩散反应后的8秒内，旅行者将分别进入辉映·星超导/辉映·星扩散状态。\n队伍中的角色触发超导/冰元素扩散反应时，将转为触发星超导/星扩散反应，且基于旅行者的攻击力，提升队伍中角色造成的上述反应的基础伤害：每100点攻击力都将提升0.35%上述反应的基础伤害，至多通过这种方式提升7%伤害。",
+      "descriptionRaw": "处于{LINK#N11330003}<color=#FFD780FF>极星辉域</color>{/LINK}中时/队伍中的角色在附近触发星扩散反应后的8秒内，旅行者将分别进入<color=#FFD780FF>辉映·星超导</color>/<color=#FFD780FF>辉映·星扩散</color>状态。\\n队伍中的角色触发超导/冰元素扩散反应时，将转为触发星超导/星扩散反应，且基于旅行者的攻击力，提升队伍中角色造成的上述反应的基础伤害：每100点攻击力都将提升0.35%上述反应的基础伤害，至多通过这种方式提升7%伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_PlayerIce_07",
+        "path": "icons/talents/UI_Talent_S_PlayerIce_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_PlayerIce_07.png"
+      }
+    },
+    {
+      "slot": 9,
+      "skillId": 851,
+      "name": "异邦的层冰",
+      "description": "从过往的旅途中，汲取全新的力量。每与一种元素进行过共鸣，便会获得额外的强化效果。\n\n此外，队伍中附近的角色造成星超导反应伤害或星扩散反应伤害时，旅行者将获得一层「凝冰之刃」，每2秒至多通过此方式获得1层「凝冰之刃」，至多叠加3层。拥有3层「凝冰之刃」时进行重击，会消耗所有的「凝冰之刃」，转为进行特殊的重击·冰凝。\n\n重击·冰凝\n·将造成伤害更高的冰元素伤害，伤害提升相当于旅行者攻击力的140%，并使旅行者获得2层寒辉。\n·每15秒至多进行一次重击·冰凝。此外，突破天赋「自锐的凛冰」的伤害加成效果对重击·冰凝无效。\n辉映·星烁：重击·冰凝改为造成视为对应星烁反应伤害的冰元素伤害。",
+      "descriptionRaw": "从过往的旅途中，汲取全新的力量。每与一种元素进行过共鸣，便会获得额外的{LINK#N10050001}<color=#FFD780FF>强化效果</color>{/LINK}。\\n\\n此外，队伍中附近的角色造成星超导反应伤害或星扩散反应伤害时，旅行者将获得一层「凝冰之刃」，每2秒至多通过此方式获得1层「凝冰之刃」，至多叠加3层。拥有3层「凝冰之刃」时进行重击，会消耗所有的「凝冰之刃」，转为进行特殊的<color=#FFD780FF>重击·冰凝</color>。\\n\\n<color=#FFD780FF>重击·冰凝</color>\\n·将造成伤害更高的<color=#99FFFFFF>冰元素伤害</color>，伤害提升相当于旅行者攻击力的140%，并使旅行者获得2层{LINK#N10050002}<color=#FFD780FF>寒辉</color>{/LINK}。\\n·每15秒至多进行一次<color=#FFD780FF>重击·冰凝</color>。此外，突破天赋「自锐的凛冰」的伤害加成效果对<color=#FFD780FF>重击·冰凝</color>无效。\\n{LINK#N11500004}<color=#FFD780FF>辉映·星烁</color>{/LINK}：<color=#FFD780FF>重击·冰凝</color>改为造成视为对应星烁反应伤害的<color=#99FFFFFF>冰元素伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_PlayerIce_08",
+        "path": "icons/talents/UI_Talent_S_PlayerIce_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_PlayerIce_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 81,
+      "name": "渐肃的凝冰",
+      "description": "旅行者造成了星烁反应伤害时，将为自身恢复5点元素能量，此效果至多每0.5秒触发1次。",
+      "descriptionRaw": "旅行者造成了星烁反应伤害时，将为自身恢复5点元素能量，此效果至多每0.5秒触发1次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_PlayerIce_01",
+        "path": "icons/constellations/UI_Talent_S_PlayerIce_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_PlayerIce_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 82,
+      "name": "嗡鸣的陨冰",
+      "description": "元素战技冰雾剑发射的冰晶命中敌人后，还会使当前场上角色的元素精通提升60点，持续5秒。\n此外，若受到上述效果影响的角色触发了星烁反应，或造成了星烁反应伤害，则持续时间内，上述效果改为提升120点元素精通。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S10127}冰雾剑{/LINK}</color>发射的<color=#FFD780FF>冰晶</color>命中敌人后，还会使当前场上角色的元素精通提升60点，持续5秒。\\n此外，若受到上述效果影响的角色触发了星烁反应，或造成了星烁反应伤害，则持续时间内，上述效果改为提升120点元素精通。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_PlayerIce_02",
+        "path": "icons/constellations/UI_Talent_S_PlayerIce_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_PlayerIce_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 83,
+      "name": "断金的锐冰",
+      "description": "元素爆发聚冰成锋的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S10128}聚冰成锋{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_PlayerIce_01",
+        "path": "icons/constellations/UI_Talent_U_PlayerIce_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_PlayerIce_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 84,
+      "name": "不化的顽冰",
+      "description": "元素战技冰雾剑创造的栗烈寒星存在时间延长25%。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S10127}冰雾剑{/LINK}</color>创造的<color=#FFD780FF>栗烈寒星</color>存在时间延长25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_PlayerIce_03",
+        "path": "icons/constellations/UI_Talent_S_PlayerIce_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_PlayerIce_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 85,
+      "name": "深寒的雾冰",
+      "description": "元素战技冰雾剑的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S10127}冰雾剑{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_PlayerIce_02",
+        "path": "icons/constellations/UI_Talent_U_PlayerIce_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_PlayerIce_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 86,
+      "name": "肃杀的熙冰",
+      "description": "施放元素爆发聚冰成锋时，每消耗1层寒辉，队伍中其他角色造成的星烁反应伤害提升5%，至多通过这种方式提升40%，持续15秒。",
+      "descriptionRaw": "施放元素爆发<color=#FFD780FF>{LINK#S10128}聚冰成锋{/LINK}</color>时，每消耗1层{LINK#N10050002}<color=#FFD780FF>寒辉</color>{/LINK}，队伍中其他角色造成的星烁反应伤害提升5%，至多通过这种方式提升40%，持续15秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_PlayerIce_04",
+        "path": "icons/constellations/UI_Talent_S_PlayerIce_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_PlayerIce_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N10050002": {
+      "id": 10050002,
+      "name": "寒辉",
+      "description": "旅行者凝结的栗烈寒星发射冰晶命中敌人时，或解锁天赋异邦的层冰后进行重击·冰凝后，将会获得的特殊效果。该效果至多叠加8层。\n施放元素爆发聚冰成锋时，旅行者会消耗所有的寒辉层数，提升本次元素爆发造成的伤害。若消耗层数为8层，则还会提升本次元素爆发造成伤害的段数。",
+      "descriptionRaw": "旅行者凝结的<color=#FFD780FF>栗烈寒星</color>发射冰晶命中敌人时，或解锁天赋<color=#FFD780FF>异邦的层冰</color>后进行<color=#FFD780FF>重击·冰凝</color>后，将会获得的特殊效果。该效果至多叠加8层。\\n施放元素爆发<color=#FFD780FF>聚冰成锋</color>时，旅行者会消耗所有的<color=#FFD780FF>寒辉</color>层数，提升本次元素爆发造成的伤害。若消耗层数为8层，则还会提升本次元素爆发造成伤害的段数。"
+    },
+    "N11500004": {
+      "id": 11500004,
+      "name": "辉映·星烁",
+      "description": "辉映·星超导与辉映·星扩散统称为辉映·星烁状态。\n角色同时只能受到一种辉映状态影响，且优先被辉映·星超导影响。",
+      "descriptionRaw": "<color=#FFD780FF>辉映·星超导</color>与<color=#FFD780FF>辉映·星扩散</color>统称为<color=#FFD780FF>辉映·星烁</color>状态。\\n角色同时只能受到一种辉映状态影响，且优先被<color=#FFD780FF>辉映·星超导</color>影响。"
+    },
+    "N11330003": {
+      "id": 11330003,
+      "name": "极星辉域",
+      "description": "触发星超导反应时，附近的区域会短暂变化为极星辉域；处于极星辉域中时，特定角色将会进入辉映·星超导状态，使其不同技能分别获得对应的强化效果。",
+      "descriptionRaw": "触发星超导反应时，附近的区域会短暂变化为<color=#FFD780FF>极星辉域</color>；处于极星辉域中时，特定角色将会进入<color=#FFD780FF>辉映·星超导</color>状态，使其不同技能分别获得对应的强化效果。"
+    },
+    "N10050001": {
+      "id": 10050001,
+      "name": "额外强化效果",
+      "description": "每与一种元素进行过共鸣，旅行者便会获得对应的属性提升：\n风元素：暴击率提升10%；\n岩元素：防御力提升20%；\n雷元素：元素充能效率提升20%；\n草元素：元素精通提升60点；\n水元素：生命值提升20%；\n火元素：攻击力提升20%；\n冰元素：暴击伤害提升20%。",
+      "descriptionRaw": "每与一种元素进行过共鸣，旅行者便会获得对应的属性提升：\\n<color=#80FFD7FF>风元素</color>：暴击率提升10%；\\n<color=#FFE699FF>岩元素</color>：防御力提升20%；\\n<color=#FFACFFFF>雷元素</color>：元素充能效率提升20%；\\n<color=#99FF88FF>草元素</color>：元素精通提升60点；\\n<color=#80C0FFFF>水元素</color>：生命值提升20%；\\n<color=#FF9999FF>火元素</color>：攻击力提升20%；\\n<color=#99FFFFFF>冰元素</color>：暴击伤害提升20%。"
+    }
+  }
+}

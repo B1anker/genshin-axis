@@ -1,0 +1,4712 @@
+{
+  "id": "nefer",
+  "yattaId": "10000122",
+  "catalogId": null,
+  "inCatalog": false,
+  "name": "奈芙尔",
+  "originalName": "奈芙尔",
+  "route": "Nefer",
+  "title": "湮沙的秘闻",
+  "detail": "神通广大的「秘闻馆」之主。",
+  "rarity": 5,
+  "element": "dendro",
+  "elementName": "草",
+  "weaponType": "catalyst",
+  "weaponTypeName": "法器",
+  "region": "NODKRAI",
+  "regionName": "挪德卡莱",
+  "native": "秘闻馆",
+  "constellationName": "游棋座",
+  "bodyType": "LADY",
+  "birthday": [
+    5,
+    9
+  ],
+  "release": 1760994000,
+  "cv": {
+    "EN": "阿什莉·哈达德",
+    "CHS": "曾彤",
+    "JP": "水树奈奈",
+    "KR": "元以斯帖"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Nefer",
+    "path": "icons/characters/UI_AvatarIcon_Nefer.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Nefer.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL_HURT",
+    "name": "暴击伤害"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 988.9742,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 26.8128,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 62.2232,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 847.95593,
+            "displayValue": 847.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 53.352,
+            "displayValue": 53.35,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 22.987871,
+            "displayValue": 22.99,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104131,
+            "name": "生长碧翡碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104131"
+          },
+          {
+            "id": 112125,
+            "name": "磨损的执凭",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112125"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1450.4509,
+            "displayValue": 1450.45,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 91.26,
+            "displayValue": 91.26,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 39.32136,
+            "displayValue": 39.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112125,
+            "name": "磨损的执凭",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112125"
+          },
+          {
+            "id": 113079,
+            "name": "漫光的辉角",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113079"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2253.7776,
+            "displayValue": 2253.78,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 141.804,
+            "displayValue": 141.8,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 61.099342,
+            "displayValue": 61.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112126,
+            "name": "精致的执凭",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112126"
+          },
+          {
+            "id": 113079,
+            "name": "漫光的辉角",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113079"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2856.2727,
+            "displayValue": 2856.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 179.712,
+            "displayValue": 179.71,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 77.43283,
+            "displayValue": 77.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112126,
+            "name": "精致的执凭",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112126"
+          },
+          {
+            "id": 113079,
+            "name": "漫光的辉角",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113079"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3458.7676,
+            "displayValue": 3458.77,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 217.62,
+            "displayValue": 217.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 93.76632,
+            "displayValue": 93.77,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112127,
+            "name": "霜镌的执凭",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112127"
+          },
+          {
+            "id": 113079,
+            "name": "漫光的辉角",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113079"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4061.2627,
+            "displayValue": 4061.26,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 255.528,
+            "displayValue": 255.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 110.09981,
+            "displayValue": 110.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.384,
+            "displayValue": 38.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101263,
+            "name": "月落银",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101263"
+          },
+          {
+            "id": 104134,
+            "name": "生长碧翡",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104134"
+          },
+          {
+            "id": 112127,
+            "name": "霜镌的执凭",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112127"
+          },
+          {
+            "id": 113079,
+            "name": "漫光的辉角",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113079"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 988.97,
+      "atk": 26.81,
+      "def": 62.22
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2565.4,
+      "atk": 69.55,
+      "def": 161.41
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3413.36,
+      "atk": 92.54,
+      "def": 214.76
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5107.47,
+      "atk": 138.47,
+      "def": 321.35
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5709.96,
+      "atk": 154.8,
+      "def": 359.26,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6569.38,
+      "atk": 178.1,
+      "def": 413.33,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7372.71,
+      "atk": 199.88,
+      "def": 463.87,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8241.03,
+      "atk": 223.42,
+      "def": 518.5,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 8843.52,
+      "atk": 239.76,
+      "def": 556.41,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9719.75,
+      "atk": 263.51,
+      "def": 611.54,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10322.25,
+      "atk": 279.85,
+      "def": 649.45,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11208.37,
+      "atk": 303.87,
+      "def": 705.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 11810.86,
+      "atk": 320.2,
+      "def": 743.11,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12703.91,
+      "atk": 344.42,
+      "def": 799.3,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13154.88,
+      "atk": 383.16,
+      "def": 827.67,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13606.84,
+      "atk": 421.91,
+      "def": 856.11,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11221,
+      "kind": "normal",
+      "name": "游虵吐信",
+      "description": "普通攻击 \n以游蛇般凶锐与优雅的仪态，进行至多四段的踢击，造成草元素伤害。\n\n重击 \n进入蛇行状态，以消耗体力为代价，进行至多2.5秒的高速移动。松开技能、持续时间结束或体力耗尽时，奈芙尔将退出蛇行状态，并额外消耗一定体力，对敌人造成草元素伤害；处于「影舞」状态下时，额外消耗的体力会降低。\n此外，奈芙尔处于蛇行状态下时，施放元素战技弈术·千夜一舞或进行冲刺不会使奈芙尔退出蛇行状态。\n\n下落攻击 \n凝聚草元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成草元素范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color> \\n以游蛇般凶锐与优雅的仪态，进行至多四段的踢击，造成<color=#99FF88FF>草元素伤害</color>。\\n\\n<color=#FFD780FF>重击</color> \\n进入蛇行状态，以消耗体力为代价，进行至多2.5秒的高速移动。松开技能、持续时间结束或体力耗尽时，奈芙尔将退出蛇行状态，并额外消耗一定体力，对敌人造成<color=#99FF88FF>草元素伤害</color>；处于{LINK#N11220001}<color=#FFD780FF>「影舞」</color>{/LINK}状态下时，额外消耗的体力会降低。\\n此外，奈芙尔处于蛇行状态下时，施放元素战技<color=#FFD780FF>{LINK#S11222}弈术·千夜一舞{/LINK}</color>或进行冲刺不会使奈芙尔退出蛇行状态。\\n\\n<color=#FFD780FF>下落攻击</color> \\n凝聚草元素的力量，从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成<color=#99FF88FF>草元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_Catalyst_MD",
+        "path": "icons/skills/Skill_A_Catalyst_MD.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_Catalyst_MD.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "38.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "37.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "25.2%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "61.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "130.9%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.380712,
+            0.37564,
+            0.2524,
+            0.609944,
+            1.3088,
+            18.15,
+            50,
+            0.568288,
+            1.136335,
+            1.419344,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104359,
+              "name": "「乐园」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104359"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "40.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "40.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "27.1%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "65.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "140.7%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.409265,
+            0.403813,
+            0.27133,
+            0.65569,
+            1.40696,
+            18.15,
+            50,
+            0.614544,
+            1.228828,
+            1.534872,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "43.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "43.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "29.0%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "70.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "150.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.437819,
+            0.431986,
+            0.29026,
+            0.701436,
+            1.50512,
+            18.15,
+            50,
+            0.6608,
+            1.32132,
+            1.6504,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "47.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "47.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "31.6%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "76.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "163.6%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.47589,
+            0.46955,
+            0.3155,
+            0.76243,
+            1.636,
+            18.15,
+            50,
+            0.72688,
+            1.453452,
+            1.81544,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "50.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "33.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "80.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "173.4%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.504443,
+            0.497723,
+            0.33443,
+            0.808176,
+            1.73416,
+            18.15,
+            50,
+            0.773136,
+            1.545944,
+            1.930968,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "35.3%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "85.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "183.2%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.532997,
+            0.525896,
+            0.35336,
+            0.853922,
+            1.83232,
+            18.15,
+            50,
+            0.826,
+            1.65165,
+            2.063,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "57.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "56.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "37.9%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "91.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "196.3%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.571068,
+            0.56346,
+            0.3786,
+            0.914916,
+            1.9632,
+            18.15,
+            50,
+            0.898688,
+            1.796995,
+            2.244544,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "40.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "97.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "209.4%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.609139,
+            0.601024,
+            0.40384,
+            0.97591,
+            2.09408,
+            18.15,
+            50,
+            0.971376,
+            1.94234,
+            2.426088,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "63.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "42.9%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "103.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "222.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.64721,
+            0.638588,
+            0.42908,
+            1.036905,
+            2.22496,
+            18.15,
+            50,
+            1.044064,
+            2.087686,
+            2.607632,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "67.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "45.4%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "109.8%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "235.6%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.685282,
+            0.676152,
+            0.45432,
+            1.097899,
+            2.35584,
+            18.15,
+            50,
+            1.12336,
+            2.246244,
+            2.80568,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "48.0%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "115.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "248.7%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.723353,
+            0.713716,
+            0.47956,
+            1.158894,
+            2.48672,
+            18.15,
+            50,
+            1.202656,
+            2.404802,
+            3.003728,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "50.5%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "122.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "261.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.761424,
+            0.75128,
+            0.5048,
+            1.219888,
+            2.6176,
+            18.15,
+            50,
+            1.281952,
+            2.563361,
+            3.201776,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "80.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "79.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.6%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "129.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "278.1%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.809013,
+            0.798235,
+            0.53635,
+            1.296131,
+            2.7812,
+            18.15,
+            50,
+            1.361248,
+            2.721919,
+            3.399824,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "85.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "84.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "56.8%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "137.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "294.5%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.856602,
+            0.84519,
+            0.5679,
+            1.372374,
+            2.9448,
+            18.15,
+            50,
+            1.440544,
+            2.880478,
+            3.597872,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "90.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "59.9%*2",
+              "template": "三段伤害|{param3:F1P}*2"
+            },
+            {
+              "label": "四段伤害",
+              "value": "144.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "310.8%",
+              "template": "重击伤害|{param5:F1P}"
+            },
+            {
+              "label": "重击蓄力持续体力消耗",
+              "value": "18.1点/秒",
+              "template": "重击蓄力持续体力消耗|{param6:F1}点/秒"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "50.0点",
+              "template": "重击体力消耗|{param7:F1}点"
+            },
+            {
+              "label": "影舞状态下重击体力消耗",
+              "value": "25.0点",
+              "template": "影舞状态下重击体力消耗|{param11:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param8:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param9:P}/{param10:P}"
+            }
+          ],
+          "params": [
+            0.904191,
+            0.892145,
+            0.59945,
+            1.448617,
+            3.1084,
+            18.15,
+            50,
+            1.51984,
+            3.039036,
+            3.79592,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11222,
+      "kind": "skill",
+      "name": "弈术·千夜一舞",
+      "description": "如月色的轻纱般缠绵，又如寒夜的砂海般凛冽的倾国之舞。奈芙尔向前方突进一段距离，造成草元素范围伤害，并进入「影舞」状态。\n处于「影舞」状态下时，若拥有至少1枚草露，奈芙尔施放的重击将会被替换为特殊的、不消耗体力的重击幻戏。「影舞」状态下将提高奈芙尔的抗打断能力。\n\n初始拥有2次可用次数。\n\n「世事如棋局，棋手们总是隐藏在帷幕之后。若是不想在不知不觉间坠入罗网，就必须掌握充足的情报，这便是『秘闻』的意义。」",
+      "descriptionRaw": "如月色的轻纱般缠绵，又如寒夜的砂海般凛冽的倾国之舞。奈芙尔向前方突进一段距离，造成<color=#99FF88FF>草元素范围伤害</color>，并进入{LINK#N11220001}<color=#FFD780FF>「影舞」</color>{/LINK}状态。\\n处于「影舞」状态下时，若拥有至少1枚{LINK#N11190008}<color=#FFD780FF>草露</color>{/LINK}，奈芙尔施放的重击将会被替换为特殊的、不消耗体力的重击{LINK#N11220002}<color=#FFD780FF>幻戏</color>{/LINK}。「影舞」状态下将提高奈芙尔的抗打断能力。\\n\\n初始拥有2次可用次数。\\n\\n<i>「世事如棋局，棋手们总是隐藏在帷幕之后。若是不想在不知不觉间坠入罗网，就必须掌握充足的情报，这便是『秘闻』的意义。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Nefer_01",
+        "path": "icons/skills/Skill_S_Nefer_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Nefer_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "76.4%攻击力+152.8%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "24.6%攻击力+49.3%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "32.0%攻击力+64.1%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "96.0%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "96.0%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "128.0%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            0.76384,
+            1.52768,
+            3,
+            9,
+            0.2464,
+            0.4928,
+            0.32032,
+            0.64064,
+            0.96,
+            0.96,
+            1.28,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104359,
+              "name": "「乐园」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104359"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "82.1%攻击力+164.2%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "26.5%攻击力+53.0%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "34.4%攻击力+68.9%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "103.2%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "103.2%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "137.6%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            0.821128,
+            1.642256,
+            3,
+            9,
+            0.26488,
+            0.52976,
+            0.344344,
+            0.688688,
+            1.032,
+            1.032,
+            1.376,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "87.8%攻击力+175.7%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "28.3%攻击力+56.7%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "36.8%攻击力+73.7%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "110.4%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "110.4%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "147.2%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            0.878416,
+            1.756832,
+            3,
+            9,
+            0.28336,
+            0.56672,
+            0.368368,
+            0.736736,
+            1.104,
+            1.104,
+            1.472,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "95.5%攻击力+191.0%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "30.8%攻击力+61.6%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "40.0%攻击力+80.1%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "120.0%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "120.0%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "160.0%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            0.9548,
+            1.9096,
+            3,
+            9,
+            0.308,
+            0.616,
+            0.4004,
+            0.8008,
+            1.2,
+            1.2,
+            1.6,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "101.2%攻击力+202.4%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "32.6%攻击力+65.3%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "42.4%攻击力+84.9%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "127.2%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "127.2%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "169.6%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.012088,
+            2.024176,
+            3,
+            9,
+            0.32648,
+            0.65296,
+            0.424424,
+            0.848848,
+            1.272,
+            1.272,
+            1.696,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "106.9%攻击力+213.9%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "34.5%攻击力+69.0%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "44.8%攻击力+89.7%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "134.4%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "134.4%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "179.2%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.069376,
+            2.138752,
+            3,
+            9,
+            0.34496,
+            0.68992,
+            0.448448,
+            0.896896,
+            1.344,
+            1.344,
+            1.792,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "114.6%攻击力+229.2%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "37.0%攻击力+73.9%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "48.0%攻击力+96.1%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "144.0%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "144.0%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "192.0%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.14576,
+            2.29152,
+            3,
+            9,
+            0.3696,
+            0.7392,
+            0.48048,
+            0.96096,
+            1.44,
+            1.44,
+            1.92,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "122.2%攻击力+244.4%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "39.4%攻击力+78.8%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "51.3%攻击力+102.5%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "153.6%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "153.6%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "204.8%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.222144,
+            2.444288,
+            3,
+            9,
+            0.39424,
+            0.78848,
+            0.512512,
+            1.025024,
+            1.536,
+            1.536,
+            2.048,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "129.9%攻击力+259.7%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "41.9%攻击力+83.8%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "54.5%攻击力+108.9%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "163.2%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "163.2%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "217.6%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.298528,
+            2.597056,
+            3,
+            9,
+            0.41888,
+            0.83776,
+            0.544544,
+            1.089088,
+            1.632,
+            1.632,
+            2.176,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "137.5%攻击力+275.0%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "44.4%攻击力+88.7%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "57.7%攻击力+115.3%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "172.8%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "172.8%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "230.4%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.374912,
+            2.749824,
+            3,
+            9,
+            0.44352,
+            0.88704,
+            0.576576,
+            1.153152,
+            1.728,
+            1.728,
+            2.304,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "145.1%攻击力+290.3%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "46.8%攻击力+93.6%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "60.9%攻击力+121.7%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "182.4%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "182.4%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "243.2%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.451296,
+            2.902592,
+            3,
+            9,
+            0.46816,
+            0.93632,
+            0.608608,
+            1.217216,
+            1.824,
+            1.824,
+            2.432,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "152.8%攻击力+305.5%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "49.3%攻击力+98.6%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "64.1%攻击力+128.1%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "192.0%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "192.0%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "256.0%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.52768,
+            3.05536,
+            3,
+            9,
+            0.4928,
+            0.9856,
+            0.64064,
+            1.28128,
+            1.92,
+            1.92,
+            2.56,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "162.3%攻击力+324.6%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "52.4%攻击力+104.7%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "68.1%攻击力+136.1%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "204.0%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "204.0%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "272.0%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.62316,
+            3.24632,
+            3,
+            9,
+            0.5236,
+            1.0472,
+            0.68068,
+            1.36136,
+            2.04,
+            2.04,
+            2.72,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "171.9%攻击力+343.7%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "55.4%攻击力+110.9%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "72.1%攻击力+144.1%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "216.0%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "216.0%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "288.0%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.71864,
+            3.43728,
+            3,
+            9,
+            0.5544,
+            1.1088,
+            0.72072,
+            1.44144,
+            2.16,
+            2.16,
+            2.88,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "181.4%攻击力+362.8%元素精通",
+              "template": "技能伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身一段伤害",
+              "value": "58.5%攻击力+117.0%元素精通",
+              "template": "幻戏自身一段伤害|{param5:F1P}攻击力+{param6:F1P}元素精通"
+            },
+            {
+              "label": "幻戏自身二段伤害",
+              "value": "76.1%攻击力+152.2%元素精通",
+              "template": "幻戏自身二段伤害|{param7:F1P}攻击力+{param8:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影一段",
+              "value": "228.0%元素精通",
+              "template": "幻戏虚影一段|{param9:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影二段",
+              "value": "228.0%元素精通",
+              "template": "幻戏虚影二段|{param10:F1P}元素精通"
+            },
+            {
+              "label": "幻戏虚影三段",
+              "value": "304.0%元素精通",
+              "template": "幻戏虚影三段|{param11:F1P}元素精通"
+            },
+            {
+              "label": "幻戏可用次数",
+              "value": "3",
+              "template": "幻戏可用次数|{param3:I}"
+            },
+            {
+              "label": "影舞持续时间",
+              "value": "9.0秒",
+              "template": "影舞持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "9.0秒",
+              "template": "冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.81412,
+            3.62824,
+            3,
+            9,
+            0.5852,
+            1.1704,
+            0.76076,
+            1.52152,
+            2.28,
+            2.28,
+            3.04,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11225,
+      "kind": "burst",
+      "name": "圣约·真眸幻戏",
+      "description": "以图特的真视，向伪物的谜题奉上「解明」，对前方的敌人造成草元素范围伤害。施放时，奈芙尔还会消耗所有的「伪秘之帷」，提升本次元素爆发造成的伤害。\n\n在热砂的歌者们所传唱的古老诗篇中，鹮之王的馈赠与其说是祝福，不如说更像是诅咒。",
+      "descriptionRaw": "以图特的真视，向伪物的谜题奉上「解明」，对前方的敌人造成<color=#99FF88FF>草元素范围伤害</color>。施放时，奈芙尔还会消耗所有的{LINK#N11220003}<color=#FFD780FF>「伪秘之帷」</color>{/LINK}，提升本次元素爆发造成的伤害。\\n\\n<i>在热砂的歌者们所传唱的古老诗篇中，鹮之王的馈赠与其说是祝福，不如说更像是诅咒。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Nefer_01",
+        "path": "icons/skills/Skill_E_Nefer_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Nefer_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "224.6%攻击力+449.3%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "337.0%攻击力+673.9%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "13.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.2464,
+            4.4928,
+            3.3696,
+            6.7392,
+            0.13,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104359,
+              "name": "「乐园」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104359"
+            },
+            {
+              "id": 112125,
+              "name": "磨损的执凭",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112125"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "241.5%攻击力+483.0%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "362.2%攻击力+724.5%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "16.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.41488,
+            4.82976,
+            3.62232,
+            7.24464,
+            0.16,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "258.3%攻击力+516.7%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "387.5%攻击力+775.0%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "19.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.58336,
+            5.16672,
+            3.87504,
+            7.75008,
+            0.19,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "280.8%攻击力+561.6%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "421.2%攻击力+842.4%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "22.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.808,
+            5.616,
+            4.212,
+            8.424,
+            0.22,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "297.6%攻击力+595.3%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "446.5%攻击力+892.9%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "25.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.97648,
+            5.95296,
+            4.46472,
+            8.92944,
+            0.25,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104360,
+              "name": "「乐园」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104360"
+            },
+            {
+              "id": 112126,
+              "name": "精致的执凭",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112126"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "314.5%攻击力+629.0%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "471.7%攻击力+943.5%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "28.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            3.14496,
+            6.28992,
+            4.71744,
+            9.43488,
+            0.28,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "337.0%攻击力+673.9%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "505.4%攻击力+1010.9%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "31.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            3.3696,
+            6.7392,
+            5.0544,
+            10.1088,
+            0.31,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "359.4%攻击力+718.8%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "539.1%攻击力+1078.3%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "34.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            3.59424,
+            7.18848,
+            5.39136,
+            10.78272,
+            0.34,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "381.9%攻击力+763.8%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "572.8%攻击力+1145.7%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "37.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            3.81888,
+            7.63776,
+            5.72832,
+            11.45664,
+            0.37,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104361,
+              "name": "「乐园」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104361"
+            },
+            {
+              "id": 112127,
+              "name": "霜镌的执凭",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112127"
+            },
+            {
+              "id": 113074,
+              "name": "升扬样本·战车",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113074"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "404.4%攻击力+808.7%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "606.5%攻击力+1213.1%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "40.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            4.04352,
+            8.08704,
+            6.06528,
+            12.13056,
+            0.4,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "426.8%攻击力+853.6%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "640.2%攻击力+1280.4%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "43.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            4.26816,
+            8.53632,
+            6.40224,
+            12.80448,
+            0.43,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "449.3%攻击力+898.6%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "673.9%攻击力+1347.8%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "46.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            4.4928,
+            8.9856,
+            6.7392,
+            13.4784,
+            0.46,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "477.4%攻击力+954.7%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "716.0%攻击力+1432.1%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "49.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            4.7736,
+            9.5472,
+            7.1604,
+            14.3208,
+            0.49,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "505.4%攻击力+1010.9%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "758.2%攻击力+1516.3%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "52.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            5.0544,
+            10.1088,
+            7.5816,
+            15.1632,
+            0.52,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "533.5%攻击力+1067.0%元素精通",
+              "template": "一段伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "二段伤害",
+              "value": "800.3%攻击力+1600.6%元素精通",
+              "template": "二段伤害|{param3:F1P}攻击力+{param4:F1P}元素精通"
+            },
+            {
+              "label": "伤害提升",
+              "value": "55.0%每层伪秘之帷",
+              "template": "伤害提升|{param5:F1P}每层伪秘之帷"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            5.3352,
+            10.6704,
+            8.0028,
+            16.0056,
+            0.55,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 12221,
+      "name": "月下的豪赌",
+      "description": "依据队伍的月兆，奈芙尔将获得对应的强化效果。\n\n月兆·满辉：施放元素战技弈术·千夜一舞时，将使当前场上的草原核转化为「诳言之核」，且附近所有角色在接下来的15秒内触发月绽放反应时，将取代草原核与丰穰之核产生诳言之核。诳言之核无法触发超绽放与烈绽放反应，也无法迸发。\n奈芙尔施放重击或幻戏时，可以吸收附近一定范围内的诳言之核，每吸收一枚诳言之核，奈芙尔便会获得一层「伪秘之帷」效果；该效果叠加至3层或3层的持续时间刷新时，奈芙尔的元素精通提升100点，持续8秒。",
+      "descriptionRaw": "依据队伍的<color=#FFD780FF>月兆</color>，奈芙尔将获得对应的强化效果。\\n\\n<color=#FFD780FF>月兆·满辉</color>：施放元素战技<color=#FFD780FF>{LINK#S11222}弈术·千夜一舞{/LINK}</color>时，将使当前场上的草原核转化为「诳言之核」，且附近所有角色在接下来的15秒内触发月绽放反应时，将取代草原核与丰穰之核产生诳言之核。诳言之核无法触发超绽放与烈绽放反应，也无法迸发。\\n奈芙尔施放重击或{LINK#N11220002}<color=#FFD780FF>幻戏</color>{/LINK}时，可以吸收附近一定范围内的诳言之核，每吸收一枚诳言之核，奈芙尔便会获得一层{LINK#N11220003}<color=#FFD780FF>「伪秘之帷」</color>{/LINK}效果；该效果叠加至3层或3层的持续时间刷新时，奈芙尔的元素精通提升100点，持续8秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nefer_05",
+        "path": "icons/talents/UI_Talent_S_Nefer_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nefer_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 12222,
+      "name": "尘沙的女儿",
+      "description": "奈芙尔处于「影舞」状态下时，队伍中的角色触发月绽放反应后的5秒内，奈芙尔的蛇行状态还会额外为队伍提供草露；依据奈芙尔的元素精通超过500的部分，每100点元素精通都将使上述提供草露的效果提升10%，至多通过这种方式提升50%。",
+      "descriptionRaw": "奈芙尔处于{LINK#N11220001}<color=#FFD780FF>「影舞」</color>{/LINK}状态下时，队伍中的角色触发月绽放反应后的5秒内，奈芙尔的<color=#FFD780FF>{LINK#S11221}蛇行{/LINK}</color>状态还会额外为队伍提供{LINK#N11190008}<color=#FFD780FF>草露</color>{/LINK}；依据奈芙尔的元素精通超过500的部分，每100点元素精通都将使上述提供草露的效果提升10%，至多通过这种方式提升50%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nefer_06",
+        "path": "icons/talents/UI_Talent_S_Nefer_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nefer_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 12223,
+      "name": "月兆祝赐·廊下暮影",
+      "description": "队伍中的角色触发绽放反应时，将转为触发月绽放反应，且基于奈芙尔的元素精通，提升队伍中角色造成的月绽放反应的基础伤害：每点元素精通都将提升0.0175%月绽放反应的基础伤害，至多通过这种方式提升14%伤害。\n\n此外，奈芙尔在队伍中时，队伍的月兆将会上升一级。",
+      "descriptionRaw": "队伍中的角色触发绽放反应时，将转为触发月绽放反应，且基于奈芙尔的元素精通，提升队伍中角色造成的月绽放反应的基础伤害：每点元素精通都将提升0.0175%月绽放反应的基础伤害，至多通过这种方式提升14%伤害。\\n\\n此外，奈芙尔在队伍中时，队伍的<color=#FFD780FF>月兆</color>将会上升一级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nefer_07",
+        "path": "icons/talents/UI_Talent_S_Nefer_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nefer_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 12225,
+      "name": "金室的密谋",
+      "description": "在挪德卡莱执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionRaw": "在挪德卡莱执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nefer_08",
+        "path": "icons/talents/UI_Talent_S_Nefer_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nefer_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1221,
+      "name": "谋篇乃成败之始",
+      "description": "奈芙尔的幻戏造成的月绽放反应伤害的基础伤害提升，提升值相当于奈芙尔的元素精通的60%。该效果同样会受到「伪秘之帷」的加成。",
+      "descriptionRaw": "奈芙尔的{LINK#N11220002}<color=#FFD780FF>幻戏</color>{/LINK}造成的月绽放反应伤害的基础伤害提升，提升值相当于奈芙尔的元素精通的60%。该效果同样会受到{LINK#N11220003}<color=#FFD780FF>「伪秘之帷」</color>{/LINK}的加成。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nefer_01",
+        "path": "icons/constellations/UI_Talent_S_Nefer_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nefer_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1222,
+      "name": "明察为筹算之先",
+      "description": "突破天赋「月下的豪赌」的效果获得强化：「伪秘之帷」的持续时间延长5秒，上限提升至5层，且至多使幻戏造成原本140%的伤害；奈芙尔施放元素战技弈术·千夜一舞时，将立刻获得2层「伪秘之帷」。此外，「伪秘之帷」叠加至5层或5层的持续时间刷新时，奈芙尔的元素精通改为提升200点，持续8秒。\n需要解锁突破天赋「月下的豪赌」。",
+      "descriptionRaw": "突破天赋{LINK#P1222101}<color=#FFD780FF>「月下的豪赌」</color>{/LINK}的效果获得强化：{LINK#N11220003}<color=#FFD780FF>「伪秘之帷」</color>{/LINK}的持续时间延长5秒，上限提升至5层，且至多使{LINK#N11220002}<color=#FFD780FF>幻戏</color>{/LINK}造成原本140%的伤害；奈芙尔施放元素战技<color=#FFD780FF>{LINK#S11222}弈术·千夜一舞{/LINK}</color>时，将立刻获得2层「伪秘之帷」。此外，「伪秘之帷」叠加至5层或5层的持续时间刷新时，奈芙尔的元素精通改为提升200点，持续8秒。\\n需要解锁突破天赋「月下的豪赌」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nefer_02",
+        "path": "icons/constellations/UI_Talent_S_Nefer_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nefer_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1223,
+      "name": "诳言掩虚实之迹",
+      "description": "元素战技弈术·千夜一舞的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11222}弈术·千夜一舞{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Nefer_01",
+        "path": "icons/constellations/UI_Talent_U_Nefer_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Nefer_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1224,
+      "name": "眩惑入谜局之网",
+      "description": "奈芙尔在场上且处于「影舞」状态下时，获取草露的速度提升25%。\n此外，奈芙尔处于「影舞」状态下时，还会使附近敌人的草元素抗性降低20%，当奈芙尔不处于「影舞」状态或离开敌人一定距离后，该效果会在4.5秒后移除。",
+      "descriptionRaw": "奈芙尔在场上且处于{LINK#N11220001}<color=#FFD780FF>「影舞」</color>{/LINK}状态下时，获取草露的速度提升25%。\\n此外，奈芙尔处于「影舞」状态下时，还会使附近敌人的<color=#99FF88FF>草元素抗性</color>降低20%，当奈芙尔不处于「影舞」状态或离开敌人一定距离后，该效果会在4.5秒后移除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nefer_03",
+        "path": "icons/constellations/UI_Talent_S_Nefer_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nefer_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1225,
+      "name": "见机在忽微之间",
+      "description": "元素爆发圣约·真眸幻戏的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11225}圣约·真眸幻戏{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Nefer_02",
+        "path": "icons/constellations/UI_Talent_U_Nefer_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Nefer_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1226,
+      "name": "决胜于逆转之时",
+      "description": "奈芙尔施放幻戏时，自身的第二段伤害将转为造成相当于奈芙尔元素精通85%的草元素范围伤害；此外，幻戏的攻击结束时，还会造成一次相当于奈芙尔元素精通120%的草元素范围伤害。上述伤害均视为由幻戏造成的月绽放反应伤害。\n\n月兆·满辉 \n奈芙尔造成的月绽放反应伤害擢升15%。",
+      "descriptionRaw": "奈芙尔施放{LINK#N11220002}<color=#FFD780FF>幻戏</color>{/LINK}时，自身的第二段伤害将转为造成相当于奈芙尔元素精通85%的<color=#99FF88FF>草元素范围伤害</color>；此外，幻戏的攻击结束时，还会造成一次相当于奈芙尔元素精通120%的<color=#99FF88FF>草元素范围伤害</color>。上述伤害均视为由幻戏造成的月绽放反应伤害。\\n\\n<color=#FFD780FF>月兆·满辉</color> \\n奈芙尔造成的月绽放反应伤害{LINK#N11190007}<color=#FFD780FF>擢升</color>{/LINK}15%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nefer_04",
+        "path": "icons/constellations/UI_Talent_S_Nefer_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nefer_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11220001": {
+      "id": 11220001,
+      "name": "影舞",
+      "description": "施放元素战技弈术·千夜一舞后，奈芙尔将会进入该状态。\n处于「影舞」状态下时，若拥有至少1枚草露，奈芙尔施放的重击将会被替换为特殊的重击「幻戏」。\n「影舞」状态将在奈芙尔施放3次幻戏或持续时间结束时解除。",
+      "descriptionRaw": "施放元素战技<color=#FFD780FF>弈术·千夜一舞</color>后，奈芙尔将会进入该状态。\\n处于「影舞」状态下时，若拥有至少1枚草露，奈芙尔施放的重击将会被替换为特殊的重击「幻戏」。\\n「影舞」状态将在奈芙尔施放{PARAM#P1223201|3S1}次幻戏或持续时间结束时解除。"
+    },
+    "N11190008": {
+      "id": 11190008,
+      "name": "草露",
+      "description": "队伍中的角色触发月绽放反应后，会为队伍提供的资源。\n触发月绽放反应后的2.5秒内，每2.5秒便会为队伍提供一枚草露，草露上限为三枚。持续期间，再次触发月绽放反应时，将刷新上述效果的持续时间。",
+      "descriptionRaw": "队伍中的角色触发月绽放反应后，会为队伍提供的资源。\\n触发月绽放反应后的2.5秒内，每2.5秒便会为队伍提供一枚草露，草露上限为三枚。持续期间，再次触发月绽放反应时，将刷新上述效果的持续时间。"
+    },
+    "N11220002": {
+      "id": 11220002,
+      "name": "幻戏",
+      "description": "处于元素战技弈术·千夜一舞造成的「影舞」状态下时，若拥有至少1枚草露，奈芙尔施放的重击将会被替换为特殊的、不消耗体力的重击「幻戏」。\n奈芙尔召唤出自身的虚影，对敌人发起协同攻击，自身与虚影分别依次造成2/3段草元素范围伤害。虚影造成的伤害视为月绽放反应伤害，每次施放幻戏后首次召唤虚影时，将消耗一枚草露。",
+      "descriptionRaw": "处于元素战技<color=#FFD780FF>弈术·千夜一舞</color>造成的「影舞」状态下时，若拥有至少1枚草露，奈芙尔施放的重击将会被替换为特殊的、不消耗体力的重击「幻戏」。\\n奈芙尔召唤出自身的虚影，对敌人发起协同攻击，自身与虚影分别依次造成2/3段<color=#99FF88FF>草元素范围伤害</color>。虚影造成的伤害视为月绽放反应伤害，每次施放幻戏后首次召唤虚影时，将消耗一枚草露。"
+    },
+    "N11220003": {
+      "id": 11220003,
+      "name": "伪秘之帷",
+      "description": "奈芙尔通过突破天赋「月下的豪赌」吸收诳言之核后获得的效果，可以提升幻戏造成的伤害。\n每层「伪秘之帷」都会使奈芙尔施放的幻戏造成比原本高8%的伤害，初始至多叠加3层，持续9秒，每层独立计算持续时间。",
+      "descriptionRaw": "奈芙尔通过突破天赋「月下的豪赌」吸收诳言之核后获得的效果，可以提升幻戏造成的伤害。\\n每层「伪秘之帷」都会使奈芙尔施放的幻戏造成比原本高{PARAM#P1222101|6S100}%的伤害，初始至多叠加{PARAM#P1222101|1S1}层，持续{PARAM#P1222101|2S1}秒，每层独立计算持续时间。"
+    },
+    "N11190007": {
+      "id": 11190007,
+      "name": "擢升",
+      "description": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。",
+      "descriptionRaw": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。"
+    }
+  }
+}

@@ -1,0 +1,4868 @@
+{
+  "id": "odette",
+  "yattaId": "10000150",
+  "catalogId": "odette",
+  "inCatalog": true,
+  "name": "奥黛塔",
+  "originalName": "奥黛塔",
+  "route": "Odette",
+  "title": "翾风回雪",
+  "detail": "至冬知名芭蕾舞者，于冰雪中绽放的凛冽之花。",
+  "rarity": 5,
+  "element": "cryo",
+  "elementName": "冰",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "SNEZHNAYA_STAR",
+  "regionName": "至冬",
+  "native": "科洛列夫茨基剧团",
+  "constellationName": "雪鹄座",
+  "bodyType": "GIRL",
+  "birthday": [
+    2,
+    20
+  ],
+  "release": 1786395600,
+  "cv": {
+    "EN": "亚历克西·蒂普顿",
+    "CHS": "潘丹妮",
+    "JP": "上坂堇",
+    "KR": "崔现智"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Odette",
+    "path": "icons/characters/UI_AvatarIcon_Odette.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Odette.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL_HURT",
+    "name": "暴击伤害"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1010.5192,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 26.068,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 61.26592,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 866.42883,
+            "displayValue": 866.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 52.5312,
+            "displayValue": 52.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 22.34932,
+            "displayValue": 22.35,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104161,
+            "name": "哀叙冰玉碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104161"
+          },
+          {
+            "id": 112146,
+            "name": "幻造萤屑",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112146"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1482.0493,
+            "displayValue": 1482.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 89.856,
+            "displayValue": 89.86,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 38.2291,
+            "displayValue": 38.23,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112146,
+            "name": "幻造萤屑",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112146"
+          },
+          {
+            "id": 113090,
+            "name": "焰中不灭花枝",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113090"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2302.8767,
+            "displayValue": 2302.88,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 139.6224,
+            "displayValue": 139.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 59.40214,
+            "displayValue": 59.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104162,
+            "name": "哀叙冰玉断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104162"
+          },
+          {
+            "id": 112147,
+            "name": "幻造裂晶",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112147"
+          },
+          {
+            "id": 113090,
+            "name": "焰中不灭花枝",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113090"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2918.497,
+            "displayValue": 2918.5,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 176.9472,
+            "displayValue": 176.95,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 75.28192,
+            "displayValue": 75.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112147,
+            "name": "幻造裂晶",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112147"
+          },
+          {
+            "id": 113090,
+            "name": "焰中不灭花枝",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113090"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3534.1177,
+            "displayValue": 3534.12,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 214.272,
+            "displayValue": 214.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 91.1617,
+            "displayValue": 91.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104163,
+            "name": "哀叙冰玉块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104163"
+          },
+          {
+            "id": 112148,
+            "name": "幻造晶鳞石",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112148"
+          },
+          {
+            "id": 113090,
+            "name": "焰中不灭花枝",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113090"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4149.7383,
+            "displayValue": 4149.74,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 251.5968,
+            "displayValue": 251.6,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 107.04148,
+            "displayValue": 107.04,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL_HURT",
+            "name": "暴击伤害",
+            "value": 0.384,
+            "displayValue": 38.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101275,
+            "name": "霜仙花",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101275"
+          },
+          {
+            "id": 104164,
+            "name": "哀叙冰玉",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104164"
+          },
+          {
+            "id": 112148,
+            "name": "幻造晶鳞石",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112148"
+          },
+          {
+            "id": 113090,
+            "name": "焰中不灭花枝",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113090"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1010.52,
+      "atk": 26.07,
+      "def": 61.27
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2621.29,
+      "atk": 67.62,
+      "def": 158.92
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3487.72,
+      "atk": 89.97,
+      "def": 211.45
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5218.74,
+      "atk": 134.62,
+      "def": 316.4
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5834.36,
+      "atk": 150.5,
+      "def": 353.73,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6712.5,
+      "atk": 173.16,
+      "def": 406.97,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7533.32,
+      "atk": 194.33,
+      "def": 456.73,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8420.56,
+      "atk": 217.22,
+      "def": 510.53,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 9036.18,
+      "atk": 233.1,
+      "def": 547.85,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 9931.5,
+      "atk": 256.19,
+      "def": 602.13,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10547.12,
+      "atk": 272.07,
+      "def": 639.46,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11452.55,
+      "atk": 295.43,
+      "def": 694.35,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 12068.17,
+      "atk": 311.31,
+      "def": 731.68,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 12980.67,
+      "atk": 334.85,
+      "def": 787.0,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13441.46,
+      "atk": 372.52,
+      "def": 814.94,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 13903.27,
+      "atk": 410.19,
+      "def": 842.94,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL_HURT",
+        "name": "暴击伤害",
+        "value": 0.384,
+        "displayValue": 38.4,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 11501,
+      "kind": "normal",
+      "name": "雪鹄变奏",
+      "description": "普通攻击\n进行至多五段的连续剑击。\n\n重击\n消耗一定体力，向前方挥出闪耀夺目的斩击。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续剑击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，向前方挥出闪耀夺目的斩击。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "51.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "32.6%+38.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "74.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "90.2%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "107.4%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.518571,
+            0.515106,
+            0.326112,
+            0.382786,
+            0.745732,
+            0.902123,
+            1.07414,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104365,
+              "name": "「慈爱」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104365"
+            },
+            {
+              "id": 112146,
+              "name": "幻造萤屑",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112146"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "35.3%+41.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "80.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "97.6%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "116.2%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.560781,
+            0.557033,
+            0.352656,
+            0.413943,
+            0.806431,
+            0.975551,
+            1.16157,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "37.9%+44.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "86.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "104.9%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "124.9%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.60299,
+            0.59896,
+            0.3792,
+            0.4451,
+            0.86713,
+            1.04898,
+            1.249,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "66.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "41.7%+49.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "95.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "115.4%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "137.4%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.663289,
+            0.658856,
+            0.41712,
+            0.48961,
+            0.953843,
+            1.153878,
+            1.3739,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "70.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "44.4%+52.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "101.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "122.7%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "146.1%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.705498,
+            0.700783,
+            0.443664,
+            0.520767,
+            1.014542,
+            1.227307,
+            1.46133,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "75.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "74.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "47.4%+55.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "108.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "131.1%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "156.1%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.753738,
+            0.7487,
+            0.474,
+            0.556375,
+            1.083912,
+            1.311225,
+            1.56125,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "81.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "51.6%+60.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "117.9%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "142.7%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "169.9%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.820066,
+            0.814586,
+            0.515712,
+            0.605336,
+            1.179297,
+            1.426613,
+            1.69864,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "88.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "88.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "55.7%+65.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "127.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "154.2%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "183.6%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.886395,
+            0.880471,
+            0.557424,
+            0.654297,
+            1.274681,
+            1.542001,
+            1.83603,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "95.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "94.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "59.9%+70.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "137.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "165.7%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "197.3%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            0.952724,
+            0.946357,
+            0.599136,
+            0.703258,
+            1.370065,
+            1.657388,
+            1.97342,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "102.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "64.5%+75.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "147.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "178.3%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "212.3%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.025083,
+            1.018232,
+            0.64464,
+            0.75667,
+            1.474121,
+            1.783266,
+            2.1233,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "109.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "109.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.0%+81.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "157.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "190.9%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "227.3%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.097442,
+            1.090107,
+            0.690144,
+            0.810082,
+            1.578177,
+            1.909144,
+            2.27318,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "117.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "116.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "73.6%+86.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "168.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "203.5%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "242.3%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.169801,
+            1.161982,
+            0.735648,
+            0.863494,
+            1.682232,
+            2.035021,
+            2.42306,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "124.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "123.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "78.1%+91.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "178.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "216.1%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "257.3%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.242159,
+            1.233858,
+            0.781152,
+            0.916906,
+            1.786288,
+            2.160899,
+            2.57294,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "131.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "130.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "82.7%+97.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "189.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "228.7%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "272.3%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.314518,
+            1.305733,
+            0.826656,
+            0.970318,
+            1.890343,
+            2.286776,
+            2.72282,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "138.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "137.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "87.2%+102.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "199.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "241.3%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "287.3%",
+              "template": "重击伤害|{param7:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param8:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param9:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param10:P}/{param11:P}"
+            }
+          ],
+          "params": [
+            1.386877,
+            1.377608,
+            0.87216,
+            1.02373,
+            1.994399,
+            2.412654,
+            2.8727,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 11502,
+      "kind": "skill",
+      "name": "柔板·幻灵夜舞",
+      "description": "呈现柔缓的舞步，造成冰元素范围伤害，并召唤出自身的独舞倒影。\n若场上存在奥黛塔自己召唤的独舞倒影，则会重新召唤，并重置其持续时间。\n\n独舞倒影\n交替呈现拂羽与旋翼两种舞步，以优雅轻盈的舞姿间歇性攻击附近的敌人，造成冰元素范围伤害。\n此外，施放元素战技柔板·幻灵夜舞后的6秒内，奥黛塔的元素战技柔板·幻灵夜舞将会被替换为特殊的元素战技柔板·破晓终奏，以共舞对附近的敌人持续造成冰元素范围伤害，并在共舞结束时，造成一次视为星超导或星扩散反应伤害的冰元素范围伤害。",
+      "descriptionRaw": "呈现柔缓的舞步，造成<color=#99FFFFFF>冰元素范围伤害</color>，并召唤出自身的{LINK#N11500001}<color=#FFD780FF>独舞倒影</color>{/LINK}。\\n若场上存在奥黛塔自己召唤的<color=#FFD780FF>独舞倒影</color>，则会重新召唤，并重置其持续时间。\\n\\n<color=#FFD780FF>独舞倒影</color>\\n交替呈现<color=#FFD780FF>拂羽</color>与<color=#FFD780FF>旋翼</color>两种舞步，以优雅轻盈的舞姿间歇性攻击附近的敌人，造成<color=#99FFFFFF>冰元素范围伤害</color>。\\n此外，施放元素战技<color=#FFD780FF>柔板·幻灵夜舞</color>后的6秒内，奥黛塔的元素战技<color=#FFD780FF>柔板·幻灵夜舞</color>将会被替换为特殊的元素战技{LINK#N11500002}<color=#FFD780FF>柔板·破晓终奏</color>{/LINK}{LINK#N11500004}{/LINK}，以共舞对附近的敌人持续造成<color=#99FFFFFF>冰元素范围伤害</color>，并在共舞结束时，造成一次视为星超导或星扩散反应伤害的<color=#99FFFFFF>冰元素范围伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Odette_01",
+        "path": "icons/skills/Skill_S_Odette_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Odette_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "108.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "95.8%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "306%/459%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "43.0%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "27%/41%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "51.5%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "32%/48%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.0808,
+            0.9584,
+            3.0576,
+            4.5864,
+            0.4304,
+            0.27024,
+            0.40528,
+            0.51464,
+            0.32312,
+            0.48464,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104365,
+              "name": "「慈爱」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104365"
+            },
+            {
+              "id": 112146,
+              "name": "幻造萤屑",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112146"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "116.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "103.0%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "329%/493%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "46.3%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "29%/44%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "55.3%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "35%/52%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.16186,
+            1.03028,
+            3.28692,
+            4.93038,
+            0.46268,
+            0.290508,
+            0.435676,
+            0.553238,
+            0.347354,
+            0.520988,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "124.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "110.2%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "352%/527%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "49.5%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "31%/47%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "59.2%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "37%/56%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.24292,
+            1.10216,
+            3.51624,
+            5.27436,
+            0.49496,
+            0.310776,
+            0.466072,
+            0.591836,
+            0.371588,
+            0.557336,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "135.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "119.8%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "382%/573%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "53.8%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "34%/51%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "64.3%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "40%/61%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.351,
+            1.198,
+            3.822,
+            5.733,
+            0.538,
+            0.3378,
+            0.5066,
+            0.6433,
+            0.4039,
+            0.6058,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "143.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "127.0%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "405%/608%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "57.0%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "36%/54%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "68.2%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "43%/64%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.43206,
+            1.26988,
+            4.05132,
+            6.07698,
+            0.57028,
+            0.358068,
+            0.536996,
+            0.681898,
+            0.428134,
+            0.642148,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "151.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "134.2%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "428%/642%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "60.3%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "38%/57%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "72.0%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "45%/68%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.51312,
+            1.34176,
+            4.28064,
+            6.42096,
+            0.60256,
+            0.378336,
+            0.567392,
+            0.720496,
+            0.452368,
+            0.678496,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "162.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "143.8%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "459%/688%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "64.6%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "41%/61%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "77.2%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "48%/73%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.6212,
+            1.4376,
+            4.5864,
+            6.8796,
+            0.6456,
+            0.40536,
+            0.60792,
+            0.77196,
+            0.48468,
+            0.72696,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "172.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "153.3%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "489%/734%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "68.9%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "43%/65%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "82.3%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "52%/78%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.72928,
+            1.53344,
+            4.89216,
+            7.33824,
+            0.68864,
+            0.432384,
+            0.648448,
+            0.823424,
+            0.516992,
+            0.775424,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "183.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "162.9%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "520%/780%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "73.2%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "46%/69%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "87.5%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "55%/82%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.83736,
+            1.62928,
+            5.19792,
+            7.79688,
+            0.73168,
+            0.459408,
+            0.688976,
+            0.874888,
+            0.549304,
+            0.823888,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "194.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "172.5%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "550%/826%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "77.5%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "49%/73%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "92.6%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "58%/87%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            1.94544,
+            1.72512,
+            5.50368,
+            8.25552,
+            0.77472,
+            0.486432,
+            0.729504,
+            0.926352,
+            0.581616,
+            0.872352,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "205.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "182.1%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "581%/871%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "81.8%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "51%/77%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "97.8%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "61%/92%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            2.05352,
+            1.82096,
+            5.80944,
+            8.71416,
+            0.81776,
+            0.513456,
+            0.770032,
+            0.977816,
+            0.613928,
+            0.920816,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "216.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "191.7%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "612%/917%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "86.1%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "54%/81%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "102.9%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "65%/97%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            2.1616,
+            1.9168,
+            6.1152,
+            9.1728,
+            0.8608,
+            0.54048,
+            0.81056,
+            1.02928,
+            0.64624,
+            0.96928,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "229.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "203.7%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "650%/975%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "91.5%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "57%/86%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "109.4%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "69%/103%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            2.2967,
+            2.0366,
+            6.4974,
+            9.7461,
+            0.9146,
+            0.57426,
+            0.86122,
+            1.09361,
+            0.68663,
+            1.02986,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "243.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "215.6%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "688%/1032%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "96.8%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "61%/91%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "115.8%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "73%/109%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            2.4318,
+            2.1564,
+            6.8796,
+            10.3194,
+            0.9684,
+            0.60804,
+            0.91188,
+            1.15794,
+            0.72702,
+            1.09044,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "256.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "破晓终奏持续伤害",
+              "value": "227.6%",
+              "template": "破晓终奏持续伤害|{param2:F1P}"
+            },
+            {
+              "label": "破晓终奏星超导/星扩散伤害",
+              "value": "726%/1089%",
+              "template": "破晓终奏星超导/星扩散伤害|{param3:P}/{param4:P}"
+            },
+            {
+              "label": "拂羽舞步伤害",
+              "value": "102.2%",
+              "template": "拂羽舞步伤害|{param5:F1P}"
+            },
+            {
+              "label": "拂羽舞步星超导/星扩散伤害",
+              "value": "64%/96%",
+              "template": "拂羽舞步星超导/星扩散伤害|{param6:P}/{param7:P}"
+            },
+            {
+              "label": "旋翼舞步伤害",
+              "value": "122.2%",
+              "template": "旋翼舞步伤害|{param8:F1P}"
+            },
+            {
+              "label": "旋翼舞步星超导/星扩散伤害",
+              "value": "77%/115%",
+              "template": "旋翼舞步星超导/星扩散伤害|{param9:P}/{param10:P}"
+            },
+            {
+              "label": "破晓终奏冷却时间",
+              "value": "15.0秒",
+              "template": "破晓终奏冷却时间|{param13:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "技能冷却时间",
+              "value": "15.0秒",
+              "template": "技能冷却时间|{param12:F1}秒"
+            }
+          ],
+          "params": [
+            2.5669,
+            2.2762,
+            7.2618,
+            10.8927,
+            1.0222,
+            0.64182,
+            0.96254,
+            1.22227,
+            0.76741,
+            1.15102,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 11505,
+      "kind": "burst",
+      "name": "疾板·苍羽一梦",
+      "description": "呈现迅疾的舞步，造成多次冰元素范围伤害，召唤出自身的独舞倒影，并获得雪鹄之梦：提升奥黛塔造成的星烁反应伤害。\n此外，施放元素爆发疾板·苍羽一梦后的6秒内，奥黛塔的元素战技柔板·幻灵夜舞将会被替换为特殊的元素战技柔板·破晓终奏。\n\n若场上存在奥黛塔自己召唤的独舞倒影，则将其召唤至身边，并重置其持续时间。",
+      "descriptionRaw": "呈现迅疾的舞步，造成多次<color=#99FFFFFF>冰元素范围伤害</color>，召唤出自身的{LINK#N11500001}<color=#FFD780FF>独舞倒影</color>{/LINK}，并获得<color=#FFD780FF>雪鹄之梦</color>：提升奥黛塔造成的星烁反应伤害。\\n此外，施放元素爆发<color=#FFD780FF>疾板·苍羽一梦</color>后的6秒内，奥黛塔的元素战技<color=#FFD780FF>柔板·幻灵夜舞</color>将会被替换为特殊的元素战技{LINK#N11500002}<color=#FFD780FF>柔板·破晓终奏</color>{/LINK}{LINK#N11500004}{/LINK}。\\n\\n若场上存在奥黛塔自己召唤的独舞倒影，则将其召唤至身边，并重置其持续时间。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Odette_01",
+        "path": "icons/skills/Skill_E_Odette_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Odette_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "110.2%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "170.3%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "14.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.10176,
+            1.70272,
+            0.14,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104365,
+              "name": "「慈爱」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104365"
+            },
+            {
+              "id": 112146,
+              "name": "幻造萤屑",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112146"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "118.4%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "183.0%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "18.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.184392,
+            1.830424,
+            0.18,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "126.7%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "195.8%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "22.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.267024,
+            1.958128,
+            0.22,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "137.7%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "212.8%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "26.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.3772,
+            2.1284,
+            0.26,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "146.0%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "225.6%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "30.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.459832,
+            2.256104,
+            0.3,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104366,
+              "name": "「慈爱」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104366"
+            },
+            {
+              "id": 112147,
+              "name": "幻造裂晶",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112147"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "154.2%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "238.4%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "34.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.542464,
+            2.383808,
+            0.34,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "165.3%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "255.4%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "38.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.65264,
+            2.55408,
+            0.38,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "176.3%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "272.4%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "42.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.762816,
+            2.724352,
+            0.42,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "187.3%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "289.5%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "46.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.872992,
+            2.894624,
+            0.46,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104367,
+              "name": "「慈爱」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104367"
+            },
+            {
+              "id": 112148,
+              "name": "幻造晶鳞石",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112148"
+            },
+            {
+              "id": 113088,
+              "name": "扭曲的枯枝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113088"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "198.3%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "306.5%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "50.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            1.983168,
+            3.064896,
+            0.5,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "209.3%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "323.5%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "54.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.093344,
+            3.235168,
+            0.54,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "220.4%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "340.5%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "58.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.20352,
+            3.40544,
+            0.58,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "234.1%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "361.8%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "62.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.34124,
+            3.61828,
+            0.62,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "247.9%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "383.1%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "66.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.47896,
+            3.83112,
+            0.66,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "斩击伤害",
+              "value": "261.7%*3",
+              "template": "斩击伤害|{param1:F1P}*3"
+            },
+            {
+              "label": "斩击最终段伤害",
+              "value": "404.4%",
+              "template": "斩击最终段伤害|{param2:F1P}"
+            },
+            {
+              "label": "雪鹄之梦星烁反应伤害提升",
+              "value": "70.0%",
+              "template": "雪鹄之梦星烁反应伤害提升|{param3:F1P}"
+            },
+            {
+              "label": "雪鹄之梦持续时间",
+              "value": "20.0秒",
+              "template": "雪鹄之梦持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "独舞倒影持续时间",
+              "value": "20.0秒",
+              "template": "独舞倒影持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param6:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param7:I}"
+            }
+          ],
+          "params": [
+            2.61668,
+            4.04396,
+            0.7,
+            20,
+            20,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 15021,
+      "name": "获选者的春祭",
+      "description": "奥黛塔召唤独舞倒影时，还会获得4层华彩。",
+      "descriptionRaw": "奥黛塔召唤{LINK#N11500001}<color=#FFD780FF>独舞倒影</color>{/LINK}时，还会获得4层{LINK#N11500003}<color=#FFD780FF>华彩</color>{/LINK}。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Odette_05",
+        "path": "icons/talents/UI_Talent_S_Odette_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Odette_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 15022,
+      "name": "赤忱者的悲歌",
+      "description": "基于奥黛塔攻击力超过1000点的部分，每100点攻击力都将使奥黛塔造成的星烁反应伤害额外造成原本1.5%的伤害，至多通过这种方式额外造成原本30%的伤害。",
+      "descriptionRaw": "基于奥黛塔攻击力超过1000点的部分，每100点攻击力都将使奥黛塔造成的星烁反应伤害额外造成原本1.5%的伤害，至多通过这种方式额外造成原本30%的伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Odette_06",
+        "path": "icons/talents/UI_Talent_S_Odette_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Odette_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 15023,
+      "name": "星耀祝礼·银晓之舞",
+      "description": "处于极星辉域中时/队伍中的角色在附近触发星扩散反应后的8秒内，奥黛塔将分别进入辉映·星超导/辉映·星扩散状态。\n队伍中的角色触发超导/冰元素扩散反应时，将转为触发星超导/星扩散反应，且基于奥黛塔的攻击力，提升队伍中角色造成的上述反应的基础伤害：每100点攻击力都将提升0.7%上述反应的基础伤害，至多通过这种方式提升14%伤害。",
+      "descriptionRaw": "处于{LINK#N11330003}<color=#FFD780FF>极星辉域</color>{/LINK}中时/队伍中的角色在附近触发星扩散反应后的8秒内，奥黛塔将分别进入<color=#FFD780FF>辉映·星超导</color>/<color=#FFD780FF>辉映·星扩散</color>状态。\\n队伍中的角色触发超导/冰元素扩散反应时，将转为触发星超导/星扩散反应，且基于奥黛塔的攻击力，提升队伍中角色造成的上述反应的基础伤害：每100点攻击力都将提升0.7%上述反应的基础伤害，至多通过这种方式提升14%伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Odette_07",
+        "path": "icons/talents/UI_Talent_S_Odette_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Odette_07.png"
+      }
+    },
+    {
+      "slot": 8,
+      "skillId": 15025,
+      "name": "回响中的冬梦",
+      "description": "在小地图上显示周围的至冬区域特产的位置，在影域中亦能提供相同的佑助。\n在闲暇时练习舞蹈，或许还会触发其他的效果…",
+      "descriptionRaw": "在小地图上显示周围的<color=#FFD780FF>至冬区域特产</color>的位置，在影域中亦能提供相同的佑助。\\n在闲暇时练习舞蹈，或许还会触发其他的效果…",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Odette_08",
+        "path": "icons/talents/UI_Talent_S_Odette_08.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Odette_08.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 1501,
+      "name": "「不曾起舞的清晨，她望向倒影」",
+      "description": "施放特殊元素战技柔板·破晓终奏后，在共舞结束时，奥黛塔将对附近的敌人造成一次额外的冰元素范围伤害，该伤害视为：\n·辉映·星超导或不处于辉映状态：相当于奥黛塔攻击力300%的星超导反应伤害；\n·辉映·星扩散：相当于奥黛塔攻击力450%的星扩散反应伤害。\n\n此外，突破天赋「获选者的春祭」获得强化：召唤独舞倒影时，奥黛塔将额外获得2层华彩，且奥黛塔处于队伍后台时，清除华彩的速度提升至每秒2层。",
+      "descriptionRaw": "施放特殊元素战技{LINK#N11500002}<color=#FFD780FF>柔板·破晓终奏</color>{/LINK}后，在共舞结束时，奥黛塔将对附近的敌人造成一次额外的<color=#99FFFFFF>冰元素范围伤害</color>，该伤害视为：\\n·<color=#FFD780FF>辉映·星超导</color>或不处于辉映状态：相当于奥黛塔攻击力300%的星超导反应伤害；\\n·<color=#FFD780FF>辉映·星扩散</color>：相当于奥黛塔攻击力450%的星扩散反应伤害。\\n\\n此外，突破天赋「获选者的春祭」获得强化：召唤{LINK#N11500001}<color=#FFD780FF>独舞倒影</color>{/LINK}时，奥黛塔将额外获得2层{LINK#N11500003}<color=#FFD780FF>华彩</color>{/LINK}，且奥黛塔处于队伍后台时，清除<color=#FFD780FF>华彩</color>的速度提升至每秒2层。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Odette_01",
+        "path": "icons/constellations/UI_Talent_S_Odette_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Odette_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 1502,
+      "name": "「她想，我要见证雪鹄未见之梦」",
+      "description": "突破天赋「获选者的春祭」获得强化：每层华彩还会使角色的攻击力提升7%。\n此外，独舞倒影在场时，若奥黛塔处于辉映·星烁状态，独舞倒影附近敌人的对应元素抗性还会降低20%：\n·辉映·星超导：冰元素、雷元素；\n·辉映·星扩散：冰元素、风元素。",
+      "descriptionRaw": "突破天赋「获选者的春祭」获得强化：每层{LINK#N11500003}<color=#FFD780FF>华彩</color>{/LINK}还会使角色的攻击力提升7%。\\n此外，{LINK#N11500001}<color=#FFD780FF>独舞倒影</color>{/LINK}在场时，若奥黛塔处于{LINK#N11500004}<color=#FFD780FF>辉映·星烁</color>{/LINK}状态，<color=#FFD780FF>独舞倒影</color>附近敌人的对应元素抗性还会降低20%：\\n·<color=#FFD780FF>辉映·星超导</color>：<color=#99FFFFFF>冰元素</color>、<color=#FFACFFFF>雷元素</color>；\\n·<color=#FFD780FF>辉映·星扩散</color>：<color=#99FFFFFF>冰元素</color>、<color=#80FFD7FF>风元素</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Odette_02",
+        "path": "icons/constellations/UI_Talent_S_Odette_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Odette_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 1503,
+      "name": "「我要追逐呼啸的风，向上独行」",
+      "description": "元素战技柔板·幻灵夜舞的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素战技<color=#FFD780FF>{LINK#S11502}柔板·幻灵夜舞{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Odette_01",
+        "path": "icons/constellations/UI_Talent_U_Odette_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Odette_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 1504,
+      "name": "「向上，坠往恍惚、燃烧的蓝空」",
+      "description": "元素爆发疾板·苍羽一梦获得强化：奥黛塔获得雪鹄之梦时，还会使队伍中附近的其他角色造成的星烁反应伤害提升，提升值相当于雪鹄之梦效果的50%。\n\n此外，队伍中的角色对敌人造成星烁反应伤害时，奥黛塔还会对敌人进行一次协同攻击，造成一次冰元素范围伤害，每3.5秒至多触发一次，该伤害视为：\n·辉映·星超导或不处于辉映状态：相当于奥黛塔攻击力66%的星超导反应伤害；\n·辉映·星扩散：相当于奥黛塔攻击力99%的星扩散反应伤害。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>疾板·苍羽一梦</color>获得强化：奥黛塔获得<color=#FFD780FF>雪鹄之梦</color>时，还会使队伍中附近的其他角色造成的星烁反应伤害提升，提升值相当于<color=#FFD780FF>雪鹄之梦</color>效果的50%。\\n\\n此外，队伍中的角色对敌人造成星烁反应伤害时，奥黛塔还会对敌人进行一次协同攻击，造成一次<color=#99FFFFFF>冰元素范围伤害</color>，每3.5秒至多触发一次，该伤害视为：\\n·<color=#FFD780FF>辉映·星超导</color>或不处于辉映状态：相当于奥黛塔攻击力66%的星超导反应伤害；\\n·<color=#FFD780FF>辉映·星扩散</color>：相当于奥黛塔攻击力99%的星扩散反应伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Odette_03",
+        "path": "icons/constellations/UI_Talent_S_Odette_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Odette_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 1505,
+      "name": "「看呀，我已告别尘与土的苦痛」",
+      "description": "元素爆发疾板·苍羽一梦的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "元素爆发<color=#FFD780FF>{LINK#S11505}疾板·苍羽一梦{/LINK}</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Odette_02",
+        "path": "icons/constellations/UI_Talent_U_Odette_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Odette_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 1506,
+      "name": "「伸出手，触及苍穹永恒的面容」",
+      "description": "突破天赋「获选者的春祭」获得强化：奥黛塔赋予队伍中附近的所有角色华彩时，自己的华彩不再会减少。\n此外，处于华彩影响下的角色，对敌人造成的星烁反应伤害擢升25%，且奥黛塔对敌人造成的星烁反应伤害额外擢升20%。",
+      "descriptionRaw": "突破天赋「获选者的春祭」获得强化：奥黛塔赋予队伍中附近的所有角色{LINK#N11500003}<color=#FFD780FF>华彩</color>{/LINK}时，自己的华彩不再会减少。\\n此外，处于<color=#FFD780FF>华彩</color>影响下的角色，对敌人造成的星烁反应伤害{LINK#N11190007}<color=#FFD780FF>擢升</color>{/LINK}25%，且奥黛塔对敌人造成的星烁反应伤害额外擢升20%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Odette_04",
+        "path": "icons/constellations/UI_Talent_S_Odette_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Odette_04.png"
+      }
+    }
+  ],
+  "dictionary": {
+    "N11500001": {
+      "id": 11500001,
+      "name": "独舞倒影",
+      "description": "与奥黛塔一同起舞的心象倒影，可以通过施放元素战技或元素爆发召唤至场上。\n会交替呈现拂羽与旋翼两种舞步，以优雅轻盈的舞姿间歇性攻击附近的敌人，造成冰元素范围伤害。\n同时至多存在一个奥黛塔自己创造的独舞倒影。\n\n此外，附近存在奥黛塔自己召唤的独舞倒影时，奥黛塔的元素战技柔板·幻灵夜舞将会被替换为特殊的元素战技柔板·破晓终奏。",
+      "descriptionRaw": "与奥黛塔一同起舞的心象倒影，可以通过施放元素战技或元素爆发召唤至场上。\\n会交替呈现<color=#FFD780FF>拂羽</color>与<color=#FFD780FF>旋翼</color>两种舞步，以优雅轻盈的舞姿间歇性攻击附近的敌人，造成<color=#99FFFFFF>冰元素范围伤害</color>。\\n同时至多存在一个奥黛塔自己创造的<color=#FFD780FF>独舞倒影</color>。\\n\\n此外，附近存在奥黛塔自己召唤的<color=#FFD780FF>独舞倒影</color>时，奥黛塔的元素战技<color=#FFD780FF>柔板·幻灵夜舞</color>将会被替换为特殊的元素战技<color=#FFD780FF>柔板·破晓终奏</color>。"
+    },
+    "N11500002": {
+      "id": 11500002,
+      "name": "柔板·破晓终奏",
+      "description": "奥黛塔的特殊元素战技，对附近的敌人持续造成冰元素范围伤害，并在共舞结束时，造成一次视为星超导反应伤害的冰元素范围伤害。共舞时，奥黛塔可以控制舞步的方向。\n辉映·星烁：共舞结束时，改为造成一次视为对应星烁反应伤害的冰元素范围伤害。\n\n此外，施放特殊元素战技柔板·破晓终奏后，在独舞倒影剩余持续时间内，若奥黛塔处于辉映·星烁状态，则独舞倒影的两种舞步还会额外造成视为对应星烁反应伤害的冰元素范围伤害。",
+      "descriptionRaw": "奥黛塔的特殊元素战技，对附近的敌人持续造成<color=#99FFFFFF>冰元素范围伤害</color>，并在共舞结束时，造成一次视为星超导反应伤害的<color=#99FFFFFF>冰元素范围伤害</color>。共舞时，奥黛塔可以控制舞步的方向。\\n<color=#FFD780FF>辉映·星烁</color>：共舞结束时，改为造成一次视为对应星烁反应伤害的<color=#99FFFFFF>冰元素范围伤害</color>。\\n\\n此外，施放特殊元素战技<color=#FFD780FF>柔板·破晓终奏</color>后，在<color=#FFD780FF>独舞倒影</color>剩余持续时间内，若奥黛塔处于<color=#FFD780FF>辉映·星烁</color>状态，则<color=#FFD780FF>独舞倒影</color>的两种舞步还会额外造成视为对应星烁反应伤害的<color=#99FFFFFF>冰元素范围伤害</color>。"
+    },
+    "N11500004": {
+      "id": 11500004,
+      "name": "辉映·星烁",
+      "description": "辉映·星超导与辉映·星扩散统称为辉映·星烁状态。\n角色同时只能受到一种辉映状态影响，且优先被辉映·星超导影响。",
+      "descriptionRaw": "<color=#FFD780FF>辉映·星超导</color>与<color=#FFD780FF>辉映·星扩散</color>统称为<color=#FFD780FF>辉映·星烁</color>状态。\\n角色同时只能受到一种辉映状态影响，且优先被<color=#FFD780FF>辉映·星超导</color>影响。"
+    },
+    "N11500003": {
+      "id": 11500003,
+      "name": "华彩",
+      "description": "解锁突破天赋「获选者的春祭」后，奥黛塔召唤独舞倒影时将会获得的特殊效果。\n每层华彩都会使角色造成的星烁反应伤害提升15%，持续至独舞倒影退场或重新召唤独舞倒影。\n当奥黛塔处于队伍后台时，奥黛塔每秒会清除1层华彩，并使队伍中附近的其他角色获得对应层数的华彩。",
+      "descriptionRaw": "解锁突破天赋「获选者的春祭」后，奥黛塔召唤<color=#FFD780FF>独舞倒影</color>时将会获得的特殊效果。\\n每层<color=#FFD780FF>华彩</color>都会使角色造成的星烁反应伤害提升15%，持续至<color=#FFD780FF>独舞倒影</color>退场或重新召唤<color=#FFD780FF>独舞倒影</color>。\\n当奥黛塔处于队伍后台时，奥黛塔每秒会清除1层<color=#FFD780FF>华彩</color>，并使队伍中附近的其他角色获得对应层数的<color=#FFD780FF>华彩</color>。"
+    },
+    "N11330003": {
+      "id": 11330003,
+      "name": "极星辉域",
+      "description": "触发星超导反应时，附近的区域会短暂变化为极星辉域；处于极星辉域中时，特定角色将会进入辉映·星超导状态，使其不同技能分别获得对应的强化效果。",
+      "descriptionRaw": "触发星超导反应时，附近的区域会短暂变化为<color=#FFD780FF>极星辉域</color>；处于极星辉域中时，特定角色将会进入<color=#FFD780FF>辉映·星超导</color>状态，使其不同技能分别获得对应的强化效果。"
+    },
+    "N11190007": {
+      "id": 11190007,
+      "name": "擢升",
+      "description": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。",
+      "descriptionRaw": "特殊的伤害提升效果，与其他的伤害提升效果分别独立计算。"
+    }
+  }
+}

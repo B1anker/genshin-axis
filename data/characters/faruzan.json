@@ -1,0 +1,4368 @@
+{
+  "id": "faruzan",
+  "yattaId": "10000076",
+  "catalogId": "faruzan",
+  "inCatalog": true,
+  "name": "珐露珊",
+  "originalName": "珐露珊",
+  "route": "Faruzan",
+  "title": "机逐封秘",
+  "detail": "来自「一百年前」的学者，喜欢以前辈自居，对各类古老文字与古典机关都颇有研究。",
+  "rarity": 4,
+  "element": "anemo",
+  "elementName": "风",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "SUMERU",
+  "regionName": "须弥",
+  "native": "室罗婆耽学院",
+  "constellationName": "蔓藤花饰座",
+  "bodyType": "GIRL",
+  "birthday": [
+    8,
+    20
+  ],
+  "release": 1670277600,
+  "cv": {
+    "EN": "婵达妮·帕雷克",
+    "CHS": "阎萌萌",
+    "JP": "堀江由衣",
+    "KR": "金愈琳"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Faruzan",
+    "path": "icons/characters/UI_AvatarIcon_Faruzan.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Faruzan.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_ATTACK_PERCENT",
+    "name": "攻击力"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 802.3761,
+        "type": "GROW_CURVE_HP_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 16.4724,
+        "type": "GROW_CURVE_ATTACK_S4"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 52.647,
+        "type": "GROW_CURVE_HP_S4"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 599.416,
+            "displayValue": 599.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 39.33,
+            "displayValue": 39.33,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 12.306015,
+            "displayValue": 12.31,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101220,
+            "name": "赤念果",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101220"
+          },
+          {
+            "id": 104151,
+            "name": "自在松石碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104151"
+          },
+          {
+            "id": 112065,
+            "name": "褪色红绸",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112065"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1025.3169,
+            "displayValue": 1025.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 67.275,
+            "displayValue": 67.28,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 21.049763,
+            "displayValue": 21.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.06,
+            "displayValue": 6.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101220,
+            "name": "赤念果",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101220"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112065,
+            "name": "褪色红绸",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112065"
+          },
+          {
+            "id": 113039,
+            "name": "导光四面体",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113039"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1593.1847,
+            "displayValue": 1593.18,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 104.535,
+            "displayValue": 104.53,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 32.70809,
+            "displayValue": 32.71,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101220,
+            "name": "赤念果",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101220"
+          },
+          {
+            "id": 104152,
+            "name": "自在松石断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104152"
+          },
+          {
+            "id": 112066,
+            "name": "镶边红绸",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112066"
+          },
+          {
+            "id": 113039,
+            "name": "导光四面体",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113039"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2019.0856,
+            "displayValue": 2019.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 132.48,
+            "displayValue": 132.48,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 41.45184,
+            "displayValue": 41.45,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.12,
+            "displayValue": 12.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101220,
+            "name": "赤念果",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101220"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112066,
+            "name": "镶边红绸",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112066"
+          },
+          {
+            "id": 113039,
+            "name": "导光四面体",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113039"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2444.9863,
+            "displayValue": 2444.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 160.425,
+            "displayValue": 160.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 50.195587,
+            "displayValue": 50.2,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.18,
+            "displayValue": 18.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101220,
+            "name": "赤念果",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101220"
+          },
+          {
+            "id": 104153,
+            "name": "自在松石块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104153"
+          },
+          {
+            "id": 112067,
+            "name": "织金红绸",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112067"
+          },
+          {
+            "id": 113039,
+            "name": "导光四面体",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113039"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2870.8872,
+            "displayValue": 2870.89,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 188.37,
+            "displayValue": 188.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 58.939335,
+            "displayValue": 58.94,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_ATTACK_PERCENT",
+            "name": "攻击力",
+            "value": 0.24,
+            "displayValue": 24.0,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101220,
+            "name": "赤念果",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101220"
+          },
+          {
+            "id": 104154,
+            "name": "自在松石",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104154"
+          },
+          {
+            "id": 112067,
+            "name": "织金红绸",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112067"
+          },
+          {
+            "id": 113039,
+            "name": "导光四面体",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113039"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 802.38,
+      "atk": 16.47,
+      "def": 52.65
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2061.3,
+      "atk": 42.32,
+      "def": 135.25
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2660.72,
+      "atk": 54.62,
+      "def": 174.58
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 3985.44,
+      "atk": 81.82,
+      "def": 261.5
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4411.34,
+      "atk": 90.56,
+      "def": 289.45,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5074.11,
+      "atk": 104.17,
+      "def": 332.93,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.06,
+        "displayValue": 6.0,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 5641.97,
+      "atk": 115.83,
+      "def": 370.19,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 6304.74,
+      "atk": 129.43,
+      "def": 413.68,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 6730.64,
+      "atk": 138.18,
+      "def": 441.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 7392.6,
+      "atk": 151.77,
+      "def": 485.06,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.12,
+        "displayValue": 12.0,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 7818.5,
+      "atk": 160.51,
+      "def": 513.0,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 8481.26,
+      "atk": 174.12,
+      "def": 556.49,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.18,
+        "displayValue": 18.0,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 8907.16,
+      "atk": 182.86,
+      "def": 584.43,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 9569.93,
+      "atk": 196.47,
+      "def": 627.92,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 9900.5,
+      "atk": 221.52,
+      "def": 649.61,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 10231.89,
+      "atk": 246.59,
+      "def": 671.35,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_ATTACK_PERCENT",
+        "name": "攻击力",
+        "value": 0.24,
+        "displayValue": 24.0,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10761,
+      "kind": "normal",
+      "name": "迴身箭术",
+      "description": "普通攻击\n进行至多四段的连续弓箭射击。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，强风会在箭矢上持续积聚。聚满了强风之力的箭矢会造成风元素伤害。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，攻击下落路径上的敌人，在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续弓箭射击。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，强风会在箭矢上持续积聚。聚满了强风之力的箭矢会造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，攻击下落路径上的敌人，在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "44.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "42.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "70.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "124%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "114%/142%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.447295,
+            0.421864,
+            0.531635,
+            0.706206,
+            0.4386,
+            1.24,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104329,
+              "name": "「诤言」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104329"
+            },
+            {
+              "id": 112065,
+              "name": "褪色红绸",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112065"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "48.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "45.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "57.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "76.4%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "133%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "123%/153%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.483702,
+            0.456202,
+            0.574907,
+            0.763688,
+            0.4743,
+            1.333,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "61.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "82.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "143%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132%/165%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.52011,
+            0.49054,
+            0.61818,
+            0.82117,
+            0.51,
+            1.426,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "57.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "68.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "90.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "155%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145%/182%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.572121,
+            0.539594,
+            0.679998,
+            0.903287,
+            0.561,
+            1.55,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "60.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "57.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "72.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "96.1%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "164%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "155%/193%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.608529,
+            0.573932,
+            0.723271,
+            0.960769,
+            0.5967,
+            1.643,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "65.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "61.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "77.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "102.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "174%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165%/206%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.650137,
+            0.613175,
+            0.772725,
+            1.026463,
+            0.6375,
+            1.736,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "70.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "84.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "111.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "186%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "180%/224%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.70735,
+            0.667134,
+            0.840725,
+            1.116791,
+            0.6936,
+            1.86,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "72.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "90.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "120.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "198%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194%/243%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.764562,
+            0.721094,
+            0.908725,
+            1.20712,
+            0.7497,
+            1.984,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.2%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "97.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "129.7%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "211%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "209%/261%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.821774,
+            0.775053,
+            0.976724,
+            1.297449,
+            0.8058,
+            2.108,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "88.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "83.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "105.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "139.6%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "223%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "225%/281%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.884187,
+            0.833918,
+            1.050906,
+            1.395989,
+            0.867,
+            2.232,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "94.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "112.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "149.5%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "92.8%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "236%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240%/300%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.9466,
+            0.892783,
+            1.125088,
+            1.494529,
+            0.9282,
+            2.356,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "100.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "95.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "119.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "159.3%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "98.9%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "248%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256%/320%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.009013,
+            0.951648,
+            1.199269,
+            1.59307,
+            0.9894,
+            2.48,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "107.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "127.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "169.2%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "105.1%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "264%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272%/340%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.071427,
+            1.010512,
+            1.273451,
+            1.69161,
+            1.0506,
+            2.635,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "113.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "106.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "134.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "179.0%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "111.2%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "279%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.13384,
+            1.069377,
+            1.347632,
+            1.790151,
+            1.1118,
+            2.79,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "119.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "112.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "142.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "188.9%",
+              "template": "四段伤害|{param4:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "117.3%",
+              "template": "瞄准射击|{param5:F1P}"
+            },
+            {
+              "label": "满蓄力瞄准射击",
+              "value": "294%",
+              "template": "满蓄力瞄准射击|{param6:P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "304%/380%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.196253,
+            1.128242,
+            1.421814,
+            1.888691,
+            1.173,
+            2.945,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10762,
+      "kind": "skill",
+      "name": "非想风天",
+      "description": "珐露珊部署多方面体，对附近的敌人造成风元素范围伤害，并获得「疾风示现」效果。\n处于「疾风示现」状态下时，珐露珊下一次蓄力完毕的瞄准射击将消耗本次「疾风示现」效果，转为发射附带高压涡流的「飓烈箭」，基于「普通攻击·迴身箭术」的满蓄力瞄准射击伤害，造成风元素伤害。\n\n风压坍陷\n飓烈箭将为命中的敌人或角色施加「风压坍陷」效果。该效果将在短暂延迟后移除，产生风涡造成风元素范围伤害，并牵引附近的物体与敌人；若未命中敌人或角色，则将在命中的位置施加「风压坍陷」效果。\n风涡造成的伤害视为元素战技伤害。\n\n摧破俗见的迷障，真理之风终将吹拂求知者的灵囿。",
+      "descriptionRaw": "珐露珊部署多方面体，对附近的敌人造成<color=#80FFD7FF>风元素范围伤害</color>，并获得「疾风示现」效果。\\n处于「疾风示现」状态下时，珐露珊下一次蓄力完毕的瞄准射击将消耗本次「疾风示现」效果，转为发射附带高压涡流的「飓烈箭」，基于「普通攻击·迴身箭术」的满蓄力瞄准射击伤害，造成<color=#80FFD7FF>风元素伤害</color>。\\n\\n<color=#FFD780FF>风压坍陷</color>\\n飓烈箭将为命中的敌人或角色施加「风压坍陷」效果。该效果将在短暂延迟后移除，产生风涡造成<color=#80FFD7FF>风元素范围伤害</color>，并牵引附近的物体与敌人；若未命中敌人或角色，则将在命中的位置施加「风压坍陷」效果。\\n风涡造成的伤害视为元素战技伤害。\\n\\n<i>摧破俗见的迷障，真理之风终将吹拂求知者的灵囿。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Faruzan_01",
+        "path": "icons/skills/Skill_S_Faruzan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Faruzan_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "148.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "108.0%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.488,
+            1.08,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104329,
+              "name": "「诤言」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104329"
+            },
+            {
+              "id": 112065,
+              "name": "褪色红绸",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112065"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "160.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "116.1%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.5996,
+            1.161,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "171.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "124.2%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.7112,
+            1.242,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "186.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "135.0%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.86,
+            1.35,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "197.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "143.1%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.9716,
+            1.431,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "208.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "151.2%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.0832,
+            1.512,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "223.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "162.0%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.232,
+            1.62,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "238.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "172.8%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.3808,
+            1.728,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "253.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "183.6%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.5296,
+            1.836,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "267.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "194.4%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.6784,
+            1.944,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "282.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "205.2%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.8272,
+            2.052,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "297.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "216.0%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.976,
+            2.16,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "316.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "229.5%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.162,
+            2.295,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "334.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "243.0%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.348,
+            2.43,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "353.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风压坍陷风涡伤害",
+              "value": "256.5%",
+              "template": "风压坍陷风涡伤害|{param2:F1P}"
+            },
+            {
+              "label": "疾风示现持续时间",
+              "value": "18.0秒",
+              "template": "疾风示现持续时间|{param4:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "6.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.534,
+            2.565,
+            0,
+            18,
+            6,
+            5.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10765,
+      "kind": "burst",
+      "name": "抟风秘道",
+      "description": "珐露珊迅速部署「赫耀多方面体」，释放一次「烈风波」，并造成风元素范围伤害。\n存在期间内，赫耀多方面体将持续以三角形路径移动，每次移动到三角形路径的顶点时，赫耀多方面体都将释放一次烈风波。\n\n烈风波\n·烈风波释放时，将对周围的敌人施加「诡风之祸」效果：降低敌人的风元素抗性；\n·烈风波释放时，将为附近的队伍中所有角色施加「祈风之赐」效果：获得风元素伤害加成。\n\n对于隐藏在古老遗迹中未知的智慧，理应抱有足够的敬畏之心。",
+      "descriptionRaw": "珐露珊迅速部署「赫耀多方面体」，释放一次「烈风波」，并造成<color=#80FFD7FF>风元素范围伤害</color>。\\n存在期间内，赫耀多方面体将持续以三角形路径移动，每次移动到三角形路径的顶点时，赫耀多方面体都将释放一次烈风波。\\n\\n<color=#FFD780FF>烈风波</color>\\n·烈风波释放时，将对周围的敌人施加「诡风之祸」效果：降低敌人的<color=#80FFD7FF>风元素抗性</color>；\\n·烈风波释放时，将为附近的队伍中所有角色施加「祈风之赐」效果：获得<color=#80FFD7FF>风元素伤害加成</color>。\\n\\n<i>对于隐藏在古老遗迹中未知的智慧，理应抱有足够的敬畏之心。</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Faruzan_01",
+        "path": "icons/skills/Skill_E_Faruzan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Faruzan_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "377.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "18.0%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            3.776,
+            0.18,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104329,
+              "name": "「诤言」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104329"
+            },
+            {
+              "id": 112065,
+              "name": "褪色红绸",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112065"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "405.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "19.4%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            4.0592,
+            0.1935,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "434.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "20.7%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            4.3424,
+            0.207,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "472.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "22.5%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            4.72,
+            0.225,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "500.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "23.8%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            5.0032,
+            0.2385,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104330,
+              "name": "「诤言」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104330"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "528.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "25.2%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            5.2864,
+            0.252,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "566.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "27.0%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            5.664,
+            0.27,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "604.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "28.8%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            6.0416,
+            0.288,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "641.9%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "30.6%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            6.4192,
+            0.306,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104331,
+              "name": "「诤言」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104331"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113041,
+              "name": "傀儡的悬丝",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113041"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "679.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "32.4%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            6.7968,
+            0.324,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "717.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "34.2%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            7.1744,
+            0.342,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "755.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "36.0%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            7.552,
+            0.36,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "802.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "38.2%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            8.024,
+            0.3825,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "849.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "40.5%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            8.496,
+            0.405,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "896.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "风元素伤害加成",
+              "value": "42.8%",
+              "template": "风元素伤害加成|{param2:F1P}"
+            },
+            {
+              "label": "祈风之赐持续时间",
+              "value": "4.0秒",
+              "template": "祈风之赐持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "风元素抗性降低",
+              "value": "30.0%",
+              "template": "风元素抗性降低|{param4:F1P}"
+            },
+            {
+              "label": "诡风之祸持续时间",
+              "value": "4.0秒",
+              "template": "诡风之祸持续时间|{param5:F1}秒"
+            },
+            {
+              "label": "持续时间",
+              "value": "12.0秒",
+              "template": "持续时间|{param6:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "20.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "80",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            8.968,
+            0.4275,
+            4,
+            0.3,
+            4,
+            12,
+            20,
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 7621,
+      "name": "迅捷流风",
+      "description": "珐露珊处于非想风天的「疾风示现」状态下时，瞄准射击所需的蓄力时间减少60%；并能对「风压坍陷」效果产生的风涡命中的敌人施加抟风秘道的「诡风之祸」效果。",
+      "descriptionRaw": "珐露珊处于<color=#FFD780FF>非想风天</color>的「疾风示现」状态下时，瞄准射击所需的蓄力时间减少60%；并能对「风压坍陷」效果产生的风涡命中的敌人施加<color=#FFD780FF>抟风秘道</color>的「诡风之祸」效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Faruzan_05",
+        "path": "icons/talents/UI_Talent_S_Faruzan_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Faruzan_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 7622,
+      "name": "七窟遗智",
+      "description": "处于抟风秘道的「祈风之赐」效果下的角色的普通攻击、重击、下落攻击、元素战技或元素爆发对敌人造成风元素伤害时，会产生烈风护持效果：基于珐露珊基础攻击力的32%，提高造成的伤害。每0.8秒至多产生一次烈风护持效果，该效果将在「祈风之赐」持续时间结束或生效1次后消失。",
+      "descriptionRaw": "处于<color=#FFD780FF>抟风秘道</color>的「祈风之赐」效果下的角色的普通攻击、重击、下落攻击、元素战技或元素爆发对敌人造成<color=#80FFD7FF>风元素伤害</color>时，会产生烈风护持效果：基于珐露珊基础攻击力的32%，提高造成的伤害。每0.8秒至多产生一次烈风护持效果，该效果将在「祈风之赐」持续时间结束或生效1次后消失。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Faruzan_06",
+        "path": "icons/talents/UI_Talent_S_Faruzan_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Faruzan_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 7623,
+      "name": "千书曜迹",
+      "description": "在须弥执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionRaw": "在须弥执行时长为20小时的探索派遣任务时，获得的奖励增加25%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Cyno_07",
+        "path": "icons/talents/UI_Talent_S_Cyno_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Cyno_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 761,
+      "name": "舍径求真",
+      "description": "处于一次非想风天的「疾风示现」效果下时，珐露珊至多可以通过蓄力完毕的瞄准射击释放2枚「飓烈箭」。",
+      "descriptionRaw": "处于一次<color=#FFD780FF>非想风天</color>的「疾风示现」效果下时，珐露珊至多可以通过蓄力完毕的瞄准射击释放2枚「飓烈箭」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Faruzan_01",
+        "path": "icons/constellations/UI_Talent_S_Faruzan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Faruzan_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 762,
+      "name": "忘形炼智",
+      "description": "抟风秘道的「赫耀多方面体」的存在时间延长6秒。",
+      "descriptionRaw": "<color=#FFD780FF>抟风秘道</color>的「赫耀多方面体」的存在时间延长6秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Faruzan_02",
+        "path": "icons/constellations/UI_Talent_S_Faruzan_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Faruzan_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 763,
+      "name": "漫行灵圃",
+      "description": "非想风天的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>非想风天</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Faruzan_01",
+        "path": "icons/constellations/UI_Talent_U_Faruzan_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Faruzan_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 764,
+      "name": "神机明悟",
+      "description": "依据命中敌人的数量，风压坍陷产生的风涡可以为珐露珊恢复元素能量：命中一名敌人时，将为珐露珊恢复2点元素能量；每额外命中一名敌人，都将进一步为珐露珊恢复0.5点元素能量。\n一次风涡，至多通过这种方式为珐露珊恢复4点元素能量。",
+      "descriptionRaw": "依据命中敌人的数量，<color=#FFD780FF>风压坍陷</color>产生的风涡可以为珐露珊恢复元素能量：命中一名敌人时，将为珐露珊恢复2点元素能量；每额外命中一名敌人，都将进一步为珐露珊恢复0.5点元素能量。\\n一次风涡，至多通过这种方式为珐露珊恢复4点元素能量。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Faruzan_03",
+        "path": "icons/constellations/UI_Talent_S_Faruzan_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Faruzan_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 765,
+      "name": "繁想奇境",
+      "description": "抟风秘道的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>抟风秘道</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Faruzan_02",
+        "path": "icons/constellations/UI_Talent_U_Faruzan_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Faruzan_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 766,
+      "name": "妙道合真",
+      "description": "处于抟风秘道的「祈风之赐」效果影响下的角色，造成风元素伤害时的暴击伤害提升40%；处于「祈风之赐」效果影响下的当前场上角色造成伤害时，将为该敌人施加「风压坍陷」。此效果3秒至多触发一次，队伍中所有角色共享冷却时间。",
+      "descriptionRaw": "处于<color=#FFD780FF>抟风秘道</color>的「祈风之赐」效果影响下的角色，造成<color=#80FFD7FF>风元素伤害</color>时的暴击伤害提升40%；处于「祈风之赐」效果影响下的当前场上角色造成伤害时，将为该敌人施加「风压坍陷」。此效果3秒至多触发一次，队伍中所有角色共享冷却时间。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Faruzan_04",
+        "path": "icons/constellations/UI_Talent_S_Faruzan_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Faruzan_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

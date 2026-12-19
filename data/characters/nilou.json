@@ -1,0 +1,4518 @@
+{
+  "id": "nilou",
+  "yattaId": "10000070",
+  "catalogId": "nilou",
+  "inCatalog": true,
+  "name": "妮露",
+  "originalName": "妮露",
+  "route": "Nilou",
+  "title": "莲光落舞筵",
+  "detail": "祖拜尔剧场的知名舞者，舞姿灵动优美，为人纯真亲善。",
+  "rarity": 5,
+  "element": "hydro",
+  "elementName": "水",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "SUMERU",
+  "regionName": "须弥",
+  "native": "祖拜尔剧场",
+  "constellationName": "睡莲座",
+  "bodyType": "GIRL",
+  "birthday": [
+    12,
+    3
+  ],
+  "release": 1665759600,
+  "cv": {
+    "EN": "丹妮·钱伯斯",
+    "CHS": "紫苏九月",
+    "JP": "金元寿子",
+    "KR": "䌽玪"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Nilou",
+    "path": "icons/characters/UI_AvatarIcon_Nilou.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Nilou.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_HP_PERCENT",
+    "name": "生命值"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1182.1168,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 17.8752,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 56.71884,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1013.5583,
+            "displayValue": 1013.56,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 48.6324,
+            "displayValue": 48.63,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 15.325248,
+            "displayValue": 15.33,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101214,
+            "name": "帕蒂沙兰",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101214"
+          },
+          {
+            "id": 104121,
+            "name": "涤净青金碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104121"
+          },
+          {
+            "id": 112059,
+            "name": "蕈兽孢子",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112059"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1733.7181,
+            "displayValue": 1733.72,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 83.187,
+            "displayValue": 83.19,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 26.21424,
+            "displayValue": 26.21,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.072,
+            "displayValue": 7.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101214,
+            "name": "帕蒂沙兰",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101214"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112059,
+            "name": "蕈兽孢子",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112059"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2693.9312,
+            "displayValue": 2693.93,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 129.2598,
+            "displayValue": 129.26,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 40.732895,
+            "displayValue": 40.73,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101214,
+            "name": "帕蒂沙兰",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101214"
+          },
+          {
+            "id": 104122,
+            "name": "涤净青金断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104122"
+          },
+          {
+            "id": 112060,
+            "name": "荧光孢粉",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112060"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3414.091,
+            "displayValue": 3414.09,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 163.8144,
+            "displayValue": 163.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 51.621887,
+            "displayValue": 51.62,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101214,
+            "name": "帕蒂沙兰",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101214"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112060,
+            "name": "荧光孢粉",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112060"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4134.251,
+            "displayValue": 4134.25,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 198.369,
+            "displayValue": 198.37,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 62.51088,
+            "displayValue": 62.51,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.216,
+            "displayValue": 21.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101214,
+            "name": "帕蒂沙兰",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101214"
+          },
+          {
+            "id": 104123,
+            "name": "涤净青金块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104123"
+          },
+          {
+            "id": 112061,
+            "name": "孢囊晶尘",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112061"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4854.4106,
+            "displayValue": 4854.41,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 232.9236,
+            "displayValue": 232.92,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 73.39987,
+            "displayValue": 73.4,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_HP_PERCENT",
+            "name": "生命值",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101214,
+            "name": "帕蒂沙兰",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101214"
+          },
+          {
+            "id": 104124,
+            "name": "涤净青金",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104124"
+          },
+          {
+            "id": 112061,
+            "name": "孢囊晶尘",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112061"
+          },
+          {
+            "id": 113038,
+            "name": "永续机芯",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113038"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1182.12,
+      "atk": 17.88,
+      "def": 56.72
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 3066.41,
+      "atk": 46.37,
+      "def": 147.13
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 4079.97,
+      "atk": 61.69,
+      "def": 195.76
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 6104.94,
+      "atk": 92.31,
+      "def": 292.92
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 6825.1,
+      "atk": 103.2,
+      "def": 327.48,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 7852.35,
+      "atk": 118.74,
+      "def": 376.76,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 8812.57,
+      "atk": 133.25,
+      "def": 422.84,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 9850.47,
+      "atk": 148.95,
+      "def": 472.64,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 10570.63,
+      "atk": 159.84,
+      "def": 507.19,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 11617.98,
+      "atk": 175.68,
+      "def": 557.44,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 12338.14,
+      "atk": 186.56,
+      "def": 592.0,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 13397.32,
+      "atk": 202.58,
+      "def": 642.82,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 14117.48,
+      "atk": 213.47,
+      "def": 677.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 15184.93,
+      "atk": 229.61,
+      "def": 728.59,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 15723.97,
+      "atk": 255.44,
+      "def": 754.45,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 16264.2,
+      "atk": 281.27,
+      "def": 780.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_HP_PERCENT",
+        "name": "生命值",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10701,
+      "kind": "normal",
+      "name": "弦月舞步",
+      "description": "普通攻击\n进行至多三段的连续剑击。\n\n重击\n消耗一定体力，进行一次旋转斩击。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多三段的连续剑击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，进行一次旋转斩击。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "50.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "45.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "70.4%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "50.2%+54.4%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.503074,
+            0.45439,
+            0.70354,
+            0.50224,
+            0.54438,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104335,
+              "name": "「笃行」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104335"
+            },
+            {
+              "id": 112059,
+              "name": "蕈兽孢子",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112059"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "54.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "49.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "76.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "54.3%+58.9%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.544022,
+            0.491375,
+            0.760805,
+            0.54312,
+            0.58869,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "58.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "52.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "81.8%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "58.4%+63.3%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.58497,
+            0.52836,
+            0.81807,
+            0.584,
+            0.633,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "64.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "58.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "90.0%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "64.2%+69.6%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.643467,
+            0.581196,
+            0.899877,
+            0.6424,
+            0.6963,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "68.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "61.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "95.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "68.3%+74.1%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.684415,
+            0.618181,
+            0.957142,
+            0.68328,
+            0.74061,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "73.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "66.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "102.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "73.0%+79.1%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.731213,
+            0.66045,
+            1.022588,
+            0.73,
+            0.79125,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "79.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "71.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "111.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "79.4%+86.1%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.795559,
+            0.71857,
+            1.112575,
+            0.79424,
+            0.86088,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "86.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "77.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "120.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "85.8%+93.1%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.859906,
+            0.776689,
+            1.202563,
+            0.85848,
+            0.93051,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "92.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "83.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "129.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "92.3%+100.0%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.924253,
+            0.834809,
+            1.292551,
+            0.92272,
+            1.00014,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "99.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "89.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "139.1%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "99.3%+107.6%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            0.994449,
+            0.898212,
+            1.390719,
+            0.9928,
+            1.0761,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "106.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "96.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "148.9%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "106.3%+115.2%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.064645,
+            0.961615,
+            1.488887,
+            1.06288,
+            1.15206,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "113.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "102.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "158.7%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "113.3%+122.8%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.134842,
+            1.025018,
+            1.587056,
+            1.13296,
+            1.22802,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "120.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "108.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "168.5%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "120.3%+130.4%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.205038,
+            1.088422,
+            1.685224,
+            1.20304,
+            1.30398,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "127.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "115.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "178.3%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "127.3%+138.0%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.275235,
+            1.151825,
+            1.783393,
+            1.27312,
+            1.37994,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "134.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "121.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "188.2%",
+              "template": "三段伤害|{param3:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "134.3%+145.6%",
+              "template": "重击伤害|{param4:F1P}+{param5:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param6:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param7:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param8:P}/{param9:P}"
+            }
+          ],
+          "params": [
+            1.345431,
+            1.215228,
+            1.881561,
+            1.3432,
+            1.4559,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10702,
+      "kind": "skill",
+      "name": "七域舞步",
+      "description": "展开「翩转」状态，基于妮露的生命值上限，对身边的敌人造成水元素伤害。\n在翩转状态下，妮露在进行普通攻击或施放元素战技时，将转为分别进行「剑舞步」与「旋舞步」，造成的伤害转为无法被附魔覆盖、视为元素战技伤害的水元素伤害。\n\n在这种状态下，妮露的第三段舞步将移除翩转状态，并依据第三段舞步的类型分别产生如下效果：\n·剑舞步：释放一道水月，对触及的敌人造成水元素伤害，并为妮露赋予祷月状态。在此状态下她进行普通攻击时，将转为进行剑舞步，并在进行最后一击时释放水月；\n·旋舞步：施展一道涤空水轮，造成水元素范围伤害，并产生会跟随自己的当前场上角色行动的净天水环，持续为其中的敌人施加潮湿状态。\n\n在翩转或祷月状态下时，妮露无法进行重击；这些状态将会在妮露退场时解除。\n\n「她纤巧的足尖轻轻点过水面，摇漾的涟光宛如七天的流绚。」",
+      "descriptionRaw": "展开「翩转」状态，基于妮露的生命值上限，对身边的敌人造成<color=#80C0FFFF>水元素伤害</color>。\\n在翩转状态下，妮露在进行普通攻击或施放元素战技时，将转为分别进行「剑舞步」与「旋舞步」，造成的伤害转为无法被附魔覆盖、视为元素战技伤害的<color=#80C0FFFF>水元素伤害</color>。\\n\\n在这种状态下，妮露的第三段舞步将移除翩转状态，并依据第三段舞步的类型分别产生如下效果：\\n·剑舞步：释放一道水月，对触及的敌人造成<color=#80C0FFFF>水元素伤害</color>，并为妮露赋予祷月状态。在此状态下她进行普通攻击时，将转为进行剑舞步，并在进行最后一击时释放水月；\\n·旋舞步：施展一道涤空水轮，造成<color=#80C0FFFF>水元素范围伤害</color>，并产生会跟随自己的当前场上角色行动的净天水环，持续为其中的敌人施加<color=#80C0FFFF>潮湿</color>状态。\\n\\n在翩转或祷月状态下时，妮露无法进行重击；这些状态将会在妮露退场时解除。\\n\\n<i>「她纤巧的足尖轻轻点过水面，摇漾的涟光宛如七天的流绚。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Nilou_01",
+        "path": "icons/skills/Skill_S_Nilou_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Nilou_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "3.34%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "4.55%/3.26%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "5.14%/3.96%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "7.17%/5.06%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.033389,
+            0.032619,
+            0.039605,
+            0.071688,
+            0.050616,
+            0.045525,
+            0.051445,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104335,
+              "name": "「笃行」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104335"
+            },
+            {
+              "id": 112059,
+              "name": "蕈兽孢子",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112059"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "3.59%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "4.89%/3.51%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "5.53%/4.26%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "7.71%/5.44%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.035893,
+            0.035066,
+            0.042575,
+            0.077065,
+            0.054412,
+            0.048939,
+            0.055303,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "3.84%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "5.24%/3.75%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "5.92%/4.55%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "8.24%/5.82%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.038397,
+            0.037512,
+            0.045546,
+            0.082441,
+            0.058208,
+            0.052354,
+            0.059162,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "4.17%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "5.69%/4.08%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "6.43%/4.95%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "8.96%/6.33%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.041736,
+            0.040774,
+            0.049506,
+            0.08961,
+            0.06327,
+            0.056906,
+            0.064306,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "4.42%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "6.03%/4.32%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "6.82%/5.25%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "9.50%/6.71%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.04424,
+            0.04322,
+            0.052476,
+            0.094987,
+            0.067066,
+            0.06032,
+            0.068164,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "4.67%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "6.37%/4.57%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "7.20%/5.54%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "10.04%/7.09%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.046744,
+            0.045667,
+            0.055447,
+            0.100363,
+            0.070862,
+            0.063735,
+            0.072023,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "5.01%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "6.83%/4.89%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "7.72%/5.94%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "10.75%/7.59%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.050083,
+            0.048929,
+            0.059407,
+            0.107532,
+            0.075924,
+            0.068287,
+            0.077167,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "5.34%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "7.28%/5.22%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "8.23%/6.34%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "11.47%/8.10%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.053422,
+            0.052191,
+            0.063368,
+            0.114701,
+            0.080986,
+            0.07284,
+            0.082312,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "5.68%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "7.74%/5.55%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "8.75%/6.73%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "12.19%/8.60%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.056761,
+            0.055453,
+            0.067328,
+            0.12187,
+            0.086047,
+            0.077392,
+            0.087456,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "6.01%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "8.19%/5.87%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "9.26%/7.13%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "12.90%/9.11%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.0601,
+            0.058715,
+            0.071289,
+            0.129038,
+            0.091109,
+            0.081945,
+            0.092601,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "6.34%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "8.65%/6.20%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "9.77%/7.52%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "13.62%/9.62%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.063439,
+            0.061976,
+            0.075249,
+            0.136207,
+            0.09617,
+            0.086497,
+            0.097745,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "6.68%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "9.11%/6.52%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "10.29%/7.92%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "14.34%/10.12%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.066778,
+            0.065238,
+            0.07921,
+            0.143376,
+            0.101232,
+            0.09105,
+            0.10289,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "7.10%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "9.67%/6.93%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "10.93%/8.42%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "15.23%/10.76%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.070951,
+            0.069316,
+            0.08416,
+            0.152337,
+            0.107559,
+            0.09674,
+            0.10932,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "7.51%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "10.24%/7.34%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "11.58%/8.91%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "16.13%/11.39%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.075125,
+            0.073393,
+            0.089111,
+            0.161298,
+            0.113886,
+            0.102431,
+            0.115751,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "7.93%生命值上限",
+              "template": "技能伤害|{param1:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步一段伤害",
+              "value": "10.81%/7.75%生命值上限",
+              "template": "剑舞步/旋舞步一段伤害|{param6:F2P}/{param2:F2P}生命值上限"
+            },
+            {
+              "label": "剑舞步/旋舞步二段伤害",
+              "value": "12.22%/9.41%生命值上限",
+              "template": "剑舞步/旋舞步二段伤害|{param7:F2P}/{param3:F2P}生命值上限"
+            },
+            {
+              "label": "水月/水轮伤害",
+              "value": "17.03%/12.02%生命值上限",
+              "template": "水月/水轮伤害|{param4:F2P}/{param5:F2P}生命值上限"
+            },
+            {
+              "label": "翩转持续时间",
+              "value": "10.0秒",
+              "template": "翩转持续时间|{param11:F1}秒"
+            },
+            {
+              "label": "祷月持续时间",
+              "value": "8.0秒",
+              "template": "祷月持续时间|{param10:F1}秒"
+            },
+            {
+              "label": "净天水环持续时间",
+              "value": "12.0秒",
+              "template": "净天水环持续时间|{param8:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param9:F1}秒"
+            }
+          ],
+          "params": [
+            0.079298,
+            0.077471,
+            0.094061,
+            0.170259,
+            0.120213,
+            0.108121,
+            0.122181,
+            12,
+            18,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10705,
+      "kind": "burst",
+      "name": "浮莲舞步·远梦聆泉",
+      "description": "进行远梦聆泉之舞，绽开遥水莲华，基于妮露的生命值上限，造成水元素范围伤害，并为命中的敌人施加「永世流沔」状态。\n短暂间隔后，处于永世流沔状态下的敌人将受到水元素伤害。\n\n「纵然我们不曾将那遥远的梦目睹，唯有这支舞，仍将似梦的遐景摹录。」",
+      "descriptionRaw": "进行远梦聆泉之舞，绽开遥水莲华，基于妮露的生命值上限，造成<color=#80C0FFFF>水元素范围伤害</color>，并为命中的敌人施加「永世流沔」状态。\\n短暂间隔后，处于永世流沔状态下的敌人将受到<color=#80C0FFFF>水元素伤害</color>。\\n\\n<i>「纵然我们不曾将那遥远的梦目睹，唯有这支舞，仍将似梦的遐景摹录。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Nilou_01",
+        "path": "icons/skills/Skill_E_Nilou_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Nilou_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "18.4%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "22.5%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.18432,
+            0.22528,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104335,
+              "name": "「笃行」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104335"
+            },
+            {
+              "id": 112059,
+              "name": "蕈兽孢子",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112059"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "19.8%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "24.2%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.198144,
+            0.242176,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "21.2%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "25.9%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.211968,
+            0.259072,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "23.0%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "28.2%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.2304,
+            0.2816,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "24.4%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "29.8%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.244224,
+            0.298496,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104336,
+              "name": "「笃行」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104336"
+            },
+            {
+              "id": 112060,
+              "name": "荧光孢粉",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112060"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "25.8%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "31.5%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.258048,
+            0.315392,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "27.6%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "33.8%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.27648,
+            0.33792,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "29.5%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "36.0%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.294912,
+            0.360448,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "31.3%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "38.3%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.313344,
+            0.382976,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104337,
+              "name": "「笃行」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104337"
+            },
+            {
+              "id": 112061,
+              "name": "孢囊晶尘",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112061"
+            },
+            {
+              "id": 113033,
+              "name": "祸神之禊泪",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "33.2%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "40.6%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.331776,
+            0.405504,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "35.0%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "42.8%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.350208,
+            0.428032,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "36.9%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "45.1%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.36864,
+            0.45056,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "39.2%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "47.9%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.39168,
+            0.47872,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "41.5%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "50.7%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.41472,
+            0.50688,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "43.8%生命值上限",
+              "template": "技能伤害|{param1:F1P}生命值上限"
+            },
+            {
+              "label": "永世流沔伤害",
+              "value": "53.5%生命值上限",
+              "template": "永世流沔伤害|{param2:F1P}生命值上限"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param3:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param4:I}"
+            }
+          ],
+          "params": [
+            0.43776,
+            0.53504,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 7021,
+      "name": "折旋落英之庭",
+      "description": "队伍中所有角色的元素类型均为草元素与水元素，并且至少有一名草元素角色、一名水元素角色时：\n妮露完成七域舞步的第三段舞步会为附近的所有角色赋予持续30秒的「金杯的丰馈」状态。\n处于金杯的丰馈状态下的角色受到草元素攻击会使附近的所有角色元素精通提升100点，持续10秒；此外，触发绽放或月绽放反应时，将取代草原核产生「丰穰之核」。\n相比草原核，丰穰之核在产生后将迅速迸发，并且具有更大的影响范围。\n丰穰之核无法触发超绽放与烈绽放反应，与草原核共享数量上限。丰穰之核的攻击视为绽放反应的草原核的攻击。\n当队伍中角色的元素类型不满足本突破天赋的条件时，将移除已有的金杯的丰馈效果。",
+      "descriptionRaw": "队伍中所有角色的元素类型均为<color=#99FF88FF>草元素</color>与<color=#80C0FFFF>水元素</color>，并且至少有一名草元素角色、一名水元素角色时：\\n妮露完成<color=#FFD780FF>七域舞步</color>的第三段舞步会为附近的所有角色赋予持续30秒的「金杯的丰馈」状态。\\n处于金杯的丰馈状态下的角色受到<color=#99FF88FF>草元素攻击</color>会使附近的所有角色元素精通提升100点，持续10秒；此外，触发绽放或月绽放反应时，将取代草原核产生「丰穰之核」。\\n相比草原核，丰穰之核在产生后将迅速迸发，并且具有更大的影响范围。\\n丰穰之核无法触发超绽放与烈绽放反应，与草原核共享数量上限。丰穰之核的攻击视为绽放反应的草原核的攻击。\\n当队伍中角色的元素类型不满足本突破天赋的条件时，将移除已有的金杯的丰馈效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nilou_05",
+        "path": "icons/talents/UI_Talent_S_Nilou_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nilou_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 7022,
+      "name": "翩舞永世之梦",
+      "description": "基于妮露生命值上限超过30000的部分，每1000点生命值上限将使处于「金杯的丰馈」状态下的角色触发的丰穰之核造成的伤害提升9%。\n通过这种方式至多使丰穰之核造成的伤害提升400%。",
+      "descriptionRaw": "基于妮露生命值上限超过30000的部分，每1000点生命值上限将使处于「金杯的丰馈」状态下的角色触发的丰穰之核造成的伤害提升9%。\\n通过这种方式至多使丰穰之核造成的伤害提升400%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nilou_06",
+        "path": "icons/talents/UI_Talent_S_Nilou_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nilou_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 7023,
+      "name": "白玉莲盏",
+      "description": "完美烹饪冒险类食物时，有12%概率获得2倍产出。",
+      "descriptionRaw": "完美烹饪冒险类食物时，有12%概率获得2倍产出。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Yunjin_07",
+        "path": "icons/talents/UI_Talent_S_Yunjin_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Yunjin_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 701,
+      "name": "却月的轻舞",
+      "description": "七域舞步获得如下强化：\n·水月造成的伤害提升65%；\n·净天水环的持续时间延长6秒。",
+      "descriptionRaw": "<color=#FFD780FF>七域舞步</color>获得如下强化：\\n·水月造成的伤害提升65%；\\n·净天水环的持续时间延长6秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nilou_01",
+        "path": "icons/constellations/UI_Talent_S_Nilou_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nilou_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 702,
+      "name": "星天的花雨",
+      "description": "处于「金杯的丰馈」状态下的角色对敌人造成水元素伤害后，该敌人的水元素抗性降低35%，持续10秒；对敌人造成绽放或月绽放反应伤害后，该敌人的草元素抗性降低35%，持续10秒。\n需要解锁突破天赋「折旋落英之庭」。",
+      "descriptionRaw": "处于「金杯的丰馈」状态下的角色对敌人造成<color=#80C0FFFF>水元素伤害</color>后，该敌人的<color=#80C0FFFF>水元素抗性</color>降低35%，持续10秒；对敌人造成绽放或月绽放反应伤害后，该敌人的<color=#99FF88FF>草元素抗性</color>降低35%，持续10秒。\\n需要解锁突破天赋「折旋落英之庭」。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nilou_02",
+        "path": "icons/constellations/UI_Talent_S_Nilou_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nilou_02.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 703,
+      "name": "倾影的莲步",
+      "description": "浮莲舞步·远梦聆泉的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>浮莲舞步·远梦聆泉</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Nilou_01",
+        "path": "icons/constellations/UI_Talent_U_Nilou_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Nilou_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 704,
+      "name": "挽漪的节音",
+      "description": "七域舞步的翩转状态下的第三段舞步命中敌人后，将为妮露恢复15点元素能量，并使妮露的浮莲舞步·远梦聆泉造成的伤害提升50%，持续8秒。",
+      "descriptionRaw": "<color=#FFD780FF>七域舞步</color>的翩转状态下的第三段舞步命中敌人后，将为妮露恢复15点元素能量，并使妮露的<color=#FFD780FF>浮莲舞步·远梦聆泉</color>造成的伤害提升50%，持续8秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nilou_03",
+        "path": "icons/constellations/UI_Talent_S_Nilou_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nilou_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 705,
+      "name": "翩旋的流光",
+      "description": "七域舞步的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>七域舞步</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Nilou_02",
+        "path": "icons/constellations/UI_Talent_U_Nilou_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Nilou_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 706,
+      "name": "断霜的弦歌",
+      "description": "每1000点生命值上限，将使妮露的暴击率提升0.6%，暴击伤害提升1.2%。\n通过这种方式，妮露的暴击率至多提升30%，暴击伤害至多提升60%。",
+      "descriptionRaw": "每1000点生命值上限，将使妮露的暴击率提升0.6%，暴击伤害提升1.2%。\\n通过这种方式，妮露的暴击率至多提升30%，暴击伤害至多提升60%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Nilou_04",
+        "path": "icons/constellations/UI_Talent_S_Nilou_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Nilou_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

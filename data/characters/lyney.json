@@ -1,0 +1,4668 @@
+{
+  "id": "lyney",
+  "yattaId": "10000084",
+  "catalogId": "lyney",
+  "inCatalog": true,
+  "name": "林尼",
+  "originalName": "林尼",
+  "route": "Lyney",
+  "title": "惑光幻戏",
+  "detail": "伶牙俐齿，演技精湛的著名枫丹魔术师，以精妙的手法和言语牵动着观众的心。",
+  "rarity": 5,
+  "element": "pyro",
+  "elementName": "火",
+  "weaponType": "bow",
+  "weaponTypeName": "弓",
+  "region": "FONTAINE",
+  "regionName": "枫丹",
+  "native": "布法蒂公馆",
+  "constellationName": "黑斑猫座",
+  "bodyType": "BOY",
+  "birthday": [
+    2,
+    2
+  ],
+  "release": 1692046800,
+  "cv": {
+    "EN": "达曼·米尔斯",
+    "CHS": "锦鲤",
+    "JP": "下野纮",
+    "KR": "朴成楹"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Liney",
+    "path": "icons/characters/UI_AvatarIcon_Liney.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Liney.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_CRITICAL",
+    "name": "暴击率"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 857.988,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 24.7646,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 41.881,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 735.64716,
+            "displayValue": 735.65,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 35.91,
+            "displayValue": 35.91,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 21.231853,
+            "displayValue": 21.23,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101236,
+            "name": "虹彩蔷薇",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101236"
+          },
+          {
+            "id": 104111,
+            "name": "燃愿玛瑙碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104111"
+          },
+          {
+            "id": 112032,
+            "name": "新兵的徽记",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112032"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1258.3438,
+            "displayValue": 1258.34,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 61.425,
+            "displayValue": 61.42,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 36.317646,
+            "displayValue": 36.32,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.048,
+            "displayValue": 4.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101236,
+            "name": "虹彩蔷薇",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101236"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112032,
+            "name": "新兵的徽记",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112032"
+          },
+          {
+            "id": 113051,
+            "name": "帝皇的决断",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113051"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1955.2726,
+            "displayValue": 1955.27,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 95.445,
+            "displayValue": 95.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 56.432034,
+            "displayValue": 56.43,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101236,
+            "name": "虹彩蔷薇",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101236"
+          },
+          {
+            "id": 104112,
+            "name": "燃愿玛瑙断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104112"
+          },
+          {
+            "id": 112033,
+            "name": "士官的徽记",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112033"
+          },
+          {
+            "id": 113051,
+            "name": "帝皇的决断",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113051"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2477.9692,
+            "displayValue": 2477.97,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 120.96,
+            "displayValue": 120.96,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 71.51782,
+            "displayValue": 71.52,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.096,
+            "displayValue": 9.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101236,
+            "name": "虹彩蔷薇",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101236"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112033,
+            "name": "士官的徽记",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112033"
+          },
+          {
+            "id": 113051,
+            "name": "帝皇的决断",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113051"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3000.666,
+            "displayValue": 3000.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 146.475,
+            "displayValue": 146.47,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 86.603615,
+            "displayValue": 86.6,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101236,
+            "name": "虹彩蔷薇",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101236"
+          },
+          {
+            "id": 104113,
+            "name": "燃愿玛瑙块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104113"
+          },
+          {
+            "id": 112034,
+            "name": "尉官的徽记",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112034"
+          },
+          {
+            "id": 113051,
+            "name": "帝皇的决断",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113051"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3523.3625,
+            "displayValue": 3523.36,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 171.99,
+            "displayValue": 171.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 101.68941,
+            "displayValue": 101.69,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_CRITICAL",
+            "name": "暴击率",
+            "value": 0.192,
+            "displayValue": 19.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101236,
+            "name": "虹彩蔷薇",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101236"
+          },
+          {
+            "id": 104114,
+            "name": "燃愿玛瑙",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104114"
+          },
+          {
+            "id": 112034,
+            "name": "尉官的徽记",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112034"
+          },
+          {
+            "id": 113051,
+            "name": "帝皇的决断",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113051"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 857.99,
+      "atk": 24.76,
+      "def": 41.88
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2225.62,
+      "atk": 64.24,
+      "def": 108.64
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 2961.27,
+      "atk": 85.47,
+      "def": 144.55
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 4431.0,
+      "atk": 127.89,
+      "def": 216.29
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 4953.7,
+      "atk": 142.98,
+      "def": 241.81,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 5699.29,
+      "atk": 164.5,
+      "def": 278.2,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.048,
+        "displayValue": 4.8,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 6396.22,
+      "atk": 184.61,
+      "def": 312.22,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 7149.53,
+      "atk": 206.36,
+      "def": 348.99,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 7672.23,
+      "atk": 221.44,
+      "def": 374.51,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 8432.41,
+      "atk": 243.38,
+      "def": 411.61,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.096,
+        "displayValue": 9.6,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 8955.1,
+      "atk": 258.47,
+      "def": 437.13,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 9723.86,
+      "atk": 280.66,
+      "def": 474.65,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 10246.56,
+      "atk": 295.74,
+      "def": 500.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 11021.32,
+      "atk": 318.11,
+      "def": 537.99,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 11412.56,
+      "atk": 353.89,
+      "def": 557.09,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 11804.66,
+      "atk": 389.68,
+      "def": 576.23,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_CRITICAL",
+        "name": "暴击率",
+        "value": 0.192,
+        "displayValue": 19.2,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10841,
+      "kind": "normal",
+      "name": "迫牌易位式",
+      "description": "普通攻击\n进行至多四段的连续弓箭射击。\n\n下落攻击\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。\n\n重击\n进行伤害更高、更为精准的瞄准射击。\n瞄准时，火焰的力量会在箭矢上持续积聚，并随攻击发射出去。根据蓄力时间长短，能造成不同的效果：\n·一段蓄力：射出附有火元素的箭矢，造成火元素伤害；\n·二段蓄力：发射隐具魔术箭，造成火元素伤害，并在命中后，召唤一顶「怪笑猫猫帽」。\n发射隐具魔术箭时，当林尼的生命值高于60%时，林尼将消耗一部分生命值，并获得一层「隐具余数」，该效果至多叠加5层，会在脱离战斗30秒后清除。\n通过这种方式，至多使林尼的生命值降低至60%。\n\n怪笑猫猫帽\n·能够嘲讽周围的敌人，吸引敌人攻击。每名敌人每5秒只能被怪笑猫猫帽嘲讽一次；\n·耐久度按比例继承林尼的生命值上限；\n·被摧毁或持续时间结束时，会对周围的一名敌人发射礼花术弹，造成火元素伤害。\n至多同时存在1顶怪笑猫猫帽。\n\n始基力：芒性\n每隔一段时间，隐具魔术箭将在命中的位置降下灵息之刺，造成具有芒性的火元素伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多四段的连续弓箭射击。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中射出箭雨，并迅速下坠冲击地面，在落地时造成范围伤害。\\n\\n<color=#FFD780FF>重击</color>\\n进行伤害更高、更为精准的<color=#FFD780FF>瞄准射击</color>。\\n瞄准时，火焰的力量会在箭矢上持续积聚，并随攻击发射出去。根据蓄力时间长短，能造成不同的效果：\\n·一段蓄力：射出附有火元素的箭矢，造成<color=#FF9999FF>火元素伤害</color>；\\n·二段蓄力：发射隐具魔术箭，造成<color=#FF9999FF>火元素伤害</color>，并在命中后，召唤一顶「怪笑猫猫帽」。\\n发射隐具魔术箭时，当林尼的生命值高于60%时，林尼将消耗一部分生命值，并获得一层「隐具余数」，该效果至多叠加5层，会在脱离战斗30秒后清除。\\n通过这种方式，至多使林尼的生命值降低至60%。\\n\\n<color=#FFD780FF>怪笑猫猫帽</color>\\n·能够嘲讽周围的敌人，吸引敌人攻击。每名敌人每5秒只能被怪笑猫猫帽嘲讽一次；\\n·耐久度按比例继承林尼的生命值上限；\\n·被摧毁或持续时间结束时，会对周围的一名敌人发射<color=#FFD780FF>礼花术弹</color>，造成<color=#FF9999FF>火元素伤害</color>。\\n至多同时存在1顶怪笑猫猫帽。\\n\\n<color=#FFD780FF>始基力：芒性</color>\\n每隔一段时间，隐具魔术箭将在命中的位置降下灵息之刺，造成具有芒性的<color=#FF9999FF>火元素伤害</color>。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_02",
+        "path": "icons/skills/Skill_A_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_02.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "38.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "38.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "27.3%+27.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "56.9%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "56.8%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "113.6%/141.9%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "43.9%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "124.0%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "172.8%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "64%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "212.0%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "27.6%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.38786,
+            0.38012,
+            0.27262,
+            0.27262,
+            0.56932,
+            0.568288,
+            1.136335,
+            1.419344,
+            0.4386,
+            1.24,
+            1.728,
+            0.2,
+            0.64,
+            4,
+            2.12,
+            0.27552,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104338,
+              "name": "「公平」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104338"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "41.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "41.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "29.5%+29.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "61.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "61.5%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "122.9%/153.5%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "47.4%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "133.3%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "185.8%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "69%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "227.9%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "29.6%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.41943,
+            0.41106,
+            0.29481,
+            0.29481,
+            0.61566,
+            0.614544,
+            1.228828,
+            1.534872,
+            0.4743,
+            1.333,
+            1.8576,
+            0.2,
+            0.688,
+            4,
+            2.279,
+            0.296184,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "45.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "44.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "31.7%+31.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "66.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "66.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "132.1%/165.0%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "51.0%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "142.6%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "198.7%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "74%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "243.8%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "31.7%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.451,
+            0.442,
+            0.317,
+            0.317,
+            0.662,
+            0.6608,
+            1.32132,
+            1.6504,
+            0.51,
+            1.426,
+            1.9872,
+            0.2,
+            0.736,
+            4,
+            2.438,
+            0.316848,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "49.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "48.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "34.9%+34.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "72.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "72.7%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "145.3%/181.5%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "56.1%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "155.0%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "216.0%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "80%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "265.0%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "34.4%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.4961,
+            0.4862,
+            0.3487,
+            0.3487,
+            0.7282,
+            0.72688,
+            1.453452,
+            1.81544,
+            0.561,
+            1.55,
+            2.16,
+            0.2,
+            0.8,
+            4,
+            2.65,
+            0.3444,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "52.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "51.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "37.1%+37.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "77.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "77.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "154.6%/193.1%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "59.7%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "164.3%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "229.0%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "85%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "280.9%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "36.5%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.52767,
+            0.51714,
+            0.37089,
+            0.37089,
+            0.77454,
+            0.773136,
+            1.545944,
+            1.930968,
+            0.5967,
+            1.643,
+            2.2896,
+            0.2,
+            0.848,
+            4,
+            2.809,
+            0.365064,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "56.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "55.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "39.6%+39.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "82.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "82.6%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "165.2%/206.3%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "63.7%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "173.6%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "241.9%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "90%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "296.8%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "38.6%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.56375,
+            0.5525,
+            0.39625,
+            0.39625,
+            0.8275,
+            0.826,
+            1.65165,
+            2.063,
+            0.6375,
+            1.736,
+            2.4192,
+            0.2,
+            0.896,
+            4,
+            2.968,
+            0.385728,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "61.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "60.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "43.1%+43.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "90.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "89.9%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "179.7%/224.5%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "69.4%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "186.0%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "259.2%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "96%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "318.0%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "41.3%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.61336,
+            0.60112,
+            0.43112,
+            0.43112,
+            0.90032,
+            0.898688,
+            1.796995,
+            2.244544,
+            0.6936,
+            1.86,
+            2.592,
+            0.2,
+            0.96,
+            4,
+            3.18,
+            0.41328,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "66.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "65.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "46.6%+46.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "97.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "97.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "194.2%/242.6%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "75.0%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "198.4%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "276.5%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "102%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "339.2%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "44.1%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.66297,
+            0.64974,
+            0.46599,
+            0.46599,
+            0.97314,
+            0.971376,
+            1.94234,
+            2.426088,
+            0.7497,
+            1.984,
+            2.7648,
+            0.2,
+            1.024,
+            4,
+            3.392,
+            0.440832,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "71.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "50.1%+50.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "104.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "104.4%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "208.8%/260.8%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "80.6%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "210.8%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "293.8%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "109%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "360.4%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "46.8%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.71258,
+            0.69836,
+            0.50086,
+            0.50086,
+            1.04596,
+            1.044064,
+            2.087686,
+            2.607632,
+            0.8058,
+            2.108,
+            2.9376,
+            0.2,
+            1.088,
+            4,
+            3.604,
+            0.468384,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "76.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "75.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "53.9%+53.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "112.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "112.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "224.6%/280.6%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "86.7%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "223.2%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "311.0%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "115%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "381.6%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "49.6%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.7667,
+            0.7514,
+            0.5389,
+            0.5389,
+            1.1254,
+            1.12336,
+            2.246244,
+            2.80568,
+            0.867,
+            2.232,
+            3.1104,
+            0.2,
+            1.152,
+            4,
+            3.816,
+            0.495936,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "82.1%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "80.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "57.7%+57.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "120.5%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "120.3%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "240.5%/300.4%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "92.8%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "235.6%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "328.3%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "122%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "402.8%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "52.3%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.82082,
+            0.80444,
+            0.57694,
+            0.57694,
+            1.20484,
+            1.202656,
+            2.404802,
+            3.003728,
+            0.9282,
+            2.356,
+            3.2832,
+            0.2,
+            1.216,
+            4,
+            4.028,
+            0.523488,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "87.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "85.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "61.5%+61.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "128.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "128.2%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "256.3%/320.2%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "98.9%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "248.0%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "345.6%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "128%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "424.0%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "55.1%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.87494,
+            0.85748,
+            0.61498,
+            0.61498,
+            1.28428,
+            1.281952,
+            2.563361,
+            3.201776,
+            0.9894,
+            2.48,
+            3.456,
+            0.2,
+            1.28,
+            4,
+            4.24,
+            0.55104,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "92.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "91.1%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "65.3%+65.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "136.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "136.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "272.2%/340.0%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "105.1%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "263.5%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "367.2%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "136%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "450.5%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "58.5%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.92906,
+            0.91052,
+            0.65302,
+            0.65302,
+            1.36372,
+            1.361248,
+            2.721919,
+            3.399824,
+            1.0506,
+            2.635,
+            3.672,
+            0.2,
+            1.36,
+            4,
+            4.505,
+            0.58548,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "98.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "96.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "69.1%+69.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "144.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.1%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288.0%/359.8%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "111.2%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "279.0%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "388.8%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "144%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "477.0%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "62.0%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            0.98318,
+            0.96356,
+            0.69106,
+            0.69106,
+            1.44316,
+            1.440544,
+            2.880478,
+            3.597872,
+            1.1118,
+            2.79,
+            3.888,
+            0.2,
+            1.44,
+            4,
+            4.77,
+            0.61992,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "103.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "101.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "72.9%+72.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "152.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "152.0%",
+              "template": "下坠期间伤害|{param6:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "303.9%/379.6%",
+              "template": "低空/高空坠地冲击伤害|{param7:F1P}/{param8:F1P}"
+            },
+            {
+              "label": "瞄准射击",
+              "value": "117.3%",
+              "template": "瞄准射击|{param9:F1P}"
+            },
+            {
+              "label": "一段蓄力瞄准射击",
+              "value": "294.5%",
+              "template": "一段蓄力瞄准射击|{param10:F1P}"
+            },
+            {
+              "label": "隐具魔术箭伤害",
+              "value": "410.4%",
+              "template": "隐具魔术箭伤害|{param11:F1P}"
+            },
+            {
+              "label": "生命值消耗",
+              "value": "20%生命值上限",
+              "template": "生命值消耗|{param12:P}生命值上限"
+            },
+            {
+              "label": "怪笑猫猫帽继承生命",
+              "value": "152%",
+              "template": "怪笑猫猫帽继承生命|{param13:P}"
+            },
+            {
+              "label": "怪笑猫猫帽持续时间",
+              "value": "4.0秒",
+              "template": "怪笑猫猫帽持续时间|{param14:F1}秒"
+            },
+            {
+              "label": "礼花术弹伤害",
+              "value": "503.5%",
+              "template": "礼花术弹伤害|{param15:F1P}"
+            },
+            {
+              "label": "灵息之刺伤害",
+              "value": "65.4%",
+              "template": "灵息之刺伤害|{param16:F1P}"
+            },
+            {
+              "label": "灵息之刺间隔",
+              "value": "6.0秒",
+              "template": "灵息之刺间隔|{param17:F1}秒"
+            }
+          ],
+          "params": [
+            1.0373,
+            1.0166,
+            0.7291,
+            0.7291,
+            1.5226,
+            1.51984,
+            3.039036,
+            3.79592,
+            1.173,
+            2.945,
+            4.104,
+            0.2,
+            1.52,
+            4,
+            5.035,
+            0.65436,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10842,
+      "kind": "skill",
+      "name": "眩惑光戏法",
+      "description": "林尼挥动礼帽，引爆惊喜的礼花。\n施放时，将清除已有的「隐具余数」，对前方的敌人造成火元素范围伤害。根据清除的层数，提升造成的伤害，并基于林尼的生命值上限为林尼恢复生命值。\n\n场上存在林尼自己创造的怪笑猫猫帽时，礼花将使其猛烈爆炸，造成等同于礼花术弹伤害的火元素范围伤害。\n通过这种方式引爆怪笑猫猫帽造成的伤害视为重击伤害。\n\n「众所周知，魔术师经常用的手法就是故意引导观众的注意力…对，在你看向这边的同时，那边的帽子和助手就都不见了，怎么样，很有趣吧。」",
+      "descriptionRaw": "林尼挥动礼帽，引爆惊喜的礼花。\\n施放时，将清除已有的「隐具余数」，对前方的敌人造成<color=#FF9999FF>火元素范围伤害</color>。根据清除的层数，提升造成的伤害，并基于林尼的生命值上限为林尼恢复生命值。\\n\\n场上存在林尼自己创造的怪笑猫猫帽时，礼花将使其猛烈爆炸，造成等同于礼花术弹伤害的<color=#FF9999FF>火元素范围伤害</color>。\\n通过这种方式引爆怪笑猫猫帽造成的伤害视为重击伤害。\\n\\n<i>「众所周知，魔术师经常用的手法就是故意引导观众的注意力…对，在你看向这边的同时，那边的帽子和助手就都不见了，怎么样，很有趣吧。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Liney_01",
+        "path": "icons/skills/Skill_S_Liney_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Liney_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "167.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "53.2%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.672,
+            0.532,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104338,
+              "name": "「公平」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104338"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "179.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "57.2%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.7974,
+            0.5719,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "192.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "61.2%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            1.9228,
+            0.6118,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "209.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "66.5%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.09,
+            0.665,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "221.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "70.5%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.2154,
+            0.7049,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "234.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "74.5%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.3408,
+            0.7448,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "250.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "79.8%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.508,
+            0.798,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "267.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "85.1%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.6752,
+            0.8512,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "284.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "90.4%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            2.8424,
+            0.9044,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "301.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "95.8%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.0096,
+            0.9576,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "317.7%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "101.1%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.1768,
+            1.0108,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "334.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "106.4%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.344,
+            1.064,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "355.3%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "113.1%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.553,
+            1.1305,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "376.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "119.7%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.762,
+            1.197,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "397.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "技能伤害加成",
+              "value": "126.4%攻击力/层",
+              "template": "技能伤害加成|{param2:F1P}攻击力/层"
+            },
+            {
+              "label": "恢复生命值",
+              "value": "20%/层",
+              "template": "恢复生命值|{param3:P}/层"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param5:F1}秒"
+            }
+          ],
+          "params": [
+            3.971,
+            1.2635,
+            0.2,
+            0,
+            15,
+            0.6,
+            5,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10845,
+      "kind": "burst",
+      "name": "大魔术·灵迹巡游",
+      "description": "林尼施展魔术，化形为能够快速移动的「怪笑帽帽猫」。（并不是「怪笑猫猫帽」。这是两个不同的演出道具！）\n怪笑帽帽猫接近敌人时，会对身边的敌人降下焰火，对每个敌人造成至多一次火元素伤害。持续时间结束时林尼将解除怪笑帽帽猫，引爆华丽的礼花，造成火元素范围伤害，召唤一顶怪笑猫猫帽，并获得一层「隐具余数」。\n\n可以主动解除怪笑帽帽猫。\n\n「那就让你们稍微见识一下吧，要看仔细咯，这是仅属于我们的，独一无二的，奇迹时刻！」",
+      "descriptionRaw": "林尼施展魔术，化形为能够快速移动的「怪笑帽帽猫」。（并不是「怪笑猫猫帽」。这是两个不同的演出道具！）\\n怪笑帽帽猫接近敌人时，会对身边的敌人降下焰火，对每个敌人造成至多一次<color=#FF9999FF>火元素伤害</color>。持续时间结束时林尼将解除怪笑帽帽猫，引爆华丽的礼花，造成<color=#FF9999FF>火元素范围伤害</color>，召唤一顶怪笑猫猫帽，并获得一层「隐具余数」。\\n\\n可以主动解除怪笑帽帽猫。\\n\\n<i>「那就让你们稍微见识一下吧，要看仔细咯，这是仅属于我们的，独一无二的，奇迹时刻！」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Liney_01",
+        "path": "icons/skills/Skill_E_Liney_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Liney_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "154.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "414.0%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.54,
+            4.14,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104338,
+              "name": "「公平」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104338"
+            },
+            {
+              "id": 112032,
+              "name": "新兵的徽记",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112032"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "165.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "445.1%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.6555,
+            4.4505,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "177.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "476.1%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.771,
+            4.761,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "192.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "517.5%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            1.925,
+            5.175,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "204.1%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "548.5%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.0405,
+            5.4855,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104339,
+              "name": "「公平」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104339"
+            },
+            {
+              "id": 112033,
+              "name": "士官的徽记",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112033"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "215.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "579.6%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.156,
+            5.796,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "231.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "621.0%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.31,
+            6.21,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "246.4%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "662.4%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.464,
+            6.624,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "261.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "703.8%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.618,
+            7.038,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104340,
+              "name": "「公平」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104340"
+            },
+            {
+              "id": 112034,
+              "name": "尉官的徽记",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112034"
+            },
+            {
+              "id": 113047,
+              "name": "原初绿洲之初绽",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113047"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "277.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "745.2%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.772,
+            7.452,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "292.6%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "786.6%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            2.926,
+            7.866,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "308.0%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "828.0%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.08,
+            8.28,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "327.2%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "879.8%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.2725,
+            8.7975,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "346.5%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "931.5%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.465,
+            9.315,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "技能伤害",
+              "value": "365.8%",
+              "template": "技能伤害|{param1:F1P}"
+            },
+            {
+              "label": "引爆礼花伤害",
+              "value": "983.2%",
+              "template": "引爆礼花伤害|{param2:F1P}"
+            },
+            {
+              "label": "持续时间",
+              "value": "3.0秒",
+              "template": "持续时间|{param3:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "15.0秒",
+              "template": "冷却时间|{param4:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "60",
+              "template": "元素能量|{param5:I}"
+            }
+          ],
+          "params": [
+            3.6575,
+            9.8325,
+            3,
+            15,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 8421,
+      "name": "惊险演出",
+      "description": "如果林尼通过发射隐具魔术箭消耗了生命值，该隐具魔术箭召唤的怪笑猫猫帽命中敌人时会为林尼恢复3点元素能量，并且基于攻击力的80%提高造成的伤害。",
+      "descriptionRaw": "如果林尼通过发射<color=#FFD780FF>隐具魔术箭</color>消耗了生命值，该隐具魔术箭召唤的怪笑猫猫帽命中敌人时会为林尼恢复3点元素能量，并且基于攻击力的80%提高造成的伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Liney_05",
+        "path": "icons/talents/UI_Talent_S_Liney_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Liney_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 8422,
+      "name": "完场喝彩",
+      "description": "林尼对处于火元素影响下的敌人造成的伤害，将以以下方式提升：\n·基础提升60%；\n·队伍中林尼以外每个元素类型为火元素的角色，提升20%。\n通过上述方式，至多使林尼对处于火元素影响下的敌人造成的伤害提升100%。",
+      "descriptionRaw": "林尼对处于<color=#FF9999FF>火元素</color>影响下的敌人造成的伤害，将以以下方式提升：\\n·基础提升60%；\\n·队伍中林尼以外每个元素类型为<color=#FF9999FF>火元素</color>的角色，提升20%。\\n通过上述方式，至多使林尼对处于<color=#FF9999FF>火元素</color>影响下的敌人造成的伤害提升100%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Liney_06",
+        "path": "icons/talents/UI_Talent_S_Liney_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Liney_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 8423,
+      "name": "琐碎观察术",
+      "description": "在小地图上显示周围的枫丹区域特产的位置。",
+      "descriptionRaw": "在小地图上显示周围的<color=#FFD780FF>枫丹区域特产</color>的位置。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Liney_07",
+        "path": "icons/talents/UI_Talent_S_Liney_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Liney_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 841,
+      "name": "空取奇思的手艺",
+      "description": "怪笑猫猫帽至多可以同时存在2顶。\n此外，隐具魔术箭将在命中时召唤2顶怪笑猫猫帽，并额外积累1层「隐具余数」，该效果每15秒至多触发一次。",
+      "descriptionRaw": "<color=#FFD780FF>怪笑猫猫帽</color>至多可以同时存在2顶。\\n此外，隐具魔术箭将在命中时召唤2顶怪笑猫猫帽，并额外积累1层「隐具余数」，该效果每15秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Liney_01",
+        "path": "icons/constellations/UI_Talent_S_Liney_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Liney_01.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 842,
+      "name": "巧言贴耳的诱引",
+      "description": "林尼在场上时，每2秒将获得一层「集意专注」效果，使林尼的暴击伤害提升20%。此效果至多叠加3层，将在林尼退场时解除。",
+      "descriptionRaw": "林尼在场上时，每2秒将获得一层「集意专注」效果，使林尼的暴击伤害提升20%。此效果至多叠加3层，将在林尼退场时解除。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Liney_03",
+        "path": "icons/constellations/UI_Talent_S_Liney_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Liney_03.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 843,
+      "name": "玄迷灵敏的指法",
+      "description": "普通攻击·迫牌易位式的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击·迫牌易位式</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Liney_01",
+        "path": "icons/constellations/UI_Talent_U_Liney_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Liney_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 844,
+      "name": "熟稔习练的筹谋",
+      "description": "林尼的元素类型为火元素的重击攻击命中敌人后，该敌人的火元素抗性降低20%，持续6秒。",
+      "descriptionRaw": "林尼的元素类型为<color=#FF9999FF>火元素</color>的重击攻击命中敌人后，该敌人的<color=#FF9999FF>火元素抗性</color>降低20%，持续6秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Liney_02",
+        "path": "icons/constellations/UI_Talent_S_Liney_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Liney_02.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 845,
+      "name": "穿越隐秘的通术",
+      "description": "大魔术·灵迹巡游的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>大魔术·灵迹巡游</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Liney_02",
+        "path": "icons/constellations/UI_Talent_U_Liney_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Liney_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 846,
+      "name": "违心的笑",
+      "description": "林尼发射隐具魔术箭时，将发射一枚礼花术弹·重奏，造成礼花术弹80%的伤害。该伤害视为重击伤害。",
+      "descriptionRaw": "林尼发射<color=#FFD780FF>隐具魔术箭</color>时，将发射一枚礼花术弹·重奏，造成礼花术弹80%的伤害。该伤害视为重击伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Liney_04",
+        "path": "icons/constellations/UI_Talent_S_Liney_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Liney_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}

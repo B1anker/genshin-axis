@@ -1,0 +1,4818 @@
+{
+  "id": "alhaitham",
+  "yattaId": "10000078",
+  "catalogId": "alhaitham",
+  "inCatalog": true,
+  "name": "艾尔海森",
+  "originalName": "艾尔海森",
+  "route": "Alhaitham",
+  "title": "诲韬诤言",
+  "detail": "须弥教令院现任书记官，有过人的智慧与才能。生活得自由自在，一般人基本找不到他。",
+  "rarity": 5,
+  "element": "dendro",
+  "elementName": "草",
+  "weaponType": "sword",
+  "weaponTypeName": "单手剑",
+  "region": "SUMERU",
+  "regionName": "须弥",
+  "native": "须弥教令院",
+  "constellationName": "天隼座",
+  "bodyType": "MALE",
+  "birthday": [
+    2,
+    11
+  ],
+  "release": 1673906400,
+  "cv": {
+    "EN": "纳齐耶·塔尔沙",
+    "CHS": "杨超然",
+    "JP": "梅原裕一郎",
+    "KR": "田昇和"
+  },
+  "icon": {
+    "name": "UI_AvatarIcon_Alhatham",
+    "path": "icons/characters/UI_AvatarIcon_Alhatham.png",
+    "url": "https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Alhatham.png"
+  },
+  "specialProp": {
+    "key": "FIGHT_PROP_GRASS_ADD_HURT",
+    "name": "草元素伤害加成"
+  },
+  "baseStats": {
+    "props": [
+      {
+        "propType": "FIGHT_PROP_BASE_HP",
+        "initValue": 1039.1188,
+        "type": "GROW_CURVE_HP_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_ATTACK",
+        "initValue": 24.3922,
+        "type": "GROW_CURVE_ATTACK_S5"
+      },
+      {
+        "propType": "FIGHT_PROP_BASE_DEFENSE",
+        "initValue": 60.84711,
+        "type": "GROW_CURVE_HP_S5"
+      }
+    ],
+    "ascensions": [
+      {
+        "level": 0,
+        "unlockMaxLevel": 20,
+        "requiredPlayerLevel": null,
+        "coinCost": 0,
+        "addProps": [],
+        "costItems": []
+      },
+      {
+        "level": 1,
+        "unlockMaxLevel": 40,
+        "requiredPlayerLevel": 15,
+        "coinCost": 20000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 890.95044,
+            "displayValue": 890.95,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 52.1721,
+            "displayValue": 52.17,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 20.912579,
+            "displayValue": 20.91,
+            "isPercent": false
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101222,
+            "name": "沙脂蛹",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101222"
+          },
+          {
+            "id": 104131,
+            "name": "生长碧翡碎屑",
+            "count": 1,
+            "rank": 2,
+            "icon": "UI_ItemIcon_104131"
+          },
+          {
+            "id": 112065,
+            "name": "褪色红绸",
+            "count": 3,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112065"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "unlockMaxLevel": 50,
+        "requiredPlayerLevel": 25,
+        "coinCost": 40000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 1523.9941,
+            "displayValue": 1523.99,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 89.24175,
+            "displayValue": 89.24,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 35.771515,
+            "displayValue": 35.77,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_GRASS_ADD_HURT",
+            "name": "草元素伤害加成",
+            "value": 0.072,
+            "displayValue": 7.2,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101222,
+            "name": "沙脂蛹",
+            "count": 10,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101222"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 3,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112065,
+            "name": "褪色红绸",
+            "count": 15,
+            "rank": 1,
+            "icon": "UI_ItemIcon_112065"
+          },
+          {
+            "id": 113044,
+            "name": "苍砾蕊羽",
+            "count": 2,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113044"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "unlockMaxLevel": 60,
+        "requiredPlayerLevel": 30,
+        "coinCost": 60000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 2368.0525,
+            "displayValue": 2368.05,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 138.66795,
+            "displayValue": 138.67,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 55.58343,
+            "displayValue": 55.58,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_GRASS_ADD_HURT",
+            "name": "草元素伤害加成",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101222,
+            "name": "沙脂蛹",
+            "count": 20,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101222"
+          },
+          {
+            "id": 104132,
+            "name": "生长碧翡断片",
+            "count": 6,
+            "rank": 3,
+            "icon": "UI_ItemIcon_104132"
+          },
+          {
+            "id": 112066,
+            "name": "镶边红绸",
+            "count": 12,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112066"
+          },
+          {
+            "id": 113044,
+            "name": "苍砾蕊羽",
+            "count": 4,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113044"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "unlockMaxLevel": 70,
+        "requiredPlayerLevel": 35,
+        "coinCost": 80000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3001.0962,
+            "displayValue": 3001.1,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 175.7376,
+            "displayValue": 175.74,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 70.44237,
+            "displayValue": 70.44,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_GRASS_ADD_HURT",
+            "name": "草元素伤害加成",
+            "value": 0.144,
+            "displayValue": 14.4,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101222,
+            "name": "沙脂蛹",
+            "count": 30,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101222"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 3,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112066,
+            "name": "镶边红绸",
+            "count": 18,
+            "rank": 2,
+            "icon": "UI_ItemIcon_112066"
+          },
+          {
+            "id": 113044,
+            "name": "苍砾蕊羽",
+            "count": 8,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113044"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "unlockMaxLevel": 80,
+        "requiredPlayerLevel": 40,
+        "coinCost": 100000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 3634.14,
+            "displayValue": 3634.14,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 212.80725,
+            "displayValue": 212.81,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 85.30131,
+            "displayValue": 85.3,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_GRASS_ADD_HURT",
+            "name": "草元素伤害加成",
+            "value": 0.216,
+            "displayValue": 21.6,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101222,
+            "name": "沙脂蛹",
+            "count": 45,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101222"
+          },
+          {
+            "id": 104133,
+            "name": "生长碧翡块",
+            "count": 6,
+            "rank": 4,
+            "icon": "UI_ItemIcon_104133"
+          },
+          {
+            "id": 112067,
+            "name": "织金红绸",
+            "count": 12,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112067"
+          },
+          {
+            "id": 113044,
+            "name": "苍砾蕊羽",
+            "count": 12,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113044"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "unlockMaxLevel": 90,
+        "requiredPlayerLevel": 50,
+        "coinCost": 120000,
+        "addProps": [
+          {
+            "key": "FIGHT_PROP_BASE_HP",
+            "name": "基础生命值",
+            "value": 4267.1836,
+            "displayValue": 4267.18,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_DEFENSE",
+            "name": "基础防御力",
+            "value": 249.8769,
+            "displayValue": 249.88,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_BASE_ATTACK",
+            "name": "基础攻击力",
+            "value": 100.16024,
+            "displayValue": 100.16,
+            "isPercent": false
+          },
+          {
+            "key": "FIGHT_PROP_GRASS_ADD_HURT",
+            "name": "草元素伤害加成",
+            "value": 0.288,
+            "displayValue": 28.8,
+            "isPercent": true
+          }
+        ],
+        "costItems": [
+          {
+            "id": 101222,
+            "name": "沙脂蛹",
+            "count": 60,
+            "rank": 1,
+            "icon": "UI_ItemIcon_101222"
+          },
+          {
+            "id": 104134,
+            "name": "生长碧翡",
+            "count": 6,
+            "rank": 5,
+            "icon": "UI_ItemIcon_104134"
+          },
+          {
+            "id": 112067,
+            "name": "织金红绸",
+            "count": 24,
+            "rank": 3,
+            "icon": "UI_ItemIcon_112067"
+          },
+          {
+            "id": 113044,
+            "name": "苍砾蕊羽",
+            "count": 20,
+            "rank": 4,
+            "icon": "UI_ItemIcon_113044"
+          }
+        ]
+      }
+    ]
+  },
+  "statsByLevel": {
+    "1": {
+      "level": 1,
+      "ascension": 0,
+      "hp": 1039.12,
+      "atk": 24.39,
+      "def": 60.85
+    },
+    "20": {
+      "level": 20,
+      "ascension": 0,
+      "hp": 2695.47,
+      "atk": 63.27,
+      "def": 157.84
+    },
+    "20+": {
+      "level": 20,
+      "ascension": 1,
+      "hp": 3586.42,
+      "atk": 84.19,
+      "def": 210.01
+    },
+    "40": {
+      "level": 40,
+      "ascension": 1,
+      "hp": 5366.44,
+      "atk": 125.97,
+      "def": 314.24
+    },
+    "40+": {
+      "level": 40,
+      "ascension": 2,
+      "hp": 5999.48,
+      "atk": 140.83,
+      "def": 351.31,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50": {
+      "level": 50,
+      "ascension": 2,
+      "hp": 6902.47,
+      "atk": 162.03,
+      "def": 404.19,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.072,
+        "displayValue": 7.2,
+        "isPercent": true
+      }
+    },
+    "50+": {
+      "level": 50,
+      "ascension": 3,
+      "hp": 7746.53,
+      "atk": 181.84,
+      "def": 453.61,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60": {
+      "level": 60,
+      "ascension": 3,
+      "hp": 8658.88,
+      "atk": 203.25,
+      "def": 507.04,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "60+": {
+      "level": 60,
+      "ascension": 4,
+      "hp": 9291.92,
+      "atk": 218.11,
+      "def": 544.11,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70": {
+      "level": 70,
+      "ascension": 4,
+      "hp": 10212.58,
+      "atk": 239.72,
+      "def": 598.02,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.144,
+        "displayValue": 14.4,
+        "isPercent": true
+      }
+    },
+    "70+": {
+      "level": 70,
+      "ascension": 5,
+      "hp": 10845.62,
+      "atk": 254.58,
+      "def": 635.09,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80": {
+      "level": 80,
+      "ascension": 5,
+      "hp": 11776.67,
+      "atk": 276.44,
+      "def": 689.61,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.216,
+        "displayValue": 21.6,
+        "isPercent": true
+      }
+    },
+    "80+": {
+      "level": 80,
+      "ascension": 6,
+      "hp": 12409.72,
+      "atk": 291.3,
+      "def": 726.67,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "90": {
+      "level": 90,
+      "ascension": 6,
+      "hp": 13348.04,
+      "atk": 313.32,
+      "def": 781.62,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "95": {
+      "level": 95,
+      "ascension": 6,
+      "hp": 13821.88,
+      "atk": 348.57,
+      "def": 809.37,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    },
+    "100": {
+      "level": 100,
+      "ascension": 6,
+      "hp": 14296.76,
+      "atk": 383.82,
+      "def": 837.17,
+      "ascensionStat": {
+        "key": "FIGHT_PROP_GRASS_ADD_HURT",
+        "name": "草元素伤害加成",
+        "value": 0.288,
+        "displayValue": 28.8,
+        "isPercent": true
+      }
+    }
+  },
+  "skills": [
+    {
+      "slot": 0,
+      "skillId": 10781,
+      "kind": "normal",
+      "name": "溯因反绎法",
+      "description": "普通攻击\n进行至多五段的连续剑击。\n\n重击\n消耗一定体力，瞬间向前方挥出两剑。\n\n下落攻击\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionRaw": "<color=#FFD780FF>普通攻击</color>\\n进行至多五段的连续剑击。\\n\\n<color=#FFD780FF>重击</color>\\n消耗一定体力，瞬间向前方挥出两剑。\\n\\n<color=#FFD780FF>下落攻击</color>\\n从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_A_01",
+        "path": "icons/skills/Skill_A_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_A_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "49.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "50.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "34.2%+34.2%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "66.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "83.9%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "55.3%+55.3%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "63.9%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "128%/160%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.495257,
+            0.507495,
+            0.341785,
+            0.341785,
+            0.667678,
+            0.838509,
+            0.55255,
+            0.55255,
+            20,
+            0.639324,
+            1.278377,
+            1.596762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112065,
+              "name": "褪色红绸",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112065"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "53.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "54.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "37.0%+37.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "72.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "90.7%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "59.8%+59.8%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "69.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "138%/173%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.535568,
+            0.548802,
+            0.369605,
+            0.369605,
+            0.722024,
+            0.906759,
+            0.597525,
+            0.597525,
+            20,
+            0.691362,
+            1.382431,
+            1.726731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "57.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "59.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "39.7%+39.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "77.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "97.5%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "64.2%+64.2%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "74.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "149%/186%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.57588,
+            0.59011,
+            0.397425,
+            0.397425,
+            0.77637,
+            0.97501,
+            0.6425,
+            0.6425,
+            20,
+            0.7434,
+            1.486485,
+            1.8567,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "63.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "64.9%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "43.7%+43.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "85.4%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "107.3%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "70.7%+70.7%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "81.8%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "164%/204%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.633468,
+            0.649121,
+            0.437167,
+            0.437167,
+            0.854007,
+            1.072511,
+            0.70675,
+            0.70675,
+            20,
+            0.81774,
+            1.635134,
+            2.04237,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "67.4%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "69.0%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "46.5%+46.5%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "90.8%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "114.1%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "75.2%+75.2%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "87.0%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "174%/217%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.67378,
+            0.690429,
+            0.464987,
+            0.464987,
+            0.908353,
+            1.140762,
+            0.751725,
+            0.751725,
+            20,
+            0.869778,
+            1.739187,
+            2.172339,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "72.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "73.8%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "49.7%+49.7%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "97.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "121.9%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "80.3%+80.3%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "92.9%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "186%/232%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.71985,
+            0.737638,
+            0.496781,
+            0.496781,
+            0.970463,
+            1.218762,
+            0.803125,
+            0.803125,
+            20,
+            0.92925,
+            1.858106,
+            2.320875,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "78.3%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "80.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "54.0%+54.0%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "105.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "132.6%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "87.4%+87.4%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "101.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "202%/253%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.783197,
+            0.80255,
+            0.540498,
+            0.540498,
+            1.055863,
+            1.326014,
+            0.8738,
+            0.8738,
+            20,
+            1.011024,
+            2.02162,
+            2.525112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "84.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "86.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "58.4%+58.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "114.1%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "143.3%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "94.4%+94.4%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "109.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "219%/273%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.846544,
+            0.867462,
+            0.584215,
+            0.584215,
+            1.141264,
+            1.433265,
+            0.944475,
+            0.944475,
+            20,
+            1.092798,
+            2.185133,
+            2.729349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "91.0%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "93.2%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "62.8%+62.8%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "122.7%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "154.1%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "101.5%+101.5%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "117.5%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "235%/293%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.90989,
+            0.932374,
+            0.627931,
+            0.627931,
+            1.226665,
+            1.540516,
+            1.01515,
+            1.01515,
+            20,
+            1.174572,
+            2.348646,
+            2.933586,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "97.9%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "100.3%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "67.6%+67.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "132.0%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "165.8%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "109.2%+109.2%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "126.4%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "253%/316%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            0.978996,
+            1.003187,
+            0.675622,
+            0.675622,
+            1.319829,
+            1.657517,
+            1.09225,
+            1.09225,
+            20,
+            1.26378,
+            2.527025,
+            3.15639,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "104.8%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "107.4%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "72.3%+72.3%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "141.3%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "177.5%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "116.9%+116.9%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "135.3%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "271%/338%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.048102,
+            1.074,
+            0.723313,
+            0.723313,
+            1.412993,
+            1.774518,
+            1.16935,
+            1.16935,
+            20,
+            1.352988,
+            2.705403,
+            3.379194,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "111.7%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "114.5%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "77.1%+77.1%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "150.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "189.2%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "124.6%+124.6%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "144.2%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "288%/360%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.117207,
+            1.144813,
+            0.771004,
+            0.771004,
+            1.506158,
+            1.891519,
+            1.24645,
+            1.24645,
+            20,
+            1.442196,
+            2.883781,
+            3.601998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "118.6%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "121.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "81.9%+81.9%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "159.9%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "200.9%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "132.4%+132.4%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "153.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "306%/382%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.186313,
+            1.215627,
+            0.818696,
+            0.818696,
+            1.599322,
+            2.008521,
+            1.32355,
+            1.32355,
+            20,
+            1.531404,
+            3.062159,
+            3.824802,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "125.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "128.6%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "86.6%+86.6%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "169.2%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "212.6%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "140.1%+140.1%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "162.1%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "324%/405%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.255418,
+            1.28644,
+            0.866387,
+            0.866387,
+            1.692487,
+            2.125522,
+            1.40065,
+            1.40065,
+            20,
+            1.620612,
+            3.240537,
+            4.047606,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "一段伤害",
+              "value": "132.5%",
+              "template": "一段伤害|{param1:F1P}"
+            },
+            {
+              "label": "二段伤害",
+              "value": "135.7%",
+              "template": "二段伤害|{param2:F1P}"
+            },
+            {
+              "label": "三段伤害",
+              "value": "91.4%+91.4%",
+              "template": "三段伤害|{param3:F1P}+{param4:F1P}"
+            },
+            {
+              "label": "四段伤害",
+              "value": "178.6%",
+              "template": "四段伤害|{param5:F1P}"
+            },
+            {
+              "label": "五段伤害",
+              "value": "224.3%",
+              "template": "五段伤害|{param6:F1P}"
+            },
+            {
+              "label": "重击伤害",
+              "value": "147.8%+147.8%",
+              "template": "重击伤害|{param7:F1P}+{param8:F1P}"
+            },
+            {
+              "label": "重击体力消耗",
+              "value": "20.0点",
+              "template": "重击体力消耗|{param9:F1}点"
+            },
+            {
+              "label": "下坠期间伤害",
+              "value": "171.0%",
+              "template": "下坠期间伤害|{param10:F1P}"
+            },
+            {
+              "label": "低空/高空坠地冲击伤害",
+              "value": "342%/427%",
+              "template": "低空/高空坠地冲击伤害|{param11:P}/{param12:P}"
+            }
+          ],
+          "params": [
+            1.324524,
+            1.357253,
+            0.914077,
+            0.914077,
+            1.785651,
+            2.242523,
+            1.47775,
+            1.47775,
+            20,
+            1.70982,
+            3.418915,
+            4.27041,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "skillId": 10782,
+      "kind": "skill",
+      "name": "共相·理式摹写",
+      "description": "迅速突进，在突进结束时对身边的敌人造成草元素伤害，并凝聚「琢光镜」。\n长按时将以不同的方式施放。\n\n长按\n进入瞄准状态，以调整突进的方向。\n\n琢光镜\n施放时，艾尔海森将产生1枚琢光镜；若此时未持有任何琢光镜，则额外产生1枚。琢光镜具有如下效果：\n·持有琢光镜时，艾尔海森的普通攻击、重击与下落攻击将转为无法被附魔覆盖的草元素伤害；\n·上述攻击命中敌人时，琢光镜将进行光幕攻击，造成基于琢光镜数量的草元素范围伤害；\n·至多持有3枚琢光镜；\n·琢光镜将随着时间流逝逐枚消失，并将在艾尔海森退场时全部消失。\n\n「真理本就存在于不确定性当中，即便再伟大的学者也不能免于错谬。」",
+      "descriptionRaw": "迅速突进，在突进结束时对身边的敌人造成<color=#99FF88FF>草元素伤害</color>，并凝聚「琢光镜」。\\n长按时将以不同的方式施放。\\n\\n<color=#FFD780FF>长按</color>\\n进入瞄准状态，以调整突进的方向。\\n\\n<color=#FFD780FF>琢光镜</color>\\n施放时，艾尔海森将产生1枚琢光镜；若此时未持有任何琢光镜，则额外产生1枚。琢光镜具有如下效果：\\n·持有琢光镜时，艾尔海森的普通攻击、重击与下落攻击将转为无法被附魔覆盖的<color=#99FF88FF>草元素伤害</color>；\\n·上述攻击命中敌人时，琢光镜将进行光幕攻击，造成基于琢光镜数量的<color=#99FF88FF>草元素范围伤害</color>；\\n·至多持有3枚琢光镜；\\n·琢光镜将随着时间流逝逐枚消失，并将在艾尔海森退场时全部消失。\\n\\n<i>「真理本就存在于不确定性当中，即便再伟大的学者也不能免于错谬。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_S_Alhatham_01",
+        "path": "icons/skills/Skill_S_Alhatham_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_S_Alhatham_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "193.6%攻击力+154.9%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "67.2%攻击力+134.4%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(67.2%攻击力+134.4%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(67.2%攻击力+134.4%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            1.936,
+            1.5488,
+            1.6,
+            0.672,
+            1.344,
+            0.672,
+            1.344,
+            0.672,
+            1.344,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112065,
+              "name": "褪色红绸",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112065"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "208.1%攻击力+166.5%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "72.2%攻击力+144.5%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(72.2%攻击力+144.5%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(72.2%攻击力+144.5%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            2.0812,
+            1.66496,
+            1.6,
+            0.7224,
+            1.4448,
+            0.7224,
+            1.4448,
+            0.7224,
+            1.4448,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "222.6%攻击力+178.1%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "77.3%攻击力+154.6%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(77.3%攻击力+154.6%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(77.3%攻击力+154.6%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            2.2264,
+            1.78112,
+            1.6,
+            0.7728,
+            1.5456,
+            0.7728,
+            1.5456,
+            0.7728,
+            1.5456,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "242.0%攻击力+193.6%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "84.0%攻击力+168.0%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(84.0%攻击力+168.0%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(84.0%攻击力+168.0%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            2.42,
+            1.936,
+            1.6,
+            0.84,
+            1.68,
+            0.84,
+            1.68,
+            0.84,
+            1.68,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "256.5%攻击力+205.2%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "89.0%攻击力+178.1%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(89.0%攻击力+178.1%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(89.0%攻击力+178.1%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            2.5652,
+            2.05216,
+            1.6,
+            0.8904,
+            1.7808,
+            0.8904,
+            1.7808,
+            0.8904,
+            1.7808,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "271.0%攻击力+216.8%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "94.1%攻击力+188.2%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(94.1%攻击力+188.2%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(94.1%攻击力+188.2%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            2.7104,
+            2.16832,
+            1.6,
+            0.9408,
+            1.8816,
+            0.9408,
+            1.8816,
+            0.9408,
+            1.8816,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "290.4%攻击力+232.3%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "100.8%攻击力+201.6%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(100.8%攻击力+201.6%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(100.8%攻击力+201.6%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            2.904,
+            2.3232,
+            1.6,
+            1.008,
+            2.016,
+            1.008,
+            2.016,
+            1.008,
+            2.016,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "309.8%攻击力+247.8%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "107.5%攻击力+215.0%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(107.5%攻击力+215.0%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(107.5%攻击力+215.0%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            3.0976,
+            2.47808,
+            1.6,
+            1.0752,
+            2.1504,
+            1.0752,
+            2.1504,
+            1.0752,
+            2.1504,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "329.1%攻击力+263.3%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "114.2%攻击力+228.5%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(114.2%攻击力+228.5%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(114.2%攻击力+228.5%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            3.2912,
+            2.63296,
+            1.6,
+            1.1424,
+            2.2848,
+            1.1424,
+            2.2848,
+            1.1424,
+            2.2848,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "348.5%攻击力+278.8%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "121.0%攻击力+241.9%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(121.0%攻击力+241.9%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(121.0%攻击力+241.9%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            3.4848,
+            2.78784,
+            1.6,
+            1.2096,
+            2.4192,
+            1.2096,
+            2.4192,
+            1.2096,
+            2.4192,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "367.8%攻击力+294.3%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "127.7%攻击力+255.4%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(127.7%攻击力+255.4%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(127.7%攻击力+255.4%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            3.6784,
+            2.94272,
+            1.6,
+            1.2768,
+            2.5536,
+            1.2768,
+            2.5536,
+            1.2768,
+            2.5536,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "387.2%攻击力+309.8%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "134.4%攻击力+268.8%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(134.4%攻击力+268.8%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(134.4%攻击力+268.8%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            3.872,
+            3.0976,
+            1.6,
+            1.344,
+            2.688,
+            1.344,
+            2.688,
+            1.344,
+            2.688,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "411.4%攻击力+329.1%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "142.8%攻击力+285.6%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(142.8%攻击力+285.6%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(142.8%攻击力+285.6%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            4.114,
+            3.2912,
+            1.6,
+            1.428,
+            2.856,
+            1.428,
+            2.856,
+            1.428,
+            2.856,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "435.6%攻击力+348.5%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "151.2%攻击力+302.4%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(151.2%攻击力+302.4%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(151.2%攻击力+302.4%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            4.356,
+            3.4848,
+            1.6,
+            1.512,
+            3.024,
+            1.512,
+            3.024,
+            1.512,
+            3.024,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "突进攻击伤害",
+              "value": "459.8%攻击力+367.8%元素精通",
+              "template": "突进攻击伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "光幕攻击间隔",
+              "value": "1.6秒",
+              "template": "光幕攻击间隔|{param3:F1}秒"
+            },
+            {
+              "label": "1枚光幕攻击伤害",
+              "value": "159.6%攻击力+319.2%元素精通",
+              "template": "1枚光幕攻击伤害|{param4:F1P}攻击力+{param5:F1P}元素精通"
+            },
+            {
+              "label": "2枚光幕攻击伤害",
+              "value": "(159.6%攻击力+319.2%元素精通)*2",
+              "template": "2枚光幕攻击伤害|({param6:F1P}攻击力+{param7:F1P}元素精通)*2"
+            },
+            {
+              "label": "3枚光幕攻击伤害",
+              "value": "(159.6%攻击力+319.2%元素精通)*3",
+              "template": "3枚光幕攻击伤害|({param8:F1P}攻击力+{param9:F1P}元素精通)*3"
+            },
+            {
+              "label": "琢光镜消失间隔",
+              "value": "4.0秒",
+              "template": "琢光镜消失间隔|{param10:F1}秒"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param11:F1}秒"
+            }
+          ],
+          "params": [
+            4.598,
+            3.6784,
+            1.6,
+            1.596,
+            3.192,
+            1.596,
+            3.192,
+            1.596,
+            3.192,
+            4,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "skillId": 10785,
+      "kind": "burst",
+      "name": "殊境·显象缚结",
+      "description": "创造殊相缚境，造成多次草元素范围伤害。\n施放时，若持有琢光镜，将消耗所有的琢光镜，增加造成伤害的次数。\n施放完成2秒后，若施放时消耗了0/1/2/3个琢光镜，则将为艾尔海森产生3/2/1/0个琢光镜。\n\n「学者如果将追求智慧作为自己的目标，那么他就必须与他所读到的每一个字为敌，这样才有可能免于偏见。」",
+      "descriptionRaw": "创造殊相缚境，造成多次<color=#99FF88FF>草元素范围伤害</color>。\\n施放时，若持有琢光镜，将消耗所有的琢光镜，增加造成伤害的次数。\\n施放完成2秒后，若施放时消耗了0/1/2/3个琢光镜，则将为艾尔海森产生3/2/1/0个琢光镜。\\n\\n<i>「学者如果将追求智慧作为自己的目标，那么他就必须与他所读到的每一个字为敌，这样才有可能免于偏见。」</i>",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "Skill_E_Alhatham_01",
+        "path": "icons/skills/Skill_E_Alhatham_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/Skill_E_Alhatham_01.png"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "121.6%攻击力+97.3%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1.216,
+            0.9728,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "coinCost": 12500,
+          "costItems": [
+            {
+              "id": 104332,
+              "name": "「巧思」的教导",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_104332"
+            },
+            {
+              "id": 112065,
+              "name": "褪色红绸",
+              "count": 6,
+              "rank": 1,
+              "icon": "UI_ItemIcon_112065"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "130.7%攻击力+104.6%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1.3072,
+            1.04576,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "coinCost": 17500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 2,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 3,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "139.8%攻击力+111.9%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1.3984,
+            1.11872,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "coinCost": 25000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 4,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "152.0%攻击力+121.6%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1.52,
+            1.216,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "coinCost": 30000,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 6,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "161.1%攻击力+128.9%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1.6112,
+            1.28896,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "coinCost": 37500,
+          "costItems": [
+            {
+              "id": 104333,
+              "name": "「巧思」的指引",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_104333"
+            },
+            {
+              "id": 112066,
+              "name": "镶边红绸",
+              "count": 9,
+              "rank": 2,
+              "icon": "UI_ItemIcon_112066"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "170.2%攻击力+136.2%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1.7024,
+            1.36192,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "coinCost": 120000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 4,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 4,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "182.4%攻击力+145.9%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1.824,
+            1.4592,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "coinCost": 260000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 6,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 6,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "194.6%攻击力+155.6%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            1.9456,
+            1.55648,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "coinCost": 450000,
+          "costItems": [
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 12,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 9,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "206.7%攻击力+165.4%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2.0672,
+            1.65376,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "coinCost": 700000,
+          "costItems": [
+            {
+              "id": 104319,
+              "name": "智识之冕",
+              "count": 1,
+              "rank": 5,
+              "icon": "UI_ItemIcon_104319"
+            },
+            {
+              "id": 104334,
+              "name": "「巧思」的哲学",
+              "count": 16,
+              "rank": 4,
+              "icon": "UI_ItemIcon_104334"
+            },
+            {
+              "id": 112067,
+              "name": "织金红绸",
+              "count": 12,
+              "rank": 3,
+              "icon": "UI_ItemIcon_112067"
+            },
+            {
+              "id": 113042,
+              "name": "无心的渊镜",
+              "count": 2,
+              "rank": 5,
+              "icon": "UI_ItemIcon_113042"
+            }
+          ],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "218.9%攻击力+175.1%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2.1888,
+            1.75104,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "231.0%攻击力+184.8%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2.3104,
+            1.84832,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "243.2%攻击力+194.6%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2.432,
+            1.9456,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "258.4%攻击力+206.7%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2.584,
+            2.0672,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 14,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "273.6%攻击力+218.9%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2.736,
+            2.1888,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "level": 15,
+          "coinCost": 0,
+          "costItems": [],
+          "attributes": [
+            {
+              "label": "单次伤害",
+              "value": "288.8%攻击力+231.0%元素精通",
+              "template": "单次伤害|{param1:F1P}攻击力+{param2:F1P}元素精通"
+            },
+            {
+              "label": "基本攻击次数",
+              "value": "4次",
+              "template": "基本攻击次数|{param3:I}次"
+            },
+            {
+              "label": "1枚攻击次数",
+              "value": "6次",
+              "template": "1枚攻击次数|{param4:I}次"
+            },
+            {
+              "label": "2枚攻击次数",
+              "value": "8次",
+              "template": "2枚攻击次数|{param5:I}次"
+            },
+            {
+              "label": "3枚攻击次数",
+              "value": "10次",
+              "template": "3枚攻击次数|{param6:I}次"
+            },
+            {
+              "label": "冷却时间",
+              "value": "18.0秒",
+              "template": "冷却时间|{param7:F1}秒"
+            },
+            {
+              "label": "元素能量",
+              "value": "70",
+              "template": "元素能量|{param8:I}"
+            }
+          ],
+          "params": [
+            2.888,
+            2.3104,
+            4,
+            6,
+            8,
+            10,
+            18,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "slot": 4,
+      "skillId": 7821,
+      "name": "四因订顽",
+      "description": "艾尔海森的重击或下落攻击命中敌人时，将产生一枚琢光镜。该效果每12秒至多触发一次。",
+      "descriptionRaw": "艾尔海森的重击或下落攻击命中敌人时，将产生一枚琢光镜。该效果每12秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alhatham_05",
+        "path": "icons/talents/UI_Talent_S_Alhatham_05.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alhatham_05.png"
+      }
+    },
+    {
+      "slot": 5,
+      "skillId": 7822,
+      "name": "谜林道破",
+      "description": "艾尔海森的每点元素精通，都会使光幕伤害与殊境·显象缚结造成的伤害提升0.1%。\n通过这种方式，至多使光幕伤害与殊境·显象缚结造成的伤害提升100%。",
+      "descriptionRaw": "艾尔海森的每点元素精通，都会使光幕伤害与<color=#FFD780FF>殊境·显象缚结</color>造成的伤害提升0.1%。\\n通过这种方式，至多使光幕伤害与殊境·显象缚结造成的伤害提升100%。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alhatham_06",
+        "path": "icons/talents/UI_Talent_S_Alhatham_06.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alhatham_06.png"
+      }
+    },
+    {
+      "slot": 6,
+      "skillId": 7823,
+      "name": "超定归约律",
+      "description": "合成武器突破素材时，有10%概率获得2倍产出。",
+      "descriptionRaw": "合成武器突破素材时，有10%概率获得2倍产出。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alhatham_07",
+        "path": "icons/talents/UI_Talent_S_Alhatham_07.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alhatham_07.png"
+      }
+    }
+  ],
+  "constellations": [
+    {
+      "level": 1,
+      "slot": 0,
+      "talentId": 781,
+      "name": "直观",
+      "description": "光幕攻击命中敌人时，将使共相·理式摹写的冷却时间减少1.2秒。该效果每1秒至多触发一次。",
+      "descriptionRaw": "光幕攻击命中敌人时，将使<color=#FFD780FF>共相·理式摹写</color>的冷却时间减少1.2秒。该效果每1秒至多触发一次。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alhatham_02",
+        "path": "icons/constellations/UI_Talent_S_Alhatham_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alhatham_02.png"
+      }
+    },
+    {
+      "level": 2,
+      "slot": 1,
+      "talentId": 782,
+      "name": "辩章",
+      "description": "艾尔海森产生琢光镜时，每1枚产生的琢光镜将使元素精通提升50点，持续8秒。该效果最多叠加4层，每层独立计算持续时间。琢光镜数量达到上限时依然能触发该效果。",
+      "descriptionRaw": "艾尔海森产生琢光镜时，每1枚产生的琢光镜将使元素精通提升50点，持续8秒。该效果最多叠加4层，每层独立计算持续时间。琢光镜数量达到上限时依然能触发该效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alhatham_01",
+        "path": "icons/constellations/UI_Talent_S_Alhatham_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alhatham_01.png"
+      }
+    },
+    {
+      "level": 3,
+      "slot": 2,
+      "talentId": 783,
+      "name": "遮诠",
+      "description": "共相·理式摹写的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>共相·理式摹写</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Alhatham_01",
+        "path": "icons/constellations/UI_Talent_U_Alhatham_01.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Alhatham_01.png"
+      }
+    },
+    {
+      "level": 4,
+      "slot": 3,
+      "talentId": 784,
+      "name": "义贯",
+      "description": "施放殊境·显象缚结时，会依据通过本次施放消耗与产生的琢光镜数量，产生如下效果：\n·每消耗1枚琢光镜，使队伍中附近的其他角色元素精通提升30点，持续15秒；\n·每产生1枚琢光镜，使艾尔海森获得10%草元素伤害加成，持续15秒。\n\n上述效果的持续期间内重复施放殊境·显象缚结时，将先移除原有的效果。",
+      "descriptionRaw": "施放<color=#FFD780FF>殊境·显象缚结</color>时，会依据通过本次施放消耗与产生的琢光镜数量，产生如下效果：\\n·每消耗1枚琢光镜，使队伍中附近的其他角色元素精通提升30点，持续15秒；\\n·每产生1枚琢光镜，使艾尔海森获得10%<color=#99FF88FF>草元素伤害加成</color>，持续15秒。\\n\\n上述效果的持续期间内重复施放殊境·显象缚结时，将先移除原有的效果。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alhatham_03",
+        "path": "icons/constellations/UI_Talent_S_Alhatham_03.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alhatham_03.png"
+      }
+    },
+    {
+      "level": 5,
+      "slot": 4,
+      "talentId": 785,
+      "name": "智度",
+      "description": "殊境·显象缚结的技能等级提高3级。\n至多提升至15级。",
+      "descriptionRaw": "<color=#FFD780FF>殊境·显象缚结</color>的技能等级提高3级。\\n至多提升至15级。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_U_Alhatham_02",
+        "path": "icons/constellations/UI_Talent_U_Alhatham_02.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_U_Alhatham_02.png"
+      }
+    },
+    {
+      "level": 6,
+      "slot": 5,
+      "talentId": 786,
+      "name": "正理",
+      "description": "艾尔海森获得如下效果：\n·殊境·显象缚结施放完成2秒后，将无视消耗琢光镜的个数，固定产生3枚琢光镜；\n·艾尔海森产生琢光镜时，若琢光镜数量已达到上限，艾尔海森的暴击率提升10%，暴击伤害提升70%，持续6秒。该效果在持续期间重复触发时，剩余持续时间将增加6秒。",
+      "descriptionRaw": "艾尔海森获得如下效果：\\n·<color=#FFD780FF>殊境·显象缚结</color>施放完成2秒后，将无视消耗琢光镜的个数，固定产生3枚琢光镜；\\n·艾尔海森产生琢光镜时，若琢光镜数量已达到上限，艾尔海森的暴击率提升10%，暴击伤害提升70%，持续6秒。该效果在持续期间重复触发时，剩余持续时间将增加6秒。",
+      "descriptionBuff": null,
+      "icon": {
+        "name": "UI_Talent_S_Alhatham_04",
+        "path": "icons/constellations/UI_Talent_S_Alhatham_04.png",
+        "url": "https://gi.yatta.moe/assets/UI/UI_Talent_S_Alhatham_04.png"
+      }
+    }
+  ],
+  "dictionary": {}
+}
