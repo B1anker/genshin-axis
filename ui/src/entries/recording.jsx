@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
-import { filterRows, rowsCsv, probeCsv, cohortCsv } from '@public/recording.mjs'
+import { filterRows, rowsCsv, probeCsv, cohortCsv, timingCsv, timingHitCsv } from '@public/recording.mjs'
 import { evidence, gapReport, crossReport } from '@public/recording-events.mjs'
 import { elementNames, fmt, reactions } from '@public/ui.mjs'
 import '@/styles/shadcn.css'
@@ -288,7 +288,134 @@ function HitEntryRow({ row: r, basis, hasBefore }) {
   )
 }
 
-function RecordingApp({ base, cross, checks, catalog }) {
+function TimingReview({ base, data }) {
+  const [withCancel, setWithCancel] = useState(true)
+  const { controls, timing, fixed, motion, early } = data
+  const trial = withCancel ? motion : fixed
+  const original = controls.original
+  const blocked = trial.blocked[0]
+  const attempt = blocked?.attempts[0]
+  const evidenceImages = [
+    ['pulse', '10.68 秒前的辉域图标与追击'],
+    ['unseal-comparison', '第二轮第五段被打断与第三轮完整第五段'],
+    ['unseal-tail', '49.53 至 51.51 秒的面板与逐击日志'],
+  ]
+  useEffect(() => {
+    if (location.hash === '#timing') document.getElementById('timing')?.scrollIntoView()
+  }, [])
+
+  return (
+    <Card id="timing" aria-label="逐帧复核" className="scroll-mt-3">
+      <CardHeader className="flex-wrap">
+        <CardTitle>逐帧复核 · 辉域与解封</CardTitle>
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="outline" onClick={() => downloadCsv(timingCsv(base, data), '逐帧复核-160场')}>
+            <Download /> 160 场对照
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => downloadCsv(timingHitCsv(data), '逐帧复核-关键命中')}>
+            <Download /> 关键命中
+          </Button>
+        </div>
+      </CardHeader>
+      <CardContent className="space-y-3 text-[13px] leading-relaxed tabular-nums">
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="rounded-xl bg-muted p-3">
+            <h3 className="mb-1 font-semibold text-primary">10.68 秒 · 刷新赶在追击前</h3>
+            录像第 513 帧升到 6 层，第 516 帧才跳伤害。原轴先命中（第 {original.read[0].frame} 帧），
+            再刷新（第 {original.pulses[2][0]} 帧），只吃到 4 层。用图标测得的 {timing.period / 1000} 秒周期校时，
+            第 {trial.pulses[2][0]} 帧结算 5 次冰雷附着和天赋的 1 层，追击系数从 1.60 变为 1.70。
+          </div>
+          <div className="rounded-xl bg-muted p-3">
+            <h3 className="mb-1 font-semibold text-primary">50.19–51.51 秒 · 解封起点晚了</h3>
+            录像第 1449 帧战技打断普攻第五段，第 1456 帧冰框消失。原轴漏了起手，少算 30 点解封进度。
+            补上后解封从模拟第 {original.unseal[0]} 帧提前到第 {motion.unseal[0]} 帧，
+            8 秒增益随之从 {seconds(original.tailEnd / 60)} 提前到 {seconds(motion.tailEnd / 60)} 结束。
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="校时对照手法">
+          {[false, true].map(add => (
+            <Button key={String(add)} size="sm" aria-pressed={add === withCancel}
+              variant={add === withCancel ? 'default' : 'outline'} onClick={() => setWithCancel(add)}>
+              {add ? '校时 · 补第五段起手' : '校时 · 原 95 步'}
+            </Button>
+          ))}
+          <span className="text-muted-foreground">仅切换本区。保留原配装和 95 个输入时间，校时参数仅用于这段录像。</span>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-live="polite">
+          {[
+            ['原片 DPS', number(base.reported)],
+            ['原轴 160 场均值', number(base.mean)],
+            ['校时 160 场均值', number(trial.mean)],
+            ['校时与原片差距', percent(relative(trial.mean, base.reported))],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <div className="text-xs text-muted-foreground">{label}</div>
+              <strong className="text-lg">{value}</strong>
+            </div>
+          ))}
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full whitespace-nowrap text-right">
+            <caption className="pb-2 text-left text-xs text-muted-foreground">
+              逐击按暴击档复算，整场保留随机判暴。帧号均从 0 算起。
+            </caption>
+            <thead className="bg-muted text-xs text-muted-foreground">
+              <tr>{['战报时间', '录像帧', '原片', '原轴暴击档', '校时暴击档', '差值', '校时层数'].map(label =>
+                <th className="px-2 py-2" key={label} scope="col">{label}</th>)}</tr>
+            </thead>
+            <tbody>
+              {trial.read.filter(h => h.t === 10.68 || (h.t >= 49.92 && h.t <= 51.51)).map(h => {
+                const initial = original.read.find(hit => hit.ordinal === h.ordinal)
+                const delta = Math.round(h.critical) - h.observed
+                return (
+                  <tr key={h.ordinal} className="border-b border-border">
+                    <th className="px-2 py-1.5 font-medium" scope="row">{seconds(h.t)}</th>
+                    <td className="px-2">{h.videoFrame}</td>
+                    <td className="px-2">{number(h.observed)}</td>
+                    <td className="px-2 text-muted-foreground">{number(initial.critical)}</td>
+                    <td className="px-2 font-semibold">{number(h.critical)}</td>
+                    <td className={cn('px-2', Math.abs(delta) > h.observed * .01 ? 'font-semibold text-[#b4441f]' : 'text-primary')}>
+                      {signed(delta)}
+                    </td>
+                    <td className="px-2">{h.layers ?? '普通冰伤'}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <b className="text-[#b4441f]">49.92 秒仍有偏差。</b>
+          将解封判定再提前 4 个模拟帧，这一击会变成 {number(early.read.find(h => h.t === 49.92).critical)}。
+          但第三轮解封会更早，和录像偏差更大，未采用。
+        </p>
+        <p className="text-muted-foreground">
+          按每击双暴计算的期望为 {number(trial.expectedMean)} DPS，三次六命追击全暴的 {trial.critical.count} 场平均为 {number(trial.critical.mean)} DPS。
+          校时后，{trial.count} 次共同命中的加权绝对误差为 {trial.wape.toFixed(2)}%（沿用先前推断的暴击档，其余按种子 1）。
+          共 {trial.completeCount}/{trial.samples.length} 场放出全部大招。
+          {attempt && <>第 {blocked.seed} 场在第 {attempt.frame} 帧仅有 {attempt.value.toFixed(2)}/{attempt.need} 能量，少开一次大招，仍计入均值。</>}
+        </p>
+        <CollapsibleBlock title="查看原片逐帧证据与增益变化">
+          <p>
+            第 1691 帧面板显示武器强化已到期，攻击力从 5,002.65 降至 4,792.02。49.92 秒冻结后恢复 210.63，
+            解封增益退场又减少 216.62，净变化 −5.99。第 1707 帧面板为 4,786.03，暴伤降了 46.8 个百分点。
+            面板刷新慢于伤害日志，无法精确判断同帧先后。
+          </p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {evidenceImages.map(([name, label]) => (
+              <a key={name} href={`/recording-${name}.jpg`} target="_blank" rel="noreferrer" className="text-primary hover:underline">
+                <img className="mb-1 w-full rounded-lg border" src={`/recording-${name}.jpg`} alt={label} loading="lazy" />
+                {label} ↗
+              </a>
+            ))}
+          </div>
+        </CollapsibleBlock>
+      </CardContent>
+    </Card>
+  )
+}
+
+function RecordingApp({ base, cross, checks, catalog, timing }) {
   const hasScenarios = Boolean(base.calibrated && base.revised)
   const scenarioList = useMemo(() => {
     if (!hasScenarios) return []
@@ -509,6 +636,7 @@ function RecordingApp({ base, cross, checks, catalog }) {
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <h1 className="text-[22px] font-semibold">木桩原片核验</h1>
           <nav className="ml-auto flex flex-wrap items-center gap-2">
+            {timing && <Button variant="outline" size="sm" asChild><a href="#timing">逐帧复核</a></Button>}
             <Button variant="outline" size="sm" asChild>
               <a href="/recording-equipment.md" download>
                 <Download className="size-3.5" />
@@ -863,6 +991,8 @@ function RecordingApp({ base, cross, checks, catalog }) {
           </aside>
         </div>
 
+        {timing && <TimingReview base={base} data={timing} />}
+
         {/* Key findings */}
         <Card>
           <CardHeader>
@@ -963,7 +1093,7 @@ function RecordingApp({ base, cross, checks, catalog }) {
 
         {/* Cross validation */}
         {crossHtml && (
-          <Card aria-label="交叉验证">
+          <Card id="cross" aria-label="交叉验证">
             <CardContent className="pt-4">
               <div
                 className="recording-html"
@@ -1297,12 +1427,13 @@ function RecordingRoot() {
     fetch('/recording.json')
       .then(r => (r.ok ? r.json() : Promise.reject(new Error('核验数据不可用'))))
       .then(async base => {
-        const [cross, checks, catalog] = await Promise.all([
+        const [cross, checks, catalog, timing] = await Promise.all([
           fetch('/recording-cross.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
           fetch('/recording-checks.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
           fetch('/catalog.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
+          fetch('/recording-timing.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
         ])
-        setState({ status: 'ready', base, cross, checks, catalog })
+        setState({ status: 'ready', base, cross, checks, catalog, timing })
       })
       .catch(() => setState({ status: 'error', base: null, cross: null, checks: null, catalog: null }))
   }, [])
@@ -1329,6 +1460,7 @@ function RecordingRoot() {
       cross={state.cross}
       checks={state.checks}
       catalog={state.catalog}
+      timing={state.timing}
     />
   )
 }

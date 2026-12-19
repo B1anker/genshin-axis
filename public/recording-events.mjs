@@ -185,6 +185,6 @@ export function crossReport(data,c){
         ...missing.map(r=>['仅原片',r.t+' 秒',esc(r.name),fmt(r.observed)]),
         ...extra.map(r=>['仅模拟',time(r.frame),esc(r.skill),fmt(r.raw)])])}
       <p>29.16 秒旧角笛被新战技提前取消。73.29 秒两击在模拟截止后才到达。24.72 秒多出碎冰，48.98 秒多出协同。相关单因素实验保留在下方历史记录。</p>
-      <p>${first.t} 秒首轮追击暴击档 ${fmt(first.compared)}，实测 ${fmt(first.observed)}。只把 ${first.layers} 层替换为图标的 ${first.videoLayers} 层会得到 ${fmt(first.fieldOnly)}。另有 50.19 至 51.51 秒的面板增益退场和层数仍未对齐，保留自然判暴。</p>
+      <p>${first.t} 秒首轮追击暴击档 ${fmt(first.compared)}，实测 ${fmt(first.observed)}。只把 ${first.layers} 层替换为图标的 ${first.videoLayers} 层会得到 ${fmt(first.fieldOnly)}。严格原轴在 50.19 至 51.51 秒的增益和层数仍有偏差，保留自然判暴。<a href="#timing">查看逐帧校时对照</a></p>
     </details>`
 }

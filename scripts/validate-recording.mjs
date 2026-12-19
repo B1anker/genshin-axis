@@ -153,7 +153,7 @@ export function criticalSummary(samples){
     p10:pct(.1),p90:pct(.9),atOrAbove:scores.filter(x=>x>=reported).length}
 }
 
-export function batch(iterations,binary,script=config,marks){
+export function batch(iterations,binary,script=config,marks,inspectRun){
   if(!binary)throw Error('请先运行 npm run trace')
   const actual=observations()
   const runs=[],burstCounts={}
@@ -163,6 +163,7 @@ export function batch(iterations,binary,script=config,marks){
   const averages=new Map()
   for(let i=0;i<iterations;i++){
     const run=runSample(baseSeed+i,binary,script)
+    inspectRun?.(run)
     const {hits,dps,sums,bursts}=run
     const aligned=align(actual,hits,marks)
     if(i===0){ rows=aligned; events=run.events }

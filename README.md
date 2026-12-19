@@ -38,7 +38,9 @@ setup 还会下载并校验源码。通过 [Go overlay](scripts/trace.mjs) 将[�
 
 [六命冰神 73.29 秒打桩](http://127.0.0.1:4371/recording.html)按两段本地原片还原 20 件圣遗物与 95 个动作。原轴 160 场均值从 422,027 升到 429,808 DPS，较实测 445,519 低 3.53%。253 击配对 250 击，原有 243 击的加权绝对误差由 2.70% 降至 2.48%。三击全暴 52 场均值 460,947。报告分开列出自然暴击、逐击复算、校时、改手法及交叉验证前的 38 场历史样本。用 `npm run validate:recording` 按[核验方法](examples/validation/recording/README.md)复跑，`npm run validate:cross` 重建[四队交叉验证](examples/validation/cross.md)，`npm run validate:gaps` 重建旧版时序实验。[载入录像配装](http://127.0.0.1:4371/?preset=recording)会进入 74 秒自动排轴，和核验页固定手法的计时不同。
 
-[零命冰神 119.76 秒逐击核验](http://127.0.0.1:4371/video.html#ice)采用固定手法和原片配装。按原片判暴复跑为 143,591 DPS，较实测高 0.18%。493 跳中 491 跳与当前引擎配对，最早基线与当前共同可比的 490 跳逐击绝对误差从 3.34% 降至 1.97%。可展开核对六次 Q 的面板、辉域层数和动作时间。运行 `npm run validate:hits` 重建[数据](examples/validation/audit.json)。[核验方法与差异](examples/validation/hits.md)说明判暴证据及仍未对齐的命中。
+[10.68 秒辉域与 50.19–51.51 秒增益退场](http://127.0.0.1:4371/recording.html#timing)分开核对录像帧、模拟帧和伤害。冰神荣耀第五段的解封进度改在首击时点结算，原轴均值仍为 429,808 DPS。录像校时和补录被打断的第五段仅用于离线对照。运行 `npm run validate:timing` 重建[逐帧复核](examples/validation/recording/timing.md)中的两组 160 场实验。
+
+[零命冰神 119.76 秒逐击核验](http://127.0.0.1:4371/video.html#ice)采用固定手法和原片配装。按原片推断的暴击结果复跑为 143,558 DPS，较实测高 0.16%。493 跳中 491 跳与当前引擎配对，最早基线与当前共同可比的 490 跳逐击绝对误差从 3.34% 降至 1.95%。可展开核对六次 Q 的面板、辉域层数和动作时间。运行 `npm run validate:hits` 重建[数据](examples/validation/audit.json)。[核验方法与差异](examples/validation/hits.md)说明判暴证据及仍未对齐的命中。
 
 #### 历史实验
 

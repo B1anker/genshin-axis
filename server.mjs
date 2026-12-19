@@ -31,7 +31,7 @@ const server=createServer(async (req,res)=>{
     return respond(403,{error:'仅允许从本机页面访问'})
   const path=req.url.split('?')[0]
   if(req.method==='GET') {
-    const clip=path.match(/^\/recording-(team\.txt|calibrated\.txt|revised\.txt|frames\.tsv|equipment\.md|checks\.json|(?:reactions|clock|combat-log|element-log)\.jpg)$/)
+    const clip=path.match(/^\/recording-(team\.txt|calibrated\.txt|revised\.txt|frames\.tsv|equipment\.md|checks\.json|(?:reactions|clock|combat-log|element-log|pulse|unseal-comparison|unseal-tail)\.jpg)$/)
     if(clip){
       try{
         const data=await readFile(new URL('./examples/validation/recording/'+clip[1],import.meta.url))

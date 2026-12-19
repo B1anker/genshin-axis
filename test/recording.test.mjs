@@ -123,7 +123,8 @@ test('icon and trigger evidence stay outside the simulator',()=>{
   assert.equal(data.calibrated.actions.length,95)
   assert.equal(data.revised.actions.length,96)
   const {events,rows}=data.revised
-  assert.equal(events.unseal[0],2508)
+  const windup=data.revised.actions.find(a=>a.action.includes('起手，六命战技取消'))
+  assert.equal(events.unseal[0],windup.simFrame+32)
   assert.ok(!events.weapon.includes(2848)&&events.weapon.includes(2995))
   assert.ok(events.aura.find(r=>r.frame===2848).to[0].startsWith('hydro'))
   assert.equal(data.before.events.shred.some(([f,end])=>f===2952&&end>f),true)

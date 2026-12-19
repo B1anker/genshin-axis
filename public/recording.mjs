@@ -250,6 +250,33 @@ export function cohortCsv(data) {
     ...lines].map(row=>row.map(csvField).join(',')).join('\r\n')
 }
 
+// Compare like-for-like seeds, without discarding rotations that missed a burst.
+export function timingCsv(base, timing) {
+  const variants = [base, base.calibrated, timing.fixed, timing.motion]
+  const bySeed = variants.map(v => new Map(v.samples.map(s => [s.seed, s])))
+  const header = ['随机种子', '实机 DPS', ...['原轴', '只校辉域', '校时原轴', '校时补第五段'].flatMap(name =>
+    [name+' DPS', name+' 大招次数', name+' 追击暴击顺序（1暴击）']), '校时原轴双暴期望', '校时补第五段双暴期望']
+  const rows = base.samples.map(({seed}) => [seed, base.reported, ...bySeed.flatMap(samples => {
+    const s = samples.get(seed)
+    return [s.dps, s.bursts.split('/').filter(Boolean).length, s.c6.split('').join(' / ')]
+  }), bySeed[2].get(seed).expected, bySeed[3].get(seed).expected])
+  return '\uFEFF'+[header,...rows].map(row => row.map(csvField).join(',')).join('\r\n')
+}
+
+export function timingHitCsv({controls, fixed, motion, early}) {
+  const variants = [controls.original, controls.clock, controls.cancel, controls.both, fixed, motion, early]
+  const header = ['战报秒数', '原片日志帧', '命中序号', '原片伤害',
+    ...['原轴', '只校辉域', '只补第五段', '校辉域补第五段', '校时原轴', '校时补第五段', '提前四帧试算'].flatMap(name =>
+      ['命中帧','辉域层数','攻击力','精通','暴伤比例','非暴击档','暴击档'].map(k => name+' '+k))]
+  const rows = motion.read.map(({t, videoFrame, ordinal, observed}) => [
+    t, videoFrame, ordinal, observed, ...variants.flatMap(v => {
+      const h = v.read.find(hit => hit.ordinal === ordinal)
+      return [h.frame, h.layers, h.atk, h.em, h.cd, h.normal, h.critical]
+    })
+  ])
+  return '\uFEFF'+[header,...rows].map(row => row.map(csvField).join(',')).join('\r\n')
+}
+
 export function cohortInfo(data) {
   const {critical:g,iterations,reported,samples}=data
   if(!g?.count)return ''

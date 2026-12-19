@@ -26,8 +26,9 @@ test('C6 can interrupt the fifth wind-up without spending a teammate’s Doom',(
   const skill=actions.find(a=>a.action==='skill').frame
   assert.equal(skill-start,16)
   assert.deepEqual(fifth,[])
-  assert.deepEqual(by('sealed').map(e=>e.end),[skill,skill,skill])
-  assert.deepEqual(by('a1-sealed').map(e=>[e.start,e.end]),Array(3).fill([skill,skill+480]))
+  const release=start+32
+  assert.deepEqual(by('sealed').map(e=>e.end),Array(3).fill(release))
+  assert.deepEqual(by('a1-sealed').map(e=>[e.start,e.end]),Array(3).fill([release,release+480]))
   assert.deepEqual(actions.filter(a=>a.action.startsWith('unseal')).map(a=>a.action),['unseal2','unseal3','unseal4'])
   const third=hits.filter(h=>h.ability.startsWith('Doom 3'))
   assert.equal(third.length,2)
@@ -51,7 +52,8 @@ test('An early C6 after N1 leaves the next uninterrupted chain intact',()=>{
   assert.equal(hits.filter(h=>h.ability.includes('(C6)')).length,1)
   assert.equal(fifth.length,3)
   const last=actions.filter(a=>a.action==='attack').at(-1)
-  assert.equal(by('sealed')[0].end,last.frame)
+  assert.equal(by('sealed')[0].end,last.frame+32)
+  assert.equal(by('sealed')[0].end,fifth[0].frame)
 })
 
 test('Only an actual wind-up cancel suppresses all three contacts',()=>{

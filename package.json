@@ -16,6 +16,7 @@
     "catalog": "node scripts/catalog.mjs",
     "impact": "node scripts/impact.mjs",
     "validate:recording": "node scripts/validate-recording.mjs",
+    "validate:timing": "node scripts/validate-timing.mjs",
     "validate:cross": "node scripts/validate-cross.mjs",
     "validate:gaps": "node scripts/validate-recording-gaps.mjs",
     "validate:hits": "node scripts/validate-hits.mjs",
