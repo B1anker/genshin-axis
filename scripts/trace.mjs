@@ -4,6 +4,9 @@ import {existsSync,readdirSync,readFileSync,writeFileSync,mkdirSync,renameSync} 
 import {fileURLToPath} from 'node:url'
 import {resolve,join} from 'node:path'
 import {version} from './setup.mjs'
+import {patchFieldClock,patchExpiry} from './roster/field-clock.mjs'
+import {fixPolestar} from './roster/calibration.mjs'
+import {patchApplicationTimer} from './roster/application.mjs'
 import {patchEnergy} from './roster/energy.mjs'
 import {observeReactionTerms} from './trace/reaction-terms.mjs'
 import {observeHitSources} from './trace/hit-sources.mjs'
@@ -28,7 +31,8 @@ const goFiles={
 }
 function fingerprint(){
   return [version,process.platform,process.arch,hash(fileURLToPath(import.meta.url)),
-    hash(adapter),hash(join(source,'../roster/energy.mjs')),hash(join(source,'reaction-terms.mjs')),
+    hash(adapter),hash(join(source,'../roster/application.mjs')),hash(join(source,'../roster/field-clock.mjs')),hash(join(source,'../roster/calibration.mjs')),
+    hash(join(source,'../roster/energy.mjs')),hash(join(source,'reaction-terms.mjs')),
     hash(join(source,'hit-sources.mjs')),...Object.values(goFiles).map(p=>hash(join(source,p)))].join('/')
 }
 export function standardBinaries(){
@@ -53,7 +57,12 @@ function build(){
   const folder='gcsim-'+version.slice(1)+'/'
   execFileSync('tar',['-xzf',archive,'-C',cache,...['go.mod','go.sum','internal','pkg'].map(p=>folder+p)])
   const replace={[join(root,'cmd/run/main.go')]:adapter}
-  patchEnergy(overlayWriter(root,cache,replace,'local_'))
+  const overlay=overlayWriter(root,cache,replace,'local_')
+  patchEnergy(overlay)
+  patchApplicationTimer(overlay,root)
+  fixPolestar(overlay)
+  patchExpiry(overlay)
+  patchFieldClock(overlay)
   compile(root,cache,replace,'run',runner)
   compile(root,cache,traceOverlay(root,cache,replace),'observe',observer)
   writeFileSync(stamp,JSON.stringify({key:fingerprint(),runner:hash(runner),observer:hash(observer)}))

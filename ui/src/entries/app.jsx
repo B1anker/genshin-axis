@@ -40,13 +40,14 @@ import {
 } from '@/components/calculator/TeamDialogs'
 import { CharacterEditDialog } from '@/components/calculator/CharacterEditDialog'
 import { PanelDetailDialog } from '@/components/calculator/PanelDetailDialog'
-import { coverage } from '@public/mechanics.mjs'
+import { coverage, enablesStellarConduct } from '@public/mechanics.mjs'
 import { usesExtension } from '@public/roster.mjs'
 import { initial, presets, startFlags, techniques } from '@public/settings.mjs'
 import { dec, elementNames, fmt, reactions } from '@public/ui.mjs'
 import '@/styles/shadcn.css'
 
 const store = 'teyvat.v1.'
+const recordingName = '原片 · 六命冰神打桩'
 function readStore(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem(store + key)) ?? fallback
@@ -71,8 +72,11 @@ function MemberPortraitImg({ char }) {
   )
 }
 
-function CalculatorApp({ db }) {
-  const [state, setState] = useState(() => readStore('current', initial(db)))
+function CalculatorApp({ db, recording }) {
+  const [state, setState] = useState(() => {
+    const fromRecording = new URLSearchParams(location.search).get('preset') === 'recording'
+    return fromRecording ? structuredClone(recording) : readStore('current', initial(db))
+  })
   const [savedList, setSavedList] = useState(() => readStore('saved', []))
   const [result, setResult] = useState(null)
   const [baseline, setBaseline] = useState(null)
@@ -98,13 +102,19 @@ function CalculatorApp({ db }) {
   const members = useMemo(() => state.team.map(c => findChar(c.id)), [state.team, findChar])
   const partyLabel = useMemo(() => members.map(c => c.name).join(' / '), [members])
 
+  const isRecording = useMemo(
+    () => JSON.stringify(state.team) === JSON.stringify(recording.team),
+    [state.team, recording.team]
+  )
+
   const presetName = useMemo(() => {
+    if (isRecording) return recordingName
     const names = Object.keys(presets).filter(
       k => presets[k].join() === state.team.map(c => c.id).join()
     )
     if (names.length < 2) return names[0] ?? ''
     return names[+state.team[0].pieces.slice(2).every(p => p.main === 'em')]
-  }, [state.team])
+  }, [state.team, isRecording])
 
   const conditionsKey = useMemo(() => {
     const { level, count, particles, immune, res } = state.enemy
@@ -119,6 +129,7 @@ function CalculatorApp({ db }) {
       startFlags(state),
       state.delay,
       state.particleDelay ?? 100,
+      state.polestarMs ?? 4000,
       !!state.deep,
       state.driver,
     ])
@@ -332,6 +343,10 @@ function CalculatorApp({ db }) {
                 value={presetName || '__custom__'}
                 onValueChange={val => {
                   if (val === '__custom__') return
+                  if (val === recordingName) {
+                    commitChange(structuredClone(recording), true)
+                    return
+                  }
                   const next = initial(db, val)
                   commitChange({ ...state, team: next.team, emptyById: {}, driver: '' }, true)
                 }}
@@ -349,6 +364,7 @@ function CalculatorApp({ db }) {
                       自定义队伍
                     </SelectItem>
                   )}
+                  <SelectItem value={recordingName}>{recordingName}</SelectItem>
                   {Object.keys(presets).map(k => (
                     <SelectItem key={k} value={k}>
                       {k}
@@ -367,6 +383,15 @@ function CalculatorApp({ db }) {
               保存队伍
             </Button>
           </div>
+
+          {isRecording && (
+            <p className="mb-3 text-xs text-muted-foreground">
+              本页按整秒自动排轴。
+              <a href="/recording.html" className="ml-1 text-primary underline underline-offset-2">
+                查看原片 73.29 秒固定手法与逐击误差
+              </a>
+            </p>
+          )}
 
           {/* 4 Character Cards */}
           <section
@@ -583,6 +608,11 @@ function CalculatorApp({ db }) {
               <span className="flex items-center gap-1.5">
                 <Clock className="size-4 text-[#78909c]" />
                 {state.duration} 秒
+                {state.polestarMs &&
+                state.polestarMs !== 4000 &&
+                enablesStellarConduct(state.team)
+                  ? ` · 辉域 ${state.polestarMs} 毫秒`
+                  : ''}
               </span>
               <span className="flex items-center gap-1.5">
                 <Repeat className="size-4 text-[#78909c]" />
@@ -776,8 +806,7 @@ function CalculatorApp({ db }) {
   )
 }
 
-fetch('/catalog.json')
-  .then(r => r.json())
-  .then(db => {
-    createRoot(document.getElementById('root')).render(<CalculatorApp db={db} />)
+Promise.all(['/catalog.json', '/recording-team.json'].map(url => fetch(url).then(r => r.json())))
+  .then(([db, recording]) => {
+    createRoot(document.getElementById('root')).render(<CalculatorApp db={db} recording={recording} />)
   })

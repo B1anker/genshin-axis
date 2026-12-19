@@ -1,5 +1,5 @@
 import { $,esc,fmt,icon,elementNames,options,portrait,modal,btn,reactions,dec } from './ui.mjs'
-import { coverage } from './mechanics.mjs'
+import { coverage,enablesStellarConduct } from './mechanics.mjs'
 import { extraCharacters,extraWeapons,extraSets,calibratedCharacters,calibratedWeapons,usesExtension } from './roster.mjs'
 import { initial,presets,startFlags,techniques } from './settings.mjs'
 import { edit,battle,picker } from './edit.mjs'
@@ -7,10 +7,13 @@ import { report } from './report.mjs'
 import { showPanels } from './panel.mjs'
 import { gearImage } from './gear.mjs'
 
-const db=await fetch('/catalog.json').then(r=>r.json())
+const [db,recording]=await Promise.all(['/catalog.json','/recording-team.json'].map(url=>fetch(url).then(r=>r.json())))
 const find=id=>db.characters.find(c=>c.id===id)
 const members=()=>state.team.map(c=>find(c.id))
+const recordingName='原片 · 六命冰神打桩'
+const isRecording=()=>JSON.stringify(state.team)===JSON.stringify(recording.team)
 const presetName=()=>{
+  if(isRecording())return recordingName
   const names=Object.keys(presets).filter(k=>presets[k].join()===state.team.map(c=>c.id).join())
   if (names.length<2) return names[0]??''
   return names[+state.team[0].pieces.slice(2).every(p=>p.main==='em')]
@@ -23,16 +26,18 @@ function persist(key,data) {
   try{localStorage.setItem(store+key,JSON.stringify(data));return true}
   catch{$('notice').textContent='浏览器存储不可用，请检查存储空间。';return false}
 }
-let state=read('current',initial(db)),result=null,baseline=null,ctrl
+// Opening the recorded build leaves both saved teams and the last draft alone.
+const fromRecording=new URLSearchParams(location.search).get('preset')==='recording'
+let state=fromRecording?structuredClone(recording):read('current',initial(db)),result=null,baseline=null,ctrl
 const partyLabel=()=>members().map(c=>c.name).join(' / ')
 const saved=()=>read('saved',[])
 const abbreviated=name=>name.replace('元素)','）').replace(' (','（')
 const conditions=()=>{
   const {level,count,particles,immune,res}=state.enemy
-  return JSON.stringify([level,count,count>1?state.enemy.spacing??1.5:null,particles,immune,Object.keys(elementNames).map(k=>res[k]),state.duration,startFlags(state),state.delay,state.particleDelay??100,!!state.deep,state.driver])
+  return JSON.stringify([level,count,count>1?state.enemy.spacing??1.5:null,particles,immune,Object.keys(elementNames).map(k=>res[k]),state.duration,startFlags(state),state.delay,state.particleDelay??100,state.polestarMs??4000,!!state.deep,state.driver])
 }
 const chips=()=>[icon('target')+'Lv.'+state.enemy.level+' · '+['','单体','双目标','三目标'][state.enemy.count]+(state.enemy.count>1?' · '+(state.enemy.spacing??1.5)+' 米':''),
-  icon('time')+state.duration+' 秒',icon('loop')+state.iterations+' 次',icon('wand')+(state.driver?find(state.driver).name+'站场':state.deep?'深度排轴':'自动排轴')]
+  icon('time')+state.duration+' 秒'+(state.polestarMs&&state.polestarMs!==4000&&enablesStellarConduct(state.team)?' · 辉域 '+state.polestarMs+' 毫秒':''),icon('loop')+state.iterations+' 次',icon('wand')+(state.driver?find(state.driver).name+'站场':state.deep?'深度排轴':'自动排轴')]
 document.addEventListener('error',e=>{
   if(e.target.classList?.contains('face'))e.target.remove()
 },true)
@@ -63,6 +68,7 @@ function showMechanics(best){
     info.warnings.map(w=>`<p role="status">${esc(w)}</p>`).join('')
 }
 function render(){
+  $('recordingInfo').hidden=!isRecording()
   const zeros=startFlags(state).filter(Boolean).length
   $('zeroStart').checked=zeros===4
   $('zeroStart').indeterminate=zeros>0&&zeros<4
@@ -77,7 +83,7 @@ function render(){
     return `<div class="tech-row flex"><label class="flex">${name}手法<select data-id="${c.id}">${options(techniques[c.id],c.technique??'standard')}</select></label>
       <span class="hint">${other?'当前由'+find(state.driver).name+'站场。':''}${description} 选择进阶时自动指定${name}站场。</span></div>`
   }).join('')
-  $('preset').innerHTML=options({'':'自定义队伍',...Object.fromEntries(Object.keys(presets).map(k=>[k,k]))},presetName())
+  $('preset').innerHTML=options({'':'自定义队伍',[recordingName]:recordingName,...Object.fromEntries(Object.keys(presets).map(k=>[k,k]))},presetName())
   $('preset').options[0].disabled=true
   $('team').innerHTML=state.team.map((b,i)=>{
     const c=find(b.id)
@@ -176,6 +182,12 @@ $('zeroStart').onchange=()=>{
 $('settings').onclick=()=>battle(state,db,patch=>{Object.assign(state,patch);changed()})
 $('facts').onclick=$('settings').onclick
 $('preset').onchange=e=>{
+  if(e.target.value===recordingName){
+    state=structuredClone(recording)
+    changed()
+    run()
+    return
+  }
   const next=initial(db,e.target.value)
   state.team=next.team
   state.emptyById={}

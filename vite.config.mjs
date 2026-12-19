@@ -24,14 +24,21 @@ export default defineConfig({
       input: {
         'app-ui': resolve(root, 'ui/src/entries/app.jsx'),
         'video-ui': resolve(root, 'ui/src/entries/video.jsx'),
+        'recording-ui': resolve(root, 'ui/src/entries/recording.jsx'),
       },
       output: {
         format: 'es',
         entryFileNames: '[name].mjs',
-        chunkFileNames: '[name].mjs',
+        chunkFileNames(chunkInfo) {
+          const safe = chunkInfo.name.replace(/[^a-z0-9_-]/gi, '-').toLowerCase()
+          return safe.startsWith('ui-') || safe === 'rolldown-runtime'
+            ? `${safe}.mjs`
+            : `ui-chunk-${safe}.mjs`
+        },
         manualChunks(id) {
           if (id.includes('node_modules')) return 'ui-vendor'
           if (id.includes('/ui/src/components/ui/') || id.includes('/ui/src/lib/')) return 'ui-kit'
+          if (id.includes('/ui/src/components/common/') || id.includes('/public/')) return 'ui-shared'
         },
         assetFileNames(assetInfo) {
           const names = assetInfo.names ?? (assetInfo.name ? [assetInfo.name] : [])

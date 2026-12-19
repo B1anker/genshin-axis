@@ -36,7 +36,9 @@ setup 还会下载并校验源码。通过 [Go overlay](scripts/trace.mjs) 将[�
 
 ### 实机核验
 
-[冰神原片逐击核验](http://127.0.0.1:4371/video.html#ice)采用固定手法和原片配装。493 跳中 491 跳与当前引擎配对，490 跳可比较修正前后。展开六次 Q 面板复核、辉域记录、逐项撤销和固定轴时间表，或按角色、技能、判暴依据、归因与是否缺失筛选。运行 `npm run validate:hits` 重建[数据](examples/validation/audit.json)。[方法与未解释差异](examples/validation/hits.md)列出了标注来源与不确定性。
+[六命冰神 73.29 秒打桩](http://127.0.0.1:4371/recording.html)按两段本地原片还原 20 件圣遗物与 95 个动作。原轴 160 场均值从 422,027 升到 429,808 DPS，较实测 445,519 低 3.53%。253 击配对 250 击，原有 243 击的加权绝对误差由 2.70% 降至 2.48%。三击全暴 52 场均值 460,947。报告分开列出自然暴击、逐击复算、校时、改手法及交叉验证前的 38 场历史样本。用 `npm run validate:recording` 按[核验方法](examples/validation/recording/README.md)复跑，`npm run validate:cross` 重建[四队交叉验证](examples/validation/cross.md)，`npm run validate:gaps` 重建旧版时序实验。[载入录像配装](http://127.0.0.1:4371/?preset=recording)会进入 74 秒自动排轴，和核验页固定手法的计时不同。
+
+[零命冰神 119.76 秒逐击核验](http://127.0.0.1:4371/video.html#ice)采用固定手法和原片配装。按原片判暴复跑为 143,591 DPS，较实测高 0.18%。493 跳中 491 跳与当前引擎配对，最早基线与当前共同可比的 490 跳逐击绝对误差从 3.34% 降至 1.97%。可展开核对六次 Q 的面板、辉域层数和动作时间。运行 `npm run validate:hits` 重建[数据](examples/validation/audit.json)。[核验方法与差异](examples/validation/hits.md)说明判暴证据及仍未对齐的命中。
 
 #### 历史实验
 

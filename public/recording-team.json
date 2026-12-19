@@ -1,0 +1,543 @@
+{
+  "team": [
+    {
+      "id": "danica",
+      "level": 90,
+      "cons": 0,
+      "talents": [
+        1,
+        9,
+        10
+      ],
+      "weapon": "torrentsofspring",
+      "weaponLevel": 90,
+      "refine": 1,
+      "sets": [
+        "tenacityofthemillelith",
+        "tenacityofthemillelith"
+      ],
+      "pieces": [
+        {
+          "main": "hp",
+          "value": 4780,
+          "subs": [
+            [
+              "atk%",
+              11.7
+            ],
+            [
+              "er",
+              10.4
+            ],
+            [
+              "atk",
+              49
+            ],
+            [
+              "hp%",
+              4.7
+            ]
+          ]
+        },
+        {
+          "main": "atk",
+          "value": 311,
+          "subs": [
+            [
+              "er",
+              5.8
+            ],
+            [
+              "hp%",
+              15.7
+            ],
+            [
+              "cr",
+              3.5
+            ],
+            [
+              "atk%",
+              16.9
+            ]
+          ]
+        },
+        {
+          "main": "atk%",
+          "value": 46.6,
+          "subs": [
+            [
+              "atk",
+              18
+            ],
+            [
+              "def",
+              42
+            ],
+            [
+              "er",
+              14.9
+            ],
+            [
+              "cr",
+              7.8
+            ]
+          ]
+        },
+        {
+          "main": "atk%",
+          "value": 46.6,
+          "subs": [
+            [
+              "def",
+              79
+            ],
+            [
+              "er",
+              5.8
+            ],
+            [
+              "em",
+              35
+            ],
+            [
+              "def%",
+              6.6
+            ]
+          ]
+        },
+        {
+          "main": "atk%",
+          "value": 46.6,
+          "subs": [
+            [
+              "atk",
+              37
+            ],
+            [
+              "er",
+              5.2
+            ],
+            [
+              "cd",
+              12.4
+            ],
+            [
+              "def",
+              60
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "odette",
+      "level": 90,
+      "cons": 0,
+      "talents": [
+        1,
+        10,
+        8
+      ],
+      "weapon": "newbough",
+      "weaponLevel": 90,
+      "refine": 5,
+      "sets": [
+        "heartofthefurnace",
+        "heartofthefurnace"
+      ],
+      "pieces": [
+        {
+          "main": "hp",
+          "value": 4780,
+          "subs": [
+            [
+              "cr",
+              10.1
+            ],
+            [
+              "cd",
+              12.4
+            ],
+            [
+              "atk%",
+              11.1
+            ],
+            [
+              "hp%",
+              5.8
+            ]
+          ]
+        },
+        {
+          "main": "atk",
+          "value": 311,
+          "subs": [
+            [
+              "cr",
+              7
+            ],
+            [
+              "er",
+              11
+            ],
+            [
+              "cd",
+              19.4
+            ],
+            [
+              "hp",
+              299
+            ]
+          ]
+        },
+        {
+          "main": "atk%",
+          "value": 46.6,
+          "subs": [
+            [
+              "er",
+              10.4
+            ],
+            [
+              "cd",
+              21
+            ],
+            [
+              "cr",
+              3.9
+            ],
+            [
+              "em",
+              44
+            ]
+          ]
+        },
+        {
+          "main": "atk%",
+          "value": 46.6,
+          "subs": [
+            [
+              "def",
+              19
+            ],
+            [
+              "cr",
+              14
+            ],
+            [
+              "atk",
+              18
+            ],
+            [
+              "er",
+              12.3
+            ]
+          ]
+        },
+        {
+          "main": "cd",
+          "value": 62.2,
+          "subs": [
+            [
+              "atk",
+              19
+            ],
+            [
+              "hp",
+              299
+            ],
+            [
+              "def",
+              35
+            ],
+            [
+              "cr",
+              14.8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anastasya",
+      "level": 100,
+      "cons": 6,
+      "talents": [
+        1,
+        8,
+        8
+      ],
+      "weapon": "silverdawn",
+      "weaponLevel": 90,
+      "refine": 1,
+      "sets": [
+        "disenchantmentindeepshadow",
+        "disenchantmentindeepshadow"
+      ],
+      "pieces": [
+        {
+          "main": "hp",
+          "value": 4780,
+          "subs": [
+            [
+              "cr",
+              7
+            ],
+            [
+              "def",
+              19
+            ],
+            [
+              "def%",
+              10.9
+            ],
+            [
+              "cd",
+              20.2
+            ]
+          ]
+        },
+        {
+          "main": "atk",
+          "value": 311,
+          "subs": [
+            [
+              "cr",
+              9.7
+            ],
+            [
+              "atk%",
+              4.1
+            ],
+            [
+              "cd",
+              17.1
+            ],
+            [
+              "def",
+              23
+            ]
+          ]
+        },
+        {
+          "main": "atk%",
+          "value": 46.6,
+          "subs": [
+            [
+              "cd",
+              12.4
+            ],
+            [
+              "def",
+              63
+            ],
+            [
+              "cr",
+              3.5
+            ],
+            [
+              "hp",
+              568
+            ]
+          ]
+        },
+        {
+          "main": "atk%",
+          "value": 46.6,
+          "subs": [
+            [
+              "cd",
+              13.2
+            ],
+            [
+              "atk",
+              54
+            ],
+            [
+              "cr",
+              6.6
+            ],
+            [
+              "def",
+              23
+            ]
+          ]
+        },
+        {
+          "main": "cd",
+          "value": 62.2,
+          "subs": [
+            [
+              "atk",
+              43
+            ],
+            [
+              "er",
+              14.2
+            ],
+            [
+              "atk%",
+              8.2
+            ],
+            [
+              "cr",
+              3.1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vodyanitsa",
+      "level": 90,
+      "cons": 2,
+      "talents": [
+        1,
+        10,
+        1
+      ],
+      "weapon": "hymnofthemaelstrom",
+      "weaponLevel": 90,
+      "refine": 1,
+      "sets": [
+        "tenacityofthemillelith",
+        "tenacityofthemillelith"
+      ],
+      "pieces": [
+        {
+          "main": "hp",
+          "value": 4780,
+          "subs": [
+            [
+              "cd",
+              5.4
+            ],
+            [
+              "er",
+              6.5
+            ],
+            [
+              "hp%",
+              25.1
+            ],
+            [
+              "cr",
+              3.1
+            ]
+          ]
+        },
+        {
+          "main": "atk",
+          "value": 311,
+          "subs": [
+            [
+              "er",
+              11.7
+            ],
+            [
+              "hp",
+              508
+            ],
+            [
+              "cd",
+              18.7
+            ],
+            [
+              "hp%",
+              5.8
+            ]
+          ]
+        },
+        {
+          "main": "hp%",
+          "value": 46.6,
+          "subs": [
+            [
+              "em",
+              16
+            ],
+            [
+              "atk%",
+              11.1
+            ],
+            [
+              "hp",
+              1105
+            ],
+            [
+              "er",
+              5.2
+            ]
+          ]
+        },
+        {
+          "main": "hp%",
+          "value": 46.6,
+          "subs": [
+            [
+              "er",
+              11.7
+            ],
+            [
+              "hp",
+              1046
+            ],
+            [
+              "atk",
+              16
+            ],
+            [
+              "def",
+              19
+            ]
+          ]
+        },
+        {
+          "main": "hp%",
+          "value": 46.6,
+          "subs": [
+            [
+              "hp",
+              538
+            ],
+            [
+              "er",
+              13.6
+            ],
+            [
+              "em",
+              61
+            ],
+            [
+              "cr",
+              3.5
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "driver": "anastasya",
+  "deep": false,
+  "duration": 74,
+  "iterations": 48,
+  "delay": 6,
+  "empty": true,
+  "enemy": {
+    "level": 110,
+    "count": 1,
+    "particles": 0,
+    "immune": false,
+    "res": {
+      "pyro": 10,
+      "hydro": 10,
+      "cryo": 10,
+      "electro": 10,
+      "dendro": 10,
+      "geo": 10,
+      "anemo": 10,
+      "physical": 10
+    }
+  },
+  "particleDelay": 60
+}

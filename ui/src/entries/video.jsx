@@ -713,9 +713,14 @@ function VideoApp({ results, catalog }) {
             <img src="/star.svg" width="32" height="32" alt="" />
             提瓦特演算室
           </a>
-          <Button variant="ghost" size="sm" asChild className="ml-auto text-primary">
-            <a href="/">返回计算器</a>
-          </Button>
+          <nav className="ml-auto flex items-center gap-1.5">
+            <Button variant="ghost" size="sm" asChild className="text-primary">
+              <a href="/recording.html">六命冰神打桩核验</a>
+            </Button>
+            <Button variant="ghost" size="sm" asChild className="text-primary">
+              <a href="/">返回计算器</a>
+            </Button>
+          </nav>
         </div>
       </header>
 

@@ -1,6 +1,6 @@
 import { $,esc,icon,dec,attr,options,elementNames,modal,btn,avatar } from './ui.mjs'
 import { aggregate,build,mainOptions,subOptions } from './builds.mjs'
-import { switches } from './mechanics.mjs'
+import { switches,enablesStellarConduct } from './mechanics.mjs'
 import { aliases,recentCharacters } from './roster.mjs'
 import { previewPanel } from './panel.mjs'
 import { setEditor } from './sets.mjs'
@@ -183,6 +183,10 @@ export function battle(s,db,change) {
     ${field('起始能量',select('energy',{full:'满能量',empty:'从零开始',mixed:'逐人设置'},startMode))}
     ${field('每造成多少伤害掉 1 颗无色微粒',num('particles',e.particles,0,5000000))}
     </div>
+    ${enablesStellarConduct(s.team)?`<div class="fields two">
+      ${field('极星辉域结算周期（毫秒）',num('polestarMs',s.polestarMs??4000,3800,4000))}
+      <p class="hint">默认 4000。复现录像时，可用多次图标变层的时间差除以经过的周期数，填入实测值。只调整结算节拍，不改变附着次数、技能冷却和增益时长。</p>
+    </div>`:''}
     <div class="fields two" id="individualStart" ${startMode==='mixed'?'':'hidden'}>
       ${s.team.map((b,i)=>field(drivers[b.id]+(b.id==='mavuika'?' · 战意':b.id==='skirk'?' · 蛇之狡谋':''),select('start'+i,{full:'满资源',empty:'从零开始'},starts[i]?'empty':'full'))).join('')}
     </div>
@@ -208,7 +212,7 @@ export function battle(s,db,change) {
     for(const k of keys)$('res'+k).value=m?.res[k]??10
   }
   for(const k of keys)$('res'+k).oninput=()=>{$('enemy').value='custom'}
-  finish(()=>change({driver:$('driver').value,deep:$('depth').value==='deep',delay:val('delay'),particleDelay:val('particleDelay'),duration:val('duration'),iterations:+$('iterations').value,
+  finish(()=>change({driver:$('driver').value,deep:$('depth').value==='deep',delay:val('delay'),particleDelay:val('particleDelay'),polestarMs:$('polestarMs')?val('polestarMs'):4000,duration:val('duration'),iterations:+$('iterations').value,
     ...startSettings(s,starts.map((_,i)=>($('energy').value==='mixed'?$('start'+i):$('energy')).value==='empty')),
     enemy:{level:val('enemyLvl'),count:+$('count').value,spacing:$('spacing').disabled?1.5:val('spacing'),immune:$('freeze').value==='n',particles:val('particles'),preset:$('enemy').value,
       res:Object.fromEntries(keys.map(k=>[k,val('res'+k)]))}}))
