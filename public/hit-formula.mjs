@@ -15,21 +15,20 @@ class Missing extends Error {}
 function term(value,label,format=number){
   if(!finite(value))throw new Missing(label)
   const text=format(value)
-  return {value,label,text:value<0?'('+text+')':text,raw:value<0?'('+value+')':String(value)}
+  return {value,label,percentage:format===pct,text:value<0?'('+text+')':text,raw:value<0?'('+value+')':String(value)}
 }
 function combine(op,calc,...terms){
   const value=terms.map(t=>t.value).reduce(calc)
   const join=(key,sym)=>terms.map(t=>t[key]).join(' '+sym+' ')
   const display=key=>op==='+'?'('+join(key,op)+')':join(key,op)
-  return {value,text:display('text'),label:display('label'),raw:'('+join('raw',op==='×'?'*':op)+')'}
+  return {value,op,parts:terms,text:display('text'),label:display('label'),raw:'('+join('raw',op==='×'?'*':op)+')'}
 }
 const one=term(1,'1')
 const product=(...args)=>combine('×',(a,b)=>a*b,...args)
 const sum=(...args)=>combine('+',(a,b)=>a+b,...args)
 const rate=(value,name)=>term(value,name,pct)
 const boost=(value,name)=>sum(one,rate(value,name))
-const elevated=(x,b)=>b?product(x,boost(b,'提升加成')):x
-const group=(x,g)=>g===1?x:product(x,term(g,'伤害组系数'))
+
 const flat=(x,extra)=>extra.value?sum(x,extra):x
 
 // Each result is checked against its own trace. The recorded hit damage is
@@ -40,14 +39,43 @@ export function damageFormula(hit,names=[]){
   const direct=!hit.shared&&(kind==='stellar'||kind==='lunar')
   const steps=[],differences=[],limits=[]
   const title=hitLabel(hit)
-  const out={title,steps,recorded:hit.damage,differences,limits}
+  const stages=[]
+  const out={title,steps,stages,recorded:hit.damage,differences,limits}
   const name=i=>names[i]??'角色 '+(i+1)
   const check=(label,value,logged)=>{
     if(finite(logged)&&!close(value,logged))differences.push({label,value,logged})
   }
-  const step=(label,math,value,format=number,lines=[])=>{
-    steps.push({label,math,result:format(value),lines})
+  const step=(label,math,value,format=number,lines=[],ref=label)=>{
+    steps.push({label,math,result:format(value),lines,ref})
     return value
+  }
+  // Capture the equation at each boundary as we evaluate it. Never infer a
+  // multiplier by dividing successive damage values (both can be zero).
+  let cursor=0
+  function advance(label,operand,previous=null,op='×'){
+    const result=!previous?operand:op==='+'?sum(previous,operand):product(previous,operand)
+    stages.push({label,op:previous?op:'',operand,after:result.value,steps:steps.slice(cursor)})
+    cursor=steps.length
+    return result
+  }
+  function modifiers(x){
+    if(c.damage_grp_mult!==1)x=advance('伤害组',term(c.damage_grp_mult,'伤害组系数'),x)
+    if(c.elevation_bonus)x=advance('提升',boost(c.elevation_bonus,'提升加成'),x)
+    return x
+  }
+  function sourceTerm(type,value,label){
+    const format=type==='flat'?number:pct
+    const operand=term(value,label,format)
+    const sources=(hit.sources?.[type]??[]).filter(s=>finite(s.value)&&s.value!==0)
+    if(!value&&!sources.length)return operand
+    const difference=value-sources.reduce((total,s)=>total+s.value,0)
+    if(!close(difference,0))sources.push({label:'未拆分的部分',value:difference})
+    const items=sources.map(s=>({
+      ...s,who:[Number.isInteger(s.source)?name(s.source):'',s.label].filter(Boolean).join(' · ')
+    }))
+    steps.push({label,ref:label,math:items.map(s=>format(s.value)).join(' + '),
+      result:format(value),lines:[],items,percentage:format===pct})
+    return operand
   }
   const limit=text=>{if(!limits.includes(text))limits.push(text)}
 
@@ -81,7 +109,7 @@ export function damageFormula(hit,names=[]){
         const actual=Math.min(value/per*rate,cap)
         check(name(i)+'的基础伤害加成',actual,part)
         const divide=per===1?'':' ÷ '+number(per)
-        lines.push(`${name(i)} · ${attributes[stat]??'属性'}　min(${number(value)}${divide} × ${pct(rate)}, ${pct(cap)}) = ${pct(actual)}`)
+        lines.push(`${name(i)} · ${attributes[stat]??'属性'}　${number(value)}${divide} × ${pct(rate)}，上限 ${pct(cap)}，计入 ${pct(actual)}`)
         amounts.push(actual)
       }else{
         limit('部分角色的天赋只记录了加成值，缺少原始属性。')
@@ -102,7 +130,7 @@ export function damageFormula(hit,names=[]){
     check(label,value,logged)
     const lines=entries.map(([key,v])=>{
       const source=(record.applied??hit.applied)?.find(e=>e.key===key)
-      const who=source?[names[source.source],source.label].filter(Boolean).join(' · '):key
+      const who=source?[names[source.source],source.label].filter(Boolean).join(' · '):'其他反应加成'
       return who+'　'+pct(v)
     })
     step(label,entries.map(([,v])=>pct(v)).join(' + '),value,pct,lines)
@@ -121,7 +149,7 @@ export function damageFormula(hit,names=[]){
     const chance=finite(record.cr)?'暴击率 '+pct(record.cr)+'，':''
     const value=triggered?1+cd:1
     const math=triggered?'1 + '+pct(cd):'未暴击，暴伤 '+pct(cd)+' 不参与'
-    step('暴击判定',math,value,times,[chance+'本击'+(triggered?'暴击':'未暴击')+'。暴击率只用于判定。'])
+    step('暴击判定',math,value,times,[chance+'本击'+(triggered?'暴击':'未暴击')+'。暴击率只用于判定。'],'暴击系数')
     return term(value,'暴击系数')
   }
   function defense(){
@@ -154,27 +182,30 @@ export function damageFormula(hit,names=[]){
     return c.talent?product(scaling(),rate(c.talent,'技能倍率')):term(0,'倍率项')
   }
   function directHit(){
-    let x=skill()
+    let x=advance('技能伤害',skill())
     if(c.talent){
       const b=baseBonus(c)
+      x=advance('基础加成',boost(b,'基础伤害加成'),x)
       const field=hit.reaction==='stellar-conduct'
       const label=field?'辉域倍率':'反应系数'
       const factor=term(c.reaction_coefficient,label)
       const stacks=field&&finite(c.polestar_stacks)?'极星辉域 '+c.polestar_stacks+' 层':title
       step(label,stacks,factor.value,times)
-      x=product(x,boost(b,'基础伤害加成'),factor)
+      x=advance(label,factor,x)
       check('反应基础伤害',x.value,c.base_dmg)
       const em=mastery(c.em,6,2000,c.em_bonus)
       const bonus=reactionBonus(c,c.react_bonus,kind==='stellar'?'星反应增伤':'月反应增伤')
       const mult=sum(one,em,bonus)
       step('反应增伤系数',mult.text,mult.value,times,['精通加成与反应增伤相加。普通元素增伤和通用增伤不参与。'])
-      x=product(x,mult)
+      x=advance('反应增伤',mult,x)
     }
-    x=flat(x,term(c.flat_dmg,'附加伤害'))
-    x=product(x,defense(),resistance())
-    x=elevated(group(x,c.damage_grp_mult),c.elevation_bonus)
+    const extra=sourceTerm('flat',c.flat_dmg,'附加伤害')
+    if(extra.value)x=advance('附加伤害',extra,x,'+')
+    x=advance('防御',defense(),x)
+    x=advance('抗性',resistance(),x)
+    x=modifiers(x)
     check('暴击前伤害',x.value,c.pre_crit_dmg)
-    return product(x,crit(c,hit.crit))
+    return advance('暴击',crit(c,hit.crit),x)
   }
 
   // A transformative hit may also trigger catalyze. Both amounts are already
@@ -182,12 +213,14 @@ export function damageFormula(hit,names=[]){
   function reactionFlat(r){
     const catalyze=r.reaction_kind==='catalyze'
     const label=catalyze?'激化附加伤害':'剧变基础伤害'
+    const start=steps.length
     const em=mastery(r.reaction_em,catalyze?5:16,catalyze?1200:2000,r.reaction_em_bonus)
     const bonus=reactionBonus(r,r.reaction_bonus,catalyze?'激化加成':'剧变加成',r.reaction_flat_mods)
     const base=term(r.reaction_base,'等级基数')
     const coefficient=term(r.reaction_coefficient,'反应倍率')
     const x=product(coefficient,base,sum(one,em,bonus))
     check(label,x.value,r.reaction_flat)
+    for(const s of steps.slice(start))s.ref=label
     step(label,x.text,x.value,number,[`等级 ${r.reaction_level} 对应基数 ${base.text}，反应倍率 ×${coefficient.text}。`])
     return term(x.value,label)
   }
@@ -195,7 +228,7 @@ export function damageFormula(hit,names=[]){
     const amount=term(c.flat_dmg,'附加基础伤害')
     if(!c.reaction_kind){
       if((kind==='transform'||c.catalyzed)&&amount.value)limit('缺少反应分项，使用记录的附加伤害。')
-      return amount
+      return sourceTerm('flat',amount.value,amount.label)
     }
     const entries=[c,c.secondary_reaction].filter(Boolean)
     const parts=entries.map(reactionFlat)
@@ -203,8 +236,7 @@ export function damageFormula(hit,names=[]){
     if(!finite(logged))throw new Missing('反应伤害分项')
     if(!close(amount.value,logged)){
       const other=amount.value-logged
-      step('其他附加基础伤害',amount.text+' − '+number(logged),other)
-      parts.push(term(other,'其他附加'))
+      parts.push(sourceTerm('flat',other,'其他附加基础伤害'))
     }
     return parts.length===1?parts[0]:sum(...parts)
   }
@@ -215,16 +247,17 @@ export function damageFormula(hit,names=[]){
     const extra=extraDamage()
     x=c.talent?flat(x,extra):extra
     check('基础伤害',x.value,c.base_dmg)
+    x=advance('基础伤害',x)
     if(kind!=='transform'){
-      const elem=rate(c.ele_per,(elementNames[hit.element]??'元素')+'伤加成')
-      const other=rate(c.bonus_dmg-c.ele_per,'通用及技能增伤')
+      const elem=sourceTerm('element',c.ele_per,(elementNames[hit.element]??'元素')+'伤加成')
+      const other=sourceTerm('dmg',c.bonus_dmg-c.ele_per,'通用及技能增伤')
       const bonus=sum(one,elem,other)
-      step('普通增伤系数',bonus.text,bonus.value,times,[elem.label+' '+elem.text+'，'+other.label+' '+other.text+'。'])
-      x=product(x,bonus)
+      x=advance('普通增伤',bonus,x)
     }
-    x=product(x,defense(),resistance())
+    x=advance('防御',defense(),x)
+    x=advance('抗性',resistance(),x)
     check('暴击前伤害',x.value,c.pre_crit_dmg)
-    x=product(x,crit(c,hit.crit))
+    x=advance('暴击',crit(c,hit.crit),x)
     check('增幅前伤害',x.value,c.pre_amp_dmg)
     if(c.melt_vape||c.amp_mult_total){
       const em=mastery(c.em,2.78,1400,c.em_bonus)
@@ -232,9 +265,9 @@ export function damageFormula(hit,names=[]){
       const factor=product(term(c.react_mult,'基础反应倍率'),sum(one,em,bonus))
       check('总增幅倍率',factor.value,c.amp_mult_total)
       step((reactions[hit.reaction]??'增幅')+'倍率',factor.text,factor.value,times)
-      x=product(x,factor)
+      x=advance(reactions[hit.reaction]??'增幅',factor,x)
     }
-    return elevated(group(x,c.damage_grp_mult),c.elevation_bonus)
+    return modifiers(x)
   }
 
   function contribution(p){
@@ -251,14 +284,14 @@ export function damageFormula(hit,names=[]){
     const k=term(p.reaction_coefficient,'反应系数')
     let x=product(k,sum(one,em,bonus),level,boost(b,'基础伤害加成'))
     x=flat(x,term(p.flat_dmg,'附加伤害'))
-    x=elevated(x,p.elevation)
+    if(p.elevation)x=product(x,boost(p.elevation,'提升加成'))
     if(p.special_multiplier!==1)x=product(x,term(p.special_multiplier,'独立倍率'))
     x=product(x,crit(p,p.crit))
     check(who+'的个人伤害',x.value,p.damage)
     const details=steps.splice(start)
     const lines=[`等级 ${p.char_lvl??p.level} 对应基数 ${level.text}，反应系数 ×${k.text}。`]
     if(p.special_multiplier!==1)lines.push('独立倍率 ×'+number(p.special_multiplier)+' 在附加伤害与提升加成之后相乘。')
-    steps.push({label:who+' · '+(p.crit?'暴击':'未暴击'),math:x.text,result:number(x.value),lines,details})
+    steps.push({ref:who,label:who+' · '+(p.crit?'暴击':'未暴击'),math:x.text,result:number(x.value),lines,details})
     return term(x.value,who)
   }
   function sharedHit(){
@@ -267,14 +300,16 @@ export function damageFormula(hit,names=[]){
       limit('缺少个人贡献记录，从引擎的加权伤害开始复算。')
       weighted=term(c.flat_dmg,'加权伤害')
     }else{
-      const parts=hit.contributors.map(p=>product(contribution(p),rate(p.mult,'权重')))
+      const parts=hit.contributors.map(p=>product(contribution(p),rate(p.mult,name(p.index)+'权重')))
       weighted=sum(...parts)
       check('共算加权合计',weighted.value,c.flat_dmg)
       step('加权伤害',weighted.text,weighted.value,number,['每位角色单独判定暴击，按伤害排序加权，目标抗性只计一次。'])
     }
     check('共算基础伤害',weighted.value,c.base_dmg)
-    const x=product(weighted,defense(),resistance())
-    return elevated(group(x,c.damage_grp_mult),c.elevation_bonus)
+    let x=advance('加权伤害',weighted)
+    x=advance('防御',defense(),x)
+    x=advance('抗性',resistance(),x)
+    return modifiers(x)
   }
 
   try{

@@ -49,7 +49,7 @@ function checks(data,c,run,who){
       const outcome=h.procFrame!=null?'触发一组':h.icd?'冷却剩 '+h.icd+' 帧':'未触发'
       return `<div class="attempt-grid">
         <span>${stamp(t(h.frame),h.frame)}</span><span>${who(h.id)}</span>
-        <span>${group.map(a=>esc(abilityName(a.id,a.ability)??a.ability)+' · '+fmt(a.damage)+' · '+crit(a)).join('<br>')}</span>
+        <span>${group.map(a=>esc(abilityName(a.id,a.ability,a.tag))+' · '+fmt(a.damage)+' · '+crit(a)).join('<br>')}</span>
         <b>${outcome}</b>
       </div>`
     }).join('')}
@@ -84,8 +84,8 @@ function evidence(data,c,run,who){
     ${skills.map(s=>{
       const batches=particles.filter(e=>!e.favonius&&e.sourceId===s.id&&e.kind==='skill')
       return `<div class="skill-grid">
-        <b>${who(s.id)} · ${esc(s.ability)}</b>${header('录像命中',stamp(s.clock,s.frame))}
-        ${header('模拟产球',batches.map(e=>stamp(e.producedT,e.produced)+' · '+esc(elementNames[e.element]??e.element)+' × '+e.count).join('<br>')||'无对应产球')}
+        <b>${who(s.id)} · ${esc(abilityName(s.id,s.ability,s.tag))}</b>${header('录像命中',stamp(s.clock,s.frame))}
+        ${header('模拟产球',batches.map(e=>stamp(e.producedT,e.produced)+' · '+esc(elementNames[e.element]??'无元素')+' × '+e.count).join('<br>')||'无对应产球')}
         ${header('模拟接球',batches.map(pickup).join('<br>')||'—')}
       </div>`
     }).join('')}
@@ -98,7 +98,7 @@ function evidence(data,c,run,who){
 function eventRow(e,r,who){
   const particle=e.type==='particle'
   const kind=particle?(e.element==='none'?'无色':elementNames[e.element]??e.element)+'微粒 × '+e.count:e.type==='drain'?'消耗':'直接回复'
-  const crit=(e.critHits??[]).map(h=>abilityName(e.sourceId,h.ability)??h.ability)
+  const crit=(e.critHits??[]).map(h=>abilityName(e.sourceId,h.ability,h.tag))
   const more=crit.length?'同帧暴击 · '+esc(crit.join('、'))+'　':''
   const recipient=e.activeId?who(e.activeId):'—'
   return `<details class="shot ${e.favonius?'is-fav':''}">

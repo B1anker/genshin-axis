@@ -81,10 +81,10 @@ function timeline(el,data,chars) {
   </div>${searchNote(data)}
     <div id="timeline"></div>
     <p class="hint">${warns.length?'引擎记录到等待或限制（'+esc(warns.join('、'))+'），耗时已计入。':''}</p>`
-  renderTimeline($('timeline'),sample,chars,b.duration)
+  renderTimeline($('timeline'),sample,chars,b.duration,data.engine.startsWith('KQMSim'))
 }
 
-function stats(el,b,chars) {
+function stats(el,b,chars,extended) {
   const totals={}
   for(const c of b.characters)for(const [key,v] of Object.entries(c.reactions))totals[key]=(totals[key]??0)+v
   const head=chars.map(c=>`<th>${c.name}</th>`).join('')
@@ -92,10 +92,10 @@ function stats(el,b,chars) {
   const row=(key,fn)=>`<tr><td>${key}</td>${b.characters.map(c=>`<td>${fn(c)}</td>`).join('')}</tr>`
   const fields=[['攻击力',5],['生命值',3],['防御力',2],['元素精通',8],['暴击率',9,true],['暴击伤害',10,true],['元素充能效率',7,true]]
   el.innerHTML=`<h3>元素反应</h3><p class="hint">每格是对应角色在 ${b.duration} 秒内的平均触发次数。绽放和后续引爆分开统计。</p>`+
-    (Object.keys(totals).length?table('反应 / 合计',Object.entries(totals).sort(sortDesc).map(([key,v])=>row(esc(reactions[key]??key)+' · '+dec(v),c=>c.reactions[key]?dec(c.reactions[key]):'—')).join('')):'<p>此手法未触发元素反应。</p>')+
+    (Object.keys(totals).length?table('反应 / 合计',Object.entries(totals).sort(sortDesc).map(([key,v])=>row(esc(reactions[key]??'其他反应')+' · '+dec(v),c=>c.reactions[key]?dec(c.reactions[key]):'—')).join('')):'<p>此手法未触发元素反应。</p>')+
     '<h3>技能与初始面板</h3>'+table('统计项',row('战技次数',c=>dec(c.actions.skill))+row('爆发次数',c=>dec(c.actions.burst))+row('平均结束能量',c=>c.id==='mavuika'?'使用战意':c.id==='skirk'?'使用蛇之狡谋':dec(c.energy))+fields.map(([k,i,p])=>row(k,c=>p?dec(c.snapshot[i]*100)+'%':fmt(c.snapshot[i]))).join(''))+
     '<p class="hint">这里按入选手法的起手角色计算。上方角色卡按队伍首位在前台计算。命中时的动态加成可在逐击详情中查看。</p><h3>伤害来源 · DPS</h3>'+
-    b.characters.map((c,i)=>`<details><summary>${chars[i].name}　${fmt(c.dps)}</summary>${Object.entries(c.sources).sort(sortDesc).map(([k,v])=>`<div class="source flex"><span>${esc(reactions[k]??abilityName(c.id,k)??k)}</span><strong class="end">${fmt(v)}</strong></div>`).join('')}</details>`).join('')
+    b.characters.map((c,i)=>`<details><summary>${chars[i].name}　${fmt(c.dps)}</summary>${Object.entries(c.sources).sort(sortDesc).map(([k,v])=>`<div class="source flex"><span>${esc(reactions[k]??abilityName(c.id,k,undefined,extended))}</span><strong class="end">${fmt(v)}</strong></div>`).join('')}</details>`).join('')
 }
 
 function comparisonTable(data,chars) {
@@ -147,6 +147,7 @@ function ranking(el,data,chars) {
 export function report(data,chars,baseline,pin,tab=0) {
   $('results').hidden=false
   overview(data,chars,baseline,pin)
+  const extended=data.engine.startsWith('KQMSim')
   const pages=['输出时间轴','反应与面板','手法对比','逐击详情']
   function open(i){
     $('tabs').innerHTML=pages.map((t,j)=>btn('tab'+j,t,j===i?'active':'')).join('')
@@ -154,9 +155,9 @@ export function report(data,chars,baseline,pin,tab=0) {
     const el=$('details')
     el.replaceChildren()
     if(i===0)timeline(el,data,chars)
-    if(i===1)stats(el,data.best,chars)
+    if(i===1)stats(el,data.best,chars,extended)
     if(i===2)ranking(el,data,chars)
-    if(i===3)showHits(el,data.sample,chars.map(c=>c.name),chars)
+    if(i===3)showHits(el,data.sample,chars.map(c=>c.name),chars,extended)
   }
   open(tab)
 }

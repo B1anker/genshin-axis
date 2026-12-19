@@ -6,6 +6,7 @@ import {resolve,join} from 'node:path'
 import {version} from './setup.mjs'
 import {patchEnergy} from './roster/energy.mjs'
 import {observeReactionTerms} from './trace/reaction-terms.mjs'
+import {observeHitSources} from './trace/hit-sources.mjs'
 
 const source=fileURLToPath(new URL('trace',import.meta.url))
 const cache=fileURLToPath(new URL('../.engine/trace',import.meta.url))
@@ -18,6 +19,7 @@ const adapter=join(source,'../roster/run.go')
 const hash=path=>createHash('sha256').update(readFileSync(path)).digest('hex')
 const stamp=join(cache,'build.json')
 const goFiles={
+  'pkg/core/info/trace_hit_sources.go':'info/hit-sources.go',
   'pkg/core/info/trace_reactions.go':'info/reactions.go',
   'pkg/core/player/character/trace_stats.go':'character/stats.go',
   'pkg/enemy/trace_resists.go':'enemy/resists.go',
@@ -27,7 +29,7 @@ const goFiles={
 function fingerprint(){
   return [version,process.platform,process.arch,hash(fileURLToPath(import.meta.url)),
     hash(adapter),hash(join(source,'../roster/energy.mjs')),hash(join(source,'reaction-terms.mjs')),
-    ...Object.values(goFiles).map(p=>hash(join(source,p)))].join('/')
+    hash(join(source,'hit-sources.mjs')),...Object.values(goFiles).map(p=>hash(join(source,p)))].join('/')
 }
 export function standardBinaries(){
   try{
@@ -228,6 +230,7 @@ export function traceOverlay(engineRoot,cache,base={}) {
   ])
   observeReactions(overlay,fork,engineRoot,replace)
   observeReactionTerms(overlay,fork,engineRoot,replace)
+  observeHitSources(overlay,fork,engineRoot,replace)
   overlay('internal/characters/mavuika/charge.go',['Cyclic','Final'].map(kind=>{
     const name='"Flamestrider Charged Attack ('+kind+')",'
     return [name,name+'\n\t\tTraceSpinStart: c.caState.StartFrame,']

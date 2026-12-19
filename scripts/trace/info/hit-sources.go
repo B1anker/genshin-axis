@@ -1,0 +1,142 @@
+package info
+
+import (
+	"math"
+
+	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/glog"
+)
+
+// Source is omitted when a modifier is known by its engine key only. Its
+// wearer can differ from the recipient, e.g. a weapon buffing a teammate.
+type TraceSource struct {
+	Key    string  `json:"key"`
+	Stage  string  `json:"stage"`
+	Amount float64 `json:"amount"`
+	Source *int    `json:"source,omitempty"`
+	Stat   string  `json:"stat,omitempty"`
+	Value  float64 `json:"value,omitempty"`
+	Rate   float64 `json:"rate,omitempty"`
+	Stacks float64 `json:"stacks,omitempty"`
+	Factor float64 `json:"factor,omitempty"`
+	Extra  float64 `json:"extra,omitempty"`
+	column attributes.Stat
+}
+
+// Snapshots and attack info are copied by value, including per-enemy copies.
+// Never append into another hit's backing array.
+func traceAppend(dst *[]TraceSource, item TraceSource) {
+	if item.Amount != 0 {
+		s := *dst
+		*dst = append(s[:len(s):len(s)], item)
+	}
+}
+
+func (s *Snapshot) TraceBonus(column attributes.Stat, item TraceSource) float64 {
+	item.column = column
+	traceAppend(&s.TraceBonuses, item)
+	return item.Amount
+}
+
+func (s *Snapshot) TraceStats(key, stage string, values []float64, source *int) {
+	if s == nil {
+		return
+	}
+	for k, amount := range values {
+		col := attributes.Stat(k)
+		if amount != 0 && (col == attributes.DmgP || (col >= attributes.PyroP && col <= attributes.PhyP)) {
+			s.TraceBonus(col, TraceSource{Key: key, Stage: stage, Amount: amount, Source: source})
+		}
+	}
+}
+
+func (s *Snapshot) TraceSkillBonus(slot int, column attributes.Stat, amount float64) float64 {
+	return s.TraceBonus(column, TraceSource{Key: "skill-snapshot", Source: &slot, Stage: "skill", Amount: amount})
+}
+
+func (a *AttackInfo) TraceScale(key, stage string, slot int, stat string, value, rate float64, stacks ...float64) float64 {
+	src := TraceSource{Key: key, Stage: stage, Source: &slot, Stat: stat, Value: value, Rate: rate, Amount: rate * value}
+	if len(stacks) > 0 {
+		src.Stacks = stacks[0]
+		src.Amount = stacks[0] * rate * value
+	}
+	traceAppend(&a.TraceFlat, src)
+	return src.Amount
+}
+
+// Capture an attack's own flat value before any apply/hit listeners. Reaction
+// base damage and shared contributions already have separate formula terms.
+func (a *AttackInfo) TraceInitialFlat() {
+	if a.FlatDmg != 0 && len(a.TraceFlat) == 0 && (!a.AttackTag.IsReaction() || a.AttackTag.IsDirect()) {
+		slot := a.ActorIndex
+		traceAppend(&a.TraceFlat, TraceSource{Key: "skill-flat", Stage: "skill", Source: &slot, Amount: a.FlatDmg})
+	}
+}
+
+type TraceBefore struct {
+	flat, dmg, ele float64
+	element        attributes.Stat
+	nflat, nbonus  int
+}
+
+func (a *AttackEvent) TraceBefore() TraceBefore {
+	if a == nil {
+		return TraceBefore{}
+	}
+	st := attributes.EleToDmgP(a.Info.Element)
+	return TraceBefore{a.Info.FlatDmg, a.Snapshot.Stats[attributes.DmgP], a.Snapshot.Stats[st],
+		st, len(a.Info.TraceFlat), len(a.Snapshot.TraceBonuses)}
+}
+
+func (a *AttackEvent) TraceAttackMod(before TraceBefore, key string, values []float64) {
+	detailed := before.nbonus != len(a.Snapshot.TraceBonuses)
+	a.TraceAfter(before, key, "attack")
+	if !detailed {
+		a.Snapshot.TraceStats(key, "attack", values, nil)
+	}
+}
+
+// Compare the two sides of ONE callback, never a frame-end estimate. Some
+// callbacks mutate the event in place instead of returning stat modifiers.
+// Explicit formula sources recorded inside the callback take precedence.
+func (a *AttackEvent) TraceAfter(before TraceBefore, key, stage string) {
+	if a == nil {
+		return
+	}
+	if before.nflat == len(a.Info.TraceFlat) {
+		traceAppend(&a.Info.TraceFlat, TraceSource{Key: key, Stage: stage, Amount: a.Info.FlatDmg - before.flat})
+	}
+	if before.nbonus != len(a.Snapshot.TraceBonuses) {
+		return
+	}
+	if d := a.Snapshot.Stats[attributes.DmgP] - before.dmg; math.Abs(d) > 1e-12 {
+		a.Snapshot.TraceBonus(attributes.DmgP, TraceSource{Key: key, Stage: stage, Amount: d})
+	}
+	if d := a.Snapshot.Stats[before.element] - before.ele; before.element != attributes.NoStat && math.Abs(d) > 1e-12 {
+		a.Snapshot.TraceBonus(before.element, TraceSource{Key: key, Stage: stage, Amount: d})
+	}
+}
+
+func (a *AttackEvent) TraceLogSources(log glog.Event, st attributes.Stat) {
+	if len(a.Info.TraceFlat) > 0 {
+		log.Write("flat_sources", a.Info.TraceFlat)
+	}
+	if a.Info.AttackTag.IsReaction() {
+		return
+	}
+	var dmg, element []TraceSource
+	for _, row := range a.Snapshot.TraceBonuses {
+		switch row.column {
+		case attributes.DmgP:
+			dmg = append(dmg, row)
+		case st:
+			element = append(element, row)
+		}
+	}
+	if len(dmg) > 0 {
+		log.Write("dmg_sources", dmg)
+	}
+	if len(element) > 0 {
+		log.Write("element_sources", element)
+	}
+}

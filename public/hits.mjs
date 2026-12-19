@@ -2,24 +2,14 @@ import {abilityName} from './ability-names.mjs'
 import {auraText} from './aura-log.mjs'
 import {bonusHtml} from './bonuses.mjs'
 import {formulaPanel,formulaPreview} from './formula-view.mjs'
+import {elementNames,reactions} from './ui.mjs'
 
-const reactions = new Map(Object.entries({
-  vaporize: '蒸发', melt: '融化', spread: '蔓激化', aggravate: '超激化',
-  overload: '超载', superconduct: '超导', electrocharged: '感电', shatter: '碎冰',
-  'swirl-pyro': '火扩散', 'swirl-hydro': '水扩散', 'swirl-cryo': '冰扩散', 'swirl-electro': '雷扩散',
-  burning: '燃烧', bloom: '绽放', bountifulcore: '丰穰之核', burgeon: '烈绽放',
-  hyperbloom: '超绽放', lunarcharged: '月感电', lunarbloom: '月绽放', lunarcrystallize: '月结晶',
-  'stellar-swirl': '星扩散', 'stellar-conduct': '星超导'
-}))
-const elements = new Map(Object.entries({
-  pyro: '火', hydro: '水', electro: '雷', dendro: '草', anemo: '风', cryo: '冰', geo: '岩', physical: '物理'
-}))
 const numeric = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
 const attackTypes = ['', '普攻', '重击', '下落攻击', '战技', '长按战技', '爆发', '圣遗物', '武器']
 const secondsAt = hit => Number((hit.frame / 60).toFixed(2))
 const percent = n => numeric.format(n * 100) + '%'
 const factor = n => '×' + Number(n.toFixed(4))
-const reactionName = r => reactions.get(r) || r || '—'
+const reactionName = r => reactions[r] || (r?'其他反应':'—')
 
 function el(tag, cls, text) {
   const node = document.createElement(tag)
@@ -37,7 +27,8 @@ function sharedDetails(hit, names) {
   group.append(el('p', '', '伤害记在' + names[hit.index] + '名下。各自判定暴击，按下列权重合计后再计算抗性。'))
   for (const p of hit.contributors) {
     const row = el('div')
-    const title = names[p.index] + (p.level ? ' Lv.' + p.level : '')
+    row.dataset.operand=names[p.index]
+    const title = names[p.index] + (p.level ? ' ' + p.level + ' 级' : '')
     const stats = ['精通 ' + numeric.format(p.em), '暴击率 ' + percent(p.cr), '暴伤 ' + percent(p.cd)]
     row.append(el('strong', '', title), el('span', '', stats.join(' · ')),
       el('b', '', (p.crit ? '暴击 ' : '') + numeric.format(p.damage) + ' × ' + percent(p.mult)))
@@ -48,14 +39,17 @@ function sharedDetails(hit, names) {
 
 function detailsFor(hit, names) {
   const panel = el('div')
-  panel.innerHTML=bonusHtml(hit,names)
-  panel.prepend(formulaPanel(hit,names))
-  if (hit.shared) panel.append(sharedDetails(hit, names))
+  const evidence=el('details','hit-evidence')
+  evidence.innerHTML=bonusHtml(hit,names)
+  evidence.prepend(el('summary','','命中时的增益、属性与元素附着'))
+  panel.append(evidence)
+  if (hit.shared) evidence.append(sharedDetails(hit, names))
   const d = el('dl', 'hit-math')
-  panel.append(d)
+  evidence.append(d)
   function row(label, value, format = numeric.format) {
     if (value == null) return
     const pair = el('div')
+    pair.dataset.operand=label
     pair.append(el('dt', '', label), el('dd', '', format(value)))
     d.append(pair)
   }
@@ -71,6 +65,7 @@ function detailsFor(hit, names) {
     if(triggers.length)row('本击触发',names[hit.index]+' · '+triggers.map(reactionName).join('、'),String)
   }
   const c = hit.calc
+  panel.prepend(formulaPanel(hit,names,evidence))
   if (!c) return panel
   row('角色等级', c.char_lvl)
   row('目标等级', c.target_lvl)
@@ -129,15 +124,17 @@ function preview(item,summary,hit,names){
   summary.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})
 }
 
-export function hitRow(hit, names, id) {
+export function hitRow(hit, names, id, extended=false) {
   const item = el('details', 'hit-row')
   const summary = el('summary')
-  const time = secondsAt(hit).toFixed(2) + 's'
-  const element = elements.get(hit.element) || hit.element
+  const time = secondsAt(hit).toFixed(2) + '秒'
+  const element = elementNames[hit.element] || '其他'
   const dmg = el('strong', '', Math.round(hit.damage).toLocaleString('zh-CN'))
   if (hit.crit) dmg.prepend(el('span', 'hit-crit', '暴击'))
   if (hit.shared) dmg.prepend(el('span', 'hit-shared', '共算'))
-  const ability = [attackTypes[hit.tag], reactions.get(hit.ability) || abilityName(id,hit.ability) || hit.ability].filter(Boolean).join(' · ')
+  const type=attackTypes[hit.tag]
+  const title=reactions[hit.ability] || abilityName(id,hit.ability,hit.tag,extended)
+  const ability=type && !title.startsWith(type) && title!=='元素'+type ? type+' · '+title : title
   summary.append(el('time', '', time), el('span', '', names[hit.index]),
     el('span', 'hit-ability', ability), el('span', '', element),
     el('span', 'hit-reaction', reactionName(hit.reaction)), dmg)
@@ -149,7 +146,7 @@ export function hitRow(hit, names, id) {
   return item
 }
 
-export function showHits(container, sample, names, chars) {
+export function showHits(container, sample, names, chars, extended=false) {
   const root = el('section', 'hit-view')
   container.replaceChildren(root)
   if (!sample?.hits?.length) {
@@ -197,7 +194,7 @@ export function showHits(container, sample, names, chars) {
   let results, offset
   function appendRows() {
     const batch = results.slice(offset, offset + 60)
-    list.append(...batch.map(hit => hitRow(hit, names, chars?.[hit.index]?.id)))
+    list.append(...batch.map(hit => hitRow(hit, names, chars?.[hit.index]?.id, extended)))
     offset += batch.length
     more.hidden = offset >= results.length
     more.textContent = '展开更多 · 还剩 ' + (results.length - offset) + ' 条'

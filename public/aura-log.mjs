@@ -2,9 +2,7 @@ import {abilityName} from './ability-names.mjs'
 import {elementNames,fmt,reactions} from './ui.mjs'
 
 const bottoms=new Map(Object.entries({...elementNames,'dendro-fuel':'燃料',quicken:'原激化',frozen:'冻结',burning:'燃烧'}))
-const reactionsCN=new Map(Object.entries({...reactions,'freeze-extend':'延长冻结',bountifulcore:'丰穰之核'}))
-const label=k=>reactionsCN.get(k)??k
-const attackTypes=['','普攻','重击','下落攻击','战技','长按战技','元素爆发','圣遗物','武器']
+const label=k=>reactions[k]??'其他反应'
 const units=value=>value>0&&value<.025?'<0.001U':+((value/25).toFixed(3))+'U'
 const factor=n=>'×'+Number(n.toFixed(3))
 const bike=new Map([
@@ -12,12 +10,6 @@ const bike=new Map([
   ['Flamestrider Charged Attack (Final)','终结重击'],
   ['Flamestrider Sprint','摩托冲刺']
 ])
-const abilities=new Map(Object.entries({
-  'Sunfell Slice':'坠日斩','The Named Moment':'称名之刻','Rings of Searing Radiance':'焚曜之环',
-  'Obsidian Tzitzimitl DMG':'黑曜星魔','Ice Storm DMG':'冰风暴','Spiritvessel Skull DMG':'宿灵之髑',
-  'Frostfall Storm DMG':'霜陨风暴',"Yohual's Scratch":'音火锻淬','Ocelotlicue Point!':'豹烈律动',
-  'Fantastic Voyage':'美妙旅程','Passion Overload (Press)':'热情过载 · 点按'
-}))
 
 // ActiveAuraString uses nil for an empty aura. Missing telemetry is distinct.
 export function auraText(array){
@@ -108,7 +100,7 @@ function meltGroups(box,rows,chars){
       const lo=factor(Math.min(...g.amps)),hi=factor(Math.max(...g.amps))
       factors.push('实际 '+lo+(hi===lo?'':' – '+hi))
     }
-    row.append(el('b','',g.actor+' · '+(elementNames[g.element]??g.element)+'触发 '+g.hits+' 次'),
+    row.append(el('b','',g.actor+' · '+(elementNames[g.element]??'其他元素')+'触发 '+g.hits+' 次'),
       el('span','',factors.join('　')||'倍率未记录'),el('b','',fmt(g.damage)+' 伤害'))
     panel.append(row)
   }
@@ -168,20 +160,20 @@ function bikeGroups(box,rows){
   box.append(panel)
 }
 
-function hitRow({hit:h,kind,series,gap,scope,dash,chain},chars,jump){
+function hitRow({hit:h,kind,series,gap,scope,dash,chain},chars,jump,extended){
   const row=button('alog-row')
   const name=h.shared?'多人共算':chars[h.index].name
   const stamp=el('span','alog-stamp',(h.frame/60).toFixed(2)+'s')
   stamp.append(el('small','',h.frame+' 帧'))
   row.onclick=()=>jump(h.frame)
-  row.title='跳至第 '+h.frame+' 帧 · '+h.ability
   const origin=el('span','alog-origin',name+' · 目标 '+h.target)
-  const ability=kind??abilityName(chars[h.index].id,h.ability)??abilities.get(h.ability)??reactionsCN.get(h.ability)??[attackTypes[h.tag],h.ability].filter(Boolean).join(' · ')
+  const ability=kind??reactions[h.ability]??abilityName(chars[h.index].id,h.ability,h.tag,extended)
+  row.title='跳至第 '+h.frame+' 帧 · '+ability
   origin.append(el('small','',(series?'第 '+series+' 段 · ':'')+ability))
   if(gap!=null)origin.append(el('small','alog-gap',scope+' '+gap+' 帧'+(dash?' · 期间冲刺':'')))
   const aura=el('span','alog-aura',h.aura?auraText(h.aura.before)+' → '+auraText(h.aura.after):'元素底未记录')
   const state=application(h)
-  aura.append(el('small',state.startsWith('附着冷却')?'alog-icd':'',(elementNames[h.element]??h.element)+' · '+state))
+  aura.append(el('small',state.startsWith('附着冷却')?'alog-icd':'',(elementNames[h.element]??'其他元素')+' · '+state))
 
   // A delayed reaction-damage hit is not necessarily a new trigger.
   const amp=['melt','vaporize','aggravate','spread'].includes(h.reaction)
@@ -199,7 +191,7 @@ function hitRow({hit:h,kind,series,gap,scope,dash,chain},chars,jump){
   return row
 }
 
-export function auraLog(root,hits,chars,totalFrames,jump,actions=[]){
+export function auraLog(root,hits,chars,totalFrames,jump,actions=[],extended=false){
   const view=el('div','alog')
   root.replaceChildren(view)
   const rows=classify(hits.filter(h=>h.frame>=0&&h.frame<totalFrames),chars,actions)
@@ -248,7 +240,7 @@ export function auraLog(root,hits,chars,totalFrames,jump,actions=[]){
   let filtered,offset
   function append(){
     const batch=filtered.slice(offset,offset+36)
-    list.append(...batch.map(r=>hitRow(r,chars,jump)))
+    list.append(...batch.map(r=>hitRow(r,chars,jump,extended)))
     offset+=batch.length
     more.hidden=offset>=filtered.length
     more.textContent='查看更多 · 还剩 '+(filtered.length-offset)+' 条'

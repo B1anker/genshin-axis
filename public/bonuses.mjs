@@ -17,8 +17,8 @@ export function hitKind(hit){
 }
 
 export function hitLabel(hit){
-  const name=reactions[hit.reaction]??hit.reaction
-  const elem=elementNames[hit.element]??hit.element
+  const name=reactions[hit.reaction]??(hit.reaction?'其他反应':'')
+  const elem=elementNames[hit.element]??'其他'
   if(hitKind(hit)==='ordinary')return ['普通'+elem+'伤',name].filter(Boolean).join(' · ')
   const transform=reactions[hit.transformReaction]
   if(transform&&name&&name!==transform)return transform+' · '+name
@@ -67,7 +67,7 @@ export function bonusHtml(hit,names){
   const reaction=group==='stellar'?'星反应增伤':'月反应增伤'
   const parts=[]
   function add(label,n,format=percent){
-    if(finite(n))parts.push('<span>'+esc(label)+' <b>'+format(n)+'</b></span>')
+    if(finite(n))parts.push('<span data-operand="'+esc(label)+'">'+esc(label)+' <b>'+format(n)+'</b></span>')
   }
   let extra=''
   if(!c)extra='缺少本击计算记录'
@@ -84,7 +84,7 @@ export function bonusHtml(hit,names){
       if(p.crit)items.push('暴击')
       const who=esc(names[p.index])
       if(p.applied?.length)contributions.push('<div class="bonus-contribution">'+who+'的增益来源'+sources(p.applied,names,p)+'</div>')
-      return '<span class="bonus-person"><b>'+who+'</b>　'+items.join(' · ')+'</span>'
+      return '<span class="bonus-person" data-operand="'+who+'"><b>'+who+'</b>　'+items.join(' · ')+'</span>'
     }).join('')||'缺少各角色的贡献记录'
     extra+=contributions.join('')
   }else if(special&&c.talent===0){
@@ -95,7 +95,7 @@ export function bonusHtml(hit,names){
     add('基础伤害加成',c.react_base_dmg_bonus??c.base_dmg_bonus)
     add(hit.reaction==='stellar-conduct'?'辉域倍率':'反应系数',c.reaction_coefficient,factor)
   }else if(group==='ordinary'){
-    add((elementNames[hit.element]??hit.element)+'伤加成',c.ele_per)
+    add((elementNames[hit.element]??'其他')+'伤加成',c.ele_per)
     add('通用及技能增伤',c.bonus_dmg-c.ele_per)
     add('增伤合计',c.bonus_dmg)
     if(c.amp_mult_total){

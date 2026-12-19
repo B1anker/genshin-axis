@@ -14,9 +14,7 @@ function skill({id,ability,t}){
   if(id==='anastasya'&&ability==='Unknown'&&t===99.9)return '裁灭同档额外一击（来源待确认）'
   if(!ability||ability==='Unknown')return '技能待确认'
   const title=abilityName(id,ability)
-  if(title)return (/^Normal \d/.test(ability)?'普攻 · ':'')+title
-  if(ability.startsWith('"Wing" Dance Move'))return '舞步 · Wing'+(ability.includes('Stellar-Conduct')?' · 星超导':'')
-  return ability
+  return (/^Normal \d/.test(ability)?'普攻 · ':'')+title
 }
 const name=(people,id)=>esc(people.get(id)?.name??id)
 const face=(people,id)=>people.has(id)?avatar(people.get(id)):''
@@ -227,7 +225,7 @@ export function auditDetail(r){
     <div>判暴依据　${why}。${r.simCrit==null?'':'复跑本击'+(r.simCrit?'暴击':'未暴击')+'。'}</div>
     ${math(r)}
     ${r.mods?.length?`<div class="audit-mods">模拟增益　${r.mods.map(m=>esc(modifiers[m]??m)).join('、')}</div>`:''}
-    ${r.ability&&r.ability!=='Unknown'?`<div class="hint">技能记录　${esc(r.ability)}</div>`:''}
+    ${r.ability&&r.ability!=='Unknown'?`<div class="hint">技能记录　${esc(skill(r))}</div>`:''}
   </div>`
 }
 

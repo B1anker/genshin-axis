@@ -8,7 +8,7 @@ const titles={ice:'冰神站场',danica:'达妮卡站场',swirl:'薇斯纳星扩
 const keys={attack:'A · 普攻',charge:'重击',skill:'E · 战技',hold:'长按 E',burst:'Q · 爆发',swap:'切人',dash:'冲刺',jump:'跳跃',wait:'等待'}
 Object.assign(keys,{unseal2:'裁灭 1',unseal3:'裁灭 2',unseal4:'裁灭 3'})
 const status={missing:'缺失','timing-mismatch':'错位','unknown-crit':'判暴不明'}
-const skill=h=>abilityName(h.id,h.ability)??h.ability
+const skill=h=>abilityName(h.id,h.ability,h.tag)
 
 let data,team,people,gear,pendingEnergy,pendingAudit,iceFiles,view='hits'
 const meta=id=>people.get(id)
@@ -129,7 +129,7 @@ function hitRow(h,i){
       <strong class="${big(h)?'warn':''}" data-label="误差">${percent(h.errorPct)}</strong><span class="shift">${delta}</span>
       ${icon('next',13)}
     </summary>
-    <p>${extra} · 视频第 ${h.ordinal} 次 · ${esc(h.ability)}${h.videoFrame!=null?' · 录像帧 '+h.videoFrame:''}</p>
+    <p>${extra} · 视频第 ${h.ordinal} 次 · ${esc(skill(h))}${h.videoFrame!=null?' · 录像帧 '+h.videoFrame:''}</p>
   </details>`
 }
 
