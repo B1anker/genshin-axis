@@ -1,9 +1,10 @@
 // bun docs/engine/audit.mjs <axis|observe> [1..160] [sample] > seeds.tsv
-import { mkdtempSync, rmSync, readFileSync, copyFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, readFileSync, copyFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve, basename } from 'node:path'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { details, detailFields } from './details.mjs'
 
 const sha = data => createHash('sha256').update(data).digest('hex')
 const hash = obj => sha(JSON.stringify(obj))
@@ -57,6 +58,9 @@ if (import.meta.main) {
   const [exe, count = '160', mode = 'replay'] = process.argv.slice(2)
   const bin = resolve(exe)
   const legacy = basename(bin).startsWith('observe')
+  const detailPath = process.env.AXIS_AUDIT_DETAILS
+  const extraRows = []
+  if (detailPath) assert(!legacy && mode === 'replay', 'AXIS_AUDIT_DETAILS requires Axis replay')
   if (receiptsOnly) assert.equal(mode,'sample')
   assert(+count >= 1 && +count <= 160 && Number.isInteger(+count))
   const jobs = []
@@ -92,11 +96,14 @@ if (import.meta.main) {
         if (!legacy) assert.equal(result.seed,seed)
         const row = summary(result)
         assert.equal(row.length,mode === 'sample' ? 8 : 16)
+        if (detailPath) extraRows.push([id,Number(seed),...details(result,row)])
         rows.push([id,Number(seed),...row])
       }
     } finally { rmSync(cwd,{recursive:true,force:true}) }
   }
   await Promise.all(Array.from({length:6},worker))
+  const order = (a,b) => a[0].localeCompare(b[0]) || a[1]-b[1]
+  if (detailPath) writeFileSync(detailPath, [detailFields,...extraRows.sort(order)].map(x => x.join('\t')).join('\n')+'\n')
   console.log('team seed hits dps Q energyEvents damage terms actions energy aura decisions bursts players auras enemies active buffs'.split(' ').slice(0,rows[0].length).join('\t'))
-  for (const row of rows.sort((a,b) => a[0].localeCompare(b[0]) || a[1]-b[1])) console.log(row.join('\t'))
+  for (const row of rows.sort(order)) console.log(row.join('\t'))
 }
