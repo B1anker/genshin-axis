@@ -20,6 +20,7 @@ type Weapon struct {
 	core                *core.Core
 	refine              int
 	stacks              int
+	lastStackFrame      int
 	mod                 []float64
 	isHexereiSecretRite bool
 }
@@ -46,11 +47,21 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 
 	m := make([]float64, attributes.EndStatType)
 	m[attributes.AtkSpd] = 0.1
+	// The action reads attack speed before SetActionUsed changes the animation
+	// state. Use the incoming action for that read, then follow the animation.
+	normal := false
+	speedHook := gestAttackSpeedKey + "-" + char.Base.Key.String()
+	c.Events.Subscribe(event.OnAttack, func(...any) {
+		normal = c.Player.Active() == char.Index()
+	}, speedHook)
+	for _, e := range []event.Event{event.OnChargeAttack, event.OnSkill, event.OnBurst, event.OnPlunge} {
+		c.Events.Subscribe(e, func(...any) { normal = false }, speedHook)
+	}
 	char.AddStatMod(character.StatMod{
 		Base:         modifier.NewBase(gestAttackSpeedKey, -1),
 		AffectedStat: attributes.AtkSpd,
 		Amount: func() []float64 {
-			if c.Player.CurrentState() != action.NormalAttackState {
+			if !normal || c.Player.Active() != char.Index() {
 				return nil
 			}
 			return m
@@ -74,6 +85,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	c.Events.Subscribe(event.OnStateChange, func(args ...any) {
 		next := args[1].(action.AnimationState)
 		segmented := args[2].(bool)
+		normal = next == action.NormalAttackState && c.Player.Active() == char.Index()
 
 		if w.core.Player.Active() != char.Index() {
 			return
@@ -94,6 +106,12 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 }
 
 func (w *Weapon) addStacks(src string, amt int) {
+	// 0.01s is less than one frame. Multiple targets on a single frame
+	// share the same trigger, even if a different source fires as well.
+	if w.stacks > 0 && w.lastStackFrame == w.core.F {
+		return
+	}
+	w.lastStackFrame = w.core.F
 	if !w.char.StatModIsActive(gestStacksKey) {
 		w.stacks = 0
 	}
