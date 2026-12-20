@@ -112,11 +112,10 @@ export function isLastSimCompatible(cached: any, expectedStateKey: string, expec
   if (!cached || cached.version !== simulationVersion || cached.stateKey !== expectedStateKey || !cached.result) {
     return false
   }
-  if (expectedBuildId) {
-    const cachedBuildId = cached.buildId ?? cached.result?.buildId ?? ''
-    if (cachedBuildId !== expectedBuildId) return false
-  }
-  return true
+  return !!expectedBuildId &&
+    cached.result.buildId === expectedBuildId &&
+    (cached.buildId ?? expectedBuildId) === expectedBuildId &&
+    (cached.engineId ?? 'axis') === 'axis' && cached.result.engineId === 'axis'
 }
 
 export function hasBaselineEngineMismatch(baseline: any, result: any): boolean {

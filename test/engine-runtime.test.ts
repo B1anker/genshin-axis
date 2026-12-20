@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { engineDir, verifyRuntime } from '../lib/axis.ts'
@@ -10,7 +10,7 @@ import { initial } from '../public/settings.ts'
 import { abilityName } from '../public/ability-names.ts'
 import { createAppServer } from '../server.ts'
 import { matchesReplay } from '../lib/replay.ts'
-import { initialPanel } from '../lib/panel.ts'
+import { createPanelCache, initialPanel } from '../lib/panel.ts'
 import { simulate } from '../lib/engine.ts'
 import { prepare } from '../lib/config.ts'
 import { hasBaselineEngineMismatch, isLastSimCompatible, makeBaselineSnapshot } from '../ui/src/entries/app.tsx'
@@ -123,6 +123,14 @@ test('missing Axis fails cleanly and HTTP protection, limits and aborts hold', a
   try {
     assert.throws(() => verifyRuntime({engineRoot:noRunnerRoot}), /Axis 引擎校验失败/)
     await withServer({ engineRoot: noRunnerRoot }, async baseUrl => {
+      for (const stamp of [null, '{invalid stamp']) {
+        if (stamp) writeFileSync(join(noRunnerRoot, 'build.json'), stamp)
+        const info = await fetch(`${baseUrl}/runtime.json`)
+        assert.equal(info.status, 503)
+        const message = (await info.json() as any).error
+        assert.match(message, /Axis 引擎校验失败/)
+        assert.ok(!message.includes(noRunnerRoot))
+      }
       const res = await fetch(`${baseUrl}/panel`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -198,6 +206,12 @@ test('stale builds and historical baselines are detected by the client', () => {
   assert.equal(isLastSimCompatible(cached, '{"team":[]}', 'build-new-22222222'), false)
   assert.equal(isLastSimCompatible({ version: 2, stateKey: '{"team":[]}', result: {} }, '{"team":[]}', 'build-new-22222222'), false)
 
+  assert.equal(isLastSimCompatible(cached, cached.stateKey), false)
+  assert.equal(isLastSimCompatible({...cached, engineId:'kqm'}, cached.stateKey, cached.buildId), false)
+  for (const change of [{engineId:'standard'}, {buildId:'different'}, {buildId:undefined}]) {
+    assert.equal(isLastSimCompatible({...cached, result:{...cached.result,...change}}, cached.stateKey, cached.buildId), false)
+  }
+
   const snap = makeBaselineSnapshot(
     {
       engine: 'Genshin Axis',
@@ -250,4 +264,45 @@ test('relative engine root, maximum decimal seed and replay use the same native 
   assert.equal(replay.version,panel.version)
   assert.ok(matchesReplay(await simulate(cfg,true,undefined,false,seed,runtime),replay))
   await assert.rejects(simulate(cfg,true,undefined,false,Number(seed),runtime), /十进制/)
+})
+
+test('shared panels isolate cancellation, discard abandoned work and retry errors', async () => {
+  const state = initial(catalog, '雷神国家队')
+  const panel = await initialPanel(state)
+  const jobs = []
+  const cached = createPanelCache({}, (_, signal) => {
+    const deferred = Promise.withResolvers<typeof panel>()
+    jobs.push({...deferred, signal})
+    return deferred.promise
+  })
+  await assert.rejects(cached(state, AbortSignal.abort()), {name:'AbortError'})
+  const a = new AbortController(), b = new AbortController()
+  const first = cached(state, a.signal)
+  const second = cached(state, b.signal)
+  assert.equal(jobs.length, 1)
+  a.abort()
+  await assert.rejects(first, {name:'AbortError'})
+  assert.equal(jobs[0].signal.aborted, false)
+  b.abort()
+  await assert.rejects(second, {name:'AbortError'})
+  assert.equal(jobs[0].signal.aborted, true)
+
+  const retry = cached(state)
+  jobs[0].resolve({...panel, active:'obsolete'})
+  await Bun.sleep(0)
+  const follower = cached(state)
+  assert.equal(jobs.length, 2)
+  jobs[1].reject(Error('failed'))
+  await Promise.all([retry, follower].map(p => assert.rejects(p, /failed/)))
+
+  const c = new AbortController()
+  const third = cached(state, c.signal)
+  const fourth = cached(state)
+  c.abort()
+  await assert.rejects(third, {name:'AbortError'})
+  assert.equal(jobs[2].signal.aborted, false)
+  jobs[2].resolve(panel)
+  assert.equal(await fourth, panel)
+  assert.equal(await cached(state), panel)
+  assert.equal(jobs.length, 3)
 })
