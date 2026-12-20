@@ -68,4 +68,4 @@
 
 ## 复跑
 
-在项目根目录先运行 `npm run validate:recording`，再运行 `npm run validate:timing`。后者临时编译独立观察器，运行完删除临时目录。它与早期的 `revised.txt` 有区别，保留原有全部 95 个输入时间。网页可切换两种校时结果并下载每场数据与每击两种暴击档。
+按[离线验证](../../../docs/engine/offline-validation.md)构建 Axis 后，在项目根目录运行 `bun run validate:timing`，查看 `.engine/validation/recording-timing.json`。校时保留全部 95 个输入时间。需要比较早期的 `revised.txt` 时，可单独运行 `bun run validate:recording`。网页保留已发布的两种校时结果，可下载每场数据和每击两种暴击档。

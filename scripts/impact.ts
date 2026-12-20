@@ -2,7 +2,7 @@
 // the same policy, configuration, duration and ordered seed range.
 import {writeFileSync} from 'node:fs'
 import {join} from 'node:path'
-import {scenarios,history,validateArchive,baselineRows} from './impact/scenarios.ts'
+import {scenarios,history,validateArchive,baselineRows,assertBaseline} from './impact/scenarios.ts'
 import {measureConfig,seed} from './impact/run.ts'
 import {verifyRuntime} from '../lib/axis.ts'
 import {outputDir} from './validation/output.ts'
@@ -36,6 +36,8 @@ for(const variant of jobs){
     while(experiments.length){
       const {key,config,results}=experiments.shift()
       const result=results[variant]??await measureConfig(variant,config,n)
+      if(result.length!==n || result.some((row,i)=>row.seed!==seed+i || !Number.isFinite(row.dps)))
+        throw Error('场次、种子或伤害不完整 '+key+' '+variant)
       rows.set(key,result)
       const summary=stats(result)
       records.find(r=>r.key===key).results[variant]=summary
@@ -75,3 +77,7 @@ for(const r of records){
 }
 writeFileSync(file,JSON.stringify({revision,seed,n,history,policy:'集中爆发',records},null,2)+'\n')
 
+if (process.argv.includes('--exact')) {
+  for (const {key} of records) assertBaseline(key, data.get('axis').get(key))
+  console.log(`全部 ${records.length*n} 场 DPS 与迁移前生产基线完全一致`)
+}

@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { baselineRows, history, scenarios, validateArchive } from '../scripts/impact/scenarios.ts'
+import { assertBaseline, baselineRows, history, scenarios, validateArchive } from '../scripts/impact/scenarios.ts'
 import { seed, measureConfig } from '../scripts/impact/run.ts'
 import { axisExecutable } from '../lib/axis.ts'
 import { replayTrace } from '../scripts/validation/probe.ts'
@@ -30,3 +30,14 @@ test('Axis comparison preserves the frozen team, duration and seed in live repla
   assert.ok(Math.abs(trace.dps-row.dps)<1e-5)
   assert.equal(row.dps,baselineRows('danica-long')[0].dps)
 }, 120000)
+
+test('strict impact comparison catches cancelling errors, truncated runs and reordered seeds', () => {
+  const key='danica-long'
+  const rows=baselineRows(key)
+  assertBaseline(key,rows)
+  assert.throws(()=>assertBaseline(key,rows.slice(1)), /场次数/)
+  assert.throws(()=>assertBaseline(key,rows.toReversed()), /730001/)
+  rows[0].dps++
+  rows[1].dps--
+  assert.throws(()=>assertBaseline(key,rows), /730001/)
+})

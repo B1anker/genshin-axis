@@ -41,3 +41,15 @@ export function validateArchive(seed: number, count: number) {
     }
   }
 }
+
+// Compare the complete ordered run. A matching average can hide swapped
+// seeds or changes with opposite signs.
+export function assertBaseline(key: string, rows: {seed:number, dps:number}[]) {
+  const expected = baselineRows(key)
+  if (rows.length !== expected.length) throw Error(`${key} 场次数不符`)
+  for (const [i, {seed,dps}] of rows.entries()) {
+    const ref = expected[i]
+    if (seed !== ref.seed || dps !== ref.dps)
+      throw Error(`${key} 种子 ${ref.seed} 预期 DPS ${ref.dps}，实际种子 ${seed} 的 DPS 为 ${dps}`)
+  }
+}

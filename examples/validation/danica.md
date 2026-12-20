@@ -1,6 +1,6 @@
 # 达妮卡站场 · 120 秒实机对照
 
-[Seinever 的优化轴视频](https://www.bilibili.com/video/BV1ovUBzkEGp/) ｜ [复现配置及 28 处逐击标注](../../scripts/validation/danica.mjs) ｜ [同种子汇总](./results.md)
+[Seinever 的优化轴视频](https://www.bilibili.com/video/BV1ovUBzkEGp/) ｜ [复现配置及 28 处逐击标注](../../scripts/validation/danica.ts) ｜ [同种子汇总](./results.md)
 
 单目标 110 级木桩。第 3660 帧结算显示 120 秒总伤 **40,237,618**，DPS **335,313**，最高一击 1,329,880，主 C 实际暴击率 94%。四人伤害来自结算面板，合计与总伤完全相符。
 
