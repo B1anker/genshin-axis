@@ -8,7 +8,7 @@ import {simulate} from '../lib/engine.ts'
 import {parseSample} from '../lib/sample.ts'
 import {annotateHits} from '../lib/aura.ts'
 import {auraChanged} from '../public/aura-log.ts'
-import {verify} from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 const party = ['mavuika','citlali','xilonen','bennett']

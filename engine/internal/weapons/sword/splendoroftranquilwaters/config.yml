@@ -1,0 +1,8 @@
+use: pipeline
+kind: weapon
+name: splendoroftranquilwaters
+
+shortcuts:
+  - sotw
+  - splendor
+  - tranquilwaters

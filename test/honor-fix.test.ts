@@ -5,7 +5,7 @@ import {initial} from '../public/settings.ts'
 import {prepare} from '../lib/config.ts'
 import {effectWindows} from '../lib/effects.ts'
 import {parseSample} from '../lib/sample.ts'
-import {rosterBinaries} from '../scripts/kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 import {traceVideo} from '../scripts/validate-video.ts'
 
 function play(sequence,cons=6) {
@@ -13,7 +13,7 @@ function play(sequence,cons=6) {
   input.team[0].cons=cons
   const {team,base}=prepare(input)
   const config=base+'active anastasya; anastasya skill[hold=1], burst, '+sequence+'; wait(710);\n'
-  const trace=traceVideo({config,seed:1,duration:1},rosterBinaries().observer)
+  const trace=traceVideo({config,seed:1,duration:1},axisExecutable())
   const {hits,actions}=parseSample(trace,team)
   const effects=effectWindows(trace,team,input.duration*60)
   const by=key=>effects.filter(e=>e.key==='anastasya-'+key)

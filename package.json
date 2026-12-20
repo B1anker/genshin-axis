@@ -7,10 +7,8 @@
     "bun": ">=1.2"
   },
   "scripts": {
-    "setup": "bun scripts/setup.ts && bun run trace && bun run build",
-    "trace": "bun scripts/trace.ts && bun scripts/kqm.ts",
-    "build:engine": "bun scripts/kqm.ts",
-    "build:legacy": "bun scripts/setup.ts && bun scripts/trace.ts",
+    "setup": "bun run build:engine && bun run build",
+    "build:engine": "bun scripts/build-engine.ts",
     "start": "bun run build && bun server.ts",
     "dev": "bun run build && bun server.ts",
     "build": "vite build",

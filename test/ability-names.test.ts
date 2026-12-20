@@ -40,8 +40,7 @@ test('every weapon and named attack has a Chinese display label', () => {
 test('dynamic names preserve the action, hit number, infusion and reaction variant', () => {
   assert.equal(abilityName('xingqiu','Guhua Sword: Fatal Rainscreen 1'),'古华剑·画雨笼山 · 第 2 段')
   assert.equal(abilityName('raidenshogun','Musou Isshin (Charge Attack 0)'),'梦想一心 · 重击 · 第 1 段')
-  assert.equal(abilityName('wriothesley','Normal 1 (Enhanced)',1,false),'第 1 段 · 强化')
-  assert.equal(abilityName('wriothesley','Normal 1 (Enhanced)',1,true),'第 2 段 · 强化')
+  assert.equal(abilityName('wriothesley','Normal 1 (Enhanced)',1),'第 1 段 · 强化')
   assert.equal(abilityName('danica','Storm Anchor Normal 1 (Stellar-Conduct)'),'准雷定锚 · 第 1 段 · 星超导')
   assert.equal(abilityName('odette','"Wing" Dance Move (Stellar-Swirl)'),'旋翼舞步 · 星扩散')
   assert.equal(abilityName('anastasya','Doom 3 (C6) (Stellar Conduct)'),'六命 · 额外裁灭 3 · 星超导')

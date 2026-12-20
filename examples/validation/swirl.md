@@ -2,7 +2,7 @@
 
 [笑小泥人儿《薇星扩散1-6金32套配置dps参考》P12](https://www.bilibili.com/video/BV1eZhd6fEGv/?p=12) 的木桩显示 **184,528 DPS**。相同配置和 120 秒计时窗口，160 次模拟均值从 175,749 变为 **176,668 DPS，低 4.26%**。沃雅妮莎六次 E 初击按相同暴击状态计算，和实机都相差不到 1 点。薇斯纳第二次 Q 提前到最后两次 E 之前，单击误差从约 6% 降到 0.02% 以内，但第一发 Q 仍低约 8%。
 
-[复现脚本](../../scripts/validation/swirl.mjs) · [逐击对照](./results.md) · [模拟原始数据](./results.json)
+[复现脚本](../../scripts/validation/swirl.ts) · [逐击对照](./results.md) · [模拟原始数据](./results.json)
 
 ## 从哪里读数
 

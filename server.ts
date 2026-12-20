@@ -4,13 +4,11 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   getPublicRuntimeInfo,
-  resolveEngineIdForTeam,
-  selectRuntimeForTeam,
   verifyRuntime,
   type RuntimeOptions,
-} from './lib/engine-runtime.ts'
+} from './lib/axis.ts'
 import { search } from './lib/engine.ts'
-import { initialPanel } from './lib/panel.ts'
+import { createPanelCache } from './lib/panel.ts'
 import { Invalid, prepare } from './lib/config.ts'
 import { loadEquipment } from './lib/equipment.ts'
 
@@ -35,39 +33,8 @@ const enkaErrors: Record<number, string>={
 }
 
 export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = defaultHost, fallbackPort = defaultPort) {
-  const panelCache=new Map<string, any>()
-  const panelInflight=new Map<string, Promise<any>>()
+  const cachedPanel=createPanelCache(runtimeOpts)
   const enkaCache=new Map<string, { data: any; expires: number }>()
-
-  function cachedPanel(input: any, signal?: AbortSignal){
-    const prelimEngineId =
-      Array.isArray(input?.team) && input.team.length === 4
-        ? resolveEngineIdForTeam(input.team, runtimeOpts)
-        : 'standard'
-    const {team}=prepare(input, prelimEngineId)
-    const runtime=selectRuntimeForTeam(team, runtimeOpts)
-    const key=JSON.stringify([
-      runtime.mode,
-      runtime.engineId,
-      runtime.buildId,
-      team.map(({id,level,cons,talents,weapon,weaponLevel,refine,sets,hp,unlocks,stats})=>
-        [id,level,cons,talents,weapon,weaponLevel,refine,sets,hp,unlocks,stats])
-    ])
-    if(panelCache.has(key)){
-      const hit=panelCache.get(key)
-      panelCache.delete(key)
-      panelCache.set(key,hit)
-      return Promise.resolve(hit)
-    }
-    if(panelInflight.has(key))return panelInflight.get(key)!
-    const p=initialPanel(input,signal,runtimeOpts).then(res=>{
-      panelCache.set(key,res)
-      if(panelCache.size>32)panelCache.delete(panelCache.keys().next().value!)
-      return res
-    }).finally(()=>panelInflight.delete(key))
-    panelInflight.set(key,p)
-    return p
-  }
 
   async function fetchEnkaUid(uid: string, signal: AbortSignal){
     const cached=enkaCache.get(uid)
@@ -107,7 +74,10 @@ export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = default
     const url=new URL(req.url!,'http://'+authority)
     const path=url.pathname
     if(req.method==='GET') {
-      if(path==='/runtime.json')return respond(200,getPublicRuntimeInfo(runtimeOpts))
+    if(path==='/runtime.json'){
+      try{return respond(200,getPublicRuntimeInfo(runtimeOpts))}
+      catch{return respond(503,{error:'Axis 引擎校验失败，请运行 bun run build:engine 并重启服务。'})}
+    }
     if(path==='/import/enka'){
       const uid=(url.searchParams.get('uid')??'').trim()
       if(!/^\d{9,10}$/.test(uid))return respond(400,{error:'请输入 9–10 位数字 UID。'})
@@ -189,11 +159,7 @@ export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = default
     }
     const parsed=JSON.parse(body)
     if(path==='/simulate' && (req.headers.accept||'').includes('text/event-stream')){
-      const prelimEngineId =
-        Array.isArray(parsed?.team) && parsed.team.length === 4
-          ? resolveEngineIdForTeam(parsed.team, runtimeOpts)
-          : 'standard'
-      prepare(parsed, prelimEngineId)
+      prepare(parsed)
       streaming=true
       res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-cache',...secHeaders})
       const send=(ev: string, data: any)=>{if(!ctrl.signal.aborted && !res.writableEnded)res.write(`event: ${ev}\ndata: ${JSON.stringify(data)}\n\n`)}

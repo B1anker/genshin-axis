@@ -1,0 +1,9 @@
+use: pipeline
+kind: artifact
+name: shimenawasreminiscence
+
+shortcuts:
+  - shim
+  - shime
+  - shimenawa
+  - sr

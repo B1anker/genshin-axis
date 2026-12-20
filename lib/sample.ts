@@ -30,7 +30,7 @@ const calcFields = [
   'reaction_bonus', 'reaction_flat', 'reaction_flat_mods', 'secondary_reaction'
 ]
 
-// pkg/core/attack.go: applySpecialReactionAttackWithSnap logs each contributor,
+// pkg/core/special_reaction.go: applySpecialReactionAttackWithSnap logs each contributor,
 // then queues a same-frame hit with an empty character snapshot. The direct
 // skill variants use a real character snapshot and must not use this path.
 const sharedTags = new Set([30, 31, 35])
@@ -50,8 +50,15 @@ function addFlatReactionEffects(hit,team) {
   }
 }
 
-function getContributors(sample, position, hit, calc, team, crystallize) {
+function getContributors(sample, position, hit, calc, team, crystallize, bySequence) {
   if (!Number.isFinite(calc.flat_dmg)) return
+  if (hit.attackSequence !== undefined) {
+    // Even identical simultaneous hits can have different contributor snapshots.
+    const end = bySequence.get(hit.attackSequence)
+    bySequence.delete(hit.attackSequence)
+    if (end !== undefined) return contributorBlock(sample,end,hit,calc,team,undefined)
+    return
+  }
   const shots = hit.tag === 31 && crystallize.get(hit.sourceFrame+':'+hit.target)
   if (hit.sourceFrame === hit.frame) return contributorBlock(sample,position,hit,calc,team,shots)
   // KQMSim logs Lunar Crystallize contributions before projectile travel.
@@ -78,6 +85,8 @@ function contributorBlock(sample,position,hit,calc,team,shots) {
     if (!group.length && (event === 'status' || event === 'snapshot')) continue
     if (event === 'debug' && msg === 'skipped ' + hit.ability + ' target' && logs.target !== hit.target) continue
     if (event !== 'element' || logs?.target !== hit.target) return
+    if (hit.attackSequence !== undefined && (logs.attack_sequence !== hit.attackSequence ||
+        logs.trigger !== hit.trigger || logs.credit !== hit.index)) return
     end ??= i+1
     const {damage, mult, em, cr, cd, crit, react_bonus} = logs
     let map = logs.contrib_map
@@ -99,6 +108,7 @@ function contributorBlock(sample,position,hit,calc,team,shots) {
         !(vortex && msg === 'stellar swirl contributor '+rank))) return
     const level = logs.char_lvl ?? sample.character_details?.[index]?.level ?? team?.[index]?.level
     const contributor: Record<string, any> = {index, level, char_lvl:level, damage, mult, em, cr, cd, crit, react_bonus}
+    if (Number.isInteger(logs.snapshot_frame)) contributor.snapshotFrame = logs.snapshot_frame
     // KQMSim's Lunar-Charged contributor event uses spaces in this field.
     const baseBonus = logs.base_damage_bonus ?? logs['base damage bonus']
     if (Number.isFinite(baseBonus)) contributor.base_damage_bonus = baseBonus
@@ -128,6 +138,7 @@ export function parseSample(sample: any, team?: any[]): Record<string, any> {
   const effects = []
   const pending = new Map()
   const crystallize = new Map()
+  const bySequence = new Map<number, number>()
   const danicaGuards = new Map<number, number>()
   for (const [position, { event, frame, char_index: index, logs: data, msg }] of sample.logs.entries()) {
     if (!data || index < 0 || !Number.isInteger(index)) continue
@@ -136,6 +147,10 @@ export function parseSample(sample: any, team?: any[]): Record<string, any> {
     if (event === 'status' && data.key === 'danica-maid-defend' &&
         (msg === 'status mod added' || msg === 'status added' || msg === 'status mod refreshed')) {
       danicaGuards.set(frame, index)
+      continue
+    }
+    if (event === 'element' && Array.isArray(data.contrib_map) && Number.isInteger(data.attack_sequence)) {
+      bySequence.set(data.attack_sequence, position+1)
       continue
     }
     if (event === 'element' && Array.isArray(data.contrib_map) &&
@@ -167,6 +182,10 @@ export function parseSample(sample: any, team?: any[]): Record<string, any> {
       if (hit.tag >= 17 && hit.tag <= 29) hit.transformReaction = reactions[hit.tag - 17]
       if (sharedTags.has(hit.tag)) {
         hit.shared = true
+        if (Number.isInteger(data.attack_sequence) && Number.isInteger(data.trigger)) {
+          hit.attackSequence = data.attack_sequence
+          hit.trigger = data.trigger
+        }
         // The aggregate crit flag reflects only the top contributor.
         delete hit.crit
       }
@@ -193,7 +212,7 @@ export function parseSample(sample: any, team?: any[]): Record<string, any> {
         hit.applied = appliedEffects(sample.logs[position].logs,hit,team)
         if (hit.calc.reaction_kind) addFlatReactionEffects(hit,team)
       }
-      if (hit.shared) hit.contributors = getContributors(sample, position, hit, data, team, crystallize)
+      if (hit.shared) hit.contributors = getContributors(sample, position, hit, data, team, crystallize, bySequence)
     }
   }
   // Keep the recorded skill action for replay comparisons. Only a guard

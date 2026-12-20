@@ -30,14 +30,12 @@ export function HitDetailRow({
   hit,
   names,
   charId,
-  extended = false,
   defaultOpen = false,
   onJumpToFrame = undefined,
 }: {
   hit: any
   names: any
   charId?: any
-  extended?: boolean
   defaultOpen?: boolean
   onJumpToFrame?: (frame: number) => void
 }) {
@@ -48,7 +46,7 @@ export function HitDetailRow({
   const time = secondsAt(hit).toFixed(2) + '秒'
   const element = elementNames[hit.element] || '其他'
   const type = attackTypes[hit.tag]
-  const title = reactions[hit.ability] || abilityName(charId, hit.ability, hit.tag, extended)
+  const title = reactions[hit.ability] || abilityName(charId, hit.ability, hit.tag)
   const ability =
     type && !title.startsWith(type) && title !== '元素' + type ? `${type} · ${title}` : title
 
@@ -237,7 +235,7 @@ export function HitDetailRow({
   )
 }
 
-export function HitListView({ sample, names, chars, extended = false, onJumpToFrame }) {
+export function HitListView({ sample, names, chars, onJumpToFrame }) {
   const [actor, setActor] = useState('')
   const [reaction, setReaction] = useState('')
   const [skillQuery, setSkillQuery] = useState('')
@@ -275,7 +273,7 @@ export function HitListView({ sample, names, chars, extended = false, onJumpToFr
       const sec = secondsAt(h)
       if (sec < lo || sec > hi) return false
       if (q) {
-        const title = reactions[h.ability] || abilityName(chars?.[h.index]?.id, h.ability, h.tag, extended)
+        const title = reactions[h.ability] || abilityName(chars?.[h.index]?.id, h.ability, h.tag)
         const haystack = `${title} ${h.ability ?? ''} ${names[h.index] ?? ''}`.toLowerCase()
         if (!haystack.includes(q)) return false
       }
@@ -285,7 +283,7 @@ export function HitListView({ sample, names, chars, extended = false, onJumpToFr
       return [...list].sort((a, b) => b.damage - a.damage || a.frame - b.frame)
     }
     return list
-  }, [hits, actor, reaction, skillQuery, critFilter, targetFilter, sortBy, fromStr, toStr, includeZero, chars, extended, names])
+  }, [hits, actor, reaction, skillQuery, critFilter, targetFilter, sortBy, fromStr, toStr, includeZero, chars, names])
 
   if (!hits.length) {
     return <p className="text-sm text-muted-foreground">本轮没有命中记录。</p>
@@ -479,7 +477,6 @@ export function HitListView({ sample, names, chars, extended = false, onJumpToFr
               hit={hit}
               names={names}
               charId={chars?.[hit.index]?.id}
-              extended={extended}
               onJumpToFrame={onJumpToFrame}
             />
           ))}

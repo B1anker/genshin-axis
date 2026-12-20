@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import {rosterBinaries} from '../scripts/kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 import {traceVideo} from '../scripts/validate-video.ts'
 
 function sample(driver: string, rotation: string, {hydro, opening='active danica; danica skill;'}: {hydro?: string; opening?: string}={}) {
@@ -15,7 +15,7 @@ ${hydro} add weapon="${hydro==='barbara'?'thrillingtalesofdragonslayers':'hymnof
 ${opening}
 ${rotation}
 wait(950);`
-  return traceVideo({config, duration:15, seed:13},rosterBinaries().observer).logs
+  return traceVideo({config, duration:15, seed:13},axisExecutable()).logs
 }
 
 test('达妮卡协同只在前台有效命中时出手，响应期和冷却各算一次',()=>{

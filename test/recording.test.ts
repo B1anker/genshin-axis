@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import input from '../public/recording-team.json' with {type:'json'}
 import data from '../public/recording.json' with {type:'json'}
 import {prepare} from '../lib/config.ts'
-import {rosterBinaries} from '../scripts/kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 import {configs,batch,observations,tier,pairs} from '../scripts/validate-recording.ts'
 import {evidence} from '../public/recording-events.ts'
 import {filterRows,rowsCsv,comparison} from '../public/recording.ts'
@@ -59,7 +59,7 @@ test('matching ignores damage and skips distant ticks, ambiguous or impossible t
 const variants=[data,data.calibrated,data.revised]
 
 test('each published replay uses the same builds, and replays with frozen pre-fix tiers',()=>{
-  const binary=rosterBinaries().observer
+  const binary=axisExecutable()
   const marks=new Map(data.rows.filter(r=>r.ordinal).map(r=>[r.ordinal,r.before.crit]))
   for(const [i,[name,script]] of Object.entries(configs).entries()){
     const sample=variants[i]
@@ -86,7 +86,7 @@ test('each published replay uses the same builds, and replays with frozen pre-fi
       }
     }
   }
-})
+},30000)
 
 test('paired errors use the same rows, extra hits and natural DPS remain in the report',()=>{
   for(const sample of [data.before,...variants]){

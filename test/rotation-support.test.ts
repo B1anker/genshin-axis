@@ -6,7 +6,7 @@ import {build} from '../public/builds.ts'
 import {prepare} from '../lib/config.ts'
 import {plans, refinements} from '../lib/planner.ts'
 import {simulate, summary} from '../lib/engine.ts'
-import {verify} from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 function config(ids) {

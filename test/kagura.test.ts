@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { rosterBinaries } from '../scripts/kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 import { loadCases, runBatchEngine, runObserverSeed } from '../scripts/compare-engines.ts'
 import { parseSample } from '../lib/sample.ts'
 
@@ -22,11 +22,11 @@ function kaguraModLines(logs: any[], frame: number, charIndex = 0): string[] {
 }
 
 test('Case 17 seed 1 frame 533 and 160-seed batch apply Kagura Stellar-Conduct bonus without double counting', async () => {
-  const kqm = rosterBinaries()
-  assert.ok(kqm?.runner && kqm.observer)
+  const binary = axisExecutable()
+  assert.ok(binary)
   const case17 = loadCases().find(c => c.id === '17')!
 
-  const trace = await runObserverSeed(kqm.observer, case17.config, 1)
+  const trace = await runObserverSeed(binary, case17.config, 1)
   const sample = parseSample(trace, case17.team)
   const hit533 = sample.hits.find(
     (h: any) => h.frame === 533 && h.ability === 'Sesshou Sakura (Stellar-Conduct)'
@@ -39,7 +39,7 @@ test('Case 17 seed 1 frame 533 and 160-seed batch apply Kagura Stellar-Conduct b
   near(hit533.calc.bonus_dmg, 0)
   near(hit533.damage, 5934.4056, 0.05)
 
-  const batch = await runBatchEngine(kqm.runner, case17.config, 1)
+  const batch = await runBatchEngine(binary, case17.config, 1)
   assert.equal(batch.ok, true)
   if (batch.ok) {
     const relDiff = Math.abs((batch.mean / 34673.16378 - 1) * 100)
@@ -48,8 +48,8 @@ test('Case 17 seed 1 frame 533 and 160-seed batch apply Kagura Stellar-Conduct b
 })
 
 test('Kagura covers 0-3 stacks, 24s (1440f) refresh/expiry, R1 vs R5, off-field persistence, and no teammate leakage', async () => {
-  const kqm = rosterBinaries()
-  assert.ok(kqm?.observer)
+  const binary = axisExecutable()
+  assert.ok(binary)
 
   for (const [refine, step] of [[1, 0.12], [5, 0.24]] as const) {
     const cfg = `${baseHeader}
@@ -99,7 +99,7 @@ yaemiko skill;
 yaemiko attack;
 wait(100);
 `
-    const trace = await runObserverSeed(kqm.observer, cfg, 1)
+    const trace = await runObserverSeed(binary, cfg, 1)
     const sample = parseSample(trace)
     const yaeSkillActions = trace.logs.filter(
       (e: any) => e.event === 'action' && e.char_index === 0 && e.logs?.action === 'skill'
@@ -167,8 +167,8 @@ wait(100);
 })
 
 test('Kagura works on other catalyst characters, omits non-Stellar reactions, and never grants Physical DMG% at 3 stacks', async () => {
-  const kqm = rosterBinaries()
-  assert.ok(kqm?.observer)
+  const binary = axisExecutable()
+  assert.ok(binary)
 
   // Lisa Tap E has 1s CD; Mona Q has an initial Physical (0 dmg) hit; Anemo resonance + Chongyun C2 lets Mona reach 3 stacks too,
   // while Lisa with Kagura tests another catalyst character + Electro-Charged (non-Stellar reaction) + pre_damage_mods Physical check.
@@ -210,7 +210,7 @@ mona attack;
 lisa attack;
 wait(60);
 `
-  const trace = await runObserverSeed(kqm.observer, cfg, 1)
+  const trace = await runObserverSeed(binary, cfg, 1)
   const sample = parseSample(trace)
 
   // Lisa at 3 stacks: Skill hit has +0.48 (0.36 + 0.12), Normal has +0.12 Electro%, pre_damage_mods has NO phys%

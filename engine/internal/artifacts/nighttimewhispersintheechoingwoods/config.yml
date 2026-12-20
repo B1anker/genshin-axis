@@ -1,0 +1,8 @@
+use: pipeline
+kind: artifact
+name: nighttimewhispersintheechoingwoods
+
+shortcuts:
+  - echoingwoods
+  - nighttime
+  - nighttimewhispers

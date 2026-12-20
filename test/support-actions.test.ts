@@ -6,7 +6,7 @@ import { initial } from '../public/settings.ts'
 import { prepare } from '../lib/config.ts'
 import { simulate, summary } from '../lib/engine.ts'
 import { supportCombo } from '../lib/support-actions.ts'
-import { verify } from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 

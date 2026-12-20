@@ -5,28 +5,26 @@ import {initial} from '../public/settings.ts'
 import {prepare} from '../lib/config.ts'
 import {plans} from '../lib/planner.ts'
 import {simulate} from '../lib/engine.ts'
-import {resolveEngineIdForTeam} from '../lib/engine-runtime.ts'
-import {verify} from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 async function run(preset, technique, title, empty=false) {
   const input = initial(catalog, preset)
   input.team[0].technique = technique
   const {base,team} = prepare({...input,empty,duration:30,iterations:8})
-  const kqmShift = resolveEngineIdForTeam(team) === 'kqm' ? 1 : 0
   const plan = plans(team).find(p => p.driver === team[0].id && p.title === title)
   const {logs} = await simulate(base + plan.script + '\n', true)
   const actions = logs.filter(x => x.event === 'action' && x.logs.action)
   const firstQ = actions.find(x => x.char_index === 0 && x.logs.action === 'burst').frame
   const nextSwap = actions.find(x => x.frame > firstQ && x.logs.action === 'swap').frame
   const mine = logs.filter(x => x.char_index === 0 && x.frame >= firstQ && x.frame < nextSwap)
-  return {plan, firstQ, nextSwap, actions, mine, kqmShift,
+  return {plan, firstQ, nextSwap, actions, mine,
     hits:mine.filter(x => x.event === 'damage'),
     applied:mine.filter(x => x.event === 'element' && x.msg === 'application')}
 }
 
 test('ordinary Mavuika hits the target eight times, finishes and hands off after the hit', async () => {
-  const {plan, firstQ, nextSwap, hits, applied, actions, kqmShift} = await run('火神融化','standard','循环补能')
+  const {plan, firstQ, nextSwap, hits, applied, actions} = await run('火神融化','standard','循环补能')
   assert.deepEqual(plan.order,['xilonen','bennett','citlali'])
   assert.deepEqual(actions.filter(e => e.frame <= firstQ && e.logs.action === 'swap')
     .map(e => e.logs.target), [...plan.order,'mavuika'])
@@ -36,10 +34,9 @@ test('ordinary Mavuika hits the target eight times, finishes and hands off after
   const cyclic = hits.filter(h => h.logs.abil.endsWith('(Cyclic)'))
   // One target at 1.5 m, 15 buffered frames. The hit gate (42f) and
   // elemental application ICD (150f / 3 hits) run independently.
-  // gcsim v2.52.1 uses 34f startup hitmark; KQMSim 9ce7ab8 uses 35f (+1f on first 6 spins).
   assert.deepEqual(
     cyclic.map(x => x.frame-firstQ),
-    [135+kqmShift,177+kqmShift,219+kqmShift,261+kqmShift,303+kqmShift,345+kqmShift,389,434]
+    [136,178,220,262,304,346,389,434]
   )
   const frames = new Set(applied.map(e => e.frame))
   assert.deepEqual(cyclic.map(h => frames.has(h.frame)),[true,false,false,true,true,false,false,true])
@@ -49,18 +46,18 @@ test('ordinary Mavuika hits the target eight times, finishes and hands off after
 })
 
 test('Mavuika double dash restarts the spin with two real dash collisions per group', async () => {
-  const {plan, firstQ, nextSwap, hits, applied, mine, kqmShift} = await run('火神融化','doubleDash','循环补能')
+  const {plan, firstQ, nextSwap, hits, applied, mine} = await run('火神融化','doubleDash','循环补能')
   assert.match(plan.reason,/双玛头近似/)
   const bike = hits.filter(x => x.logs.abil.startsWith('Flamestrider '))
   const combo = bike.slice(0,7)
   assert.deepEqual(
     combo.map(x => x.frame-firstQ),
-    [135+kqmShift,141+kqmShift,160+2*kqmShift,166+2*kqmShift,185+3*kqmShift,227+3*kqmShift,272+3*kqmShift]
+    [136,142,162,168,188,230,275]
   )
   assert.deepEqual(combo.map(x => x.logs.abil.split(' ').at(-1)),
     ['(Cyclic)','Sprint','(Cyclic)','Sprint','(Cyclic)','(Cyclic)','(Final)'])
   assert.deepEqual(applied.filter(x => x.frame >= combo[0].frame && x.frame <= combo.at(-1).frame)
-    .map(x => x.frame-firstQ), [135+kqmShift,166+2*kqmShift,272+3*kqmShift])
+    .map(x => x.frame-firstQ), [136,168,275])
   assert.equal(bike.filter(x => x.logs.abil.endsWith('(Final)')).length,3)
   assert.equal(mine.filter(x => x.event === 'action' && x.msg.includes('charge_cancel=1')).length,6)
   assert.ok(nextSwap > bike.findLast(x => x.logs.abil.endsWith('(Final)')).frame)

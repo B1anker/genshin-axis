@@ -6,10 +6,10 @@ import { coverage, switches } from '../public/mechanics.ts'
 import { build } from '../public/builds.ts'
 import { prepare, Invalid } from '../lib/config.ts'
 import { simulate } from '../lib/engine.ts'
-import { selectRuntimeForTeam } from '../lib/engine-runtime.ts'
+import { verifyRuntime } from '../lib/axis.ts'
 import { runObserverSeed } from '../scripts/compare-engines.ts'
 import { parseSample } from '../lib/sample.ts'
-import { verify } from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 const party = (...ids) => ids.map(id => catalog.characters.find(c => c.id === id))
@@ -39,25 +39,14 @@ test('a second learned Hexerei enables the buffs on actual damage, not just on t
   assert.ok(!JSON.stringify(off).includes('fischl-hexerei-em'))
 })
 
-test('missing Hexerei cases warn by name in standard engine while KQM supports Venti, Klee, and Albedo Hexerei on seed 456', async () => {
-  const {labels,warnings} = coverage(party('fischl','venti','albedo','klee'), undefined, 'standard')
-  assert.ok(labels.some(l=>l.includes('未达双魔导')))
+test('Venti, Klee and Albedo support Hexerei in all parties', async () => {
   for (const id of ['venti','albedo','klee']) {
-    assert.ok(warnings.join('').includes(party(id)[0].name))
-    assert.equal(switches(id, 'standard').hexerei, undefined)
-    assert.equal(switches(id, 'kqm').hexerei, '已完成魔导课业')
+    assert.equal(switches(id).hexerei, '已完成魔导课业')
   }
+  const fullParty = coverage(party('fischl','venti','albedo','klee'), undefined)
+  assert.ok(fullParty.labels.some(l=>l.includes('魔导 4 人 · 满足双魔导')))
+  assert.deepEqual(fullParty.warnings, [])
 
-  const kqmCov = coverage(party('fischl','venti','albedo','klee'), undefined, 'kqm')
-  assert.ok(kqmCov.labels.some(l=>l.includes('魔导 4 人 · 满足双魔导')))
-  assert.deepEqual(kqmCov.warnings, [])
-
-  // KQM Revelation gap warning for Cyno/Wriothesley only when paired with Stellar-Conduct enabler
-  const cynoConduct: any[] = party('cyno', 'anastasya', 'fischl', 'xingqiu')
-  assert.match(coverage(cynoConduct, undefined, 'kqm').warnings.join(''), /赛诺.*星反应强化/)
-  assert.deepEqual(coverage(party('cyno', 'nahida', 'fischl', 'xingqiu'), undefined, 'kqm').warnings, [])
-
-  // Exact PLAN.md §4.1 verification: ['fischl', 'venti', 'xingqiu', 'anastasya'] on fixed seed 456
   const baseState: any = {
     ...initial(catalog, '菲谢尔双魔导'),
     duration: 25,
@@ -68,22 +57,22 @@ test('missing Hexerei cases warn by name in standard engine while KQM supports V
   const script =
     'active xingqiu; xingqiu burst; fischl skill; venti skill; venti attack:3; xingqiu attack:2; fischl attack:4;\n'
 
-  const rt = selectRuntimeForTeam(baseState.team, { mode: 'unified' })
-  assert.ok(rt.observer)
+  const rt = verifyRuntime()
+  assert.ok(rt.runner)
 
-  const prepOn = prepare(baseState, 'kqm')
-  assert.ok(coverage(prepOn.team, undefined, 'kqm').labels.some(l => l.includes('魔导 2 人 · 满足双魔导')))
+  const prepOn = prepare(baseState)
+  assert.ok(coverage(prepOn.team, undefined).labels.some(l => l.includes('魔导 2 人 · 满足双魔导')))
   assert.doesNotMatch(prepOn.base, /venti char .*hexerei=0/)
 
   const stateOff = structuredClone(baseState)
   stateOff.team[1].unlocks = { hexerei: false }
-  const prepOff = prepare(stateOff, 'kqm')
-  assert.ok(coverage(prepOff.team, undefined, 'kqm').labels.some(l => l.includes('魔导 1 人 · 未达双魔导')))
+  const prepOff = prepare(stateOff)
+  assert.ok(coverage(prepOff.team, undefined).labels.some(l => l.includes('魔导 1 人 · 未达双魔导')))
   assert.match(prepOff.base, /venti char .*hexerei=0/)
 
   const [traceOn, traceOff] = await Promise.all([
-    runObserverSeed(rt.observer!, prepOn.base + script, 456),
-    runObserverSeed(rt.observer!, prepOff.base + script, 456),
+    runObserverSeed(rt.runner!, prepOn.base + script, 456),
+    runObserverSeed(rt.runner!, prepOff.base + script, 456),
   ])
 
   assert.ok(JSON.stringify(traceOn.logs).includes('fischl-hexerei-em'), 'Expected fischl-hexerei-em when Venti Hexerei is on')
@@ -104,13 +93,22 @@ test('missing Hexerei cases warn by name in standard engine while KQM supports V
   assert.notEqual(ventiSwirlOrSkillOn, ventiSwirlOrSkillOff)
 })
 
-test('Beidou warning is limited to C6 with a Stellar enabler',()=>{
-  const team: any[]=party('beidou','odette','sucrose','layla')
-  assert.deepEqual(coverage(team).warnings,[])
-  team[0]={...team[0],cons:6}
-  assert.match(coverage(team).warnings.join(''),/北斗六命/)
-  team[1]=party('kaeya')[0]
-  assert.deepEqual(coverage(team).warnings,[])
+test('Beidou C6 Revelation affects live Cryo resistance only when enabled', async () => {
+  const input = {...initial(catalog,'雷神国家队'), duration:20, iterations:8, driver:'beidou',
+    team:party('beidou','odette','kaeya','layla').map(meta=>build(meta,catalog))}
+  input.team[0].cons = 6
+  const run = async (revelation:boolean) => {
+    Object.assign(input.team[0], {unlocks:{revelation}})
+    const {base,team} = prepare(input)
+    const raw = await simulate(base+'active kaeya; kaeya skill; beidou burst; kaeya burst; wait(400);',true,undefined,true,'42')
+    return parseSample(raw,team).hits.flatMap(hit=>hit.applied)
+  }
+  const key = 'beidou-c6-revelation-cryo'
+  assert.deepEqual(coverage(input.team).warnings,[])
+  const applied = (await run(true)).find(row=>row.key===key)
+  assert.equal(applied?.source,0)
+  assert.equal(applied?.detail,'目标冰抗性 -15%')
+  assert.ok(!(await run(false)).some(row=>row.key===key))
 })
 
 test('two Moonsigns do not grant Lunar conversion and enabled reactions may have zero observations', () => {

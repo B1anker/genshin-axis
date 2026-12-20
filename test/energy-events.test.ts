@@ -6,7 +6,7 @@ import {prepare} from '../lib/config.ts'
 import {simulate} from '../lib/engine.ts'
 import {energyEvents} from '../lib/energy-events.ts'
 import {productionGroups,energyTracks} from '../public/energy.ts'
-import {verify} from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 async function run(preset: string, script: string, change?: (input: any) => void) {
@@ -15,11 +15,13 @@ async function run(preset: string, script: string, change?: (input: any) => void
   input.enemy.particles = 0
   change?.(input)
   const {team,base} = prepare(input)
-  const sample = await simulate(base+script+'\nwait(1300);\n',true,undefined,true)
+  const config = base+script+'\nwait(1300);\n'
+  const sample = await simulate(config,true,undefined,true)
   assert.ok(!sample.replay.warning,sample.replay.warning)
   const events = energyEvents(sample.replay,team)
-  // The uninstrumented CLI reports the same receipts without production times.
-  assert.deepEqual(events.filter(e=>e.recipients.length).map(e=>({...e,produced:null})),energyEvents(sample,team))
+  // The command without frame snapshots still records production and pickup.
+  const plain = await simulate(config,true,undefined,false,sample.seed)
+  assert.deepEqual(events,energyEvents({...plain,frames:input.duration*60},team))
   return events
 }
 

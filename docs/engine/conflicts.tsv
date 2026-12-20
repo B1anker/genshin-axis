@@ -1,0 +1,89 @@
+﻿直接合并冲突路径	处置	涉及的非合并提交
+internal/characters/alyosha/alyosha.go	G081 去误计月兆，沿用项目已校准时序	G053 G081 K002 K006 K019
+internal/characters/alyosha/asc.go	G081 去误计月兆，沿用项目已校准时序	G053 K002 K006 K019
+internal/characters/alyosha/attack.go	G081 去误计月兆，沿用项目已校准时序	G053 K002 K006 K019
+internal/characters/alyosha/burst.go	G081 去误计月兆，沿用项目已校准时序	G053 G081 K002 K006 K019
+internal/characters/alyosha/charge.go	G081 去误计月兆，沿用项目已校准时序	G053 K002 K006 K019
+internal/characters/alyosha/config.yml	G081 去误计月兆，沿用项目已校准时序	G053 K002 K006 K019
+internal/characters/alyosha/cons.go	G081 去误计月兆，沿用项目已校准时序	G053 G081 K002 K006 K019
+internal/characters/alyosha/skill.go	G081 去误计月兆，沿用项目已校准时序	G053 K002 K006 K019
+internal/characters/alyosha/zz_alyosha.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G053 K019 K056
+internal/characters/diona/cons.go	G086 有时限，保留 40% 并测退场	G086 K002 K006 K018 K122
+internal/characters/diona/diona.go	G086 有时限，保留 40% 并测退场	G086 K002 K006 K018 K021
+internal/characters/diona/skill.go	G086 有时限，保留 40% 并测退场	G086 K002 K006 K018
+internal/characters/linnea/aimed.go	PR 命座治疗 + G120 防崩，帧数实测后定	G119 K002 K006 K010
+internal/characters/linnea/asc.go	PR 命座治疗 + G120 防崩，帧数实测后定	G119 K002 K006 K010
+internal/characters/linnea/attack.go	PR 命座治疗 + G120 防崩，帧数实测后定	G119 G120 K002 K006 K010
+internal/characters/linnea/burst.go	PR 命座治疗 + G120 防崩，帧数实测后定	G119 K002 K006 K010
+internal/characters/linnea/config.yml	PR 命座治疗 + G120 防崩，帧数实测后定	G119 G120 K002 K006 K010
+internal/characters/linnea/cons.go	PR 命座治疗 + G120 防崩，帧数实测后定	G119 K002 K006 K010
+internal/characters/linnea/linnea.go	PR 命座治疗 + G120 防崩，帧数实测后定	G119 K002 K006 K010
+internal/characters/linnea/skill.go	PR 命座治疗 + G120 防崩，帧数实测后定	G119 G120 K002 K006 K010
+internal/characters/linnea/zz_linnea.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G119 G120 K010 K056 K074
+internal/characters/mizuki/asc.go	融合 K036 和 G083/095/101/111	G083 K017 K021
+internal/characters/mizuki/cons.go	融合 K036 和 G083/095/101/111	G083 G109 K017
+internal/characters/mizuki/mizuki.go	融合 K036 和 G083/095/101/111	G083 G095 K017
+internal/characters/mizuki/skill.go	融合 K036 和 G083/095/101/111	G083 G101 K017 K036
+internal/characters/odette/stellar.go	统一辉域状态键与贡献回调	G056 G109 K021
+internal/characters/qiqi/stellar.go	统一辉域状态键与刷新语义	G056 K021
+internal/characters/sandrone/asc.go	保留 frames 脚本兼容，核对 G098 解码单位	G098 K002 K006 K016
+internal/characters/sandrone/attack.go	保留 frames 脚本兼容，核对 G098 解码单位	G098 K002 K006 K016
+internal/characters/sandrone/burst.go	保留 frames 脚本兼容，核对 G098 解码单位	G098 K002 K006 K016
+internal/characters/sandrone/charge.go	保留 frames 脚本兼容，核对 G098 解码单位	G098 K002 K006 K016
+internal/characters/sandrone/config.yml	保留 frames 脚本兼容，核对 G098 解码单位	G098 K002 K006 K016
+internal/characters/sandrone/cons.go	保留 frames 脚本兼容，核对 G098 解码单位	G098 G109 K002 K006 K016
+internal/characters/sandrone/sandrone.go	保留 frames 脚本兼容，核对 G098 解码单位	G098 K002 K006 K016
+internal/characters/sandrone/skill.go	保留 frames 脚本兼容，核对 G098 解码单位	G098 K002 K006 K016
+internal/characters/sandrone/stellar.go	保留 frames 脚本兼容，核对 G098 解码单位	G098 G109 K016 K021
+internal/characters/sandrone/zz_sandrone.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G098 K016 K056 K074
+internal/characters/traveler/common/cryo/stellar.go	保留冰主解锁和 G109 贡献语义	G056 G109 K021
+internal/characters/vodyanitsa/asc.go	保留多风旋版，核 G113 标签与测试替身	G113 K002 K006 K021
+internal/characters/vodyanitsa/attack.go	保留多风旋版，核 G113 标签与测试替身	G113 K002 K006 K021
+internal/characters/vodyanitsa/burst.go	保留多风旋版，核 G113 标签与测试替身	G113 K002 K006 K021
+internal/characters/vodyanitsa/charge.go	保留多风旋版，核 G113 标签与测试替身	G113 K002 K006 K021
+internal/characters/vodyanitsa/config.yml	保留多风旋版，核 G113 标签与测试替身	G113 K021
+internal/characters/vodyanitsa/cons.go	保留多风旋版，核 G113 标签与测试替身	G113 K002 K006 K021
+internal/characters/vodyanitsa/skill.go	保留多风旋版，核 G113 标签与测试替身	G113 K002 K006 K021
+internal/characters/vodyanitsa/vodyanitsa.go	保留多风旋版，核 G113 标签与测试替身	G113 K002 K006 K021
+internal/characters/vodyanitsa/zz_vodyanitsa.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G113 K021 K056 K074
+internal/characters/zibai/asc.go	K014 加 G048 产球、四命和地区修正	G048 G109 K002 K006 K014
+internal/characters/zibai/attack.go	K014 加 G048 产球、四命和地区修正	G048 K002 K006 K014
+internal/characters/zibai/cons.go	K014 加 G048 产球、四命和地区修正	G048 G109 K002 K006 K014
+internal/characters/zibai/skill.go	K014 加 G048 产球、四命和地区修正	G048 K002 K006 K014
+internal/characters/zibai/zz_zibai.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G048 K014 K056 K074
+internal/services/assets/character.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G048 G053 G098 G113 G119 K010 K014 K015 K016 K019 K020 K021 K027 K058 K076 K080
+internal/services/assets/weapon.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G006 G055 G058 G059 G082 G084 G089 G103 G115 K109 K113
+internal/weapons/bow/breezebornerefrain/breezebornerefrain.go	采用 G114 在 Init 中注册全队	G058 G114 K109
+pipeline/tmpl.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G024 K005
+pkg/catalog/character.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G048 G053 G098 G113 G119 K008 K010 K014 K015 K016 K019 K020 K021 K027 K056 K058 K074 K076 K080 K094
+pkg/catalog/monster.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G097 K008 K056 K074 K149
+pkg/catalog/weapon.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G006 G055 G058 G059 G082 G084 G089 G103 G115 K008 K056 K109 K113
+pkg/core/attacks/attack.go	合并标签和 ICD 枚举，保留 K 专属角色，重建并测序号	G077 G098 K002 K006 K016 K058 K156
+pkg/core/keys/character.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G048 G053 G098 G113 G119 K002 K006 K010 K014 K015 K016 K019 K020 K021 K027 K058 K076 K080
+pkg/core/keys/weapon.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G006 G055 G058 G059 G082 G084 G089 G103 G115 K109 K113
+pkg/gcs/ast/keys.go	保留 K025 显式属性语法，排除 G024 编辑器功能	G024 K002 K006 K025
+pkg/reactable/lunarcharged.go	移入 G109/110 贡献结算，保留多风旋、冻结来源和本地日志	G109 K002 K006 K034
+pkg/reactable/lunarcrystallize.go	移入 G109/110 贡献结算，保留多风旋、冻结来源和本地日志	G109 G119 K002 K006 K034
+pkg/reactable/stellarswirl.go	移入 G109/110 贡献结算，保留多风旋、冻结来源和本地日志	G005 G056 G057 G105 G109 G113 K002 K006 K021 K030 K034 K076
+pkg/reactable/stellarswirl_gadget.go	移入 G109/110 贡献结算，保留多风旋、冻结来源和本地日志	G005 G109 G113 K030 K034 K076
+pkg/shortcut/character.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G048 G053 G098 G113 G119 K010 K014 K015 K016 K019 K020 K021 K027 K058 K076 K080 K085
+pkg/shortcut/monster.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G097 K008 K074 K149
+pkg/shortcut/weapon.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G006 G055 G058 G059 G082 G084 G089 G103 G115 K109 K113
+pkg/simulation/imports.character.dm.go	重建键与注册表，保留两边独有条目，核对旧表 ID	G048 G053 G098 G113 G119 K010 K014 K015 K016 K019 K020 K021 K027 K058 K076 K080
+ui/package.json	上游 UI 不纳入	G001 G002 G106 K001 K003
+ui/packages/components/src/Editor/Editor.test.tsx	上游 UI 不纳入	G010 G024 G038 G043 K005
+ui/packages/components/src/Editor/Editor.tsx	上游 UI 不纳入	G010 G024 G038 G043 K005
+ui/packages/components/src/Editor/TeamComposer.test.tsx	上游 UI 不纳入	G024 G026 K005
+ui/packages/components/src/Editor/TeamComposer.tsx	上游 UI 不纳入	G024 G026 K005
+ui/packages/db/src/Data/character.dm.json	上游 UI 不纳入	G002 G006 G048 G053 G098 G113 G119 K010 K014 K015 K016 K019 K020 K021 K027 K058 K076 K080
+ui/packages/docs/src/components/Actions/character.dm.json	上游 UI 不纳入	G048 G053 G098 G113 G119 G120 K010 K014 K015 K016 K019 K020 K021 K027 K058 K076 K080 K096
+ui/packages/docs/src/components/HP/monster.dm.json	上游 UI 不纳入	G097 K008 K056 K074 K149
+ui/packages/docs/src/components/Params/character.dm.json	上游 UI 不纳入	G053 G083 G098 G100 G113 G116 G119 G120 K010 K016 K019 K027 K058 K074 K096
+ui/packages/docs/src/components/Particle/monster.dm.json	上游 UI 不纳入	G097 K008 K074 K149
+ui/packages/docs/src/components/Resist/monster.dm.json	上游 UI 不纳入	G097 K008 K074 K149
+ui/packages/localization/src/locales/names.dm.json	保留中文 ID 映射，由同版目录导出	G006 G048 G053 G055 G058 G059 G082 G084 G089 G097 G098 G103 G113 G115 G119 K008 K010 K014 K015 K016 K019 K020 K021 K027 K058 K074 K076 K080 K094 K109 K111 K113 K115 K149 K168
+ui/packages/ui/src/data/character.dm.json	上游 UI 不纳入	G048 G053 G098 G113 G119 K010 K014 K015 K016 K019 K020 K021 K027 K058 K076 K080
+ui/packages/ui/src/data/weapon.dm.json	上游 UI 不纳入	G006 G055 G058 G059 G082 G084 G089 G103 G115 K109 K113
+ui/packages/workers/src/assets/character.dm.json	上游 UI 不纳入	G048 G053 G098 G113 G119 K010 K014 K015 K016 K019 K020 K021 K027 K058 K076 K080
+ui/packages/workers/src/assets/weapon.dm.json	上游 UI 不纳入	G006 G055 G058 G059 G082 G084 G089 G103 G115 K109 K113
+ui/pnpm-lock.yaml	上游 UI 不纳入	G001 G002 G010 G016 G024 G025 G029 G032 G044 G106 K001

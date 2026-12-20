@@ -4,19 +4,12 @@ import { join } from 'node:path'
 import { execFile } from 'node:child_process'
 import { randomInt } from 'node:crypto'
 import { promisify } from 'node:util'
-import {
-  resolveEngineIdForTeam,
-  selectRuntimeForConfig,
-  selectRuntimeForTeam,
-  type EngineRuntime,
-  type RuntimeOptions,
-} from './engine-runtime.ts'
+import { verifyRuntime, type EngineRuntime, type RuntimeOptions } from './axis.ts'
 import { prepare } from './config.ts'
 import { plans, refinements } from './planner.ts'
 import { partyShield } from './shields.ts'
 import { startFlags } from '../public/settings.ts'
 import { parseSample } from './sample.ts'
-import { replay } from './replay.ts'
 import { effectWindows,sealMeter } from './effects.ts'
 import { energyReport } from './energy.ts'
 import { annotateHits } from './aura.ts'
@@ -31,22 +24,29 @@ export async function simulate(
   sample=false,
   signal?: AbortSignal,
   record=false,
-  firstSeed?: number,
-  runtime?: EngineRuntime
+  firstSeed?: number | string,
+  runtime?: EngineRuntime,
+  panel = false
 ) {
-  const engine=runtime ?? selectRuntimeForConfig(config)
+  const engine=runtime ?? verifyRuntime()
   const dir=await mkdtemp(join(tmpdir(),'teyvat-'))
   try {
     await writeFile(join(dir,'team.txt'),config)
-    const args=sample?['sample']:firstSeed==null?[]:['batch',String(firstSeed)]
+    const mode = panel ? 'panel' : sample ? (record ? 'replay' : 'sample') : 'batch'
+    if (typeof firstSeed === 'number' && !Number.isSafeInteger(firstSeed)) throw Error('请使用十进制种子字符串')
+    const args = firstSeed == null ? [mode] : [mode,String(firstSeed)]
     await run(engine.runner,args,{cwd:dir,timeout:18000,signal,windowsHide:true})
-    const result=JSON.parse(await readFile(join(dir,'out.json'),'utf8'))
-    if(sample && record)result.replay=await replay(result,dir,signal,engine.observer)
+    const result=JSON.parse(await readFile(join(dir,mode==='replay'?'trace.json':'out.json'),'utf8'))
+    if ((result.version ?? result.sim_version) !== engine.version) throw Error('模拟引擎版本已变化，请重启服务')
+    if (mode==='replay') {
+      const {config,character_details,initial_character,target_details,seed,version,total_damage,dps,...trace}=result
+      return {config,character_details,initial_character,target_details,seed,version,total_damage,dps,logs:trace.logs,replay:trace}
+    }
     return result
   } catch(e) {
     if(signal?.aborted) throw signal.reason
     if(e.killed) throw Error('手法计算超时')
-    const msg=(e.stderr || e.stdout || '').trim().split('\n').slice(0,2).join(' ')
+    const msg=(e.stderr || e.stdout || e.message || '').trim().split('\n').slice(0,2).join(' ')
     throw Error(msg.slice(0,260) || '引擎未返回结果，请检查配置')
   } finally {
     await rm(dir,{force:true,recursive:true})
@@ -69,18 +69,19 @@ export function summary(result) {
 }
 
 function readTimeline(raw,team,details) {
-  // Only the verified observer records individual reaction modifiers. replay()
-  // discards its logs when even one action, hit or crit fails to match.
-  const logs=details && !raw.replay?.warning ? raw.replay?.logs??raw.logs : raw.logs
+  const logs=raw.logs
   const sample: any=parseSample({seed:raw.seed,logs},details ? team : undefined)
   annotateHits(sample.hits,raw.replay)
+  sample.version=raw.version
+  sample.dps=raw.dps
+  sample.totalDamage=raw.total_damage
   sample.energy=energyReport(raw.replay,team,sample.actions)
   sample.recovery=recoveryLog(raw.logs,team)
   return sample
 }
 
-async function observe(config: string, team: any[], signal: AbortSignal | undefined, runtime: EngineRuntime) {
-  const raw=await simulate(config,true,signal,true,undefined,runtime)
+async function observe(config: string, team: any[], seed: string, signal: AbortSignal | undefined, runtime: EngineRuntime) {
+  const raw=await simulate(config,true,signal,true,seed,runtime)
   const sample=readTimeline(raw,team,false)
   return {...rotationFeedback(sample,team,raw.replay),traced:!!sample.energy && sample.hits.some(h=>h.aura)}
 }
@@ -91,14 +92,14 @@ export async function search(
   onProgress?: (ev: any) => void,
   runtimeOpts?: RuntimeOptions
 ) {
-  const prelimEngineId =
-    Array.isArray(input?.team) && input.team.length === 4
-      ? resolveEngineIdForTeam(input.team, runtimeOpts)
-      : 'standard'
-  const {team,base}=prepare(input, prelimEngineId)
-  const runtime=selectRuntimeForTeam(team, runtimeOpts)
+  const {team,base}=prepare(input)
+  const runtime=verifyRuntime(runtimeOpts)
   const started=Date.now()
-  const firstSeed=randomInt(1,2**31)
+  const firstSeed=input.firstSeed ?? randomInt(1,2**31)
+  // The CLI increments a uint64 per trial. Reserve the next four seeds for
+  // diagnostics in driver rank order and a fifth for the winner's timeline.
+  const extraSeed=(offset: number)=>BigInt.asUintN(64, BigInt(firstSeed)+BigInt(input.iterations+offset)).toString()
+  const diagnostics: {driver:string, seed:string, traced:boolean, failed:boolean}[]=[]
   const deep=input.deep===true
   // Purge consumes the same resource as Protect and cancels the C2 shield.
   // Keep the sole shield provider in support unless the user chose a driver.
@@ -172,13 +173,17 @@ export async function search(
   emit('observe','逐帧诊断元素底与能量缺口',0,leaders.length)
   for(const [rank,parent] of leaders.entries()) {
     signal?.throwIfAborted()
+    const diagnostic={driver:parent.driver, seed:extraSeed(rank), traced:false, failed:false}
+    diagnostics.push(diagnostic)
     let feedback
     try {
-      feedback=await observe(base+parent.script+'\n',team,signal,runtime)
+      feedback=await observe(base+parent.script+'\n',team,diagnostic.seed,signal,runtime)
+      diagnostic.traced=feedback.traced
       if (feedback.traced) traced++
     } catch(e) {
       if(signal?.aborted) throw signal.reason
       // A failed diagnostic must not disqualify an already measured plan.
+      diagnostic.failed=true
       feedback={energy:[],aura:[],reactions:[],generators:[]}
     }
     emit('observe','逐帧诊断元素底与能量缺口',rank+1,leaders.length)
@@ -203,7 +208,7 @@ export async function search(
   // This is a separate realization, not an average action timeline.
   emit('sample','生成入选手法逐帧时间轴',0,1)
   const config=base+best.script+'\n'
-  const rawSample=await simulate(config,true,signal,true,undefined,runtime)
+  const rawSample=await simulate(config,true,signal,true,extraSeed(4),runtime)
   const sample=readTimeline(rawSample,team,true)
   emit('sample','生成入选手法逐帧时间轴',1,1)
   const {logs,statMods,decisions,...trace}=rawSample.replay
@@ -214,7 +219,7 @@ export async function search(
   sample.effects.sort((a,b)=>a.start-b.start)
   const close=!!second && best.dps-second.dps < 2*Math.hypot(best.sd,second.sd)/Math.sqrt(input.iterations)
   const ranking=successful.map(({driver,title,order,dps,sd,kind})=>({driver,title,order,dps,sd,kind}))
-  const optimization={initialCount,firstSeed,reserveGuard,adaptive:successful.length-beforeAdaptive,
+  const optimization={initialCount,firstSeed,diagnostics,reserveGuard,adaptive:successful.length-beforeAdaptive,
     timed:successful.length-beforeTiming, traced,leaders:leaders.length,
     initial:{driver:initial.driver,title:initial.title,sd:initial.sd,
       characters:initial.characters.map(({id,actions,reactions})=>({id,actions,reactions}))}}

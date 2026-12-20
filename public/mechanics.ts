@@ -1,42 +1,9 @@
-export type EngineId = 'kqm' | 'standard'
+import supported from '../engine/cmd/axis/capabilities.json' with { type: 'json' }
 
-// Shared engine capability table driving UI switch visibility, config parameter
-// emission, character picker filtering, and mechanics coverage warnings.
-export const ENGINE_CAPABILITIES: Record<
-  EngineId,
-  {
-    hexerei: ReadonlySet<string>
-    missingHex: ReadonlySet<string>
-    revelation: ReadonlySet<string>
-    missingRevelation: ReadonlySet<string>
-  }
-> = {
-  standard: {
-    hexerei: new Set(['fischl', 'sucrose', 'razor', 'mona', 'durin', 'varka', 'nicole', 'prune', 'lohen']),
-    missingHex: new Set(['venti', 'klee', 'albedo']),
-    revelation: new Set(['cyno', 'diona', 'qiqi', 'wriothesley', 'yaemiko', 'yumemizukimizuki']),
-    missingRevelation: new Set(),
-  },
-  kqm: {
-    hexerei: new Set([
-      'fischl',
-      'sucrose',
-      'razor',
-      'mona',
-      'durin',
-      'varka',
-      'nicole',
-      'prune',
-      'lohen',
-      'venti',
-      'klee',
-      'albedo',
-    ]),
-    missingHex: new Set(),
-    revelation: new Set(['diona', 'qiqi', 'yaemiko', 'yumemizukimizuki']),
-    missingRevelation: new Set(['cyno', 'wriothesley']),
-  },
-}
+// Keep persistent keys independent of which controls this build exposes.
+const savedHexerei = new Set(['fischl','sucrose','razor','mona','durin','varka','nicole','prune','lohen','venti','klee','albedo'])
+const savedRevelation = new Set(['beidou','cyno','diona','qiqi','wriothesley','yaemiko','yumemizukimizuki'])
+const cap = {hexerei:new Set(supported.hexerei), revelation:new Set(supported.revelation)}
 
 const moonsign = new Set(['flins', 'ineffa', 'aino', 'lauma', 'columbina', 'jahoda', 'illuga', 'zibai', 'linnea'])
 const stellar = ['odette', 'sandrone', 'aethercryo', 'luminecryo', 'anastasya']
@@ -63,8 +30,7 @@ const resonance: Record<string, string> = {
   geo: '双岩 · 条件增伤与减岩抗',
 }
 
-export function switches(id: string, engineId: EngineId = 'standard'): Record<string, string> {
-  const cap = ENGINE_CAPABILITIES[engineId] ?? ENGINE_CAPABILITIES.standard
+export function switches(id: string): Record<string, string> {
   if (cap.hexerei.has(id)) return { hexerei: '已完成魔导课业' }
   if (cap.revelation.has(id)) return { revelation: '启用角色的星反应强化' }
   if (/^(aether|lumine)/.test(id)) {
@@ -77,16 +43,16 @@ export function switches(id: string, engineId: EngineId = 'standard'): Record<st
   return {}
 }
 
-// Union of valid unlock keys across both engines so saved builds and archives
-// load cleanly across unified <-> legacy mode switches and rollbacks.
 export function allowedSwitches(id: string): Record<string, string> {
-  return { ...switches(id, 'standard'), ...switches(id, 'kqm') }
+  const keys = switches(id)
+  if (savedHexerei.has(id)) keys.hexerei = '已完成魔导课业'
+  if (savedRevelation.has(id)) keys.revelation = '启用角色的星反应强化'
+  return keys
 }
 
 // Enabling reaction conversion is separate from Moonsign, and neither
 // guarantees a reaction. Observations come from the winning plan's means.
-export function coverage(team: any[], best?: any, engineId: EngineId = 'standard') {
-  const cap = ENGINE_CAPABILITIES[engineId] ?? ENGINE_CAPABILITIES.standard
+export function coverage(team: any[], best?: any) {
   const ids = new Set(team.map(c => c.id))
   const counts = Object.create(null)
   for (const { element } of team) counts[element] = (counts[element] ?? 0) + 1
@@ -108,16 +74,5 @@ export function coverage(team: any[], best?: any, engineId: EngineId = 'standard
   const magic = team.filter(c => cap.hexerei.has(c.id))
   const learned = magic.filter(c => c.unlocks?.hexerei !== false).length
   if (magic.length) labels.push('魔导 ' + learned + ' 人 · ' + (learned >= 2 ? '满足双魔导' : '未达双魔导'))
-  const missing = team.filter(c => cap.missingHex.has(c.id)).map(c => c.name)
-  if (missing.length) warnings.push('当前引擎未将' + missing.join('、') + '计入魔导人数，相关加成可能漏算。')
-  if (conduct.some(id => ids.has(id))) {
-    const missingRev = team
-      .filter(c => cap.missingRevelation.has(c.id) && c.unlocks?.revelation !== false)
-      .map(c => c.name)
-    if (missingRev.length) warnings.push('当前引擎未计入' + missingRev.join('、') + '的星反应强化加成。')
-  }
-  if (team.some(c => c.id === 'beidou' && c.cons === 6) && conduct.some(id => ids.has(id))) {
-    warnings.push('当前引擎未计入北斗六命在星超导状态下的冰抗降低与精通加成。')
-  }
   return { labels, reactions, warnings }
 }

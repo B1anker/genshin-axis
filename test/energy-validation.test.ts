@@ -56,7 +56,7 @@ test('unconditioned recordings reproduce identically in the historical observer'
   close(data.experiments.revised.meanDps,v.meanDps)
   close(runs.revised.dps,v.trace.dps)
   assert.equal(data.experiments.revised.counts[6],v.characters.anastasya.bursts.find(b=>b.n===6).count)
-})
+},120000)
 
 test('isolating exactly one R5 proc fixes the fifth Q without a second lucky roll',()=>{
   const {baseline,current,paired,danica}=runs

@@ -54,7 +54,6 @@ import { PanelDetailDialog } from '@/components/calculator/PanelDetailDialog'
 import { ImportDialog } from '@/components/calculator/ImportDialog'
 import { useTheme } from '@/lib/theme'
 import { coverage, enablesStellarConduct } from '@public/mechanics.ts'
-import { usesExtension } from '@public/roster.ts'
 import { initial, presets, startFlags, techniques } from '@public/settings.ts'
 import { dec, elementNames, fmt, reactions } from '@public/ui.ts'
 import { parseImport } from '@public/importer.ts'
@@ -113,11 +112,10 @@ export function isLastSimCompatible(cached: any, expectedStateKey: string, expec
   if (!cached || cached.version !== simulationVersion || cached.stateKey !== expectedStateKey || !cached.result) {
     return false
   }
-  if (expectedBuildId) {
-    const cachedBuildId = cached.buildId ?? cached.result?.buildId ?? ''
-    if (cachedBuildId !== expectedBuildId) return false
-  }
-  return true
+  return !!expectedBuildId &&
+    cached.result.buildId === expectedBuildId &&
+    (cached.buildId ?? expectedBuildId) === expectedBuildId &&
+    (cached.engineId ?? 'axis') === 'axis' && cached.result.engineId === 'axis'
 }
 
 export function hasBaselineEngineMismatch(baseline: any, result: any): boolean {
@@ -237,10 +235,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
   const stateRef = useRef(state)
   stateRef.current = state
 
-  const activeEngineId: 'kqm' | 'standard' = useMemo(
-    () => (runtime?.mode === 'unified' || usesExtension(state.team, db) ? 'kqm' : 'standard'),
-    [runtime?.mode, state.team, db]
-  )
+  const activeEngineId = 'axis'
   const activeBuildId = runtime?.engines?.[activeEngineId]?.buildId ?? runtime?.buildId ?? ''
 
   const recordingTeamKey = useMemo(() => JSON.stringify(recording.team), [recording.team])
@@ -491,20 +486,18 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
       cons: c.cons,
     }))
     const best = simStatus === 'idle' && !isStale ? result?.best : null
-    const info = coverage(team, best, activeEngineId)
-    if (activeEngineId === 'kqm') {
-      info.labels.push(runtime?.mode === 'unified' ? 'KQMSim · 统一引擎' : 'KQMSim · 本地扩展')
-      const limits = []
-      const has = id => team.some(c => c.id === id)
-      if (has('anastasya')) limits.push('冰神封存、裁灭可用期和荣勋转移可在时间轴查看')
-      if (has('danica')) limits.push('达妮卡强化普攻已对照实机打桩，命中停顿和特殊战技帧数仍为估算值')
-      if (state.enemy.count > 1 && info.reactions.some(r => r.key === 'stellar-swirl')) {
-        limits.push('按约 6 米的合并半径模拟风旋。可在战斗设置调整目标间距')
-      }
-      if (limits.length) info.warnings.push(limits.join('。') + '。')
+    const info = coverage(team, best)
+    info.labels.push('Genshin Axis')
+    const limits = []
+    const has = id => team.some(c => c.id === id)
+    if (has('anastasya')) limits.push('冰神封存、裁灭可用期和荣勋转移可在时间轴查看')
+    if (has('danica')) limits.push('达妮卡强化普攻已对照实机打桩，命中停顿和特殊战技帧数仍为估算值')
+    if (state.enemy.count > 1 && info.reactions.some(r => r.key === 'stellar-swirl')) {
+      limits.push('按约 6 米的合并半径模拟风旋。可在战斗设置调整目标间距')
     }
+    if (limits.length) info.warnings.push(limits.join('。') + '。')
     return { info, best }
-  }, [state, db, findChar, result, simStatus, isStale, activeEngineId, runtime?.mode])
+  }, [state, db, findChar, result, simStatus, isStale])
 
   const starts = startFlags(state)
   const zerosCount = starts.filter(Boolean).length
@@ -1040,7 +1033,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
           }}
         />
 
-        <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} db={db} engineMode={runtime?.mode ?? 'legacy'} />
+        <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} db={db} />
 
         <BattleSettingsDialog
           open={settingsOpen}
@@ -1057,7 +1050,6 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
           slotIndex={swapSlot ?? 0}
           db={db}
           roster={roster}
-          engineId={activeEngineId}
           onPick={nextBuild => replaceMember(swapSlot, nextBuild, false)}
         />
 
@@ -1067,7 +1059,6 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
           initialSlot={editSlot ?? 0}
           state={state}
           db={db}
-          engineId={activeEngineId}
           onApplyTeam={(nextTeam, andRun) => {
             // Auto-save edited characters to local roster for future swaps
             const changedEntries = nextTeam

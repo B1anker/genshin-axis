@@ -1,19 +1,19 @@
 // Offline, paired replay. The clip annotations never enter the damage engine.
-import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
-import {tmpdir} from 'node:os'
+import {writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {parseSample} from '../lib/sample.ts'
 import {abilityName} from '../public/ability-names.ts'
 import {talentLevels} from '../public/talents.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
-import {revision} from './kqm.ts'
+import {verifyRuntime} from '../lib/axis.ts'
+import {outputDir} from './validation/output.ts'
+import {replayTrace,type Observer} from './validation/probe.ts'
+import archived from '../examples/validation/results.json' with {type:'json'}
 import {measureConfig,observerBinary,seed} from './impact/run.ts'
 
 const count=160, maxOffset=2
-const out=fileURLToPath(new URL('../examples/validation/',import.meta.url))
 const mean=xs=>xs.reduce((sum,x)=>sum+x,0)/xs.length
 const errorPct=(value,reference)=>reference>0 ? (value/reference-1)*100 : null
 const byId=(ids:string[],fn:(id:string,i:number)=>any):Record<string,any>=>Object.fromEntries(ids.map((id,i)=>[id,fn(id,i)]))
@@ -74,17 +74,8 @@ function panel({stats:s,energy,hp}){
     physical:s[19],dmg:s[21]}
 }
 
-export function traceVideo(c:any,binary:string,marks?:any){
-  const dir=mkdtempSync(join(tmpdir(),'video-replay-'))
-  let trace
-  try {
-    writeFileSync(join(dir,'team.txt'),c.config)
-    if(marks)writeFileSync(join(dir,'marks.json'),JSON.stringify(marks))
-    execFileSync(binary,[String(c.seed)],{cwd:dir,timeout:180000})
-    trace=JSON.parse(readFileSync(join(dir,'trace.json'),'utf8'))
-  } finally {
-    rmSync(dir,{recursive:true,force:true})
-  }
+export function traceVideo(c:any,binary:Observer,marks?:Record<string,boolean>){
+  const trace=replayTrace(binary,c.config,c.seed,marks)
   const start=c.warmupFrames??0
   if((trace.frames-start)/60<c.duration)throw Error('记录器未覆盖视频窗口 '+c.id)
   return trace
@@ -161,8 +152,12 @@ export function fixtureBuilds(config:string):Record<string,any>{
 export async function compareVideo(input){
   const c={seed:seed+2,warmupFrames:0,...input}
   checkCase(c)
-  const after=await runVersion('after',c)
-  const video=await runVersion('video',c)
+  const previous=archived.cases.find(r=>r.id===c.id)
+  if(previous?.configSha256!==createHash('sha256').update(c.config).digest('hex') ||
+    previous.duration!==c.duration || previous.seed!==c.seed || previous.warmupFrames!==c.warmupFrames ||
+    archived.seed!==seed || archived.count!==count)throw Error('录像与历史对照条件不一致 '+c.id)
+  const after=previous.video
+  const video=await runVersion('axis',c)
   const {hits,config,...metadata}=c
   return {...metadata,builds:fixtureBuilds(config),configSha256:createHash('sha256').update(config).digest('hex'),
     measuredDps:c.reportedDps??c.total/c.duration,derivedDps:c.total/c.duration,after,video}
@@ -178,7 +173,7 @@ function caseTables(c){
   const {after:a,video:b}=c
   const lines=['','## ['+title(c.id)+']('+c.url+')','','实测总伤 '+fmt(c.total)+'，计时 '+c.duration+' 秒。'+
     (c.reportedDps!=null?'视频显示 '+fmt(c.reportedDps)+' DPS，按总伤和显示时长反算约 '+fmt(c.derivedDps)+' DPS。':''),
-    '','| 角色 | 实测总伤 | 修正前总伤 | 修正后总伤 | 修正后误差 | 平均 Q 次数（前 → 后） |',
+    '','| 角色 | 实测总伤 | 历史录像组总伤 | Axis 总伤 | Axis 误差 | 平均 Q 次数（历史 → Axis） |',
     '|---|---:|---:|---:|---:|---:|']
   for(const [id,now] of Object.entries<any>(b.characters)){
     const old=a.characters[id]
@@ -190,8 +185,8 @@ function caseTables(c){
       bursts.map(g=>g.n+' 次 '+fmt(g.meanDps)+' DPS（'+g.count+' 组）').join('，')+'。')
   }
   if(!b.trace.hits.length)return [...lines,'','未标注可核对的单击。']
-  lines.push('','诊断种子 '+c.seed+'。帧差按视频的 '+c.fps+' 帧/秒四舍五入，正数表示修正后命中较晚。','',
-    '| 桩计时（秒） | 角色 · 技能 | 视频判暴 | 实测 | 修正前 | 修正后 | 修正后误差 | 帧差 |',
+  lines.push('','诊断种子 '+c.seed+'。帧差按视频的 '+c.fps+' 帧/秒四舍五入，正数表示 Axis 命中较晚。','',
+    '| 桩计时（秒） | 角色 · 技能 | 视频判暴 | 实测 | 历史录像组 | Axis | Axis 误差 | 帧差 |',
     '|---:|---|---|---:|---:|---:|---:|---:|')
   const result=h=>h.status==='matched'?fmt(h.compared):h.status==='missing'?'缺失':h.status==='timing-mismatch'?'错位':'判暴不明'
   for(const [i,h] of b.trace.hits.entries()){
@@ -211,7 +206,7 @@ function caseTables(c){
 }
 
 export function report(cases){
-  const lines=['# 实机打桩对照','','每版均使用相同的 '+count+' 个种子（'+seed+'–'+(seed+count-1)+'）。实机 DPS 优先采用视频读数，缺少读数时按总伤害除以打桩秒数计算。视频时长和伤害显示取整可能造成少量差异。误差以实机为基准。','','| 视频 | 秒数 | 实机 DPS | 修正前 | 误差 | 修正后 | 误差 | 修正后 P10–P90 |',
+  const lines=['# 实机打桩对照','','历史录像组沿用 examples/validation/results.json 中的 video 样本，早于迁移前的生产版本。每组均使用相同的 '+count+' 个种子（'+seed+'–'+(seed+count-1)+'）。实机 DPS 优先采用视频读数，缺少读数时按总伤害除以打桩秒数计算。视频时长和伤害显示取整可能造成少量差异。误差以实机为基准。','','| 视频 | 秒数 | 实机 DPS | 历史录像组 | 误差 | Axis | 误差 | Axis P10–P90 |',
     '|---|---:|---:|---:|---:|---:|---:|---:|']
   for(const c of cases){
     const {after:a,video:b}=c
@@ -225,7 +220,7 @@ export function report(cases){
     const err=c.video.medianAbsoluteErrorPct
     lines.push('| '+title(c.id)+' | '+n('matched')+' / '+hits.length+' | '+(err==null?'—':err.toFixed(3)+'%')+' | '+n('missing')+' | '+n('timing-mismatch')+' | '+n('unknown-crit')+' |')
   }
-  lines.push('','匹配数量和单击绝对误差中位数取自修正后的重放。逐击表用同一种子重放两版，按角色、技能和序号对应，冰神 Q 按前后 2 秒内唯一的同技能命中对应，仅对明确标注暴击状态的非共享伤害换算单击。总伤和 DPS 均保留模拟原值。详见 [results.json](./results.json)。')
+  lines.push('','匹配数量和单击绝对误差中位数取自 Axis 重放。逐击表按相同种子、角色、技能和序号对应，冰神 Q 按前后 2 秒内唯一的同技能命中对应，仅对明确标注暴击状态的非共享伤害换算单击。总伤和 DPS 均保留模拟原值。详见 [results.json](./results.json)。')
   return [...lines,...cases.flatMap(caseTables),''].join('\n')
 }
 
@@ -241,8 +236,9 @@ async function main(){
       console.log(c.id,fmt(result.measuredDps),fmt(result.after.meanDps),fmt(result.video.meanDps))
     }
   }
-  mkdirSync(out,{recursive:true})
-  const data={revision,seed,count,maxOffset,versions:{after:'before calibration',video:'calibrated'},cases}
+  const out=outputDir()
+  const data={revision:verifyRuntime().version,seed,count,maxOffset,
+    versions:{after:'archived video '+archived.revision,video:'axis'},cases}
   writeFileSync(join(out,'results.json'),JSON.stringify(data,null,2)+'\n')
   writeFileSync(join(out,'results.md'),report(cases))
 }

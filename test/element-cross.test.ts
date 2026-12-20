@@ -1,8 +1,7 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {standardBinaries} from '../scripts/trace.ts'
-import {rosterBinaries} from '../scripts/kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 import {traceVideo} from '../scripts/validate-video.ts'
 import {critExpectation,windows,clipWindows,units,freezeLabels,reactions} from '../scripts/validate-cross.ts'
 import cross from '../public/recording-cross.json' with {type:'json'}
@@ -10,8 +9,8 @@ import data from '../public/recording.json' with {type:'json'}
 import {crossReport,damageBudget} from '../public/recording-events.ts'
 import {cohortCsv} from '../public/recording.ts'
 
-test('both engines reset elemental application exactly at the 150th frame on independent characters',()=>{
-  for(const binary of [standardBinaries().observer,rosterBinaries().observer]){
+test('Axis resets elemental application exactly at the 150th frame on independent characters',()=>{
+  const binary=axisExecutable()
     for(const [id,offset] of Object.entries({lisa:9,charlotte:-11,barbara:-4,yanfei:-3})){
       for(const interval of [148,149,150]){
         const config=`options iteration=1 duration=8 workers=1;
@@ -26,7 +25,6 @@ active ${id}; ${id} attack;wait(${interval+offset} - f()); ${id} attack;wait(200
         assert.deepEqual(app,interval<150?frames.slice(0,1):frames,id+' '+interval+' '+binary)
       }
     }
-  }
 })
 
 test('raw HUD labels separate the refresh clock, duration and duplicated reaction lines',()=>{

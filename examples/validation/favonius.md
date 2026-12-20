@@ -1,6 +1,6 @@
 # 冰神队双西风逐帧核验
 
-[P1 录像](https://www.bilibili.com/video/BV1c9m2zzESo/?p=1) · [配装与手法](ice.md) · [实机标注](../../scripts/validation/observed-favonius.mjs)
+[P1 录像](https://www.bilibili.com/video/BV1c9m2zzESo/?p=1) · [配装与手法](ice.md) · [实机标注](../../scripts/validation/observed-favonius.ts)
 
 **第五轮有两次符合精 5 西风触发条件的在场暴击。** [84.48 秒的阿罗夏 E](https://www.bilibili.com/video/BV1c9m2zzESo/?p=1&t=84) 打出 40,556，[91.26 秒的达妮卡 Q](https://www.bilibili.com/video/BV1c9m2zzESo/?p=1&t=91) 打出 48,372 和 7,884。旧版固定种子 730003 在这两个窗口都没触发西风，冰神只攒到 45.05646。只要有一组白色微粒在检查 Q 前到账，即使冰神在后台也够 50。录像能支持这个解释，不能唯一还原每颗球的到达帧。
 

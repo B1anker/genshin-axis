@@ -1,11 +1,6 @@
-// Offline, single-target counterfactual. This observer is private to the
-// audit, and neither it nor the labels are used by the optimizer.
-import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
-import {join} from 'node:path'
-import {tmpdir} from 'node:os'
-import {compile,traceOverlay} from '../trace.ts'
-import {combatOverlay} from '../kqm.ts'
-import {getKqmSourceRoot} from '../build-sources.ts'
+// Offline single-target counterfactual. The residual stacks are an opening
+// condition from the clip. They do not alter any exported build.
+import {ablation,offline,type Probe} from './probe.ts'
 import {parseSample} from '../../lib/sample.ts'
 import {traceVideo} from '../validate-video.ts'
 import {observations} from './observations.ts'
@@ -13,52 +8,6 @@ import {recorded} from './recorded.ts'
 
 export const ids=Object.keys(recorded.actual)
 export const prior={honorTiming:false,applicationTimer:false,handoff:false,guard:false,dance:false,coord:false,linked:false,snapshot:false,contacts:false}
-
-export function compileObserver(dir:string,precision:any,experiment?:any){
-  const root=getKqmSourceRoot()
-  const overlay=combatOverlay(dir,{precision})
-  experiment?.(overlay,root)
-  // The clip opens with two residual Hunter's Precision stacks. This
-  // is an initial CONDITION of the clip, not a change to team stats.
-  const character=join(root,'internal/characters/alyosha/alyosha.go')
-  const src=readFileSync(overlay[character]??character,'utf8')
-  const init='c.skillInit()'
-  if(src.split(init).length!==2)throw Error('请检查猎者之准初始化')
-  overlay[character]=join(dir,'opening.go')
-  writeFileSync(overlay[character],src.replace(init,init+`
-    c.skillStacks = c.c6MaxSkillStacks()
-    c.AddStatus(skillBuffKey, 240, true)`))
-  const path=join(root,'pkg/enemy/damage.go')
-  const code=readFileSync(overlay[path]??path,'utf8')
-  const roll='atk.Info.HitWeakPoint || e.Core.Rand.Float64() <= atk.Snapshot.Stats[attributes.CR]'
-  const branch='if '+roll+' {'
-  if(code.split(branch).length!==3)throw Error('请检查暴击判定位置')
-  // Let the engine consume its usual RNG draw. Only replace the boolean
-  // for a uniquely identified hit, before weapon and energy callbacks.
-  const patch=`filmRoll := ${roll}
-	if !atk.Info.HitWeakPoint && atk.Snapshot.Stats[attributes.CR] > 0 && atk.Snapshot.Stats[attributes.CR] < 1 && e.Key() == 1 {
-		key := fmt.Sprintf("%d/%d/%s",e.Core.F,atk.Info.ActorIndex,atk.Info.Abil)
-		if crit,ok := filmMarks[key]; ok {
-			filmRoll = crit
-			delete(filmMarks,key)
-		}
-	}
-	if filmRoll {`
-  overlay[path]=join(dir,'conditioned.go')
-  writeFileSync(overlay[path],code.replace('import (','import (\n "fmt"\n "os"\n "encoding/json"')
-    .replaceAll(branch,()=>patch)+`
-var filmMarks map[string]bool
-func init(){
-	data,err := os.ReadFile("marks.json")
-	if err != nil { panic(err) }
-	if err = json.Unmarshal(data,&filmMarks); err != nil { panic(err) }
-}
-`)
-  const binary=join(dir,process.platform==='win32'?'observe.exe':'observe')
-  compile(root,dir,traceOverlay(root,dir,overlay),'observe',binary)
-  return binary
-}
-
 export function readRun(trace){
   for(const [i,id] of ids.entries()){
     if(!trace.logs.some(l=>l.frame===0&&l.char_index===i&&l.msg==='stat calc done for '+id))
@@ -69,14 +18,10 @@ export function readRun(trace){
   return {trace,hits,total,dps:total/recorded.duration,...align(observations,hits)}
 }
 
-const key=h=>[h.frame,h.index,h.ability].join('/')
-export function replay(precision:Record<string,any>={},config:any=recorded,experiment?:any){
-  const dir=mkdtempSync(join(tmpdir(),'teyvat-hits-'))
-  try{
-    return conditioned(compileObserver(dir,precision,experiment),config)
-  }finally{rmSync(dir,{recursive:true,force:true})}
+const key=h=>[h.frame,h.target,h.index,h.ability].join('/')
+export function replay(precision:Record<string,boolean>={},config:any=recorded,experiment?:Probe){
+  return conditioned(offline({...ablation(precision),...experiment,opening:true}),config)
 }
-
 export function conditioned(binary,config){
   let marks={},raw
   for(let pass=0;pass<12;pass++){

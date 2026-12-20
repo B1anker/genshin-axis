@@ -1,8 +1,9 @@
 // Regenerate the source-clip audit. No changes to builds or user rotations.
-import {mkdirSync,writeFileSync} from 'node:fs'
+import {writeFileSync} from 'node:fs'
+import {outputDir} from './validation/output.ts'
 import {join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {rosterBinaries} from './kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 import {observeVideo,traceVideo} from './validate-video.ts'
 import {recorded} from './validation/recorded.ts'
 import {cases as ice} from './validation/ice.ts'
@@ -13,8 +14,7 @@ import {hitReport} from './validation/hit-report.ts'
 
 export const variants={now:{},prior,contacts:{contacts:false},guard:{guard:false},dance:{dance:false},coord:{coord:false},snapshot:{snapshot:false}}
 export function controls(){
-  const binary=rosterBinaries()?.observer
-  if(!binary)throw Error('请先运行 bun run trace')
+  const binary=axisExecutable()
   const clips=[...ice,...danica,...swirl].map(c=>{
     const result=observeVideo({seed:730003,...c},binary)
     const matched=result.hits.filter(h=>h.status==='matched')
@@ -39,10 +39,8 @@ export function generate(){
   return hitReport({...runs,raw:runs.now.raw},production)
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const outIdx=process.argv.indexOf('--out')
-  const outDir=outIdx>=0?resolve(process.argv[outIdx+1]):undefined
   const report=generate()
-  const target=outDir?(mkdirSync(outDir,{recursive:true}),join(outDir,'audit.json')):new URL('../examples/validation/audit.json',import.meta.url)
+  const target=join(outputDir(),'audit.json')
   writeFileSync(target,JSON.stringify(report)+'\n')
   console.log('匹配',report.matchedCount,'共同命中',report.comparedCount,'逐击绝对误差',report.beforeWape.toFixed(2),'→',report.wape.toFixed(2),'%')
 }

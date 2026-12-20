@@ -5,7 +5,7 @@ import {initial} from '../public/settings.ts'
 import {prepare} from '../lib/config.ts'
 import {simulate} from '../lib/engine.ts'
 import {hitEffects} from '../lib/hit-effects.ts'
-import {verify} from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 const party = preset => prepare({...initial(catalog,preset),duration:20})

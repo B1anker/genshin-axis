@@ -1,0 +1,7 @@
+use: pipeline
+kind: weapon
+name: silvershowerheartstrings
+
+shortcuts:
+  - heartstrings
+  - silvershower

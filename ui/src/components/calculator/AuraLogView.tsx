@@ -71,7 +71,7 @@ function classifyHits(hits: any[], chars: any[], actions: any[]) {
   })
 }
 
-export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [], extended = false }) {
+export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) {
   const [target, setTarget] = useState('')
   const [actor, setActor] = useState('')
   const [reaction, setReaction] = useState('')
@@ -366,7 +366,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [], ex
             const ability =
               kind ??
               reactions[h.ability] ??
-              abilityName(chars[h.index].id, h.ability, h.tag, extended)
+              abilityName(chars[h.index].id, h.ability, h.tag)
             const stateText = applicationText(h)
             const amp = ['melt', 'vaporize', 'aggravate', 'spread'].includes(h.reaction)
             const chainNames = chain.map(reactionLabel)

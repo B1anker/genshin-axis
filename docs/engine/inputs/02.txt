@@ -1,0 +1,40 @@
+options iteration=160 duration=60 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+
+hutao char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+hutao add weapon="staffofhoma" refine=1 lvl=90/90;
+hutao add set="crimsonwitchofflames" count=4;
+hutao add stats hp=4780 cd=0.854 cr=0.641 er=0.33 hp%=0.396 atk=344 def=19 em=208 pyro%=0.466;
+
+yelan char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+yelan add weapon="favoniuswarbow" refine=5 lvl=90/90;
+yelan add set="emblemofseveredfate" count=4;
+yelan add stats hp=4780 cd=0.854 cr=0.641 er=0.33 hp%=0.763 atk=344 def=19 em=61 hydro%=0.466;
+
+xingqiu char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+xingqiu add weapon="sacrificialsword" refine=5 lvl=90/90;
+xingqiu add set="emblemofseveredfate" count=4;
+xingqiu add stats hp=4780 cd=0.854 cr=0.641 er=0.33 atk%=0.763 atk=344 def=19 em=61 hydro%=0.466;
+
+zhongli char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+zhongli add weapon="blacktassel" refine=5 lvl=90/90;
+zhongli add set="tenacityofthemillelith" count=4;
+zhongli add stats hp=6812 hp%=1.643 er=0.77 cr=0.132 em=141 atk=344 def=19;
+
+active zhongli;
+while 1 {
+  if .zhongli.skill.ready { zhongli skill[hold=1]; }
+  let firstSkill = .xingqiu.skill.ready;
+  if .xingqiu.skill.ready { xingqiu skill; }
+  if .xingqiu.burst.ready { xingqiu burst; }
+  if .xingqiu.skill.ready && firstSkill && .xingqiu.status.sacrificial-cd > 0 { xingqiu skill; }
+  if .yelan.skill.ready { yelan skill; }
+  if .yelan.burst.ready { yelan burst; }
+  if .hutao.skill.ready { hutao skill; }
+  for let i = 0; i < 4; i = i + 1 {
+    hutao attack:2;
+    if .hutao.charge.ready { hutao charge; }
+    hutao jump;
+  }
+  if .hutao.burst.ready { hutao burst; }
+}

@@ -2,11 +2,12 @@ import assert from 'node:assert/strict'
 import { test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { simulate } from '../lib/engine.ts'
-import { verify } from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 import { parseSample } from '../lib/sample.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
 import { initial } from '../public/settings.ts'
 import { build } from '../public/builds.ts'
+import { damageFormula } from '../public/hit-formula.ts'
 import { prepare } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 
@@ -26,20 +27,37 @@ for (const [tag, ids] of [
     input.enemy.count = 2
     const {base, team} = prepare(input)
     const script = plans(team).find(p => p.driver === ids[0]).script
-    const sample = await simulate(base + script + '\n', true)
+    const sample = await simulate(base + script + '\n', true, undefined, false, 1)
     const {hits} = parseSample(sample)
+    const names = team.map(c => c.name)
+    const checkFormula = hit => {
+      const formula = damageFormula(hit, names)
+      assert.ok(Math.abs(formula.delta) < 1e-7)
+      assert.deepEqual(formula.differences, [])
+      return formula
+    }
     const shared = hits.filter(h => h.tag === tag)
-    assert.ok(shared.length > 0)
+    assert.equal(new Set(shared.map(h => h.target)).size, 2)
     for (const h of shared) {
       assert.ok(h.contributors?.length)
       const total = h.contributors.reduce((s,p) => s + p.damage*p.mult, 0)
       assert.ok(Math.abs(total - h.calc.base_dmg) < 1e-6)
       assert.ok(h.contributors.every(p => p.level > 0 && Number.isFinite(p.em)))
       assert.equal(h.calc.em, undefined)
+      const formula = checkFormula(h)
+      assert.equal(formula.status, 'partial')
+      assert.ok(formula.limits.includes('基础伤害加成只记录了合计。'))
+      for (const [i, part] of h.contributors.entries()) {
+        assert.equal(part.base_damage_mods, undefined)
+        assert.equal(part.mult, [.6, .3, .05, .05][i])
+        assert.ok(formula.symbolic.includes(names[part.index] + '权重'))
+      }
     }
     for (const hit of hits.filter(h => [32,33,34,36,37].includes(h.tag))) {
       assert.equal(hit.contributors, undefined)
       assert.ok(hit.calc.char_lvl > 0)
+      assert.equal(hit.calc.base_damage_mods, undefined)
+      checkFormula(hit)
     }
   })
 }

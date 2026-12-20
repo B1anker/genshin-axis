@@ -6,7 +6,7 @@ import { initial } from '../public/settings.ts'
 import { build } from '../public/builds.ts'
 import { prepare } from '../lib/config.ts'
 import { simulate, summary } from '../lib/engine.ts'
-import { verify } from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 const team = ids => ids.split(' ').map(id => ({id}))
 const national = team('raidenshogun xingqiu bennett xiangling')

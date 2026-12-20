@@ -3,6 +3,8 @@
 // out of the selection step.
 import {createHash} from 'node:crypto'
 import {writeFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {outputDir} from './validation/output.ts'
 import {cases,adaptiveConfig} from './validation/ice.ts'
 import {fixtureBuilds,traceVideo} from './validate-video.ts'
 import {summarizeEnergy} from './validate-energy.ts'
@@ -97,4 +99,4 @@ const misses=batch.trials.filter(t=>t.newQ<6).flatMap(audit)
 const example=replay(batch.trials.find(t=>t.seed===ref.video.trace.seed))
 for(const {seed,baseline,adaptive,paired} of [batch,holdout])console.log(seed,{baseline,adaptive,paired})
 const report={id:fixture.id,configSha256,measuredDps:ref.measuredDps,...batch,adaptive:{...batch.adaptive,...winner},holdout,training,misses,example}
-writeFileSync(new URL('../examples/validation/policy.json',import.meta.url),JSON.stringify(report,null,2)+'\n')
+writeFileSync(join(outputDir(),'policy.json'),JSON.stringify(report,null,2)+'\n')

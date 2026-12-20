@@ -2,7 +2,8 @@
 // replay one observed crit at a time. No part of ranking uses these overrides.
 import {writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-import {resolve} from 'node:path'
+import {resolve,join} from 'node:path'
+import {outputDir} from './validation/output.ts'
 import {fileURLToPath} from 'node:url'
 import {cases,originalConfig,withNormals} from './validation/ice.ts'
 import {cycles,skills} from './validation/ice-evidence.ts'
@@ -116,6 +117,6 @@ export async function compareEnergy(){
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const result=await compareEnergy()
-  writeFileSync(new URL('../examples/validation/energy.json',import.meta.url),JSON.stringify(result)+'\n')
-  writeFileSync(new URL('../examples/validation/energy.md',import.meta.url),energyMarkdown(result))
+  writeFileSync(join(outputDir(),'energy.json'),JSON.stringify(result)+'\n')
+  writeFileSync(join(outputDir(),'energy.md'),energyMarkdown(result))
 }

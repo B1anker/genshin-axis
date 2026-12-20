@@ -1,0 +1,8 @@
+use: pipeline
+kind: weapon
+name: alleyhunter
+
+abilities:
+  - name: default
+    params:
+      stacks: Number of stacks to gain at the beginning. Default 0, maximum 10.

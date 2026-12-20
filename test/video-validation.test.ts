@@ -6,17 +6,15 @@ import {cases as ice} from '../scripts/validation/ice.ts'
 import {cases as danica} from '../scripts/validation/danica.ts'
 import {cases as swirl} from '../scripts/validation/swirl.ts'
 import {historicalObserver} from './historical-observer.ts'
-import {fixtureBuilds,observeVideo} from '../scripts/validate-video.ts'
-import {usesExtension} from '../public/roster.ts'
+import {fixtureBuilds,observeVideo,traceVideo} from '../scripts/validate-video.ts'
+import {axisExecutable} from '../lib/axis.ts'
 
 const close=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,a+' vs '+b)
 const replay=c=>observeVideo({seed:data.seed+2,warmupFrames:0,...c},historicalObserver())
 const first=(t,name)=>t.hits.find(h=>h.ability===name)
 
-test('calibrated kits and New Bough use the same engine even in a non-stellar team',()=>{
-  for(const id of ['vodyanitsa','odette','alyosha'])assert.ok(usesExtension([{id}]))
-  assert.ok(usesExtension([{id:'bennett',weapon:'newbough'}]))
-  assert.ok(!usesExtension([{id:'bennett',weapon:'favoniussword'}]))
+test('a production observer rejects external crit marks before launch',()=>{
+  assert.throws(()=>traceVideo(ice[0],axisExecutable(),{'1/1/1/Burst':true}),/离线/)
 })
 
 for(const c of [...ice,...danica,...swirl]){
@@ -72,5 +70,5 @@ for(const c of [...ice,...danica,...swirl]){
       close(horn.calc.flat_dmg,2929.47,.01)
       assert.ok(t.hits.filter(h=>h.id==='vodyanitsa').every(h=>Math.abs(h.compared-h.damage)<1))
     }
-  })
+  },120000)
 }

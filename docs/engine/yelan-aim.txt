@@ -1,0 +1,9 @@
+options iteration=1 duration=10;
+target lvl=100 resist=0.1;
+yelan char lvl=90/90 cons=0 talent=9,9,9;
+yelan add weapon="favoniuswarbow" refine=5 lvl=90/90;
+active yelan;
+yelan aim;
+yelan attack:8;
+yelan aim;
+wait(420);

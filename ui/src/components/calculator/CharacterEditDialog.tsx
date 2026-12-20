@@ -34,7 +34,7 @@ import {
 } from '@/components/common/GenshinMedia'
 import { GearPickerDialog } from './GearPickerDialog'
 import { aggregate, build, mainOptions, subOptions } from '@public/builds.ts'
-import { allowedSwitches, switches, type EngineId } from '@public/mechanics.ts'
+import { allowedSwitches, switches } from '@public/mechanics.ts'
 import { maxRefine, weaponInfo } from '@public/gear.ts'
 import { effectStage } from '@public/sets.ts'
 import { bonusText, combatSkills, effectiveInput } from '@public/talent-editor.ts'
@@ -152,7 +152,6 @@ export function CharacterEditDialog({
   initialSlot = 0,
   state,
   db,
-  engineId = 'standard' as EngineId,
   onApplyTeam,
 }) {
   const [slotIndex, setSlotIndex] = useState(initialSlot ?? 0)
@@ -191,7 +190,7 @@ export function CharacterEditDialog({
     () => (char ? db.weapons.filter(w => w.weaponType === char.weaponType) : []),
     [db.weapons, char]
   )
-  const unlocks = useMemo(() => (char ? Object.entries(switches(char.id, engineId)) : []), [char, engineId])
+  const unlocks = useMemo(() => (char ? Object.entries(switches(char.id)) : []), [char])
 
   const equipped = useMemo(
     () => charWeapons.find(w => w.id === activeSlot?.draft?.weapon) ?? charWeapons[0],

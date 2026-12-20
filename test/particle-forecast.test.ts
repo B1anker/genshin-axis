@@ -31,7 +31,7 @@ async function inspect(config){
   return {...replay,readings}
 }
 
-for(const [engine,teammate] of [['standard','keqing'],['extension','odette']]){
+for(const [engine,teammate] of [['Keqing','keqing'],['Odette','odette']]){
   const read=`print(f()," ",.xingqiu.incoming," ",.xingqiu.incomingoff," ",.xingqiu.arrival,
     " ",.xingqiu.energy," ",.xingqiu.onfield," ",.${teammate}.incoming," ",.skirk.incoming);`
   const q='if .xingqiu.burst.ready { xingqiu burst; }'

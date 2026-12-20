@@ -191,7 +191,8 @@ export function reactionEffects(stats,tag,index,team) {
   const rows = baseDamageEffects(stats,tag,team)
   if (!stats.react_bonus) return rows
   const label = tag >= 35 ? '星反应' : tag >= 30 ? '月反应' : '反应'
-  for (const [key,value] of Object.entries(stats.reaction_mods ?? {})) {
+  for (const key of Object.keys(stats.reaction_mods ?? {}).sort()) {
+    const value = stats.reaction_mods[key]
     if (!Number.isFinite(value) || !value) continue
     const effect = reactionSource(key,index,team)
     if (effect) rows.push({...effect,key,detail:label+'增伤 '+percent(value)})
@@ -253,7 +254,9 @@ export function appliedEffects(logs,hit,team) {
   // Shared hits have a synthetic snapshot. Their CR/CD/EM belong to the
   // individual contributors; only the enemy modifiers apply to the aggregate.
   if (!hit.shared) {
-    for (const [key,lines] of Object.entries(logs)) add(key,lines)
+    // Snapshot entries come from an unordered Go map. Preserve the separate
+    // ordered modifier pairs and the chronological hit list.
+    for (const key of Object.keys(logs).sort()) add(key,logs[key])
     pairs('pre_damage_mods')
     // A direct reaction's flat damage is added after the reaction multiplier.
     if (hit.reaction && (!directTags.has(hit.tag) || calc.talent))

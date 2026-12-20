@@ -5,7 +5,7 @@ import { initial, presets } from '../public/settings.ts'
 import { build } from '../public/builds.ts'
 import { Invalid } from '../lib/config.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
-import { verify } from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<tolerance, a+' vs '+b)

@@ -1,0 +1,40 @@
+﻿PR 运行器落地路径	行	调用	动作	涉及的非合并提交
+internal/artifacts/blizzard/blizzard.go	64	Subscribe	对照 G109 后的订阅语义	G109
+internal/artifacts/disenchantmentindeepshadow/disenchantmentindeepshadow.go	80	Subscribe	对照 G109 后的订阅语义	G072 G109
+internal/characters/anastasya/cons.go	126	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	K076 K089 K094 K099 K100 K117
+internal/characters/anastasya/cons.go	214	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	K076 K089 K094 K099 K100 K117
+internal/characters/anastasya/stellar.go	95	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	K076 K096
+internal/characters/columbina/asc.go	40	Subscribe	对照 G109 后的订阅语义	G109
+internal/characters/columbina/cons.go	44	Subscribe	对照 G109 后的订阅语义	G109
+internal/characters/columbina/cons.go	205	Subscribe	对照 G109 后的订阅语义	G109
+internal/characters/flins/asc.go	84	Subscribe	对照 G109 后的订阅语义	G109
+internal/characters/flins/cons.go	184	Subscribe	对照 G109 后的订阅语义	G109
+internal/characters/illuga/asc.go	37	Subscribe	对照 G109 后的订阅语义	G109
+internal/characters/ineffa/asc.go	105	Subscribe	对照 G109 后的订阅语义	G109
+internal/characters/ineffa/cons.go	162	Subscribe	对照 G109 后的订阅语义	G109
+internal/characters/linnea/asc.go	110	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	G119 K002 K006 K010
+internal/characters/linnea/cons.go	47	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	G119 K002 K006 K010
+internal/characters/linnea/cons.go	256	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	G119 K002 K006 K010
+internal/characters/linnea/cons.go	301	Emit	归入共享贡献结算，保持回调和时序	G119 K002 K006 K010
+internal/characters/mizuki/cons.go	350	Subscribe	对照 G109 后的订阅语义	G083 G109 K017
+internal/characters/mona/cons.go	195	Subscribe	对照 G109 后的订阅语义	G109
+internal/characters/odette/cons.go	308	Subscribe	对照 G109 后的订阅语义	G109
+internal/characters/odette/stellar.go	67	Subscribe	对照 G109 后的订阅语义	G056 G109 K021
+internal/characters/sandrone/cons.go	170	Subscribe	对照 G109 后的订阅语义	G098 G109 K002 K006 K016
+internal/characters/sandrone/stellar.go	52	Subscribe	对照 G109 后的订阅语义	G098 G109 K016 K021
+internal/characters/sara/cons.go	39	Subscribe	对照 G109 后的订阅语义	G109
+internal/characters/traveler/common/cryo/stellar.go	60	Subscribe	对照 G109 后的订阅语义	G056 G109 K021
+internal/characters/vesna/asc.go	131	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	K002 K006 K020 K042
+internal/characters/vesna/cons.go	149	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	K002 K006 K020 K046 K048 K119
+internal/characters/vodyanitsa/asc.go	145	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	G113 K002 K006 K021
+internal/characters/vodyanitsa/cons.go	63	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	G113 K002 K006 K021
+internal/characters/vodyanitsa/cons.go	187	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	G113 K002 K006 K021
+internal/characters/zibai/asc.go	103	Subscribe	对照 G109 后的订阅语义	G048 G109 K002 K006 K014
+internal/characters/zibai/cons.go	186	Subscribe	对照 G109 后的订阅语义	G048 G109 K002 K006 K014
+internal/weapons/bow/silverdawn/silverdawn.go	82	Subscribe	G109 未覆盖此路径，手动接入贡献前处理	K113 K115
+internal/weapons/catalyst/nocturnes/nocturnes.go	84	Subscribe	对照 G109 后的订阅语义	G099 G108 G109
+internal/weapons/sword/whitelakefrostfeather/whitelakefrostfeather.go	143	Subscribe	对照 G109 后的订阅语义	G055 G109
+pkg/reactable/lunarcharged.go	138	Emit	归入共享贡献结算，保持回调和时序	G109 K002 K006 K034
+pkg/reactable/lunarcrystallize.go	181	Emit	归入共享贡献结算，保持回调和时序	G109 G119 K002 K006 K034
+pkg/reactable/stellarswirl.go	96	Emit	归入共享贡献结算，保持回调和时序	G005 G056 G057 G105 G109 G113 K002 K006 K021 K030 K034 K076
+pkg/simulation/setup.go	169	Subscribe	对照 G109 后的订阅语义	G104 G109 K124 K126 K130 K133

@@ -1,0 +1,6 @@
+use: pipeline
+kind: weapon
+name: prototypecrescent
+
+shortcuts:
+  - crescent

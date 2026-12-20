@@ -1,10 +1,11 @@
 // Timing evidence is independent of the damage amounts. The observer is
 // private: the clip's animation cadence must not affect other rotations.
-import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync} from 'node:fs'
+import {outputDir} from './validation/output.ts'
 import {join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {configs,calibration,withPreviousObserver,observations,runSample,align,batch} from './validate-recording.ts'
-import {rosterBinaries} from './kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 import {traceVideo} from './validate-video.ts'
 import {critExpectation} from './validate-cross.ts'
 
@@ -65,19 +66,7 @@ export function measure(){
 }
 
 export function measuredProfile({dance,openingDelay,hitDelay},early=0){
-  return (overlay,root)=>{
-    const edit=(file,from,to)=>{
-      const path=overlay[join(root,'internal/characters',file)]
-      const src=readFileSync(path,'utf8')
-      if(src.split(from).length!==2)throw Error('时序探针失效 '+file)
-      writeFileSync(path,src.replace(from,to))
-    }
-    edit('anastasya/cons.go','}, skillDoomHitmarks[2][len(skillDoomHitmarks[2])-1])','}, '+hitDelay+')')
-    edit('odette/skill.go','[]int{112, 127}','[]int{'+dance.join(', ')+'}')
-    // Keep the initial Hydro application independent of the moving horn.
-    edit('vodyanitsa/skill.go','skillHitmark+skillFirstTick)',openingDelay+')')
-    if(early)edit('anastasya/attack.go','}, marks[0])\n    }','}, marks[0]-'+early+')\n    }')
-  }
+  return {dance,firstHorn:openingDelay,c6Delay:hitDelay,advance:early}
 }
 
 function inspect(binary,script){
@@ -106,7 +95,7 @@ function inspect(binary,script){
 
 export function replayWindows(iterations=160){
   const timing=measure()
-  const normal=rosterBinaries().observer
+  const normal=axisExecutable()
   const controls=Object.fromEntries(Object.entries(replayInputs).map(([key,script])=>[key,inspect(normal,script)]))
   const before=JSON.parse(readFileSync(new URL('../public/recording.json',import.meta.url),'utf8'))
   const marks=new Map(before.rows.filter(r=>r.ordinal).map(r=>[r.ordinal,r.before.crit]))
@@ -138,8 +127,6 @@ export function replayWindows(iterations=160){
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const outIdx=process.argv.indexOf('--out')
-  const outDir=outIdx>=0?resolve(process.argv[outIdx+1]):undefined
-  const target=outDir?(mkdirSync(outDir,{recursive:true}),join(outDir,'recording-timing.json')):new URL('../public/recording-timing.json',import.meta.url)
+  const target=join(outputDir(),'recording-timing.json')
   writeFileSync(target,JSON.stringify(replayWindows())+'\n')
 }

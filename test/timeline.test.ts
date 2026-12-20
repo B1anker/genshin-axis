@@ -1,6 +1,6 @@
 import { beforeAll, describe, test } from 'bun:test'
 import assert from 'node:assert/strict'
-import {verify} from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 import {prepare} from '../lib/config.ts'
 import {simulate} from '../lib/engine.ts'
 import {matchesReplay} from '../lib/replay.ts'

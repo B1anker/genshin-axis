@@ -1,6 +1,6 @@
 import {prepare} from './config.ts'
 import {simulate} from './engine.ts'
-import {resolveEngineIdForTeam,selectRuntimeForTeam,type RuntimeOptions} from './engine-runtime.ts'
+import {verifyRuntime,type RuntimeOptions} from './axis.ts'
 import {modifierName} from './modifier-names.ts'
 import {talentLevels} from './talents.ts'
 
@@ -30,15 +30,11 @@ function modifiers(log, c, team) {
 }
 
 export async function initialPanel(input: any, signal?: AbortSignal, runtimeOpts?: RuntimeOptions) {
-  const prelimEngineId =
-    Array.isArray(input?.team) && input.team.length === 4
-      ? resolveEngineIdForTeam(input.team, runtimeOpts)
-      : 'standard'
-  const {team,base}=prepare(input, prelimEngineId)
-  const runtime=selectRuntimeForTeam(team, runtimeOpts)
+  const {team,base}=prepare(input)
+  const runtime=verifyRuntime(runtimeOpts)
   // This request has no rotation. Use the first party slot as the initial
   // active character throughout. The one wait is solely a valid CLI script.
-  const sample=await simulate(base+'active '+team[0].id+';\nwait(1);\n',true,signal,false,undefined,runtime)
+  const sample=await simulate(base+'active '+team[0].id+';\nwait(1);\n',true,signal,false,undefined,runtime,true)
   const characters=team.map((c,i)=>{
     const detail=sample.character_details[i]
     if(detail?.name!==c.id || detail.snapshot?.length!==slots.length || !detail.snapshot.every(Number.isFinite))
@@ -68,5 +64,53 @@ export async function initialPanel(input: any, signal?: AbortSignal, runtimeOpts
     engineId:runtime.engineId,
     engineMode:runtime.mode,
     buildId:runtime.buildId
+  }
+}
+
+// Identical panels share a child process, but each HTTP request owns its
+// cancellation. A disconnected client must not cancel another client's panel.
+export function createPanelCache(runtimeOpts: RuntimeOptions, compute = initialPanel) {
+  type Panel = Awaited<ReturnType<typeof initialPanel>>
+  type Job = { controller: AbortController, clients: number, result: Promise<Panel> }
+  const cache = new Map<string, Panel>()
+  const pending = new Map<string, Job>()
+
+  return async function cachedPanel(input: any, signal?: AbortSignal) {
+    signal?.throwIfAborted()
+    const {base} = prepare(input)
+    const {buildId} = verifyRuntime(runtimeOpts)
+    const key = JSON.stringify([buildId, base])
+    const hit = cache.get(key)
+    if (hit) {
+      cache.delete(key)
+      cache.set(key, hit)
+      return hit
+    }
+    let job = pending.get(key)
+    if (!job) {
+      const controller = new AbortController()
+      const result = compute(input, controller.signal, runtimeOpts).then(panel => {
+        controller.signal.throwIfAborted()
+        cache.set(key, panel)
+        if (cache.size > 32) cache.delete(cache.keys().next().value!)
+        return panel
+      }).finally(() => {
+        if (pending.get(key)?.controller === controller) pending.delete(key)
+      })
+      job = {controller, clients: 0, result}
+      pending.set(key, job)
+    }
+    job.clients++
+    return new Promise<Panel>((resolve, reject) => {
+      function cancel() {
+        reject(signal.reason)
+        if (--job.clients === 0 && pending.get(key) === job) {
+          pending.delete(key)
+          job.controller.abort()
+        }
+      }
+      signal?.addEventListener('abort', cancel, {once:true})
+      job.result.then(resolve, reject).finally(() => signal?.removeEventListener('abort', cancel))
+    })
   }
 }

@@ -1,0 +1,11 @@
+use: pipeline
+kind: weapon
+name: swordofnarzissenkreuz
+
+shortcuts:
+  - narzissenkreuz
+
+abilities:
+  - name: default
+    params:
+      arkhe: 0 for Pneuma, 1 for Ousia (default).

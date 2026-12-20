@@ -1,16 +1,15 @@
 // Local two-clip audit. Simulate first. HUD amounts never affect input,
 // RNG, action timing, resource checks or the selection of the reference seed.
-import {mkdirSync,readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs'
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve,join} from 'node:path'
-import {tmpdir} from 'node:os'
-import {compile,traceOverlay} from './trace.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
 import input from '../public/recording-team.json' with {type:'json'}
 import {prepare} from '../lib/config.ts'
 import {parseSample} from '../lib/sample.ts'
-import {rosterBinaries,revision,combatOverlay} from './kqm.ts'
-import {getKqmSourceRoot} from './build-sources.ts'
+import {axisExecutable,verifyRuntime} from '../lib/axis.ts'
+import {outputDir} from './validation/output.ts'
+import {offline,ablation,type Probe,type Observer} from './validation/probe.ts'
 import {traceVideo} from './validate-video.ts'
 import {abilityName} from '../public/ability-names.ts'
 import {reactions,elementNames} from '../public/ui.ts'
@@ -106,7 +105,7 @@ function compare(v:any,h:any,marks?:any):Record<string,any>{
   }
   return {...v,...evidence,id,name:cast.get(id),status:!h?'missing':!v?'extra':'matched',
     simT:h?round(h.frame/60):null,frame:h?.frame??null,raw:h?round(h.damage):null,
-    skill:h?abilityName(h.id,h.ability,h.tag,true):null,crit,simCrit:h?.crit??null,
+    skill:h?abilityName(h.id,h.ability,h.tag):null,crit,simCrit:h?.crit??null,
     compared:h?round(compared):null,element:elementNames[element],reaction:reactions[h?.reaction]??'',
     layers:h?.calc?.polestar_stacks??null,field:h?.calc?.reaction_coefficient??null}
 }
@@ -154,8 +153,8 @@ export function criticalSummary(samples){
     p10:pct(.1),p90:pct(.9),atOrAbove:scores.filter(x=>x>=reported).length}
 }
 
-export function batch(iterations:number,binary:string,script=config,marks?:any,inspectRun?:any){
-  if(!binary)throw Error('请先运行 bun run trace')
+export function batch(iterations:number,binary:Observer,script=config,marks?:any,inspectRun?:any){
+  const revision=verifyRuntime().version
   const actual=observations()
   const runs=[],burstCounts={}
   const extraSkill=actual.filter(r=>r.id==='anastasya'&&[10.68,43.08,67.50].includes(r.t)).map(r=>r.ordinal)
@@ -303,21 +302,15 @@ export function assemble(before:any,strict:any,pulse:any,replay:any,legacy?:any)
 
 // The original recording experiments must remain reproducible even
 // when a measured timing graduates to the production roster.
-export function withPreviousObserver(fn:any,options:Record<string,any>={precision:{honorTiming:false,applicationTimer:false,handoff:false}},experiment?:any){
-  const root=getKqmSourceRoot(options?.engineRoot)
-  const folder=mkdtempSync(join(tmpdir(),'teyvat-recording-control-'))
-  try{
-    const binary=join(folder,process.platform==='win32'?'observe.exe':'observe')
-    const overlay=combatOverlay(folder,options)
-    experiment?.(overlay,root)
-    compile(root,folder,traceOverlay(root,folder,overlay),'observe',binary,options?.engineRoot)
-    return fn(binary)
-  }finally{rmSync(folder,{recursive:true,force:true})}
+export function withPreviousObserver(fn:any,options:Record<string,any>={precision:{honorTiming:false,applicationTimer:false,handoff:false}},experiment?:Probe){
+  const probe=options.timing===false
+    ? {oldTiming:true,oldICD:true,oldHonor:true,oldAnchor:true}
+    : ablation(options.precision??{})
+  return fn(offline({...probe,...experiment}))
 }
 
 export function audit(iterations=160){
-  const current=rosterBinaries()?.observer
-  if(!current)throw Error('请先运行 bun run trace')
+  const current=axisExecutable()
   const before=withPreviousObserver(binary=>batch(iterations,binary),{timing:false})
   const marks=new Map(before.rows.filter(r=>r.ordinal).map(r=>[r.ordinal,r.crit]))
   const live=Object.values(configs).map(c=>batch(iterations,current,c,marks)) as [any,any,any]
@@ -325,21 +318,14 @@ export function audit(iterations=160){
   return assemble(before,...live,legacy)
 }
 
-export function publish(data: any, outDir?: string){
-  if (outDir) {
-    mkdirSync(outDir, { recursive: true })
-    for (const [name, script] of Object.entries(configs)) writeFileSync(join(outDir, name + '.txt'), script)
-    writeFileSync(join(outDir, 'recording.json'), JSON.stringify(data) + '\n')
-    return
-  }
-  for(const [name,script] of Object.entries(configs))writeFileSync(new URL(name+'.txt',dir),script)
-  writeFileSync(new URL('../public/recording.json',import.meta.url),JSON.stringify(data)+'\n')
+export function publish(data: any, outDir=outputDir()){
+  mkdirSync(outDir, { recursive: true })
+  for (const [name, script] of Object.entries(configs)) writeFileSync(join(outDir, name + '.txt'), script)
+  writeFileSync(join(outDir, 'recording.json'), JSON.stringify(data) + '\n')
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const outIdx=process.argv.indexOf('--out')
-  const outDir=outIdx>=0?resolve(process.argv[outIdx+1]):undefined
   const data=audit()
-  publish(data,outDir)
+  publish(data)
   for(const sample of [data.before,data.legacy,data,data.calibrated,data.revised]){
     const {mean,p10,p90,matchedDps,metrics,completeCount}=sample
     console.log({mean,p10,p90,matchedDps,metrics,completeCount})

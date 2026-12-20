@@ -7,7 +7,7 @@ import { prepare, Invalid } from '../lib/config.ts'
 import { plans } from '../lib/planner.ts'
 import { search, simulate } from '../lib/engine.ts'
 import { parseSample } from '../lib/sample.ts'
-import { verify } from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 const example=(name?: string): any=>({...initial(catalog,name),duration:40,iterations:12})
