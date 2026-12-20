@@ -83,7 +83,7 @@ func (c *char) c6() {
 			switch c.getRadiance() {
 			case radianceStellarConduct:
 				active.AddReactBonusMod(character.ReactBonusMod{
-					Base: modifier.NewBase("diona-revelation-c6-ssc", -1),
+					Base: modifier.NewBaseWithHitlag("diona-revelation-c6-ssc", 120),
 					Amount: func(ai info.AttackInfo) float64 {
 						switch ai.AttackTag {
 						case
@@ -96,7 +96,7 @@ func (c *char) c6() {
 				})
 			case radianceStellarSwirl:
 				active.AddReactBonusMod(character.ReactBonusMod{
-					Base: modifier.NewBase("diona-revelation-c6-ssw", -1),
+					Base: modifier.NewBaseWithHitlag("diona-revelation-c6-ssw", 120),
 					Amount: func(ai info.AttackInfo) float64 {
 						switch ai.AttackTag {
 						case

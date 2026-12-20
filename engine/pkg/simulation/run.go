@@ -314,7 +314,13 @@ func (s *Simulation) stopCheck() bool {
 		if s.noMoreActions {
 			return true
 		}
-		if limit := s.cfg.Settings.DamageModeDuration; limit > 0 && s.C.F >= int(limit*60) {
+		// A damage-mode rotation can keep issuing actions without killing
+		// the target. Bound it without changing the caller's shared settings.
+		limit := s.cfg.Settings.DamageModeDuration
+		if limit <= 0 {
+			limit = 600
+		}
+		if s.C.F >= int(limit*60) {
 			return true
 		}
 		// stop if all targets are reporting dead
