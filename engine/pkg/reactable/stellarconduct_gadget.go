@@ -40,20 +40,22 @@ var stellarConductBuff = []float64{
 
 type PolestarField struct {
 	*gadget.Gadget
-	mCryo     []float64
-	mElectro  []float64
-	fieldArea info.AttackPattern
-    period, remainder int // thousandths of a simulation frame
+	mCryo             []float64
+	mElectro          []float64
+	fieldArea         info.AttackPattern
+	period, remainder int // thousandths of a simulation frame
 }
 
 func (r *Reactable) newPolestarField() *PolestarField {
 	p := &PolestarField{}
 
 	p.Gadget = gadget.New(r.core, r.core.Combat.Player().Pos(), 1, info.GadgetTypPolestarField)
-	p.period = int(r.core.Flags.Custom["polestar-ms"])*60
-    if p.period == 0 { p.period = sscThinkInterval*1000 }
-    p.remainder = 500 // nearest frame, carry the fraction to the next pulse
-	p.Duration = sscFieldDur
+	p.period = int(r.core.Flags.Custom["polestar-ms"]) * 60
+	if p.period == 0 {
+		p.period = sscThinkInterval * 1000
+	}
+	p.remainder = 500 // nearest frame, carry the fraction to the next pulse
+	p.resetDuration()
 	p.mCryo = make([]float64, attributes.EndStatType)
 	p.mElectro = make([]float64, attributes.EndStatType)
 	p.OnThinkInterval = p.refreshBuffs
@@ -104,6 +106,9 @@ func (p *PolestarField) HandleAttack(atk *info.AttackEvent) float64 { return 0 }
 
 func (p *PolestarField) resetDuration() {
 	p.Duration = sscFieldDur
+	if probe := p.Core.Probe(); probe != nil && probe.LongField {
+		p.Duration += 60
+	}
 }
 
 func (p *PolestarField) subscriptionKey() string {
@@ -122,9 +127,9 @@ func (p *PolestarField) unsub() {
 }
 
 func (p *PolestarField) refreshBuffs() {
-    p.remainder += p.period
-    p.ThinkInterval = p.remainder / 1000
-    p.remainder %= 1000
+	p.remainder += p.period
+	p.ThinkInterval = p.remainder / 1000
+	p.remainder %= 1000
 	oldStacks := int(p.Core.Flags.Custom[PolestarFieldStacksKey])
 	newStacks := int(p.Core.Flags.Custom[sscRecordKey])
 	newStacks += int(p.Core.Flags.Custom[PolestarFieldBonusStacksKey])

@@ -38,11 +38,12 @@ func init() {
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
 	marks := burstHitmarks
-    if c.getMaid() == maidDefend {
-        first := burstHitmarks[0]
-        marks = []int{first, first+7, first+15, first+30, burstHitmarks[4]}
-    }
-    for i, delay := range marks {
+	probe := c.Core.Probe()
+	if (probe == nil || !probe.OldContacts) && c.getMaid() == maidDefend {
+		first := burstHitmarks[0]
+		marks = []int{first, first + 7, first + 15, first + 30, burstHitmarks[4]}
+	}
+	for i, delay := range marks {
 		c.QueueCharTask(func() {
 			ai := info.AttackInfo{
 				ActorIndex:       c.Index(),
@@ -69,10 +70,14 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 
 			ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2)
 			if (i == 0 || i == 4) && c.getRadiance() == radianceStellarConduct {
-				ai.CritGroup = make(info.CritGroup)
+				if probe == nil || !probe.OldLink {
+					ai.CritGroup = make(info.CritGroup)
+				}
 				extra := ai
 				mult := burst1SSC[c.TalentLvlBurst()]
-				if i == 4 { mult = burst5SSC[c.TalentLvlBurst()] }
+				if i == 4 {
+					mult = burst5SSC[c.TalentLvlBurst()]
+				}
 				c.toStellar(&extra, mult)
 				c.Core.QueueAttack(extra, ap, 0, 0)
 			}
@@ -81,7 +86,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	}
 
 	c.burstStart = c.Core.F + buffDelay
-	if c.getMaid() == maidDefend { c.burstStart = c.Core.F }
+	if (probe == nil || !probe.OldGuard) && c.getMaid() == maidDefend {
+		c.burstStart = c.Core.F
+	}
 	c.burstWill = true
 	c.burstATK = c.SelectStat(true, attributes.BaseATK, attributes.ATKP, attributes.ATK).TotalATK()
 	c.AddStatus(burstKey, 20*60, false)

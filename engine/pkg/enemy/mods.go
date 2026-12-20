@@ -67,7 +67,11 @@ func (e *Enemy) DeleteDefMod(key string)    { e.deleteMod(key) }
 
 // Active.
 func (e *Enemy) modIsActive(key string) bool {
-	_, ok := modifier.FindCheckExpiry(&e.mods, key, e.Core.F)
+	frame := e.Core.F
+	if probe := e.Core.Probe(); probe != nil && (probe.OldVideo || probe.OldTiming) {
+		frame--
+	}
+	_, ok := modifier.FindCheckExpiry(&e.mods, key, frame)
 	return ok
 }
 func (e *Enemy) StatusIsActive(key string) bool    { return e.modIsActive(key) }

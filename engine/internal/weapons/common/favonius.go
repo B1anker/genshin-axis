@@ -47,7 +47,10 @@ func (b *Favonius) NewWeapon(c *core.Core, char *character.CharWrapper, p info.W
 		if char.StatusIsActive(icdKey) {
 			return
 		}
-		if c.Rand.Float64() > prob {
+		// The isolated R5 experiment holds subsequent random draws fixed.
+		p := c.Probe()
+		isolated := p != nil && prob == 1 && p.Isolated != "" && p.Isolated == c.ProbeKey(atk, args[0].(info.Target).Key())
+		if !isolated && c.Rand.Float64() > prob {
 			return
 		}
 		c.Log.NewEvent("favonius proc'd", glog.LogWeaponEvent, char.Index())

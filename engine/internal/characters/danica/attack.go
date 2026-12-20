@@ -44,7 +44,9 @@ func init() {
 
 func (c *char) Attack(p map[string]int) (action.Info, error) {
 	anchor := c.StatusIsActive(skillKey)
-    if c.getMaid() == maidCombat { c.NormalCounter = max(c.NormalCounter, min(3, c.purges)) }
+	if c.getMaid() == maidCombat {
+		c.NormalCounter = max(c.NormalCounter, min(3, c.purges))
+	}
 
 	ai := info.AttackInfo{
 		ActorIndex:         c.Index(),
@@ -62,30 +64,36 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 	}
 
 	counter := c.NormalCounter
-    if anchor {
-        ai.Abil = fmt.Sprintf("Storm Anchor Normal %v", counter+1)
-        ai.Element = attributes.Electro
-        ai.IgnoreInfusion = true
-        ai.Mult = skillAttack[counter][c.TalentLvlSkill()]
-    }
-    speed := c.Stat(attributes.AtkSpd)
+	if anchor {
+		ai.Abil = fmt.Sprintf("Storm Anchor Normal %v", counter+1)
+		ai.Element = attributes.Electro
+		ai.IgnoreInfusion = true
+		ai.Mult = skillAttack[counter][c.TalentLvlSkill()]
+	}
+	speed := c.Stat(attributes.AtkSpd)
 	impact := frames.AtkSpdAdjust(attackHitmarks[counter], speed)
 	follow := frames.NewAttackFunc(c.Character, attackFrames)
 	length := attackFrames[counter][action.InvalidAction]
 	lastHit := impact
 	cut := anchor && counter == 2 && p["cut"] == 1
 	if anchor {
-		first := [4]int{17,19,15,40}[counter]
-		nextNormal := [4]int{32,37,42,106}[counter]
+		first := [4]int{17, 19, 15, 40}[counter]
+		nextNormal := [4]int{32, 37, 42, 106}[counter]
 		gap := 0
-		if counter == 2 && !cut { gap = c.n3Gap }
+		if counter == 2 && !cut {
+			gap = c.n3Gap
+		}
 		adjust := func(n int) int { return frames.AtkSpdAdjust(c.scaled(n), speed) }
 		impact, lastHit = adjust(first), adjust(first+gap)
 		length = adjust(length)
 		follow = func(next action.Action) int {
-			if next == action.ActionAttack { return adjust(nextNormal) }
-			if attackFrames[counter][next] == attackHitmarks[counter] { return lastHit }
-			return max(lastHit,adjust(attackFrames[counter][next]))
+			if next == action.ActionAttack {
+				return adjust(nextNormal)
+			}
+			if attackFrames[counter][next] == attackHitmarks[counter] {
+				return lastHit
+			}
+			return max(lastHit, adjust(attackFrames[counter][next]))
 		}
 	}
 	// Both contacts share one Will grant, even against multiple targets.
@@ -108,29 +116,35 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		}
 
 		if anchor {
-            c.Core.QueueAttack(ai, ap, 0, 0, grant)
-        } else {
-            c.Core.QueueAttack(ai, ap, 0, 0)
-        }
+			c.Core.QueueAttack(ai, ap, 0, 0, grant)
+		} else {
+			c.Core.QueueAttack(ai, ap, 0, 0)
+		}
 	}
 	// QueueCharTask observes hitlag immediately. A zero-gap comparison
 	// must emit both hits from one task to keep them on the same frame.
 	c.QueueCharTask(func() {
 		hit()
-		if counter == 2 && !cut && lastHit == impact { hit() }
+		if counter == 2 && !cut && lastHit == impact {
+			hit()
+		}
 	}, impact)
-	if counter == 2 && lastHit > impact { c.QueueCharTask(hit, lastHit) }
+	if counter == 2 && lastHit > impact {
+		c.QueueCharTask(hit, lastHit)
+	}
 
 	defer c.AdvanceNormalIndex()
-    queue := lastHit
-    if anchor && counter == 1 && c.getMaid() == maidDefend {
-        queue = max(1, lastHit-1)
-        original := follow
-        follow = func(next action.Action) int {
-            if next == action.ActionBurst { return queue }
-            return original(next)
-        }
-    }
+	queue := lastHit
+	if probe := c.Core.Probe(); (probe == nil || !probe.OldContacts) && anchor && counter == 1 && c.getMaid() == maidDefend {
+		queue = max(1, lastHit-1)
+		original := follow
+		follow = func(next action.Action) int {
+			if next == action.ActionBurst {
+				return queue
+			}
+			return original(next)
+		}
+	}
 
 	return action.Info{
 		Frames:          follow,

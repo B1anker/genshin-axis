@@ -1,12 +1,12 @@
 package vodyanitsa
 
 import (
-	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
+	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/modifier"
@@ -60,8 +60,17 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 	src := c.Core.F
 	c.skillSrc = src
+	first := skillHitmark + skillFirstTick
+	if probe := c.Core.Probe(); probe != nil {
+		if probe.FirstHorn > 0 {
+			first = probe.FirstHorn
+		}
+		if probe.FinishHorn {
+			c.Core.Tasks.Add(func() { probe.HornSource = src }, skillHitmark)
+		}
+	}
 	c.Core.Tasks.Add(func() { c.skillHealTask(src) }, skillFirstHeal)
-	c.Core.Tasks.Add(func() { c.skillAttackTask(src) }, skillHitmark+skillFirstTick)
+	c.Core.Tasks.Add(func() { c.skillAttackTask(src) }, first)
 
 	c.AddStatus(skillKey, skillDur+c.c2SkillDurBonus(), false)
 
@@ -84,7 +93,12 @@ func (c *char) skillAttackTask(src int) {
 		return
 	}
 
-	if c.skillSrc != src {
+	if probe := c.Core.Probe(); probe != nil && probe.FinishHorn {
+		if c.Core.F >= src+skillDur+c.c2SkillDurBonus() || probe.HornSource != src ||
+			(c.skillSrc != src && c.Core.F >= c.skillSrc+skillHitmark) {
+			return
+		}
+	} else if c.skillSrc != src {
 		return
 	}
 

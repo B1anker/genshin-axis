@@ -82,13 +82,15 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 4)
 
-	if p["miss"] == 0 { c.Core.QueueAttack(
-		ai,
-		ap,
-		skillHitmark,
-		skillHitmark,
-		c.particleCB,
-	) }
+	if p["miss"] == 0 {
+		c.Core.QueueAttack(
+			ai,
+			ap,
+			skillHitmark,
+			skillHitmark,
+			c.particleCB,
+		)
+	}
 
 	c.QueueCharTask(func() {
 		c.startDanceDouble(0, skillFirstTickDelay-1, false)
@@ -216,12 +218,23 @@ func (c *char) danceDoubleTicker(src int, attackType danceDoubleAttackType) {
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), offset, 4)
 
 	if c.StatusIsActive(danceDoubleUpgradeKey) {
-		ai.CritGroup = make(info.CritGroup)
+		if probe := c.Core.Probe(); probe == nil || !probe.OldLink {
+			ai.CritGroup = make(info.CritGroup)
+		}
 	}
 	c.Core.QueueAttack(ai, ap, 0, 0)
 	nextAttack := danceDoubleAttackType((int(attackType) + 1) % 2)
 	c.danceDoubleNextAtk = nextAttack
-	c.Core.Tasks.Add(func() { c.danceDoubleTicker(src, nextAttack) }, skillTickDelay[int(attackType)])
+	delay := skillTickDelay[int(attackType)]
+	if probe := c.Core.Probe(); probe != nil {
+		if probe.OldDance {
+			delay = [2]int{109, 125}[attackType]
+		}
+		if probe.Dance[attackType] > 0 {
+			delay = probe.Dance[attackType]
+		}
+	}
+	c.Core.Tasks.Add(func() { c.danceDoubleTicker(src, nextAttack) }, delay)
 
 	if !c.StatusIsActive(danceDoubleUpgradeKey) {
 		return

@@ -27,10 +27,17 @@ type Weapon struct {
 
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
 func (w *Weapon) Init() error {
+	if p := w.core.Probe(); p == nil || !p.OldVideo {
+		w.registerBonus(buffKey)
+	}
+	return nil
+}
+
+func (w *Weapon) registerBonus(key string) {
 	// TODO: how does this work with multiple holders that are different refine levels?
 	for _, ch := range w.core.Player.Chars() {
 		ch.AddReactBonusMod(character.ReactBonusMod{
-			Base: modifier.NewBase(buffKey, -1),
+			Base: modifier.NewBase(key, -1),
 			Amount: func(ai info.AttackInfo) float64 {
 				if !w.char.StatusIsActive(statusKey) {
 					return 0
@@ -47,7 +54,6 @@ func (w *Weapon) Init() error {
 			},
 		})
 	}
-	return nil
 }
 
 func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
@@ -65,6 +71,12 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return erBuff
 		},
 	})
+
+	if probe := c.Probe(); probe != nil && probe.OldVideo {
+		// Preserve the archived registration order and status-key collision
+		// for the pre-M3d Danica study only.
+		w.registerBonus(statusKey)
+	}
 
 	onSkillOrBurstHit := func(args ...any) {
 		atk, ok := args[1].(*info.AttackEvent)

@@ -21,20 +21,25 @@ func init() {
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
-	c.QueueCharTask(func() {
-		switch {
-		case c.StatusIsActive(skillStandardPower):
-			c.AddStatus(skillStandardPower, skillDur, false)
-		case c.StatusIsActive(skillSuperPower):
-			c.AddStatus(skillSuperPower, skillDur, false)
-		default:
-			src := c.Core.F
-			c.AddStatus(skillSuperPower, skillDur, false)
-			c.skillSrc = src
-			c.a1OnLumi(src)
-			c.Core.Tasks.Add(func() { c.lumiAttack(src) }, skillSuperStart)
-		}
-	}, hitmark)
+	probe := c.Core.Probe()
+	if probe != nil && probe.LinneaResummon {
+		c.resummon()
+	} else {
+		c.QueueCharTask(func() {
+			switch {
+			case c.StatusIsActive(skillStandardPower):
+				c.AddStatus(skillStandardPower, skillDur, false)
+			case c.StatusIsActive(skillSuperPower):
+				c.AddStatus(skillSuperPower, skillDur, false)
+			default:
+				src := c.Core.F
+				c.AddStatus(skillSuperPower, skillDur, false)
+				c.skillSrc = src
+				c.a1OnLumi(src)
+				c.Core.Tasks.Add(func() { c.lumiAttack(src) }, c.superStart())
+			}
+		}, hitmark)
+	}
 
 	// initial heal
 	c.QueueCharTask(func() {
@@ -64,10 +69,50 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	c.SetCD(action.ActionBurst, 15*60)
 	c.ConsumeEnergy(5)
 
+	lock := burstFrames
+	earliest := action.ActionSwap
+	if probe != nil && probe.LinneaCancel {
+		lock = frames.InitAbilSlice(151)
+		lock[action.ActionAttack] = 147
+		lock[action.ActionSkill] = 95
+		lock[action.ActionDash] = 98
+		lock[action.ActionJump] = 99
+		lock[action.ActionWalk] = 119
+		lock[action.ActionSwap] = 97
+		earliest = action.ActionSkill
+	}
 	return action.Info{
-		Frames:          frames.NewAbilFunc(burstFrames),
-		AnimationLength: burstFrames[action.InvalidAction],
-		CanQueueAfter:   burstFrames[action.ActionSwap], // earliest cancel
+		Frames:          frames.NewAbilFunc(lock),
+		AnimationLength: lock[action.InvalidAction],
+		CanQueueAfter:   lock[earliest],
 		State:           action.BurstState,
 	}, nil
+}
+
+// Alternative Q hypothesis. The opening summon is retired on cast and
+// the replacement starts at the burst hitmark, never both at once.
+func (c *char) resummon() {
+	src := c.Core.F
+	c.skillSrc, c.skillRecastSrc = src, src
+	standard := c.StatusIsActive(skillStandardPower)
+	c.Core.Tasks.Add(func() {
+		if c.skillSrc != src {
+			return
+		}
+		c.skillHitNum = 0
+		delay := c.superStart()
+		if standard {
+			c.DeleteStatus(skillSuperPower)
+			c.AddStatus(skillStandardPower, skillDur, false)
+			delay = skillStandardStart
+		} else {
+			c.DeleteStatus(skillStandardPower)
+			if c.hasNearbyMoondrift() {
+				c.skillHitNum = 1
+			}
+			c.AddStatus(skillSuperPower, skillDur, false)
+		}
+		c.a1OnLumi(src)
+		c.Core.Tasks.Add(func() { c.lumiAttack(src) }, delay)
+	}, hitmark)
 }

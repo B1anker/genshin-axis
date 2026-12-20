@@ -119,7 +119,7 @@ func (c *Core) SetupOnNormalHitEnergy() {
 			return
 		}
 		// check icd
-		if icd > c.F || atk.Info.ActorIndex != c.Player.Active() {
+		if probe := c.Probe(); icd > c.F || (probe == nil || !probe.OldEnergy) && atk.Info.ActorIndex != c.Player.Active() {
 			return
 		}
 		// check chance

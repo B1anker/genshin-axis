@@ -23,21 +23,39 @@ func init() {
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
 	src := c.Core.F
-	const handoff = 17
-    duration := 14*60+c.c2BurstDur()
-    c.Core.Tasks.Add(func() {
-        c.burstSrc = src
-        c.AddStatus(burstKey, duration-handoff, true)
-    }, handoff)
-	c.Core.Tasks.Add(func() {
-        if src != c.burstSrc { return }
-        ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Burst",
-            AttackTag: attacks.AttackTagElementalBurst, Element: attributes.Electro,
-            Mult: burst[c.TalentLvlBurst()]}
-        snap := c.Snapshot(&ai)
-        c.Core.Tasks.Add(func() { c.burstTicker(src, snap) }, 79-30)
-    }, 30)
-	
+	handoff := 17
+	probe := c.Core.Probe()
+	if probe != nil {
+		if probe.OldHandoff || probe.OldSnapshot {
+			handoff = 0
+		} else if probe.Handoff > 0 {
+			handoff = probe.Handoff
+		}
+	}
+	duration := 14*60 + c.c2BurstDur()
+	activate := func() {
+		c.burstSrc = src
+		c.AddStatus(burstKey, duration-handoff, true)
+	}
+	if handoff == 0 {
+		activate()
+	} else {
+		c.Core.Tasks.Add(activate, handoff)
+	}
+	if probe != nil && probe.OldSnapshot {
+		c.Core.Tasks.Add(func() { c.burstTicker(src, info.Snapshot{}) }, 79)
+	} else {
+		c.Core.Tasks.Add(func() {
+			if src != c.burstSrc {
+				return
+			}
+			ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Burst",
+				AttackTag: attacks.AttackTagElementalBurst, Element: attributes.Electro,
+				Mult: burst[c.TalentLvlBurst()]}
+			snap := c.Snapshot(&ai)
+			c.Core.Tasks.Add(func() { c.burstTicker(src, snap) }, 79-30)
+		}, 30)
+	}
 
 	c.SetCD(action.ActionBurst, 18*60)
 	c.ConsumeEnergy(7)
@@ -70,7 +88,13 @@ func (c *char) burstTicker(src int, snap info.Snapshot) {
 		Mult:       burst[c.TalentLvlBurst()],
 	}
 
-	c.Core.QueueAttackWithSnap(ai, snap, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 0)
+	probe := c.Core.Probe()
+	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5)
+	if probe != nil && probe.OldSnapshot {
+		c.Core.QueueAttack(ai, ap, 0, 0)
+	} else {
+		c.Core.QueueAttackWithSnap(ai, snap, ap, 0)
+	}
 
 	aiDog := info.AttackInfo{
 		ActorIndex: c.Index(),
@@ -83,15 +107,23 @@ func (c *char) burstTicker(src int, snap info.Snapshot) {
 		Mult:       burstTick[c.TalentLvlBurst()],
 	}
 
-	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5)
-    c.Core.Tasks.Add(func() {
-        // A bite queued by the outgoing field may still be in flight.
-        // Only a valid bite can deal damage and apply the mark.
-        if c.burstSrc == src && c.StatusIsActive(burstKey) {
-            c.Core.QueueAttackWithSnap(aiDog, snap, ap, 0, c.c2MakeBurstCB())
-        }
-    }, 39)
+	ap = combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5)
+	interval := 120
+	if probe != nil && probe.OldSnapshot {
+		interval = 119
+		c.Core.QueueAttack(aiDog, ap, 39, 39, c.c2MakeBurstCB())
+	} else if probe != nil && probe.OldHandoff {
+		c.Core.QueueAttackWithSnap(aiDog, snap, ap, 39, c.c2MakeBurstCB())
+	} else {
+		c.Core.Tasks.Add(func() {
+			// A bite queued by the outgoing field may still be in flight.
+			// Only a valid bite can deal damage and apply the mark.
+			if c.burstSrc == src && c.StatusIsActive(burstKey) {
+				c.Core.QueueAttackWithSnap(aiDog, snap, ap, 0, c.c2MakeBurstCB())
+			}
+		}, 39)
+	}
 	c.a1OnBurstTick()
 	c.c4OnBurstTick()
-	c.Core.Tasks.Add(func() { c.burstTicker(src, snap) }, 120)
+	c.Core.Tasks.Add(func() { c.burstTicker(src, snap) }, interval)
 }

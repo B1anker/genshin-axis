@@ -175,9 +175,9 @@ func (c *char) c6Init() {
 
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(args ...any) {
 		if !c.c6LoveReady || args[0].(int) != c.Index() || !c.StatusIsActive(c6LoveKey) {
-            return
-        }
-        c.c6LoveReady = false
+			return
+		}
+		c.c6LoveReady = false
 		ai := info.AttackInfo{
 			ActorIndex:       c.Index(),
 			Abil:             "Triumph (C6)",
@@ -228,9 +228,13 @@ func (c *char) c6Init() {
 }
 
 func (c *char) c6Elevation() (float64, float64) {
-	if c.StatusIsActive(c6HonorKey) { return 0.2,0 }
-	if c.StatusIsActive(c6LoveKey) { return 0.1,0.1 }
-	return 0,0
+	if c.StatusIsActive(c6HonorKey) {
+		return 0.2, 0
+	}
+	if c.StatusIsActive(c6LoveKey) {
+		return 0.1, 0.1
+	}
+	return 0, 0
 }
 
 func (c *char) c6OnSkillLove() {
@@ -243,9 +247,9 @@ func (c *char) c6OnSkillLove() {
 	}
 	c.AddStatus(c6ICDKey, 15*60, true)
 	c.c6LoveReady = true
-    c.DeleteStatus(c6HonorReadyKey)
-    c.DeleteStatus(c6HonorKey)
-    c.AddStatus(c6LoveKey, 30*60, true)
+	c.DeleteStatus(c6HonorReadyKey)
+	c.DeleteStatus(c6HonorKey)
+	c.AddStatus(c6LoveKey, 30*60, true)
 }
 
 func (c *char) c6OnSkillHonor() {
@@ -258,8 +262,8 @@ func (c *char) c6OnSkillHonor() {
 	c.AddStatus(c6ICDKey, 15*60, true)
 	c.c6LoveReady = false
 	c.DeleteStatus(c6LoveKey)
-    c.AddStatus(c6HonorReadyKey, 30*60, true)
-    c.AddStatus(c6HonorKey, 30*60, true)
+	c.AddStatus(c6HonorReadyKey, 30*60, true)
+	c.AddStatus(c6HonorKey, 30*60, true)
 }
 
 func (c *char) c6OnUnseal() {
@@ -295,11 +299,15 @@ func (c *char) c6Skill() (action.Info, error) {
 	ssc := burstHonorSkillSSC[2][c.TalentLvlBurst()] * (1 + c.c2MultBonus()) * 2.5
 	ssw := burstHonorSkillSSw[2][c.TalentLvlBurst()] * (1 + c.c2MultBonus()) * 2.5
 	c.toStellarWithDefault(&ai, ssc, ssw)
+	delay := skillDoomHitmarks[2][len(skillDoomHitmarks[2])-1]
+	if probe := c.Core.Probe(); probe != nil && probe.C6Delay > 0 {
+		delay = probe.C6Delay
+	}
 	c.QueueCharTask(func() {
 		c.c6a1Override = true
 		c.Core.QueueAttack(ai, ap, 0, 0)
 		c.c6a1Override = false
-	}, skillDoomHitmarks[2][len(skillDoomHitmarks[2])-1])
+	}, delay)
 
 	c.DeleteStatus(c6HonorReadyKey)
 	return action.Info{

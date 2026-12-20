@@ -24,11 +24,12 @@ import (
 )
 
 type Core struct {
+	probeState
 	flights []particleFlight
-	F     int
-	Flags Flags
-	Seed  int64
-	Rand  *rand.Rand
+	F       int
+	Flags   Flags
+	Seed    int64
+	Rand    *rand.Rand
 	// various functionalities of core
 	Log        glog.Logger    // we use an interface here so that we can pass in a nil logger for all except 1 run
 	Events     *event.Handler // track events: subscribe/unsubscribe/emit
@@ -164,6 +165,7 @@ func (c *Core) AddChar(p info.CharacterProfile) (int, error) {
 		return -1, err
 	}
 
+	c.configureCharacter(char)
 	f, ok := NewCharFuncMap[p.Base.Key]
 	if !ok {
 		return -1, fmt.Errorf("invalid character: %v", p.Base.Key.String())

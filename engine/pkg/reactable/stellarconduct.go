@@ -59,7 +59,10 @@ func (r *Reactable) TryFrozenStellarConduct(a *info.AttackEvent) bool {
 		// TODO: the assumption here is we first reduce cryo, and if there's any
 		// src durability left, we reduce frozen. note that it's still only one
 		// stellarconduct reaction
-		a.Info.Durability -= r.reduce(attributes.Cryo, a.Info.Durability, 1)
+		consumed := r.reduce(attributes.Cryo, a.Info.Durability, 1)
+		if probe := r.core.Probe(); probe == nil || !probe.Dual {
+			a.Info.Durability -= consumed
+		}
 		r.reduce(attributes.Frozen, a.Info.Durability, 1)
 		a.Info.Durability = 0
 		a.Reacted = true
@@ -93,11 +96,12 @@ func (r *Reactable) EnsurePolestarField(opening ...*info.AttackEvent) {
 
 	if nearbyPolestarField == nil {
 		r.newPolestarField()
-        if len(opening)>0 { a := opening[0]
-        if i:=a.Info.ActorIndex; i>=0 && i<len(r.core.Player.Chars()) {
-            r.core.Player.Chars()[i].AddStatus(sscStackICDKey, sscStackICDDur, true)
-        }
-        }
+		if probe := r.core.Probe(); len(opening) > 0 && (probe == nil || !probe.OldVideo && !probe.OldTiming) {
+			a := opening[0]
+			if i := a.Info.ActorIndex; i >= 0 && i < len(r.core.Player.Chars()) {
+				r.core.Player.Chars()[i].AddStatus(sscStackICDKey, sscStackICDDur, true)
+			}
+		}
 		return
 	}
 

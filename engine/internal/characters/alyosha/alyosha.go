@@ -30,6 +30,10 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 
 func (c *char) Init() error {
 	c.skillInit()
+	if p := c.Core.Probe(); p != nil && p.Opening {
+		c.skillStacks = c.c6MaxSkillStacks()
+		c.AddStatus(skillBuffKey, 240, true)
+	}
 	c.a4Init()
 	c.stellarInit()
 	c.c1Init()

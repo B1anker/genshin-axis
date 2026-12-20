@@ -182,7 +182,7 @@ func (c *CharWrapper) DeleteStatMod(key string)            { c.deleteMod(key) }
 // Active.
 
 func (c *CharWrapper) modIsActive(key string) bool {
-	_, ok := modifier.FindCheckExpiry(&c.mods, key, *c.f)
+	_, ok := modifier.FindCheckExpiry(&c.mods, key, c.expiryFrame())
 	return ok
 }
 func (c *CharWrapper) StatusIsActive(key string) bool             { return c.modIsActive(key) }
@@ -222,7 +222,7 @@ func (c *CharWrapper) StatusDuration(key string) int { return c.getModDuration(k
 
 // extendMod returns true if mod is active and is extended
 func (c *CharWrapper) extendMod(key string, ext int) bool {
-	m, active := modifier.FindCheckExpiry(&c.mods, key, *c.f)
+	m, active := modifier.FindCheckExpiry(&c.mods, key, c.expiryFrame())
 	if m == -1 {
 		return false
 	}

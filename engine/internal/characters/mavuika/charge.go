@@ -686,7 +686,10 @@ func (c *char) bikeChargeAttackUnhook() {
 // Iterate through CA frames, starting at hitmark
 func (c *char) CalculateValidCollisionFrames(durationCA int, collisionFrames [2]int, lastHitFrame int) []int {
 	validFrames := []int{}
-	currentFrame := bikeChargeAttackStartupHitmark // Spin hitbox starts on frame 35 of CA anim (full windup)	var timeSinceStart int
+	currentFrame := bikeChargeAttackStartupHitmark
+	if probe := c.Core.Probe(); probe != nil && probe.MavuikaWheel {
+		currentFrame = 34
+	}
 
 	// Check if CA is continuing from previous action, adjust current cycle
 	timeSinceStart := c.Core.F - (c.caState.StartFrame - c.caState.skippedWindupF)

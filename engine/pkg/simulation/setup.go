@@ -186,6 +186,10 @@ func SetupResonance(s *core.Core) {
 					return
 				}
 				nextParticle = s.F + 5*60
+				if probe := s.Probe(); probe != nil && probe.OldEnergy {
+					s.Player.DistributeParticle(character.Particle{Source: "electro-res", Num: 1, Ele: attributes.Electro})
+					return
+				}
 				s.QueueParticle("electro-res", 1, attributes.Electro, s.Player.ActiveChar().ParticleDelay)
 			}
 			recoverNoGadget := func(args ...any) {

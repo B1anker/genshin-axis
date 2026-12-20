@@ -307,12 +307,13 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 	c.EnergyMax = 60
 	c.frameScale = 100
 	c.n3Gap = 13
-	// CLI experiments only. Values are per character, never shared across runs.
-	if n, ok := p.Params["frame_scale"]; ok {
-		c.frameScale = min(150, max(50, n))
-	}
-	if n, ok := p.Params["n3_gap"]; ok {
-		c.n3Gap = min(27, max(0, n))
+	if probe := s.Probe(); probe != nil {
+		if probe.FrameScale > 0 {
+			c.frameScale = min(150, max(50, probe.FrameScale))
+		}
+		if probe.NoGap {
+			c.n3Gap = 0
+		}
 	}
 	c.NormalHitNum = normalHitNum
 	c.SkillCon = 5

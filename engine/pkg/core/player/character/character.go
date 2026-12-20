@@ -107,6 +107,7 @@ type CharWrapper struct {
 	events event.Eventter
 	log    glog.Logger
 	tasks  task.Tasker
+	probeState
 
 	// base characteristics
 	Base      info.CharacterBase

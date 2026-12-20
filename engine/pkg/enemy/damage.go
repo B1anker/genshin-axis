@@ -96,6 +96,9 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 	if atk.Info.HitWeakPoint || e.Core.Rand.Float64() <= atk.Snapshot.Stats[attributes.CR] {
 		isCrit = true
 	}
+	if cr := atk.Snapshot.Stats[attributes.CR]; e.Core.Probe() != nil && cr > 0 && cr < 1 {
+		isCrit = e.Core.ProbeCrit(atk, e.Key(), isCrit)
+	}
 	isCrit = atk.Info.CritGroup.Resolve(e.Key(), isCrit)
 	if isCrit {
 		damage *= (1 + atk.Snapshot.Stats[attributes.CD])
@@ -303,6 +306,9 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 	// check if crit
 	if atk.Info.HitWeakPoint || e.Core.Rand.Float64() <= atk.Snapshot.Stats[attributes.CR] {
 		isCrit = true
+	}
+	if cr := atk.Snapshot.Stats[attributes.CR]; e.Core.Probe() != nil && cr > 0 && cr < 1 {
+		isCrit = e.Core.ProbeCrit(atk, e.Key(), isCrit)
 	}
 	isCrit = atk.Info.CritGroup.Resolve(e.Key(), isCrit)
 	if isCrit {

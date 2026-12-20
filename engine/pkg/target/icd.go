@@ -12,20 +12,26 @@ func (t *Target) WillApplyEle(tag attacks.ICDTag, grp attacks.ICDGroup, char int
 	}
 
 	k := NewIcdKey(char, tag, grp)
-    until, seen := t.icdTagUntil[k]
-    x := seen && t.Core.F < until
-    if !x {
-        t.icdTagCounter[k] = 0
-        t.icdTagUntil[k] = t.Core.F + attacks.ICDGroupResetTimer[grp]
-        if t.Core.Flags.LogDebug {
-            t.Core.Log.NewEvent("ele app reset timer set", glog.LogICDEvent, char).
-                Write("tag", tag).Write("grp", grp).Write("reset", t.icdTagUntil[k])
-        }
-    }
-    val := t.icdTagCounter[k]
-    t.icdTagCounter[k]++
+	until, seen := t.icdTagUntil[k]
+	x := seen && t.Core.F < until
+	if !x {
+		t.icdTagCounter[k] = 0
+		t.icdTagUntil[k] = t.Core.F + attacks.ICDGroupResetTimer[grp]
+		if probe := t.Core.Probe(); probe != nil && probe.OldICD {
+			t.Core.Tasks.Add(func() {
+				delete(t.icdTagUntil, k)
+				t.icdTagCounter[k] = 0
+			}, attacks.ICDGroupResetTimer[grp]-1)
+		}
+		if t.Core.Flags.LogDebug {
+			t.Core.Log.NewEvent("ele app reset timer set", glog.LogICDEvent, char).
+				Write("tag", tag).Write("grp", grp).Write("reset", t.icdTagUntil[k])
+		}
+	}
+	val := t.icdTagCounter[k]
+	t.icdTagCounter[k]++
 
-    // if counter > length, then use 0 for group seq
+	// if counter > length, then use 0 for group seq
 	groupSeq := attacks.ICDGroupEleApplicationSequence[grp][len(attacks.ICDGroupEleApplicationSequence[grp])-1]
 	if val < len(attacks.ICDGroupEleApplicationSequence[grp]) {
 		groupSeq = attacks.ICDGroupEleApplicationSequence[grp][val]
@@ -75,4 +81,3 @@ func (t *Target) ResetDamageCounterAfterDelay(tag attacks.ICDTag, grp attacks.IC
 		Write("grp", grp).
 		Write("reset", t.Core.F+attacks.ICDGroupResetTimer[grp]-1)
 }
-

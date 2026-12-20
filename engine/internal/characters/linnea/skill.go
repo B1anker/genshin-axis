@@ -57,6 +57,33 @@ func init() {
 	skillRecastFrames = frames.InitAbilSlice(10) // E -> D
 }
 
+func (c *char) recastDuration() int {
+	if probe := c.Core.Probe(); probe != nil && probe.LinneaWindow {
+		return 48
+	}
+	return skillRecastDur
+}
+
+func (c *char) superStart() int {
+	if probe := c.Core.Probe(); probe != nil && probe.LinneaFirst {
+		return 122
+	}
+	return skillSuperStart
+}
+
+func (c *char) hasNearbyMoondrift() bool {
+	if probe := c.Core.Probe(); probe != nil && probe.LinneaNearby {
+		moons, _ := c.Core.Constructs.ConstructsByType(construct.GeoConstructLunarCrystallize)
+		for _, moon := range moons {
+			if c.Core.Combat.Player().Pos().Distance(moon.Pos()) < 16 {
+				return true
+			}
+		}
+		return false
+	}
+	return c.Core.Constructs.CountByType(construct.GeoConstructLunarCrystallize) > 0
+}
+
 func (c *char) Skill(p map[string]int) (action.Info, error) {
 	if c.StatusIsActive(skillRecastKey) {
 		return c.skillRecast(), nil
@@ -65,29 +92,41 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	c.DeleteStatus(skillStandardPower)
 	c.DeleteStatus(skillSuperPower)
 
-	c.AddStatus(skillRecastKey, skillRecastDur, true)
+	recast := c.recastDuration()
+	c.AddStatus(skillRecastKey, recast, true)
 	src := c.Core.F
 	c.skillRecastSrc = src
 	c.QueueCharTask(func() {
 		if c.skillRecastSrc != src {
 			return
 		}
-		if !c.StatusIsActive(skillSuperPower) && c.Core.Constructs.CountByType(construct.GeoConstructLunarCrystallize) > 0 {
+		if !c.StatusIsActive(skillSuperPower) && c.hasNearbyMoondrift() {
 			c.skillHitNum = 1
 		}
 		c.AddStatus(skillSuperPower, skillDur, false)
 		c.skillSrc = src
 		c.a1OnLumi(src)
-		c.Core.Tasks.Add(func() { c.lumiAttack(src) }, skillSuperStart)
-	}, skillRecastDur)
+		c.Core.Tasks.Add(func() { c.lumiAttack(src) }, c.superStart())
+	}, recast)
 
 	c.c1OnSkill()
 	c.SetCDWithDelay(action.ActionSkill, skillCD, skillCDStart)
 
+	lock := skillFrames
+	if probe := c.Core.Probe(); probe != nil && probe.LinneaCancel {
+		lock = frames.InitAbilSlice(44)
+		lock[action.ActionAttack] = 33
+		lock[action.ActionSkill] = 16
+		lock[action.ActionBurst] = 15
+		lock[action.ActionJump] = 14
+		lock[action.ActionWalk] = 32
+		lock[action.ActionDash] = 14
+		lock[action.ActionSwap] = 13
+	}
 	return action.Info{
-		Frames:          frames.NewAbilFunc(skillFrames),
-		AnimationLength: skillFrames[action.InvalidAction],
-		CanQueueAfter:   skillFrames[action.ActionSwap],
+		Frames:          frames.NewAbilFunc(lock),
+		AnimationLength: lock[action.InvalidAction],
+		CanQueueAfter:   lock[action.ActionSwap],
 		State:           action.SkillState,
 	}, nil
 }
@@ -101,7 +140,9 @@ func (c *char) lumiAttack(src int) {
 	}
 
 	attack := skillPoundAttack
-	if c.StatusIsActive(skillSuperPower) && skillSequence[c.skillHitNum] == skillHeavyAttack {
+	probe := c.Core.Probe()
+	if c.StatusIsActive(skillSuperPower) && skillSequence[c.skillHitNum] == skillHeavyAttack &&
+		(probe == nil || !probe.LinneaNearby || c.hasNearbyMoondrift()) {
 		attack = skillHeavyAttack
 	}
 
@@ -113,6 +154,12 @@ func (c *char) lumiAttack(src int) {
 	}
 
 	delay := skillSuperInterval[c.skillHitNum]
+	if probe != nil && probe.LinneaCycle {
+		delay = [3]int{90, 62, 122}[c.skillHitNum]
+		if !c.hasNearbyMoondrift() {
+			delay = 122
+		}
+	}
 	if c.StatusIsActive(skillStandardPower) {
 		delay = skillStandardInterval
 	} else {
@@ -123,7 +170,7 @@ func (c *char) lumiAttack(src int) {
 }
 
 func (c *char) advanceSkillIndex() {
-	if c.Core.Constructs.CountByType(construct.GeoConstructLunarCrystallize) == 0 {
+	if !c.hasNearbyMoondrift() {
 		c.skillHitNum = 0
 		return
 	}
@@ -139,7 +186,11 @@ func (c *char) skillRecast() action.Info {
 	src := c.Core.F
 	c.skillRecastSrc = src
 
-	if c.recastCount == 3 {
+	feeds := 3
+	if probe := c.Core.Probe(); probe != nil && probe.LinneaFourthFeed {
+		feeds = 4
+	}
+	if c.recastCount == feeds {
 		c.DeleteStatus(skillRecastKey)
 		// do the big hit and then lower frequency
 		c.skillHitNum = 0
@@ -151,19 +202,20 @@ func (c *char) skillRecast() action.Info {
 		c.AddStatus(skillStandardPower, skillDur, false)
 		c.Core.Tasks.Add(func() { c.lumiAttack(src) }, skillMillionTonHitmark+skillStandardStart)
 	} else {
-		c.AddStatus(skillRecastKey, skillRecastDur, true)
+		recast := c.recastDuration()
+		c.AddStatus(skillRecastKey, recast, true)
 		c.QueueCharTask(func() {
 			if c.skillRecastSrc != src {
 				return
 			}
-			if !c.StatusIsActive(skillSuperPower) && c.Core.Constructs.CountByType(construct.GeoConstructLunarCrystallize) > 0 {
+			if !c.StatusIsActive(skillSuperPower) && c.hasNearbyMoondrift() {
 				c.skillHitNum = 1
 			}
 			c.AddStatus(skillSuperPower, skillDur, false)
 			c.skillSrc = src
 			c.a1OnLumi(src)
-			c.Core.Tasks.Add(func() { c.lumiAttack(src) }, skillSuperStart)
-		}, skillRecastDur)
+			c.Core.Tasks.Add(func() { c.lumiAttack(src) }, c.superStart())
+		}, recast)
 	}
 
 	return action.Info{
@@ -218,13 +270,17 @@ func (c *char) poundPoundHammer(src int) {
 	}
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3)
 	c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
+	gap := skillSecondHitDelay
+	if probe := c.Core.Probe(); probe != nil && probe.LinneaGap {
+		gap = 21
+	}
 	c.Core.Tasks.Add(func() {
 		if c.skillSrc != src {
 			return
 		}
 		ai.Abil = "Lumi Pound-Pound Pummeler 2"
 		c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
-	}, skillSecondHitDelay)
+	}, gap)
 }
 
 func (c *char) heavyOverdriveHammer() {

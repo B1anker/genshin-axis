@@ -109,56 +109,82 @@ func (c *char) attackHonor(p map[string]int) (action.Info, error) {
 
 	marks := attackHonorHitmarks[counter]
 	follow := frames.NewAttackFunc(c.Character, attackHonorFrames)
-	if cut := p["cut"]; (counter == 4 || counter == 3) && (cut == 1 || cut == 2) {
+	probe := c.Core.Probe()
+	if probe != nil && (probe.OldHonor || probe.Fourth || probe.Fifth) {
+		switch {
+		case counter == 3:
+			marks = []int{12, 20, 30}
+			if probe.Fourth {
+				marks = []int{12, 28, 34}
+			}
+		case counter == 4 && probe.Fifth:
+			marks = []int{32, 41, 51}
+		}
+		override := append([][]int(nil), attackHonorFrames...)
+		override[counter] = frames.InitNormalCancelSlice(marks[len(marks)-1], override[counter][action.InvalidAction])
+		follow = frames.NewAttackFunc(c.Character, override)
+	}
+	if cut := p["cut"]; (counter == 4 || counter == 3 && (probe == nil || !probe.OldVideo)) && (cut == 1 || cut == 2) {
 		marks = marks[:cut]
 		full := follow
 		follow = func(next action.Action) int {
-			if next == action.ActionSkill || next == action.ActionBurst { return marks[cut-1] }
+			if probe != nil && probe.Swap && counter == 3 && cut == 2 && next == action.ActionSwap {
+				return 19
+			}
+			if next == action.ActionSkill || next == action.ActionBurst && (probe == nil || !probe.OldVideo) {
+				return marks[cut-1]
+			}
 			return full(next)
 		}
 	}
 	queueHits := func(elapsed int) {
-	for i, delay := range marks {
-		delay -= elapsed
-		if i == len(attackHonorHitmarks[counter])-1 {
-			sscMult := skillAttackSSC[counter][c.TalentLvlSkill()] * (1 + c.c2MultBonus())
-			sswMult := skillAttackSSw[counter][c.TalentLvlSkill()] * (1 + c.c2MultBonus())
-			c.toStellar(&ai, sscMult, sswMult)
+		for i, delay := range marks {
+			delay -= elapsed
+			if i == len(attackHonorHitmarks[counter])-1 {
+				sscMult := skillAttackSSC[counter][c.TalentLvlSkill()] * (1 + c.c2MultBonus())
+				sswMult := skillAttackSSw[counter][c.TalentLvlSkill()] * (1 + c.c2MultBonus())
+				c.toStellar(&ai, sscMult, sswMult)
+			}
+			ap := combat.NewCircleHitOnTargetFanAngle(
+				c.Core.Combat.Player(),
+				info.Point{Y: -0.5},
+				5,
+				180,
+			)
+			snapshot := delay
+			if probe != nil && probe.Swap && counter == 3 && i == 1 {
+				snapshot = marks[0]
+			}
+			c.Core.QueueAttack(ai, ap, snapshot, delay)
 		}
-		ap := combat.NewCircleHitOnTargetFanAngle(
-			c.Core.Combat.Player(),
-			info.Point{Y: -0.5},
-			5,
-			180,
-		)
-		c.Core.QueueAttack(
-			ai,
-			ap,
-			delay,
-			delay,
-		)
-	}
 
 	}
 
-	
-    // The N5 seal event survives a C6 cancel. Award progress once at
-    // the first strike marker, independently of damage or target count.
-    // Never transfer a pending strike into a later burst.
-    if counter != 4 {
-        c.burstHonorOnAttack(counter)
-    } else if c.unsealPoints > 0 && c.sealMode == honor {
-        serial := c.burstSrc
-        c.Core.Tasks.Add(func() {
-            if c.burstSrc == serial && c.sealMode == honor {
-                c.burstHonorOnAttack(counter)
-            }
-        }, marks[0])
-    }
+	// The N5 seal event survives a C6 cancel. Award progress once at
+	// the first strike marker, independently of damage or target count.
+	// Never transfer a pending strike into a later burst.
+	creditOnStart := probe != nil && probe.OldHonor
+	if !creditOnStart && counter != 4 {
+		c.burstHonorOnAttack(counter)
+	} else if !creditOnStart && c.unsealPoints > 0 && c.sealMode == honor {
+		serial := c.burstSrc
+		delay := marks[0]
+		if probe != nil {
+			delay -= probe.Advance
+		}
+		c.Core.Tasks.Add(func() {
+			if c.burstSrc == serial && c.sealMode == honor {
+				c.burstHonorOnAttack(counter)
+			}
+		}, delay)
+	}
 
 	queueAfter := marks[len(marks)-1]
+	if probe != nil && probe.Swap && counter == 3 && len(marks) == 2 {
+		queueAfter = marks[0]
+	}
 	var removed func(action.AnimationState)
-	if cut, explicit := p["cut"]; explicit && cut == 0 && counter == 4 && c.StatusIsActive(c6HonorReadyKey) {
+	if cut, explicit := p["cut"]; explicit && cut == 0 && counter == 4 && (probe == nil || !probe.OldVideo && !probe.OldTiming) && c.StatusIsActive(c6HonorReadyKey) {
 		// The skill is buffered during N5's rise, before its first contact
 		// at +32f. The observed input is ~8 video frames into this motion.
 		queueAfter = 16
@@ -177,19 +203,28 @@ func (c *char) attackHonor(p map[string]int) (action.Info, error) {
 		removed = func(next action.AnimationState) {
 			if next == action.SkillState && c.Core.F-start < marks[0] {
 				interrupted = true
-				
+				if creditOnStart {
+					c.burstHonorOnAttack(counter)
+				}
+
 			}
 		}
 		// An unavailable or omitted follow-up cannot erase a normal.
 		c.Core.Tasks.Add(func() {
 			if !interrupted {
-				
+				if creditOnStart {
+					c.burstHonorOnAttack(counter)
+				}
+
 				queueHits(marks[0])
 			}
 		}, marks[0])
 	} else {
 		queueHits(0)
-		
+		if creditOnStart {
+			c.burstHonorOnAttack(counter)
+		}
+
 	}
 
 	defer c.AdvanceNormalIndex()

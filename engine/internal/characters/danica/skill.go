@@ -43,9 +43,11 @@ func init() {
 
 func (c *char) Skill(p map[string]int) (action.Info, error) {
 	if c.doEntrySkill || c.c2Opening() {
-        return c.entrySKill()
-    }
-    if c.canPurge() { return c.purge(false) }
+		return c.entrySKill()
+	}
+	if c.canPurge() {
+		return c.purge(false)
+	}
 
 	c.QueueCharTask(func() {
 		c.summonAnchor(false)
@@ -66,8 +68,11 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		}
 
 		ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2)
+		if probe := c.Core.Probe(); probe != nil && probe.OldAnchor {
+			ai.StrikeType = attacks.StrikeTypeBlunt
+		}
 		c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
-		
+
 	}, skillHitmark)
 
 	c.SetCDWithDelay(action.ActionSkill, 18*60, 20)
@@ -84,10 +89,10 @@ func (c *char) entrySKill() (action.Info, error) {
 	c.will = 0
 	c.AddStatus(maidDefendKey, 25*60, true)
 	c.summonAnchor(true)
-    if c.c2Opening() {
-        c.c2Entered = true
-        c.AddStatus(c2OrderKey, 6*60, true)
-    }
+	if c.c2Opening() {
+		c.c2Entered = true
+		c.AddStatus(c2OrderKey, 6*60, true)
+	}
 	c.a4OnSkillEntry()
 	c.newShield()
 	c.doEntrySkill = false
@@ -105,6 +110,9 @@ func (c *char) entrySKill() (action.Info, error) {
 		}
 
 		ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2)
+		if probe := c.Core.Probe(); probe != nil && probe.OldAnchor {
+			ai.StrikeType = attacks.StrikeTypeDefault
+		}
 		c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
 	}, skillEntryHitmark)
 
@@ -135,7 +143,8 @@ func (c *char) skillInit() {
 		// An Electro-Charged tick owned by the driver isn't an attack
 		// by that driver. Direct stellar/lunar hits are still eligible.
 		tag := atk.Info.AttackTag
-		if tag.IsReaction() && !tag.IsDirect() {
+		probe := c.Core.Probe()
+		if (probe == nil || !probe.OldAnchor) && tag.IsReaction() && !tag.IsDirect() {
 			return
 		}
 		if c.Core.Player.Active() != atk.Info.ActorIndex {
@@ -157,14 +166,29 @@ func (c *char) skillInit() {
 			c.AddStatus(skillExciteICDKey, 0.1*60, true)
 		}
 
-		if c.StatusIsActive(skillICDKey) {
+		if c.StatusIsActive(skillICDKey) && !(probe != nil && probe.Contact && c.StatusDuration(skillICDKey) <= 15 &&
+			tag == attacks.AttackTagNormal && atk.Info.Durability > 0) {
 			return
 		}
 
-		const (
-			anchorResponse = 15
-			anchorContact  = 10
-		)
+		anchorResponse, anchorContact := 15, 10
+		if probe != nil {
+			if probe.OldAnchor || probe.ShortGate {
+				anchorResponse = 0
+			}
+			if probe.OldAnchor {
+				anchorContact = 5
+				if probe.OldTiming {
+					anchorContact = 10
+					if tag == attacks.AttackTagElementalArt {
+						anchorContact = 9
+					}
+					if tag == attacks.AttackTagDirectStellarConduct {
+						anchorContact = 14
+					}
+				}
+			}
+		}
 		c.AddStatus(skillICDKey, anchorResponse+1.5*60, true)
 
 		ai := info.AttackInfo{
