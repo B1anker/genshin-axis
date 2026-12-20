@@ -12,21 +12,19 @@ const noSrcVal = -1
 
 type char struct {
 	*tmpl.Character
-	skillCounter          int
-	skillSrc              int
-	skillWasC6            bool
-	skillEnemiesHit       []info.TargetKey
-	a1Buffer              []int
-	a4Atk                 float64
-	a4src                 int
-	a4Max                 float64
-	a4Ratio               float64
-	adeptalAssistStacks   int
-	c4AdeptalAssistStacks int
-	hasAccord             bool
+	skillCounter        int
+	skillSrc            int
+	skillWasC6          bool
+	skillEnemiesHit     []info.TargetKey
+	a1Buffer            []int
+	a4Atk               float64
+	a4src               int
+	a4Max               float64
+	a4Ratio             float64
+	adeptalAssistStacks int
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
+func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
 
@@ -36,15 +34,6 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 	c.BurstCon = 3
 
 	c.skillSrc = noSrcVal
-
-	enlightened, ok := p.Params["enlightened"]
-	if !ok {
-		// default enlightened is enabled
-		enlightened = 0
-	}
-	if enlightened != 0 {
-		c.Enlightened = character.EnlightenedYin
-	}
 
 	w.Character = &c
 
@@ -60,7 +49,6 @@ func (c *char) Init() error {
 	c.c2()
 
 	c.burstPlungeDoTTrigger()
-	c.enlightenedInit()
 	return nil
 }
 

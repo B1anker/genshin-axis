@@ -13,23 +13,18 @@ import (
 
 type char struct {
 	*tmpl.Character
-	hasAccord bool
-
-	a1buff    []float64
-	a4buff    []float64
-	ppbuff    []float64
-	c1Stacks  int
-	c1CaCount int
-	c4buff    []float64
-	c6buff    []float64
-	c6CDbuff  []float64
-	applyA1   bool
+	a1buff  []float64
+	a4buff  []float64
+	ppbuff  []float64
+	c4buff  []float64
+	c6buff  []float64
+	applyA1 bool
 
 	burstHealCount  int
 	burstHealAmount info.HealInfo
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
+func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
 
@@ -38,41 +33,35 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 	c.SkillCon = 3
 	c.BurstCon = 5
 
-	enlightened, ok := p.Params["enlightened"]
-	if !ok {
-		// default enlightened is enabled
-		enlightened = 0
-	}
-	if enlightened != 0 {
-		c.Enlightened = character.EnlightenedYang
-	}
-
 	w.Character = &c
 
 	return nil
 }
 
 func (c *char) Init() error {
-	c.enlightenedInit()
+	c.onExitField()
 
-	c.skillInit()
+	c.a1buff = make([]float64, attributes.EndStatType)
+	c.a1buff[attributes.CR] = 0.12
 
-	c.a1Init()
-	c.a4Init()
+	c.ppbuff = make([]float64, attributes.EndStatType)
 
-	c.c1AccordInit()
-	c.c2AccordInit()
-	c.c4Init()
-	c.c6Init()
+	c.a4()
 
+	if c.Base.Cons > 4 {
+		c.c4()
+	}
+
+	if c.Base.Cons >= 6 {
+		c.c6()
+	}
 	return nil
 }
 
-func (c *char) skillInit() {
-	c.ppbuff = make([]float64, attributes.EndStatType)
+func (c *char) onExitField() {
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(_ ...any) {
 		if c.StatModIsActive(paramitaBuff) {
-			c.a1OnSkillEnd()
+			c.a1()
 			c.DeleteStatMod(paramitaBuff)
 		}
 	}, "hutao-exit")

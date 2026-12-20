@@ -98,38 +98,6 @@ type HP interface {
 	ReceiveHeal(*info.HealInfo, float64) float64
 }
 
-// Enlightened is a bitflag so you can use & and | to check and combine states
-type Enlightened int
-
-const (
-	EnlightenedYin Enlightened = 1 << iota
-	EnlightenedYang
-	EnlightenedBoth Enlightened = EnlightenedYin | EnlightenedYang
-	EnlightenedNone Enlightened = 0
-)
-
-func (e Enlightened) Has(other Enlightened) bool {
-	return e&other == other
-}
-
-func (e Enlightened) Complementary(other Enlightened) bool {
-	if e == EnlightenedNone {
-		return false
-	}
-	if other == EnlightenedNone {
-		return false
-	}
-	return e|other == EnlightenedBoth
-}
-
-func (e Enlightened) IsSome() bool {
-	return e != EnlightenedNone
-}
-
-func (e Enlightened) IsNone() bool {
-	return e == EnlightenedNone
-}
-
 type CharWrapper struct {
 	ObserveBurst func(cast, ready bool)
 	index        int
@@ -141,18 +109,17 @@ type CharWrapper struct {
 	tasks  task.Tasker
 
 	// base characteristics
-	Base        info.CharacterBase
-	Weapon      info.WeaponProfile
-	Talents     info.TalentProfile
-	CharZone    info.ZoneType
-	CharBody    info.BodyType
-	NormalCon   int
-	SkillCon    int
-	BurstCon    int
-	HasArkhe    bool
-	IsHexerei   bool
-	Moonsign    int
-	Enlightened Enlightened
+	Base      info.CharacterBase
+	Weapon    info.WeaponProfile
+	Talents   info.TalentProfile
+	CharZone  info.ZoneType
+	CharBody  info.BodyType
+	NormalCon int
+	SkillCon  int
+	BurstCon  int
+	HasArkhe  bool
+	IsHexerei bool
+	Moonsign  int
 
 	Equip struct {
 		Weapon info.Weapon

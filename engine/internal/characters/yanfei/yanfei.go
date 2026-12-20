@@ -17,10 +17,9 @@ type char struct {
 	sealCount         int
 	burstBuff         []float64
 	a1Buff            []float64
-	hasAccord         bool
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
+func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
 
@@ -38,14 +37,6 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 	if c.Base.Cons >= 1 {
 		c.sealStamReduction = 0.25
 	}
-	enlightened, ok := p.Params["enlightened"]
-	if !ok {
-		// default enlightened is enabled
-		enlightened = 0
-	}
-	if enlightened != 0 {
-		c.Enlightened = character.EnlightenedYang
-	}
 
 	w.Character = &c
 
@@ -60,7 +51,6 @@ func (c *char) Init() error {
 	if c.Base.Cons >= 2 {
 		c.c2()
 	}
-	c.enlightenedInit()
 	return nil
 }
 

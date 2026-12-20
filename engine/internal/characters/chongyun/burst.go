@@ -24,8 +24,6 @@ func init() {
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
-	c.c6AccordOnSkillBurst()
-
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Spirit Blade: Cloud-Parting Star",
