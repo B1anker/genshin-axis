@@ -1,5 +1,6 @@
 import {prepare} from './config.ts'
 import {simulate} from './engine.ts'
+import {resolveEngineIdForTeam,selectRuntimeForTeam,type RuntimeOptions} from './engine-runtime.ts'
 import {modifierName} from './modifier-names.ts'
 import {talentLevels} from './talents.ts'
 
@@ -28,11 +29,16 @@ function modifiers(log, c, team) {
   return result
 }
 
-export async function initialPanel(input: any, signal?: AbortSignal) {
-  const {team,base}=prepare(input)
+export async function initialPanel(input: any, signal?: AbortSignal, runtimeOpts?: RuntimeOptions) {
+  const prelimEngineId =
+    Array.isArray(input?.team) && input.team.length === 4
+      ? resolveEngineIdForTeam(input.team, runtimeOpts)
+      : 'standard'
+  const {team,base}=prepare(input, prelimEngineId)
+  const runtime=selectRuntimeForTeam(team, runtimeOpts)
   // This request has no rotation. Use the first party slot as the initial
   // active character throughout. The one wait is solely a valid CLI script.
-  const sample=await simulate(base+'active '+team[0].id+';\nwait(1);\n',true,signal)
+  const sample=await simulate(base+'active '+team[0].id+';\nwait(1);\n',true,signal,false,undefined,runtime)
   const characters=team.map((c,i)=>{
     const detail=sample.character_details[i]
     if(detail?.name!==c.id || detail.snapshot?.length!==slots.length || !detail.snapshot.every(Number.isFinite))
@@ -54,5 +60,13 @@ export async function initialPanel(input: any, signal?: AbortSignal) {
     sources.push(...modifiers(statsCheck,c,team))
     return {id:c.id,stats,currentHP:start??stats.hp*c.hp/100,levels:talentLevels(team,i),sources}
   })
-  return {active:team[0].id,characters}
+  return {
+    active:team[0].id,
+    characters,
+    engine:runtime.engine,
+    version:runtime.version,
+    engineId:runtime.engineId,
+    engineMode:runtime.mode,
+    buildId:runtime.buildId
+  }
 }

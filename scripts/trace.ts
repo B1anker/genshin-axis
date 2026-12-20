@@ -1,9 +1,20 @@
-import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
-import {existsSync,readdirSync,readFileSync,writeFileSync,mkdirSync,renameSync} from 'node:fs'
+import {readdirSync,readFileSync,writeFileSync,mkdirSync,renameSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve,join} from 'node:path'
-import {version} from './setup.ts'
+import {
+  GCSIM_VERSION as version,
+  TRACE_GO_FILES,
+  canonicalizePath,
+  ensureGcsimSource,
+  expectedStandardPatchesHash,
+  expectedStandardStampKey,
+  getEngineCacheRoot,
+  getTraceCacheDir,
+  readGoVersion,
+  resolveGoBuildEnv,
+  sha256File,
+} from './build-sources.ts'
 import {patchFieldClock,patchExpiry} from './roster/field-clock.ts'
 import {fixPolestar} from './roster/calibration.ts'
 import {patchApplicationTimer} from './roster/application.ts'
@@ -12,60 +23,51 @@ import {observeReactionTerms} from './trace/reaction-terms.ts'
 import {observeHitSources} from './trace/hit-sources.ts'
 
 const source=fileURLToPath(new URL('trace',import.meta.url))
-const cache=fileURLToPath(new URL('../.engine/trace',import.meta.url))
-const root=join(cache,'gcsim-'+version.slice(1))
-const archive=join(cache,version+'.tar.gz')
-const archiveHash='a564423a15398f2a3336ecc8a9f6470ff49aa9b7b3c82210ccd40e7490b659a7'
 const suffix=process.platform==='win32'?'.exe':''
-const runner=join(cache,'run'+suffix),observer=join(cache,'observe'+suffix)
 const adapter=join(source,'../roster/run.go')
-const hash=path=>createHash('sha256').update(readFileSync(path)).digest('hex')
-const stamp=join(cache,'build.json')
-const goFiles={
-  'pkg/core/info/trace_hit_sources.go':'info/hit-sources.go',
-  'pkg/core/info/trace_reactions.go':'info/reactions.go',
-  'pkg/core/player/character/trace_stats.go':'character/stats.go',
-  'pkg/enemy/trace_resists.go':'enemy/resists.go',
-  'pkg/simulation/trace_observe.go':'simulation/frame.go',
-  'cmd/observe/main.go':'main.go'
-}
-function fingerprint(){
-  return [version,process.platform,process.arch,hash(fileURLToPath(import.meta.url)),
-    hash(adapter),hash(join(source,'../roster/application.ts')),hash(join(source,'../roster/field-clock.ts')),hash(join(source,'../roster/calibration.ts')),
-    hash(join(source,'../roster/energy.ts')),hash(join(source,'reaction-terms.ts')),
-    hash(join(source,'hit-sources.ts')),...Object.values(goFiles).map(p=>hash(join(source,p)))].join('/')
-}
-export function standardBinaries(){
+export const traceGoFiles=TRACE_GO_FILES
+const goFiles=traceGoFiles
+
+export function standardBinaries(engineRootOverride?:string){
   try{
-    const built=JSON.parse(readFileSync(stamp,'utf8'))
-    if(built.key===fingerprint()&&built.runner===hash(runner)&&built.observer===hash(observer))
+    const cache=getTraceCacheDir(engineRootOverride)
+    const runner=join(cache,'run'+suffix),observer=join(cache,'observe'+suffix)
+    const built=JSON.parse(readFileSync(join(cache,'build.json'),'utf8'))
+    if(built.key===expectedStandardStampKey()&&built.runner===sha256File(runner)&&built.observer===sha256File(observer))
       return {runner,observer}
   }catch{}
   return null
 }
-export function traceBinary(){
-  return standardBinaries()?.observer??null
+export function traceBinary(engineRootOverride?:string){
+  return standardBinaries(engineRootOverride)?.observer??null
 }
-function build(){
-  if(traceBinary())return
+function build(engineRootOverride?:string){
+  if(traceBinary(engineRootOverride))return
+  const engineRoot=getEngineCacheRoot(engineRootOverride)
+  const cache=getTraceCacheDir(engineRoot)
+  const runner=join(cache,'run'+suffix),observer=join(cache,'observe'+suffix)
+  const stamp=join(cache,'build.json')
   mkdirSync(cache,{recursive:true})
-  if(!existsSync(archive)||hash(archive)!==archiveHash){
-    execFileSync('curl',['--fail','--location','--retry','3','--retry-all-errors','--proto','=https','-o',archive,
-      'https://codeload.github.com/genshinsim/gcsim/tar.gz/refs/tags/'+version],{stdio:'inherit'})
-    if(hash(archive)!==archiveHash)throw Error('gcsim 源码校验失败')
-  }
-  const folder='gcsim-'+version.slice(1)+'/'
-  execFileSync('tar',['-xzf',archive,'-C',cache,...['go.mod','go.sum','internal','pkg'].map(p=>folder+p)])
-  const replace={[join(root,'cmd/run/main.go')]:adapter}
-  const overlay=overlayWriter(root,cache,replace,'local_')
+  const {sourceDir}=ensureGcsimSource(engineRoot,{preferTraceDir:true})
+  const replace={[join(sourceDir,'cmd/run/main.go')]:adapter}
+  const overlay=overlayWriter(sourceDir,cache,replace,'local_')
   patchEnergy(overlay)
-  patchApplicationTimer(overlay,root)
+  patchApplicationTimer(overlay,sourceDir)
   fixPolestar(overlay)
   patchExpiry(overlay)
   patchFieldClock(overlay)
-  compile(root,cache,replace,'run',runner)
-  compile(root,cache,traceOverlay(root,cache,replace),'observe',observer)
-  writeFileSync(stamp,JSON.stringify({key:fingerprint(),runner:hash(runner),observer:hash(observer)}))
+  compile(sourceDir,cache,replace,'run',runner,engineRoot)
+  compile(sourceDir,cache,traceOverlay(sourceDir,cache,replace),'observe',observer,engineRoot)
+  writeFileSync(stamp,JSON.stringify({
+    key:expectedStandardStampKey(),
+    sourceVersion:version,
+    patchesHash:expectedStandardPatchesHash(),
+    goVersion:readGoVersion(),
+    platform:process.platform,
+    arch:process.arch,
+    runner:sha256File(runner),
+    observer:sha256File(observer)
+  }))
 }
 function overlayWriter(root,cache,replace,prefix=''){
   return (path,changes)=>{
@@ -193,10 +195,10 @@ func (c *CharWrapper) TraceReactBonus(atk info.AttackInfo, sources map[string]fl
     ])
   }
 }
-export function traceOverlay(engineRoot,cache,base={}) {
-  const fork=resolve(engineRoot)!==root
-  const replace={...base,...Object.fromEntries(Object.entries(goFiles).map(([dst,src])=>[join(engineRoot,dst),join(source,src)]))}
-  const overlay=overlayWriter(engineRoot,cache,replace)
+export function traceOverlay(engineRootDir,cacheDir,base={}) {
+  const fork=!resolve(engineRootDir).endsWith('gcsim-'+version.slice(1))
+  const replace={...base,...Object.fromEntries(Object.entries(goFiles).map(([dst,src])=>[join(engineRootDir,dst),join(source,src)]))}
+  const overlay=overlayWriter(engineRootDir,cacheDir,replace)
   overlay('pkg/simulation/run.go',[
     ['s.C.F++','if ObserveFrame != nil { ObserveFrame(s.C) }\n\ts.C.F++'],
     ['err := s.C.Player.Exec(q.Action, q.Char, q.Param)',
@@ -237,9 +239,9 @@ export function traceOverlay(engineRoot,cache,base={}) {
     ['type AttackInfo struct {','type AttackInfo struct {\n\tTraceSpinStart int `json:"-"`\n\tTracePreview bool `json:"-"`\n\tTraceBaseMods [MaxChars]float64 `json:"-"`\n\tTraceBaseInputs [MaxChars]*TraceBaseInput `json:"-"`'],
     ['type AttackEvent struct {','type AttackEvent struct {\n\tTraceReactions []string `json:"-"`']
   ])
-  observeReactions(overlay,fork,engineRoot,replace)
-  observeReactionTerms(overlay,fork,engineRoot,replace)
-  observeHitSources(overlay,fork,engineRoot,replace)
+  observeReactions(overlay,fork,engineRootDir,replace)
+  observeReactionTerms(overlay,fork,engineRootDir,replace)
+  observeHitSources(overlay,fork,engineRootDir,replace)
   overlay('internal/characters/mavuika/charge.go',['Cyclic','Final'].map(kind=>{
     const name='"Flamestrider Charged Attack ('+kind+')",'
     return [name,name+'\n\t\tTraceSpinStart: c.caState.StartFrame,']
@@ -270,7 +272,7 @@ func (e *Enemy) applyDamage`]])
       ['mod.SetEvent(evt)\n}', 'mod.SetEvent(evt)\n\tif refreshed != nil { return refreshed }\n\treturn evt\n}']
     ])
     const path='pkg/enemy/mods.go'
-    const go=readFileSync(join(engineRoot,path),'utf8')
+    const go=readFileSync(join(engineRootDir,path),'utf8')
     overlay(path,[[go,go.replace(/modifier\.LogAdd\(.*\)/g,m=>'e.TraceTarget(&mod, '+m+')')]])
   } else {
   overlay('pkg/modifier/modifier.go',[
@@ -286,11 +288,13 @@ func (e *Enemy) applyDamage`]])
   }
   return replace
 }
-export function compile(root,dir,replace,command,dest) {
+export function compile(srcRoot,dir,replace,command,dest,engineRoot=getEngineCacheRoot()) {
+  const canonicalSrcRoot=canonicalizePath(srcRoot)
   const overlayPath=join(dir,command+'-overlay.json')
   writeFileSync(overlayPath,JSON.stringify({Replace:replace}))
+  const preferred=canonicalSrcRoot.includes('kqmsim-')?'kqm':'trace'
   execFileSync('go',['build','-mod=readonly','-trimpath','-overlay',overlayPath,'-o',dest+'.tmp','./cmd/'+command],{
-    cwd:root,stdio:'inherit',env:{...process.env,GOCACHE:join(cache,'cache'),GOMODCACHE:join(cache,'modules'),GOWORK:'off'}})
+    cwd:canonicalSrcRoot,stdio:'inherit',env:resolveGoBuildEnv(engineRoot,preferred)})
   renameSync(dest+'.tmp',dest)
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){

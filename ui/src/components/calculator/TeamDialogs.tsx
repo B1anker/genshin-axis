@@ -324,7 +324,7 @@ export function ArchiveDialog({
   )
 }
 
-export function HelpDialog({ open, onOpenChange, db }) {
+export function HelpDialog({ open, onOpenChange, db, engineMode = 'legacy' }) {
   const listNames = (ids, items) =>
     ids.map(id => items.find(c => c.id === id)?.name ?? id).join('、')
 
@@ -338,12 +338,23 @@ export function HelpDialog({ open, onOpenChange, db }) {
           <section>
             <h3 className="text-[15px] font-semibold text-foreground mb-1">怎样找到新角色</h3>
             <p>
-              点击角色卡下方的「换人」，再选「新角色」，也可以搜索「冰神」找到安娜丝塔夏。使用
-              {listNames([...extraCharacters, ...calibratedCharacters], db.characters)}
-              ，或装备{listNames([...extraWeapons, ...calibratedWeapons], db.weapons)}、
-              {listNames(extraSets, db.sets)}时，全队自动切换到 KQMSim
-              本地扩展。星扩散转换角色搭配风元素角色时也会启用扩展。其余队伍使用 gcsim
-              v2.52.1。可在「手法对比」查看本次引擎版本和导出配置。
+              点击角色卡下方的「换人」，再选「新角色」，也可以搜索「冰神」找到安娜丝塔夏。
+              {engineMode === 'unified' ? (
+                <>
+                  当前全站统一使用本地扩展 KQMSim 战斗内核，完整覆盖原版收录角色、
+                  {listNames([...extraCharacters, ...calibratedCharacters], db.characters)}及
+                  {listNames([...extraWeapons, ...calibratedWeapons], db.weapons)}、
+                  {listNames(extraSets, db.sets)}。可在「手法对比」查看本次引擎版本和导出配置。
+                </>
+              ) : (
+                <>
+                  使用{listNames([...extraCharacters, ...calibratedCharacters], db.characters)}
+                  ，或装备{listNames([...extraWeapons, ...calibratedWeapons], db.weapons)}、
+                  {listNames(extraSets, db.sets)}时，全队自动切换到 KQMSim
+                  本地扩展。星扩散转换角色搭配风元素角色时也会启用扩展。其余队伍使用 gcsim
+                  v2.52.1。可在「手法对比」查看本次引擎版本和导出配置。
+                </>
+              )}
             </p>
           </section>
           <section>
@@ -437,7 +448,16 @@ const weaponTypeLabels = {
 }
 const moonsignIds = new Set(['flins', 'ineffa', 'aino', 'lauma', 'columbina', 'jahoda', 'illuga', 'zibai', 'linnea'])
 
-export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db, roster = {}, onPick }) {
+export function CharacterPickerDialog({
+  open,
+  onOpenChange,
+  team,
+  slotIndex,
+  db,
+  roster = {},
+  engineId = 'standard' as 'standard' | 'kqm',
+  onPick,
+}) {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('')
   const [weaponFilter, setWeaponFilter] = useState('')
@@ -490,7 +510,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
       if (weaponFilter && c.weaponType !== weaponFilter) return false
       if (rarityFilter && String(c.rarity) !== rarityFilter) return false
       if (mechFilter === 'moonsign' && !moonsignIds.has(c.id)) return false
-      if (mechFilter === 'hexerei' && !switches(c.id).hexerei) return false
+      if (mechFilter === 'hexerei' && !switches(c.id, engineId).hexerei) return false
       if (mechFilter === 'stellar' && !enablesStellarConduct([c]) && !enablesStellarSwirl([c])) return false
       return (
         c.name.replaceAll(' ', '').includes(q) ||
@@ -502,7 +522,7 @@ export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db,
       items.sort((a, b) => recentCharacters.indexOf(a.id) - recentCharacters.indexOf(b.id))
     }
     return items
-  }, [db.characters, filter, weaponFilter, rarityFilter, mechFilter, query, roster])
+  }, [db.characters, filter, weaponFilter, rarityFilter, mechFilter, query, roster, engineId])
 
   useEffect(() => {
     if (gridRef.current) gridRef.current.scrollTop = 0

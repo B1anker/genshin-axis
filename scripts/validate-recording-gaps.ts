@@ -4,14 +4,15 @@ import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {resolve,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {combatOverlay,revision} from './kqm.ts'
+import {combatOverlay} from './kqm.ts'
+import {getKqmSourceRoot} from './build-sources.ts'
 import {compile,traceOverlay} from './trace.ts'
 import {configs,batch,observations,runSample,align,withPreviousObserver} from './validate-recording.ts'
 import {traceVideo} from './validate-video.ts'
 
-const root=fileURLToPath(new URL('../.engine/kqm/kqmsim-'+revision,import.meta.url))
-export function buildProbe(folder:string,{dance,horn,field,normal,dual,cd,swap,contact,fifth}:Record<string,any>={}){
-  const overlay=combatOverlay(folder,{precision:{dance:!dance,honorTiming:false,applicationTimer:false,handoff:false}})
+export function buildProbe(folder:string,{dance,horn,field,normal,dual,cd,swap,contact,fifth,engineRoot}:Record<string,any>={}){
+  const root=getKqmSourceRoot(engineRoot)
+  const overlay=combatOverlay(folder,{engineRoot,precision:{dance:!dance,honorTiming:false,applicationTimer:false,handoff:false}})
   function change(path,from,to){
     // The input must already be a copy created by this overlay.
     const local=overlay[join(root,path)]

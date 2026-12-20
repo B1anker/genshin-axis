@@ -3,7 +3,12 @@ import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import catalog from '../public/catalog.json' with { type: 'json' }
+import { build } from '../public/builds.ts'
+import { coverage } from '../public/mechanics.ts'
 import { initial, presets, startFlags } from '../public/settings.ts'
+import { prepare } from '../lib/config.ts'
+import { resolveEngineIdForTeam } from '../lib/engine-runtime.ts'
+import { makeSlotDraft, toMemberBuild } from '../ui/src/components/calculator/CharacterEditDialog.tsx'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
 import { TimelineView } from '../ui/src/components/calculator/TimelineView.tsx'
 import {
@@ -122,4 +127,65 @@ test('timeline drag pan and wheel zoom preserve cursor anchor and clamp within s
   assert.ok(zoomedOutStack.depth > zoomedInStack.depth)
   assert.equal(zoomedInStack.height, 64)
   assert.equal(zoomedOutStack.height, 64)
+})
+
+test('editing another character after swapping across engines preserves hidden valid unlocks (Venti hexerei=false & Cyno revelation=false)', () => {
+  const makeMember = (id: string) => build(character(id)!, catalog)
+
+  // Step 1: Team [venti, fischl, odette, bennett] in default dual-engine (legacy) mode -> kqm engine
+  const state = initial(catalog, '雷神国家队')
+  state.team = ['venti', 'fischl', 'odette', 'bennett'].map(makeMember)
+  assert.equal(resolveEngineIdForTeam(state.team, { mode: 'legacy' }), 'kqm')
+
+  // Step 2: Turn off Venti's hexerei in CharacterEditDialog and save all 4 slots
+  let slots = state.team.map(m => makeSlotDraft(m, m.id))
+  slots[0].draft.unlocks = { ...slots[0].draft.unlocks, hexerei: false }
+  state.team = state.team.map((m, i) => toMemberBuild(slots[i], m, catalog))
+  assert.deepEqual(state.team[0].unlocks, { hexerei: false })
+
+  // Step 3: Swap Odette -> Xiangling; legacy mode routes team to standard engine
+  const savedOdette = structuredClone(state.team[2])
+  state.team[2] = makeMember('xiangling')
+  const stdEngine = resolveEngineIdForTeam(state.team, { mode: 'legacy' })
+  assert.equal(stdEngine, 'standard')
+  // Standard engine parameter generation filters out unsupported Venti hexerei=0 without mutating build
+  const stdPrepared = prepare(state, stdEngine)
+  assert.doesNotMatch(stdPrepared.base, /venti char [^\n]*hexerei=0/)
+
+  // Step 4: Edit Xiangling (or Bennett) in CharacterEditDialog while on standard engine and save
+  const beforeVentiJson = JSON.stringify(state.team[0])
+  slots = state.team.map(m => makeSlotDraft(m, m.id))
+  slots[2].draft.cons = '4'
+  slots[3].draft.cons = '5'
+  const nextTeam = state.team.map((m, i) => toMemberBuild(slots[i], m, catalog))
+  // Venti must not be treated as a modified slot or have unlocks wiped
+  assert.equal(JSON.stringify(nextTeam[0]), beforeVentiJson)
+  state.team = nextTeam
+  assert.deepEqual(state.team[0].unlocks, { hexerei: false })
+
+  // Step 5: Swap Xiangling back to Odette -> kqm engine sees Venti's hexerei still disabled!
+  state.team[2] = savedOdette
+  const kqmEngine = resolveEngineIdForTeam(state.team, { mode: 'legacy' })
+  assert.equal(kqmEngine, 'kqm')
+  assert.deepEqual(state.team[0].unlocks, { hexerei: false })
+  const cov = coverage(
+    state.team.map(c => ({ ...character(c.id), unlocks: c.unlocks, cons: c.cons })),
+    null,
+    kqmEngine
+  )
+  assert.ok(cov.labels.includes('魔导 1 人 · 未达双魔导'))
+  const kqmPrepared = prepare(state, kqmEngine)
+  assert.match(kqmPrepared.base, /venti char [^\n]*hexerei=0/)
+
+  // Symmetric check: Cyno revelation=false configured under standard engine survives editing under kqm engine
+  const cynoTeam = ['cyno', 'fischl', 'xingqiu', 'nahida'].map(makeMember)
+  let cynoSlots = cynoTeam.map(m => makeSlotDraft(m, m.id))
+  cynoSlots[0].draft.unlocks = { ...cynoSlots[0].draft.unlocks, revelation: false }
+  let savedCynoTeam: any[] = cynoTeam.map((m, i) => toMemberBuild(cynoSlots[i], m, catalog))
+  savedCynoTeam[2] = makeMember('odette') // switches to kqm where Cyno revelation checkbox is hidden
+  assert.equal(resolveEngineIdForTeam(savedCynoTeam, { mode: 'legacy' }), 'kqm')
+  cynoSlots = savedCynoTeam.map(m => makeSlotDraft(m, m.id))
+  cynoSlots[1].draft.cons = '6'
+  savedCynoTeam = savedCynoTeam.map((m, i) => toMemberBuild(cynoSlots[i], m, catalog))
+  assert.deepEqual(savedCynoTeam[0].unlocks, { revelation: false })
 })

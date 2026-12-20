@@ -1,10 +1,20 @@
-import {createHash} from 'node:crypto'
-import {execFileSync} from 'node:child_process'
 import {existsSync,readFileSync,readdirSync,writeFileSync,mkdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {join,resolve} from 'node:path'
-import {compile,traceOverlay,traceBinary} from './trace.ts'
-import {version} from './setup.ts'
+import {compile,traceOverlay} from './trace.ts'
+import {
+  GCSIM_VERSION as version,
+  KQM_REVISION,
+  ensureGcsimSource,
+  ensureKqmSource,
+  expectedKqmPatchesHash,
+  expectedKqmStampKey,
+  getEngineCacheRoot,
+  getKqmCacheDir,
+  getKqmSourceRoot,
+  readGoVersion,
+  sha256File,
+} from './build-sources.ts'
 import {patchMitya} from './roster/mitya.ts'
 import {patchVesna,patchVodyanitsa} from './roster/vesna.ts'
 import {patchDanica} from './roster/danica.ts'
@@ -19,31 +29,28 @@ import {patchFreeze} from './roster/freeze-fix.ts'
 import {patchHonor} from './roster/honor-fix.ts'
 import {patchFieldClock,patchExpiry} from './roster/field-clock.ts'
 import {patchThreshold} from './roster/threshold.ts'
+import {patchKagura} from './roster/kagura.ts'
+import {patchIllugaAndLinnea} from './roster/linnea.ts'
+import {patchVaresaAndStatLogs} from './roster/varesa.ts'
 
-// KQMSim is a fork. Keep it fully separate from the original engine and
-// observer, including a separate checksum for each executable.
-export const revision='9ce7ab83049dbabffbb456e9a29ada595f8e96c2'
-const checksum='50b010ca031f2f4beb3fb3f681285f7386044b804b0976f5ae83a60983af6d72'
+// KQMSim is the unified combat kernel. It compiles standalone from verified
+// pinned source archives without requiring .engine/gcsim or trace/{run,observe}.
+export const revision=KQM_REVISION
 const source=fileURLToPath(new URL('roster/',import.meta.url))
-const cache=fileURLToPath(new URL('../.engine/kqm/',import.meta.url))
-const original=join(cache,'../trace/gcsim-'+version.slice(1))
-const archive=join(cache,'source.tar.gz')
-const root=join(cache,'kqmsim-'+revision)
 const suffix=process.platform==='win32'?'.exe':''
-const runner=join(cache,'run'+suffix),observer=join(cache,'observe'+suffix)
-const stamp=join(cache,'build.json')
-const hash=path=>createHash('sha256').update(readFileSync(path)).digest('hex')
-const readBase=path=>readFileSync(join(original,path),'utf8')
-const readKqm=path=>readFileSync(join(root,path),'utf8')
-function fingerprint(){
-  const files=readdirSync(source).sort().map(p=>hash(join(source,p)))
-  return [version,revision,process.platform,process.arch,hash(fileURLToPath(import.meta.url)),
-    hash(join(cache,'../trace/build.json')),hash(join(source,'../trace/reaction-terms.ts')),...files].join('/')
+function resolveBaseSourceDir(engineRoot=getEngineCacheRoot()){
+  const traceExtracted=join(engineRoot,'trace','gcsim-'+version.slice(1))
+  if(existsSync(join(traceExtracted,'pkg','catalog','weapon.dm.go')))return traceExtracted
+  const sourcesExtracted=join(engineRoot,'sources','gcsim-'+version.slice(1))
+  if(existsSync(join(sourcesExtracted,'pkg','catalog','weapon.dm.go')))return sourcesExtracted
+  return ensureGcsimSource(engineRoot).sourceDir
 }
-export function rosterBinaries(){
+export function rosterBinaries(engineRootOverride?:string){
   try {
-    const built=JSON.parse(readFileSync(stamp,'utf8'))
-    if(traceBinary() && built.key===fingerprint() && built.runner===hash(runner) && built.observer===hash(observer))
+    const cache=getKqmCacheDir(engineRootOverride)
+    const runner=join(cache,'run'+suffix),observer=join(cache,'observe'+suffix)
+    const built=JSON.parse(readFileSync(join(cache,'build.json'),'utf8'))
+    if(built.key===expectedKqmStampKey() && built.runner===sha256File(runner) && built.observer===sha256File(observer))
       return {runner,observer}
   } catch {}
   return null
@@ -51,7 +58,10 @@ export function rosterBinaries(){
 
 // Keep equipment from existing saves usable. Copy the eight missing weapon
 // implementations plus their attributes and exact keys from gcsim v2.52.1.
-function includeWeapons(overlay,replace){
+function includeWeapons(overlay,replace,engineRoot:string,root:string){
+  const original=resolveBaseSourceDir(engineRoot)
+  const readBase=path=>readFileSync(join(original,path),'utf8')
+  const readKqm=path=>readFileSync(join(root,path),'utf8')
   const paths=['catalyst/maelstrom','catalyst/starsealed','catalyst/wintersheavyheart',
     ...['beyondthechrysalis','hereticsmoltenblade','newbough','silverlight','whitelakefrostfeather'].map(k=>'sword/'+k)]
   const catalog=readBase('pkg/catalog/weapon.dm.go')
@@ -86,25 +96,40 @@ function includeWeapons(overlay,replace){
   ])
 }
 
-async function build(){
-  if (rosterBinaries()) return
-  if (!traceBinary()) throw Error('请先运行 bun run trace 编译基础记录器。')
+async function build(engineRootOverride?:string){
+  if (rosterBinaries(engineRootOverride)) return
+  const engineRoot=getEngineCacheRoot(engineRootOverride)
+  const cache=getKqmCacheDir(engineRoot)
+  const root=getKqmSourceRoot(engineRoot)
+  const runner=join(cache,'run'+suffix),observer=join(cache,'observe'+suffix)
+  const stamp=join(cache,'build.json')
   mkdirSync(cache,{recursive:true})
-  if(!existsSync(archive)||hash(archive)!==checksum){
-    execFileSync('curl',['--fail','--location','--retry','3','--retry-all-errors','--proto','=https','-o',archive,
-      'https://codeload.github.com/KQM-git/kqmsim/tar.gz/'+revision],{stdio:'inherit'})
-    if(hash(archive)!==checksum)throw Error('KQMSim 源码校验失败')
-  }
-  execFileSync('tar',['-xzf',archive,'-C',cache,...['go.mod','go.sum','LICENSE','internal','pkg','ui/packages/localization/src/locales/names.dm.json'].map(p=>'kqmsim-'+revision+'/'+p)])
-  const replace=combatOverlay(cache)
-  compile(root,cache,replace,'run',runner)
-  compile(root,cache,traceOverlay(root,cache,replace),'observe',observer)
-  writeFileSync(stamp,JSON.stringify({key:fingerprint(),runner:hash(runner),observer:hash(observer)}))
+  ensureGcsimSource(engineRoot)
+  ensureKqmSource(engineRoot)
+  const replace=combatOverlay(cache,{engineRoot})
+  compile(root,cache,replace,'run',runner,engineRoot)
+  compile(root,cache,traceOverlay(root,cache,replace),'observe',observer,engineRoot)
+  writeFileSync(stamp,JSON.stringify({
+    key:expectedKqmStampKey(),
+    sourceRevision:revision,
+    gcsimSourceVersion:version,
+    patchesHash:expectedKqmPatchesHash(),
+    goVersion:readGoVersion(),
+    platform:process.platform,
+    arch:process.arch,
+    runner:sha256File(runner),
+    observer:sha256File(observer)
+  }))
 }
 
 // Separate directories for each experimental build. The production runner
 // and its observer always receive the same default set of patches.
-export function combatOverlay(dir:string,{vortex=patchVodyanitsa,wind,seal=true,danica,calibration=true,energy=true,precision=true,timing=true}:Record<string,any>={}){
+export function combatOverlay(dir:string,{vortex=patchVodyanitsa,wind,seal=true,danica,calibration=true,energy=true,precision=true,timing=true,linnea=false,engineRoot:engineRootOverride}:Record<string,any>={}){
+  const engineRoot=getEngineCacheRoot(engineRootOverride)
+  const root=getKqmSourceRoot(engineRoot)
+  const baseSourceDir=resolveBaseSourceDir(engineRoot)
+  const readBase=path=>readFileSync(join(baseSourceDir,path),'utf8')
+  const readKqm=path=>readFileSync(join(root,path),'utf8')
   const replace={[join(root,'cmd/run/main.go')]:join(source,'run.go')}
   function overlay(path,changes){
     const input=join(root,path),output=join(dir,'local_'+path.replaceAll('/','_'))
@@ -116,7 +141,10 @@ export function combatOverlay(dir:string,{vortex=patchVodyanitsa,wind,seal=true,
     writeFileSync(output,go)
     replace[input]=output
   }
-  includeWeapons(overlay,replace)
+  includeWeapons(overlay,replace,engineRoot,root)
+  patchKagura(overlay)
+  patchIllugaAndLinnea(overlay,linnea)
+  patchVaresaAndStatLogs(overlay)
   if(energy)patchEnergy(overlay)
   if(timing && precision?.applicationTimer!==false)patchApplicationTimer(overlay,root,true)
   patchThreshold(overlay)

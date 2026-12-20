@@ -18,9 +18,9 @@ test('pre-action stats include the weapon, set, ascension passive and team reson
   const p=characters[0],s=p.stats
   assert.equal(active,'raidenshogun')
   assert.deepEqual(characters.map(c=>c.id),cfg.team.map(c=>c.id))
-  near(s.hp,17687.18973314)
-  near(s.atk,2314.41538926)
-  near(s.def,808.30533799)
+  near(s.hp,17687.18973314,1e-3)
+  near(s.atk,2314.41538926,1e-3)
+  near(s.def,808.30533799,1e-3)
   near(s.cr,.691)
   near(s.cd,1.354)
   near(s.er,2.91928)

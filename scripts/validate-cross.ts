@@ -1,7 +1,7 @@
 // Cross-clip checks. Labels are read only for scoring, never as engine inputs.
 // The P1 audit keeps its existing conditioned crit replay. Other controls
 // run with natural crits and the existing seed and observation window.
-import {readFileSync,writeFileSync} from 'node:fs'
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {resolve,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {replay} from './validation/hit-replay.ts'
@@ -183,5 +183,8 @@ export function cross(){
     clocks:[3910,3983,4000].map(ms=>({ms,matched:windows(ms).filter(r=>r.predicted===r.observed).length,personal:clipWindows(ms).filter(r=>r.predicted===r.observed).length}))}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  writeFileSync(new URL('../public/recording-cross.json',import.meta.url),JSON.stringify(cross())+'\n')
+  const outIdx=process.argv.indexOf('--out')
+  const outDir=outIdx>=0?resolve(process.argv[outIdx+1]):undefined
+  const target=outDir?(mkdirSync(outDir,{recursive:true}),join(outDir,'recording-cross.json')):new URL('../public/recording-cross.json',import.meta.url)
+  writeFileSync(target,JSON.stringify(cross())+'\n')
 }

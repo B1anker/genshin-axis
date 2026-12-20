@@ -3,13 +3,12 @@
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-import {fileURLToPath} from 'node:url'
 import {compile,traceOverlay} from '../trace.ts'
-import {combatOverlay,revision} from '../kqm.ts'
+import {combatOverlay} from '../kqm.ts'
+import {getKqmSourceRoot} from '../build-sources.ts'
 import {parseSample} from '../../lib/sample.ts'
 import {traceVideo} from '../validate-video.ts'
 
-const root=fileURLToPath(new URL('../../.engine/kqm/kqmsim-'+revision,import.meta.url))
 function slot(trace,id){
   const i=trace.logs.find(l=>l.frame===0&&l.msg==='stat calc done for '+id)?.char_index
   if(!Number.isSafeInteger(i)||i<0)throw Error('未找到 '+id)
@@ -17,6 +16,7 @@ function slot(trace,id){
 }
 
 function run(c:any,energy:any,conditions:string,isolated?:any){
+  const root=getKqmSourceRoot()
   const dir=mkdtempSync(join(tmpdir(),'teyvat-crit-'))
   try{
     const overlay=combatOverlay(dir,{energy,precision:false})

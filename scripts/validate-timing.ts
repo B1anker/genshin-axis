@@ -1,6 +1,6 @@
 // Timing evidence is independent of the damage amounts. The observer is
 // private: the clip's animation cadence must not affect other rotations.
-import {readFileSync,writeFileSync} from 'node:fs'
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {configs,calibration,withPreviousObserver,observations,runSample,align,batch} from './validate-recording.ts'
@@ -138,5 +138,8 @@ export function replayWindows(iterations=160){
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  writeFileSync(new URL('../public/recording-timing.json',import.meta.url),JSON.stringify(replayWindows())+'\n')
+  const outIdx=process.argv.indexOf('--out')
+  const outDir=outIdx>=0?resolve(process.argv[outIdx+1]):undefined
+  const target=outDir?(mkdirSync(outDir,{recursive:true}),join(outDir,'recording-timing.json')):new URL('../public/recording-timing.json',import.meta.url)
+  writeFileSync(target,JSON.stringify(replayWindows())+'\n')
 }

@@ -1,30 +1,35 @@
-// bun run setup already caches both pinned sources. Only the gcsim UI
-// localization remains inside its verified tarball.
 import {execFileSync} from 'node:child_process'
 import {existsSync, readFileSync, writeFileSync} from 'node:fs'
-import {fileURLToPath} from 'node:url'
-import {version} from './setup.ts'
-import {revision} from './kqm.ts'
+import {join} from 'node:path'
+import {
+  GCSIM_VERSION as version,
+  KQM_REVISION as revision,
+  ensureGcsimSource,
+  ensureKqmSource,
+  getEngineCacheRoot,
+} from './build-sources.ts'
 import {spring} from './roster/spring.ts'
 import {extraCharacters, extraWeapons, extraSets} from '../public/roster.ts'
 
-const source = path => new URL('../.engine/'+path, import.meta.url)
+const engineRoot = getEngineCacheRoot()
+const {archive: gcsimArchive, sourceDir: releaseDir} = ensureGcsimSource(engineRoot)
+const {sourceDir: forkDir} = ensureKqmSource(engineRoot)
 const base = 'gcsim-'+version.slice(1)
-const release = 'trace/'+base+'/'
-const fork = 'kqm/kqmsim-'+revision+'/'
-const archive = source('trace/'+version+'.tar.gz')
-if (![source(release),source(fork),archive].every(existsSync)) throw Error('请先运行 bun run setup 下载两个版本的源码。')
 const names = 'ui/packages/localization/src/locales/names.dm.json'
-const read = path => readFileSync(source(path),'utf8')
+const read = (dir: string, rel: string) => readFileSync(join(dir, rel), 'utf8')
+const releaseNamesPath = join(releaseDir, names)
 const labels = {
-  [release]:JSON.parse(execFileSync('tar',['-xOzf',fileURLToPath(archive),base+'/'+names],{encoding:'utf8'})).Chinese,
-  [fork]:JSON.parse(read(fork+names)).Chinese
+  [releaseDir]: (existsSync(releaseNamesPath)
+    ? JSON.parse(readFileSync(releaseNamesPath, 'utf8'))
+    : JSON.parse(execFileSync('tar', ['-xOzf', gcsimArchive, base+'/'+names], {encoding: 'utf8'}))
+  ).Chinese,
+  [forkDir]: JSON.parse(read(forkDir, names)).Chinese
 }
 const attrs={Fire:'pyro',Water:'hydro',Ice:'cryo',Electric:'electro',Grass:'dendro',Rock:'geo',Wind:'anemo',Physical:'physical'}
 const types={BOW:'bow',CATALYST:'catalyst',SWORD_ONE_HAND:'sword',CLAYMORE:'claymore',POLE:'polearm'}
-function entries(type,root=release) {
+function entries(type,root=releaseDir) {
   const zh=labels[root]
-  const src=read(root+'pkg/catalog/'+type+'.dm.go')
+  const src=read(root,'pkg/catalog/'+type+'.dm.go')
   return src.split(/^\t(?:keys\.\w+|\d+): \{/m).slice(1).map(record=>{
     const id=/\bKey:\s+"(.+?)"/.exec(record)[1]
     const name=zh[type+'_names'][id]
@@ -35,7 +40,7 @@ function entries(type,root=release) {
         const element=attrs[/ElementType_(\w+)/.exec(record)[1]]
         const icon=/IconName:\s+"(.+?)"/.exec(record)[1]
         const rarity=record.includes('QUALITY_PURPLE')?4:5
-        return root===release ? {id,name,weaponType,element,icon,rarity} : {id,name,weaponType,rarity,element,icon}
+        return root===releaseDir ? {id,name,weaponType,element,icon,rarity} : {id,name,weaponType,rarity,element,icon}
       }
       case 'weapon':return {id,name,weaponType,rarity:+/Rarity:\s+(\d)/.exec(record)[1]}
       case 'artifact':return {id,name}
@@ -46,7 +51,7 @@ function entries(type,root=release) {
 // Preserve release order and append only the extensions enabled in the app.
 function combined(type,ids,local=[]) {
   const original=entries(type)
-  const added=entries(type,fork).concat(local).filter(x=>ids.includes(x.id))
+  const added=entries(type,forkDir).concat(local).filter(x=>ids.includes(x.id))
   for(const id of ids) {
     if(original.some(x=>x.id===id) || !added.some(x=>x.id===id)) throw Error('请核对扩展目录 '+id)
   }

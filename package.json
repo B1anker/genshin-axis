@@ -9,6 +9,8 @@
   "scripts": {
     "setup": "bun scripts/setup.ts && bun run trace && bun run build",
     "trace": "bun scripts/trace.ts && bun scripts/kqm.ts",
+    "build:engine": "bun scripts/kqm.ts",
+    "build:legacy": "bun scripts/setup.ts && bun scripts/trace.ts",
     "start": "bun run build && bun server.ts",
     "dev": "bun run build && bun server.ts",
     "build": "vite build",
@@ -16,6 +18,7 @@
     "test": "bun test",
     "catalog": "bun scripts/catalog.ts",
     "impact": "bun scripts/impact.ts",
+    "compare:engines": "bun scripts/compare-engines.ts",
     "validate:recording": "bun scripts/validate-recording.ts",
     "validate:timing": "bun scripts/validate-timing.ts",
     "validate:cross": "bun scripts/validate-cross.ts",
