@@ -100,7 +100,9 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		c.Core.QueueAttack(ai, ap, hitmark, hitmark, cb)
 	}
 
-	c.pinionAttack(30)
+	if c.StatusIsActive(skillKey) {
+		c.pinionAttack(30)
+	}
 
 	defer c.AdvanceNormalIndex()
 

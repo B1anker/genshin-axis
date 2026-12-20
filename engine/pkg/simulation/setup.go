@@ -181,18 +181,14 @@ func SetupResonance(s *core.Core) {
 				}
 			}, "cryo-res-lunarcharge")
 		case attributes.Electro:
-			last := 0
+			nextParticle := 0
 
 			recoverParticle := func(_ ...any) {
-				if s.F-last < 300 && last != 0 { // every 5 seconds
+				if s.F < nextParticle {
 					return
 				}
-				s.Player.DistributeParticle(character.Particle{
-					Source: "electro-res",
-					Num:    1,
-					Ele:    attributes.Electro,
-				})
-				last = s.F
+				nextParticle = s.F + 5*60
+				s.QueueParticle("electro-res", 1, attributes.Electro, s.Player.ActiveChar().ParticleDelay)
 			}
 			recoverNoGadget := func(args ...any) {
 				if _, ok := args[0].(*enemy.Enemy); ok {

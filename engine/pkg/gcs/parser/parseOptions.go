@@ -36,7 +36,20 @@ func parseOptions(p *Parser) (parseFn, error) {
 				if err == nil {
 					p.res.Settings.Duration, err = itemNumberToFloat64(n)
 				}
-			case "workers":
+			case "damage_mode_duration":
+				n, err = p.acceptSeqReturnLast(ast.ItemAssign, ast.ItemNumber)
+				if err == nil {
+					p.res.Settings.DamageModeDuration, err = itemNumberToFloat64(n)
+				}
+			case "polestar_ms":
+                n, err = p.acceptSeqReturnLast(ast.ItemAssign, ast.ItemNumber)
+                if err == nil {
+                    p.res.Settings.PolestarMS, err = itemNumberToInt(n)
+                    if err == nil && (p.res.Settings.PolestarMS < 3800 || p.res.Settings.PolestarMS > 4000) {
+                        return nil, fmt.Errorf("polestar_ms must be between 3800 and 4000")
+                    }
+                }
+            case "workers":
 				n, err = p.acceptSeqReturnLast(ast.ItemAssign, ast.ItemNumber)
 				if err == nil {
 					p.res.Settings.NumberOfWorkers, err = itemNumberToInt(n)

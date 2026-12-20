@@ -43,18 +43,22 @@ type PolestarField struct {
 	mCryo     []float64
 	mElectro  []float64
 	fieldArea info.AttackPattern
+    period, remainder int // thousandths of a simulation frame
 }
 
 func (r *Reactable) newPolestarField() *PolestarField {
 	p := &PolestarField{}
 
 	p.Gadget = gadget.New(r.core, r.core.Combat.Player().Pos(), 1, info.GadgetTypPolestarField)
-	p.ThinkInterval = sscThinkInterval
+	p.period = int(r.core.Flags.Custom["polestar-ms"])*60
+    if p.period == 0 { p.period = sscThinkInterval*1000 }
+    p.remainder = 500 // nearest frame, carry the fraction to the next pulse
 	p.Duration = sscFieldDur
 	p.mCryo = make([]float64, attributes.EndStatType)
 	p.mElectro = make([]float64, attributes.EndStatType)
 	p.OnThinkInterval = p.refreshBuffs
 	p.OnKill = p.unsub
+	p.OnExpiry = p.unsub
 	p.fieldArea = combat.NewCircleHitOnTarget(p, nil, 15) // R15 shape for the field
 	p.Core.Events.Subscribe(event.OnElementApplied, func(args ...any) {
 		target := args[0].(info.Target)
@@ -108,9 +112,19 @@ func (p *PolestarField) subscriptionKey() string {
 
 func (p *PolestarField) unsub() {
 	p.Core.Events.Unsubscribe(event.OnElementApplied, p.subscriptionKey())
+	// Discard a partial recording window only when the last field ends.
+	for _, g := range p.Core.Combat.Gadgets() {
+		if other, ok := g.(*PolestarField); ok && other != p {
+			return
+		}
+	}
+	p.Core.Flags.Custom[sscRecordKey] = 0
 }
 
 func (p *PolestarField) refreshBuffs() {
+    p.remainder += p.period
+    p.ThinkInterval = p.remainder / 1000
+    p.remainder %= 1000
 	oldStacks := int(p.Core.Flags.Custom[PolestarFieldStacksKey])
 	newStacks := int(p.Core.Flags.Custom[sscRecordKey])
 	newStacks += int(p.Core.Flags.Custom[PolestarFieldBonusStacksKey])

@@ -31,6 +31,11 @@ func (c *char) a1Ticker(src int) {
 		return
 	}
 
+	c.refreshShred()
+	c.QueueCharTask(func() { c.a1Ticker(src) }, 1*60)
+}
+
+func (c *char) refreshShred() {
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 9)
 	for _, e := range c.Core.Combat.EnemiesWithinArea(ap, nil) {
 		e, ok := e.(*enemy.Enemy)
@@ -55,7 +60,6 @@ func (c *char) a1Ticker(src int) {
 		})
 	}
 
-	c.QueueCharTask(func() { c.a1Ticker(src) }, 1*60)
 }
 
 func (c *char) a4Init() {

@@ -37,7 +37,12 @@ func init() {
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
-	for i, delay := range burstHitmarks {
+	marks := burstHitmarks
+    if c.getMaid() == maidDefend {
+        first := burstHitmarks[0]
+        marks = []int{first, first+7, first+15, first+30, burstHitmarks[4]}
+    }
+    for i, delay := range marks {
 		c.QueueCharTask(func() {
 			ai := info.AttackInfo{
 				ActorIndex:       c.Index(),
@@ -62,25 +67,24 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 				ai.PoiseDMG = 90
 			}
 
-			c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2), 0, 0)
-
-			if c.getRadiance() == radianceNone {
-				return
+			ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2)
+			if (i == 0 || i == 4) && c.getRadiance() == radianceStellarConduct {
+				ai.CritGroup = make(info.CritGroup)
+				extra := ai
+				mult := burst1SSC[c.TalentLvlBurst()]
+				if i == 4 { mult = burst5SSC[c.TalentLvlBurst()] }
+				c.toStellar(&extra, mult)
+				c.Core.QueueAttack(extra, ap, 0, 0)
 			}
-
-			switch i {
-			case 0, 4:
-				c.toStellar(&ai, burst1SSC[c.TalentLvlBurst()])
-				c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2), 1, 1)
-			}
+			c.Core.QueueAttack(ai, ap, 0, 0)
 		}, delay)
 	}
 
-	c.QueueCharTask(func() {
-		if c.getRadiance() == radianceStellarConduct {
-			c.AddStatus(burstKey, 20*60, true)
-		}
-	}, buffDelay)
+	c.burstStart = c.Core.F + buffDelay
+	if c.getMaid() == maidDefend { c.burstStart = c.Core.F }
+	c.burstWill = true
+	c.burstATK = c.SelectStat(true, attributes.BaseATK, attributes.ATKP, attributes.ATK).TotalATK()
+	c.AddStatus(burstKey, 20*60, false)
 
 	c.SetCD(action.ActionBurst, 18*60)
 	c.ConsumeEnergy(8)
@@ -93,6 +97,17 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
+func (c *char) burstActive() bool {
+	return c.Core.F >= c.burstStart && c.StatusIsActive(burstKey) && c.getRadiance() == radianceStellarConduct
+}
+
+func (c *char) refillWill() {
+	if c.burstWill && c.getMaid() == maidCombat && c.burstActive() {
+		c.will = willMax
+		c.burstWill = false
+	}
+}
+
 func (c *char) burstInit() {
 	m := make([]float64, attributes.EndStatType)
 	scaling := burstATKBonus[c.TalentLvlBurst()]
@@ -103,10 +118,10 @@ func (c *char) burstInit() {
 			Extra:        true,
 			AffectedStat: attributes.ATK,
 			Amount: func() []float64 {
-				if !c.StatusIsActive(burstKey) {
+				if !c.burstActive() || c.getMaid() != maidDefend {
 					return nil
 				}
-				totalNonExtraAtk := c.SelectStat(true, attributes.BaseATK, attributes.ATKP, attributes.ATK).TotalATK()
+				totalNonExtraAtk := c.burstATK
 				m[attributes.ATK] = min(totalNonExtraAtk*scaling, maxBuff) * (1 + c.c1BonusAtkBuff())
 				return m
 			},

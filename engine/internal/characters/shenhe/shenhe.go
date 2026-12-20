@@ -36,7 +36,7 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 	enlightened, ok := p.Params["enlightened"]
 	if !ok {
 		// default enlightened is enabled
-		enlightened = 1
+		enlightened = 0
 	}
 	if enlightened != 0 {
 		c.Enlightened = character.EnlightenedYin

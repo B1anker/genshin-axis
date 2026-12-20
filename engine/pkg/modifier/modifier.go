@@ -119,7 +119,7 @@ func FindCheckExpiry[K Mod](slice *[]K, key string, f int) (int, bool) {
 	if ind == -1 {
 		return ind, false
 	}
-	if (*slice)[ind].Expiry() < f && (*slice)[ind].Expiry() > -1 {
+	if (*slice)[ind].Expiry() <= f && (*slice)[ind].Expiry() > -1 {
 		return ind, false
 	}
 	return ind, true

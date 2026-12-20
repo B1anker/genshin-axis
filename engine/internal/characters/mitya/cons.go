@@ -9,6 +9,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/modifier"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 const (
@@ -33,7 +34,7 @@ func (c *char) c1OnSkill() {
 	c.addPrism()
 }
 
-func (c *char) c1OnPrismConsume() {
+func (c *char) c1OnPrismGain() {
 	if c.Base.Cons < 1 {
 		return
 	}
@@ -118,10 +119,9 @@ func (c *char) c2Ticker(src int) {
 
 	c.QueueCharTask(func() { c.c2Ticker(src) }, 1*60)
 
-	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 10)
-	for _, e := range c.Core.Combat.EnemiesWithinArea(ap, nil) {
+	for _, e := range c.Core.Combat.Enemies() {
 		e, ok := e.(*enemy.Enemy)
-		if !ok {
+		if !ok || !e.ResistModIsActive(reactable.StellarConductShredKey) {
 			continue
 		}
 		e.AddResistMod(info.ResistMod{
@@ -138,7 +138,7 @@ func (c *char) c2Ticker(src int) {
 	}
 }
 
-func (c *char) c4OnPrismGain() {
+func (c *char) c4OnPrismConsume() {
 	if c.Base.Cons < 4 {
 		return
 	}

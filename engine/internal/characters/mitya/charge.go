@@ -51,7 +51,7 @@ func init() {
 // Standard charge attack
 // CA has no travel time
 func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
-	if c.getSkillState() == skillStateHold {
+	if c.canDetonate() {
 		return c.specialChargeAttack()
 	}
 
@@ -105,7 +105,7 @@ func (c *char) specialChargeAttack() (action.Info, error) {
 			ActorIndex: c.Index(),
 			Abil:       "Special Charge",
 			AttackTag:  attacks.AttackTagExtra,
-			ICDTag:     attacks.ICDTagNone,
+			ICDTag:     attacks.ICDTagExtraAttack,
 			ICDGroup:   attacks.ICDGroupDefault,
 			StrikeType: attacks.StrikeTypeDefault,
 			Element:    attributes.Electro,
@@ -163,6 +163,7 @@ func (c *char) specialChargeTicker(src int) {
 }
 
 func (c *char) specialChargeSSC(delay int) {
+	if c.prisms <= 0 { return }
 	c.consumePrism(1)
 	ai := info.AttackInfo{
 		ActorIndex:       c.Index(),

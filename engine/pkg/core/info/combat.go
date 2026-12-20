@@ -6,6 +6,7 @@ import (
 )
 
 type AttackEvent struct {
+	AttackSequence int
 	Info    AttackInfo
 	Pattern AttackPattern
 	// Timing        AttackTiming
@@ -24,7 +25,21 @@ type AttackCB struct {
 
 type AttackCBFunc func(AttackCB)
 
+type CritGroup map[TargetKey]bool
+
+func (g CritGroup) Resolve(target TargetKey, rolled bool) bool {
+	if g == nil {
+		return rolled
+	}
+	if first, ok := g[target]; ok {
+		return first
+	}
+	g[target] = rolled
+	return rolled
+}
+
 type AttackInfo struct {
+	CritGroup CritGroup `json:"-"`
 	ActorIndex       int       // character this attack belongs to
 	DamageSrc        TargetKey // source of this attack; should be a unique key identifying the target
 	Abil             string    // name of ability triggering the damage

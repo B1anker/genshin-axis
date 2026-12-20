@@ -3,6 +3,15 @@
 package simulation
 
 import (
+	_ "github.com/genshinsim/gcsim/internal/weapons/claymore/torrentsofspring"
+	_ "github.com/genshinsim/gcsim/internal/weapons/catalyst/maelstrom"
+	_ "github.com/genshinsim/gcsim/internal/weapons/catalyst/starsealed"
+	_ "github.com/genshinsim/gcsim/internal/weapons/catalyst/wintersheavyheart"
+	_ "github.com/genshinsim/gcsim/internal/weapons/sword/beyondthechrysalis"
+	_ "github.com/genshinsim/gcsim/internal/weapons/sword/hereticsmoltenblade"
+	_ "github.com/genshinsim/gcsim/internal/weapons/sword/newbough"
+	_ "github.com/genshinsim/gcsim/internal/weapons/sword/silverlight"
+	_ "github.com/genshinsim/gcsim/internal/weapons/sword/whitelakefrostfeather"
 	_ "github.com/genshinsim/gcsim/internal/weapons/bow/alley"
 	_ "github.com/genshinsim/gcsim/internal/weapons/bow/amos"
 	_ "github.com/genshinsim/gcsim/internal/weapons/bow/aqua"

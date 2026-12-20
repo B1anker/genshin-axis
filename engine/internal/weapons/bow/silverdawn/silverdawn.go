@@ -61,6 +61,14 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			},
 		})
 		w.extensionsLeft = 8
+	}
+	stellarHit := func() {
+		if w.extensionsLeft > 0 && char.StatusIsActive(atkpKey) && !char.StatusIsActive(extensionKey) {
+			char.AddStatus(extensionKey, 6, false)
+			char.ExtendStatus(atkpKey, 3*60)
+		char.ExtendStatus(cdKey, 3*60)
+		w.extensionsLeft -= 1
+		}
 
 		if char.StatusIsActive(energyIcdKey) {
 			return
@@ -89,11 +97,11 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return
 		}
 
-		ae.Snapshot.Stats[attributes.CR] += cd
+		ae.Snapshot.Stats[attributes.CD] += cd
 	}, "silverdawn-"+char.Base.Key.String())
 
 	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
-		if w.extensionsLeft == 0 {
+		if w.extensionsLeft == 0 && char.StatusIsActive(energyIcdKey) {
 			return
 		}
 
@@ -115,13 +123,11 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return
 		}
 
-		char.ExtendStatus(atkpKey, 3*60)
-		char.ExtendStatus(cdKey, 3*60)
-		w.extensionsLeft -= 1
+		stellarHit()
 	}, "silverdawn-"+char.Base.Key.String())
 
 	onStellarReact := func(args ...any) {
-		if w.extensionsLeft == 0 {
+		if w.extensionsLeft == 0 && char.StatusIsActive(energyIcdKey) {
 			return
 		}
 
@@ -139,9 +145,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return
 		}
 
-		char.ExtendStatus(atkpKey, 3*60)
-		char.ExtendStatus(cdKey, 3*60)
-		w.extensionsLeft -= 1
+		stellarHit()
 	}
 
 	c.Events.Subscribe(event.OnStellarConduct, onStellarReact, "silverdawn-"+char.Base.Key.String())

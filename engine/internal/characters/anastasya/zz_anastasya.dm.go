@@ -15,7 +15,7 @@ import (
 func init() {
 	core.RegisterCharFunc(keys.Anastasya, NewChar)
 	paramsFor := map[action.Action][]string{
-		action.ActionAttack: {"travel"},
+		action.ActionAttack: {"travel", "cut"},
 		action.ActionAim:    {"hold", "travel", "weakspot"},
 		action.ActionSkill:  {"hold", "unseal"},
 	}

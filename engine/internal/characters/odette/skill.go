@@ -26,7 +26,7 @@ const (
 )
 
 var (
-	skillTickDelay         = []int{109, 125}
+	skillTickDelay         = []int{112, 127}
 	skillRecastDoTHitmarks = []int{11, 11 + 9, 11 + 9 + 8}
 )
 
@@ -82,17 +82,17 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 4)
 
-	c.Core.QueueAttack(
+	if p["miss"] == 0 { c.Core.QueueAttack(
 		ai,
 		ap,
 		skillHitmark,
 		skillHitmark,
 		c.particleCB,
-	)
+	) }
 
 	c.QueueCharTask(func() {
-		c.startDanceDouble(0, skillFirstTickDelay, false)
-	}, 23)
+		c.startDanceDouble(0, skillFirstTickDelay-1, false)
+	}, skillHitmark+1)
 
 	c.AddStatus(skillRecastKey, 394, true)
 
@@ -215,6 +215,9 @@ func (c *char) danceDoubleTicker(src int, attackType danceDoubleAttackType) {
 
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), offset, 4)
 
+	if c.StatusIsActive(danceDoubleUpgradeKey) {
+		ai.CritGroup = make(info.CritGroup)
+	}
 	c.Core.QueueAttack(ai, ap, 0, 0)
 	nextAttack := danceDoubleAttackType((int(attackType) + 1) % 2)
 	c.danceDoubleNextAtk = nextAttack
@@ -250,6 +253,7 @@ func (c *char) danceDoubleTicker(src int, attackType danceDoubleAttackType) {
 	aiStellar.Mult = mults[radiance][c.TalentLvlSkill()] * c.a4StellarGlimmerMult()
 
 	if radiance == radianceStellarConduct {
+		aiStellar.CritGroup = ai.CritGroup
 		aiStellar.AttackTag = attacks.AttackTagDirectStellarConduct
 		aiStellar.Abil = baseAbil + stellarConductText
 	} else {

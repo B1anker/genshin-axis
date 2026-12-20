@@ -177,7 +177,7 @@ func (r *Reactable) doSingleLCAttack(contribMap [info.MaxChars]bool, consumeAura
 			Write("cr", &contr.cr).
 			Write("cd", &contr.cd).
 			Write("em", &contr.em).
-			Write("react", &contr.react).
+			Write("contrib_map", contribMap).Write("react_bonus", &contr.react).
 			Write("elevation", &contr.elev).
 			Write("base damage bonus", &contr.baseDmgBonus)
 

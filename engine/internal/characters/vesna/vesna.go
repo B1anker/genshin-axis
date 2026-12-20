@@ -30,8 +30,6 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 
 	w.Character = &c
 
-	c.Moonsign = 1
-
 	return nil
 }
 
@@ -73,7 +71,7 @@ func (c *char) Condition(fields []string) (any, error) {
 	switch fields[0] {
 	case "sword-essence":
 		if c.StatusIsActive(skillKey) {
-			return c.swordEssence / 3, nil
+			return c.swordEssence / essencePerStack, nil
 		}
 		return 0, nil
 	case "sword-essence-parts":

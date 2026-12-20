@@ -80,7 +80,8 @@ const (
 	OnDash
 	OnSpecialReactionAttack // target, AttackEvent; event so predamagemods can be applied to the individual lunar/stellar contributions. Emitted once per contributor
 	OnMoondriftHarmony      // target, AttackEvent;
-	OnStellarVortexDetonate // src char, contribMap, AttackPattern;
+	OnStellarVortexDetonate // src char, contribMap, AttackPattern, gadget
+	OnStellarVortex // gadget
 	// sim stuff
 	OnInitialize  // nil
 	OnStateChange // prev, next, segmented

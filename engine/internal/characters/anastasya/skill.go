@@ -18,7 +18,7 @@ const (
 	skillTapKey         = "anastasya-skill-tap"
 	skillHoldKey        = "anastasya-skill-hold"
 	skillTapHitmark     = 17
-	skillHoldHitmark    = 10
+	skillHoldHitmark    = 44
 	skillFirstTickDelay = 139 - skillTapHitmark
 	skillParticleICDKey = "anastasya-particle-icd"
 )
@@ -38,7 +38,10 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		return c.skillDoom(unseal)
 	}
 
-	if c.c6HonorReady {
+	if slot := c.nextDoom(); p["hold"] == 0 && slot > 0 {
+        return c.skillDoom(slot)
+    }
+    if p["hold"] == 0 && c.StatusIsActive(c6HonorReadyKey) {
 		return c.c6Skill()
 	}
 
@@ -71,7 +74,10 @@ func (c *char) skillTap(_ map[string]int) (action.Info, error) {
 		c.QueueCharTask(func() { c.skillTicker(src) }, skillFirstTickDelay)
 	}, skillTapHitmark)
 
-	c.AddStatus(skillTapKey, 20*60, true)
+	c.clearDoom()
+    c.DeleteStatus(skillHoldKey)
+    c.DeleteStatus(burstHonorKey)
+    c.AddStatus(skillTapKey, 20*60+c.StatusDuration(burstLoveKey), true)
 
 	c.SetCDWithDelay(action.ActionSkill, 15*60, 14)
 
@@ -126,7 +132,10 @@ func (c *char) skillHold(_ map[string]int) (action.Info, error) {
 
 	c.QueueCharTask(func() {
 		c.a1OnSkill()
-		c.AddStatus(skillHoldKey, 15*60, true)
+		c.clearDoom()
+        c.DeleteStatus(skillTapKey)
+        c.DeleteStatus(burstHonorKey)
+        c.AddStatus(skillHoldKey, 15*60, true)
 		c.SetCD(action.ActionSkill, 15*60)
 		c.c2OnSkillHonor()
 		c.c6OnSkillHonor()

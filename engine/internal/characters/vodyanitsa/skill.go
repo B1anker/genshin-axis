@@ -1,6 +1,7 @@
 package vodyanitsa
 
 import (
+	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -14,15 +15,31 @@ import (
 var skillFrames []int
 
 const (
-	skillHitmark   = 32
+	skillHitmark   = 34
+	skillFirstTick = 190
+	skillFirstHeal = 139
+	skillDur       = 1042
 	particleICDKey = "vodyanitsa-particle-icd"
 	skillKey       = "vodyanitsa-skill"
 )
 
 func init() {
-	skillFrames = frames.InitAbilSlice(56)
+	skillFrames = frames.InitAbilSlice(59)
+	skillFrames[action.ActionAttack] = 57
+	skillFrames[action.ActionCharge] = 57
+	skillFrames[action.ActionSkill] = 58
+	skillFrames[action.ActionBurst] = 58
+	skillFrames[action.ActionDash] = 57
+	skillFrames[action.ActionWalk] = 57
+	skillFrames[action.ActionSwap] = 57
 }
 
+// Reveals her true Water Imp form, dealing AoE Hydro DMG and gaining the Song of Ages Past effect:
+// While this effect is active, Vodyanitsa summons the ancient Horn of Spring's Call, periodically
+// moving closer to an opponent in a swift movement to attack them, dealing Hydro DMG.
+// The above two types of attacks will also decrease the Hydro RES and Cryo RES of opponents hit.
+// Additionally, while the Song of Ages Past effect is active, your active character gains increased
+// resistance to interruption and periodically regenerates HP based on Vodyanitsa's Max HP.
 func (c *char) Skill(p map[string]int) (action.Info, error) {
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
@@ -37,21 +54,21 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		UseHP:      true,
 	}
 
-	ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3)
+	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5.5)
 
-	c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB, c.skillShredCB)
+	c.Core.QueueAttack(ai, ap, skillHitmark, skillHitmark, c.particleCB)
 
-	c.c2OnSkillAttack()
+	src := c.Core.F
+	c.skillSrc = src
+	c.Core.Tasks.Add(func() { c.skillHealTask(src) }, skillFirstHeal)
+	c.Core.Tasks.Add(func() { c.skillAttackTask(src) }, skillHitmark+skillFirstTick)
 
-	c.skillSrc = c.Core.F
-	c.Core.Tasks.Add(func() { c.skillHealTask(c.skillSrc) }, skillHitmark+14+1.5*60)
-	c.Core.Tasks.Add(func() { c.skillAttackTask(c.skillSrc) }, skillHitmark+14+3*60)
-
-	c.AddStatus(skillKey, 16*60+c.c2SkillDurBonus(), false)
+	c.AddStatus(skillKey, skillDur+c.c2SkillDurBonus(), false)
 
 	c.SetCD(action.ActionSkill, 16*60)
 
-	c.a4OnSkill()
+	c.a1OnSkill(src)
+	c.Core.Tasks.Add(c.a4OnSkill, skillHitmark+1)
 	c.c6OnSkill()
 
 	return action.Info{
@@ -86,10 +103,10 @@ func (c *char) skillAttackTask(src int) {
 
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3)
 
-	c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB, c.skillShredCB)
+	c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
 
 	c.c2OnSkillAttack()
-	c.Core.Tasks.Add(func() { c.skillAttackTask(src) }, 3*60)
+	c.Core.Tasks.Add(func() { c.skillAttackTask(src) }, 176)
 }
 
 func (c *char) skillHealTask(src int) {
@@ -103,29 +120,33 @@ func (c *char) skillHealTask(src int) {
 
 	maxhp := c.MaxHP()
 
-	c.c4BeforeHeal()
+	healBonus := c.c4BeforeHeal()
 
 	c.Core.Player.Heal(info.HealInfo{
 		Caller:  c.Index(),
 		Target:  c.Core.Player.Active(),
 		Message: "Song of Ages Past",
 		Src:     skillHealRatio[c.TalentLvlSkill()]*maxhp + skillHealFlat[c.TalentLvlSkill()],
-		Bonus:   c.Stat(attributes.Heal),
+		Bonus:   c.Stat(attributes.Heal) + healBonus,
 	})
 	c.c1OnHeal()
 
-	c.Core.Tasks.Add(func() { c.skillHealTask(src) }, 1.5*60)
+	c.Core.Tasks.Add(func() { c.skillHealTask(src) }, 88)
 }
 
-func (c *char) skillShredCB(ac info.AttackCB) {
-	if ac.Target.Type() != info.TargettableEnemy {
-		return
-	}
+func (c *char) initShred() {
+	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
+		ai := args[1].(*info.AttackEvent).Info
+		if ai.ActorIndex != c.Index() || (ai.Abil != "Rechitativ: Sonorous Dawn" && ai.Abil != "Horn of Spring's Call") {
+			return
+		}
+		if e, ok := args[0].(*enemy.Enemy); ok {
+			c.applyShred(e)
+		}
+	}, "vodyanitsa-pre-shred")
+}
 
-	e, ok := ac.Target.(*enemy.Enemy)
-	if !ok {
-		return
-	}
+func (c *char) applyShred(e *enemy.Enemy) {
 
 	e.AddResistMod(info.ResistMod{
 		Base:  modifier.NewBaseWithHitlag(skillKey+"-hydro", 6*60),

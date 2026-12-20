@@ -16,7 +16,7 @@ var (
 	attackHitmarks = [][]int{{17}, {25}, {11, 26}, {15, 24, 35}, {17}}
 
 	attackHonorFrames      [][]int
-	attackHonorHitmarks    = [][]int{{8}, {6, 6 + 14}, {14}, {12, 12 + 8, 12 + 8 + 10}, {32, 32, 32}}
+	attackHonorHitmarks    = [][]int{{8}, {6, 6 + 14}, {14}, {12, 27, 35}, {32, 42, 51}}
 	attackHonorHitHaltTime = []float64{0.02, 0.03, 0.03, 0.03, 0.03}
 )
 
@@ -37,7 +37,7 @@ func init() {
 	attackHonorFrames[1] = frames.InitNormalCancelSlice(attackHonorHitmarks[1][1], 28)
 	attackHonorFrames[2] = frames.InitNormalCancelSlice(attackHonorHitmarks[2][0], 26)
 	attackHonorFrames[3] = frames.InitNormalCancelSlice(attackHonorHitmarks[3][2], 40)
-	attackHonorFrames[4] = frames.InitNormalCancelSlice(attackHonorHitmarks[4][0], 72)
+	attackHonorFrames[4] = frames.InitNormalCancelSlice(attackHonorHitmarks[4][2], 72)
 }
 
 func (c *char) Attack(p map[string]int) (action.Info, error) {
@@ -87,7 +87,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
-func (c *char) attackHonor(_ map[string]int) (action.Info, error) {
+func (c *char) attackHonor(p map[string]int) (action.Info, error) {
 	counter := c.NormalCounter
 	ai := info.AttackInfo{
 		ActorIndex:       c.Index(),
@@ -107,7 +107,19 @@ func (c *char) attackHonor(_ map[string]int) (action.Info, error) {
 		ai.IsDeployable = true
 	}
 
-	for i, delay := range attackHonorHitmarks[counter] {
+	marks := attackHonorHitmarks[counter]
+	follow := frames.NewAttackFunc(c.Character, attackHonorFrames)
+	if cut := p["cut"]; (counter == 4 || counter == 3) && (cut == 1 || cut == 2) {
+		marks = marks[:cut]
+		full := follow
+		follow = func(next action.Action) int {
+			if next == action.ActionSkill || next == action.ActionBurst { return marks[cut-1] }
+			return full(next)
+		}
+	}
+	queueHits := func(elapsed int) {
+	for i, delay := range marks {
+		delay -= elapsed
 		if i == len(attackHonorHitmarks[counter])-1 {
 			sscMult := skillAttackSSC[counter][c.TalentLvlSkill()] * (1 + c.c2MultBonus())
 			sswMult := skillAttackSSw[counter][c.TalentLvlSkill()] * (1 + c.c2MultBonus())
@@ -127,14 +139,66 @@ func (c *char) attackHonor(_ map[string]int) (action.Info, error) {
 		)
 	}
 
-	c.burstHonorOnAttack(counter)
+	}
+
+	
+    // The N5 seal event survives a C6 cancel. Award progress once at
+    // the first strike marker, independently of damage or target count.
+    // Never transfer a pending strike into a later burst.
+    if counter != 4 {
+        c.burstHonorOnAttack(counter)
+    } else if c.unsealPoints > 0 && c.sealMode == honor {
+        serial := c.burstSrc
+        c.Core.Tasks.Add(func() {
+            if c.burstSrc == serial && c.sealMode == honor {
+                c.burstHonorOnAttack(counter)
+            }
+        }, marks[0])
+    }
+
+	queueAfter := marks[len(marks)-1]
+	var removed func(action.AnimationState)
+	if cut, explicit := p["cut"]; explicit && cut == 0 && counter == 4 && c.StatusIsActive(c6HonorReadyKey) {
+		// The skill is buffered during N5's rise, before its first contact
+		// at +32f. The observed input is ~8 video frames into this motion.
+		queueAfter = 16
+		start, full := c.Core.F, follow
+		follow = func(next action.Action) int {
+			if next == action.ActionSkill && c.Core.F-start < marks[0] && c.StatusIsActive(c6HonorReadyKey) {
+				return queueAfter
+			}
+			return full(next)
+		}
+
+		// SetActionUsed removes the previous action *after* the new skill
+		// has been selected. Let that skill spend the free shot before N5
+		// can complete the seal and replace it with the three team shots.
+		interrupted := false
+		removed = func(next action.AnimationState) {
+			if next == action.SkillState && c.Core.F-start < marks[0] {
+				interrupted = true
+				
+			}
+		}
+		// An unavailable or omitted follow-up cannot erase a normal.
+		c.Core.Tasks.Add(func() {
+			if !interrupted {
+				
+				queueHits(marks[0])
+			}
+		}, marks[0])
+	} else {
+		queueHits(0)
+		
+	}
 
 	defer c.AdvanceNormalIndex()
 
 	return action.Info{
-		Frames:          frames.NewAttackFunc(c.Character, attackHonorFrames),
+		Frames:          follow,
 		AnimationLength: attackHonorFrames[counter][action.InvalidAction],
-		CanQueueAfter:   attackHonorHitmarks[counter][len(attackHonorHitmarks[counter])-1],
+		CanQueueAfter:   queueAfter,
+		OnRemoved:       removed,
 		State:           action.NormalAttackState,
 	}, nil
 }

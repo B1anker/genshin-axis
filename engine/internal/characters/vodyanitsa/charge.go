@@ -11,13 +11,29 @@ import (
 
 var chargeFrames []int
 
-const chargeHitmark = 34
+const (
+	idleWindup    = 15
+	burstWindup   = idleWindup
+	chargeHitmark = 52 - idleWindup
+)
 
 func init() {
-	chargeFrames = frames.InitAbilSlice(41)
+	chargeFrames = frames.InitAbilSlice(75 - idleWindup)
+	chargeFrames[action.ActionCharge] = 78 - 32
+	chargeFrames[action.ActionSkill] = 56 - idleWindup
+	chargeFrames[action.ActionBurst] = 54 - idleWindup
+	chargeFrames[action.ActionDash] = chargeHitmark
+	chargeFrames[action.ActionJump] = chargeHitmark
+	chargeFrames[action.ActionWalk] = 68 - idleWindup
+	chargeFrames[action.ActionSwap] = 45
 }
 
 func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
+	travel, ok := p["travel"]
+	if !ok {
+		travel = 10
+	}
+
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Charge Attack",
@@ -30,24 +46,29 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		Mult:       charge[c.TalentLvlAttack()],
 	}
 
-	// skip CA windup if we're in NA animation
 	windup := 0
-	if c.Core.Player.CurrentState() == action.NormalAttackState {
-		windup = 14
+	switch c.Core.Player.CurrentState() {
+	case action.Idle:
+		windup = idleWindup
+	case action.BurstState:
+		windup = burstWindup
+	case action.SkillState:
+		windup = 17
+	case action.ChargeAttackState:
+		windup = 32
 	}
 
-	// TODO: Not sure of snapshot timing
 	c.Core.QueueAttack(
 		ai,
-		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 5}, 3),
-		chargeHitmark-windup,
-		chargeHitmark-windup,
+		combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 2),
+		chargeHitmark+windup,
+		chargeHitmark+windup+travel,
 	)
 
 	return action.Info{
-		Frames:          func(next action.Action) int { return chargeFrames[next] - windup },
-		AnimationLength: chargeFrames[action.InvalidAction] - windup,
-		CanQueueAfter:   chargeHitmark - windup,
+		Frames:          func(next action.Action) int { return chargeFrames[next] + windup },
+		AnimationLength: chargeFrames[action.InvalidAction] + windup,
+		CanQueueAfter:   chargeHitmark + windup,
 		State:           action.ChargeAttackState,
 	}, nil
 }

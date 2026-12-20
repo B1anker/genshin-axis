@@ -20,7 +20,7 @@ type Target struct {
 	Alive bool
 
 	// icd related
-	icdTagOnTimer       map[IcdKey]bool
+	icdTagUntil         map[IcdKey]int
 	icdTagCounter       map[IcdKey]int
 	icdDamageTagOnTimer map[IcdKey]bool
 	icdDamageTagCounter map[IcdKey]int
@@ -37,7 +37,7 @@ func New(core *core.Core, p info.Point, r float64) *Target {
 	t.Tags = make(map[string]int)
 	t.Alive = true
 
-	t.icdTagOnTimer = make(map[IcdKey]bool)
+	t.icdTagUntil = make(map[IcdKey]int)
 	t.icdTagCounter = make(map[IcdKey]int)
 	t.icdDamageTagOnTimer = make(map[IcdKey]bool)
 	t.icdDamageTagCounter = make(map[IcdKey]int)

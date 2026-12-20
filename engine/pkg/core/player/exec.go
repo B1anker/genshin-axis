@@ -83,7 +83,7 @@ func (h *Handler) ReadyCheck(t action.Action, k keys.Char, param map[string]int)
 			// even though noop this action is still ready
 			return nil
 		}
-		if h.SwapCD > 0 || char.Sealed {
+		if h.SwapCD > 0 || h.chars[h.charPos[k]].Sealed {
 			h.Events.Emit(event.OnActionFailed, h.active, t, param, action.SwapCD)
 			return ErrActionNotReady
 		}
@@ -196,7 +196,8 @@ func (h *Handler) useAbility(
 	f func(p map[string]int) (action.Info, error),
 ) error {
 	state, ok := actionToEvent[t]
-	if ok {
+	switchingCore := t == action.ActionSkill && param["recast"] != 0 && h.ActiveChar().Base.Key == keys.Mitya
+	if ok && !switchingCore {
 		h.Events.Emit(state)
 	}
 	info, err := f(param)

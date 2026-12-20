@@ -38,7 +38,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 			ICDGroup:   attacks.ICDGroupDefault,
 			StrikeType: attacks.StrikeTypeDefault,
 			Element:    attributes.Electro,
-			Durability: 25,
+			Durability: 50,
 			Mult:       burst[c.TalentLvlBurst()],
 			FlatDmg:    burstEM[c.TalentLvlBurst()] * c.Stat(attributes.EM),
 		}

@@ -7,6 +7,15 @@ import (
 )
 
 var WeaponNameToKey = map[string]keys.Weapon{
+	"torrentsofspring": keys.TorrentsOfSpring,
+    "hymnofthemaelstrom": keys.HymnOfTheMaelstrom,
+    "starsealededict": keys.StarsealedEdict,
+    "wintersheavyheart": keys.WintersHeavyHeart,
+    "beyondthechrysalis": keys.BeyondTheChrysalis,
+    "hereticsmoltenblade": keys.HereticsMoltenBlade,
+    "newbough": keys.NewBough,
+    "silverlight": keys.SilverLight,
+    "whitelakefrostfeather": keys.WhitelakeFrostfeather,
 	"absolution":                      keys.Absolution,
 	"akuoumaru":                       keys.Akuoumaru,
 	"alleyhunter":                     keys.AlleyHunter,

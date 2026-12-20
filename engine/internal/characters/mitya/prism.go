@@ -9,6 +9,8 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/enemy"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 const prismGainDur = 3*60 - 1
@@ -21,13 +23,9 @@ func (c *char) prismInit() {
 			return
 		}
 		c.AddStatus(prismGainKey, prismGainDur+c.a1PrismGainDur(), false)
-		if c.prismSrc < 0 {
-			src := c.Core.F
-			c.prismSrc = src
-			// TODO: does he gain a stack immediately or after a delay?
-			// c.Core.Tasks.Add(func() { c.prismTicker(src) }, 1.5*60)
-			c.prismTicker(src)
-		}
+		src := c.Core.F
+		c.prismSrc = src
+		c.Core.Tasks.Add(func() { c.prismTicker(src) }, 48)
 	}, "mitya-prism")
 }
 
@@ -47,6 +45,11 @@ func (c *char) prismTicker(src int) {
 }
 
 func (c *char) addPrism() {
+	if target, ok := c.Core.Combat.PrimaryTarget().(*enemy.Enemy); ok {
+		if r, ok := target.Reactable.(*reactable.Reactable); ok {
+			r.EnsurePolestarField()
+		}
+	}
 	c.prisms++
 
 	if c.getSkillState() == skillStatePress && c.prisms > maxPrismStacks+c.c1MaxPrisms() {
@@ -74,7 +77,7 @@ func (c *char) addPrism() {
 	}
 
 	c.a4OnPrismGain()
-	c.c4OnPrismGain()
+	c.c1OnPrismGain()
 
 	src := c.Core.F
 	c.prismRemoveSrc = src
@@ -92,7 +95,7 @@ func (c *char) consumePrism(count int) {
 		if c.Core.Combat.Debug {
 			c.Core.Log.NewEvent(fmt.Sprintf("mitya consumed prism (%d)", c.prisms), glog.LogCharacterEvent, c.Index())
 		}
-		c.c1OnPrismConsume()
+		c.c4OnPrismConsume()
 		c.c6OnPrismConsume()
 	}
 	if c.prisms < 0 {

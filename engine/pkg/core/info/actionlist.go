@@ -41,6 +41,8 @@ type HurtSettings struct {
 }
 
 type SimulatorSettings struct {
+	PolestarMS int `json:"polestar_ms"`
+	DamageModeDuration float64 `json:"damage_mode_duration"`
 	Duration          float64 `json:"-"`
 	DamageMode        bool    `json:"damage_mode"`
 	EnableHitlag      bool    `json:"enable_hitlag"`

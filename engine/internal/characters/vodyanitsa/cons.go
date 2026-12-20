@@ -17,6 +17,8 @@ const (
 	c4Dur = 6 * 60
 )
 
+// Each time Vodyanitsa triggers the healing effect of Song of Ages Past, it also increases the ATK
+// of all nearby party members by 0.8% of her Max HP for 5s.
 func (c *char) c1Init() {
 	if c.Base.Cons < 1 {
 		return
@@ -30,6 +32,7 @@ func (c *char) c1OnHeal() {
 		return
 	}
 
+	// This buff is NOT an Extra buff
 	for _, char := range c.Core.Player.Chars() {
 		char.AddStatMod(character.StatMod{
 			Base:         modifier.NewBaseWithHitlag(c1Key, 5*60),
@@ -42,6 +45,14 @@ func (c *char) c1OnHeal() {
 	}
 }
 
+// When the Horn of Spring's Call from the Elemental Skill Rechitativ: Sonorous Dawn attacks the
+// opponent, Vodyanitsa gains the "Two Voices in Black and White" effect which increases the CRIT
+// DMG from Hydro DMG and Cryo DMG dealt by your own currently active party member by 50% for 5s.
+// If there is a Wandering Vortex present on the field or in the 5s after a Wandering Vortex
+// explodes, the effect changes to: increases the CRIT DMG from Stellar Swirl reaction DMG caused by
+// your own currently active party member by 60% for 5s.
+// Additionally, the Elemental Skill Rechitativ: Sonorous Dawn is enhanced as follows: the duration
+// of the Song of Ages Past effect is extended by 9s.
 func (c *char) c2Init() {
 	if c.Base.Cons < 2 {
 		return
@@ -68,7 +79,7 @@ func (c *char) c2Init() {
 			return
 		}
 
-		if !c.recentSSW() {
+		if !c.recentWandering() {
 			return
 		}
 
@@ -88,7 +99,7 @@ func (c *char) c2OnSkillAttack() {
 				if c.c6c2CheckActive() && atk.Info.ActorIndex != c.Core.Player.Active() {
 					return nil
 				}
-				if c.recentSSW() {
+				if c.recentWandering() {
 					if atk.Info.AttackTag == attacks.AttackTagDirectStellarSwirl {
 						c.c2Buff[attributes.CD] = 0.6
 						return c.c2Buff
@@ -112,12 +123,16 @@ func (c *char) c2SkillDurBonus() int {
 	return 9 * 60
 }
 
+// When Vodyanitsa triggers the healing effect of Song of Ages Past, an additional effect will be
+// triggered based on the healed character's HP.
+// · If the character's HP is below 40%: The healing is increased by 50%; and
+// · If the character's HP is 40% or above: Vodyanitsa's Max HP is increased by 20% for 6s. Max 3
+// stacks, and each stack's duration is counted independently.
 func (c *char) c4Init() {
 	if c.Base.Cons < 4 {
 		return
 	}
 	c.c4Buff = make([]float64, attributes.EndStatType)
-	c.c4Stacks = NewRingQueue[int](3)
 }
 
 func (c *char) c4BeforeHeal() float64 {
@@ -129,16 +144,14 @@ func (c *char) c4BeforeHeal() float64 {
 		return 0.5
 	}
 
-	c.c4Stacks.PushOverwrite(c.TimePassed)
-	filter := func(src int) bool {
-		return c.TimePassed <= src+c4Dur
-	}
+	c.c4Stacks++
+	c.QueueCharTask(func() { c.c4Stacks-- }, 6*60)
 
 	c.AddStatMod(character.StatMod{
 		Base:         modifier.NewBaseWithHitlag(c4Key, c4Dur),
 		AffectedStat: attributes.HPP,
 		Amount: func() []float64 {
-			c.c4Buff[attributes.HPP] = float64(c.c4Stacks.Count(filter)) * 0.2
+			c.c4Buff[attributes.HPP] = min(float64(c.c4Stacks), 3) * 0.2
 			return c.c4Buff
 		},
 	})
@@ -146,6 +159,10 @@ func (c *char) c4BeforeHeal() float64 {
 	return 0
 }
 
+// The Constellation Echoes That Pierce the Snow is enhanced: "Two Voices in Black and White" now
+// applies to all nearby party members.
+// Additionally, while the Song of Ages Past effect is active, Stellar Swirl reaction DMG dealt by
+// nearby party members is elevated by 25% while Hydro DMG and Cryo DMG dealt are increased by 60%.
 func (c *char) c6Init() {
 	if c.Base.Cons < 6 {
 		return
@@ -190,7 +207,7 @@ func (c *char) c6OnSkill() {
 
 	for _, char := range c.Core.Player.Chars() {
 		char.AddStatMod(character.StatMod{
-			Base: modifier.NewBase(c6Key, 16*60+c.c2SkillDurBonus()),
+			Base: modifier.NewBase(c6Key, skillDur+c.c2SkillDurBonus()),
 			Amount: func() []float64 {
 				return c.c6Buff
 			},

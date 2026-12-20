@@ -16,10 +16,7 @@ var sswContributorMult = []float64{0.6, 0.3, 0.05, 0.05}
 
 const (
 	SswKey                   = "stellar-swirl"
-	sswStackKey              = SswKey + "-stacks"
-	sswMaxStacks             = 6
-	sswContributionKey       = SswKey + "-contribution"
-	sswOwnerKey              = SswKey + "-owner"
+	sswMaxStacks = 6
 	StellarSwirlBonusDurKey  = SswKey + "-bonus-dur"
 	StellarSwirlBonusMultKey = SswKey + "-bonus-mult"
 )
@@ -31,10 +28,12 @@ type sswContribution = struct {
 	ae      info.AttackEvent
 }
 
-func (r *Reactable) queueStellarSwirl(charIndex int) {
+func (r *Reactable) queueStellarSwirl(charIndex int, mod info.ReactionModKey, attack int) {
 	bonusDur := int(r.core.Flags.Custom[StellarSwirlBonusDurKey])
 	for _, char := range r.core.Player.Chars() {
-		char.AddStatus(SswKey, 8*60+bonusDur, false)
+		if char.StatusDuration(SswKey) < 8*60+bonusDur {
+			char.AddStatus(SswKey, 8*60+bonusDur, false)
+		}
 	}
 
 	// stellar swirl triggers an aoe attack
@@ -43,8 +42,8 @@ func (r *Reactable) queueStellarSwirl(charIndex int) {
 		DamageSrc:        r.self.Key(),
 		Abil:             "Stellar Swirl",
 		AttackTag:        attacks.AttackTagReactionStellarSwirl,
-		ICDTag:           attacks.ICDTagSwirlCryo,   // TODO: use stellar swirl ICD tag
-		ICDGroup:         attacks.ICDGroupReactionA, // TODO: use stellar swirl ICD group
+		ICDTag:           attacks.ICDTagNone,
+		ICDGroup:         attacks.ICDGroupDefault,
 		StrikeType:       attacks.StrikeTypeDefault,
 		Element:          attributes.Anemo,
 		IgnoreDefPercent: 1,
@@ -54,23 +53,8 @@ func (r *Reactable) queueStellarSwirl(charIndex int) {
 	var contribMap [info.MaxChars]bool
 
 	contribMap[charIndex] = true
-	for charInd, dur := range r.Durability[info.ReactionModKeyCryo] {
+	for charInd, dur := range r.Durability[mod] {
 		if dur <= info.ZeroDur {
-			continue
-		}
-		contribMap[charInd] = true
-	}
-
-	// TODO: Does it use frozen aura when there is cryo?
-	for charInd, dur := range r.Durability[info.ReactionModKeyFrozen] {
-		if dur <= info.ZeroDur {
-			continue
-		}
-
-		// Based on testing, only Cryo characters that trigger frozen can contribute
-		// even if a non Cryo character triggers frozen with a cryo attack via Chongyun,
-		// they won't contribute to the reaction
-		if r.core.Player.Chars()[charInd].Base.Element != attributes.Cryo {
 			continue
 		}
 		contribMap[charInd] = true
@@ -81,33 +65,14 @@ func (r *Reactable) queueStellarSwirl(charIndex int) {
 		if willHit, _ := e.AttackWillLand(ap); !willHit {
 			continue
 		}
-		ai, snap := r.calcStellarSwirlDmg(e, ai, ap, contribMap, 0.75*(1+bonusMult), charIndex)
-		ai.ActorIndex = charIndex
-		r.core.QueueAttackWithSnap(ai, snap, combat.NewSingleTargetHit(e.Key()), 3)
+		r.core.Tasks.Add(func() {
+			ai, snap := r.calcStellarSwirlDmg(e, ai, ap, contribMap, 0.75*(1+bonusMult), charIndex)
+			ai.ActorIndex = charIndex
+			r.core.QueueAttackWithSnap(ai, snap, combat.NewSingleTargetHit(e.Key()), 0)
+		}, 3)
 	}
 
-	r.addSSwContributor(contribMap)
-	r.setSSwOwner(charIndex)
-
-	r.addSSwStack()
-
-	vortex := r.nearbySSwVortex()
-	if vortex == nil {
-		vortex = r.newStellarVortex()
-	}
-
-	if r.sswStacks() >= sswMaxStacks {
-		vortex.Kill()
-	}
-}
-
-func (r *Reactable) nearbySSwVortex() info.Gadget {
-	for _, g := range r.core.Combat.Gadgets() {
-		if g != nil && g.GadgetTyp() == info.GadgetTypStellarVortex {
-			return g
-		}
-	}
-	return nil
+	r.feedVortex(attack, charIndex, contribMap)
 }
 
 func (r *Reactable) calcStellarSwirlDmg(target info.Target, ai info.AttackInfo, ap info.AttackPattern, contribMap [info.MaxChars]bool, mult float64, owner int) (info.AttackInfo, info.Snapshot) {
@@ -208,53 +173,11 @@ func (r *Reactable) tryStellarSwirl(a *info.AttackEvent, mod info.ReactionModKey
 
 	r.core.Events.Emit(event.OnStellarSwirl, r.self, a)
 
-	r.queueStellarSwirl(a.Info.ActorIndex)
+	r.queueStellarSwirl(a.Info.ActorIndex, mod, a.AttackSequence)
 
-	rd := r.reduce(attributes.Cryo, a.Info.Durability, 0.5)
+	rd := r.reduce(mod.Element(), a.Info.Durability, 0.5)
 	a.Info.Durability -= rd
 
 	return true
 }
 
-func sswContributorKey(charInd int) string {
-	return fmt.Sprintf("%v-%v", sswContributionKey, charInd)
-}
-
-func (r *Reactable) addSSwContributor(charMap [info.MaxChars]bool) {
-	for charInd, contrib := range charMap {
-		if !contrib {
-			continue
-		}
-		r.core.Flags.Custom[sswContributorKey(charInd)] = 1
-	}
-}
-
-func (r *Reactable) removeSSwContributors() {
-	for charInd := range r.core.Player.Chars() {
-		r.core.Flags.Custom[sswContributorKey(charInd)] = 0
-	}
-}
-
-func (r *Reactable) sswContributors() [info.MaxChars]bool {
-	var contributors [info.MaxChars]bool
-	for _, char := range r.core.Player.Chars() {
-		contributors[char.Index()] = r.core.Flags.Custom[sswContributorKey(char.Index())] == 1
-	}
-	return contributors
-}
-
-func (r *Reactable) addSSwStack() {
-	r.core.Flags.Custom[sswStackKey] = min(r.core.Flags.Custom[sswStackKey]+1, sswMaxStacks)
-}
-
-func (r *Reactable) sswStacks() int {
-	return min(int(r.core.Flags.Custom[sswStackKey]), sswMaxStacks)
-}
-
-func (r *Reactable) setSSwOwner(char int) {
-	r.core.Flags.Custom[sswOwnerKey] = float64(char)
-}
-
-func (r *Reactable) sswOwner() int {
-	return int(r.core.Flags.Custom[sswOwnerKey])
-}

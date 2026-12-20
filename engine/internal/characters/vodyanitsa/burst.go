@@ -12,13 +12,22 @@ import (
 var burstFrames []int
 
 const (
-	burstHitmark = 91
+	burstHitmark = 95
 )
 
 func init() {
-	burstFrames = frames.InitAbilSlice(99)
+	burstFrames = frames.InitAbilSlice(102)
+	burstFrames[action.ActionAttack] = 101
+	burstFrames[action.ActionCharge] = 114 - burstWindup
+	burstFrames[action.ActionDash] = 101
+	burstFrames[action.ActionJump] = 101
+	burstFrames[action.ActionWalk] = 100
+	burstFrames[action.ActionSwap] = 99
 }
 
+// Leads a song of the Water Imps which lures its listeners to their doom. This deals AoE Hydro DMG
+// to the opponent.
+// When in the Song of Ages Past state, DMG dealt is further increased.
 func (c *char) Burst(p map[string]int) (action.Info, error) {
 	mult := burst[c.TalentLvlBurst()]
 	if c.StatusIsActive(skillKey) {
@@ -31,21 +40,21 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		AttackTag:  attacks.AttackTagElementalBurst,
 		ICDTag:     attacks.ICDTagNone,
 		ICDGroup:   attacks.ICDGroupDefault,
-		StrikeType: attacks.StrikeTypeSlash,
+		StrikeType: attacks.StrikeTypeDefault,
 		Element:    attributes.Hydro,
-		Durability: 25,
+		Durability: 50,
 		Mult:       mult,
 		UseHP:      true,
 	}
 
 	c.Core.QueueAttack(
 		ai,
-		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 3),
+		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5),
 		burstHitmark,
 		burstHitmark,
 	)
 
-	c.ConsumeEnergy(4)
+	c.ConsumeEnergy(8)
 	c.SetCD(action.ActionBurst, 15*60)
 
 	return action.Info{

@@ -289,6 +289,15 @@ const (
 	WolfFang                                      // wolffang
 	WolfsGravestone                               // wolfsgravestone
 	XiphosMoonlight                               // xiphosmoonlight
+	HymnOfTheMaelstrom
+	StarsealedEdict
+	WintersHeavyHeart
+	BeyondTheChrysalis
+	HereticsMoltenBlade
+	NewBough
+	SilverLight
+	WhitelakeFrostfeather
+	TorrentsOfSpring
 	InvalidWeapon                                 // invalidweapon
 )
 
@@ -540,6 +549,15 @@ var _WeaponNames = [...]string{
 	"wolffang",
 	"wolfsgravestone",
 	"xiphosmoonlight",
+	"hymnofthemaelstrom",
+	"starsealededict",
+	"wintersheavyheart",
+	"beyondthechrysalis",
+	"hereticsmoltenblade",
+	"newbough",
+	"silverlight",
+	"whitelakefrostfeather",
+	"torrentsofspring",
 	"invalidweapon",
 }
 
@@ -791,5 +809,14 @@ var _WeaponValues = [...]Weapon{
 	WolfFang,
 	WolfsGravestone,
 	XiphosMoonlight,
+	HymnOfTheMaelstrom,
+	StarsealedEdict,
+	WintersHeavyHeart,
+	BeyondTheChrysalis,
+	HereticsMoltenBlade,
+	NewBough,
+	SilverLight,
+	WhitelakeFrostfeather,
+	TorrentsOfSpring,
 	InvalidWeapon,
 }

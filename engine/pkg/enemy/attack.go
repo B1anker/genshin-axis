@@ -164,6 +164,7 @@ func (e *Enemy) attack(atk *info.AttackEvent, evt glog.Event, grpMult float64) (
 	// check for particle drops
 	count, element := e.tryHPDropParticle()
 	if count > 0 {
+		e.Core.TrackParticle(count, element, 100)
 		e.Core.Log.NewEvent("particle hp threshold triggered", glog.LogEnemyEvent, atk.Info.ActorIndex)
 		e.Core.Tasks.Add(
 			func() {

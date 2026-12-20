@@ -42,19 +42,20 @@ func init() {
 }
 
 func (c *char) Skill(p map[string]int) (action.Info, error) {
-	if c.doEntrySkill {
-		return c.entrySKill()
-	}
+	if c.doEntrySkill || c.c2Opening() {
+        return c.entrySKill()
+    }
+    if c.canPurge() { return c.purge(false) }
 
 	c.QueueCharTask(func() {
-		c.skillSrc = c.Core.F
+		c.summonAnchor(false)
 		ai := info.AttackInfo{
 			ActorIndex:         c.Index(),
 			Abil:               "Skill",
 			AttackTag:          attacks.AttackTagElementalArt,
 			ICDTag:             attacks.ICDTagElementalArt,
 			ICDGroup:           attacks.ICDGroupDefault,
-			StrikeType:         attacks.StrikeTypeBlunt,
+			StrikeType:         attacks.StrikeTypeDefault,
 			PoiseDMG:           100,
 			Element:            attributes.Electro,
 			Durability:         25,
@@ -66,9 +67,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 		ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2)
 		c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
-		c.AddStatus(skillKey, 25*60, true)
-
-		c.a1OnSkill()
+		
 	}, skillHitmark)
 
 	c.SetCDWithDelay(action.ActionSkill, 18*60, 20)
@@ -84,18 +83,22 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 func (c *char) entrySKill() (action.Info, error) {
 	c.will = 0
 	c.AddStatus(maidDefendKey, 25*60, true)
-	c.AddStatus(skillKey, 25*60, true)
+	c.summonAnchor(true)
+    if c.c2Opening() {
+        c.c2Entered = true
+        c.AddStatus(c2OrderKey, 6*60, true)
+    }
+	c.a4OnSkillEntry()
 	c.newShield()
 	c.doEntrySkill = false
 	c.AddStatus(entrySkillCDKey, 16*60, false)
-	c.a4OnSkillEntry()
 	c.c1OnSkillEntry()
 	c.QueueCharTask(func() {
 		ai := info.AttackInfo{
 			ActorIndex:       c.Index(),
 			Abil:             "Skill Entry",
 			AttackTag:        attacks.AttackTagDirectStellarConduct,
-			StrikeType:       attacks.StrikeTypeDefault,
+			StrikeType:       attacks.StrikeTypeBlunt,
 			Element:          attributes.Electro,
 			Mult:             skillProtect[c.TalentLvlSkill()],
 			IgnoreDefPercent: 1,
@@ -129,6 +132,12 @@ func (c *char) skillInit() {
 			return
 		}
 
+		// An Electro-Charged tick owned by the driver isn't an attack
+		// by that driver. Direct stellar/lunar hits are still eligible.
+		tag := atk.Info.AttackTag
+		if tag.IsReaction() && !tag.IsDirect() {
+			return
+		}
 		if c.Core.Player.Active() != atk.Info.ActorIndex {
 			return
 		}
@@ -143,7 +152,7 @@ func (c *char) skillInit() {
 			return
 		}
 
-		if !c.StatusIsActive(skillExciteICDKey) {
+		if c.getMaid() != maidCombat && !c.StatusIsActive(skillExciteICDKey) {
 			c.addExcite(50)
 			c.AddStatus(skillExciteICDKey, 0.1*60, true)
 		}
@@ -152,7 +161,11 @@ func (c *char) skillInit() {
 			return
 		}
 
-		c.AddStatus(skillICDKey, 1.5*60, true)
+		const (
+			anchorResponse = 15
+			anchorContact  = 10
+		)
+		c.AddStatus(skillICDKey, anchorResponse+1.5*60, true)
 
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(),
@@ -167,7 +180,7 @@ func (c *char) skillInit() {
 		}
 
 		ap := combat.NewCircleHitOnTarget(e, nil, 2)
-		c.Core.QueueAttack(ai, ap, 5, 5)
+		c.Core.QueueAttack(ai, ap, anchorContact, anchorContact)
 	}, skillKey)
 
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(args ...interface{}) {
@@ -176,11 +189,7 @@ func (c *char) skillInit() {
 			return
 		}
 
-		if c.will < willMax {
-			return
-		}
-
-		if !c.StatusIsActive(skillKey) {
+		if !c.c2Opening() && (c.will < willMax || !c.StatusIsActive(skillKey)) {
 			return
 		}
 

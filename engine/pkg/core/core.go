@@ -24,6 +24,7 @@ import (
 )
 
 type Core struct {
+	flights []particleFlight
 	F     int
 	Flags Flags
 	Seed  int64

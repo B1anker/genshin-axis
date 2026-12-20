@@ -3,11 +3,8 @@ package vodyanitsa
 import (
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
-	"github.com/genshinsim/gcsim/pkg/core/attacks"
-	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
-	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 type char struct {
@@ -15,15 +12,15 @@ type char struct {
 
 	skillSrc int
 
-	lastVortexDetonateExp int
-	leadVocal             int
-	chorus                int
+	nearbyWanderingVortexExp int
+	leadVocal                int
+	chorus                   int
 
 	c1Buff   []float64
 	c2Buff   []float64
 	c4Buff   []float64
 	c6Buff   []float64
-	c4Stacks RingQueue[int]
+	c4Stacks int
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
@@ -41,8 +38,7 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 }
 
 func (c *char) Init() error {
-	c.stellarSwirlInit()
-
+	c.initShred()
 	c.a1Init()
 	c.a4Init()
 
@@ -53,29 +49,29 @@ func (c *char) Init() error {
 	return nil
 }
 
+func (c *char) Condition(fields []string) (any, error) {
+	switch fields[0] {
+	case "lead-vocal":
+		if !c.StatusIsActive(a4Key) {
+			return 0, nil
+		}
+		return c.leadVocal, nil
+	case "chorus":
+		if !c.StatusIsActive(a4Key) {
+			return 0, nil
+		}
+		return c.chorus, nil
+	default:
+		return c.Character.Condition(fields)
+	}
+}
+
 func (c *char) AnimationStartDelay(k info.AnimationDelayKey) int {
-	if k == info.AnimationXingqiuN0StartDelay {
-		return 11
+	switch k {
+	case info.AnimationXingqiuN0StartDelay:
+		return 5
+	case info.AnimationYelanN0StartDelay:
+		return 5
 	}
 	return c.Character.AnimationStartDelay(k)
-}
-
-func (c *char) stellarSwirlInit() {
-	c.lastVortexDetonateExp = -1
-	// TODO: should be when the gadget is removed
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
-		atk := args[1].(*info.AttackEvent)
-
-		if atk.Info.AttackTag != attacks.AttackTagReactionStellarSwirl {
-			return
-		}
-
-		c.lastVortexDetonateExp = c.Core.F + 5*60
-	}, "vodyanitsa-ssw")
-
-	c.Core.Flags.Custom[reactable.StellarSwirlBonusDurKey] = 4 * 60
-}
-
-func (c *char) recentSSW() bool {
-	return c.Core.F < c.lastVortexDetonateExp || c.Core.Status.Duration(reactable.SswKey) > 0
 }

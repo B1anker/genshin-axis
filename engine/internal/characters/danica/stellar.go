@@ -40,6 +40,18 @@ func (c *char) toStellar(ai *info.AttackInfo, sscMult float64) {
 }
 
 func (c *char) stellarInit() {
+	c.Core.Events.Subscribe(event.OnStellarConduct, func(args ...any) {
+		if c.Base.Ascension < 1 || !c.StatusIsActive(skillKey) || c.getRadiance() == radianceStellarConduct {
+			return
+		}
+		// The field is created after this event. Leave the triggering
+		// hit untouched and recheck skill state after creation.
+		c.Core.Tasks.Add(func() {
+			if c.StatusIsActive(skillKey) && c.getRadiance() == radianceStellarConduct {
+				c.refreshShred()
+			}
+		}, 1)
+	}, "danica-radiance-entry")
 	c.Core.Flags.Custom[reactable.StellarConductEnableKey] = 1
 
 	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {

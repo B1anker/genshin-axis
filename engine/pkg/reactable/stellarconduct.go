@@ -74,6 +74,10 @@ func (r *Reactable) TryFrozenStellarConduct(a *info.AttackEvent) bool {
 
 func (r *Reactable) queueStellarConduct(a *info.AttackEvent) {
 	r.core.Events.Emit(event.OnStellarConduct, r.self, a)
+	r.EnsurePolestarField(a)
+}
+
+func (r *Reactable) EnsurePolestarField(opening ...*info.AttackEvent) {
 	var nearbyPolestarField *PolestarField
 	for _, g := range r.core.Combat.Gadgets() {
 		polestarField, ok := g.(*PolestarField)
@@ -89,6 +93,11 @@ func (r *Reactable) queueStellarConduct(a *info.AttackEvent) {
 
 	if nearbyPolestarField == nil {
 		r.newPolestarField()
+        if len(opening)>0 { a := opening[0]
+        if i:=a.Info.ActorIndex; i>=0 && i<len(r.core.Player.Chars()) {
+            r.core.Player.Chars()[i].AddStatus(sscStackICDKey, sscStackICDDur, true)
+        }
+        }
 		return
 	}
 

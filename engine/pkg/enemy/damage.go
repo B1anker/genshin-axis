@@ -94,8 +94,11 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 
 	// check if crit
 	if atk.Info.HitWeakPoint || e.Core.Rand.Float64() <= atk.Snapshot.Stats[attributes.CR] {
-		damage *= (1 + atk.Snapshot.Stats[attributes.CD])
 		isCrit = true
+	}
+	isCrit = atk.Info.CritGroup.Resolve(e.Key(), isCrit)
+	if isCrit {
+		damage *= (1 + atk.Snapshot.Stats[attributes.CD])
 	}
 
 	preampdmg := damage
@@ -211,7 +214,10 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 		mult = 1.6
 	case attacks.AttackTagDirectStellarConduct:
 		char := e.Core.Player.Chars()[atk.Info.ActorIndex]
-		stacks := char.Tags[reactable.PolestarFieldStacksKey]
+		stacks := 0
+		if char.StatusIsActive(reactable.PolestarFieldKey) {
+			stacks = char.Tags[reactable.PolestarFieldStacksKey]
+		}
 		mult = reactable.StellarconductMult[stacks]
 	case attacks.AttackTagDirectStellarSwirl:
 		mult = 1 + e.Core.Flags.Custom[reactable.StellarSwirlBonusMultKey]
@@ -270,8 +276,11 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 
 	// check if crit
 	if atk.Info.HitWeakPoint || e.Core.Rand.Float64() <= atk.Snapshot.Stats[attributes.CR] {
-		damage *= (1 + atk.Snapshot.Stats[attributes.CD])
 		isCrit = true
+	}
+	isCrit = atk.Info.CritGroup.Resolve(e.Key(), isCrit)
+	if isCrit {
+		damage *= (1 + atk.Snapshot.Stats[attributes.CD])
 	}
 
 	if e.Core.Flags.LogDebug {

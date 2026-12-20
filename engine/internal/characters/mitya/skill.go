@@ -120,7 +120,6 @@ func (c *char) skillHold() action.Info {
 			c.particleCB,
 		)
 		c.addSkillState(skillStateHold)
-		c.addPrism()
 	}, skillHoldCDStart)
 
 	c.SetCDWithDelay(action.ActionSkill, 18*60, skillHoldCDStart)
@@ -208,6 +207,7 @@ func (c *char) getSkillState() skillState {
 }
 
 func (c *char) skillDetonate() {
+	if c.prisms == 0 { return }
 	// detonate existing prisms
 	// ignoring what happens when he consumes all prisms... should it remove the polestar field?
 	ai := info.AttackInfo{
@@ -222,7 +222,7 @@ func (c *char) skillDetonate() {
 
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 2}, 5)
 	c.Core.QueueAttack(ai, ap, 0, 0)
-	c.prisms = 0
+	c.consumePrism(c.prisms)
 }
 
 func (c *char) skillTicker(src int) {

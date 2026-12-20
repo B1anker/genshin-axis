@@ -56,7 +56,15 @@ func (c *char) c2MakeBurstCB() info.AttackCBFunc {
 		return c.triggerSkillMarkCB(false)
 	}
 
-	return c.triggerSkillMarkCB(true)
+	activate := c.triggerSkillMarkCB(false)
+	marked := false
+	return func(ac info.AttackCB) {
+		if e, ok := ac.Target.(*enemy.Enemy); ok && !marked {
+			e.AddStatus(skillMarkKey, 15*60, true)
+			marked = true
+		}
+		activate(ac)
+	}
 }
 
 func (c *char) c4OnBurstTick() {

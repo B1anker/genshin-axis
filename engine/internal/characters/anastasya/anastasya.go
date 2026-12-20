@@ -13,11 +13,11 @@ type char struct {
 
 	skillSrc        int
 	burstSrc        int
+	sealMode blessingState
 	burstLoveToSeal bool
 	unsealPoints    float64
 	unsealReady     [4]bool
 	c6LoveReady     bool
-	c6HonorReady    bool
 	c6a1Override    bool
 }
 
@@ -35,7 +35,21 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 	return nil
 }
 
-func (c *char) Init() error {
+func (c *char) Condition(fields []string) (any,error) {
+      switch fields[0] {
+      case "sealed":
+        return c.Sealed, nil
+      case "unseal":
+        if c.getBlessing() == honor {
+          for _, ch := range c.Core.Player.Chars() {
+            if c.doomReady(ch.Index()) { return ch.Index()+1, nil }
+          }
+        }
+        return 0,nil
+      }
+      return c.Character.Condition(fields)
+    }
+    func (c *char) Init() error {
 	c.burstInit()
 	c.a1Init()
 	c.a4Init()
@@ -52,13 +66,13 @@ func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Fail
 		unseal, ok := p["unseal"]
 		if ok {
 			if c.getBlessing() == honor && 0 < unseal && unseal <= len(c.Core.Player.Chars()) {
-				return c.unsealReady[unseal-1], action.NoFailure
+				return c.doomReady(unseal-1), action.NoFailure
 			}
 			// let this pass through to the skillDoom function to return an error
 			return true, action.NoFailure
 		}
 
-		if c.c6HonorReady {
+		if p["hold"] == 0 && (c.nextDoom() > 0 || c.StatusIsActive(c6HonorReadyKey)) {
 			return true, action.NoFailure
 		}
 	}

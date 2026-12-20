@@ -11,17 +11,21 @@ func (t *Target) WillApplyEle(tag attacks.ICDTag, grp attacks.ICDGroup, char int
 		return 1
 	}
 
-	// check if we need to start timer
-	x := t.icdTagOnTimer[NewIcdKey(char, tag, grp)]
-	if !t.icdTagOnTimer[NewIcdKey(char, tag, grp)] {
-		t.icdTagOnTimer[NewIcdKey(char, tag, grp)] = true
-		t.ResetTagCounterAfterDelay(tag, grp, char)
-	}
+	k := NewIcdKey(char, tag, grp)
+    until, seen := t.icdTagUntil[k]
+    x := seen && t.Core.F < until
+    if !x {
+        t.icdTagCounter[k] = 0
+        t.icdTagUntil[k] = t.Core.F + attacks.ICDGroupResetTimer[grp]
+        if t.Core.Flags.LogDebug {
+            t.Core.Log.NewEvent("ele app reset timer set", glog.LogICDEvent, char).
+                Write("tag", tag).Write("grp", grp).Write("reset", t.icdTagUntil[k])
+        }
+    }
+    val := t.icdTagCounter[k]
+    t.icdTagCounter[k]++
 
-	val := t.icdTagCounter[NewIcdKey(char, tag, grp)]
-	t.icdTagCounter[NewIcdKey(char, tag, grp)]++
-
-	// if counter > length, then use 0 for group seq
+    // if counter > length, then use 0 for group seq
 	groupSeq := attacks.ICDGroupEleApplicationSequence[grp][len(attacks.ICDGroupEleApplicationSequence[grp])-1]
 	if val < len(attacks.ICDGroupEleApplicationSequence[grp]) {
 		groupSeq = attacks.ICDGroupEleApplicationSequence[grp][val]
@@ -72,17 +76,3 @@ func (t *Target) ResetDamageCounterAfterDelay(tag attacks.ICDTag, grp attacks.IC
 		Write("reset", t.Core.F+attacks.ICDGroupResetTimer[grp]-1)
 }
 
-func (t *Target) ResetTagCounterAfterDelay(tag attacks.ICDTag, grp attacks.ICDGroup, char int) {
-	t.Core.Tasks.Add(func() {
-		// set the counter back to 0
-		t.icdTagCounter[NewIcdKey(char, tag, grp)] = 0
-		t.icdTagOnTimer[NewIcdKey(char, tag, grp)] = false
-		t.Core.Log.NewEvent("ele app counter reset", glog.LogICDEvent, char).
-			Write("tag", tag).
-			Write("grp", grp)
-	}, attacks.ICDGroupResetTimer[grp]-1)
-	t.Core.Log.NewEvent("ele app reset timer set", glog.LogICDEvent, char).
-		Write("tag", tag).
-		Write("grp", grp).
-		Write("reset", t.Core.F+attacks.ICDGroupResetTimer[grp]-1)
-}

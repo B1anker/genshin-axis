@@ -6,7 +6,7 @@ import (
 )
 
 func NewCore(seed int64, debug bool, cfg *info.ActionList) (*core.Core, error) {
-	return core.New(core.Opt{
+	c, err := core.New(core.Opt{
 		Seed:              seed,
 		Debug:             debug,
 		Delays:            cfg.Settings.Delays,
@@ -14,5 +14,9 @@ func NewCore(seed int64, debug bool, cfg *info.ActionList) (*core.Core, error) {
 		DamageMode:        cfg.Settings.DamageMode,
 		EnableHitlag:      cfg.Settings.EnableHitlag,
 		IgnoreBurstEnergy: cfg.Settings.IgnoreBurstEnergy,
-	})
+    })
+    if err == nil {
+        c.Flags.Custom["polestar-ms"] = float64(cfg.Settings.PolestarMS)
+    }
+    return c, err
 }

@@ -24,6 +24,7 @@ type Character interface {
 }
 
 type Handler struct {
+	attackSequence int
 	Opt
 	enemies     []info.Target
 	gadgets     []info.Gadget

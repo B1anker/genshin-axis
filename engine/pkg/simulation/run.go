@@ -166,7 +166,14 @@ func actionReadyCheckPhase(s *Simulation) (stateFn, error) {
 	}
 	q := s.queue[0]
 
-	// check if the next queue item is valid
+	if q.Action == action.ActionSwap && s.C.Player.ActiveChar().Base.Key.String() == "anastasya" {
+        if ch, ok := s.C.Player.ByKey(q.Char); ok && ch.StatusDuration("anastasya-doom-ready") > 0 {
+            cast := &action.Eval{Char:s.C.Player.ActiveChar().Base.Key, Action:action.ActionSkill, Param:map[string]int{"unseal":ch.Index()+1}}
+            s.queue = append([]*action.Eval{cast},s.queue...)
+            return actionReadyCheckPhase,nil
+        }
+    }
+    // check if the next queue item is valid
 	// example: most sword characters can't do charge if the previous action was not attack
 	char := s.C.Player.ActiveChar()
 	if err := char.NextQueueItemIsValid(q.Char, q.Action, q.Param); err != nil {
@@ -299,6 +306,9 @@ func (s *Simulation) stopCheck() bool {
 	if s.C.Combat.DamageMode {
 		// stop if no more actions
 		if s.noMoreActions {
+			return true
+		}
+		if limit := s.cfg.Settings.DamageModeDuration; limit > 0 && s.C.F >= int(limit*60) {
 			return true
 		}
 		// stop if all targets are reporting dead

@@ -133,7 +133,7 @@ func (c *char) c1OnSkill() {
 		c.c1Stacks = 0
 	}
 	c.AddStatus(c1Key, 10*60, true)
-	c.c1Stacks = min(c.c1Stacks+6, 18)
+	c.c1Stacks = min(c.c1Stacks+c.c6C1Stacks(), 18)
 }
 
 func (c *char) c2Init() {
@@ -151,7 +151,7 @@ func (c *char) c2Init() {
 			case attributes.Geo:
 			case attributes.Hydro:
 			default:
-				return
+				continue
 			}
 			char.AddStatMod(character.StatMod{
 				Base:         modifier.NewBaseWithHitlag(c2Key, 8*60),

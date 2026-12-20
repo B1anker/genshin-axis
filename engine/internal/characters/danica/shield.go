@@ -19,7 +19,7 @@ func (c *char) newShield() {
 		ShieldType: shield.DanicaSkill,
 		Ele:        attributes.Electro,
 		HP:         c.TotalAtk()*skillShieldAtk[c.TalentLvlSkill()] + skillShieldFlat[c.TalentLvlSkill()],
-		Expires:    c.Core.F + shieldDur,
+		Expires:    c.Core.F + min(shieldDur, c.StatusDuration(skillKey)),
 	}
 	c.Core.Player.Shields.Add(n)
 }

@@ -38,6 +38,8 @@ func evalCharacter(c *core.Core, key keys.Char, fields []string) (any, error) {
 		return int(char.Base.Key), nil
 	case "cons":
 		return char.Base.Cons, nil
+	case "incoming", "incomingoff", "arrival":
+		return c.ParticleForecast(char, typ), nil
 	case "energy":
 		return char.Energy, nil
 	case "energymax":

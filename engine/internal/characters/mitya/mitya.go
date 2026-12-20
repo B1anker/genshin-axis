@@ -37,6 +37,27 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 	return nil
 }
 
+func (c *char) Condition(fields []string) (any, error) {
+	switch fields[0] {
+	case "core":
+		return int(c.getSkillState()), nil
+	case "prisms":
+		return c.prisms, nil
+	}
+	return c.Character.Condition(fields)
+}
+
+func (c *char) canDetonate() bool {
+	return c.getSkillState() == skillStateHold && c.prisms > 0
+}
+
+func (c *char) ActionStam(a action.Action, p map[string]int) float64 {
+	if a == action.ActionCharge && c.canDetonate() {
+		return 0
+	}
+	return c.Character.ActionStam(a, p)
+}
+
 func (c *char) Init() error {
 	c.prismInit()
 	c.stellarInit()

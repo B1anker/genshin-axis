@@ -79,13 +79,7 @@ func (c *char) burstLove(_ map[string]int) (action.Info, error) {
 		)
 
 		c.Core.QueueAttack(ai, ap, 0, 0)
-		c.AddStatus(burstLoveKey, 20*60, true)
-		// TODO: the timer freeze mechanic so it's just extending the existing duration
-		c.ExtendStatus(skillTapKey, 20*60)
-
-		for _, char := range c.Core.Player.Chars() {
-			char.Sealed = false
-		}
+		c.pauseBlessing(skillTapKey, burstLoveKey, loveDuration)
 		c.burstLoveToSeal = true
 	}, burstHitmark)
 
@@ -139,26 +133,12 @@ func (c *char) burstInit() {
 			return
 		}
 
-		if c.burstLoveToSeal {
-			c.burstLoveToSeal = false
-			c.Sealed = true
-			c.unsealPoints = 100
-			c.Core.Tasks.Add(func() {
-				c.burstUnsealTicker(c.burstSrc)
-			}, 12)
-			return
-		}
-
-		for _, char := range c.Core.Player.Chars() {
-			if char.Index() == c.Index() {
-				continue
-			}
-
-			if c.unsealReady[char.Index()] {
-				char.Sealed = false
-			}
-		}
-	}, "anastasya-burst-seal")
+		if c.burstLoveToSeal && c.StatusDuration(burstLoveKey)>0 {
+            c.startSeal(love)
+        }
+        c.burstLoveToSeal = false
+        c.clearDoom()
+    }, "anastasya-burst-seal")
 
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(args ...interface{}) {
 		next := args[1].(int)
@@ -192,49 +172,127 @@ func (c *char) burstInit() {
 	}, "anastasya-burst")
 }
 
-func (c *char) burstUnsealTicker(src int) {
-	if c.burstSrc != src {
-		return
+
+const (
+	sealedKey       = "anastasya-sealed"
+	doomReadyKey    = "anastasya-doom-ready"
+	c6HonorReadyKey = "anastasya-c6-honor-ready"
+	c6HonorKey      = "anastasya-c6-honor"
+	c6LoveKey       = "anastasya-c6-love"
+	loveDuration    = 20 * 60
+	honorDuration   = 14 * 60
+)
+
+// The seal restricts switching only. Do not suspend particle receipts,
+// cooldowns, off-field attacks or the effects of any teammate.
+func (c *char) startSeal(mode blessingState) {
+	c.clearDoom()
+	c.sealMode = mode
+	duration := honorDuration
+	c.unsealPoints = 120
+	if mode == love {
+		duration = loveDuration
+		c.unsealPoints = 100
 	}
-
-	if c.unsealPoints <= 0 {
-		return
+	for _, ch := range c.Core.Player.Chars() {
+		if (ch.Index() == c.Index()) != (mode == love) {
+			continue
+		}
+		ch.Sealed = true
+		ch.AddStatus(sealedKey, duration, false)
 	}
-
-	// 1 point every 12f = 5 per second
-	c.burstUnsealPoints(1)
-
+	serial := c.burstSrc
+	c.Core.Tasks.Add(func() { c.burstUnsealTicker(serial) }, 12)
+	// 120 progress at five per second would otherwise lock the team for
+	// 24 seconds when idle. The independent 14 s lifetime is a hard cap.
 	c.Core.Tasks.Add(func() {
-		c.burstUnsealTicker(src)
-	}, 12)
+		if serial == c.burstSrc && c.unsealPoints > 0 {
+			c.burstUnsealPoints(c.unsealPoints)
+		}
+	}, duration)
+}
+
+func (c *char) burstUnsealTicker(serial int) {
+	if c.burstSrc != serial || c.unsealPoints <= 0 {
+		return
+	}
+	c.burstUnsealPoints(1)
+	if c.unsealPoints > 0 {
+		c.Core.Tasks.Add(func() { c.burstUnsealTicker(serial) }, 12)
+	}
 }
 
 func (c *char) burstUnsealPoints(amt float64) {
 	if c.unsealPoints <= 0 {
 		return
 	}
-	c.unsealPoints -= amt
+	c.unsealPoints = max(0, c.unsealPoints-amt)
 	c.Core.Log.NewEvent(fmt.Sprintf("unseal points (%v)", c.unsealPoints), glog.LogCharacterEvent, c.Index()).Write("amt", amt)
-	if c.unsealPoints <= 0 {
-		c.unsealPoints = 0
-		for _, char := range c.Core.Player.Chars() {
-			if !char.Sealed {
-				continue
-			}
+	if c.unsealPoints > 0 {
+		return
+	}
+	// The shared meter ends the actual lock for all three characters.
+	// Keep their one-shot keys separate from the lock and the 8 s A1 tail.
+	for _, ch := range c.Core.Player.Chars() {
+		if !ch.Sealed {
+			continue
+		}
+		ch.Sealed = false
+		ch.DeleteStatus(sealedKey)
+		c.Core.Log.NewEvent("swap unsealed", glog.LogCooldownEvent, ch.Index())
+		c.a1OnUnseal(ch)
+		if c.sealMode == love {
+			c.AddStatus(burstTriumphKey, loveDuration, false)
+		} else if left := c.StatusDuration(skillHoldKey); left > 0 {
+			c.unsealReady[ch.Index()] = true
+			ch.AddStatus(doomReadyKey, left, false)
+		}
+	}
+	if c.sealMode == honor {
+		c.c6OnUnseal()
+	}
+}
 
-			if c.Index() == char.Index() {
-				c.Core.Log.NewEvent("swap unsealed", glog.LogCooldownEvent, char.Index())
-				c.AddStatus(burstTriumphKey, 20*60, false)
-				char.Sealed = false
-				c.a1OnUnseal(char)
-			} else {
-				// this char is ready to be unsealed using the burst skill
-				c.unsealReady[char.Index()] = true
-			}
+func (c *char) doomReady(i int) bool {
+	return c.unsealReady[i] && c.StatusDuration(skillHoldKey) > 0
+}
+
+func (c *char) nextDoom() int {
+	for _, ch := range c.Core.Player.Chars() {
+		if c.doomReady(ch.Index()) {
+			return ch.Index() + 1
+		}
+	}
+	return 0
+}
+
+func (c *char) clearDoom() {
+	for _, ch := range c.Core.Player.Chars() {
+		if c.unsealReady[ch.Index()] {
+			c.unsealReady[ch.Index()] = false
+			ch.DeleteStatus(doomReadyKey)
 		}
 	}
 }
 
+// Keep a single paused interval for an effect. Recasting Q before its
+// previous end must not count the overlapping frames twice.
+func (c *char) pauseBlessing(skillKey, burstKey string, duration int) {
+	left := c.StatusDuration(burstKey)
+	c.AddStatus(burstKey, duration, true)
+	if c.StatusDuration(skillKey) > 0 {
+		c.ExtendStatus(skillKey, duration-left)
+	}
+}
+
+// N11490004 ends the pause when the third shot is released. Its animation
+// can straddle the natural end of Q. Return only the unused pause frames.
+func (c *char) resumeHonor() {
+	if left := c.StatusDuration(burstHonorKey); left > 0 {
+		c.ExtendStatus(skillHoldKey, -left)
+		c.DeleteStatus(burstHonorKey)
+	}
+}
 func (c *char) skillTriumph() (action.Info, error) {
 	ai := info.AttackInfo{
 		ActorIndex:       c.Index(),
@@ -262,23 +320,10 @@ func (c *char) skillTriumph() (action.Info, error) {
 
 func (c *char) burstHonor(_ map[string]int) (action.Info, error) {
 	c.QueueCharTask(func() {
-		c.AddStatus(burstHonorKey, 14*60, true)
-
-		// TODO: the timer freeze mechanic so it's just extending the existing duration
-		c.ExtendStatus(skillHoldKey, 14*60)
-
-		// up to 3 chars, but we max at 3 non anastasya chars, so we can just do all of them
-		for _, char := range c.Core.Player.Chars() {
-			if char.Index() == c.Index() {
-				continue
-			}
-			char.Sealed = true
-		}
-		c.unsealPoints = 120
-		c.Core.Tasks.Add(func() {
-			c.burstUnsealTicker(c.burstSrc)
-		}, 12)
-	}, burstHonorSeal)
+		c.burstLoveToSeal = false
+        c.pauseBlessing(skillHoldKey, burstHonorKey, honorDuration)
+        c.startSeal(honor)
+    }, burstHonorSeal)
 
 	c.QueueCharTask(func() {
 		ai := info.AttackInfo{
@@ -332,7 +377,7 @@ func (c *char) skillDoom(unseal int) (action.Info, error) {
 	unseal -= 1 // convert to 0-indexed
 
 	char := c.Core.Player.ByIndex(unseal)
-	if !char.Sealed {
+	if !c.doomReady(unseal) {
 		return action.Info{}, fmt.Errorf("character %v is not sealed", char.Base.Key.String())
 	}
 
@@ -345,7 +390,7 @@ func (c *char) skillDoom(unseal int) (action.Info, error) {
 		if char.Index() == c.Index() {
 			continue
 		}
-		if char.Sealed {
+		if c.unsealReady[char.Index()] {
 			counter--
 		}
 	}
@@ -361,9 +406,10 @@ func (c *char) skillDoom(unseal int) (action.Info, error) {
 			Abil:             "Doom 1",
 			AttackTag:        attacks.AttackTagElementalArt,
 			Durability:       25,
-			IgnoreDefPercent: 1,
-			Element:          attributes.Cryo,
-			Mult:             burstHonorSkill1[c.TalentLvlBurst()] * (1 + c.c2MultBonus()),
+			ICDTag: attacks.ICDTagElementalArt,
+			ICDGroup: attacks.ICDGroupDefault,
+			Element: attributes.Cryo,
+			Mult: burstHonorSkill1[c.TalentLvlBurst()] * (1 + c.c2MultBonus()),
 		}
 		for i := range 5 {
 			c.Core.QueueAttack(ai, ap, skillDoomHitmarks[counter][i], skillDoomHitmarks[counter][i])
@@ -385,11 +431,14 @@ func (c *char) skillDoom(unseal int) (action.Info, error) {
 		skillDoomHitmarks[counter][len(skillDoomHitmarks[counter])-1],
 	)
 	c.unsealReady[unseal] = false
-	char.Sealed = false
-	c.Core.Log.NewEvent("swap unsealed", glog.LogCooldownEvent, unseal)
-	c.a1OnUnseal(char)
-	c.c6OnUnseal()
-	return action.Info{
+    char.DeleteStatus(doomReadyKey)
+    if counter == 2 {
+        src := c.burstSrc
+        c.Core.Tasks.Add(func() {
+            if src == c.burstSrc { c.resumeHonor() }
+        },skillDoomHitmarks[2][0])
+    }
+    return action.Info{
 		Frames:          frames.NewAbilFunc(skillDoomFrames[counter]),
 		AnimationLength: skillDoomFrames[counter][action.InvalidAction],
 		CanQueueAfter:   skillDoomFrames[counter][action.ActionDash], // earliest cancel
