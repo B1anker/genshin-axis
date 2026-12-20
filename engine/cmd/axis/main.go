@@ -1,5 +1,4 @@
-// Command axis runs the native combat engine. Each invocation reads team.txt
-// in the caller's working directory except for version, which prints JSON.
+// Command axis runs the combat engine from the CLI or a browser worker.
 package main
 
 import (
@@ -19,65 +18,22 @@ import (
 // Set at build time. The stamp is shared by all command modes.
 var version = "dev"
 
-func main() {
-	if err := execute(os.Args[1:], os.Stdout); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
-}
-
+// execute is the file-based CLI adapter.
 func execute(args []string, stdout io.Writer) error {
-	mode := "panel"
-	if len(args) > 0 {
-		mode = args[0]
-	}
-	if mode == "version" && len(args) == 1 {
-		return json.NewEncoder(stdout).Encode(map[string]any{"version": version, "capabilities": capabilities()})
-	}
-	switch mode {
-	case "panel":
-		if len(args) > 1 {
-			return errors.New("panel takes no seed")
-		}
-	case "sample", "replay", "batch":
-		if len(args) > 2 {
-			return fmt.Errorf("%s takes at most one decimal seed", mode)
-		}
-	default:
-		return errors.New("usage: axis panel | (batch|sample|replay) [seed] | version")
-	}
-
-	var seed uint64
-	if len(args) == 2 {
-		parsed, err := strconv.ParseUint(args[1], 10, 64)
-		if err != nil {
-			return fmt.Errorf("invalid seed: %w", err)
-		}
-		seed = parsed
-	} else if mode != "panel" {
-		seed = uint64(simulator.CryptoRandSeed())
-	}
-
-	const input = "team.txt"
-	path := "out.json"
-	var output any
-	cfg, err := simulator.ReadConfig(input)
+	output, err := run(args, func() (string, error) {
+		return simulator.ReadConfig("team.txt")
+	})
 	if err != nil {
 		return err
 	}
-	switch mode {
-	case "panel":
-		output, err = sampleOptions{seed: 1, panelOnly: true}.run(cfg)
-	case "batch":
-		output, err = batch(cfg, seed)
-	case "sample", "replay":
-		if mode == "replay" {
+	path := "out.json"
+	if len(args) > 0 {
+		switch args[0] {
+		case "version":
+			return json.NewEncoder(stdout).Encode(output)
+		case "replay":
 			path = "trace.json"
 		}
-		output, err = sample(cfg, seed, mode == "replay")
-	}
-	if err != nil {
-		return err
 	}
 	out, err := os.Create(path)
 	if err != nil {
@@ -88,6 +44,54 @@ func execute(args []string, stdout io.Writer) error {
 		return err
 	}
 	return out.Close()
+}
+
+// Defer loading the config until after validating the mode and optional seed.
+// In particular, version never needs a config.
+func run(args []string, readConfig func() (string, error)) (any, error) {
+	mode := "panel"
+	if len(args) > 0 {
+		mode = args[0]
+	}
+	if mode == "version" && len(args) == 1 {
+		return map[string]any{"version": version, "capabilities": capabilities()}, nil
+	}
+	switch mode {
+	case "panel":
+		if len(args) > 1 {
+			return nil, errors.New("panel takes no seed")
+		}
+	case "sample", "replay", "batch":
+		if len(args) > 2 {
+			return nil, fmt.Errorf("%s takes at most one decimal seed", mode)
+		}
+	default:
+		return nil, errors.New("usage: axis panel | (batch|sample|replay) [seed] | version")
+	}
+
+	var seed uint64
+	if len(args) == 2 {
+		parsed, err := strconv.ParseUint(args[1], 10, 64)
+		if err != nil {
+			return nil, fmt.Errorf("invalid seed: %w", err)
+		}
+		seed = parsed
+	} else if mode != "panel" {
+		seed = uint64(simulator.CryptoRandSeed())
+	}
+
+	cfg, err := readConfig()
+	if err != nil {
+		return nil, err
+	}
+	switch mode {
+	case "panel":
+		return sampleOptions{seed: 1, panelOnly: true}.run(cfg)
+	case "batch":
+		return batch(cfg, seed)
+	default:
+		return sample(cfg, seed, mode == "replay")
+	}
 }
 
 // Use the same trials for every candidate in an optimizer search.

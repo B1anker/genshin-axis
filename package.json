@@ -7,8 +7,11 @@
     "bun": ">=1.2"
   },
   "scripts": {
-    "setup": "bun run build:engine && bun run build",
+    "setup": "bun run build:engine && bun run build:wasm && bun run build",
     "build:engine": "bun scripts/build-engine.ts",
+    "build:wasm": "bun scripts/build-wasm.ts",
+    "start:wasm:split": "bun run build:wasm && bun run build && bun server.ts --wasm-split",
+    "start:wasm": "bun run build:wasm && bun run build && bun server.ts --wasm",
     "start": "bun run build && bun server.ts",
     "dev": "bun run build && bun server.ts",
     "build": "vite build",

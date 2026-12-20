@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Clock,
+  Cpu,
   Layers,
   UserRound,
   Moon,
@@ -21,6 +22,7 @@ import {
   Upload,
   Wand2,
 } from 'lucide-react'
+import { createWasmClient } from '@/engine/wasm-client'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -128,6 +130,18 @@ export function hasBaselineEngineMismatch(baseline: any, result: any): boolean {
   return Boolean(baseline.engine && baseline.engine !== result.engine)
 }
 
+async function fetchPanel(input, signal) {
+  const response = await fetch('/panel', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+    signal,
+  })
+  const data = await response.json()
+  if (!response.ok) throw Error(data.error)
+  return data
+}
+
 async function fetchSimulationStream(targetState, signal, onProgress) {
   const response = await fetch('/simulate', {
     method: 'POST',
@@ -184,7 +198,13 @@ async function fetchSimulationStream(targetState, signal, onProgress) {
   return finalResult
 }
 
-function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
+function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
+  const [client] = useState(() => wasm
+    ? createWasmClient(runtime.wasm)
+    : { panel: fetchPanel, simulate: fetchSimulationStream })
+  const switchUrl = new URL(location.href)
+  if (wasm) switchUrl.searchParams.delete('engine')
+  else switchUrl.searchParams.set('engine', 'wasm')
   const [state, setState] = useState(() => {
     if (videoTeam) return videoTeam
     const preset = new URLSearchParams(location.search).get('preset')
@@ -210,7 +230,8 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
   const toastTimerRef = useRef(null)
 
   // Panels state
-  const [panelsState, setPanelsState] = useState({ status: 'loading', panels: null, error: '' })
+  const [panelsRequested, setPanelsRequested] = useState(!wasm)
+  const [panelsState, setPanelsState] = useState({ status: wasm ? 'idle' : 'loading', panels: null, error: '' })
   const [panelRefreshNonce, setPanelRefreshNonce] = useState(0)
 
   // Dialogs state
@@ -236,7 +257,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
   stateRef.current = state
 
   const activeEngineId = 'axis'
-  const activeBuildId = runtime?.engines?.[activeEngineId]?.buildId ?? runtime?.buildId ?? ''
+  const activeBuildId = wasm ? runtime.wasm.buildId : runtime.buildId
 
   const recordingTeamKey = useMemo(() => JSON.stringify(recording.team), [recording.team])
   const isRecording = panelKey === recordingTeamKey
@@ -300,21 +321,12 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
     })
   }
 
-  // Fetch initial panels ONLY when state.team changes (never when enemy/duration/iterations change)
+  // WASM remains cold until a preview or simulation is requested.
   useEffect(() => {
+    if (!panelsRequested) return
     const ctrl = new AbortController()
     setPanelsState(prev => ({ ...prev, status: 'loading', error: '' }))
-    fetch('/panel', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(stateRef.current),
-      signal: ctrl.signal,
-    })
-      .then(async res => {
-        const data = await res.json()
-        if (!res.ok) throw Error(data.error)
-        return data
-      })
+    client.panel(stateRef.current, ctrl.signal)
       .then(data => {
         if (!ctrl.signal.aborted) {
           setPanelsState({ status: 'ready', panels: data.characters, error: '' })
@@ -322,11 +334,12 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
       })
       .catch(e => {
         if (!ctrl.signal.aborted) {
+          setPanelSlot(null)
           setPanelsState(prev => ({ ...prev, status: 'error', error: e.message }))
         }
       })
     return () => ctrl.abort()
-  }, [panelKey, panelRefreshNonce])
+  }, [client, panelsRequested, panelKey, panelRefreshNonce])
 
   const runSimulation = useCallback(
     async targetState => {
@@ -334,12 +347,15 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
       const ctrl = (simCtrlRef.current = new AbortController())
       setSimStatus('running')
       setSimError('')
-      setSimProgress({ stage: 'start', label: '准备模拟环境…', done: 0, total: 1, bestDps: null, elapsedMs: 0 })
+      setSimProgress({ stage: 'start', label: wasm ? '准备浏览器 WASM 引擎…' : '准备模拟环境…', done: 0, total: 1, bestDps: null, elapsedMs: 0 })
       const targetMembers = targetState.team.map(c => findChar(c.id))
       const key = JSON.stringify(targetState)
       try {
-        const data = await fetchSimulationStream(targetState, ctrl.signal, ev => {
-          if (!ctrl.signal.aborted) setSimProgress(ev)
+        const data = await client.simulate(targetState, ctrl.signal, ev => {
+          if (ctrl.signal.aborted) return
+          // Cancel during download must not restart a cold worker for a panel.
+          if (wasm && ev.stage === 'initial' && ev.done === 0) setPanelsRequested(true)
+          setSimProgress(ev)
         })
         if (ctrl.signal.aborted) return
         setSimPack({ result: data, members: targetMembers, stateKey: key })
@@ -367,7 +383,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
         if (simCtrlRef.current === ctrl) simCtrlRef.current = null
       }
     },
-    [findChar, activeBuildId, activeEngineId]
+    [client, wasm, findChar, activeBuildId, activeEngineId]
   )
 
   function cancelSimulation() {
@@ -384,6 +400,8 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
     const cached = readSession('lastSim', null)
     if (isLastSimCompatible(cached, stateKey, activeBuildId)) {
       setSimPack({ result: cached.result, members, stateKey })
+      setSimStatus('idle')
+    } else if (wasm) {
       setSimStatus('idle')
     } else if (state.deep && !videoTeam) {
       setSimStatus('dirty')
@@ -405,7 +423,9 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
     if (persist('current', nextState)) {
       // Once edited, a shared example should reload the user's changes.
       const url = new URL(location.href)
-      if (Object.hasOwn(presets, url.searchParams.get('preset'))) {
+      const preset = url.searchParams.get('preset')
+      if (videoTeam || preset === 'recording' || Object.hasOwn(presets, preset)) {
+        url.searchParams.delete('video')
         url.searchParams.delete('preset')
         history.replaceState(history.state, '', url)
       }
@@ -600,6 +620,11 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
                     <RotateCcw />撤销
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
+                  {runtime.wasm && runtime.mode === 'native' && (
+                    <DropdownMenuItem asChild>
+                      <a href={switchUrl.href}><Cpu />{wasm ? '切换到原生引擎' : '切换到浏览器 WASM'}</a>
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuItem asChild><a href="/video.html"><BookOpen />实机核验</a></DropdownMenuItem>
                   <DropdownMenuItem asChild><a href="/recording.html"><Film />木桩原片</a></DropdownMenuItem>
                   <DropdownMenuItem onSelect={() => setHelpOpen(true)}><HelpCircle />计算说明</DropdownMenuItem>
@@ -615,6 +640,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
           <section className="lab-details" aria-labelledby="party-title">
             <div className="lab-team-tools flex flex-wrap items-center gap-3 mb-3">
               <h2 id="party-title">队伍配置</h2>
+              {wasm && <Badge variant="muted"><Cpu />{runtime.wasm.split ? 'WASM 分片试验' : '浏览器 WASM'}</Badge>}
               {/* Team-wide standard tier preset */}
               <div className="w-[155px] sm:w-[175px]">
                 <Select
@@ -679,10 +705,10 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
               members={members}
               starts={starts}
               panelsState={panelsState}
-              onEdit={setEditSlot}
+              onEdit={slot => { setPanelsRequested(true); setEditSlot(slot) }}
               onSwap={setSwapSlot}
               onMove={moveSlot}
-              onPanel={setPanelSlot}
+              onPanel={slot => { setPanelsRequested(true); setPanelSlot(slot) }}
               onRetry={() => setPanelRefreshNonce(n => n + 1)}
             />
 
@@ -1057,6 +1083,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
           open={editSlot !== null}
           onOpenChange={isOpen => !isOpen && setEditSlot(null)}
           initialSlot={editSlot ?? 0}
+          loadPanel={client.panel}
           state={state}
           db={db}
           onApplyTeam={(nextTeam, andRun) => {
@@ -1085,10 +1112,17 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
 
 async function boot() {
   const [db, recording, runtime] = await Promise.all([
-    fetch('/catalog.json').then(r => r.json()),
+    fetch('/catalog.json?calculator').then(r => r.json()),
     fetch('/recording-team.json').then(r => r.json()),
-    fetch('/runtime.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('/runtime.json').then(r => r.json()).catch(() => null),
   ])
+  const wasm = runtime?.mode === 'wasm' || new URLSearchParams(location.search).get('engine') === 'wasm'
+  if (!runtime || runtime.error || (wasm && !runtime.wasm)) {
+    document.getElementById('root').textContent = runtime?.error || (wasm
+      ? 'WASM 引擎不可用，请运行 bun run build:wasm 并刷新页面。'
+      : '无法读取引擎版本，请检查本地服务并刷新页面。')
+    return
+  }
   let videoTeam = null
   const videoId = new URLSearchParams(location.search).get('video')
   if (videoId && /^(ice|danica|swirl)$/.test(videoId)) {
@@ -1110,7 +1144,7 @@ async function boot() {
     } catch { /* fallback to default */ }
   }
   createRoot(document.getElementById('root')).render(
-    <CalculatorApp db={db} recording={recording} videoTeam={videoTeam} runtime={runtime} />
+    <CalculatorApp db={db} recording={recording} videoTeam={videoTeam} runtime={runtime} wasm={wasm} />
   )
 }
 

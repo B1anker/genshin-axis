@@ -7,10 +7,11 @@ import {
   verifyRuntime,
   type RuntimeOptions,
 } from './lib/axis.ts'
+import { acceptsBrotli, wasmAsset, wasmRuntime, type WasmParts } from './lib/wasm.ts'
 import { search } from './lib/engine.ts'
 import { createPanelCache } from './lib/panel.ts'
 import { Invalid, prepare } from './lib/config.ts'
-import { loadEquipment } from './lib/equipment.ts'
+import { loadEquipment, splitEquipment } from './lib/equipment.ts'
 
 const {catalog,images}=loadEquipment()
 const catalogBody=Buffer.from(JSON.stringify(catalog))
@@ -32,7 +33,10 @@ const enkaErrors: Record<number, string>={
   503:'Enka 服务维护中，可改用离线粘贴 JSON。',
 }
 
-export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = defaultHost, fallbackPort = defaultPort) {
+export function createAppServer(runtimeOpts: RuntimeOptions & { wasmOnly?: boolean, split?: WasmParts } = {}, host = defaultHost, fallbackPort = defaultPort) {
+  const {split}=runtimeOpts
+  const equipment=split ? splitEquipment(catalog) : null
+  const wasmOnly=!!split || runtimeOpts.wasmOnly
   const cachedPanel=createPanelCache(runtimeOpts)
   const enkaCache=new Map<string, { data: any; expires: number }>()
 
@@ -75,8 +79,26 @@ export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = default
     const path=url.pathname
     if(req.method==='GET') {
     if(path==='/runtime.json'){
-      try{return respond(200,getPublicRuntimeInfo(runtimeOpts))}
+      let wasm
+      try { wasm=wasmRuntime(runtimeOpts) } catch { /* Optional with a native server. */ }
+      if(wasmOnly) {
+        if(!wasm || (split && split.version !== wasm.version))return respond(503,{error:'请运行 bun run build:wasm 并重启服务。'})
+        if(split) wasm={...wasm,split:true,buildId:split.buildId}
+        return respond(200,{mode:'wasm',defaultEngineId:'axis',buildId:wasm.buildId,engines:{axis:wasm},wasm})
+      }
+      try{return respond(200,{...getPublicRuntimeInfo(runtimeOpts),wasm})}
       catch{return respond(503,{error:'Axis 引擎校验失败，请运行 bun run build:engine 并重启服务。'})}
+    }
+    if((split && path.startsWith('/axis-parts/')) || /^\/(?:axis-[a-f0-9]{64}\.wasm|wasm_exec-[a-f0-9]{64}\.mjs)$/.test(path)){
+      try {
+        const asset=await wasmAsset(runtimeOpts,path,req.headers['accept-encoding']??'',split)
+        res.writeHead(200,{
+          ...secHeaders,'Content-Type':asset.type,'Content-Length':asset.bytes.length,
+          'Cache-Control':'private, max-age=31536000, immutable', Vary:'Accept-Encoding',
+          ...(asset.br?{'Content-Encoding':'br'}:{}),
+        })
+        return res.end(asset.bytes)
+      } catch { return respond(404,{error:'WASM 文件缺失或版本已变化，请重新构建并刷新页面。'}) }
     }
     if(path==='/import/enka'){
       const uid=(url.searchParams.get('uid')??'').trim()
@@ -128,6 +150,19 @@ export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = default
       res.setHeader('Content-Disposition','attachment; filename="video-'+replay[1]+'.txt"')
       return respond(200,Buffer.from(cases[0].config),'text/plain')
     }
+    if(equipment && ((path==='/catalog.json' && url.searchParams.has('calculator')) || path.startsWith('/catalog-parts/'))){
+      const index=path==='/catalog.json'
+      const asset=index ? equipment.index : path.startsWith(equipment.partsPath) && equipment.parts.get(path.slice(equipment.partsPath.length))
+      if(!asset)return respond(404,{error:'配装数据已更新，请刷新页面。'})
+      const br=acceptsBrotli(req.headers['accept-encoding']??'')
+      const body=br ? asset.br : asset.raw
+      res.writeHead(200,{
+        ...secHeaders,'Content-Type':'application/json; charset=utf-8','Content-Length':body.length,
+        'Cache-Control':index?'no-store':'private, max-age=31536000, immutable',Vary:'Accept-Encoding',
+        ...(br?{'Content-Encoding':'br'}:{}),
+      })
+      return res.end(body)
+    }
     if(path==='/catalog.json')return respond(200,catalogBody)
     if(path==='/sets.json')return respond(200,sets)
     if(images.has(path)){
@@ -135,6 +170,16 @@ export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = default
       catch{return respond(404,{error:'图标不存在'})}
     }
     const file=path==='/'?'index.html':path.slice(1)
+    if(/^ui-asset-axis-worker-[a-zA-Z0-9_-]+\.mjs$/.test(file)){
+      try {
+        const data=await readFile(new URL('./public/'+file,import.meta.url))
+        res.writeHead(200,{
+          ...secHeaders,'Content-Type':'text/javascript','Cache-Control':'private, max-age=31536000, immutable',
+          'Content-Security-Policy':secHeaders['Content-Security-Policy']+"; script-src 'self' 'wasm-unsafe-eval'",
+        })
+        return res.end(data)
+      } catch { return respond(404,{error:'请重新构建前端。'}) }
+    }
     if(/^[a-z0-9_-]+\.(html|css|mjs|json|svg|png|webp)$/.test(file)) {
       try {
         const data=await readFile(new URL('./public/'+file,import.meta.url))
@@ -142,7 +187,7 @@ export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = default
       } catch { /* No static directory listing. */ }
     }
   }
-  const job=jobs.get(path)
+  const job=wasmOnly ? undefined : jobs.get(path)
   if(req.method!=='POST' || !job) return respond(404,{error:'地址无效'})
   if(req.headers['content-type']?.split(';')[0]!=='application/json') return respond(415,{error:'请提交 JSON'})
   if(job.active>=job.max) return respond(429,{error:'计算繁忙，请稍后重试。'})
@@ -187,7 +232,13 @@ export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = default
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  verifyRuntime()
-  const server = createAppServer()
+  const split = process.argv.includes('--wasm-split')
+    ? (await import('./scripts/wasm-parts.ts')).buildWasmParts({ compact: process.argv.includes('--compact') })
+    : undefined
+  const wasmOnly = !!split || process.argv.includes('--wasm')
+  if (split) console.log('Axis WASM core Brotli', split.parts.get('core').br.length, 'bytes')
+  if (wasmOnly) wasmRuntime({})
+  else verifyRuntime()
+  const server = createAppServer({wasmOnly,split})
   server.listen(defaultPort, defaultHost, () => console.log('原轴 http://' + defaultHost + ':' + defaultPort))
 }

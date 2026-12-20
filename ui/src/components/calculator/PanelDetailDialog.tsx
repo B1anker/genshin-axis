@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Pencil } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useCatalogPart } from '@/lib/catalog'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -55,10 +56,12 @@ export function PanelDetailDialog({
   db,
   onEditMember,
 }) {
-  const [index, setIndex] = useState(initialIndex ?? 0)
+  const [selected, setIndex] = useState<number>()
+  const index = selected ?? initialIndex ?? 0
+  const detail = useCatalogPart(db.partsPath, open && team?.[index] && panels?.length ? 'char-' + team[index].id : '')
 
   useEffect(() => {
-    if (open) setIndex(initialIndex ?? 0)
+    setIndex(undefined)
   }, [open, initialIndex])
 
   if (!team?.length || !panels?.length) return null
@@ -73,7 +76,7 @@ export function PanelDetailDialog({
   const weapon = db.weapons.find(w => w.id === c.weapon)
   const sets = [...new Set(c.sets.filter(Boolean))].map(id => db.sets.find(x => x.id === id))
   const bonuses = talentBonuses(members, index)
-  const skills = combatSkills(c)
+  const skills = combatSkills(detail.data ?? c)
   const warnings = coverage(members).warnings
   const dmgKey = c.element + '%'
   const dmgFields = [dmgKey, ...damageKeys.filter(k => k !== dmgKey), 'phys%', 'dmg%', 'atkspd%']
@@ -176,6 +179,7 @@ export function PanelDetailDialog({
             </div>
           </div>
 
+          {detail.status}
           <div className={cn(c.element, 'grid grid-cols-3 divide-x divide-border text-center text-xs text-[#4f6476]')}>
             {talentTypes.map((label, i) => (
               <div key={label} className="px-2">

@@ -32,8 +32,8 @@ export function gearButton(item,caption){
     <span class="gear-name"><strong>${item?esc(item.name):'选择圣遗物'}</strong>
     <span>${item?stars(item):''}${esc(caption)}</span></span>${icon('next',16)}`
 }
-const maxLevel=w=>w.rarity<3?70:90
-export const maxRefine=w=>w.effects?.length||1
+export const maxLevel=w=>w.rarity<3?70:90
+export const maxRefine=w=>w.maxRefine??(w.effects?.length||1)
 export function weaponInfo(item){
   const level=maxLevel(item)
   const stats=item.statsByLevel[level]
@@ -47,12 +47,16 @@ const traits={
   '勇者套':'烬城勇者绘卷','绘卷套':'烬城勇者绘卷','宗室套':'昔日宗室之仪','绝缘套':'绝缘之旗印',
   '华馆套':'华馆梦醒形骸记','猎人套':'逐影猎人','剧团套':'黄金剧团','黑曜套':'黑曜秘典'
 }
-export function matchingGear(items,query,filter){
+export function gearSearchText(item){
+  const info=item.rarity?[weaponInfo(item).stat,item.passive,...item.effects]:item.bonuses.map(b=>b.description)
+  return normalize([item.name,item.id,...info].join(' '))
+}
+export function matchingGear(items,query,filter,searchIndex?: Record<string,string>){
   const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean)
   return items.filter(item=>{
     if(filter && (filter==='low'?rarity(item)>2:rarity(item)!==Number(filter)))return false
-    const info=item.rarity?[weaponInfo(item).stat,item.passive,...item.effects]:item.bonuses.map(b=>b.description)
-    const text=normalize([item.name,item.id,...info].join(' '))
+    if(!terms.length)return true
+    const text=searchIndex?.[item.id]??gearSearchText(item)
     return terms.every(t=>text.includes(normalize(t))||(Object.hasOwn(traits,t)&&traits[t].split(' ').some(alias=>text.includes(alias))))
   })
 }

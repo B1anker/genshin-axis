@@ -37,7 +37,9 @@ func (p *Parser) newChar(key keys.Char) {
 	r.SetParams = make(map[keys.Set]map[string]int)
 	r.Weapon.Params = make(map[string]int)
 	r.ReactBonus = make(map[info.ReactionType]float64)
-	r.Base.Element = info.ConvertProtoElement(catalog.CharacterMap[key].Element)
+	// A split build recognizes every key, but only loads the selected party.
+	// Leave missing characters to the usual registration check.
+	r.Base.Element = info.ConvertProtoElement(catalog.CharacterMap[key].GetElement())
 	p.chars[key] = &r
 	p.charOrder = append(p.charOrder, key)
 }

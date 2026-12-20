@@ -1,4 +1,5 @@
 import { build as defaultBuild, mainOptions, subOptions } from './builds.ts'
+import { maxRefine } from './gear.ts'
 import { switches } from './mechanics.ts'
 import { aliases } from './roster.ts'
 import { flatStats, packStatsIntoPieces, roundStat, subCap } from './quick-build.ts'
@@ -200,7 +201,7 @@ function finalizeMember(charMeta, raw, db, warnings) {
     weapon = db.weapons.find(w => w.id === fallback.weapon)
   }
   const maxWLevel = weapon.rarity <= 2 ? 70 : 90
-  const maxRef = weapon.effects?.length || 1
+  const maxRef = maxRefine(weapon)
   const level = Math.max(1, Math.min(100, Math.round(Number(raw.level) || 90)))
   const consLimit = charMeta.id === 'aloy' ? 0 : 6
   const cons = Math.max(0, Math.min(consLimit, Math.round(Number(raw.cons) || 0)))

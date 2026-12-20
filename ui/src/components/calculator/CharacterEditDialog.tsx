@@ -35,7 +35,8 @@ import {
 import { GearPickerDialog } from './GearPickerDialog'
 import { aggregate, build, mainOptions, recommendedSets, subOptions } from '@public/builds.ts'
 import { allowedSwitches, switches } from '@public/mechanics.ts'
-import { maxRefine, weaponInfo } from '@public/gear.ts'
+import { maxLevel, maxRefine, weaponInfo } from '@public/gear.ts'
+import { useCatalogPart } from '@/lib/catalog'
 import { effectStage } from '@public/sets.ts'
 import { bonusText, combatSkills, effectiveInput } from '@public/talent-editor.ts'
 import { talentBonuses } from '@public/talents.ts'
@@ -150,6 +151,7 @@ export function CharacterEditDialog({
   open,
   onOpenChange,
   initialSlot = 0,
+  loadPanel,
   state,
   db,
   onApplyTeam,
@@ -174,7 +176,7 @@ export function CharacterEditDialog({
       setPassiveOpen(false)
       setDiscardConfirm(false)
       setPreviewState({ status: 'loading', panel: null, error: '' })
-    }
+    } else setSlots([])
   }, [open, initialSlot, state?.team])
 
   const teamMembers = useMemo(
@@ -192,10 +194,19 @@ export function CharacterEditDialog({
   )
   const unlocks = useMemo(() => (char ? Object.entries(switches(char.id)) : []), [char])
 
-  const equipped = useMemo(
+  const weapon = useMemo(
     () => charWeapons.find(w => w.id === activeSlot?.draft?.weapon) ?? charWeapons[0],
     [charWeapons, activeSlot?.draft?.weapon]
   )
+  const active = open && activeSlot
+  const currentSelectedSets = activeSlot ? activeSlot.setState.drafts[activeSlot.setState.mode] ?? [] : []
+  const charDetail = useCatalogPart(db.partsPath, active && char ? 'char-' + char.id : '')
+  const weaponDetail = useCatalogPart(db.partsPath, active && weapon ? 'weapon-' + weapon.id : '')
+  const setDetails = [
+    useCatalogPart(db.partsPath, active && currentSelectedSets[0] ? 'set-' + currentSelectedSets[0] : ''),
+    useCatalogPart(db.partsPath, active && currentSelectedSets[1] ? 'set-' + currentSelectedSets[1] : ''),
+  ]
+  const equipped = weaponDetail.data ? { ...weapon, ...weaponDetail.data } : weapon
 
   const parsedTeam = useMemo(() => {
     if (!slots.length || !state?.team?.length) return null
@@ -239,14 +250,7 @@ export function CharacterEditDialog({
     const ctrl = new AbortController()
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch('/panel', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...state, team: parsedTeam }),
-          signal: ctrl.signal,
-        })
-        const data = await res.json()
-        if (!res.ok) throw Error(data.error)
+        const data = await loadPanel({ ...state, team: parsedTeam }, ctrl.signal)
         if (!ctrl.signal.aborted) {
           setPreviewState({ status: 'ready', panel: data.characters[slotIndex], error: '' })
         }
@@ -260,12 +264,11 @@ export function CharacterEditDialog({
       clearTimeout(timer)
       ctrl.abort()
     }
-  }, [open, previewPayloadKey, slotIndex])
+  }, [open, previewPayloadKey, slotIndex, loadPanel])
 
   if (!char || !activeSlot || !equipped || !memberBuild) return null
 
   const { draft, setState } = activeSlot
-  const currentSelectedSets = setState.drafts[setState.mode] ?? []
 
   function updateDraft(updater) {
     setErrorMsg('')
@@ -293,19 +296,20 @@ export function CharacterEditDialog({
     onOpenChange(false)
   }
 
-  const consList = char.id === 'aloy' ? [] : char.constellations
+  const consList = char.id === 'aloy' ? [] : (charDetail.data ?? char).constellations
+  const consLimit = consList?.length ?? 6
   const consNum = Number(draft.cons)
-  const validCons = Number.isInteger(consNum) && consNum >= 0 && consNum <= consList.length ? consNum : 0
+  const validCons = Number.isInteger(consNum) && consNum >= 0 && consNum <= consLimit ? consNum : 0
   const teamForTalents = state.team.map((m, idx) => {
     const meta = teamMembers[idx]
     const cNum = idx === slotIndex ? validCons : Number(slots[idx]?.draft?.cons ?? m.cons)
     return { ...meta, ...m, cons: Number.isInteger(cNum) ? cNum : m.cons }
   })
   const talentBonusesList = talentBonuses(teamForTalents, slotIndex)
-  const skills = combatSkills(char)
+  const skills = combatSkills(charDetail.data ?? char)
   const skillLabels = ['普通攻击', '元素战技', '元素爆发']
 
-  const wInfo = weaponInfo(equipped)
+  const wInfo = equipped.statsByLevel ? weaponInfo(equipped) : { level: maxLevel(equipped), stat: equipped.summary }
   const rLimit = maxRefine(equipped)
   const wRank = Math.min(Number(draft.refine) || 1, rLimit)
   const subOptionEntries = subOptions.map(k => [k, attr[k]])
@@ -332,12 +336,11 @@ export function CharacterEditDialog({
   }
 
   function handleChooseWeapon(item, rank) {
-    const nextInfo = weaponInfo(item)
     const nextLimit = maxRefine(item)
     updateDraft(d => ({
       ...d,
       weapon: item.id,
-      weaponLevel: String(Math.min(Number(d.weaponLevel) || 90, nextInfo.level)),
+      weaponLevel: String(Math.min(Number(d.weaponLevel) || 90, maxLevel(item))),
       refine: String(nextLimit === 1 ? 1 : Math.min(rank, nextLimit)),
     }))
   }
@@ -564,14 +567,15 @@ export function CharacterEditDialog({
                     id="ed-cons"
                     type="number"
                     min={0}
-                    max={consList.length}
+                    max={consLimit}
                     required
                     value={draft.cons}
                     onChange={e => updateDraft(d => ({ ...d, cons: e.target.value }))}
                   />
                 </div>
 
-                {consList.length > 0 && (
+                {charDetail.status}
+                {consList?.length > 0 && (
                   <div
                     role="group"
                     aria-label="选择命座"
@@ -801,6 +805,7 @@ export function CharacterEditDialog({
                 </div>
               </div>
 
+              {weaponDetail.status}
               {equipped.passive && (
                 <Collapsible open={passiveOpen} onOpenChange={setPassiveOpen}>
                   <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-primary hover:underline">
@@ -840,7 +845,8 @@ export function CharacterEditDialog({
                         setState.mode === 'mixed'
                           ? `两件套 ${i + 1}`
                           : setModes.find(([k]) => k === setState.mode)?.[1]
-                      const info = db.sets.find(s => s.id === id)
+                      const item = db.sets.find(s => s.id === id)
+                      const info = setDetails[i].data ? { ...item, ...setDetails[i].data } : item
                       const count = setState.mode === 'four' ? 4 : 2
                       const invalid = setInvalidIdx === i
                       const bonuses = info?.bonuses?.filter(
@@ -899,6 +905,8 @@ export function CharacterEditDialog({
                                   ? '请选两个不同的套装，分别激活两件套效果。'
                                   : '请选择一个套装。'}
                               </span>
+                            ) : setDetails[i].status ? (
+                              setDetails[i].status
                             ) : !bonuses?.length ? (
                               <span>套装说明暂不可用，仍可模拟。</span>
                             ) : (
@@ -1278,6 +1286,7 @@ export function CharacterEditDialog({
       </Dialog>
 
       <GearPickerDialog
+        partsPath={db.partsPath}
         open={Boolean(gearPicker)}
         onOpenChange={isOpen => !isOpen && setGearPicker(null)}
         items={gearPicker?.items ?? charWeapons}

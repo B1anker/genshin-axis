@@ -124,18 +124,23 @@ export function TeamCards({
               onClick={() => {
                 if (panelsState.status === 'error') {
                   onRetry()
-                } else if (panel) {
+                } else if (panel || panelsState.status === 'idle') {
                   onPanel(i)
                 }
               }}
               className={cn(
-                'lab-stats block w-full min-h-[124px] px-3 sm:px-3.5 py-2.5 text-left text-xs transition-colors',
+                panelsState.status !== 'idle' && 'min-h-[124px]',
+                'lab-stats block w-full px-3 sm:px-3.5 py-2.5 text-left text-xs transition-colors',
                 panelsState.status === 'loading' && !panel
                   ? 'cursor-wait'
                   : 'cursor-pointer hover:bg-[color-mix(in_srgb,var(--pastel),transparent_78%)]'
               )}
             >
-              {panelsState.status === 'loading' && !panel ? (
+              {panelsState.status === 'idle' ? (
+                <span className="flex items-center justify-between font-medium text-[var(--tone)]">
+                  查看初始面板 <ChevronRight className="size-3.5" />
+                </span>
+              ) : panelsState.status === 'loading' && !panel ? (
                 <span className="text-muted-foreground">正在读取初始面板…</span>
               ) : panelsState.status === 'error' && !panel ? (
                 <>
