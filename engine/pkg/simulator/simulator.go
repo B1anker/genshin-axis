@@ -118,6 +118,11 @@ func RunWithSeededConfig(ctx context.Context, file *ast.File, cfg string, simcfg
 }
 
 func run(ctx context.Context, file *ast.File, cfg string, simcfg *info.ActionList, gcsl ast.Node, seedFunc func() int64) (*model.SimulationResult, error) {
+	iterations := simcfg.Settings.Iterations
+	workers := min(simcfg.Settings.NumberOfWorkers, iterations)
+	if workers <= 0 {
+		return &model.SimulationResult{}, errors.New("iterations and workers must be positive")
+	}
 	// initialize aggregators
 	var aggregators []agg.Aggregator
 	for _, aggregator := range agg.Aggregators() {
@@ -132,42 +137,43 @@ func run(ctx context.Context, file *ast.File, cfg string, simcfg *info.ActionLis
 		aggregators = append(aggregators, a)
 	}
 
-	// set up a pool
-	respCh := make(chan agg.Summary)
+	respCh := make(chan worker.BatchResult)
 	errCh := make(chan error)
-	pool := worker.NewBatch(simcfg.Settings.NumberOfWorkers, respCh, errCh)
+	pool := worker.NewBatch(workers, respCh, errCh)
+	defer close(pool.StopCh)
 
-	// spin off a go func that will queue jobs for as long as the total queued < iter
-	// this should block as queue gets full
-	go func() {
-		// make all the seeds
-		wip := 0
-		for wip < simcfg.Settings.Iterations {
-			select {
-			case pool.QueueCh <- worker.Job{
+	// Workers finish in arbitrary order. Reduce in dispatch order so floating
+	// point sums, tied percentiles and debug seeds match a single worker.
+	// Pause dispatch when the oldest unfinished job holds up two worker waves.
+	pending := make([]*agg.Summary, min(iterations, 2*workers))
+	var send chan worker.Job
+	var job worker.Job
+	sent, next := 0, 0
+	for next < iterations {
+		if send == nil && sent < iterations && sent-next < len(pending) {
+			job = worker.Job{
 				File:    file,
 				Cfg:     simcfg.Copy(),
 				Actions: gcsl.Copy(),
 				Seed:    seedFunc(),
-			}:
-			case <-pool.StopCh:
-				return
+				Order:   sent,
 			}
-			wip++
+			send = pool.QueueCh
 		}
-	}()
-
-	defer close(pool.StopCh)
-
-	// start reading respCh, queueing a new job until wip == number of iterations
-	count := 0
-	for count < simcfg.Settings.Iterations {
 		select {
-		case summary := <-respCh:
-			for _, a := range aggregators {
-				a.Add(&summary)
+		case send <- job:
+			sent++
+			send = nil
+		case result := <-respCh:
+			pending[result.Order%len(pending)] = &result.Summary
+			for pending[next%len(pending)] != nil {
+				slot := next % len(pending)
+				for _, a := range aggregators {
+					a.Add(pending[slot])
+				}
+				pending[slot] = nil
+				next++
 			}
-			count += 1
 		case err := <-errCh:
 			// error encountered
 			return &model.SimulationResult{}, err

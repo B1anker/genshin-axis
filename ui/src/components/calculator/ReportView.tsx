@@ -480,6 +480,20 @@ function RankingTab({ data, chars }) {
           {data.engine} · 版本 <code title={data.version}>{data.version?.slice(0, 12)}</code>
           {' · '}批量首种子 {data.optimization?.firstSeed} · 单场种子 {data.sample?.seed}
         </p>
+        {data.optimization?.diagnostics?.length > 0 && (
+          <details className="text-xs text-muted-foreground">
+            <summary className="cursor-pointer">排轴诊断种子与单场结果</summary>
+            <ul className="mt-1 space-y-1">
+              {data.optimization.diagnostics.map(d => (
+                <li key={d.driver}>
+                  {chars.find(c => c.id === d.driver)?.name ?? d.driver} · {d.seed}
+                  {d.failed ? '（诊断失败）' : !d.traced ? '（无完整记录）' : ''}
+                </li>
+              ))}
+              <li>时间轴单场 DPS {fmt(data.sample.dps)} · 总伤害 {fmt(data.sample.totalDamage)}</li>
+            </ul>
+          </details>
+        )}
         <pre className="overflow-auto rounded-xl bg-[#f3f6f7] p-4 text-xs leading-relaxed">
           {data.config}
         </pre>

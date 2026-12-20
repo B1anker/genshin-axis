@@ -107,3 +107,30 @@ test('the published result is one fixed policy chosen by mean DPS, never a per-s
     assert.ok(misses.every(w=>w.deficit>0||w.cd>0))
   }
 })
+
+test('a decimal first seed reproduces the search, diagnostics and separate winning replay', async () => {
+  const input = {...initial(catalog,'雷神国家队'), driver:'raidenshogun', duration:20, iterations:8, firstSeed:'18446744073709551615'}
+  const copy = structuredClone(input)
+  for (const firstSeed of [null, -1, 0.5, 2**53, '', '01', '+2', '1e3', '18446744073709551616', {}, []]) {
+    assert.throws(() => prepare({...input, firstSeed}), /首种子/)
+  }
+  const first = await search(input)
+  const second = await search({...input, firstSeed:first.optimization.firstSeed})
+  assert.deepEqual(input, copy)
+  assert.equal(first.optimization.firstSeed, input.firstSeed)
+  assert.deepEqual(first.optimization.diagnostics, [{driver:input.driver, seed:'7', traced:true, failed:false}])
+  assert.equal(first.sample.seed, '11')
+  assert.ok(first.sample.dps > 0)
+  const replay = await simulate(first.config, true, undefined, true, first.sample.seed)
+  assert.equal(first.sample.dps, replay.dps)
+  assert.equal(first.sample.totalDamage, replay.total_damage)
+  assert.deepEqual(first.failed, [])
+  assert.equal(first.config, second.config)
+  assert.deepEqual(first.ranking, second.ranking)
+  assert.deepEqual(first.best, second.best)
+  assert.deepEqual(first.optimization.diagnostics, second.optimization.diagnostics)
+  assert.deepEqual(first.sample.actions, second.sample.actions)
+  assert.deepEqual(first.sample.hits, second.sample.hits)
+  assert.deepEqual(first.sample.trace.bursts, second.sample.trace.bursts)
+  assert.equal(first.sample.totalDamage, second.sample.totalDamage)
+}, 30000)

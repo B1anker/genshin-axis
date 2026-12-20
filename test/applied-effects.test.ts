@@ -41,9 +41,14 @@ test('same-frame ordinary and direct stellar hits keep distinct snapshot, crit a
   ])
   assert.equal(ordinary.applied[0].source,0)
   assert.deepEqual(stellar.applied.map(row=>row.detail),[
-    '攻击力 +18%','元素精通 +120','暴击伤害 +48%','暴击率 +15%',
-    '星反应增伤 +50%','星反应增伤 +24%','星反应增伤 +30%','目标冰抗性 -30%'
+    '暴击伤害 +48%','攻击力 +18%','元素精通 +120','暴击率 +15%',
+    '星反应增伤 +24%','星反应增伤 +50%','星反应增伤 +30%','目标冰抗性 -30%'
   ])
+  const reverseKeys = obj => Object.fromEntries(Object.entries(obj).reverse())
+  const reordered = structuredClone(logs)
+  reordered[1].logs = reverseKeys(reordered[1].logs)
+  reordered[2].logs.reaction_mods = reverseKeys(reaction_mods)
+  assert.deepEqual(parseSample({logs:reordered},team).hits, [ordinary,stellar])
   assert.equal(stellar.applied.find(row=>row.key==='furnace-4pc-react').source,null)
   assert.equal(stellar.applied.find(row=>row.key==='anastasya-burst-love-buff').source,1)
   assert.equal(stellar.calc.reaction_coefficient,1.9)

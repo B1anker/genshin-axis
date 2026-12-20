@@ -66,6 +66,12 @@ export function prepare(input: any) {
   check(!driver || team.some(c=>c.id===driver),'请选择队内角色站场')
   range(duration,20,120,'战斗秒数')
   range(iterations,8,160,'模拟次数')
+  const seed=input.firstSeed
+  if (seed!==undefined) {
+    check((typeof seed==='number' && Number.isSafeInteger(seed) && seed>=0) ||
+      (typeof seed==='string' && /^(0|[1-9]\d{0,19})$/.test(seed) && BigInt(seed)<2n**64n),
+      '首种子须为 0 至 18446744073709551615 的十进制整数，大整数请用字符串')
+  }
   range(delay,1,60,'切人帧数')
   const travel=range(input.particleDelay??100,1,180,'微粒飞行帧数')
   range(enemy?.level,1,200,'敌人等级')

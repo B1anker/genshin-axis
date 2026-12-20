@@ -19,6 +19,12 @@ type Job struct {
 	Cfg     *info.ActionList
 	Actions ast.Node
 	Seed    int64
+	Order   int // dispatch index, independent of seed (which may repeat)
+}
+
+type BatchResult struct {
+	Order   int
+	Summary agg.Summary
 }
 
 // NewSimulation gives the synchronous evaluator and the frame loop the same
@@ -45,15 +51,20 @@ func (job Job) NewSimulation(stop <-chan bool) (*simulation.Simulation, error) {
 // Closing p.StopCh will cause the pool to stop executing any queued jobs and currently working
 // workers will no longer send back responses
 func New(maxWorker int, respCh chan stats.Result, errCh chan error) *Pool {
-	return newPool(maxWorker, respCh, errCh, (*simulation.Simulation).Run)
+	return newPool(maxWorker, respCh, errCh, func(s *simulation.Simulation, _ int) (stats.Result, error) {
+		return s.Run()
+	})
 }
 
 // NewBatch sends one reduced summary per job instead of retaining hit records.
-func NewBatch(maxWorker int, respCh chan agg.Summary, errCh chan error) *Pool {
-	return newPool(maxWorker, respCh, errCh, (*simulation.Simulation).RunSummary)
+func NewBatch(maxWorker int, respCh chan BatchResult, errCh chan error) *Pool {
+	return newPool(maxWorker, respCh, errCh, func(s *simulation.Simulation, order int) (BatchResult, error) {
+		summary, err := s.RunSummary()
+		return BatchResult{Order: order, Summary: summary}, err
+	})
 }
 
-func newPool[T any](maxWorker int, respCh chan T, errCh chan error, run func(*simulation.Simulation) (T, error)) *Pool {
+func newPool[T any](maxWorker int, respCh chan T, errCh chan error, run func(*simulation.Simulation, int) (T, error)) *Pool {
 	p := &Pool{
 		QueueCh: make(chan Job),
 		StopCh:  make(chan bool),
@@ -65,14 +76,14 @@ func newPool[T any](maxWorker int, respCh chan T, errCh chan error, run func(*si
 	return p
 }
 
-func worker[T any](p *Pool, respCh chan T, errCh chan error, run func(*simulation.Simulation) (T, error)) {
+func worker[T any](p *Pool, respCh chan T, errCh chan error, run func(*simulation.Simulation, int) (T, error)) {
 	for {
 		select {
 		case job := <-p.QueueCh:
 			s, err := job.NewSimulation(p.StopCh)
 			var res T
 			if err == nil {
-				res, err = run(s)
+				res, err = run(s, job.Order)
 			}
 			if err != nil {
 				select {

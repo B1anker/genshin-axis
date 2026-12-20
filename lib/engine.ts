@@ -73,13 +73,15 @@ function readTimeline(raw,team,details) {
   const sample: any=parseSample({seed:raw.seed,logs},details ? team : undefined)
   annotateHits(sample.hits,raw.replay)
   sample.version=raw.version
+  sample.dps=raw.dps
+  sample.totalDamage=raw.total_damage
   sample.energy=energyReport(raw.replay,team,sample.actions)
   sample.recovery=recoveryLog(raw.logs,team)
   return sample
 }
 
-async function observe(config: string, team: any[], signal: AbortSignal | undefined, runtime: EngineRuntime) {
-  const raw=await simulate(config,true,signal,true,undefined,runtime)
+async function observe(config: string, team: any[], seed: string, signal: AbortSignal | undefined, runtime: EngineRuntime) {
+  const raw=await simulate(config,true,signal,true,seed,runtime)
   const sample=readTimeline(raw,team,false)
   return {...rotationFeedback(sample,team,raw.replay),traced:!!sample.energy && sample.hits.some(h=>h.aura)}
 }
@@ -93,7 +95,11 @@ export async function search(
   const {team,base}=prepare(input)
   const runtime=verifyRuntime(runtimeOpts)
   const started=Date.now()
-  const firstSeed=randomInt(1,2**31)
+  const firstSeed=input.firstSeed ?? randomInt(1,2**31)
+  // The CLI increments a uint64 per trial. Reserve the next four seeds for
+  // diagnostics in driver rank order and a fifth for the winner's timeline.
+  const extraSeed=(offset: number)=>BigInt.asUintN(64, BigInt(firstSeed)+BigInt(input.iterations+offset)).toString()
+  const diagnostics: {driver:string, seed:string, traced:boolean, failed:boolean}[]=[]
   const deep=input.deep===true
   // Purge consumes the same resource as Protect and cancels the C2 shield.
   // Keep the sole shield provider in support unless the user chose a driver.
@@ -167,13 +173,17 @@ export async function search(
   emit('observe','逐帧诊断元素底与能量缺口',0,leaders.length)
   for(const [rank,parent] of leaders.entries()) {
     signal?.throwIfAborted()
+    const diagnostic={driver:parent.driver, seed:extraSeed(rank), traced:false, failed:false}
+    diagnostics.push(diagnostic)
     let feedback
     try {
-      feedback=await observe(base+parent.script+'\n',team,signal,runtime)
+      feedback=await observe(base+parent.script+'\n',team,diagnostic.seed,signal,runtime)
+      diagnostic.traced=feedback.traced
       if (feedback.traced) traced++
     } catch(e) {
       if(signal?.aborted) throw signal.reason
       // A failed diagnostic must not disqualify an already measured plan.
+      diagnostic.failed=true
       feedback={energy:[],aura:[],reactions:[],generators:[]}
     }
     emit('observe','逐帧诊断元素底与能量缺口',rank+1,leaders.length)
@@ -198,7 +208,7 @@ export async function search(
   // This is a separate realization, not an average action timeline.
   emit('sample','生成入选手法逐帧时间轴',0,1)
   const config=base+best.script+'\n'
-  const rawSample=await simulate(config,true,signal,true,undefined,runtime)
+  const rawSample=await simulate(config,true,signal,true,extraSeed(4),runtime)
   const sample=readTimeline(rawSample,team,true)
   emit('sample','生成入选手法逐帧时间轴',1,1)
   const {logs,statMods,decisions,...trace}=rawSample.replay
@@ -209,7 +219,7 @@ export async function search(
   sample.effects.sort((a,b)=>a.start-b.start)
   const close=!!second && best.dps-second.dps < 2*Math.hypot(best.sd,second.sd)/Math.sqrt(input.iterations)
   const ranking=successful.map(({driver,title,order,dps,sd,kind})=>({driver,title,order,dps,sd,kind}))
-  const optimization={initialCount,firstSeed,reserveGuard,adaptive:successful.length-beforeAdaptive,
+  const optimization={initialCount,firstSeed,diagnostics,reserveGuard,adaptive:successful.length-beforeAdaptive,
     timed:successful.length-beforeTiming, traced,leaders:leaders.length,
     initial:{driver:initial.driver,title:initial.title,sd:initial.sd,
       characters:initial.characters.map(({id,actions,reactions})=>({id,actions,reactions}))}}
