@@ -17,6 +17,7 @@ const (
 	InsufficientStamina
 	CharacterDeceased // TODO: need chars to die first
 	DashCD
+	Unsupported
 )
 
 var failureString = [...]string{
@@ -28,6 +29,7 @@ var failureString = [...]string{
 	"insufficient_stamina",
 	"character_deceased",
 	"dash_cd",
+	"unsupported",
 }
 
 func (e Failure) String() string {

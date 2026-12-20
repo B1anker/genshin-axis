@@ -14,7 +14,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
-
 import (
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
@@ -32,14 +31,14 @@ type char struct {
 }
 
 type extraState struct {
-	burstATK float64
-	burstWill bool
+	burstATK   float64
+	burstWill  bool
 	burstStart int
 	frameScale int
-	n3Gap int
-	purges    int
-	c2Entered bool
-	hymns     [4]int
+	n3Gap      int
+	purges     int
+	c2Entered  bool
+	hymns      [4]int
 }
 
 const (
@@ -81,7 +80,11 @@ func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Fail
 			return true, action.NoFailure
 		}
 	case action.ActionCharge:
-		return c.StatusIsActive(c2OrderKey), action.NoFailure
+		// Only the C2 order has a validated animation and damage model.
+		if !c.StatusIsActive(c2OrderKey) {
+			return false, action.Unsupported
+		}
+		return true, action.NoFailure
 	}
 	return c.Character.ActionReady(a, p)
 }
@@ -139,7 +142,7 @@ func (c *char) anchorWillCB() func(info.AttackCB) {
 	}
 }
 
-func (c *char) scaled(n int) int { return (n*c.frameScale+50)/100 }
+func (c *char) scaled(n int) int { return (n*c.frameScale + 50) / 100 }
 
 func (c *char) purge(order bool) (action.Info, error) {
 	c.will = 0
@@ -175,7 +178,9 @@ func (c *char) purge(order bool) (action.Info, error) {
 		}
 		if c.burstActive() && c.getMaid() == maidCombat {
 			bonus := burstPurge[c.TalentLvlBurst()]
-			if c.Base.Cons >= 1 { bonus *= 2.2 }
+			if c.Base.Cons >= 1 {
+				bonus *= 2.2
+			}
 			ai.Mult *= 1 + bonus
 		}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2), 0, 0)
@@ -303,8 +308,12 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 	c.frameScale = 100
 	c.n3Gap = 13
 	// CLI experiments only. Values are per character, never shared across runs.
-	if n, ok := p.Params["frame_scale"]; ok { c.frameScale = min(150,max(50,n)) }
-	if n, ok := p.Params["n3_gap"]; ok { c.n3Gap = min(27,max(0,n)) }
+	if n, ok := p.Params["frame_scale"]; ok {
+		c.frameScale = min(150, max(50, n))
+	}
+	if n, ok := p.Params["n3_gap"]; ok {
+		c.n3Gap = min(27, max(0, n))
+	}
 	c.NormalHitNum = normalHitNum
 	c.SkillCon = 5
 	c.BurstCon = 3

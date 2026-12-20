@@ -124,6 +124,12 @@ func testFramesFunc(t *testing.T, k keys.Char, acts []action.Action, params []ma
 			case errors.Is(err, player.ErrActionNotReady):
 			case errors.Is(err, player.ErrPlayerNotReady):
 			case errors.Is(err, player.ErrActionNoOp):
+			case errors.Is(err, player.ErrActionUnsupported):
+				// A permanently unsupported action must also fail direct execution.
+				if _, execErr := getAction(c.Player.ActiveChar(), a)(p); execErr == nil {
+					t.Fatalf("%s: unsupported %s produced an action", k, a)
+				}
+				return
 			default:
 				t.Errorf("unexpected error waiting for action to be ready: %v", err)
 				t.FailNow()

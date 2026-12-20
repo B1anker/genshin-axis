@@ -22,6 +22,7 @@ import (
 //   - Player currently in animation
 var (
 	// exec-specfic errors
+	ErrActionUnsupported     = errors.New("unsupported action")
 	ErrActionNotReady        = errors.New("action is not ready yet; cannot be executed")
 	ErrPlayerNotReady        = errors.New("player still in animation; cannot execute action")
 	ErrInvalidAirborneAction = errors.New("player must use low_plunge or high_plunge while airborne")
@@ -41,6 +42,9 @@ func (h *Handler) ReadyCheck(t action.Action, k keys.Char, param map[string]int)
 	// TODO: make sure there is a default check for charge attack/dash stams in char implementation
 	// this should deal with Ayaka/Mona's drain vs straight up consumption
 	if ok, reason := char.ActionReady(t, param); !ok {
+		if reason == action.Unsupported {
+			return fmt.Errorf("%v: %w %v", char.Base.Key, ErrActionUnsupported, t)
+		}
 		h.Events.Emit(event.OnActionFailed, h.active, t, param, reason)
 		return ErrActionNotReady
 	}
