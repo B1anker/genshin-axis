@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { hitKind, hitSourceLabel } from '@public/bonuses.ts'
 import { hitLevels, turnLabel } from '@public/timeline.ts'
 import { fmt } from '@public/ui.ts'
@@ -206,16 +207,49 @@ type HoverTarget =
 interface TooltipState {
   x: number
   y: number
-  text: string
-  detail?: string
-}
-
-interface RotationTooltip {
-  x: number
-  y: number
   below?: boolean
   title: string
   subtitle?: string
+}
+
+function TimelineTooltip({ tooltip }: { tooltip: TooltipState | null }) {
+  if (!tooltip || typeof document === 'undefined') return null
+  return createPortal(
+    <div
+      style={{
+        left: tooltip.x + 'px',
+        top: tooltip.y + 'px',
+        transform: tooltip.below ? 'translate(-50%, 0)' : 'translate(-50%, -100%)',
+      }}
+      className="pointer-events-none fixed z-50 w-max max-w-[min(460px,calc(100vw-24px))] rounded-lg bg-[#1b2e40]/95 px-2.5 py-1.5 font-sans text-[11.5px] leading-snug text-white shadow-lg"
+    >
+      <div className="truncate font-semibold">{tooltip.title}</div>
+      {tooltip.subtitle && (
+        <div className="mt-0.5 truncate text-[11px] font-normal text-slate-300 tabular-nums">
+          {tooltip.subtitle}
+        </div>
+      )}
+    </div>,
+    document.body
+  )
+}
+
+function sameRotationHover(a: HoverTarget | null, b: HoverTarget | null) {
+  if (a === b) return true
+  if (!a || !b || a.kind !== b.kind) return false
+  if (a.kind === 'needle' && b.kind === 'needle') return a.offscreen === b.offscreen
+  if (a.kind === 'turn' && b.kind === 'turn') return a.turn === b.turn && a.action === b.action
+  if (a.kind === 'hit' && b.kind === 'hit') return a.frame === b.frame && a.seg === b.seg
+  return false
+}
+
+function sameFxHover(
+  a: Extract<HoverTarget, { kind: 'fx' }> | null,
+  b: Extract<HoverTarget, { kind: 'fx' }> | null
+) {
+  if (a === b) return true
+  if (!a || !b) return false
+  return a.rowIdx === b.rowIdx && a.spanIdx === b.spanIdx
 }
 
 interface HitVisualStyle {
@@ -369,7 +403,7 @@ export function PixiRotationCanvas({
   const [width, setWidth] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [hovered, setHovered] = useState<HoverTarget | null>(null)
-  const [tooltip, setTooltip] = useState<RotationTooltip | null>(null)
+  const [tooltip, setTooltip] = useState<TooltipState | null>(null)
   const dark = useDarkClass()
 
   const resolvedRowBottoms = useMemo(
@@ -1256,7 +1290,24 @@ export function PixiRotationCanvas({
 
   useEffect(() => {
     drawRef.current()
-  })
+  }, [
+    width,
+    totalHeight,
+    chars,
+    groups,
+    hitFrames,
+    visibleHits,
+    peakDamage,
+    total,
+    start,
+    span,
+    f,
+    hovered,
+    resolvedRowBottoms,
+    resolvedRulerH,
+    damageHeight,
+    dark,
+  ])
 
   function hitTest(localX: number, localY: number): HoverTarget | null {
     if (width <= 0) return null
@@ -1451,20 +1502,20 @@ export function PixiRotationCanvas({
         }
 
         const target = hitTest(x, y)
-        setHovered(target)
+        setHovered(prev => (sameRotationHover(prev, target) ? prev : target))
         if (target && (target.kind === 'turn' || target.kind === 'hit')) {
-          const below = target.kind === 'turn' ? target.anchorY < 56 : target.anchorY < 52
-          const ty =
-            target.kind === 'turn'
-              ? below
-                ? target.barBottom + 6
-                : target.anchorY - 6
-              : below
-                ? target.itemBottom + 6
-                : target.anchorY - 6
-          const pad = Math.min(130, width / 2)
-          const tx = clamp(x, pad, Math.max(pad, width - pad))
-          setTooltip({ x: tx, y: ty, below, title: target.title, subtitle: target.subtitle })
+          const rect = hostRef.current?.getBoundingClientRect()
+          if (rect) {
+            const anchorTop = rect.top + target.anchorY
+            const anchorBottom =
+              rect.top + (target.kind === 'turn' ? target.barBottom : target.itemBottom)
+            const below = anchorTop < 64
+            const ty = below ? anchorBottom + 6 : anchorTop - 6
+            const vw = typeof window !== 'undefined' ? window.innerWidth : 1200
+            const pad = Math.min(200, vw / 2)
+            const tx = clamp(e.clientX, pad, Math.max(pad, vw - pad))
+            setTooltip({ x: tx, y: ty, below, title: target.title, subtitle: target.subtitle })
+          }
         } else {
           setTooltip(null)
         }
@@ -1523,28 +1574,317 @@ export function PixiRotationCanvas({
         }
       }}
     >
-      {tooltip && !dragging && (
-        <div
-          style={{
-            left: tooltip.x + 'px',
-            top: tooltip.y + 'px',
-            transform: tooltip.below ? 'translate(-50%, 0)' : 'translate(-50%, -100%)',
-          }}
-          className="pointer-events-none absolute z-20 w-max max-w-[min(420px,calc(100vw-24px))] rounded-lg bg-[#1b2e40]/95 px-2.5 py-1.5 font-sans text-[11.5px] leading-snug text-white shadow-lg"
-        >
-          <div className="truncate font-semibold">{tooltip.title}</div>
-          {tooltip.subtitle && (
-            <div className="mt-0.5 truncate text-[11px] font-normal text-slate-300 tabular-nums">
-              {tooltip.subtitle}
-            </div>
-          )}
-        </div>
-      )}
+      <TimelineTooltip tooltip={dragging ? null : tooltip} />
     </div>
   )
 }
 
 export const FX_ROW_H = 26
+export const FX_RULER_H = 44
+
+export function PixiEffectsRuler({
+  total,
+  start,
+  span,
+  f,
+  onViewportChange,
+  onInspectFrame,
+  onCenterFrame,
+}: {
+  total: number
+  start: number
+  span: number
+  f: number
+  onViewportChange: (nextStart: number, nextSpan?: number) => void
+  onInspectFrame: (frame: number) => void
+  onCenterFrame?: () => void
+}) {
+  const hostRef = useRef<HTMLDivElement | null>(null)
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const [width, setWidth] = useState(0)
+  const [dragging, setDragging] = useState(false)
+  const [hovered, setHovered] = useState<{ offscreen: boolean } | null>(null)
+  const dark = useDarkClass()
+
+  const end = Math.min(total, start + span)
+  const wheelStateRef = useRef({ start, span, total, width, onViewportChange })
+  wheelStateRef.current = { start, span, total, width, onViewportChange }
+
+  const dragRef = useRef<{
+    pointerId: number
+    mode: 'pan' | 'scrub'
+    startX: number
+    initialStart: number
+    moved: boolean
+  } | null>(null)
+
+  useEffect(() => {
+    const el = hostRef.current
+    if (!el) return
+    const sync = () => setWidth(el.clientWidth)
+    sync()
+    const ro = new ResizeObserver(sync)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const el = hostRef.current
+    if (!el) return
+    const onWheel = (e: WheelEvent) => {
+      const st = wheelStateRef.current
+      if (st.width <= 0) return
+      e.preventDefault()
+      const rect = el.getBoundingClientRect()
+      const ratio = clamp((e.clientX - rect.left) / st.width, 0, 1)
+      const { dy, dx } = normalizeWheelDelta(e)
+      if (dy !== 0) {
+        const next = zoomViewport(st.start, st.span, st.total, dy, ratio)
+        st.onViewportChange(next.start, next.span)
+      } else if (dx !== 0) {
+        const nextStart = panViewport(st.start, st.span, st.total, -dx, st.width)
+        st.onViewportChange(nextStart)
+      }
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas || width <= 0) return
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const targetW = Math.round(width * dpr)
+    const targetH = Math.round(FX_RULER_H * dpr)
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW
+      canvas.height = targetH
+    }
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.clearRect(0, 0, width, FX_RULER_H)
+
+    const inkHex = dark ? '244, 244, 247' : '48, 57, 84'
+    const ruleColor = dark ? 'rgba(230, 239, 245, 0.15)' : 'rgba(27, 46, 64, 0.15)'
+    const pointerColor = dark ? '#eeb661' : '#d18a24'
+    const bgColor = dark ? '#1a2942' : '#fcf9f6'
+
+    // Bottom horizontal rule matching left header spacer inset 0 -1px
+    ctx.beginPath()
+    ctx.moveTo(0, FX_RULER_H - 0.5)
+    ctx.lineTo(width, FX_RULER_H - 0.5)
+    ctx.strokeStyle = ruleColor
+    ctx.lineWidth = 1
+    ctx.stroke()
+
+    const rulerFont = `500 11px ${SANS_FONT}`
+    const badgeFont = `600 11px ${SANS_FONT}`
+    ctx.font = badgeFont
+    const inView = f >= start && f <= end
+    const needleX = ((f - start) / span) * width
+    const badgeStr = inView
+      ? `${(f / 60).toFixed(2)}s`
+      : f < start
+        ? `← ${(f / 60).toFixed(2)}s`
+        : `${(f / 60).toFixed(2)}s →`
+    const badgeTextW = ctx.measureText(badgeStr).width
+    const badgeW = Math.max(48, badgeTextW + 12)
+    const badgeH = 17
+    const badgeCenterX = inView
+      ? clamp(needleX, badgeW / 2 + 3, Math.max(badgeW / 2 + 3, width - badgeW / 2 - 3))
+      : f < start
+        ? badgeW / 2 + 4
+        : Math.max(badgeW / 2 + 4, width - badgeW / 2 - 4)
+    const badgeY = 3
+
+    // World-time major and minor ticks & labels
+    const startSec = start / 60
+    const endSec = end / 60
+    const { major, minor } = tickStepSeconds(span, width)
+    const firstIdx = Math.ceil((startSec - 1e-6) / minor)
+    const lastIdx = Math.floor((endSec + 1e-6) / minor)
+    const majorEvery = Math.round(major / minor)
+
+    ctx.font = rulerFont
+    ctx.textBaseline = 'bottom'
+    ctx.textAlign = 'left'
+    for (let idx = firstIdx; idx <= lastIdx; idx++) {
+      const sec = idx * minor
+      const x = ((sec * 60 - start) / span) * width
+      if (x < -0.5 || x > width + 0.5) continue
+      const isMajor = idx % majorEvery === 0
+      const tickH = isMajor ? 10 : 5
+      ctx.beginPath()
+      ctx.moveTo(x, FX_RULER_H - tickH)
+      ctx.lineTo(x, FX_RULER_H)
+      ctx.strokeStyle = `rgba(${inkHex}, ${isMajor ? 0.44 : 0.24})`
+      ctx.lineWidth = 1
+      ctx.stroke()
+
+      if (isMajor) {
+        const label = `${Number(sec.toFixed(2))}s`
+        const lw = ctx.measureText(label).width
+        const lx = clamp(x - lw / 2, 2, Math.max(2, width - lw - 2))
+        const lyBottom = FX_RULER_H - tickH - 3
+        const lyTop = lyBottom - 12
+        const overlapsBadge =
+          lyTop < badgeY + badgeH + 2 &&
+          lx + lw > badgeCenterX - badgeW / 2 - 4 &&
+          lx < badgeCenterX + badgeW / 2 + 4
+        ctx.fillStyle = `rgba(${inkHex}, ${overlapsBadge ? 0.2 : 0.88})`
+        ctx.fillText(label, lx, lyBottom)
+      }
+    }
+
+    // Playhead needle stub & diamond connecting cleanly to PixiEffectsCanvas
+    if (inView) {
+      const diamondY = FX_RULER_H * 0.82
+      ctx.beginPath()
+      ctx.moveTo(needleX, diamondY)
+      ctx.lineTo(needleX, FX_RULER_H)
+      ctx.strokeStyle = pointerColor
+      ctx.globalAlpha = 0.92
+      ctx.lineWidth = 1.5
+      ctx.stroke()
+      ctx.globalAlpha = 1
+
+      const d = 4.5
+      ctx.beginPath()
+      ctx.moveTo(needleX, diamondY - d)
+      ctx.lineTo(needleX + d, diamondY)
+      ctx.lineTo(needleX, diamondY + d)
+      ctx.lineTo(needleX - d, diamondY)
+      ctx.closePath()
+      ctx.fillStyle = pointerColor
+      ctx.fill()
+      ctx.strokeStyle = bgColor
+      ctx.lineWidth = 1.2
+      ctx.stroke()
+    }
+
+    // Amber playhead badge
+    const bx = badgeCenterX - badgeW / 2
+    ctx.globalAlpha = inView ? 1 : 0.85
+    ctx.beginPath()
+    ctx.roundRect(bx, badgeY, badgeW, badgeH, 4)
+    ctx.fillStyle = '#b4751a'
+    ctx.fill()
+    ctx.strokeStyle = '#d9a457'
+    ctx.lineWidth = 1
+    ctx.stroke()
+    ctx.globalAlpha = 1
+
+    ctx.font = badgeFont
+    ctx.fillStyle = '#ffffff'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillText(badgeStr, badgeCenterX, badgeY + badgeH / 2 + 0.5)
+  }, [width, start, end, span, f, dark])
+
+  function hitNeedle(localX: number): { offscreen: boolean } | null {
+    if (width <= 0) return null
+    const inView = f >= start && f <= end
+    const needleX = ((f - start) / span) * width
+    const badgeCenterX = inView
+      ? clamp(needleX, 27, Math.max(27, width - 27))
+      : f < start
+        ? 28
+        : Math.max(28, width - 28)
+    if (
+      Math.abs(localX - badgeCenterX) <= 32 ||
+      (inView && Math.abs(localX - needleX) <= 8)
+    ) {
+      return { offscreen: !inView }
+    }
+    return null
+  }
+
+  function localXOf(e: React.PointerEvent) {
+    const rect = hostRef.current?.getBoundingClientRect()
+    return rect ? e.clientX - rect.left : 0
+  }
+
+  const cursorStyle = dragging
+    ? 'grabbing'
+    : hovered
+      ? hovered.offscreen
+        ? 'pointer'
+        : 'ew-resize'
+      : 'grab'
+
+  return (
+    <div
+      ref={hostRef}
+      style={{ height: FX_RULER_H + 'px', cursor: cursorStyle }}
+      className="relative min-w-0 select-none touch-pan-y"
+      onPointerDown={e => {
+        if (e.button !== 0 || width <= 0) return
+        const x = localXOf(e)
+        const target = hitNeedle(x)
+        const scrub = !!target && !target.offscreen
+        dragRef.current = {
+          pointerId: e.pointerId,
+          mode: scrub ? 'scrub' : 'pan',
+          startX: e.clientX,
+          initialStart: start,
+          moved: false,
+        }
+        e.currentTarget.setPointerCapture(e.pointerId)
+      }}
+      onPointerMove={e => {
+        if (width <= 0) return
+        const x = localXOf(e)
+        const drag = dragRef.current
+        if (drag && drag.pointerId === e.pointerId) {
+          const dx = e.clientX - drag.startX
+          if (!drag.moved && Math.abs(dx) > 4) {
+            drag.moved = true
+            setDragging(true)
+          }
+          if (drag.mode === 'scrub') {
+            const frame = clamp(Math.round(start + (x / width) * span), 0, Math.max(0, total - 1))
+            onInspectFrame(frame)
+          } else if (drag.moved) {
+            onViewportChange(panViewport(drag.initialStart, span, total, dx, width))
+          }
+          return
+        }
+        const next = hitNeedle(x)
+        setHovered(prev =>
+          prev?.offscreen === next?.offscreen && Boolean(prev) === Boolean(next) ? prev : next
+        )
+      }}
+      onPointerUp={e => {
+        const drag = dragRef.current
+        if (!drag || drag.pointerId !== e.pointerId) return
+        dragRef.current = null
+        setDragging(false)
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId)
+        }
+        if (drag.moved || width <= 0) return
+        const x = localXOf(e)
+        const target = hitNeedle(x)
+        if (target?.offscreen) {
+          onCenterFrame?.()
+        } else {
+          const frame = clamp(Math.floor(start + (x / width) * span), 0, Math.max(0, total - 1))
+          onInspectFrame(frame)
+        }
+      }}
+      onPointerCancel={() => {
+        dragRef.current = null
+        setDragging(false)
+      }}
+      onPointerLeave={() => {
+        if (!dragRef.current) setHovered(null)
+      }}
+    >
+      <canvas ref={canvasRef} className="block h-full w-full" />
+    </div>
+  )
+}
 
 export function PixiEffectsCanvas({
   rowsMeta,
@@ -1580,6 +1920,7 @@ export function PixiEffectsCanvas({
   onWidthChange?: (w: number) => void
   onViewportChange: (nextStart: number, nextSpan?: number) => void
   onInspectFrame: (frame: number, focusKey?: string | null) => void
+  onCenterFrame?: () => void
 }) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const [width, setWidth] = useState(0)
@@ -1602,6 +1943,7 @@ export function PixiEffectsCanvas({
     initialStart: number
     moved: boolean
   } | null>(null)
+  const lastHoverRowKeyRef = useRef<string | null>(null)
 
   useEffect(() => {
     const el = hostRef.current
@@ -1700,33 +2042,40 @@ export function PixiEffectsCanvas({
     ) {
       app.renderer.resolution = res
       app.renderer.resize(width, height)
+      const canvas = app.canvas as HTMLCanvasElement
+      canvas.style.width = '100%'
+      canvas.style.height = '100%'
     }
 
     gridGfx.clear()
     spansGfx.clear()
     needleGfx.clear()
 
-    const gridColor = dark ? 0x273b4a : 0xdce7e9
+    const ruleColor = dark ? 0xe6eff5 : 0x1b2e40
+    const ruleAlpha = 0.15
+    const pointerColor = dark ? 0xeeb661 : 0xd18a24
+
+    // Vertical major grid lines & right edge matching PixiEffectsRuler
     const { major } = tickStepSeconds(span, width)
     const firstMajor = Math.ceil((start / 60 - 1e-6) / major)
     const lastMajor = Math.floor((end / 60 + 1e-6) / major)
     for (let idx = firstMajor; idx <= lastMajor; idx++) {
-      const x = (((idx * major * 60) - start) / span) * width
+      const x = ((idx * major * 60 - start) / span) * width
       if (x >= 0 && x <= width) {
-        gridGfx.moveTo(x, 0).lineTo(x, height).stroke({ width: 1, color: gridColor, alpha: 0.9 })
+        gridGfx
+          .moveTo(x, 0)
+          .lineTo(x, height)
+          .stroke({ width: 1, color: ruleColor, alpha: ruleAlpha * 0.85 })
       }
     }
     gridGfx.moveTo(width - 0.5, 0).lineTo(width - 0.5, height).stroke({
       width: 1,
-      color: gridColor,
-      alpha: 0.9,
+      color: ruleColor,
+      alpha: ruleAlpha,
     })
 
-    const barH = 5
-    const barYOffset = (FX_ROW_H - barH) / 2
     const bandColor = dark ? 0xffffff : 0x0f172a
     const hlColor = dark ? 0x4fd1c5 : 0x087b73
-    const tickOnBarColor = dark ? 0xf8fafc : 0xffffff
 
     for (let ri = 0; ri < rowsMeta.length; ri++) {
       const row = rowsMeta[ri]
@@ -1745,8 +2094,12 @@ export function PixiEffectsCanvas({
 
       const color = fxColorOf(row.kind, row.tone, dark)
       const hasBar = row.spans.some(s => !s.instant)
+      const hasInstants = row.spans.some(s => s.instant)
+      const isMixed = hasBar && hasInstants
 
-      // 1. Draw continuous bars first
+      // 1. Continuous duration bars (thin lower ribbon when row also has trigger instants)
+      const barH = isMixed ? 4 : 5
+      const barY = isMixed ? cy + 2.5 : y0 + (FX_ROW_H - barH) / 2
       for (let gi = 0; gi < row.spans.length; gi++) {
         const g = row.spans[gi]
         if (g.instant) continue
@@ -1756,11 +2109,26 @@ export function PixiEffectsCanvas({
         const x1 = clamp(((g.end - start) / span) * width, 0, width)
         const w = Math.max(2, x1 - x0)
         spansGfx
-          .roundRect(x0, y0 + barYOffset, w, barH, 2.5)
-          .fill({ color, alpha: isHov || isRowActive ? 1 : row.isLit ? 0.88 : 0.45 })
+          .roundRect(x0, barY, w, barH, barH / 2)
+          .fill({
+            color,
+            alpha: isMixed
+              ? isHov
+                ? 0.85
+                : isRowActive
+                  ? 0.55
+                  : row.isLit
+                    ? 0.42
+                    : 0.25
+              : isHov || isRowActive
+                ? 1
+                : row.isLit
+                  ? 0.88
+                  : 0.45,
+          })
       }
 
-      // 2. Adaptive instant markers (ticks when dense, diamonds when sparse/zoomed)
+      // 2. Instant trigger markers (ALL visible triggers rendered — never suppressed on mixed rows)
       const visibleInstants: { gi: number; cx: number }[] = []
       for (let gi = 0; gi < row.spans.length; gi++) {
         const g = row.spans[gi]
@@ -1774,35 +2142,48 @@ export function PixiEffectsCanvas({
         for (let i = 1; i < visibleInstants.length; i++) {
           minGap = Math.min(minGap, visibleInstants[i].cx - visibleInstants[i - 1].cx)
         }
-        const dense = minGap < 11
+        const dense = minGap < 10
         for (const { gi, cx } of visibleInstants) {
           const isHov = hovered?.rowIdx === ri && hovered.spanIdx === gi
-          if (dense) {
-            if (hasBar) {
+          const markColor = isHov ? pointerColor : color
+          if (isMixed) {
+            if (dense) {
               spansGfx
-                .moveTo(cx, cy - 4.5)
-                .lineTo(cx, cy + 4.5)
-                .stroke({ width: 1.5, color: tickOnBarColor, alpha: isHov ? 1 : 0.92 })
-            } else {
-              spansGfx
-                .moveTo(cx, cy - 5.5)
-                .lineTo(cx, cy + 5.5)
+                .moveTo(cx, cy + 2.5)
+                .lineTo(cx, cy - 5.5)
                 .stroke({
-                  width: 1.6,
-                  color,
-                  alpha: isHov || isRowActive ? 1 : row.isLit ? 0.9 : 0.82,
+                  width: isHov ? 2.2 : 1.5,
+                  color: markColor,
+                  alpha: isHov ? 1 : isRowActive ? 0.96 : 0.86,
                 })
+              if (isHov) {
+                spansGfx.circle(cx, cy - 5.5, 1.6).fill({ color: markColor, alpha: 1 })
+              }
+            } else {
+              const dy = cy - 2.5
+              const r = isHov ? 4.6 : 3.5
+              spansGfx
+                .moveTo(cx, cy + 2.5)
+                .lineTo(cx, cy - 2)
+                .stroke({ width: 1.2, color: markColor, alpha: isHov ? 1 : 0.72 })
+              spansGfx
+                .poly([cx, dy - r, cx + r, dy, cx, dy + r, cx - r, dy])
+                .fill({ color: markColor, alpha: isHov || isRowActive ? 1 : 0.94 })
             }
+          } else if (dense) {
+            spansGfx
+              .moveTo(cx, cy - 5.5)
+              .lineTo(cx, cy + 5.5)
+              .stroke({
+                width: isHov ? 2.2 : 1.6,
+                color: markColor,
+                alpha: isHov || isRowActive ? 1 : row.isLit ? 0.9 : 0.82,
+              })
           } else {
             const r = isHov ? 5.2 : 4.2
             spansGfx
               .poly([cx, cy - r, cx + r, cy, cx, cy + r, cx - r, cy])
-              .fill({ color, alpha: isHov || isRowActive ? 1 : row.isLit ? 0.94 : 0.82 })
-            if (hasBar) {
-              spansGfx
-                .poly([cx, cy - r, cx + r, cy, cx, cy + r, cx - r, cy])
-                .stroke({ width: 1, color: tickOnBarColor, alpha: 0.85 })
-            }
+              .fill({ color: markColor, alpha: isHov || isRowActive ? 1 : row.isLit ? 0.94 : 0.82 })
           }
         }
       }
@@ -1813,7 +2194,7 @@ export function PixiEffectsCanvas({
       needleGfx
         .moveTo(nx, 0)
         .lineTo(nx, height)
-        .stroke({ width: 1.5, color: dark ? 0xeeb661 : 0xd18a24, alpha: 0.88 })
+        .stroke({ width: 1.5, color: pointerColor, alpha: 0.92 })
     }
 
     app.renderer.render(app.stage)
@@ -1821,27 +2202,45 @@ export function PixiEffectsCanvas({
 
   useEffect(() => {
     drawRef.current()
-  })
+  }, [
+    width,
+    height,
+    rowsMeta,
+    total,
+    start,
+    span,
+    f,
+    hovered,
+    hoveredRowKey,
+    focusedRowKey,
+    dark,
+  ])
 
   function hitTestFx(localX: number, localY: number): Extract<HoverTarget, { kind: 'fx' }> | null {
     if (width <= 0 || !rowsMeta.length) return null
     const ri = clamp(Math.floor(localY / FX_ROW_H), 0, rowsMeta.length - 1)
     const row = rowsMeta[ri]
-    // Prioritize instant diamonds first so small diamonds on top of bars are easy to pick
+    const hasBar = row.spans.some(s => !s.instant)
+    // Pick nearest instant trigger within 6px (all triggers remain hoverable/clickable)
+    let bestInstant: { gi: number; g: { start: number; end: number }; dist: number } | null = null
     for (let gi = 0; gi < row.spans.length; gi++) {
       const g = row.spans[gi]
       if (!g.instant) continue
       const cx = ((g.start - start) / span) * width
-      if (Math.abs(localX - cx) <= 7) {
-        return {
-          kind: 'fx',
-          jumpFrame: g.start,
-          rowKey: row.rowKey,
-          rowIdx: ri,
-          spanIdx: gi,
-          tip: `${row.title} · ${clock(g.start)}`,
-          detail: row.detail ?? '',
-        }
+      const dist = Math.abs(localX - cx)
+      if (dist <= 6 && (!bestInstant || dist < bestInstant.dist)) {
+        bestInstant = { gi, g, dist }
+      }
+    }
+    if (bestInstant) {
+      return {
+        kind: 'fx',
+        jumpFrame: bestInstant.g.start,
+        rowKey: row.rowKey,
+        rowIdx: ri,
+        spanIdx: bestInstant.gi,
+        tip: `${row.title} · ${hasBar ? '触发 ' : ''}${clock(bestInstant.g.start)}`,
+        detail: row.detail ?? '',
       }
     }
     const frameAtX = start + (localX / width) * span
@@ -1904,16 +2303,31 @@ export function PixiEffectsCanvas({
         const ri = rowsMeta.length
           ? clamp(Math.floor(y / FX_ROW_H), 0, rowsMeta.length - 1)
           : -1
-        onHoverRowChange?.(ri >= 0 ? rowsMeta[ri].rowKey : null)
+        const nextRowKey = ri >= 0 ? rowsMeta[ri].rowKey : null
+        if (nextRowKey !== lastHoverRowKeyRef.current) {
+          lastHoverRowKeyRef.current = nextRowKey
+          onHoverRowChange?.(nextRowKey)
+        }
         const target = hitTestFx(x, y)
-        setHovered(target)
+        setHovered(prev => (sameFxHover(prev, target) ? prev : target))
         if (target) {
-          setTooltip({
-            x: clamp(x, 12, Math.max(12, width - 12)),
-            y: Math.max(8, y - 6),
-            text: target.tip,
-            detail: target.detail,
-          })
+          const rect = hostRef.current?.getBoundingClientRect()
+          if (rect) {
+            const rowTop = rect.top + target.rowIdx * FX_ROW_H
+            const rowBottom = rowTop + FX_ROW_H
+            const below = rowTop < 64
+            const ty = below ? rowBottom + 6 : rowTop - 6
+            const vw = typeof window !== 'undefined' ? window.innerWidth : 1200
+            const pad = Math.min(200, vw / 2)
+            const tx = clamp(e.clientX, pad, Math.max(pad, vw - pad))
+            setTooltip({
+              x: tx,
+              y: ty,
+              below,
+              title: target.tip,
+              subtitle: target.detail || undefined,
+            })
+          }
         } else {
           setTooltip(null)
         }
@@ -1949,27 +2363,14 @@ export function PixiEffectsCanvas({
         if (!dragRef.current) {
           setHovered(null)
           setTooltip(null)
-          onHoverRowChange?.(null)
+          if (lastHoverRowKeyRef.current !== null) {
+            lastHoverRowKeyRef.current = null
+            onHoverRowChange?.(null)
+          }
         }
       }}
     >
-      {tooltip && !dragging && (
-        <div
-          style={{
-            left: tooltip.x + 'px',
-            top: tooltip.y + 'px',
-            transform: 'translate(-50%, -100%)',
-          }}
-          className="pointer-events-none absolute z-20 w-max max-w-[min(480px,calc(100vw-24px))] rounded-md bg-[#1b2e40]/95 px-2.5 py-1.5 text-[11.5px] text-white shadow-md"
-        >
-          <div className="truncate font-medium">{tooltip.text}</div>
-          {tooltip.detail && (
-            <div className="mt-0.5 truncate text-[11px] font-normal text-white/80">
-              {tooltip.detail}
-            </div>
-          )}
-        </div>
-      )}
+      <TimelineTooltip tooltip={dragging ? null : tooltip} />
     </div>
   )
 }
