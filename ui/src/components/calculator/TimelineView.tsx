@@ -19,11 +19,12 @@ import { HitBreakdownCard } from './HitBreakdownCard'
 import { ElementIcon } from './PartyArt'
 import {
   FX_ROW_H,
+  FX_RULER_H,
   MIN_SPAN_FRAMES,
   PixiEffectsCanvas,
+  PixiEffectsRuler,
   PixiRotationCanvas,
   computeDamageStack,
-  tickStepSeconds,
 } from './PixiTimeline'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
@@ -224,7 +225,6 @@ export function TimelineView({
   const [hoveredRowKey, setHoveredRowKey] = useState<string | null>(null)
   const [hideAlways, setHideAlways] = useState(true)
   const [alwaysExpanded, setAlwaysExpanded] = useState(false)
-  const [fxTrackWidth, setFxTrackWidth] = useState(760)
   const [frameDialogOpen, setFrameDialogOpen] = useState(false)
   const [recoveryOpen, setRecoveryOpen] = useState(false)
   const [moreStatsOpen, setMoreStatsOpen] = useState(false)
@@ -342,14 +342,14 @@ export function TimelineView({
     () => groups.filter(g => isVisible(g, start, end)),
     [groups, start, end]
   )
-  const liveRows = useMemo(() => effectRows(effects, start, end), [effects, start, end])
+  const liveRows = useMemo(() => effectRows(effects, 0, total), [effects, total])
   const activeTracks = useMemo(() => ledgers[filter] ?? effects, [ledgers, filter, effects])
   const rows = useMemo(
     () =>
       ledgers[filter]
-        ? effectRows(activeTracks, start, end)
+        ? effectRows(activeTracks, 0, total)
         : liveRows.filter(r => filter === 'all' || r.kind === filter),
-    [ledgers, filter, activeTracks, start, end, liveRows]
+    [ledgers, filter, activeTracks, total, liveRows]
   )
   const choices = useMemo(() => {
     const list = Object.entries({ all: '全部', ...typesMap }).filter(
@@ -441,11 +441,11 @@ export function TimelineView({
   const alwaysRowKeySet = useMemo(() => {
     const set = new Set<string>()
     for (const r of liveRows) {
-      const cov = computeRowCoverage(r.spans, start, end)
+      const cov = computeRowCoverage(r.spans, 0, total)
       if (cov.isAlwaysOn) set.add([r.kind, r.source, r.label].join('/'))
     }
     return set
-  }, [liveRows, start, end])
+  }, [liveRows, total])
 
   const fxRowsMeta = useMemo(
     () =>
@@ -471,10 +471,12 @@ export function TimelineView({
               : ''
         const tintKey = tone && fxElementTint[tone] ? tone : 'team'
         const isLit = row.items.some(e => e.start <= f && f < e.end)
+        const fullCov = computeRowCoverage(row.spans, 0, total)
         const cov = computeRowCoverage(row.spans, start, end)
         const detail =
           row.items.find(e => e.detail)?.detail ?? row.detail ?? ''
-        const isAlwaysOn = !isLedgerFilter && cov.isAlwaysOn
+        const isAlwaysOn = !isLedgerFilter && fullCov.isAlwaysOn
+        const inViewport = cov.ratio > 0 || cov.instantCount > 0
         return {
           row,
           rowKey,
@@ -489,9 +491,10 @@ export function TimelineView({
           spans: row.spans,
           cov,
           isAlwaysOn,
+          inViewport,
         }
       }),
-    [rows, chars, f, start, end, isLedgerFilter]
+    [rows, chars, f, start, end, total, isLedgerFilter]
   )
 
   const alwaysRows = useMemo(
@@ -514,20 +517,18 @@ export function TimelineView({
     [shouldFoldAlways, alwaysExpanded, dynamicRows, alwaysRows, fxRowsMeta]
   )
 
-  const fxRulerTicks = useMemo(() => {
-    const { major } = tickStepSeconds(effectiveSpan, Math.max(240, fxTrackWidth))
-    const firstIdx = Math.ceil((start / 60 - 1e-6) / major)
-    const lastIdx = Math.floor((end / 60 + 1e-6) / major)
-    const ticks: { sec: number; pct: number }[] = []
-    for (let idx = firstIdx; idx <= lastIdx; idx++) {
-      const sec = Number((idx * major).toFixed(2))
-      const pctPos = ((sec * 60 - start) / effectiveSpan) * 100
-      if (pctPos >= -0.5 && pctPos <= 100.5) {
-        ticks.push({ sec, pct: pctPos })
-      }
-    }
-    return ticks
-  }, [start, end, effectiveSpan, fxTrackWidth])
+  const stableFxBoxHeight = useMemo(() => {
+    const dynamicCount = liveRows.filter(
+      r => !alwaysRowKeySet.has([r.kind, r.source, r.label].join('/'))
+    ).length
+    const baseRows = Math.max(dynamicCount || liveRows.length, 6)
+    return Math.min(480, FX_RULER_H + baseRows * FX_ROW_H + 4)
+  }, [liveRows, alwaysRowKeySet])
+
+  const activeInViewCount = useMemo(
+    () => displayedFxRows.filter(m => m.inViewport).length,
+    [displayedFxRows]
+  )
 
   const highlightedOwnerIndex = useMemo(() => {
     const activeKey = hoveredRowKey || focusedRowKey
@@ -1141,12 +1142,12 @@ export function TimelineView({
           )}
         </div>
 
-        {/* Block 2: Full-Width Effects Timeline Card */}
+        {/* Block 2: Full-Width Effects Timeline */}
         <div
           ref={effectsRef}
           {...keyboardInteraction}
           aria-label="增益效果时间轴"
-          className="rounded-2xl border border-border bg-[#f5f8f9] p-3.5 text-xs space-y-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="py-1 text-xs space-y-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {/* Effect Filter Tabs + Hide Always-On Toggle */}
           <div className="fx-tabs flex flex-wrap items-center justify-between gap-2">
@@ -1164,7 +1165,7 @@ export function TimelineView({
                       'cursor-pointer rounded-md px-2.5 py-1 text-xs transition-colors',
                       active
                         ? 'bg-[#d9efeb] font-semibold text-[#076960]'
-                        : 'text-muted-foreground hover:bg-white/70 hover:text-foreground'
+                        : 'text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground'
                     )}
                   >
                     {label}
@@ -1181,10 +1182,10 @@ export function TimelineView({
                 aria-pressed={hideAlways}
                 onClick={() => setHideAlways(v => !v)}
                 className={cn(
-                  'inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors',
+                  'inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                   hideAlways
-                    ? 'border-primary/40 bg-[#d9efeb] text-[#076960]'
-                    : 'border-border bg-white text-muted-foreground hover:text-foreground'
+                    ? 'bg-[#d9efeb] text-[#076960]'
+                    : 'bg-foreground/[0.04] text-muted-foreground hover:text-foreground'
                 )}
               >
                 <span
@@ -1200,7 +1201,7 @@ export function TimelineView({
 
           {/* Expandable Single-Row Always-On Capsule Bar */}
           {shouldFoldAlways && (
-            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border/80 bg-white/80 px-2.5 py-1.5">
+            <div className="flex flex-wrap items-center gap-2 rounded-xl bg-foreground/[0.03] px-2.5 py-1.5">
               <button
                 type="button"
                 aria-expanded={alwaysExpanded}
@@ -1248,54 +1249,49 @@ export function TimelineView({
             </div>
           )}
 
-          {/* Aligned Seconds Ruler + Rows + PixiEffectsCanvas */}
+          {/* Seamless Canvas Seconds Ruler + Rows + PixiEffectsCanvas */}
           {displayedFxRows.length ? (
-            <div className="space-y-0.5">
-              <div className="grid grid-cols-[156px_minmax(0,1fr)] sm:grid-cols-[236px_minmax(0,1fr)] items-center border-b border-border/80 pb-1">
-                <div className="flex items-center justify-between pr-2.5 text-[11px] text-muted-foreground">
+            <div
+              style={{ height: `${stableFxBoxHeight}px` }}
+              className="overflow-y-auto overflow-x-hidden pr-0.5 thin-scrollbar"
+            >
+              <div className="sticky top-0 z-10 grid grid-cols-[156px_minmax(0,1fr)] sm:grid-cols-[236px_minmax(0,1fr)] items-end bg-background">
+                <div
+                  style={{ height: `${FX_RULER_H}px` }}
+                  className="flex items-end justify-between pb-1.5 pr-2.5 text-[11px] text-muted-foreground shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--foreground)_15%,transparent)]"
+                >
                   <span>{isLedgerFilter ? '追踪轨道' : '效果轨道'}</span>
-                  <span className="tabular-nums">{displayedFxRows.length} 行</span>
+                  <span className="tabular-nums">
+                    {activeInViewCount < displayedFxRows.length
+                      ? `${activeInViewCount} / ${displayedFxRows.length} 行`
+                      : `${displayedFxRows.length} 行`}
+                  </span>
                 </div>
-                <div className="relative h-4 min-w-0">
-                  {fxRulerTicks.map(tick => (
-                    <span
-                      key={tick.sec}
-                      style={{ left: `${tick.pct.toFixed(2)}%` }}
-                      className={cn(
-                        'pointer-events-none absolute top-0 font-mono text-[11px] tabular-nums text-muted-foreground',
-                        tick.pct <= 0.5
-                          ? 'translate-x-0'
-                          : tick.pct >= 99.5
-                            ? '-translate-x-full'
-                            : '-translate-x-1/2'
-                      )}
-                    >
-                      {tick.sec}s
-                    </span>
-                  ))}
-                  {f >= start && f <= end && (
-                    <span
-                      style={{ left: `${(((f - start) / effectiveSpan) * 100).toFixed(2)}%` }}
-                      className="pointer-events-none absolute -top-0.5 -translate-x-1/2 rounded bg-[#b4751a] px-1 text-[10.5px] font-semibold tabular-nums leading-4 text-white shadow-sm"
-                    >
-                      {clock(f)}
-                    </span>
-                  )}
-                </div>
+                <PixiEffectsRuler
+                  total={total}
+                  start={start}
+                  span={effectiveSpan}
+                  f={f}
+                  onViewportChange={updateViewport}
+                  onInspectFrame={frame => inspectFrame(frame)}
+                  onCenterFrame={() =>
+                    setViewStart(clamp(Math.round(f - effectiveSpan / 2), 0, maxStart))
+                  }
+                />
               </div>
-
-              <div className="max-h-[460px] overflow-y-auto overflow-x-hidden pr-0.5 thin-scrollbar">
-                <div className="grid grid-cols-[156px_minmax(0,1fr)] sm:grid-cols-[236px_minmax(0,1fr)] items-start">
-                  <div className="min-w-0">
-                    {displayedFxRows.map((meta, ri) => {
+              <div className="grid grid-cols-[156px_minmax(0,1fr)] sm:grid-cols-[236px_minmax(0,1fr)] items-start">
+                <div className="min-w-0">
+                  {displayedFxRows.map((meta, ri) => {
                       const isActive =
                         hoveredRowKey === meta.rowKey || focusedRowKey === meta.rowKey
-                      const uptimeText =
-                        meta.cov.instantCount > 0 && meta.cov.uptimePct === 0
+                      const uptimeText = !meta.inViewport
+                        ? '—'
+                        : meta.cov.instantCount > 0 && meta.cov.uptimePct === 0
                           ? `触发 ${meta.cov.instantCount}`
                           : `${meta.cov.uptimePct}%`
-                      const uptimeCls =
-                        meta.cov.instantCount > 0 && meta.cov.uptimePct === 0
+                      const uptimeCls = !meta.inViewport
+                        ? 'text-muted-foreground/60'
+                        : meta.cov.instantCount > 0 && meta.cov.uptimePct === 0
                           ? 'bg-muted text-muted-foreground'
                           : meta.cov.uptimePct < 70
                             ? 'bg-[#fff3dc] text-[#9d5316] font-semibold'
@@ -1309,12 +1305,13 @@ export function TimelineView({
                           onMouseEnter={() => setHoveredRowKey(meta.rowKey)}
                           onMouseLeave={() => setHoveredRowKey(null)}
                           className={cn(
-                            'fx-row flex items-center rounded-l px-1 transition-colors',
+                            'fx-row flex items-center rounded-l px-1 transition-all',
                             `fx-${meta.kind}`,
                             meta.tone,
                             meta.isLit && 'lit',
                             ri % 2 === 1 && 'bg-foreground/[0.02]',
-                            isActive && 'bg-primary/10'
+                            isActive && 'bg-primary/10',
+                            !meta.inViewport && !isActive && 'opacity-45 hover:opacity-100'
                           )}
                         >
                           <button
@@ -1368,13 +1365,14 @@ export function TimelineView({
                     focusedRowKey={focusedRowKey}
                     hoveredRowKey={hoveredRowKey}
                     onHoverRowChange={setHoveredRowKey}
-                    onWidthChange={setFxTrackWidth}
                     onViewportChange={updateViewport}
                     onInspectFrame={(frame, key) => inspectFrame(frame, key ?? null)}
+                    onCenterFrame={() =>
+                      setViewStart(clamp(Math.round(f - effectiveSpan / 2), 0, maxStart))
+                    }
                   />
                 </div>
               </div>
-            </div>
           ) : (
             <div className="py-4 text-center text-xs text-muted-foreground">
               这段时间没有相应的效果记录。
@@ -1382,7 +1380,7 @@ export function TimelineView({
           )}
 
           {/* Footer hint + Ledger shortcuts */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div className="text-[11.5px] leading-relaxed text-muted-foreground">
               {filter === 'energy'
                 ? 'Q 色条表示资源与冷却就绪，微粒色条表示飞行时间。菱形/刻线标记施放、接球或直接回能。支持左右拖动与滚轮缩放。'
