@@ -33,6 +33,7 @@ const (
 	cloudTravelTime               = 30
 	cloudFirstHit                 = 18
 	cloudHitInterval              = 44
+	cloudThinkInterval            = 15
 	dreamDrifterStateKey          = "dreamdrifter-state"
 	dreamDrifterBaseDuration      = 5 * 60
 	dreamDrifterSwirlBuffKey      = "mizuki-swirl-buff"
@@ -106,9 +107,23 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 	travel, ok := p["travel"]
 	if !ok {
-		travel = cloudTravelTime
+		c.cloudTravel = cloudTravelTime
+	} else {
+		c.cloudTravel = travel
+		c.cloudTravel = max(c.cloudTravel, 0)
+		c.cloudTravel = min(c.cloudTravel, 120)
 	}
-	c.applyDreamDrifterEffect(travel)
+
+	skipTicks, ok := p["skip_ticks"]
+	if ok {
+		c.cloudSkipTicks = max(skipTicks, 0)
+	} else {
+		c.cloudSkipTicks = 0
+	}
+
+	c.applyDreamDrifterEffect()
+
+	c.c2ShredTask(c.Core.F)
 
 	c.SetCDWithDelay(action.ActionSkill, skillCd, skillCdDelay)
 
@@ -120,17 +135,14 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
-func (c *char) applyDreamDrifterEffect(travel int) {
+func (c *char) applyDreamDrifterEffect() {
+	// A naturally expired state can leave an unconsumed enhanced cloud.
+	c.DeleteStatus(dreamDrifterBuffKey)
 	c.AddStatus(dreamDrifterStateKey, dreamDrifterBaseDuration, true)
 
-	c.startCloudAttacks(travel)
+	c.startCloudAttacks()
 
-	if c.Base.Cons >= 1 {
-		// Debuff does not take 3.5s to apply but does not trigger on initial skill activation swirl according to testing.
-		// First cloud (0.45s after skill activation) can trigger it so queue it a few frames later
-		c.c1Task(c.cloudSrc, skillHitmark+2)
-	}
-	c.c2OnSkill()
+	c.c1Task(c.cloudSrc, skillHitmark+2)
 }
 
 func (c *char) skillInit() {
@@ -147,25 +159,18 @@ func (c *char) skillInit() {
 				if ai.Amped || ai.Catalyzed {
 					return 0
 				}
-
 				switch ai.AttackTag {
-				case attacks.AttackTagSwirlCryo:
-				case attacks.AttackTagSwirlElectro:
-				case attacks.AttackTagSwirlHydro:
-				case attacks.AttackTagSwirlPyro:
-				case attacks.AttackTagDirectStellarSwirl:
-				case attacks.AttackTagReactionStellarSwirl:
+				case attacks.AttackTagSwirlCryo,
+					attacks.AttackTagSwirlElectro,
+					attacks.AttackTagSwirlHydro,
+					attacks.AttackTagSwirlPyro:
+					return swirlDMG[c.TalentLvlSkill()] * c.Stat(attributes.EM) * 0.01
+				case attacks.AttackTagDirectStellarSwirl,
+					attacks.AttackTagReactionStellarSwirl:
+					return stellarSwirlDMG[c.TalentLvlSkill()] * c.Stat(attributes.EM) * 0.01
 				default:
 					return 0
 				}
-
-				mult := 0.01
-				switch ai.AttackTag {
-				case attacks.AttackTagDirectStellarSwirl, attacks.AttackTagReactionStellarSwirl:
-					return stellarSwirlDMG[c.TalentLvlSkill()] * c.Stat(attributes.EM) * mult
-				}
-
-				return swirlDMG[c.TalentLvlSkill()] * c.Stat(attributes.EM) * mult
 			},
 		})
 	}
@@ -180,7 +185,7 @@ func (c *char) skillInit() {
 	}, mizukiSwapOutKey)
 }
 
-func (c *char) startCloudAttacks(travel int) {
+func (c *char) startCloudAttacks() {
 	// clouds DMG snapshots on activation
 	c.cloudAttack = info.AttackInfo{
 		ActorIndex:   c.Index(),
@@ -199,7 +204,8 @@ func (c *char) startCloudAttacks(travel int) {
 
 	// First cloud is launched at approximately 20f after skill activation.
 	c.cloudSrc = c.Core.F
-	c.cloudTask(travel, c.cloudSrc, cloudFirstHit)
+	c.cloudTask(c.cloudSrc, cloudFirstHit)
+	c.revelationShareEM(c.cloudSrc)
 }
 
 // Generates up to 4 particles on each E DMG either on activation or cloud.
@@ -222,12 +228,18 @@ func (c *char) particleCB(a info.AttackCB) {
 func (c *char) cancelDreamDrifterState() {
 	c.DeleteStatus(dreamDrifterStateKey)
 	c.cloudSrc = -1
-	c.revelationOnSkillExit()
-	c.c2OnSkillExit()
+	c.c2ShredTaskSrc = -1
+	c.DeleteStatus(dreamDrifterBuffKey)
+
 	c.Core.Log.NewEvent("DreamDrifter effect cancelled", glog.LogCharacterEvent, c.Index())
 }
 
-func (c *char) cloudTask(travel, src, hitmark int) {
+func (c *char) cloudTask(src, hitmark int) {
+	if c.Core.Combat.Debug {
+		c.Core.Log.NewEvent("cloud task", glog.LogCharacterEvent, c.Index()).
+			Write("travel", c.cloudTravel).
+			Write("skip_ticks", c.cloudSkipTicks)
+	}
 	c.QueueCharTask(func() {
 		if c.cloudSrc != src {
 			return
@@ -235,17 +247,18 @@ func (c *char) cloudTask(travel, src, hitmark int) {
 		if !c.StatusIsActive(dreamDrifterStateKey) {
 			return
 		}
-
-		flatDmg, cb := c.revelationOnSkillTick()
-		c.cloudAttack.FlatDmg = flatDmg
+		if c.cloudSkipTicks > 0 {
+			c.cloudTask(src, cloudThinkInterval*c.cloudSkipTicks)
+			c.cloudSkipTicks = 0
+			return
+		}
 		c.Core.QueueAttackWithSnap(
 			c.cloudAttack,
 			c.cloudSnap,
 			combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, cloudExplosionRadius),
-			travel,
+			c.cloudTravel,
 			c.particleCB,
-			cb,
 		)
-		c.cloudTask(travel, src, cloudHitInterval)
+		c.cloudTask(src, cloudHitInterval)
 	}, hitmark)
 }

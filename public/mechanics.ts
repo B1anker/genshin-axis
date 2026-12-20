@@ -1,3 +1,5 @@
+import supported from '../engine/cmd/axis/capabilities.json' with { type: 'json' }
+
 export type EngineId = 'kqm' | 'standard'
 
 // Shared engine capability table driving UI switch visibility, config parameter
@@ -18,23 +20,10 @@ export const ENGINE_CAPABILITIES: Record<
     missingRevelation: new Set(),
   },
   kqm: {
-    hexerei: new Set([
-      'fischl',
-      'sucrose',
-      'razor',
-      'mona',
-      'durin',
-      'varka',
-      'nicole',
-      'prune',
-      'lohen',
-      'venti',
-      'klee',
-      'albedo',
-    ]),
+    hexerei: new Set(supported.hexerei),
     missingHex: new Set(),
-    revelation: new Set(['diona', 'qiqi', 'yaemiko', 'yumemizukimizuki']),
-    missingRevelation: new Set(['cyno', 'wriothesley']),
+    revelation: new Set(supported.revelation),
+    missingRevelation: new Set(),
   },
 }
 

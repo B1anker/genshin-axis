@@ -161,7 +161,7 @@ func TestIllugaC4AfterBurst(t *testing.T) {
 func TestDionaC6Expiry(t *testing.T) {
 	for key, tag := range map[string]attacks.AttackTag{
 		reactable.PolestarFieldKey: attacks.AttackTagDirectStellarConduct,
-		reactable.SswKey:           attacks.AttackTagReactionStellarSwirl,
+		reactable.RadianceSwirlKey: attacks.AttackTagReactionStellarSwirl,
 	} {
 		t.Run(key, func(t *testing.T) {
 			c := fieldTeam(t, keys.Diona, 6, keys.Illuga)

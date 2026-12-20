@@ -85,5 +85,5 @@ func (c *char) Condition(fields []string) (any, error) {
 }
 
 func (c *char) isRadianceSSw() bool {
-	return c.StatusIsActive(reactable.SswKey)
+	return c.StatusIsActive(reactable.RadianceSwirlKey)
 }

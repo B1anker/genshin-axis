@@ -14,13 +14,11 @@
     "klee",
     "albedo"
   ],
-  "missingRevelation": [
-    "cyno",
-    "wriothesley"
-  ],
   "revelation": [
+    "cyno",
     "diona",
     "qiqi",
+    "wriothesley",
     "yaemiko",
     "yumemizukimizuki"
   ]

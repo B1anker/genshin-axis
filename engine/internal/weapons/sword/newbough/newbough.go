@@ -105,5 +105,5 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 }
 
 func isRadiance(char *character.CharWrapper) bool {
-	return char.StatusIsActive(reactable.PolestarFieldKey) || char.StatusIsActive(reactable.SswKey)
+	return char.StatusIsActive(reactable.PolestarFieldKey) || char.StatusIsActive(reactable.RadianceSwirlKey)
 }

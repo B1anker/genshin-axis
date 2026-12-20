@@ -53,7 +53,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
-func (c *char) skillBuffActive() bool {
+func (c *char) skillBuffActiveNa() bool {
 	return c.StatusIsActive(skillKey) && c.CurrentHPRatio() > 0.5
 }
 
@@ -91,6 +91,8 @@ func (c *char) onExit() {
 		prev := args[0].(int)
 		if prev == c.Index() {
 			c.DeleteStatus(skillKey)
+			c.DeleteStatMod(a4Key)
+			c.resetA4()
 		}
 	}, "wriothesley-exit")
 }

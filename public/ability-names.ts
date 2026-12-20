@@ -4,6 +4,7 @@ import {elementNames, reactions} from './ui.ts'
 // The simulator reuses generic log names across kits. Never translate the
 // stored ability field: frame matching, grouping and replay use its raw value.
 const byOwner = {
+  cyno: {'Raiment: Just Scales':'天衡之仪'},
   mitya: {'Skill (Press)':'侦测炉心 · 点按','Skill (Hold)':'侦测炉心 · 长按','Special Charge':'递变聚爆'},
   anastasya: {'Skill (Tap)':'极星圣裁 · 慈爱','Skill (Hold)':'极星圣裁 · 荣耀',
     'Skill (DoT)':'苍星圣冕','Burst (DoT)':'致新世界 · 追加伤害'},
@@ -74,8 +75,8 @@ function lookup(id,key,kit,extended) {
   let match
   if ((match=/^(.+?) (\d+)$/.exec(key))) {
     const [,prefix,n]=match
-    // Wriothesley alone logs one-based normals in the standard engine.
-    if (prefix==='Normal' && id==='wriothesley' && !extended && n!=='0') return segment('',n)
+    // Native Wriothesley normals start at 1.
+    if (prefix==='Normal' && id==='wriothesley' && n!=='0') return segment('',n)
     if (get(zeroBased,prefix)!=null) return segment(zeroBased[prefix],Number(n)+1)
     if (get(oneBased,prefix)) return segment(oneBased[prefix],n)
     if (prefix==='Doom') return '苍星圣敕 · 裁灭 '+n

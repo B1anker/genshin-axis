@@ -51,11 +51,17 @@ const (
 
 	AttackTagDirectStellarConduct
 	AttackTagDirectStellarSwirl
+
+	// Additional tags only. Append after the existing wire IDs.
+	AttackTagWrioSSCN5
+	AttackTagWrioSSCCA
 )
 
 // TODO: get rid of direct/reaction split
-func (t AttackTag) IsReaction() bool { return t >= AttackTagNoneStat }
-func (t AttackTag) IsDirect() bool   { return t.IsLunarDirect() || t.IsStellarDirect() }
+func (t AttackTag) IsReaction() bool {
+	return t >= AttackTagNoneStat && t <= AttackTagDirectStellarSwirl
+}
+func (t AttackTag) IsDirect() bool { return t.IsLunarDirect() || t.IsStellarDirect() }
 
 var (
 	lunarReact = []AttackTag{

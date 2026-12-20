@@ -9,17 +9,17 @@ import (
 )
 
 const (
-	SswKey                   = "stellar-swirl"
+	RadianceSwirlKey         = "stellar-swirl"
 	sswMaxStacks             = 6
-	StellarSwirlBonusDurKey  = SswKey + "-bonus-dur"
-	StellarSwirlBonusMultKey = SswKey + "-bonus-mult"
+	StellarSwirlBonusDurKey  = RadianceSwirlKey + "-bonus-dur"
+	StellarSwirlBonusMultKey = RadianceSwirlKey + "-bonus-mult"
 )
 
 func (r *Reactable) queueStellarSwirl(charIndex int, mod info.ReactionModKey, attack int) {
 	bonusDur := int(r.core.Flags.Custom[StellarSwirlBonusDurKey])
 	for _, char := range r.core.Player.Chars() {
-		if char.StatusDuration(SswKey) < 8*60+bonusDur {
-			char.AddStatus(SswKey, 8*60+bonusDur, false)
+		if char.StatusDuration(RadianceSwirlKey) < 8*60+bonusDur {
+			char.AddStatus(RadianceSwirlKey, 8*60+bonusDur, false)
 		}
 	}
 
