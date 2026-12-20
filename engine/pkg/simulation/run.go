@@ -167,13 +167,13 @@ func actionReadyCheckPhase(s *Simulation) (stateFn, error) {
 	q := s.queue[0]
 
 	if q.Action == action.ActionSwap && s.C.Player.ActiveChar().Base.Key.String() == "anastasya" {
-        if ch, ok := s.C.Player.ByKey(q.Char); ok && ch.StatusDuration("anastasya-doom-ready") > 0 {
-            cast := &action.Eval{Char:s.C.Player.ActiveChar().Base.Key, Action:action.ActionSkill, Param:map[string]int{"unseal":ch.Index()+1}}
-            s.queue = append([]*action.Eval{cast},s.queue...)
-            return actionReadyCheckPhase,nil
-        }
-    }
-    // check if the next queue item is valid
+		if ch, ok := s.C.Player.ByKey(q.Char); ok && ch.StatusDuration("anastasya-doom-ready") > 0 {
+			cast := &action.Eval{Char: s.C.Player.ActiveChar().Base.Key, Action: action.ActionSkill, Param: map[string]int{"unseal": ch.Index() + 1}}
+			s.queue = append([]*action.Eval{cast}, s.queue...)
+			return actionReadyCheckPhase, nil
+		}
+	}
+	// check if the next queue item is valid
 	// example: most sword characters can't do charge if the previous action was not attack
 	char := s.C.Player.ActiveChar()
 	if err := char.NextQueueItemIsValid(q.Char, q.Action, q.Param); err != nil {
@@ -246,6 +246,9 @@ func executeActionPhase(s *Simulation) (stateFn, error) {
 		return executeActionDelay, nil
 	}
 	q := s.queue[0]
+	if q.Action == action.ActionBurst {
+		s.C.Player.ActiveChar().TraceBurst(true, true)
+	}
 	err := s.C.Player.Exec(q.Action, q.Char, q.Param)
 	if err != nil {
 		// TODO: this check probably doesn't do anything
@@ -291,6 +294,9 @@ func (s *Simulation) advanceFrames(f int, next stateFn) (stateFn, error) {
 }
 
 func (s *Simulation) nextFrame() (bool, error) {
+	if s.Trace != nil {
+		s.Trace.record(s.C)
+	}
 	s.C.F++
 	err := s.C.Tick()
 	if err != nil {

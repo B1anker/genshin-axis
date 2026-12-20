@@ -126,10 +126,10 @@ func FindCheckExpiry[K Mod](slice *[]K, key string, f int) (int, bool) {
 }
 
 // LogAdd is a helper that logs mod add events
-func LogAdd[K Mod](prefix string, index int, mod K, logger glog.Logger, overwrote bool, oldEvt glog.Event) {
-	var evt glog.Event
+func LogAdd[K Mod](prefix string, index int, mod K, logger glog.Logger, overwrote bool, oldEvt glog.Event) glog.Event {
+	var evt, refreshed glog.Event
 	if overwrote {
-		logger.NewEventBuildMsg(
+		refreshed = logger.NewEventBuildMsg(
 			glog.LogStatusEvent, index,
 			prefix, " mod refreshed",
 		).Write(
@@ -154,4 +154,8 @@ func LogAdd[K Mod](prefix string, index int, mod K, logger glog.Logger, overwrot
 	}
 	evt.SetEnded(mod.Expiry())
 	mod.SetEvent(evt)
+	if refreshed != nil {
+		return refreshed
+	}
+	return evt
 }

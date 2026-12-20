@@ -50,8 +50,8 @@ func (c *char) Burst(_ map[string]int) (action.Info, error) {
 		Element:        attributes.Cryo,
 		Durability:     50,
 		Mult:           iceStorm[c.TalentLvlBurst()],
-		FlatDmg:        c.a4Dmg(iceStormAbil),
 	}
+	aiIceStorm.FlatDmg = c.a4Dmg(iceStormAbil, &aiIceStorm)
 	aiSpiritVesselSkull := info.AttackInfo{
 		ActorIndex:     c.Index(),
 		Abil:           "Spiritvessel Skull DMG",

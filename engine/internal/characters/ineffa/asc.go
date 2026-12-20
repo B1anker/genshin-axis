@@ -93,13 +93,16 @@ func (c *char) lunarchargeInit() {
 			return
 		}
 
-		bonus := min(c.TotalAtk()/100.0*0.007, 0.14)
+		bonus := min(atk.Info.TraceBaseStat(c.Tracing(), c.Index(), "atk", c.TotalAtk(), 100.0, 0.007, 0.14)/100.0*0.007, 0.14)
 
 		if c.Core.Flags.LogDebug {
 			c.Core.Log.NewEvent("ineffa adding lunarcharged base damage", glog.LogCharacterEvent, c.Index()).Write("bonus", bonus)
 		}
 
 		atk.Info.BaseDmgBonus += bonus
+		if c.Tracing() {
+			atk.Info.TraceBaseMods[c.Index()] += bonus
+		}
 	}, lunarchargeBonusKey)
 
 	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
@@ -107,8 +110,11 @@ func (c *char) lunarchargeInit() {
 		if atk.Info.AttackTag != attacks.AttackTagReactionLunarCharge {
 			return
 		}
-		bonus := min(c.TotalAtk()/100.0*0.007, 0.14)
+		bonus := min(atk.Info.TraceBaseStat(c.Tracing(), c.Index(), "atk", c.TotalAtk(), 100.0, 0.007, 0.14)/100.0*0.007, 0.14)
 
 		atk.Info.BaseDmgBonus += bonus
+		if c.Tracing() {
+			atk.Info.TraceBaseMods[c.Index()] += bonus
+		}
 	}, lunarchargeBonusKey+"-lc-atk")
 }

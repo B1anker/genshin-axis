@@ -34,6 +34,9 @@ func (h *Handler) attack(t info.Target, a *info.AttackEvent) (float64, bool) {
 func (h *Handler) ApplyAttack(a *info.AttackEvent) float64 {
 	h.attackSequence++
 	a.AttackSequence = h.attackSequence
+	if h.Tracing {
+		a.Info.TraceInitialFlat()
+	}
 	h.Events.Emit(event.OnApplyAttack, a)
 	// died := false
 	var total float64

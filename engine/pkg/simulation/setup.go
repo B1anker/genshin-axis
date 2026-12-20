@@ -487,7 +487,9 @@ func setupAscendantGleam(core *core.Core) {
 						return 0
 					}
 					if core.Flags.LogDebug {
-						core.Log.NewEvent("Adding ascendant gleam react bonus", glog.LogPreDamageMod, char.Index()).Write("amt", buff)
+						if !ai.TracePreview {
+							core.Log.NewEvent("Adding ascendant gleam react bonus", glog.LogPreDamageMod, char.Index()).Write("amt", buff)
+						}
 					}
 					return buff
 				},

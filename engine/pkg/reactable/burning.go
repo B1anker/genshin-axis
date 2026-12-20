@@ -88,8 +88,13 @@ func (r *Reactable) calcBurningDmg(a *info.AttackEvent) {
 	}
 	char := r.core.Player.ByIndex(a.Info.ActorIndex)
 	em := char.Stat(attributes.EM)
-	flatdmg, snap := combat.CalcReactionDmg(char.Base.Level, char, atk, em)
+	flatdmg, snap, terms := combat.CalcReactionDmg(char.Base.Level, char, atk, em)
 	atk.FlatDmg = 0.25 * flatdmg
+	if terms != nil {
+		terms["reaction_coefficient"] = 0.25
+		terms["reaction_flat"] = atk.FlatDmg
+		atk.TraceTransform = terms
+	}
 	r.burningAtk = atk
 	r.burningSnapshot = snap
 }

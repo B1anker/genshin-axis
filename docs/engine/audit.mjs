@@ -38,7 +38,8 @@ export function summary(t) {
   const base = [hits.length,total/60,q,energy.length,...[hits,calc,actions,energy].map(hash)]
   if (!t.bursts) return base
   assert(t.decisions.length && t.players.length && t.frames)
-  return [...base,...[aura,t.decisions,t.bursts,t.players,t.auras,t.enemies,t.active,stable(t.statMods)].map(hash)]
+  return [...base,...[aura,t.decisions,t.bursts,t.players,t.auras,t.enemies,t.active,// Buff intervals form a set. Preserve multiplicity, stats and both endpoints.
+    stable(t.statMods.toSorted((a,b) => a.start-b.start || a.index-b.index || a.key.localeCompare(b.key)))].map(hash)]
 }
 
 if (import.meta.main) {
@@ -51,6 +52,11 @@ if (import.meta.main) {
     for (let seed = 1; seed <= +count; seed++) jobs.push({id,path,seed:String(seed)})
   }
   assert.equal(jobs.length,22*Number(count))
+  if (process.env.AXIS_AUDIT_TEAM) {
+    const selected = jobs.filter(x => x.id === process.env.AXIS_AUDIT_TEAM)
+    assert.equal(selected.length, +count)
+    jobs.splice(0,jobs.length,...selected)
+  }
   const rows = []
   async function worker() {
     const cwd = mkdtempSync(join(tmpdir(),'axis-audit-'))

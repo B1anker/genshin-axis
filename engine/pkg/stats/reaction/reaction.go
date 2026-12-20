@@ -37,6 +37,15 @@ var eventToReaction = map[event.Event]info.ReactionType{
 	event.OnBurning:            info.ReactionTypeBurning,
 }
 
+func TraceAttacks(c *core.Core) {
+	for evt, kind := range eventToReaction {
+		c.Events.Subscribe(evt, func(args ...any) {
+			attack := args[1].(*info.AttackEvent)
+			attack.TraceReactions = append(attack.TraceReactions, string(kind))
+		}, "observe-reactions")
+	}
+}
+
 func init() {
 	stats.Register(stats.Config{
 		Name: "reaction",

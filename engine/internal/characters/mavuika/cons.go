@@ -81,34 +81,34 @@ func (c *char) c2Ring() {
 	c.QueueCharTask(c.c2Ring, 18)
 }
 
-func (c *char) c2BikeNA() float64 {
+func (c *char) c2BikeNA(ai *info.AttackInfo) float64 {
 	if c.Base.Cons < 2 {
 		return 0.0
 	}
 	if c.armamentState != bike {
 		return 0.0
 	}
-	return 0.6 * c.TotalAtk()
+	return ai.TraceScale(c.Tracing(), "mavuika-c2-na", "skill", c.Index(), "atk", c.TotalAtk(), 0.6)
 }
 
-func (c *char) c2BikeCA() float64 {
+func (c *char) c2BikeCA(ai *info.AttackInfo) float64 {
 	if c.Base.Cons < 2 {
 		return 0.0
 	}
 	if c.armamentState != bike {
 		return 0.0
 	}
-	return 0.9 * c.TotalAtk()
+	return ai.TraceScale(c.Tracing(), "mavuika-c2-ca", "skill", c.Index(), "atk", c.TotalAtk(), 0.9)
 }
 
-func (c *char) c2BikeQ() float64 {
+func (c *char) c2BikeQ(ai *info.AttackInfo) float64 {
 	if c.Base.Cons < 2 {
 		return 0.0
 	}
 	if c.armamentState != bike {
 		return 0.0
 	}
-	return 1.2 * c.TotalAtk()
+	return ai.TraceScale(c.Tracing(), "mavuika-c2-q", "skill", c.Index(), "atk", c.TotalAtk(), 1.2)
 }
 
 func (c *char) c4BonusVal() float64 {

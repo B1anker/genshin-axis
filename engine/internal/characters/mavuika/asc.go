@@ -39,7 +39,7 @@ func (c *char) a4Init() {
 	for _, char := range c.Core.Player.Chars() {
 		char.AddAttackMod(character.AttackMod{
 			Base: modifier.NewBase(a4BufKey, -1),
-			Amount: func(_ *info.AttackEvent, _ info.Target) []float64 {
+			Amount: func(hit *info.AttackEvent, _ info.Target) []float64 {
 				// char must be active
 				if c.Core.Player.Active() != char.Index() {
 					return nil
@@ -47,8 +47,14 @@ func (c *char) a4Init() {
 				if !c.StatusIsActive(a4Key) {
 					return nil
 				}
-				dmg := c.burstStacks*0.002 + c.c4BonusVal()
+				extra := c.c4BonusVal()
+				dmg := c.burstStacks*0.002 + extra
 				dmg *= float64(c.a4stacks) / 20.0
+				if c.Tracing() {
+					slot := c.Index()
+					hit.Snapshot.TraceBonus(attributes.DmgP, info.TraceSource{Key: a4BufKey, Stage: "attack", Source: &slot,
+						Amount: dmg, Stacks: c.burstStacks, Rate: 0.002, Extra: extra, Factor: float64(c.a4stacks) / 20})
+				}
 				c.a4buff[attributes.DmgP] = dmg
 				return c.a4buff
 			},

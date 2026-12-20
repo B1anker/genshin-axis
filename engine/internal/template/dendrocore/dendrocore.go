@@ -172,8 +172,13 @@ func NewBloomAttack(char *character.CharWrapper, src info.Target, modify func(*i
 	if modify != nil {
 		modify(&ai)
 	}
-	flatdmg, snap := combat.CalcReactionDmg(char.Base.Level, char, ai, em)
+	flatdmg, snap, terms := combat.CalcReactionDmg(char.Base.Level, char, ai, em)
 	ai.FlatDmg = BloomMultiplier * flatdmg
+	if terms != nil {
+		terms["reaction_coefficient"] = BloomMultiplier
+		terms["reaction_flat"] = ai.FlatDmg
+		ai.TraceTransform = terms
+	}
 	return ai, snap
 }
 
@@ -190,8 +195,13 @@ func NewBurgeonAttack(char *character.CharWrapper, src info.Target) (info.Attack
 		Abil:             string(info.ReactionTypeBurgeon),
 		IgnoreDefPercent: 1,
 	}
-	flatdmg, snap := combat.CalcReactionDmg(char.Base.Level, char, ai, em)
+	flatdmg, snap, terms := combat.CalcReactionDmg(char.Base.Level, char, ai, em)
 	ai.FlatDmg = BurgeonMultiplier * flatdmg
+	if terms != nil {
+		terms["reaction_coefficient"] = BurgeonMultiplier
+		terms["reaction_flat"] = ai.FlatDmg
+		ai.TraceTransform = terms
+	}
 	return ai, snap
 }
 
@@ -208,8 +218,13 @@ func NewHyperbloomAttack(char *character.CharWrapper, src info.Target) (info.Att
 		Abil:             string(info.ReactionTypeHyperbloom),
 		IgnoreDefPercent: 1,
 	}
-	flatdmg, snap := combat.CalcReactionDmg(char.Base.Level, char, ai, em)
+	flatdmg, snap, terms := combat.CalcReactionDmg(char.Base.Level, char, ai, em)
 	ai.FlatDmg = HyperbloomMultiplier * flatdmg
+	if terms != nil {
+		terms["reaction_coefficient"] = HyperbloomMultiplier
+		terms["reaction_flat"] = ai.FlatDmg
+		ai.TraceTransform = terms
+	}
 	return ai, snap
 }
 

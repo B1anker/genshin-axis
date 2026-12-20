@@ -44,7 +44,7 @@ func (c *char) c1() {
 		}
 		if c.numStellarBlades > 0 {
 			em := c.Stat(attributes.EM)
-			amt := em * 2
+			amt := atk.Info.TraceScale(c.Tracing(), "citlali-c1", "event", c.Index(), "em", em, 2)
 			if c.Core.Flags.LogDebug {
 				c.Core.Log.NewEvent("Citlali C1 proc dmg add", glog.LogPreDamageMod, atk.Info.ActorIndex).
 					Write("before", atk.Info.FlatDmg).
@@ -119,8 +119,8 @@ func (c *char) c4SkullCB(a info.AttackCB) {
 		StrikeType:     attacks.StrikeTypeDefault,
 		Element:        attributes.Cryo,
 		Durability:     25,
-		FlatDmg:        18 * c.Stat(attributes.EM),
 	}
+	aiSpiritVesselSkull.FlatDmg = aiSpiritVesselSkull.TraceScale(c.Tracing(), "citlali-c4", "skill", c.Index(), "em", c.Stat(attributes.EM), 18)
 
 	hitmark := spiritVesselSkullHitmark
 	c.Core.QueueAttack(

@@ -79,6 +79,11 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 					if c.Player.Active() != this.Index() {
 						return nil
 					}
+					if char.Tracing() {
+						slot := char.Index()
+						atk.Snapshot.TraceBonus(attributes.DmgP, info.TraceSource{Key: buffKey, Stage: "attack", Source: &slot,
+							Amount: bonus[attributes.DmgP], Stacks: r, Rate: 0.07, Extra: 0.21, Factor: 1})
+					}
 					return bonus
 				},
 			})

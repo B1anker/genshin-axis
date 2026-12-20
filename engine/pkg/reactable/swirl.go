@@ -33,8 +33,13 @@ func (r *Reactable) queueSwirl(rt info.ReactionType, ele attributes.Element, tag
 	}
 	char := r.core.Player.ByIndex(charIndex)
 	em := char.Stat(attributes.EM)
-	flatdmg, snap := combat.CalcReactionDmg(char.Base.Level, char, ai, em)
+	flatdmg, snap, terms := combat.CalcReactionDmg(char.Base.Level, char, ai, em)
 	ai.FlatDmg = 0.6 * flatdmg
+	if terms != nil {
+		terms["reaction_coefficient"] = 0.6
+		terms["reaction_flat"] = ai.FlatDmg
+		ai.TraceTransform = terms
+	}
 	// first attack is self no hitbox
 	r.core.QueueAttackWithSnap(
 		ai,
@@ -45,6 +50,7 @@ func (r *Reactable) queueSwirl(rt info.ReactionType, ele attributes.Element, tag
 	// next is aoe - hydro swirls never do AoE damage, as they only spread the element
 	if ele == attributes.Hydro {
 		ai.FlatDmg = 0
+		ai.TraceTransform = nil
 	}
 	ai.Durability = dur
 	ai.Abil = string(rt) + " (aoe)"

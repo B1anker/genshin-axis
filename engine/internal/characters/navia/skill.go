@@ -248,7 +248,7 @@ func (c *char) addShrapnelBuffs(snap *info.Snapshot, count int) {
 	if c.Base.Cons >= 6 {
 		cd = 0.45 * excess
 	}
-	snap.Stats[attributes.DmgP] += dmg
+	snap.Stats[attributes.DmgP] += snap.TraceSkillBonus(c.Index(), attributes.DmgP, dmg)
 	snap.Stats[attributes.CR] += cr
 	snap.Stats[attributes.CD] += cd
 	c.Core.Log.NewEvent("adding shrapnel buffs", glog.LogCharacterEvent, c.Index()).Write("dmg%", dmg).Write("cr", cr).Write("cd", cd)

@@ -262,6 +262,8 @@ func (c *char) c6Init() {
 }
 
 func (c *char) doSingleLCrAttack() {
+	var traceMembers [info.MaxChars]bool
+	var terms [info.MaxChars]info.TraceContribution
 	contributions := []lcrContribution{}
 
 	ap := combat.NewSingleTargetHit(c.Core.Combat.PrimaryTarget().Key())
@@ -286,6 +288,7 @@ func (c *char) doSingleLCrAttack() {
 			continue
 		}
 
+		traceMembers[charInd] = true
 		ai.ActorIndex = charInd
 		snap := char.Snapshot(&ai)
 
@@ -300,11 +303,14 @@ func (c *char) doSingleLCrAttack() {
 		// Is there a way to collect these attackMods to show in logs?
 		c.Core.Events.Emit(event.OnSpecialReactionAttack, c.Core.Combat.PrimaryTarget(), &ae, c.Index())
 
+		if char.Tracing() {
+			terms[charInd].Sources = make(map[string]float64)
+		}
 		em := ae.Snapshot.Stats[attributes.EM]
 		cr := ae.Snapshot.Stats[attributes.CR]
 		cd := ae.Snapshot.Stats[attributes.CD]
 
-		flatdmg := combat.CalcSpecialReactionDmg(char.Base.Level, char.ReactBonus(ae.Info), ae.Info, em)
+		flatdmg := combat.CalcSpecialReactionDmg(&terms[charInd], char.Base.Level, char.TraceReactBonus(ae.Info, terms[charInd].Sources), ae.Info, em)
 		isCrit := false
 
 		if c.Core.Rand.Float64() <= cr {
@@ -332,14 +338,28 @@ func (c *char) doSingleLCrAttack() {
 	})
 
 	for i, contr := range contributions {
-		c.Core.Combat.Log.NewEventBuildMsg(glog.LogElementEvent, contr.charInd, "lunarcrystallize contributor ", fmt.Sprint(i+1)).
-			Write("target", c.Core.Combat.PrimaryTarget().Key()).
-			Write("damage", &contr.dmg).
-			Write("crit", &contr.isCrit).
-			Write("mult", lcrContributorMult[i]).
-			Write("cr", &contr.cr).
-			Write("cd", &contr.cd).
-			Write("em", &contr.em)
+		if c.Core.Combat.Debug {
+			c.Core.Combat.Log.NewEventBuildMsg(glog.LogElementEvent, contr.charInd, "lunarcrystallize contributor ", fmt.Sprint(i+1)).
+				Write("target", c.Core.Combat.PrimaryTarget().Key()).
+				Write("damage", contr.dmg).
+				Write("crit", contr.isCrit).
+				Write("reaction_mods", terms[contr.charInd].Sources).
+				Write("base_damage_mods", terms[contr.charInd].BaseMods).
+				Write("base_damage_inputs", terms[contr.charInd].BaseInputs).
+				Write("char_lvl", terms[contr.charInd].Level).
+				Write("reaction_base", terms[contr.charInd].Base).
+				Write("reaction_coefficient", terms[contr.charInd].Coefficient).
+				Write("em_bonus", terms[contr.charInd].EMBonus).
+				Write("special_multiplier", 1.0).Write("flat_dmg", terms[contr.charInd].Flat).
+				Write("mult", lcrContributorMult[i]).
+				Write("contrib_map", traceMembers).
+				Write("react_bonus", terms[contr.charInd].ReactBonus).
+				Write("base_damage_bonus", terms[contr.charInd].BaseBonus).
+				Write("elevation", terms[contr.charInd].Elevation).
+				Write("cr", contr.cr).
+				Write("cd", contr.cd).
+				Write("em", contr.em)
+		}
 
 		ai.FlatDmg += contr.dmg * lcrContributorMult[i]
 	}

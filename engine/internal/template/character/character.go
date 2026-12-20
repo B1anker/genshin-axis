@@ -86,6 +86,7 @@ func newChar(c *core.Core) *Character {
 
 func (c *Character) Snapshot(a *info.AttackInfo) info.Snapshot {
 	s := info.Snapshot{
+		Tracing:     c.Tracing(),
 		CharLvl:     c.Base.Level,
 		SourceFrame: c.Core.F,
 	}
@@ -104,7 +105,7 @@ func (c *Character) Snapshot(a *info.AttackInfo) info.Snapshot {
 	}
 
 	// snapshot the stats
-	s.Stats, debug = c.Stats()
+	s.Stats, debug = c.TraceSnapshot(&s)
 
 	// check infusion
 	var inf attributes.Element

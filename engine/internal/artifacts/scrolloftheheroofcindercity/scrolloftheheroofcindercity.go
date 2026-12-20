@@ -70,12 +70,14 @@ func (s *Set) buffCB(react info.ReactionType, gadgetEmit bool) func(args ...any)
 			return
 		}
 
+		owner := s.char.Index()
 		hasNightsoul := s.char.StatusIsActive(nightsoul.NightsoulBlessingStatus)
 		for _, other := range s.c.Player.Chars() {
 			elements := reactToElements[react]
 			for _, ele := range elements {
 				stat := attributes.EleToDmgP(ele)
 				other.AddStatMod(character.StatMod{
+					TraceOwner:   &owner,
 					Base:         modifier.NewBaseWithHitlag(fmt.Sprintf("scroll-4pc-%v", ele), 15*60),
 					AffectedStat: stat,
 					Amount: func() []float64 {
@@ -89,6 +91,7 @@ func (s *Set) buffCB(react info.ReactionType, gadgetEmit bool) func(args ...any)
 					continue
 				}
 				other.AddStatMod(character.StatMod{
+					TraceOwner:   &owner,
 					Base:         modifier.NewBaseWithHitlag(fmt.Sprintf("scroll-4pc-nightsoul-%v", ele), 20*60),
 					AffectedStat: stat,
 					Amount: func() []float64 {

@@ -164,7 +164,7 @@ func (c *char) hexInit() {
 			Amount: func(ai info.AttackInfo) float64 {
 				m := 0.05 * float64(c.astralGlowStacks)
 
-				if ai.Amped && ai.AmpType == info.ReactionTypeVaporize {
+				if !ai.TracePreview && ai.Amped && ai.AmpType == info.ReactionTypeVaporize {
 					c.astralGlowStacks = 0 // clear all stacks
 					return m
 				}

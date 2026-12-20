@@ -38,12 +38,15 @@ func (c *char) stellarInit() {
 			return
 		}
 
-		bonus := min(c.Stat(attributes.EM)*0.028e-2, 0.14)
+		bonus := min(atk.Info.TraceBaseStat(c.Tracing(), c.Index(), "em", c.Stat(attributes.EM), 1, 0.028e-2, 0.14)*0.028e-2, 0.14)
 
 		if c.Core.Flags.LogDebug {
 			c.Core.Log.NewEvent("mitya adding stellar base damage", glog.LogCharacterEvent, c.Index()).Write("bonus", bonus)
 		}
 
 		atk.Info.BaseDmgBonus += bonus
+		if c.Tracing() {
+			atk.Info.TraceBaseMods[c.Index()] += bonus
+		}
 	}, stellarBonusKey)
 }

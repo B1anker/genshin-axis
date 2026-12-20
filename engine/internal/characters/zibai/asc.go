@@ -93,11 +93,14 @@ func (c *char) moonsignInit() {
 			return
 		}
 
-		bonus := min(c.TotalDef(false)/100.0*0.007, 0.14)
+		bonus := min(atk.Info.TraceBaseStat(c.Tracing(), c.Index(), "def", c.TotalDef(false), 100.0, 0.007, 0.14)/100.0*0.007, 0.14)
 
 		c.Core.Log.NewEvent("zibai adding lunar crystallize base damage", glog.LogCharacterEvent, c.Index()).Write("bonus", bonus)
 
 		atk.Info.BaseDmgBonus += bonus
+		if c.Tracing() {
+			atk.Info.TraceBaseMods[c.Index()] += bonus
+		}
 	}, lunarBonusKey)
 
 	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
@@ -107,10 +110,13 @@ func (c *char) moonsignInit() {
 			return
 		}
 
-		bonus := min(c.TotalDef(false)/100.0*0.007, 0.14)
+		bonus := min(atk.Info.TraceBaseStat(c.Tracing(), c.Index(), "def", c.TotalDef(false), 100.0, 0.007, 0.14)/100.0*0.007, 0.14)
 
 		c.Core.Log.NewEvent("zibai adding lunar crystallize base damage", glog.LogCharacterEvent, c.Index()).Write("bonus", bonus)
 
 		atk.Info.BaseDmgBonus += bonus
+		if c.Tracing() {
+			atk.Info.TraceBaseMods[c.Index()] += bonus
+		}
 	}, lunarBonusKey+"-reaction")
 }

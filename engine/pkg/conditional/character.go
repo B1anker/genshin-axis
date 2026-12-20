@@ -139,6 +139,9 @@ func evalCharacterAbil(c *core.Core, char *character.CharWrapper, act action.Act
 		}
 		// TODO: nil map may cause problems here??
 		ok, _ := char.ActionReady(act, nil)
+		if act == action.ActionBurst {
+			char.TraceBurst(false, ok)
+		}
 		return ok, nil
 	default:
 		return 0, fmt.Errorf("bad character ability condition: invalid type %v", typ)

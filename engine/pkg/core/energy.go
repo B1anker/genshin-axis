@@ -10,52 +10,73 @@ import (
 )
 
 type particleFlight struct {
-	due int
-	count float64
+	due     int
+	count   float64
 	element attributes.Element
 }
 
 // This index only observes actual spawns. The existing task queue owns
 // delivery, including ordering for particles that land on the same frame.
 func (c *Core) TrackParticle(num float64, ele attributes.Element, delay int) {
-	if delay <= 0 || num <= 0 { return }
+	if delay <= 0 || num <= 0 {
+		return
+	}
 	live := c.flights[:0]
 	for _, f := range c.flights {
-		if f.due > c.F { live = append(live, f) }
+		if f.due > c.F {
+			live = append(live, f)
+		}
 	}
-	c.flights = append(live, particleFlight{due:c.F+delay, count:num, element:ele})
+	c.flights = append(live, particleFlight{due: c.F + delay, count: num, element: ele})
 }
 
 func (c *Core) ParticleForecast(ch *character.CharWrapper, field string) float64 {
 	var amount float64
 	earliest := 0
 	share := 1.0
-	if field == "incomingoff" { share -= 0.1*float64(len(c.Player.Chars())) }
+	if field == "incomingoff" {
+		share -= 0.1 * float64(len(c.Player.Chars()))
+	}
 	er := 0.0
 	for _, f := range c.flights {
-		left := f.due-c.F
-		if left <= 0 || left > 120 { continue }
-		if field == "arrival" {
-			if earliest == 0 || left < earliest { earliest = left }
+		left := f.due - c.F
+		if left <= 0 || left > 120 {
 			continue
 		}
-		if ch.EnergyMax <= 0 { return 0 }
+		if field == "arrival" {
+			if earliest == 0 || left < earliest {
+				earliest = left
+			}
+			continue
+		}
+		if ch.EnergyMax <= 0 {
+			return 0
+		}
 		// Mirror ReceiveParticle's uncapped amount at the current ER.
 		// Querying the forecast must never emit events or credit energy.
-		if er == 0 { er = ch.Stat(attributes.ER) }
+		if er == 0 {
+			er = ch.Stat(attributes.ER)
+		}
 		base := 1.0
 		switch f.element {
-		case ch.Base.Element: base = 3
-		case attributes.NoElement: base = 2
+		case ch.Base.Element:
+			base = 3
+		case attributes.NoElement:
+			base = 2
 		}
 		amount += base * share * er * f.count
 	}
-	if field == "arrival" { return float64(earliest) }
+	if field == "arrival" {
+		return float64(earliest)
+	}
 	return amount
 }
 
 func (c *Core) QueueParticle(src string, num float64, ele attributes.Element, delay int) {
-	p := character.Particle{
+	if c.Flags.LogDebug {
+		c.Log.NewEvent("particle queued", glog.LogEnergyEvent, -1).Write("source", src).Write("count", num).Write("ele", ele).Write("delay", delay)
+	}
+	p := character.Particle{Produced: c.F, Queued: true,
 		Source: src,
 		Num:    num,
 		Ele:    ele,

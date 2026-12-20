@@ -169,7 +169,7 @@ func (c *char) bikeAttack() action.Info {
 	}
 
 	c.QueueCharTask(func() {
-		ai.FlatDmg = c.burstBuffNA() + c.c2BikeNA()
+		ai.FlatDmg = c.burstBuffNA(&ai) + c.c2BikeNA(&ai)
 		c.Core.QueueAttack(ai, ap, 0, 0)
 		c.reduceNightsoulPoints(1)
 	}, delay)

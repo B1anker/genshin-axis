@@ -102,7 +102,12 @@ func (r *Reactable) queueSuperconduct(a *info.AttackEvent) {
 	}
 	char := r.core.Player.ByIndex(a.Info.ActorIndex)
 	em := char.Stat(attributes.EM)
-	flatdmg, snap := combat.CalcReactionDmg(char.Base.Level, char, atk, em)
+	flatdmg, snap, terms := combat.CalcReactionDmg(char.Base.Level, char, atk, em)
 	atk.FlatDmg = 1.5 * flatdmg
+	if terms != nil {
+		terms["reaction_coefficient"] = 1.5
+		terms["reaction_flat"] = atk.FlatDmg
+		atk.TraceTransform = terms
+	}
 	r.core.QueueAttackWithSnap(atk, snap, combat.NewCircleHitOnTarget(r.self, nil, 3), 1)
 }

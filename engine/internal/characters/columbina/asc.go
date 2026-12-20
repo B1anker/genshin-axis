@@ -28,13 +28,16 @@ func (c *char) moonsignInit() {
 			return
 		}
 
-		bonus := min(c.MaxHP()/1000.0*0.002, 0.07)
+		bonus := min(atk.Info.TraceBaseStat(c.Tracing(), c.Index(), "hp", c.MaxHP(), 1000.0, 0.002, 0.07)/1000.0*0.002, 0.07)
 
 		if c.Core.Flags.LogDebug {
 			c.Core.Log.NewEvent("columbina adding lunar base damage", glog.LogCharacterEvent, c.Index()).Write("bonus", bonus)
 		}
 
 		atk.Info.BaseDmgBonus += bonus
+		if c.Tracing() {
+			atk.Info.TraceBaseMods[c.Index()] += bonus
+		}
 	}, lunarBonusKey)
 
 	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
@@ -43,13 +46,16 @@ func (c *char) moonsignInit() {
 			return
 		}
 
-		bonus := min(c.MaxHP()/1000.0*0.002, 0.07)
+		bonus := min(atk.Info.TraceBaseStat(c.Tracing(), c.Index(), "hp", c.MaxHP(), 1000.0, 0.002, 0.07)/1000.0*0.002, 0.07)
 
 		if c.Core.Flags.LogDebug {
 			c.Core.Log.NewEvent("columbina adding lunar base damage", glog.LogCharacterEvent, c.Index()).Write("bonus", bonus)
 		}
 
 		atk.Info.BaseDmgBonus += bonus
+		if c.Tracing() {
+			atk.Info.TraceBaseMods[c.Index()] += bonus
+		}
 	}, lunarBonusKey+"-lunar-atk")
 }
 

@@ -63,16 +63,16 @@ func (c *char) a4() {
 	}, "citlali-a4-ns-gain")
 }
 
-func (c *char) a4Dmg(abil string) float64 {
+func (c *char) a4Dmg(abil string, ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 4 {
 		return 0
 	}
 	em := c.Stat(attributes.EM)
 	if abil == iceStormAbil {
-		return 12 * em
+		return ai.TraceScale(c.Tracing(), "citlali-a4", "skill", c.Index(), "em", em, 12)
 	}
 	if abil == frostFallAbil {
-		return 0.9 * em
+		return ai.TraceScale(c.Tracing(), "citlali-a4", "skill", c.Index(), "em", em, 0.9)
 	}
 	return 0
 }

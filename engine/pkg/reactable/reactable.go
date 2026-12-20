@@ -412,7 +412,7 @@ func (r *Reactable) Tick() {
 	}
 }
 
-func (r *Reactable) calcCatalyzeDmg(atk info.AttackInfo, em float64) float64 {
+func (r *Reactable) calcCatalyzeDmg(atk info.AttackInfo, em float64) (float64, map[string]any) {
 	char := r.core.Player.ByIndex(atk.ActorIndex)
 	return combat.CalcCatalyzeDmg(char.Base.Level, char, atk, em)
 }

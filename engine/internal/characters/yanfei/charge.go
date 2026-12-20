@@ -64,7 +64,7 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		snap := c.Snapshot(&ai)
 		if c.hasAccord {
 			if c.sealCount == c.maxTags {
-				snap.Stats[attributes.PyroP] += 0.2
+				snap.Stats[attributes.PyroP] += snap.TraceSkillBonus(c.Index(), attributes.PyroP, 0.2)
 			}
 		}
 

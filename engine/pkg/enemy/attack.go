@@ -57,12 +57,37 @@ func (e *Enemy) HandleAttack(atk *info.AttackEvent) float64 {
 		evt.Write("pre_damage_mods", preDmgModDebug)
 	}
 
+	if e.Core.Combat.Tracing {
+		atk.TraceReactions = nil
+		if atk.Info.TraceSpinStart > 0 {
+			evt.Write("combo", atk.Info.TraceSpinStart)
+		}
+		evt.Write("aura_before", e.ActiveAuraString()).Write("attempted_dur", atk.Info.Durability).Write("snapshot_frame", atk.Snapshot.SourceFrame).Write("attack_sequence", atk.AttackSequence)
+	}
 	dmg, crit = e.attack(atk, evt, grpMult)
+	if e.Core.Flags.LogDebug {
+		evt.Write("reacted", atk.Reacted).Write("triggers", atk.TraceReactions)
+	}
+	// React() consumes auras immediately. A non-reacting application is
+	// queued until applyDamage. Capture each at its own resolution point.
+	traceQueued := e.Core.Combat.Tracing && !atk.Reacted && atk.Info.Durability > 0 && atk.Info.Element != attributes.Physical
+	if e.Core.Combat.Tracing && !traceQueued {
+		evt.Write("aura_after", e.ActiveAuraString())
+	}
 
 	// delay damage event to end of the frame
 	e.Core.Combat.Tasks.Add(func() {
 		// apply the damage
+		if traceQueued {
+			evt.Write("aura_apply_before", e.ActiveAuraString()).Write("apply_frame", e.Core.F)
+		}
 		actualDmg := e.applyDamage(atk, dmg)
+		if traceQueued {
+			evt.Write("aura_after", e.ActiveAuraString())
+		}
+		if e.Core.Combat.Tracing {
+			evt.Write("actual_damage", actualDmg)
+		}
 		e.Core.Combat.TotalDamage += actualDmg
 		e.Core.Combat.Events.Emit(event.OnEnemyDamage, e, atk, actualDmg, crit)
 		// callbacks
@@ -119,6 +144,9 @@ func (e *Enemy) attack(atk *info.AttackEvent, evt glog.Event, grpMult float64) (
 		// check for ICD first
 		atk.Info.Durability *= info.Durability(e.WillApplyEle(atk.Info.ICDTag, atk.Info.ICDGroup, atk.Info.ActorIndex))
 		checkBurningICD()
+		if e.Core.Combat.Tracing {
+			evt.Write("applied_dur", atk.Info.Durability)
+		}
 		if atk.Info.Durability > 0 && atk.Info.Element != attributes.Physical {
 			existing := e.ActiveAuraString()
 			applied := atk.Info.Durability
@@ -165,13 +193,17 @@ func (e *Enemy) attack(atk *info.AttackEvent, evt glog.Event, grpMult float64) (
 	count, element := e.tryHPDropParticle()
 	if count > 0 {
 		e.Core.TrackParticle(count, element, 100)
+		produced := e.Core.F
+		if e.Core.Flags.LogDebug {
+			e.Core.Log.NewEvent("particle queued", glog.LogEnergyEvent, -1).Write("source", "hp_drop").Write("count", count).Write("ele", element).Write("delay", 100)
+		}
 		e.Core.Log.NewEvent("particle hp threshold triggered", glog.LogEnemyEvent, atk.Info.ActorIndex)
 		e.Core.Tasks.Add(
 			func() {
 				e.Core.Player.DistributeParticle(character.Particle{
-					Source: "hp_drop",
-					Num:    count,
-					Ele:    element,
+					Produced: produced, Queued: true, Source: "hp_drop",
+					Num: count,
+					Ele: element,
 				})
 			},
 			100, // TODO: should be subject to global delay maybe??

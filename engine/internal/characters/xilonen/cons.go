@@ -143,7 +143,7 @@ func (c *char) c4Init() {
 			return
 		}
 
-		amt := 0.65 * c.TotalDef(false)
+		amt := atk.Info.TraceScale(c.Tracing(), "xilonen-c4", "event", c.Index(), "def", c.TotalDef(false), 0.65)
 		char.SetTag(c4key, char.Tag(c4key)-1)
 
 		c.Core.Log.NewEvent("xilonen c4 proc dmg add", glog.LogPreDamageMod, atk.Info.ActorIndex).
@@ -214,7 +214,7 @@ func (c *char) c6FlatDmg() {
 				return nil
 			}
 
-			amt := c.TotalDef(false) * 3.0
+			amt := atk.Info.TraceScale(c.Tracing(), "xilonen-c6", "attack", c.Index(), "def", c.TotalDef(false), 3.0)
 			c.Core.Log.NewEvent("c6 proc dmg add", glog.LogPreDamageMod, c.Index()).
 				Write("amt", amt)
 

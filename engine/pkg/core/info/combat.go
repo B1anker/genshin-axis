@@ -6,9 +6,10 @@ import (
 )
 
 type AttackEvent struct {
+	TraceReactions []string `json:"-"`
 	AttackSequence int
-	Info    AttackInfo
-	Pattern AttackPattern
+	Info           AttackInfo
+	Pattern        AttackPattern
 	// Timing        AttackTiming
 	Snapshot    Snapshot
 	SourceFrame int            // source frame
@@ -39,10 +40,17 @@ func (g CritGroup) Resolve(target TargetKey, rolled bool) bool {
 }
 
 type AttackInfo struct {
-	CritGroup CritGroup `json:"-"`
-	ActorIndex       int       // character this attack belongs to
-	DamageSrc        TargetKey // source of this attack; should be a unique key identifying the target
-	Abil             string    // name of ability triggering the damage
+	TraceFlat        []TraceSource             `json:"-"`
+	TraceTransform   map[string]any            `json:"-"`
+	TraceCatalyze    map[string]any            `json:"-"`
+	TraceSpinStart   int                       `json:"-"`
+	TracePreview     bool                      `json:"-"`
+	TraceBaseMods    [MaxChars]float64         `json:"-"`
+	TraceBaseInputs  [MaxChars]*TraceBaseInput `json:"-"`
+	CritGroup        CritGroup                 `json:"-"`
+	ActorIndex       int                       // character this attack belongs to
+	DamageSrc        TargetKey                 // source of this attack; should be a unique key identifying the target
+	Abil             string                    // name of ability triggering the damage
 	AttackTag        attacks.AttackTag
 	AdditionalTags   []attacks.AttackTag
 	PoiseDMG         float64 // only needed on blunt attacks for frozen consumption before shatter for now
@@ -81,8 +89,10 @@ type AttackInfo struct {
 }
 
 type Snapshot struct {
-	Stats   attributes.Stats // total character stats including from artifact, bonuses, etc...
-	CharLvl int
+	Tracing      bool             `json:"-"`
+	TraceBonuses []TraceSource    `json:"-"`
+	Stats        attributes.Stats // total character stats including from artifact, bonuses, etc...
+	CharLvl      int
 
 	SourceFrame int   // frame snapshot was generated at
 	Logs        []any // logs for the snapshot

@@ -115,8 +115,8 @@ func NewSet(c *core.Core, char *character.CharWrapper, count int, param map[stri
 						StrikeType:       attacks.StrikeTypeDefault,
 						Element:          attributes.Physical,
 						IgnoreDefPercent: 1,
-						FlatDmg:          s.bubbleHealStacks * .9,
 					}
+					atk.FlatDmg = atk.TraceScale(char.Tracing(), "ohc-4pc", "skill", char.Index(), "heal", s.bubbleHealStacks, .9)
 					// snapshot -1 since we don't need stats
 					c.QueueAttack(atk, combat.NewCircleHitOnTarget(c.Combat.Player(), nil, 6), -1, 1)
 

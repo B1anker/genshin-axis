@@ -50,6 +50,10 @@ func (c *CharWrapper) AddEnergy(src string, e float64) {
 }
 
 func (c *CharWrapper) ReceiveParticle(p Particle, isActive bool, partyCount int) {
+	produced := *c.f
+	if p.Queued {
+		produced = p.Produced
+	}
 	var amt, er, r float64
 	r = 1.0
 	if !isActive {
@@ -80,7 +84,7 @@ func (c *CharWrapper) ReceiveParticle(p Particle, isActive bool, partyCount int)
 	}
 
 	c.events.Emit(event.OnEnergyChange, c, pre, amt, p.Source, true)
-	c.log.NewEvent(
+	evt := c.log.NewEvent(
 		"particle",
 		glog.LogEnergyEvent,
 		c.Index(),
@@ -95,4 +99,7 @@ func (c *CharWrapper) ReceiveParticle(p Particle, isActive bool, partyCount int)
 		Write("amt", amt).
 		Write("post_recovery", c.Energy).
 		Write("max_energy", c.EnergyMax)
+	if c.debug {
+		evt.Write("produced", produced)
+	}
 }

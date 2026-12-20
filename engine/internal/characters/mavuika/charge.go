@@ -403,6 +403,7 @@ func (c *char) BikeChargeAttackFinal(caFrames, skippedWindupFrames int, segmente
 		ai := info.AttackInfo{
 			ActorIndex:       c.Index(),
 			Abil:             "Flamestrider Charged Attack (Final)",
+			TraceSpinStart:   c.caState.StartFrame,
 			AttackTag:        attacks.AttackTagExtra,
 			AdditionalTags:   []attacks.AttackTag{attacks.AttackTagNightsoul},
 			ICDTag:           attacks.ICDTagMavuikaFlamestrider,
@@ -415,8 +416,8 @@ func (c *char) BikeChargeAttackFinal(caFrames, skippedWindupFrames int, segmente
 			HitlagFactor:     0.01,
 			HitlagHaltFrames: 0.04 * 60,
 			IgnoreInfusion:   true,
-			FlatDmg:          c.burstBuffCA() + c.c2BikeCA(),
 		}
+		ai.FlatDmg = c.burstBuffCA(&ai) + c.c2BikeCA(&ai)
 
 		radius := 4.0
 		if c.StatusIsActive(burstKey) {
@@ -465,6 +466,7 @@ func (c *char) GetBikeChargeAttackAttackInfo() info.AttackInfo {
 	ai := info.AttackInfo{
 		ActorIndex:     c.Index(),
 		Abil:           "Flamestrider Charged Attack (Cyclic)",
+		TraceSpinStart: c.caState.StartFrame,
 		AttackTag:      attacks.AttackTagExtra,
 		AdditionalTags: []attacks.AttackTag{attacks.AttackTagNightsoul},
 		ICDTag:         attacks.ICDTagMavuikaFlamestrider,
@@ -478,8 +480,8 @@ func (c *char) GetBikeChargeAttackAttackInfo() info.AttackInfo {
 		// HitlagHaltFrames: 0.03 * 60,
 		IsDeployable:   true,
 		IgnoreInfusion: true,
-		FlatDmg:        c.burstBuffCA() + c.c2BikeCA(),
 	}
+	ai.FlatDmg = c.burstBuffCA(&ai) + c.c2BikeCA(&ai)
 	return ai
 }
 

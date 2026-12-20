@@ -40,7 +40,7 @@ func (c *char) c1Init() {
 				return 0
 			}
 
-			if ai.Abil != skillAbil2 {
+			if ai.TracePreview || ai.Abil != skillAbil2 {
 				return 0
 			}
 			if c.Core.Flags.LogDebug {

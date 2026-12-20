@@ -167,9 +167,9 @@ func (c *char) itzpapaHitTask(src int) {
 			Element:        attributes.Cryo,
 			Durability:     25,
 			Mult:           frostfall[c.TalentLvlSkill()],
-			FlatDmg:        c.a4Dmg(frostFallAbil),
 			HitlagFactor:   0.01,
 		}
+		ai.FlatDmg = c.a4Dmg(frostFallAbil, &ai)
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player().Pos(), nil, 6), 0, 0, c.c4SkullCB)
 		c.itzpapaHitTask(src)
 	}, itzpapaInterval)

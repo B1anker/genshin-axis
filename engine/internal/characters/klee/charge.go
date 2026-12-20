@@ -72,7 +72,7 @@ func (c *char) applySpark(ai *info.AttackInfo) info.Snapshot {
 	snap := c.Snapshot(ai)
 	if c.StatusIsActive(a1SparkKey) {
 		ai.Abil = "Boom-Boom Strike"
-		snap.Stats[attributes.DmgP] += .50
+		snap.Stats[attributes.DmgP] += snap.TraceSkillBonus(c.Index(), attributes.DmgP, .50)
 		// Hexerei bonus (C6):
 		// When Klee uses an Explosive Spark, there is a 50% chance it will not be consumed.
 		previous := c.a1CurrentStack

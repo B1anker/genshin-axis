@@ -37,6 +37,9 @@ type (
 		Amount func(info.AttackInfo) float64
 	}
 	StatMod struct {
+		TraceOwner *int `json:"-"`
+		// Preview is required when Amount would emit events during a panel read.
+		Preview func() []float64
 		modifier.Base
 		AffectedStat attributes.Stat
 		Extra        bool
@@ -262,7 +265,14 @@ func (c *CharWrapper) ApplyAttackMods(a *info.AttackEvent, t info.Target) []any 
 			continue
 		}
 
+		var before info.TraceBefore
+		if c.Tracing() {
+			before = a.TraceBefore()
+		}
 		amt := m.Amount(a, t)
+		if c.Tracing() {
+			a.TraceAttackMod(before, m.Key(), amt)
+		}
 		reject := amt == nil
 		for k, v := range amt {
 			a.Snapshot.Stats[k] += v
@@ -369,6 +379,9 @@ func (c *CharWrapper) HealBonus() float64 {
 // TODO: consider merging this with just attack mods? reaction bonus should
 // maybe just be it's own stat instead of being a separate mod really
 func (c *CharWrapper) ReactBonus(atk info.AttackInfo) float64 {
+	return c.TraceReactBonus(atk, nil)
+}
+func (c *CharWrapper) TraceReactBonus(atk info.AttackInfo, sources map[string]float64) float64 {
 	evt := c.log.NewEvent(atk.Abil+" [React Bonus]", glog.LogPreDamageMod, c.index)
 	n := 0
 	amt := 0.0
@@ -381,6 +394,9 @@ func (c *CharWrapper) ReactBonus(atk info.AttackInfo) float64 {
 		}
 		if m.Expiry() > *c.f || m.Expiry() == -1 {
 			val := m.Amount(atk)
+			if sources != nil && val != 0 {
+				sources[m.ModKey] += val
+			}
 			amt += val
 			c.mods[n] = v
 			n++

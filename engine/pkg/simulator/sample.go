@@ -60,33 +60,8 @@ func GenerateSampleWithSeed(cfg string, seed uint64, opts Options) (*model.Sampl
 		InitialCharacter: simcfg.InitialChar.String(),
 		CharacterDetails: chars,
 		Seed:             strconv.FormatUint(seed, 10),
-		TargetDetails:    make([]*model.Enemy, len(simcfg.Targets)),
+		TargetDetails:    TargetDetails(simcfg),
 		Logs:             make([]*structpb.Struct, len(events)),
-	}
-
-	sample.TargetDetails = make([]*model.Enemy, len(simcfg.Targets))
-	for i := range simcfg.Targets {
-		target := &simcfg.Targets[i]
-		resist := make(map[string]float64)
-		for k, v := range target.Resist {
-			resist[k.String()] = v
-		}
-
-		sample.TargetDetails[i] = &model.Enemy{
-			Level:  int32(target.Level),
-			HP:     target.HP,
-			Resist: resist,
-			Pos: &model.Coord{
-				X: target.Pos.X,
-				Y: target.Pos.Y,
-				R: target.Pos.R,
-			},
-			ParticleDropThreshold: target.ParticleDropThreshold,
-			ParticleDropCount:     target.ParticleDropCount,
-			ParticleElement:       target.ParticleElement.String(),
-			Name:                  target.MonsterName,
-			Modified:              target.Modified,
-		}
 	}
 
 	for i, event := range events {

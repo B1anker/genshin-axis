@@ -7,10 +7,13 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/model"
 	"github.com/genshinsim/gcsim/pkg/stats"
 )
 
 type Simulation struct {
+	Trace          *Trace
+	InitialDetails []*model.Character
 	// f    int
 	preActionDelay int
 	C              *core.Core
@@ -81,7 +84,7 @@ func New(cfg *info.ActionList, eval action.Evaluator, c *core.Core) (*Simulation
 
 	// calling just for the debug logging
 	if s.C.Combat.Debug {
-		s.CharacterDetails()
+		s.InitialDetails = s.CharacterDetails()
 	}
 
 	s.eval = eval

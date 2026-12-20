@@ -30,20 +30,20 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	maxBonus := 0.7 + 0.1*float64(r)
 
 	val := make([]float64, attributes.EndStatType)
+	amount := func(logSnapshot bool) []float64 {
+		er := max(char.NonExtraStat(attributes.ER)-1, 0)
+		if logSnapshot {
+			c.Log.NewEvent("engulfing lightning snapshot", glog.LogWeaponEvent, char.Index()).
+				Write("er", er)
+		}
+		val[attributes.ATKP] = min(atk*er, maxBonus)
+		return val
+	}
 	char.AddStatMod(character.StatMod{
 		Base:         modifier.NewBase("engulfing-lightning", -1),
 		AffectedStat: attributes.ATKP,
-		Amount: func() []float64 {
-			er := max(char.NonExtraStat(attributes.ER)-1, 0)
-			c.Log.NewEvent("engulfing lightning snapshot", glog.LogWeaponEvent, char.Index()).
-				Write("er", er)
-			bonus := atk * er
-			if bonus > maxBonus {
-				bonus = maxBonus
-			}
-			val[attributes.ATKP] = bonus
-			return val
-		},
+		Amount:       func() []float64 { return amount(true) },
+		Preview:      func() []float64 { return amount(false) },
 	})
 
 	erval := make([]float64, attributes.EndStatType)

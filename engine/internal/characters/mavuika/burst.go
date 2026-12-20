@@ -66,9 +66,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 			Element:        attributes.Pyro,
 			Durability:     25,
 			Mult:           burst[c.TalentLvlBurst()],
-			FlatDmg:        c.burstBuffSunfell() + c.c2BikeQ(),
 			HitlagFactor:   0.01,
 		}
+		ai.FlatDmg = c.burstBuffSunfell(&ai) + c.c2BikeQ(&ai)
 		ap := combat.NewCircleHitOnTarget(
 			c.Core.Combat.Player(),
 			info.Point{Y: 2.5},
@@ -87,31 +87,37 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
-func (c *char) burstBuffCA() float64 {
+func (c *char) burstBuffCA(ai *info.AttackInfo) float64 {
 	if !c.StatusIsActive(burstKey) {
 		return 0.0
 	}
-	return c.burstStacks * burstCABonus[c.TalentLvlBurst()] * c.TotalAtk()
+	return ai.TraceScale(c.Tracing(), "mavuika-burst-fs-ca", "skill", c.Index(), "atk", c.TotalAtk(), burstCABonus[c.TalentLvlBurst()], c.burstStacks)
 }
 
-func (c *char) burstBuffNA() float64 {
+func (c *char) burstBuffNA(ai *info.AttackInfo) float64 {
 	if !c.StatusIsActive(burstKey) {
 		return 0.0
 	}
-	return c.burstStacks * burstNABonus[c.TalentLvlBurst()] * c.TotalAtk()
+	return ai.TraceScale(c.Tracing(), "mavuika-burst-fs-na", "skill", c.Index(), "atk", c.TotalAtk(), burstNABonus[c.TalentLvlBurst()], c.burstStacks)
 }
 
-func (c *char) burstBuffSunfell() float64 {
+func (c *char) burstBuffSunfell(ai *info.AttackInfo) float64 {
 	if !c.StatusIsActive(burstKey) {
 		return 0.0
 	}
-	return c.burstStacks * burstQBonus[c.TalentLvlBurst()] * c.TotalAtk()
+	return ai.TraceScale(c.Tracing(), "mavuika-burst-fs-q", "skill", c.Index(), "atk", c.TotalAtk(), burstQBonus[c.TalentLvlBurst()], c.burstStacks)
 }
 
-func (c *char) gainFightingSpirit(val float64) {
-	c.fightingSpirit += val * c.c1FightingSpiritEff()
+func (c *char) gainFightingSpirit(val float64, src string, actor int) {
+	before := c.fightingSpirit
+	added := val * c.c1FightingSpiritEff()
+	c.fightingSpirit += added
 	if c.fightingSpirit > maxFightingSpirit {
 		c.fightingSpirit = maxFightingSpirit
+	}
+	if c.Tracing() {
+		c.Core.Log.NewEvent("fighting spirit gained", glog.LogCharacterEvent, c.Index()).
+			Write("source", src).Write("actor", actor).Write("pre", before).Write("post", c.fightingSpirit).Write("added", added)
 	}
 	c.c1OnFightingSpirit()
 }
@@ -122,7 +128,7 @@ func (c *char) burstInit() {
 		if amount < 0.0000001 {
 			return
 		}
-		c.gainFightingSpirit(amount)
+		c.gainFightingSpirit(amount, "nightsoul", args[0].(int))
 	}, "mavuika-fighting-spirit-ns")
 
 	c.Core.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
@@ -138,6 +144,6 @@ func (c *char) burstInit() {
 			return
 		}
 		c.AddStatus(energyNAICDKey, 0.1*60, true)
-		c.gainFightingSpirit(1.5)
+		c.gainFightingSpirit(1.5, "normal", ae.Info.ActorIndex)
 	}, "mavuika-fighting-spirit-na")
 }

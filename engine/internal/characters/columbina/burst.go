@@ -97,7 +97,9 @@ func (c *char) applyBurstBuff() {
 				}
 
 				if c.Core.Combat.Debug {
-					c.Core.Log.NewEventBuildMsg(glog.LogCharacterEvent, char.Index(), "Adding columbina burst react bonus")
+					if !ai.TracePreview {
+						c.Core.Log.NewEventBuildMsg(glog.LogCharacterEvent, char.Index(), "Adding columbina burst react bonus")
+					}
 				}
 				return burstBuff[c.TalentLvlBurst()]
 			},

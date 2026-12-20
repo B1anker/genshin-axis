@@ -235,36 +235,12 @@ func GenerateResult(cfg string, simcfg *info.ActionList) (*model.SimulationResul
 		Config:           cfg,
 		SampleSeed:       strconv.FormatUint(uint64(CryptoRandSeed()), 10),
 		InitialCharacter: simcfg.InitialChar.String(),
-		TargetDetails:    make([]*model.Enemy, len(simcfg.Targets)),
+		TargetDetails:    TargetDetails(simcfg),
 		PlayerPosition: &model.Coord{
 			X: simcfg.InitialPlayerPos.X,
 			Y: simcfg.InitialPlayerPos.Y,
 			R: simcfg.InitialPlayerPos.R,
 		},
-	}
-
-	for i := range simcfg.Targets {
-		target := &simcfg.Targets[i]
-		resist := make(map[string]float64)
-		for k, v := range target.Resist {
-			resist[k.String()] = v
-		}
-
-		out.TargetDetails[i] = &model.Enemy{
-			Level:  int32(target.Level),
-			HP:     target.HP,
-			Resist: resist,
-			Pos: &model.Coord{
-				X: target.Pos.X,
-				Y: target.Pos.Y,
-				R: target.Pos.R,
-			},
-			ParticleDropThreshold: target.ParticleDropThreshold,
-			ParticleDropCount:     target.ParticleDropCount,
-			ParticleElement:       target.ParticleElement.String(),
-			Name:                  target.MonsterName,
-			Modified:              target.Modified,
-		}
 	}
 
 	if simcfg.Settings.DamageMode {
@@ -328,4 +304,34 @@ func ReadConfig(fpath string) (string, error) {
 	}
 
 	return data.String(), nil
+}
+
+// TargetDetails serializes the fixed targets without starting another simulation.
+func TargetDetails(simcfg *info.ActionList) []*model.Enemy {
+	out := make([]*model.Enemy, len(simcfg.Targets))
+	for i := range simcfg.Targets {
+		target := &simcfg.Targets[i]
+		resist := make(map[string]float64)
+		for k, v := range target.Resist {
+			resist[k.String()] = v
+		}
+
+		out[i] = &model.Enemy{
+			Level:  int32(target.Level),
+			HP:     target.HP,
+			Resist: resist,
+			Pos: &model.Coord{
+				X: target.Pos.X,
+				Y: target.Pos.Y,
+				R: target.Pos.R,
+			},
+			ParticleDropThreshold: target.ParticleDropThreshold,
+			ParticleDropCount:     target.ParticleDropCount,
+			ParticleElement:       target.ParticleElement.String(),
+			Name:                  target.MonsterName,
+			Modified:              target.Modified,
+		}
+	}
+
+	return out
 }

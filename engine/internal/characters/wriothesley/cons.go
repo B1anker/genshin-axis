@@ -45,7 +45,7 @@ func (c *char) c1(ai *info.AttackInfo, snap *info.Snapshot) (info.AttackCBFunc, 
 
 	// 200% increased DMG
 	dmg := 2.0
-	snap.Stats[attributes.DmgP] += dmg
+	snap.Stats[attributes.DmgP] += snap.TraceSkillBonus(c.Index(), attributes.DmgP, dmg)
 	c.Core.Log.NewEvent("adding c1", glog.LogCharacterEvent, c.Index()).Write("dmg%", dmg)
 
 	// add c6 if applicable
@@ -125,7 +125,7 @@ func (c *char) c2(snap *info.Snapshot) {
 	}
 
 	dmg := 0.4 * float64(c.a4Stack)
-	snap.Stats[attributes.DmgP] += dmg
+	snap.Stats[attributes.DmgP] += snap.TraceSkillBonus(c.Index(), attributes.DmgP, dmg)
 	c.Core.Log.NewEvent("adding c2", glog.LogCharacterEvent, c.Index()).Write("dmg%", dmg)
 }
 

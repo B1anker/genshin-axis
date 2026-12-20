@@ -6,9 +6,14 @@ import (
 	"strings"
 
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
 func (c *CharWrapper) Stats() ([attributes.EndStatType]float64, []any) {
+	return c.TraceSnapshot(nil)
+}
+
+func (c *CharWrapper) TraceSnapshot(trace *info.Snapshot) ([attributes.EndStatType]float64, []any) {
 	var sb strings.Builder
 	var debugDetails []any
 
@@ -16,6 +21,7 @@ func (c *CharWrapper) Stats() ([attributes.EndStatType]float64, []any) {
 
 	var stats [attributes.EndStatType]float64
 	copy(stats[:], c.BaseStats[:attributes.EndStatType])
+	trace.TraceStats("base-stats", "base", stats[:], nil)
 
 	if c.debug {
 		debugDetails = make([]any, 0, 2*len(c.mods))
@@ -34,6 +40,7 @@ func (c *CharWrapper) Stats() ([attributes.EndStatType]float64, []any) {
 		}
 
 		amt := m.Amount()
+		trace.TraceStats(m.Key(), "snapshot", amt, m.TraceOwner)
 		reject := amt == nil
 		for k, v := range amt {
 			stats[k] += v

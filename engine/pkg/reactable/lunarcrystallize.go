@@ -147,6 +147,7 @@ func DoLCrAttackWithContrib(contribMap [info.MaxChars]bool, target info.Target, 
 }
 
 func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core *core.Core, owner int) {
+	var terms [info.MaxChars]info.TraceContribution
 	contributions := []lcrContribution{}
 
 	ap := combat.NewSingleTargetHit(target.Key())
@@ -180,11 +181,14 @@ func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core 
 		// Emit event so PreDamageMods can be applied to the individual LCr contributions
 		core.Events.Emit(event.OnSpecialReactionAttack, target, &ae, owner)
 
+		if char.Tracing() {
+			terms[charInd].Sources = make(map[string]float64)
+		}
 		em := ae.Snapshot.Stats[attributes.EM]
 		cr := ae.Snapshot.Stats[attributes.CR]
 		cd := ae.Snapshot.Stats[attributes.CD]
 
-		flatdmg := combat.CalcSpecialReactionDmg(char.Base.Level, char.ReactBonus(ae.Info), ae.Info, em)
+		flatdmg := combat.CalcSpecialReactionDmg(&terms[charInd], char.Base.Level, char.TraceReactBonus(ae.Info, terms[charInd].Sources), ae.Info, em)
 		isCrit := false
 
 		if core.Rand.Float64() <= cr {
@@ -213,19 +217,29 @@ func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core 
 
 	for i := range contributions {
 		contr := &contributions[i]
-		core.Combat.Log.NewEvent(fmt.Sprint("lunarcrystallize contributor ", (i+1)), glog.LogElementEvent, contr.charInd).
-			Write("target", target.Key()).
-			Write("damage", &contr.dmg).
-			Write("crit", &contr.isCrit).
-			Write("mult", lcrContributorMult[i]).
-			Write("contrib_map", contribMap).
-			Write("cr", &contr.ae.Snapshot.Stats[attributes.CR]).
-			Write("cd", &contr.ae.Snapshot.Stats[attributes.CD]).
-			Write("em", &contr.ae.Snapshot.Stats[attributes.EM]).
-			Write("base_damage_bonus", &contr.ae.Info.BaseDmgBonus).
-			Write("react_bonus", core.Player.Chars()[contr.charInd].ReactBonus(contr.ae.Info)).
-			Write("flat_dmg", &contr.ae.Info.FlatDmg).
-			Write("elevation", &contr.ae.Info.Elevation)
+		if core.Combat.Debug {
+			core.Combat.Log.NewEvent(fmt.Sprint("lunarcrystallize contributor ", (i+1)), glog.LogElementEvent, contr.charInd).
+				Write("target", target.Key()).
+				Write("damage", contr.dmg).
+				Write("crit", contr.isCrit).
+				Write("reaction_mods", terms[contr.charInd].Sources).
+				Write("base_damage_mods", terms[contr.charInd].BaseMods).
+				Write("base_damage_inputs", terms[contr.charInd].BaseInputs).
+				Write("char_lvl", terms[contr.charInd].Level).
+				Write("reaction_base", terms[contr.charInd].Base).
+				Write("reaction_coefficient", terms[contr.charInd].Coefficient).
+				Write("em_bonus", terms[contr.charInd].EMBonus).
+				Write("special_multiplier", 1.0).
+				Write("mult", lcrContributorMult[i]).
+				Write("contrib_map", contribMap).
+				Write("cr", contr.ae.Snapshot.Stats[attributes.CR]).
+				Write("cd", contr.ae.Snapshot.Stats[attributes.CD]).
+				Write("em", contr.ae.Snapshot.Stats[attributes.EM]).
+				Write("base_damage_bonus", contr.ae.Info.BaseDmgBonus).
+				Write("react_bonus", terms[contr.charInd].ReactBonus).
+				Write("flat_dmg", contr.ae.Info.FlatDmg).
+				Write("elevation", contr.ae.Info.Elevation)
+		}
 
 		ai.FlatDmg += contr.dmg * lcrContributorMult[i]
 	}

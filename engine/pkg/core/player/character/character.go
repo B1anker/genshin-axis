@@ -131,9 +131,10 @@ func (e Enlightened) IsNone() bool {
 }
 
 type CharWrapper struct {
-	index int
-	f     *int // current frame
-	debug bool // debug mode?
+	ObserveBurst func(cast, ready bool)
+	index        int
+	f            *int // current frame
+	debug        bool // debug mode?
 	Character
 	events event.Eventter
 	log    glog.Logger
@@ -343,7 +344,9 @@ func (c *CharWrapper) TalentLvlBurst() int {
 }
 
 type Particle struct {
-	Source string
-	Num    float64
-	Ele    attributes.Element
+	Produced int
+	Queued   bool
+	Source   string
+	Num      float64
+	Ele      attributes.Element
 }

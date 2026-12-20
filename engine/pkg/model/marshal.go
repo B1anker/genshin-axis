@@ -38,3 +38,13 @@ func (r *SignedSimulationStatistics) MarshalJSON() ([]byte, error) {
 func (s *Sample) MarshalJSON() ([]byte, error) {
 	return marshalOptions().Marshal(s)
 }
+
+// A native sample includes raw ordered logs alongside these protobuf records.
+// Keep the same field names as the aggregate response (snapshot, position).
+func (c *Character) MarshalJSON() ([]byte, error) {
+	return marshalOptions().Marshal(c)
+}
+
+func (e *Enemy) MarshalJSON() ([]byte, error) {
+	return marshalOptions().Marshal(e)
+}

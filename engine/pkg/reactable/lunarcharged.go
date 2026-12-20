@@ -104,6 +104,7 @@ func (r *Reactable) lcContributors() [info.MaxChars]bool {
 }
 
 func (r *Reactable) doSingleLCAttack(contribMap [info.MaxChars]bool, consumeAura bool) {
+	var terms [info.MaxChars]info.TraceContribution
 	contributions := []lcContribution{}
 
 	ap := combat.NewSingleTargetHit(r.self.Key())
@@ -137,11 +138,14 @@ func (r *Reactable) doSingleLCAttack(contribMap [info.MaxChars]bool, consumeAura
 		// Emit event so PreDamageMods can be applied to the individual LC contributions
 		r.core.Events.Emit(event.OnSpecialReactionAttack, r.self, &ae, r.lcAtkOwner)
 
+		if char.Tracing() {
+			terms[charInd].Sources = make(map[string]float64)
+		}
 		em := ae.Snapshot.Stats[attributes.EM]
 		cr := ae.Snapshot.Stats[attributes.CR]
 		cd := ae.Snapshot.Stats[attributes.CD]
-		react := char.ReactBonus(ae.Info)
-		totalDmg := combat.CalcSpecialReactionDmg(char.Base.Level, react, ae.Info, em)
+		react := char.TraceReactBonus(ae.Info, terms[charInd].Sources)
+		totalDmg := combat.CalcSpecialReactionDmg(&terms[charInd], char.Base.Level, react, ae.Info, em)
 		isCrit := false
 
 		if r.core.Rand.Float64() <= cr {
@@ -169,17 +173,27 @@ func (r *Reactable) doSingleLCAttack(contribMap [info.MaxChars]bool, consumeAura
 	})
 
 	for i, contr := range contributions {
-		r.core.Combat.Log.NewEvent(fmt.Sprint("lunarcharged contributor ", (i+1)), glog.LogElementEvent, contr.charInd).
-			Write("target", r.self.Key()).
-			Write("damage", &contr.dmg).
-			Write("crit", &contr.isCrit).
-			Write("mult", lcContributorMult[i]).
-			Write("cr", &contr.cr).
-			Write("cd", &contr.cd).
-			Write("em", &contr.em).
-			Write("contrib_map", contribMap).Write("react_bonus", &contr.react).
-			Write("elevation", &contr.elev).
-			Write("base damage bonus", &contr.baseDmgBonus)
+		if r.core.Combat.Debug {
+			r.core.Combat.Log.NewEvent(fmt.Sprint("lunarcharged contributor ", (i+1)), glog.LogElementEvent, contr.charInd).
+				Write("target", r.self.Key()).
+				Write("damage", contr.dmg).
+				Write("crit", contr.isCrit).
+				Write("reaction_mods", terms[contr.charInd].Sources).
+				Write("base_damage_mods", terms[contr.charInd].BaseMods).
+				Write("base_damage_inputs", terms[contr.charInd].BaseInputs).
+				Write("char_lvl", terms[contr.charInd].Level).
+				Write("reaction_base", terms[contr.charInd].Base).
+				Write("reaction_coefficient", terms[contr.charInd].Coefficient).
+				Write("em_bonus", terms[contr.charInd].EMBonus).
+				Write("special_multiplier", 1.0).Write("flat_dmg", terms[contr.charInd].Flat).
+				Write("mult", lcContributorMult[i]).
+				Write("cr", contr.cr).
+				Write("cd", contr.cd).
+				Write("em", contr.em).
+				Write("contrib_map", contribMap).Write("react_bonus", contr.react).
+				Write("elevation", contr.elev).
+				Write("base damage bonus", contr.baseDmgBonus)
+		}
 
 		ai.FlatDmg += contr.dmg * lcContributorMult[i]
 	}

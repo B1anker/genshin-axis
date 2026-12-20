@@ -24,6 +24,7 @@ type Character interface {
 }
 
 type Handler struct {
+	Tracing        bool
 	attackSequence int
 	Opt
 	enemies     []info.Target

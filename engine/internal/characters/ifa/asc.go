@@ -29,8 +29,10 @@ func (c *char) a1Init() {
 
 				ns = min(ns, 150.0+c.c2CapIncrease())
 
-				c.Core.Log.NewEvent("ifa a1 stacks", glog.LogCharacterEvent, char.Index()).
-					Write("stacks", ns)
+				if !ai.TracePreview {
+					c.Core.Log.NewEvent("ifa a1 stacks", glog.LogCharacterEvent, char.Index()).
+						Write("stacks", ns)
+				}
 
 				switch ai.AttackTag {
 				case attacks.AttackTagSwirlPyro,

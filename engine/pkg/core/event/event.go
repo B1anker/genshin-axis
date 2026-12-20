@@ -1,5 +1,7 @@
 package event
 
+import "github.com/genshinsim/gcsim/pkg/core/info"
+
 type Event int
 
 const (
@@ -81,7 +83,7 @@ const (
 	OnSpecialReactionAttack // target, AttackEvent; event so predamagemods can be applied to the individual lunar/stellar contributions. Emitted once per contributor
 	OnMoondriftHarmony      // target, AttackEvent;
 	OnStellarVortexDetonate // src char, contribMap, AttackPattern, gadget
-	OnStellarVortex // gadget
+	OnStellarVortex         // gadget
 	// sim stuff
 	OnInitialize  // nil
 	OnStateChange // prev, next, segmented
@@ -92,7 +94,8 @@ const (
 )
 
 type Handler struct {
-	events [][]ehook
+	Tracing bool
+	events  [][]ehook
 }
 
 type Hook func(args ...any)
@@ -168,9 +171,22 @@ func (h *Handler) Unsubscribe(e Event, key string) {
 }
 
 func (h *Handler) Emit(e Event, args ...any) {
+	var hit *info.AttackEvent
+	if h.Tracing && e == OnApplyAttack && len(args) > 0 {
+		hit, _ = args[0].(*info.AttackEvent)
+	}
+	if h.Tracing && e == OnEnemyHit && len(args) > 1 {
+		hit, _ = args[1].(*info.AttackEvent)
+	}
 	for _, v := range h.events[e] {
 		if v.f != nil {
+			if hit == nil {
+				v.f(args...)
+				continue
+			}
+			before := hit.TraceBefore()
 			v.f(args...)
+			hit.TraceAfter(before, v.key, "event")
 		}
 	}
 }

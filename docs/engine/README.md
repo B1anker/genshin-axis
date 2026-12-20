@@ -24,3 +24,12 @@ Go 1.27.0 darwin/arm64，Bun 1.4.5。两版程序分别具有相同 SHA-256。
 - 裸模块 internal、pkg 的 Git 树与 K 上游相同，核心战斗和动作帧测试通过。一次性在迁移目录校验 132 个原始、150 个运行器、156 个记录器文件的 SHA-256，包括 16 个两次修改的公共路径。只写入生产的 80 改、18 新增。
 - go build -buildvcs=false -mod=readonly -trimpath 编译运行器，另在临时目录还原记录器。两个二进制与 M0 的 K 程序分别逐字节相同，check.py 的全部输出也一致。
 - tools/catalog/zh.json 取自 main 的中文目录，保留 G 的顺序、K 的追加项和春潮。bun run catalog 从 Go 类型表生成 136 角色、255 武器、57 套装、10 敌人，与 main 的 public/catalog.json 逐字节一致。G097 不批量覆盖未使用的怪物或倍率。
+
+## M2 单程序与追踪
+
+在仓库根运行 bun scripts/build-engine.ts。Axis 使用 team.txt，panel、batch、sample 写 out.json，replay 写 trace.json。version 输出版本和能力表。种子以无符号十进制字符串传递。replay 在一次模拟中完成统计与记录，原始数组顺序保留帧内先后。批量关闭明细。生产入口切换见 M7。
+
+- python3 docs/engine/batch.py .engine/axis --exact 复核 22 队 160 场统计。go test -trimpath ./cmd/axis 检查并发、随机重放及 uint64 边界。
+- 全量分别运行旧 K 记录器、M1 记录器、M2 的 sample 与 replay。3,520 场合计 839,731 击，前十列逐种子全等。额外的附着、决策、资源、人物、敌人、元素底和前台记录也相同。
+- 第 20 队种子 6 首次发现第 0 帧增益区间的列举次序不同。用同一旧程序复跑可见妮露两套 2 件套、双水和双草共鸣分别以不同顺序列举。旧版对 M1 有 55 场，对 M2 有 61 场。按开始帧、角色和增益名规范化区间后，三版重新跑完 160 个种子，所有字段相同。没有重排任何动作、命中或能量事件。
+- 并发检测在原异步脚本执行器发现 Run 与 Exit 读写错误状态存在竞争。留待 M6 同步执行器处理。

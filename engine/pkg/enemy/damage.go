@@ -106,11 +106,15 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 	// calculate em bonus
 	em := atk.Snapshot.Stats[attributes.EM]
 	emBonus := 0.0
+	var sources map[string]float64
 	var reactBonus float64
 	// check melt/vape
 	if atk.Info.Amped {
 		emBonus = (2.78 * em) / (1400 + em)
-		reactBonus = e.Core.Player.ByIndex(atk.Info.ActorIndex).ReactBonus(atk.Info)
+		if e.Core.Combat.Tracing {
+			sources = make(map[string]float64)
+		}
+		reactBonus = e.Core.Player.ByIndex(atk.Info.ActorIndex).TraceReactBonus(atk.Info, sources)
 		// e.Core.Log.Debugw("debug", "frame", e.Core.F, core.LogPreDamageMod, "char", e.Index, "char_react", char.CharIndex(), "reactbonus", char.ReactBonus(atk.Info), "damage_pre", damage)
 		damage *= (atk.Info.AmpMult * (1 + emBonus + reactBonus))
 	}
@@ -122,11 +126,25 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 	damage *= 1 + elevation
 
 	if e.Core.Flags.LogDebug {
-		e.Core.Log.NewEvent(
+		calc := e.Core.Log.NewEvent(
 			atk.Info.Abil,
 			glog.LogCalc,
 			atk.Info.ActorIndex,
-		).
+		)
+		if sources != nil {
+			calc.Write("reaction_mods", sources)
+		}
+		atk.TraceLogSources(calc, st)
+		terms := atk.Info.TraceTransform
+		if terms == nil {
+			terms = atk.Info.TraceCatalyze
+		} else if atk.Info.TraceCatalyze != nil {
+			calc.Write("secondary_reaction", atk.Info.TraceCatalyze)
+		}
+		for k, v := range terms {
+			calc.Write(k, v)
+		}
+		calc.
 			Write("src_frame", atk.SourceFrame).
 			Write("damage_grp_mult", grpMult).
 			Write("damage", damage).
@@ -205,6 +223,7 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 	// BaseDmgBonus affects only multiplier damage
 	damage := atk.Info.Mult * a * (1 + atk.Info.BaseDmgBonus)
 
+	var traceStacks *int
 	mult := 1.0
 	// special 3x mult for direct lunarcharged // FIXME: SAME AS REACTION
 	switch atk.Info.AttackTag {
@@ -218,6 +237,9 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 		if char.StatusIsActive(reactable.PolestarFieldKey) {
 			stacks = char.Tags[reactable.PolestarFieldStacksKey]
 		}
+		if e.Core.Combat.Tracing {
+			traceStacks = new(stacks)
+		}
 		mult = reactable.StellarconductMult[stacks]
 	case attacks.AttackTagDirectStellarSwirl:
 		mult = 1 + e.Core.Flags.Custom[reactable.StellarSwirlBonusMultKey]
@@ -229,7 +251,11 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 	// calculate em bonus
 	em := atk.Snapshot.Stats[attributes.EM]
 	emBonus := (6 * em) / (2000 + em)
-	reactBonus := e.Core.Player.ByIndex(atk.Info.ActorIndex).ReactBonus(atk.Info)
+	var sources map[string]float64
+	if e.Core.Combat.Tracing {
+		sources = make(map[string]float64)
+	}
+	reactBonus := e.Core.Player.ByIndex(atk.Info.ActorIndex).TraceReactBonus(atk.Info, sources)
 	preampdmg := damage
 	damage *= 1 + emBonus + reactBonus
 
@@ -291,7 +317,11 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 			atk.Info.Abil,
 			glog.LogCalc,
 			atk.Info.ActorIndex,
-		).
+		).Write("reaction_coefficient", mult).
+			Write("polestar_stacks", traceStacks).
+			Write("reaction_mods", sources).
+			Write("base_damage_mods", atk.Info.TraceBaseMods).
+			Write("base_damage_inputs", atk.Info.TraceBaseInputs).Write("flat_sources", atk.Info.TraceFlat).
 			Write("src_frame", atk.SourceFrame).
 			Write("damage_grp_mult", grpMult).
 			Write("damage", damage).
