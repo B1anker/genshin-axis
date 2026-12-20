@@ -131,7 +131,7 @@ func (c *Core) logContribution(part specialReactionContrib, rank int, weight, mu
 	r := atk.SpecialReaction
 	stats := &atk.Snapshot.Stats
 	terms := part.terms
-	c.Log.NewEvent(fmt.Sprint(atk.Info.Abil, " contributor ", rank), glog.LogElementEvent, atk.Info.ActorIndex).
+	entry := c.Log.NewEvent(fmt.Sprint(atk.Info.Abil, " contributor ", rank), glog.LogElementEvent, atk.Info.ActorIndex).
 		Write("attack_sequence", atk.AttackSequence).
 		Write("trigger", r.Trigger).
 		Write("credit", r.Credit).
@@ -146,8 +146,6 @@ func (c *Core) logContribution(part specialReactionContrib, rank int, weight, mu
 		Write("cd", stats[attributes.CD]).
 		Write("em", stats[attributes.EM]).
 		Write("reaction_mods", terms.Sources).
-		Write("base_damage_mods", terms.BaseMods).
-		Write("base_damage_inputs", terms.BaseInputs).
 		Write("char_lvl", terms.Level).
 		Write("reaction_base", terms.Base).
 		Write("reaction_coefficient", terms.Coefficient).
@@ -156,4 +154,8 @@ func (c *Core) logContribution(part specialReactionContrib, rank int, weight, mu
 		Write("react_bonus", terms.ReactBonus).
 		Write("flat_dmg", terms.Flat).
 		Write("elevation", terms.Elevation)
+	// A sample contains the actual bonus total but no per-slot attribution.
+	if c.Combat.Tracing {
+		entry.Write("base_damage_mods", terms.BaseMods).Write("base_damage_inputs", terms.BaseInputs)
+	}
 }

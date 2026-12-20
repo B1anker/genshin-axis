@@ -319,15 +319,14 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 		elePer := 0.0
 		dmgBonus := 0.0
 		st := attributes.EleToDmgP(atk.Info.Element)
-		e.Core.Log.NewEvent(
+		calc := e.Core.Log.NewEvent(
 			atk.Info.Abil,
 			glog.LogCalc,
 			atk.Info.ActorIndex,
 		).Write("reaction_coefficient", mult).
 			Write("polestar_stacks", traceStacks).
 			Write("reaction_mods", sources).
-			Write("base_damage_mods", atk.Info.TraceBaseMods).
-			Write("base_damage_inputs", atk.Info.TraceBaseInputs).Write("flat_sources", atk.Info.TraceFlat).
+			Write("flat_sources", atk.Info.TraceFlat).
 			Write("src_frame", atk.SourceFrame).
 			Write("damage_grp_mult", grpMult).
 			Write("damage", damage).
@@ -380,6 +379,9 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 			Write("dmg_if_crit_react", precritdmg*(1+atk.Snapshot.Stats[attributes.CD])*(atk.Info.AmpMult*(1+emBonus+reactBonus))).
 			Write("avg_crit_dmg_react", ((1-atk.Snapshot.Stats[attributes.CR])*precritdmg+atk.Snapshot.Stats[attributes.CR]*precritdmg*(1+atk.Snapshot.Stats[attributes.CD]))*(atk.Info.AmpMult*(1+emBonus+reactBonus))).
 			Write("target", e.Key())
+		if e.Core.Combat.Tracing {
+			calc.Write("base_damage_mods", atk.Info.TraceBaseMods).Write("base_damage_inputs", atk.Info.TraceBaseInputs)
+		}
 	}
 
 	return damage, isCrit
