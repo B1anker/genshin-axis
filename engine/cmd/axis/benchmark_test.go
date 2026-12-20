@@ -8,7 +8,7 @@ import (
 )
 
 func benchmarkCommand(b *testing.B, args ...string) {
-	input, err := os.ReadFile("../../../docs/engine/inputs/19.txt")
+	input, err := os.ReadFile(fixtures + "/inputs/19.txt")
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -20,7 +20,7 @@ func benchmarkCommand(b *testing.B, args ...string) {
 		}
 		input = []byte(team + "\nactive zibai;\nwait(1);\n")
 	}
-	b.Chdir(b.TempDir())
+	commandDir(b)
 	if err := os.WriteFile("team.txt", input, 0600); err != nil {
 		b.Fatal(err)
 	}

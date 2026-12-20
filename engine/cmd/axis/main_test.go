@@ -10,6 +10,16 @@ import (
 	"testing"
 )
 
+var fixtures = "../../../docs/engine"
+
+func commandDir(t testing.TB) {
+	t.Helper()
+	t.Chdir(t.TempDir())
+	if err := os.WriteFile("probe.json", []byte("{}"), 0600); err != nil {
+		t.Fatal(err)
+	}
+}
+
 const testConfig = `options iteration=1 duration=8 workers=1;
 target lvl=100 resist=0.1;
 raidenshogun char lvl=90/90 cons=0 talent=9,9,9;
@@ -96,7 +106,7 @@ func TestConcurrentSampleReplay(t *testing.T) {
 }
 
 func TestCommandContract(t *testing.T) {
-	t.Chdir(t.TempDir())
+	commandDir(t)
 	var stdout bytes.Buffer
 	if err := execute([]string{"version"}, &stdout); err != nil || !json.Valid(stdout.Bytes()) {
 		t.Fatalf("version: %v", err)

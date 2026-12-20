@@ -16,7 +16,7 @@ func TestReleaseOnly(t *testing.T) {
 		{"shenhe-c2", 45, 1, 505.773982}, {"yelan-aim", 383, 0, 645.4457803734739},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			cfg, err := os.ReadFile("../../../docs/engine/" + tc.name + ".txt")
+			cfg, err := os.ReadFile(fixtures + "/" + tc.name + ".txt")
 			if err != nil {
 				t.Fatal(err)
 			}

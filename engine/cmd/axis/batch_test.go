@@ -19,7 +19,7 @@ import (
 func TestBatchMatchesRaw(t *testing.T) {
 	for team := 1; team <= 22; team++ {
 		t.Run(fmt.Sprintf("%02d", team), func(t *testing.T) {
-			cfg, err := os.ReadFile(fmt.Sprintf("../../../docs/engine/inputs/%02d.txt", team))
+			cfg, err := os.ReadFile(fmt.Sprintf("%s/inputs/%02d.txt", fixtures, team))
 			if err != nil {
 				t.Fatal(err)
 			}

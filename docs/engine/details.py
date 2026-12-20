@@ -1,10 +1,12 @@
 """python3 docs/engine/details.py /tmp/axis-details.tsv > /tmp/axis-teams.tsv"""
+import argparse
 import csv
 import gzip
 import json
 import math
 import statistics
-import sys
+import subprocess
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -31,9 +33,31 @@ def emit(*fields):
             if isinstance(v, (dict, list)) else v for v in fields), sep='\t')
 
 
+def check_batch(binary, team, totals, mean_dps):
+    with tempfile.TemporaryDirectory() as cwd:
+        Path(cwd, 'team.txt').write_bytes((home / 'inputs' / (team + '.txt')).read_bytes())
+        subprocess.run([binary.resolve(), 'batch', '1'], cwd=cwd, check=True, timeout=120)
+        run = json.loads(Path(cwd, 'out.json').read_text())
+    names = [c['name'] for c in run['character_details']]
+    stats = run['statistics']
+    if stats['iterations'] != 160 or not math.isclose(stats['dps']['mean'], mean_dps, rel_tol=1e-12):
+        raise ValueError(f'{team} 批量与回放的轮数或均值不一致')
+    bursts = {name: round(row.get('sources', {}).get('burst', {}).get('mean', 0) * 160)
+              for name, row in zip(names, stats['character_actions'])}
+    reactions = {kind + '|' + name: round(entry['mean'] * 160)
+                 for name, row in zip(names, stats['source_reactions'])
+                 for kind, entry in row.get('sources', {}).items()}
+    if bursts != totals['bursts'] or reactions != totals['reactions']:
+        raise ValueError(f'{team} 批量与回放的角色爆发或反应归属不一致')
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument('file')
+parser.add_argument('--check-batch', type=Path, metavar='AXIS')
+args = parser.parse_args()
 with (home / 'teams.tsv').open(encoding='utf-8-sig') as f:
     teams = list(csv.reader(f, delimiter='\t'))[1:]
-with open(sys.argv[1], encoding='utf-8') as f:
+with open(args.file, encoding='utf-8') as f:
     rows = read_table(f)
 expected = [(team, str(seed)) for team, _, _ in teams for seed in range(1, 161)]
 if len(teams) != 22 or [(r['team'], r['seed']) for r in rows] != expected:
@@ -68,6 +92,8 @@ for team, name, route in teams:
         if by_source != counts['caught']:
             raise ValueError(f"{team} 种子 {row['seed']} 接球来源不一致")
 
+    if args.check_batch:
+        check_batch(args.check_batch, team, totals, statistics.fmean(dps))
     emit(team, name, len(group), statistics.fmean(dps), dps.index(min(dps)) + 1,
          dps.index(max(dps)) + 1, outliers(dps), paired_outliers(old_k),
          paired_outliers(standard if route == '标准' else old_k),
