@@ -15,10 +15,9 @@ import (
 )
 
 var (
-	chargeFrames           []int
-	bikeChargeFrames       []int
-	bikeChargeFinalFrames  []int
-	bikeHittableEntityList []HittableEntity
+	chargeFrames          []int
+	bikeChargeFrames      []int
+	bikeChargeFinalFrames []int
 )
 
 // Minimum CA time before CAF anim is 50f
@@ -210,13 +209,13 @@ func (c *char) BikeCharge(p map[string]int) (action.Info, error) {
 		// Hold CA logic
 		c.HoldBikeChargeAttack(durationCA, skippedWindupFrames, bikeHittableEntities)
 	} else {
-		hasValidTarget, ai, err := c.HasValidTargetCheck(bikeHittableEntities)
-		if !hasValidTarget {
-			// Shouldn't matter
-			ai.Segmented = segmented
-			return ai, err
+		if !c.canHitPrimary(bikeHittableEntities) {
+			c.Core.Log.NewEvent("Mav's CA has no valid targets, defaulting to max buffered frames", glog.LogCharacterEvent, c.Index())
+			durationCA = maxBufferedBikeChargeFrames + 2 // Arbitrary
+			c.HoldBikeChargeAttack(durationCA, skippedWindupFrames, bikeHittableEntities)
+		} else {
+			durationCA = c.CountBikeChargeAttack(1, skippedWindupFrames, bikeHittableEntities, nightSoulDuration)
 		}
-		durationCA = c.CountBikeChargeAttack(1, skippedWindupFrames, bikeHittableEntities, nightSoulDuration)
 	}
 
 	// Add any existing CA frames
@@ -638,22 +637,13 @@ func (c *char) IsGadgetHittable(v info.Gadget) (HittableEntity, bool, error) {
 	return newGadget, isIntersecting, hitboxError
 }
 
-func (c *char) HasValidTargetCheck(bikeHittableEntities []HittableEntity) (bool, action.Info, error) {
-	isTargetForCountsHittable := false
-	if len(bikeHittableEntities) == 0 {
-		c.SetHittableEntityList(bikeHittableEntities)
-		return false, action.Info{}, errors.New("no valid targets within flamestrider area")
-	}
-	for _, t := range bikeHittableEntities {
+func (c *char) canHitPrimary(targets []HittableEntity) bool {
+	for _, t := range targets {
 		if t.Entity == c.Core.Combat.PrimaryTarget() {
-			isTargetForCountsHittable = true
-			break
+			return true
 		}
 	}
-	if !isTargetForCountsHittable {
-		return false, action.Info{}, errors.New("primary target is not within flamestrider area")
-	}
-	return true, action.Info{}, nil
+	return false
 }
 
 // Currently used for dendro cores spawning, other movements/additions should not happen mid-CA anim
@@ -691,14 +681,6 @@ func (c *char) bikeChargeAttackHook() {
 
 func (c *char) bikeChargeAttackUnhook() {
 	c.Core.Events.Unsubscribe(event.OnDendroCore, "mavuika-bike-gadget-check")
-}
-
-func (*char) SetHittableEntityList(bikeHittableEntities []HittableEntity) {
-	bikeHittableEntityList = bikeHittableEntities
-}
-
-func (*char) GetHittableEntityList() []HittableEntity {
-	return bikeHittableEntityList
 }
 
 // Iterate through CA frames, starting at hitmark
