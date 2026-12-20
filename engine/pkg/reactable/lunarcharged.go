@@ -1,6 +1,7 @@
 package reactable
 
 import (
+	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
@@ -10,10 +11,9 @@ import (
 )
 
 const (
-	LcKey              = "lunarcharged-cloud"
-	LcExtraHitOverride = "lunarcrystallize-bonus-hit-chance"
-	lcSrcKey           = "lunarcharged-cloud-src"
-	lcIcdKey           = "lunarcharged-cloud-icd"
+	LcKey    = "lunarcharged-cloud"
+	lcSrcKey = "lunarcharged-cloud-src"
+	lcIcdKey = "lunarcharged-cloud-icd"
 )
 
 func (r *Reactable) TryAddLC(a *info.AttackEvent) bool {
@@ -65,11 +65,26 @@ func (r *Reactable) TryAddLC(a *info.AttackEvent) bool {
 	return true
 }
 
+type lunarExtraHitProvider interface {
+	LunarExtraHitChance(info.ReactionType) float64
+}
+
+func rollLunarExtraHit(c *core.Core, reaction info.ReactionType) bool {
+	for _, char := range c.Player.Chars() {
+		if provider, ok := char.Character.(lunarExtraHitProvider); ok {
+			if chance := provider.LunarExtraHitChance(reaction); chance > 0 {
+				return c.Rand.Float64() < chance
+			}
+		}
+	}
+	return false
+}
+
 func (r *Reactable) DoLCAttack() {
 	trigger := r.lcAtkOwner
 	contrib := r.lcContributors()
 	r.doSingleLCAttack(trigger, contrib, true)
-	if chance, ok := r.core.Flags.Custom[LcExtraHitOverride]; ok && r.core.Rand.Float64() < chance {
+	if rollLunarExtraHit(r.core, info.ReactionTypeLunarCharged) {
 		r.core.Tasks.Add(func() { r.doSingleLCAttack(trigger, contrib, false) }, 36)
 	}
 }

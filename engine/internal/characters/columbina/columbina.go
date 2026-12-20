@@ -19,6 +19,7 @@ type char struct {
 	a1Stacks            int
 	a1Buff              []float64
 	a4MoondewCount      int
+	a4ExtraHit          map[info.ReactionType]bool
 	c2Buff              []float64
 	c2LCBuff            []float64
 	c2LBBuff            []float64

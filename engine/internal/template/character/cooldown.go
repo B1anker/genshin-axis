@@ -25,12 +25,8 @@ import (
 // cooldown did not change, it will increment the number of charges by 1, and reschedule itself
 // to check back for the next item in queue
 //
-// Sometimes, the queued cooldown gets adjusted via ReduceActionCooldown or ResetActionCooldown.
-// When this happens, the initial queued worker will check back at the wrong time. To prevent this,
-// we use cdQueueWorkerStartedAt[a] which tracks the frame the worker started at. So when
-// ReduceActionCooldown or ResetActionCooldown gets called, we start a new worker, updating
-// cdQueueWorkerStartedAt[a] to represent the new worker start frame. This way the old worker can
-// check this value first and then gracefully exit if it no longer matches its starting frame
+// Adjustments replace the active worker. The worker checks its own identity
+// before restoring a charge, even when it was replaced on the same frame.
 func (c *Character) SetCD(a action.Action, dur int) {
 	// setting cd is just adding a cd to the recovery queue
 	// we need to check for cooldown reduction first to make sure the correct duration gets added
@@ -228,26 +224,17 @@ func (c *Character) startCooldownQueueWorker(a action.Action) {
 	c.Core.Tasks.Add(worker, c.cdQueue[a][0])
 }
 
+// IncreaseActionCooldown extends only the charge currently recovering.
+// Its remaining time already includes cooldown reduction.
 func (c *Character) IncreaseActionCooldown(a action.Action, v int) {
-	// do nothing if stacks already maxed
-	if c.AvailableCDCharge[a] == 1+c.additionalCDCharge[a] {
+	if v <= 0 || len(c.cdQueue[a]) == 0 {
 		return
 	}
-	// check if reduction > time remaing? if so then call reset cd
-	remain := c.cdQueueWorkerStartedAt[a] + c.cdQueue[a][0] - c.Core.F
-	// log.Printf("hello reducing; reduction %v, remaining %v, frame %v, old queue %v\n", v, remain, c.F, c.cdQueue[a])
-	if v >= remain {
-		c.ResetActionCooldown(a)
-		return
-	}
-
-	// otherwise increase remain and restart queue
-	c.cdQueue[a][0] = remain + v
+	c.cdQueue[a][0] = c.Cooldown(a) + v
+	c.startCooldownQueueWorker(a)
 	c.Core.Log.NewEventBuildMsg(glog.LogCooldownEvent, c.Index(), a.String(), " cooldown forcefully increased").
 		Write("type", a.String()).
 		Write("expiry", c.Cooldown(a)).
-		Write("charges_remain", c.AvailableCDCharge).
+		Write("charges_remain", c.AvailableCDCharge[a]).
 		Write("cooldown_queue", c.cdQueueString(a))
-	c.startCooldownQueueWorker(a)
-	// log.Printf("started: %v, new queue: %v, worker frame: %v\n", c.cdQueueWorkerStartedAt[a], c.cdQueue[a], c.cdQueueWorkerStartedAt[a])
 }

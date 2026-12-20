@@ -90,37 +90,27 @@ func (c *char) a4Init() {
 	if c.Base.Ascension < 4 {
 		return
 	}
-	c.Core.Events.Subscribe(event.OnLunarCharged, c.a4OnLunarCharge, "columbina-a4-lc")
+	c.a4ExtraHit = make(map[info.ReactionType]bool)
+	enable := func(reaction info.ReactionType) func(...any) {
+		return func(args ...any) {
+			if _, ok := args[0].(*enemy.Enemy); !ok {
+				return
+			}
+			c.a4ExtraHit[reaction] = c.StatusIsActive(burstBuffKey)
+		}
+	}
+	c.Core.Events.Subscribe(event.OnLunarCharged, enable(info.ReactionTypeLunarCharged), "columbina-a4-lc")
 	c.Core.Events.Subscribe(event.OnLunarBloom, c.a4OnLunarBloom, "columbina-a4-lb")
-	c.Core.Events.Subscribe(event.OnLunarCrystallize, c.a4OnLunarCrystallize, "columbina-a4-lcr")
+	c.Core.Events.Subscribe(event.OnLunarCrystallize, enable(info.ReactionTypeLunarCrystallize), "columbina-a4-lcr")
 }
 
-func (c *char) a4OnLunarCharge(args ...any) {
-	if _, ok := args[0].(*enemy.Enemy); !ok {
-		return
+// LunarExtraHitChance is checked when each bolt or projectile is scheduled.
+// The cloud can outlive the domain without triggering another reaction.
+func (c *char) LunarExtraHitChance(reaction info.ReactionType) float64 {
+	if c.a4ExtraHit[reaction] && c.StatusIsActive(burstBuffKey) {
+		return 0.33
 	}
-
-	if c.StatusIsActive(burstBuffKey) {
-		c.Core.Flags.Custom[reactable.LcExtraHitOverride] = 0.33
-		return
-	}
-
-	// player is outside of lunar domain, reset buffs
-	delete(c.Core.Flags.Custom, reactable.LcExtraHitOverride)
-}
-
-func (c *char) a4OnLunarCrystallize(args ...any) {
-	if _, ok := args[0].(*enemy.Enemy); !ok {
-		return
-	}
-
-	if c.StatusIsActive(burstBuffKey) {
-		c.Core.Flags.Custom[reactable.LcrExtraHitOverride] = 0.33
-		return
-	}
-
-	// player is outside of lunar domain, reset buffs
-	delete(c.Core.Flags.Custom, reactable.LcrExtraHitOverride)
+	return 0
 }
 
 func (c *char) a4OnLunarBloom(args ...any) {

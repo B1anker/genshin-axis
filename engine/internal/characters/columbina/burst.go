@@ -88,6 +88,10 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 }
 
 func (c *char) applyBurstBuff() {
+	// A continuous refresh preserves A4. Re-entering after expiry starts fresh.
+	if !c.StatusIsActive(burstBuffKey) {
+		clear(c.a4ExtraHit)
+	}
 	for _, char := range c.Core.Player.Chars() {
 		char.AddReactBonusMod(character.ReactBonusMod{
 			Base: modifier.NewBaseWithHitlag(burstBuffKey, withinTimer),

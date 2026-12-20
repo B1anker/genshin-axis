@@ -13,7 +13,6 @@ import (
 )
 
 const (
-	LcrExtraHitOverride    = "lunarcrystallize-bonus-hit-chance"
 	lcrContributionKey     = "lunarcrystallize-contribution"
 	lcrCountKey            = "lunarcrystallize-count"
 	lcrDur                 = 9 * 60
@@ -143,7 +142,7 @@ func QueueLunarCrystallize(c *core.Core, r info.SpecialReaction, hitmarks []int,
 
 	for _, delay := range hitmarks {
 		c.QueueSpecialReactionAttack(r, ai, delay, delay+travel)
-		if chance, ok := c.Flags.Custom[LcrExtraHitOverride]; ok && c.Rand.Float64() < chance {
+		if rollLunarExtraHit(c, info.ReactionTypeLunarCrystallize) {
 			c.QueueSpecialReactionAttack(r, ai, delay, delay+travel)
 		}
 	}
