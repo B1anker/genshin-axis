@@ -1,0 +1,7 @@
+use: pipeline
+kind: weapon
+name: fleuvecendreferryman
+
+shortcuts:
+  - fleuve
+  - pipe

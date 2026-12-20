@@ -1,0 +1,98 @@
+package chongyun
+
+import (
+	"github.com/genshinsim/gcsim/pkg/core/attacks"
+	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/glog"
+	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/enemy"
+	"github.com/genshinsim/gcsim/pkg/modifier"
+)
+
+const (
+	c4ICDKey    = "chongyun-c4-icd"
+	c6AccordKey = "chongyun-c6-accord-cd"
+)
+
+// Chongyun regenerates 1 Energy every time he hits an opponent affected by Cryo.
+// This effect can only occur once every 2s.
+func (c *char) makeC4Callback() info.AttackCBFunc {
+	if c.Base.Cons < 4 {
+		return nil
+	}
+	return func(a info.AttackCB) {
+		e, ok := a.Target.(*enemy.Enemy)
+		if !ok {
+			return
+		}
+		if c.Core.Player.Active() != c.Index() {
+			return
+		}
+		if !e.AuraContains(attributes.Cryo) {
+			return
+		}
+		if c.StatusIsActive(c4ICDKey) {
+			return
+		}
+		c.AddStatus(c4ICDKey, 2*60, true)
+		c.AddEnergy("chongyun-c4", 2)
+		c.Core.Log.NewEvent("chongyun c4 recovering 2 energy", glog.LogCharacterEvent, c.Index()).
+			Write("final energy", c.Energy)
+	}
+}
+
+func (c *char) c6() {
+	if c.Core.Combat.DamageMode {
+		m := make([]float64, attributes.EndStatType)
+		m[attributes.DmgP] = 0.15
+		c.AddAttackMod(character.AttackMod{
+			Base: modifier.NewBase("chongyun-c6", -1),
+			Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
+				if atk.Info.AttackTag != attacks.AttackTagElementalBurst {
+					return nil
+				}
+				x, ok := t.(*enemy.Enemy)
+				if !ok {
+					return nil
+				}
+				if x.HP()/x.MaxHP() < c.CurrentHPRatio() {
+					return m
+				}
+				return nil
+			},
+		})
+	}
+}
+
+func (c *char) c6Init() {
+	if c.Base.Cons < 6 {
+		return
+	}
+
+	if !c.hasAccord {
+		return
+	}
+
+	c.c6AccordCDM = make([]float64, attributes.EndStatType)
+	c.c6AccordCDM[attributes.CD] = 0.6
+}
+
+// Accord: Chongyun's CRIT DMG is increased by 60% for 12s upon using Spirit Blade: Chonghua's Layered Frost or Spirit Blade: Cloud-Parting Star.
+
+func (c *char) c6AccordOnSkillBurst() {
+	if c.Base.Cons < 6 {
+		return
+	}
+	if !c.hasAccord {
+		return
+	}
+
+	c.AddStatMod(character.StatMod{
+		Base:         modifier.NewBaseWithHitlag(c6AccordKey, 12*60),
+		AffectedStat: attributes.CD,
+		Amount: func() []float64 {
+			return c.c6AccordCDM
+		},
+	})
+}

@@ -1,0 +1,7 @@
+use: pipeline
+kind: artifact
+name: scrolloftheheroofcindercity
+
+shortcuts:
+  - scroll
+  - sothocc

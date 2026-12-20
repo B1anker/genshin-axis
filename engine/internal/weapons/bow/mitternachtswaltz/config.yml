@@ -1,0 +1,8 @@
+use: pipeline
+kind: weapon
+name: mitternachtswaltz
+
+shortcuts:
+  - mitternacht
+  - mitternachts
+  - waltz

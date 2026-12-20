@@ -1,0 +1,7 @@
+use: pipeline
+kind: weapon
+name: wolfsgravestone
+
+shortcuts:
+  - gravestone
+  - wgs

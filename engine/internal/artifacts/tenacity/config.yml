@@ -1,0 +1,9 @@
+use: pipeline
+kind: artifact
+name: tenacityofthemillelith
+
+shortcuts:
+  - millelith
+  - tenacity
+  - tom
+  - totm

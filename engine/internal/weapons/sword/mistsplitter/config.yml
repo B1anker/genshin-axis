@@ -1,0 +1,7 @@
+use: pipeline
+kind: weapon
+name: mistsplitterreforged
+
+shortcuts:
+  - mist
+  - mistsplitter

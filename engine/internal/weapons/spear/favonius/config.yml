@@ -1,0 +1,7 @@
+use: pipeline
+kind: weapon
+name: favoniuslance
+
+shortcuts:
+  - favlance
+  - favspear

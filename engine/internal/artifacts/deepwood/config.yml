@@ -1,0 +1,6 @@
+use: pipeline
+kind: artifact
+name: deepwoodmemories
+
+shortcuts:
+  - deepwood

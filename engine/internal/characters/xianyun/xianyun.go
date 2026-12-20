@@ -1,0 +1,90 @@
+package xianyun
+
+import (
+	tmpl "github.com/genshinsim/gcsim/internal/template/character"
+	"github.com/genshinsim/gcsim/pkg/core"
+	"github.com/genshinsim/gcsim/pkg/core/action"
+	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/core/player/character"
+)
+
+const noSrcVal = -1
+
+type char struct {
+	*tmpl.Character
+	skillCounter          int
+	skillSrc              int
+	skillWasC6            bool
+	skillEnemiesHit       []info.TargetKey
+	a1Buffer              []int
+	a4Atk                 float64
+	a4src                 int
+	a4Max                 float64
+	a4Ratio               float64
+	adeptalAssistStacks   int
+	c4AdeptalAssistStacks int
+	hasAccord             bool
+}
+
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
+	c := char{}
+	c.Character = tmpl.NewWithWrapper(s, w)
+
+	c.EnergyMax = 70
+	c.NormalHitNum = normalHitNum
+	c.SkillCon = 5
+	c.BurstCon = 3
+
+	c.skillSrc = noSrcVal
+
+	enlightened, ok := p.Params["enlightened"]
+	if !ok {
+		// default enlightened is enabled
+		enlightened = 1
+	}
+	if enlightened != 0 {
+		c.Enlightened = character.EnlightenedYin
+	}
+
+	w.Character = &c
+
+	return nil
+}
+
+func (c *char) Init() error {
+	c.a1Buffer = make([]int, len(c.Core.Player.Chars()))
+	c.a1()
+	c.a4()
+
+	c.c1()
+	c.c2()
+
+	c.burstPlungeDoTTrigger()
+	c.enlightenedInit()
+	return nil
+}
+
+func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Failure) {
+	// check if it is possible to use next skill
+	// can't use skill when at 3 skills executed without a plunge
+	if a == action.ActionSkill && (c.StatusIsActive(skillStateKey) || c.StatusIsActive(c6Key)) && c.skillCounter < 3 {
+		return true, action.NoFailure
+	}
+	if (a == action.ActionAttack || a == action.ActionCharge) && c.StatusIsActive(skillStateKey) {
+		return false, action.NoFailure
+	}
+	return c.Character.ActionReady(a, p)
+}
+
+func (c *char) Condition(fields []string) (any, error) {
+	switch fields[0] {
+	case "adeptal-assistance":
+		return c.adeptalAssistStacks, nil
+	default:
+		return c.Character.Condition(fields)
+	}
+}
+
+func (c *char) AnimationStartDelay(k info.AnimationDelayKey) int {
+	return 10
+}

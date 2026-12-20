@@ -1,0 +1,8 @@
+use: pipeline
+kind: weapon
+name: thefirstgreatmagic
+
+shortcuts:
+  - fgm
+  - firstgreatmagic
+  - tfgm

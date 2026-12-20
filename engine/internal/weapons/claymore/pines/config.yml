@@ -1,0 +1,7 @@
+use: pipeline
+kind: weapon
+name: songofbrokenpines
+
+shortcuts:
+  - pines
+  - sobp

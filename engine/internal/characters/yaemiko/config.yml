@@ -1,0 +1,142 @@
+use: pipeline
+kind: character
+name: yaemiko
+
+override:
+  icd_group:
+    YaeCharged:
+      name: Yae_ExtraAttack
+
+shortcuts:
+  - yae
+
+combat:
+  icd_groups:
+    - YaeCharged
+
+talents:
+  - attack:
+      - attack(1-Hit DMG)
+      - attack(2-Hit DMG)
+      - attack(3-Hit DMG)
+  - charge: attack(Charged Attack DMG)
+  - collision: attack(Plunge DMG)
+  - lowPlunge: attack(Low/High Plunge DMG)
+  - highPlunge: attack(Low/High Plunge DMG|1)
+
+  - skill:
+      - "skill(Sesshou Sakura DMG: Level 1)"
+      - "skill(Sesshou Sakura DMG: Level 2)"
+      - "skill(Sesshou Sakura DMG: Level 3)"
+      - "skill(Sesshou Sakura DMG: Level 4)"
+
+  - burst:
+      - burst(Skill DMG)
+      - burst(Tenko Thunderbolt DMG)
+
+docs:
+  frames:
+    - count: https://docs.google.com/spreadsheets/d/1G8_pp_NFtM1wteo_xRZaG-lTcS3NZ1vADVmjFFp_SOk/edit?usp=sharing
+      count_credit: Kolibri#7675
+      video: https://youtu.be/UUcbZDh4oIA
+      video_credit: Kolibri#7675
+    - count: https://docs.google.com/spreadsheets/d/1zCwdd6_KYFqMD4OQ_llGLdDshoZTu_1pmAMysxGDQvs/edit?usp=sharing
+      count_credit: Kolibri#7675
+      video: https://youtu.be/KlgZlck5kQQ?t=1644
+      video_credit: Kolibri#7675
+    - count: https://docs.google.com/spreadsheets/d/16ZDmEBZOD4xeUcodxFJVuLC7IIqM9LGLilkct65mElg/edit?usp=sharing
+      count_credit: kolibri._.
+      video: https://youtu.be/xh7HAIYruI8
+      video_credit: kolibri._.
+    - count: https://docs.google.com/spreadsheets/d/1RO7a1zNyZ0btewNpqlqiAFx3oaga-3TeTiGgSh-462A/edit?usp=sharing
+      count_credit: charliex3000
+      video: https://youtu.be/c3o0QK0pzZY
+      video_credit: charliex3000
+abilities:
+  - name: attack
+    params:
+      travel: Projectile travel time. Default 10 frames.
+    hitbox:
+      - name: N1
+        shape: Box
+        center: Player
+        box: [2, 8]
+
+      - name: N2
+        shape: Box
+        center: Player
+        box: [2, 8]
+
+      - name: N3
+        shape: Box
+        center: Player
+        box: [2, 8]
+
+  - name: charge
+    hitbox:
+      - name: CA
+        note: "This is a moving hitbox. It moves at 1.65m in Y direction per attack and starts at Y: 1.65m."
+        shape: Box
+        center: Player
+        box: [2, 2]
+
+  - name: plunge
+    hitbox:
+      - name: Plunge
+        shape: Circle
+        center: Player
+        radius: 1.5
+
+      - name: Low_Plunge
+        shape: Circle
+        center: Player
+        radius: 3
+
+      - name: High_Plunge
+        shape: Circle
+        center: Player
+        radius: 3.5
+
+  - name: low_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst for example.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+
+  - name: high_plunge
+    note: Previous action must be a jump buffed via Xianyun's burst for example.
+    params:
+      collision: 0 for no collision dmg (default), 1 for collision dmg.
+
+  - name: skill
+    hitbox:
+      - name: E
+        note: E has a detection area of 12.5/20m (C2) around the position of this hitbox.
+        shape: Circle
+        center: Player
+        radius: 0.5
+
+  - name: burst
+    hitbox:
+      - name: Q-Initial
+        shape: Circle
+        center: PrimaryTarget
+        radius: 7
+
+      - name: Q-TenkoThunderbolt
+        shape: Circle
+        center: PrimaryTarget
+        radius: 7
+
+  - name: asc
+    hitbox:
+      - name: A1
+        shape: Circle
+        center: PrimaryTarget
+        radius: 0.5
+
+      - name: Revelation
+        shape: Single
+        center: Target
+
+  - name: walk
+    note: No action followed by walk (except low_plunge and high_plunge) has proper frames.

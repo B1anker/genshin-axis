@@ -1,0 +1,7 @@
+use: pipeline
+kind: artifact
+name: flowerofparadiselost
+
+shortcuts:
+  - fopl
+  - paradiselost

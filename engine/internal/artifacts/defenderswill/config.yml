@@ -1,0 +1,11 @@
+use: pipeline
+kind: artifact
+name: defenderswill
+
+shortcuts:
+  - defender
+  - defenders
+
+docs:
+  issues:
+    - 4pc is not implemented yet

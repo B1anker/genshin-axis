@@ -1,0 +1,7 @@
+use: pipeline
+kind: weapon
+name: favoniuswarbow
+
+shortcuts:
+  - favbow
+  - favwarbow
