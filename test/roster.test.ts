@@ -1,7 +1,7 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import {loadEquipment} from '../lib/equipment.ts'
-import {extraCharacters, recentCharacters, aliases, usesExtension} from '../public/roster.ts'
+import {extraCharacters, recentCharacters, aliases} from '../public/roster.ts'
 import {initial} from '../public/settings.ts'
 import {coverage} from '../public/mechanics.ts'
 import {initialPanel} from '../lib/panel.ts'
@@ -96,13 +96,12 @@ test('empty start and C6 special actions remain executable and energy legal',asy
   }
 })
 
-test('existing builds keep the original engine unless extended equipment is selected',async()=>{
+test('existing builds keep the same engine with extended equipment',async()=>{
   const input=make('火神融化')
-  assert.equal(usesExtension(input.team),false)
   const before=await initialPanel(input)
   input.team[0].sets=['empyreansojourn','empyreansojourn']
-  assert.equal(usesExtension(input.team),true)
   const after=await initialPanel(input)
+  assert.equal(after.buildId,before.buildId)
   assert.ok(after.characters[0].sources.some(s=>s.label==='遥天奉翠华引 · 2件套'))
   assert.equal(before.characters[0].stats.base_atk,after.characters[0].stats.base_atk)
   input.team[0].sets=['','']
@@ -116,7 +115,7 @@ test('extended optimizer preserves gear, same-seed panels, skill and equipment e
   const copy=structuredClone(input)
   const r=await search(input)
   assert.deepEqual(input,copy)
-  assert.match(r.engine,/KQMSim/)
+  assert.match(r.engine,/Genshin Axis/)
   assert.equal(r.sample.trace.players.length,4)
   assert.deepEqual(r.failed,[])
   assert.ok(r.best.dps>0 && r.ranking.length>=4 && r.config.startsWith(prepare(copy).base))

@@ -7,7 +7,7 @@ import {initialPanel} from '../lib/panel.ts'
 import {prepare} from '../lib/config.ts'
 import {simulate} from '../lib/engine.ts'
 import {parseSample} from '../lib/sample.ts'
-import {verify} from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 const emblem = 'emblemofseveredfate'
 const noble = 'noblesseoblige'

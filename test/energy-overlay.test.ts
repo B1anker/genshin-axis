@@ -2,7 +2,7 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import {simulate} from '../lib/engine.ts'
 
-// The inactive fourth slot selects the standard or extended engine.
+// Exercise the same energy rules with two different fourth slots.
 function team(extra,seconds,{energy=0,targets=1}={}){
   return `options iteration=4 duration=${seconds} workers=2 swap_delay=12;
 ${'target lvl=100 resist=0.1 pos=0,0 radius=0.75;\n'.repeat(targets)}
@@ -28,7 +28,7 @@ async function recorded(config){
   return trace
 }
 
-for(const [engine,extra] of [['gcsim','kaeya'],['KQMSim','odette']]){
+for(const [engine,extra] of [['Kaeya','kaeya'],['Odette','odette']]){
   test(engine+' hands the resonance particle to the new active slot before allowing Q',async()=>{
     // The only receipt in the window is one Electro particle. Keqing
     // needs 3 so catching it on field (3.99 vs 2.394) changes her Q.

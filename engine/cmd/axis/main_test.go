@@ -130,7 +130,7 @@ func TestCommandContract(t *testing.T) {
 	}
 	panel := run("out.json", "panel")
 	b := run("out.json", "batch", seed)
-	if b["sample_seed"] != seed || panel["sim_version"] != version || b["sim_version"] != version {
+	if b["sample_seed"] != seed || panel["version"] != version || b["sim_version"] != version {
 		t.Fatal("wrong batch identity")
 	}
 	for _, field := range []string{"character_details", "target_details"} {

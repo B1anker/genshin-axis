@@ -306,7 +306,7 @@ export function recoveryTimeline(events,chars,total){
   </details>`
 }
 
-export function renderTimeline(el,sample,chars,seconds,extended=false){
+export function renderTimeline(el,sample,chars,seconds){
   const {trace,actions}=sample
   const total=seconds*60
   const groups=turns(actions,total)
@@ -374,7 +374,7 @@ export function renderTimeline(el,sample,chars,seconds,extended=false){
     const h=latestHits?.[i]
     if(!h)return
     selectedHit=i
-    const ability=reactions[h.ability]||abilityName(chars[h.index].id,h.ability,h.tag,extended)
+    const ability=reactions[h.ability]||abilityName(chars[h.index].id,h.ability,h.tag)
     const result=[h.shared?'多人共算':names[h.index],ability,'目标 '+h.target,h.crit?'暴击':'',fmt(h.damage)+' 伤害'].filter(Boolean).join(' · ')
     $('hitResult').innerHTML='<div class="hit-result">'+esc(result)+'</div>'+formulaPreview(h,names,true)+bonusHtml(h,names)
     $('hitResult').scrollTop=0
@@ -407,7 +407,7 @@ export function renderTimeline(el,sample,chars,seconds,extended=false){
     const note=resistanceNotes(trace,frame,latestHits)
     modal(clock(frame)+' · 第 '+frame+' 帧命中',
       (note?'<p class="timing-diff">'+esc(note)+'</p>':'')+'<div class="hit-view" id="hitsAtFrame"></div>','','formula-dialog')
-    const entries=latestHits.map(hit=>hitRow(hit,names,chars[hit.index].id,extended))
+    const entries=latestHits.map(hit=>hitRow(hit,names,chars[hit.index].id))
     $('hitsAtFrame').append(...entries)
     entries[selectedHit].open=true
     entries[selectedHit].scrollIntoView({block:'nearest'})
@@ -631,7 +631,7 @@ export function renderTimeline(el,sample,chars,seconds,extended=false){
   }
   if(available){
     energyPanel($('energyPanel'),sample,chars,jump('energy'))
-    auraLog($('auraLog'),sample.hits,chars,total,jump('aura'),actions,extended)
+    auraLog($('auraLog'),sample.hits,chars,total,jump('aura'),actions)
     $('goEnergy').onclick=()=>$('energyPanel').scrollIntoView({block:'start'})
     $('goAura').onclick=()=>$('auraPanel').scrollIntoView({block:'start'})
   }

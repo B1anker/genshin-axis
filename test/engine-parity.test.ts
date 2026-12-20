@@ -1,92 +1,90 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { findFirstDivergence, loadCases, runBatchEngine, runObserverSeed } from '../scripts/compare-engines.ts'
-import { standardBinaries } from '../scripts/trace.ts'
-import { rosterBinaries } from '../scripts/kqm.ts'
+import { copyFileSync, cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { verifyRuntime } from '../lib/axis.ts'
+import { compareAll, findFirstDivergence, loadCases, runBatchEngine, runObserverSeed } from '../scripts/compare-engines.ts'
 
-const std = standardBinaries()
-const kqm = rosterBinaries()
-
-test('loadCases generates all 22 deterministic preset configs with 60s and 160 iterations', () => {
+test('read 22 frozen teams and only the 17 available standard baselines', () => {
   const cases = loadCases()
   assert.equal(cases.length, 22)
-  assert.equal(new Set(cases.map(c => c.id)).size, 22)
   assert.equal(new Set(cases.map(c => c.sha256)).size, 22)
-  assert.equal(cases.filter(c => c.originalRoute === 'kqm').length, 5)
-  assert.equal(cases.filter(c => c.originalRoute === 'standard').length, 17)
+  assert.equal(cases.filter(c => c.originalRoute === 'kqm' && !c.standard).length, 5)
+  assert.equal(cases.filter(c => c.originalRoute === 'standard' && c.standard).length, 17)
   for (const c of cases) {
-    assert.match(c.config, /^options iteration=160 duration=60 /)
+    assert.match(c.config, /^options iteration=160 duration=60 workers=2 /)
     assert.equal(c.team.length, 4)
   }
+  assert.equal(cases[0].team[0].id, 'raidenshogun')
+  assert.equal(cases[0].team[0].level, 90)
+  assert.equal(cases[0].team[0].cons, 0)
+  assert.equal(cases[18].standard.mean, 67224.99120276638)
+  assert.equal(cases[18].kqm.mean, 69478.81565899696)
 })
 
-test('offline engine comparison bypasses routing, records breakdown/errors, and aligns seed-1 hits chronologically', async () => {
-  assert.ok(kqm?.runner && kqm.observer, 'KQM binaries must be ready')
-  const cases = loadCases()
-  const national = cases.find(c => c.id === '01')!
-  const extendedOnly = cases.find(c => c.id === '05')!
-
-  const kqmNational = await runBatchEngine(kqm.runner, national.config, 1)
-  assert.equal(kqmNational.ok, true)
-  if (kqmNational.ok) {
-    assert.equal(kqmNational.n, 160)
-    assert.equal(kqmNational.seconds, 60)
-    assert.equal(kqmNational.chars.length, 4)
-    assert.ok(kqmNational.chars[0].burst > 0)
-    assert.ok(Object.keys(kqmNational.chars[0].sources).length > 0)
-  }
-
-  if (std?.runner && std.observer) {
-    const stdNational = await runBatchEngine(std.runner, national.config, 1)
-    assert.equal(stdNational.ok, true)
-    if (stdNational.ok && kqmNational.ok) {
-      const pct = Math.abs((kqmNational.mean / stdNational.mean - 1) * 100)
-      assert.ok(pct < 0.05, `National team parity drifted: ${pct}%`)
-    }
-
-    const stdExtended = await runBatchEngine(std.runner, extendedOnly.config, 1)
-    assert.equal(stdExtended.ok, false)
-    if (!stdExtended.ok) {
-      assert.ok(stdExtended.error.length > 0)
-    }
-
-    const [stdTrace, kqmTrace] = await Promise.all([
-      runObserverSeed(std.observer, national.config, 1),
-      runObserverSeed(kqm.observer, national.config, 1),
-    ])
-    const diff = findFirstDivergence(stdTrace, kqmTrace, national.team)
-    assert.ok(diff.stdActionCount > 10 && diff.kqmActionCount > 10)
-    assert.ok(diff.stdHitCount > 50 && diff.kqmHitCount > 50)
+test('reject any change to a frozen input before simulation', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'axis-frozen-'))
+  try {
+    const source = new URL('../docs/engine/', import.meta.url)
+    for (const file of ['teams.tsv', 'standard.tsv', 'results.tsv'])
+      copyFileSync(new URL(file, source), join(dir, file))
+    cpSync(new URL('inputs/', source), join(dir, 'inputs'), {recursive: true})
+    writeFileSync(join(dir, 'inputs/19.txt'), '')
+    assert.throws(() => loadCases(dir), /输入哈希不匹配 19/)
+  } finally {
+    rmSync(dir, {recursive: true, force: true})
   }
 })
 
-test('findFirstDivergence catches CRIT DMG and final damage differences even when pre_crit_dmg and crit boolean are identical', async () => {
-  assert.ok(kqm?.observer, 'KQM observer must be ready')
-  const national = loadCases().find(c => c.id === '01')!
+test('a single verified Axis compares both original paths without any old binary', async () => {
+  const report = await compareAll({onlyCases: ['01', '05', '19']})
+  assert.equal(report.artifacts.axis, verifyRuntime().buildId)
+  assert.equal(report.artifacts.standardObserver, null)
+  assert.equal(report.artifacts.kqmObserver, null)
+  const [national, extended, crystal] = report.cases
+  for (const c of report.cases) {
+    assert.equal(c.axis.n, 160)
+    assert.equal(c.axis.seconds, 60)
+    assert.equal(c.axis.chars.length, 4)
+    assert.ok(c.replay.hits > 50)
+    assert.equal(c.replay.kqmToAxis, null)
+  }
+  assert.equal(national.replay.hits, national.kqm.hits)
+  assert.ok(Math.abs(national.axis.mean - national.kqm.mean) < 1e-8)
+  assert.ok(Math.abs(national.axis.sd - national.kqm.sd) < 1e-8)
+  assert.ok(Math.abs(national.standardToAxis.percent) < .05)
+  assert.ok(national.axis.chars[0].burst > 0)
+  assert.ok(Object.keys(national.axis.chars[0].sources).length > 0)
+  assert.equal(extended.standardToAxis, null)
+  assert.ok(Math.abs(extended.kqmToAxis.dps) < 1e-8)
+  assert.ok(Math.abs(crystal.standardToKqm.percent - 3.3527) < .0001)
+  assert.equal(crystal.kqmToAxis.dps, crystal.axis.mean - crystal.kqm.mean)
+  const failure = await runBatchEngine(verifyRuntime().runner, 'invalid {}')
+  assert.equal(failure.ok, false)
+  if (failure.ok === false) assert.ok(failure.error.length > 0)
+}, 30000)
 
-  // Controlled Raiden experiment from code review:
-  // Config A has total CRIT DMG 135.4% (0.50 base + 0.854 stats); Config B raises total CRIT DMG to 200% (0.50 base + 1.50 stats).
-  const configB = national.config.replace(/^(raidenshogun add stats .*?\bcd=)([0-9.]+)/m, '$11.5')
-  assert.notEqual(configB, national.config)
+test('identical replays stay aligned and record the first changed CRIT DMG event', async () => {
+  const case01 = loadCases()[0]
+  const trace = await runObserverSeed(verifyRuntime().runner, case01.config)
+  const copy = structuredClone(trace)
+  const equal = findFirstDivergence(trace, copy, case01.team)
+  assert.equal(equal.matched, true)
+  assert.equal(equal.referenceHitCount, case01.kqm.hits)
+  const calc = copy.logs.find(e => e.frame === 513 && e.char_index === 0 && e.event === 'calc' && e.logs.is_crit)
+  assert.ok(calc)
+  // Disturb the copied observation only, leaving all inputs and damage unchanged.
+  calc.logs.cd += .01
+  const diff = findFirstDivergence(trace, copy, case01.team)
+  assert.equal(diff.firstDivergence?.stage, 'crit_dmg')
+  assert.equal(diff.firstDivergence?.actor, 'raidenshogun')
+  assert.equal(diff.firstDivergence?.frame, 513)
+  assert.equal(diff.firstDivergence?.reference.damage, diff.firstDivergence?.candidate.damage)
+})
 
-  const [traceA, traceB] = await Promise.all([
-    runObserverSeed(kqm.observer, national.config, 1),
-    runObserverSeed(kqm.observer, configB, 1),
-  ])
-  const diff = findFirstDivergence(traceA, traceB, national.team)
-  assert.equal(diff.matched, false)
-  assert.ok(diff.firstDivergence)
-  assert.equal(diff.firstDivergence.frame, 513)
-  assert.equal(diff.firstDivergence.actor, 'raidenshogun')
-  assert.equal(diff.firstDivergence.stage, 'crit_dmg')
-  assert.ok(Math.abs(diff.firstDivergence.standard.pre_crit_dmg - 6875.36) < 0.05)
-  assert.ok(Math.abs(diff.firstDivergence.kqm.pre_crit_dmg - 6875.36) < 0.05)
-  assert.equal(diff.firstDivergence.standard.crit, true)
-  assert.equal(diff.firstDivergence.kqm.crit, true)
-  assert.ok(Math.abs(diff.firstDivergence.standard.damage - 16184.61) < 0.05)
-  assert.ok(Math.abs(diff.firstDivergence.kqm.damage - 20626.09) < 0.05)
-
-  // Final-damage fallback guard: even if every calc field is equal, differing final damage must never return matched: true
+test('detect final damage drift and same-frame event reorder even at identical pre-crit damage', () => {
+  const national = loadCases()[0]
   const makeSingleHitTrace = (finalDamage: number) => ({
     seed: 1,
     logs: [
@@ -122,33 +120,15 @@ test('findFirstDivergence catches CRIT DMG and final damage differences even whe
   )
   assert.equal(fallbackDiff.matched, false)
   assert.equal(fallbackDiff.firstDivergence?.stage, 'final_dmg')
+  const first = makeSingleHitTrace(100)
+  const second = structuredClone(first)
+  for (const e of second.logs) e.logs.target = 2
+  const reorder = findFirstDivergence(
+    {logs: [...first.logs, ...second.logs]}, {logs: [...second.logs, ...first.logs]}, national.team)
+  assert.equal(reorder.firstDivergence?.stage, 'hit_order')
 })
 
-test('findFirstDivergence independently distinguishes action_lock from energy, cooldown, and charge differences', async () => {
-  assert.ok(kqm?.observer, 'KQM observer must be ready')
-  const case19 = loadCases().find(c => c.id === '19')!
-
-  if (std?.observer) {
-    const [std19, kqm19] = await Promise.all([
-      runObserverSeed(std.observer, case19.config, 1),
-      runObserverSeed(kqm.observer, case19.config, 1),
-    ])
-    const diff19 = findFirstDivergence(std19, kqm19, case19.team)
-    assert.equal(diff19.matched, false)
-    assert.ok(diff19.firstDivergence)
-    assert.equal(diff19.firstDivergence.frame, 250)
-    assert.equal(diff19.firstDivergence.actor, 'linnea')
-    assert.equal(diff19.firstDivergence.ability, 'burst')
-    assert.equal(diff19.firstDivergence.stage, 'action_lock')
-    assert.equal(diff19.firstDivergence.checks.cause, 'action_lock')
-    assert.deepEqual(diff19.firstDivergence.checks.castFrame, { standard: 250, kqm: 255 })
-    assert.equal(diff19.firstDivergence.checks.energy.standard, '60/60')
-    assert.equal(diff19.firstDivergence.checks.energy.kqm, '60/60')
-    assert.deepEqual(diff19.firstDivergence.checks.cooldown, { standard: 0, kqm: 0 })
-    assert.deepEqual(diff19.firstDivergence.checks.charges, { standard: 1, kqm: 1 })
-    assert.deepEqual(diff19.firstDivergence.checks.ready, { standard: true, kqm: true })
-  }
-
+test('distinguish an action lock from energy, cooldown, and charge differences', () => {
   const team = [{ id: 'columbina' }, { id: 'linnea' }, { id: 'illuga' }, { id: 'zibai' }]
   const makeActionTrace = ({
     qFrame,

@@ -11,10 +11,10 @@ test('revelation toggles survive a save round-trip and are sent to the character
   for (const id of ['wriothesley','cyno','yumemizukimizuki']) {
     const state = initial(catalog,'雷神国家队')
     state.team[0] = build(catalog.characters.find(c => c.id === id)!,catalog)
-    assert.ok(switches(id,'kqm').revelation && allowedSwitches(id).revelation)
+    assert.ok(switches(id).revelation && allowedSwitches(id).revelation)
     state.team[0].unlocks = {revelation:false}
     const copy = JSON.parse(JSON.stringify(state))
-    const {base} = prepare(copy,'kqm')
+    const {base} = prepare(copy)
     assert.equal(base.split('revelation=0').length,2)
     assert.ok(base.split('\n').some(line=>line.startsWith(id+' char ') && line.includes('revelation=0')))
     assert.deepEqual(copy,state)

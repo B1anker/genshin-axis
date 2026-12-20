@@ -5,6 +5,7 @@ import catalog from '../public/catalog.json' with {type:'json'}
 import {initial} from '../public/settings.ts'
 import {build} from '../public/builds.ts'
 import {prepare} from '../lib/config.ts'
+import {matchesReplay} from '../lib/replay.ts'
 import {simulate} from '../lib/engine.ts'
 import {plans} from '../lib/planner.ts'
 import {adaptiveVariants} from '../lib/optimizer.ts'
@@ -13,7 +14,7 @@ import {parseSample} from '../lib/sample.ts'
 import {damageFormula} from '../public/hit-formula.ts'
 import {energyReport} from '../lib/energy.ts'
 import {annotateHits} from '../lib/aura.ts'
-import {verify} from './setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 const dynamic=process.argv.includes('--adaptive')
@@ -32,6 +33,8 @@ async function check(char,empty){
   const plan=dynamic?adaptiveVariants(parent,team,input.delay).find(v=>v.policy.catch&&v.policy.stages.bennett):parent
   assert.ok(plan,'找不到动态候选')
   const raw=await simulate(base+plan.script+'\n',true,undefined,true)
+  const plain=await simulate(base+plan.script+'\n',true,undefined,false,raw.seed)
+  assert.ok(matchesReplay(plain,raw),'同种子回放与独立样本不符')
   if(dynamic)counts.adjustments=(counts.adjustments??0)+recoveryLog(raw.logs,team).length
   assert.ok(!raw.replay.warning,raw.replay.warning)
   const {hits,actions}=parseSample(raw.replay,team)

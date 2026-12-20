@@ -166,7 +166,6 @@ export function TimelineView({
   sample,
   chars,
   seconds,
-  extended = false,
   embedLedgers = true,
   jumpRequest = null,
   onOpenLedgerTab = null,
@@ -911,7 +910,6 @@ export function TimelineView({
                                   chars[selectedHitObj.index].id,
                                   selectedHitObj.ability,
                                   selectedHitObj.tag,
-                                  extended
                                 ),
                               '目标 ' + selectedHitObj.target,
                               selectedHitObj.crit ? '暴击' : '',
@@ -1354,7 +1352,6 @@ export function TimelineView({
                 totalFrames={total}
                 onJump={frame => jumpWithFilter('aura', frame)}
                 actions={actions}
-                extended={extended}
               />
             </div>
           </>
@@ -1440,7 +1437,6 @@ export function TimelineView({
         names={names}
         chars={chars}
         note={latestHits ? resistanceNotes(trace, latestHits[0].frame, latestHits) : ''}
-        extended={extended}
       />
     </div>
   )

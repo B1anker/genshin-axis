@@ -77,7 +77,7 @@ test('Yelan skips retries when incoming skill particles alone cover the off-fiel
   assert.equal(short.procs.length,0)
 })
 
-for(const [engine,extra] of [['standard','kaeya'],['extended','odette']]){
+for(const [engine,extra] of [['Kaeya','kaeya'],['Odette','odette']]){
   test(engine+' critical handoff requires a real catch that crosses the burst threshold',async()=>{
     // Four Hydro and three clear particles restore 12.67 to an active
     // Bennett and 7.60 off field. Only the middle deficit merits a swap.

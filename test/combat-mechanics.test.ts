@@ -2,7 +2,6 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with {type:'json'}
 import {initial} from '../public/settings.ts'
-import {usesExtension} from '../public/roster.ts'
 import {build} from '../public/builds.ts'
 import {prepare} from '../lib/config.ts'
 import {plans} from '../lib/planner.ts'
@@ -126,7 +125,6 @@ test('Separated vortices keep their lifetime on conversion and share one A4 upgr
 
 test('Legacy Vodyanitsa team uses spatial grouping, two level-1 explosions can hit both targets',async()=>{
   const i=pair(6.6,false)
-  assert.ok(usesExtension(i.team))
   const {logs,hits,effects}=await play(i,'active vodyanitsa; vodyanitsa skill; odette skill; kaedeharakazuha skill; wait(450);')
   const summary=mechanicBreakdown({hits,effects},i.team,30)
   assert.match(summary.at(-1).label,/风旋引爆 2 次 · 4 命中/)
@@ -140,8 +138,6 @@ test('Legacy Vodyanitsa team uses spatial grouping, two level-1 explosions can h
 test('Existing Stellar Swirl parties without Vodyanitsa use the same geometry and logs',async()=>{
   const i=pair(8.8,false)
   i.team[1]=member('diona')
-  assert.ok(usesExtension(i.team,catalog))
-  assert.ok(usesExtension(prepare(i).team))
   const {logs}=await play(i,'active odette; odette skill; kaedeharakazuha skill; wait(450);')
   assert.equal(vortices(logs).filter(e=>e.logs.phase==='create').length,2)
 })

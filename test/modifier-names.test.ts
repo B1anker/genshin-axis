@@ -5,7 +5,7 @@ import { initial, presets } from '../public/settings.ts'
 import { prepare } from '../lib/config.ts'
 import { simulate } from '../lib/engine.ts'
 import { modifierName } from '../lib/modifier-names.ts'
-import { verify } from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 const party = name => prepare(initial(catalog,name)).team
 

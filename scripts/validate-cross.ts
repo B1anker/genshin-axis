@@ -1,7 +1,8 @@
 // Cross-clip checks. Labels are read only for scoring, never as engine inputs.
 // The P1 audit keeps its existing conditioned crit replay. Other controls
 // run with natural crits and the existing seed and observation window.
-import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync} from 'node:fs'
+import {outputDir} from './validation/output.ts'
 import {resolve,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {replay} from './validation/hit-replay.ts'
@@ -12,7 +13,7 @@ import {cases as danica} from './validation/danica.ts'
 import {cases as swirl} from './validation/swirl.ts'
 import {observeVideo} from './validate-video.ts'
 import {configs,calibration,withPreviousObserver,observations as personal,align,runSample} from './validate-recording.ts'
-import {rosterBinaries} from './kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 
 const load=path=>readFileSync(new URL(path,import.meta.url),'utf8').trim().split('\n').map(l=>l.split('\t'))
 const code={i:'anastasya',a:'alyosha',o:'odette',d:'danica'}
@@ -54,14 +55,6 @@ export function clipWindows(ms){
   })
 }
 const previous={honorTiming:false,applicationTimer:false,handoff:false}
-function isolated(file,from,to){
-  return (overlays,root)=>{
-    const path=overlays[join(root,file)]
-    const src=readFileSync(path,'utf8')
-    if(src.split(from).length!==2)throw Error('试验补丁未定位 '+file)
-    writeFileSync(path,src.replace(from,to))
-  }
-}
 function evaluateP1(precision:Record<string,any>={},experiment?:any):Record<string,any>{
   const {trace,pairs,extras,dps}=replay(precision,recorded,experiment)
   const casts=trace.decisions.filter(d=>d.cast)
@@ -162,9 +155,9 @@ export function cross(){
   const stages:Record<string,any>={}
   for(const [name,options,patch] of [
     ['previous',previous],['contact',{applicationTimer:false,handoff:false}],['icd',{handoff:false}],['current',{}],
-    ...[6,7,26,27].map(f=>['handoff'+f,{},isolated('internal/characters/alyosha/burst.go','const handoff = 17','const handoff = '+f)]),
-    ['sevenSeconds',{},isolated('pkg/reactable/stellarconduct_gadget.go','sscFieldDur            = 6 * 60','sscFieldDur            = 7 * 60')],
-    ['shortGate',{},isolated('internal/characters/danica/skill.go','anchorResponse = 15','anchorResponse = 0')]
+    ...[6,7,26,27].map(f=>['handoff'+f,{},{handoff:f}]),
+    ['sevenSeconds',{},{longField:true}],
+    ['shortGate',{},{shortGate:true}]
   ] as [string,Record<string,any>,any?][]){
     const {hits,...metrics}=evaluateP1(options,patch)
     if(['sevenSeconds','shortGate'].includes(name)){
@@ -175,7 +168,7 @@ export function cross(){
     stages[name]=['previous','current'].includes(name)?{...metrics,hits}:metrics
   }
   const old=withPreviousObserver(binary=>checkOtherTeams(binary,true))
-  const current=checkOtherTeams(rosterBinaries().observer,true)
+  const current=checkOtherTeams(axisExecutable(),true)
   const cd=gaps(observations.filter(anchor).map(h=>h.t))
   return {stages,old,current,anchorIntervals:cd,shorterThan105:cd.filter(t=>t*60<105).length,
     reactions:reactions.length,longestGap:Math.max(...gaps(reactions.map(r=>r.t))),
@@ -183,8 +176,6 @@ export function cross(){
     clocks:[3910,3983,4000].map(ms=>({ms,matched:windows(ms).filter(r=>r.predicted===r.observed).length,personal:clipWindows(ms).filter(r=>r.predicted===r.observed).length}))}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const outIdx=process.argv.indexOf('--out')
-  const outDir=outIdx>=0?resolve(process.argv[outIdx+1]):undefined
-  const target=outDir?(mkdirSync(outDir,{recursive:true}),join(outDir,'recording-cross.json')):new URL('../public/recording-cross.json',import.meta.url)
+  const target=join(outputDir(),'recording-cross.json')
   writeFileSync(target,JSON.stringify(cross())+'\n')
 }

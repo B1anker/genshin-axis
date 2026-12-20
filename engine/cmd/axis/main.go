@@ -61,30 +61,23 @@ func execute(args []string, stdout io.Writer) error {
 	const input = "team.txt"
 	path := "out.json"
 	var output any
-	if mode == "panel" {
-		result, err := simulator.Run(context.Background(), simulator.Options{ConfigPath: input})
-		if err != nil {
-			return err
+	cfg, err := simulator.ReadConfig(input)
+	if err != nil {
+		return err
+	}
+	switch mode {
+	case "panel":
+		output, err = sample(cfg, 1, false)
+	case "batch":
+		output, err = batch(cfg, seed)
+	case "sample", "replay":
+		if mode == "replay" {
+			path = "trace.json"
 		}
-		result.SimVersion = &version
-		output = result
-	} else {
-		cfg, err := simulator.ReadConfig(input)
-		if err != nil {
-			return err
-		}
-		switch mode {
-		case "batch":
-			output, err = batch(cfg, seed)
-		case "sample", "replay":
-			if mode == "replay" {
-				path = "trace.json"
-			}
-			output, err = sample(cfg, seed, mode == "replay")
-		}
-		if err != nil {
-			return err
-		}
+		output, err = sample(cfg, seed, mode == "replay")
+	}
+	if err != nil {
+		return err
 	}
 	out, err := os.Create(path)
 	if err != nil {

@@ -7,7 +7,7 @@ import {prepare,Invalid} from '../lib/config.ts'
 import {simulate} from '../lib/engine.ts'
 import {energyReport,auditCasts} from '../lib/energy.ts'
 import {parseSample} from '../lib/sample.ts'
-import {verify} from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 const check = id => 'if .'+id+'.burst.ready { '+id+' burst; }'

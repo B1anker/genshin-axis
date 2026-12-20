@@ -8,17 +8,16 @@ import {formulaHtml,formulaPreview} from '../public/formula-view.ts'
 import {prepare} from '../lib/config.ts'
 import {plans} from '../lib/planner.ts'
 import {parseSample} from '../lib/sample.ts'
-import {traceBinary} from '../scripts/trace.ts'
-import {rosterBinaries} from '../scripts/kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 import {traceVideo} from '../scripts/validate-video.ts'
 
-function replay(preset: string, {ids,title,fork=false,count=1}: {ids?: string[]; title?: string; fork?: boolean; count?: number}={}){
+function replay(preset: string, {ids,title,count=1}: {ids?: string[]; title?: string; count?: number}={}){
   const input={...initial(catalog,preset),duration:30,iterations:8}
   if(ids)input.team=ids.map(id=>build(catalog.characters.find(c=>c.id===id),catalog))
   input.enemy.count=count
   const {team,base}=prepare(input)
   const plan=plans(team).find(p=>p.driver===team[0].id&&(!title||p.title===title))
-  const trace=traceVideo({config:base+plan.script+'\n',seed:20261219,duration:30},fork?rosterBinaries().observer:traceBinary())
+  const trace=traceVideo({config:base+plan.script+'\n',seed:20261219,duration:30},axisExecutable())
   const names=team.map(c=>c.name)
   const {hits}=parseSample(trace,team)
   assert.ok(hits.length)
@@ -33,7 +32,7 @@ function replay(preset: string, {ids,title,fork=false,count=1}: {ids?: string[];
 }
 
 test('Odette uses the actual capped talents, field, EM and hit crit, separately from the simultaneous ice hit',()=>{
-  const {names,hits}=replay('冰神双冰双雷',{title:'奥黛塔二段战技',fork:true})
+  const {names,hits}=replay('冰神双冰双雷',{title:'奥黛塔二段战技'})
   const star=hits.find(h=>h.index===1&&h.tag===36&&h.ability.startsWith('"Plume"'))
   const ice=hits.find(h=>h.index===1&&h.frame===star.frame&&h.tag===4)
   const f=damageFormula(star,names)
@@ -66,8 +65,8 @@ test('Odette uses the actual capped talents, field, EM and hit crit, separately 
 })
 
 test('the shared reaction recomputes each critical hit before weighting and applies enemy resistance just once',()=>{
-  for(const [preset,tag,fork] of [['菲林斯月感电',30,false],['兹白月结晶',31,true],['薇斯纳星扩散',35,true]] as [string, number, boolean][]){
-    const {names,hits}=replay(preset,{fork})
+  for(const [preset,tag] of [['菲林斯月感电',30],['兹白月结晶',31],['薇斯纳星扩散',35]] as [string, number][]){
+    const {names,hits}=replay(preset)
     const hit=hits.find(h=>h.tag===tag&&h.contributors?.length>=2)
     assert.ok(hit,preset)
     const f=damageFormula(hit,names)

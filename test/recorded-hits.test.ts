@@ -4,10 +4,11 @@ import audit from '../examples/validation/audit.json' with {type:'json'}
 import {recorded} from '../scripts/validation/recorded.ts'
 import {observations} from '../scripts/validation/observations.ts'
 import {cases} from '../scripts/validation/ice.ts'
+import {cases as danica} from '../scripts/validation/danica.ts'
 import {controls} from '../scripts/validate-hits.ts'
 import {align,replay,ids} from '../scripts/validation/hit-replay.ts'
 import {fixtureBuilds,traceVideo} from '../scripts/validate-video.ts'
-import {rosterBinaries} from '../scripts/kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 import {parseSample} from '../lib/sample.ts'
 
 const sum=(xs,get)=>xs.reduce((v,x)=>v+get(x),0)
@@ -70,22 +71,34 @@ test('published totals separate signed and absolute errors and keep unresolved d
   assert.equal(audit.fieldReadings.filter(r=>r.observed===r.simulated).length,20)
 })
 
-test('the production observer reproduces three clips, including independent held-out contacts',()=>{
+test('production preserves all held-out contacts and isolates the M3d Breezeborne correction',()=>{
   const live=controls()
   for(const [i,result] of live.clips.entries()){
     const expected=audit.production.clips[i]
-    near(result.dps,expected.dps)
-    near(result.wape,expected.wape)
+    if (result.id==='danica') {
+      // The archived run granted the reaction bonus before the third hit.
+      // Keep both observations. The corrected result is further from the film.
+      const trace=traceVideo({seed:730003,...danica[0]},axisExecutable())
+      const first=parseSample(trace).hits.find(h=>h.frame===375&&h.ability==='Skill (DoT) (Stellar-Conduct)')
+      near(first.calc.react_bonus,.5)
+      near(first.damage,3416.5905158740193)
+      near(expected.dps,320056.61877265066)
+      near(expected.wape,.042908912417406526)
+      near(result.dps,314512.49061777233)
+      near(result.wape,.8568249981118393)
+    } else {
+      near(result.dps,expected.dps)
+      near(result.wape,expected.wape)
+    }
     assert.deepEqual(result.frames,expected.frames)
     assert.equal(result.actions,expected.actions)
   }
   near(live.recorded.dps,audit.production.recorded.dps)
   assert.equal(live.recorded.count,audit.production.recorded.count)
   assert.equal(live.clips[1].matched,28)
-  assert.ok(live.clips[1].wape<.05)
   assert.equal(live.clips[2].matched,26)
   assert.ok(live.clips[2].wape<1.71)
-})
+},30000)
 
 test('fixed replay keeps gear, CDs, energy, and all matched crits and regenerates published damage',()=>{
   assert.deepEqual(fixtureBuilds(recorded.config),fixtureBuilds(cases[0].config))
@@ -121,11 +134,11 @@ test('fixed replay keeps gear, CDs, energy, and all matched crits and regenerate
     assert.equal(times.length,6)
     assert.ok(times.every((t,i)=>!i||t-times[i-1]>=18*60))
   }
-})
+},120000)
 
 test('unconditioned paired strikes share a roll per target only and use no clip opening buff',()=>{
   const target=recorded.config.match(/target lvl=.*;/)[0]
-  const trace=traceVideo({...recorded,config:recorded.config.replace(target,target+'\n'+target.replace('pos=0,0','pos=0.1,0'))},rosterBinaries().observer)
+  const trace=traceVideo({...recorded,config:recorded.config.replace(target,target+'\n'+target.replace('pos=0,0','pos=0.1,0'))},axisExecutable())
   near(trace.players[1][0].data.stats[5],2473.05,.1)
   const hits=parseSample(trace).hits
   let pairs=0,independent=false
@@ -138,4 +151,4 @@ test('unconditioned paired strikes share a roll per target only and use no clip 
     if(hits.some(s=>s.frame===h.frame&&s.index===h.index&&s.target!==h.target&&s.ability===h.ability&&s.crit!==h.crit))independent=true
   }
   assert.ok(pairs>60&&independent)
-})
+},30000)

@@ -65,7 +65,7 @@ const tags = [
 const get = (map,key) => map && Object.hasOwn(map,key) ? map[key] : undefined
 const segment = (name,n) => (name ? name+' · ' : '') + '第 '+n+' 段'
 
-function lookup(id,key,kit,extended) {
+function lookup(id,key,kit) {
   const title = get(get(byOwner,id),key) ?? get(literal,key) ?? get(shared,key)
   if (title) return title
   if (key==='Skill' || key==='Elemental Skill') return kit?.[1] || '元素战技'
@@ -104,14 +104,14 @@ function lookup(id,key,kit,extended) {
 
 // Only display translated labels. An unmapped log still retains its raw
 // ability key on the hit for identity and its actual attack tag for fallback.
-export function abilityName(id: any, ability: any, tag?: number, extended=false) {
+export function abilityName(id: any, ability: any, tag?: number) {
   const owner = typeof id==='object' ? id?.id : id
   const key = String(owner??'').replace(/^(aether|lumine)/,'traveler')
   const kit = get(talents,key)
   let raw = String(ability??'').trim()
   const suffix=[]
   while (raw) {
-    const name = lookup(key,raw,kit,extended)
+    const name = lookup(key,raw,kit)
     if (name) return [name,...suffix].join(' · ')
     const match = /^(.*) \(([^()]+)\)$/.exec(raw)
     if (!match) break

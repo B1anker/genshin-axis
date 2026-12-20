@@ -5,7 +5,7 @@ import { build } from '../public/builds.ts'
 import { initial } from '../public/settings.ts'
 import { prepare } from '../lib/config.ts'
 import { simulate } from '../lib/engine.ts'
-import { selectRuntimeForTeam } from '../lib/engine-runtime.ts'
+import { verifyRuntime } from '../lib/axis.ts'
 
 // Carriers covering all 5 weapon classes with distinct characters so 4 weapons
 // can be tested in parallel per simulation run.
@@ -29,12 +29,12 @@ async function runPool<T>(items: T[], concurrency: number, fn: (item: T) => Prom
   )
 }
 
-test('all 255 catalog weapons and 57 artifact sets execute cleanly in unified KQMSim combat simulations', async () => {
+test('all 255 catalog weapons and 57 artifact sets execute cleanly in Axis combat simulations', async () => {
   assert.equal(catalog.weapons.length, 255)
   assert.equal(catalog.sets.length, 57)
 
   const baseTemplate = { ...initial(catalog, '雷神国家队'), duration: 20, iterations: 8 }
-  const rt = selectRuntimeForTeam(baseTemplate.team, { mode: 'unified' })
+  const rt = verifyRuntime()
 
   // 1. Batch all 255 weapons grouped by weaponType (up to 4 per team)
   const weaponTasks: { label: string; state: any }[] = []
@@ -79,7 +79,7 @@ test('all 255 catalog weapons and 57 artifact sets execute cleanly in unified KQ
 
   const allTasks = [...weaponTasks, ...setTasks]
   await runPool(allTasks, 6, async ({ label, state }) => {
-    const { team, base } = prepare(state, 'kqm')
+    const { team, base } = prepare(state)
     const script =
       `active ${team[0].id};\n` +
       `${team[0].id} skill, attack:2;\n` +
@@ -88,7 +88,7 @@ test('all 255 catalog weapons and 57 artifact sets execute cleanly in unified KQ
     const out = await simulate(base + script, false, undefined, false, 1, rt)
     assert.ok(
       Number.isFinite(out?.statistics?.dps?.mean) && out.statistics.dps.mean > 0,
-      `Unified KQMSim failed or produced 0 DPS on gear batch [${label}]`
+      `Axis failed or produced 0 DPS on gear batch [${label}]`
     )
   })
 }, 60000)

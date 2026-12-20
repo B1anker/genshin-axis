@@ -9,7 +9,7 @@ import { simulate } from '../lib/engine.ts'
 import { parseSample } from '../lib/sample.ts'
 import { talentBonuses, talentLevels } from '../lib/talents.ts'
 import { talentLevels as editorLevels } from '../public/talents.ts'
-import { verify } from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 function details(id) {
   return JSON.parse(readFileSync(new URL('../data/characters/' + id + '.json', import.meta.url), 'utf8'))

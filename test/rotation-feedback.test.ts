@@ -8,7 +8,7 @@ import {parseSample} from '../lib/sample.ts'
 import {annotateHits} from '../lib/aura.ts'
 import {energyReport} from '../lib/energy.ts'
 import {rotationFeedback} from '../lib/rotation-feedback.ts'
-import {verify} from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 
 verify()
 

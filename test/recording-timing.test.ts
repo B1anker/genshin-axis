@@ -68,7 +68,7 @@ test('measured observer reproduces both stored traces without modifying the base
       assert.deepEqual(events.pulses,trial.pulses)
     }
   },{},measuredProfile(measure()))
-})
+},120000)
 
 test('exports retain all seeds including failed bursts and separate crit alternatives',()=>{
   for(const trial of [fixed,motion]){

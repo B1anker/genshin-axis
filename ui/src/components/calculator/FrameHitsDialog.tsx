@@ -17,7 +17,6 @@ export function FrameHitsDialog({
   names,
   chars,
   note,
-  extended = false,
 }) {
   if (!hits?.length) return null
   const clock = (frame / 60).toFixed(2) + 's'
@@ -41,7 +40,6 @@ export function FrameHitsDialog({
                 hit={hit}
                 names={names}
                 charId={chars?.[hit.index]?.id}
-                extended={extended}
                 defaultOpen={i === selectedHit}
               />
             ))}

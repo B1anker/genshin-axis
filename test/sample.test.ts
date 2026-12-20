@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { simulate } from '../lib/engine.ts'
-import { verify } from '../scripts/setup.ts'
+import {verifyRuntime as verify} from '../lib/axis.ts'
 import { parseSample } from '../lib/sample.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
 import { initial } from '../public/settings.ts'

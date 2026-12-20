@@ -3,10 +3,8 @@ import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with {type:'json'}
 import {initial} from '../public/settings.ts'
 import {build} from '../public/builds.ts'
-import {usesExtension} from '../public/roster.ts'
 import {prepare} from '../lib/config.ts'
-import {standardBinaries} from '../scripts/trace.ts'
-import {rosterBinaries} from '../scripts/kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 import {traceVideo} from '../scripts/validate-video.ts'
 
 function config(enabler: string, polestarMs?: number, count=1) {
@@ -25,15 +23,11 @@ test('Only Stellar-Conduct teams export a custom period in whole milliseconds',(
   }
 })
 
-// Travelers enable the reaction in the release engine. Anastasya enables
-// it in the fork and adds one stack on each pulse, even on field creation.
-for(const [name,enabler,bonus] of [['gcsim','aethercryo',0],['KQMSim','anastasya',1]] as [string, string, number][]) {
+// Both enable the reaction. Anastasya adds one stack per pulse, including creation.
+for(const [name,enabler,bonus] of [['Traveler','aethercryo',0],['Anastasya','anastasya',1]] as [string, string, number][]) {
   function play(script: string, ms?: number, count?: number) {
     const {base,team}=config(enabler,ms,count)
-    const fork=usesExtension(team,catalog)
-    assert.equal(fork,name==='KQMSim')
-    const binary=fork?rosterBinaries():standardBinaries()
-    const {logs}=traceVideo({config:base+script+'\n',seed:1,duration:1},binary.observer)
+    const {logs}=traceVideo({config:base+script+'\n',seed:1,duration:1},axisExecutable())
     const pulses=logs.filter(l=>l.msg==='Updating polestar field buff stacks')
     const stored=logs.filter(l=>l.msg==='Adding polestar field stored stacks')
     const applications=logs.filter(l=>l.msg==='application')

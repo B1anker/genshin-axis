@@ -2,13 +2,12 @@ import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import {damageFormula} from '../public/hit-formula.ts'
 import {formulaHtml} from '../public/formula-view.ts'
-
+import {axisExecutable} from '../lib/axis.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
 import {initial} from '../public/settings.ts'
 import {prepare} from '../lib/config.ts'
 import {plans} from '../lib/planner.ts'
 import {parseSample} from '../lib/sample.ts'
-import {traceBinary} from '../scripts/trace.ts'
 import {traceVideo} from '../scripts/validate-video.ts'
 
 function meltExample(){
@@ -23,7 +22,7 @@ function meltExample(){
   const duration=42
   const {team,base}=prepare({...input,duration})
   const plan=plans(team).find(p=>p.driver==='mavuika'&&p.title==='集中爆发')
-  const trace=traceVideo({config:base+plan.script+'\n',seed:1,duration},traceBinary())
+  const trace=traceVideo({config:base+plan.script+'\n',seed:1,duration},axisExecutable())
   const hit=parseSample(trace,team).hits.filter(h=>h.ability==='Sunfell Slice')[1]
   return {hit,names:team.map(c=>c.name)}
 }

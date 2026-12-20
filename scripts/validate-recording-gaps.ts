@@ -1,75 +1,15 @@
-// One-factor experiments on a private observer. Never change the installed
-// binaries or the cohort in recording.json. The dummy clock is never extended.
-import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs'
-import {tmpdir} from 'node:os'
+// Each trial uses the same private binary and an isolated probe configuration.
+import {readFileSync,writeFileSync} from 'node:fs'
 import {resolve,join} from 'node:path'
+import {outputDir} from './validation/output.ts'
 import {fileURLToPath} from 'node:url'
-import {combatOverlay} from './kqm.ts'
-import {getKqmSourceRoot} from './build-sources.ts'
-import {compile,traceOverlay} from './trace.ts'
 import {configs,batch,observations,runSample,align,withPreviousObserver} from './validate-recording.ts'
 import {traceVideo} from './validate-video.ts'
+import {offline,type Observer} from './validation/probe.ts'
 
-export function buildProbe(folder:string,{dance,horn,field,normal,dual,cd,swap,contact,fifth,engineRoot}:Record<string,any>={}){
-  const root=getKqmSourceRoot(engineRoot)
-  const overlay=combatOverlay(folder,{engineRoot,precision:{dance:!dance,honorTiming:false,applicationTimer:false,handoff:false}})
-  function change(path,from,to){
-    // The input must already be a copy created by this overlay.
-    const local=overlay[join(root,path)]
-    if(!local?.startsWith(join(folder,'local_')))throw Error(path)
-    const text=readFileSync(local,'utf8')
-    if(text.split(from).length!==2)throw Error('探针无法定位 '+path)
-    writeFileSync(local,text.replace(from,()=>to))
-  }
-  if(field)change('pkg/reactable/stellarconduct_gadget.go','sscFieldDur            = 6 * 60','sscFieldDur            = 7 * 60')
-  if(normal)change('internal/characters/anastasya/attack.go','{12, 12 + 8, 12 + 8 + 10}','{12, 28, 34}')
-  if(fifth)change('internal/characters/anastasya/attack.go','{32, 42, 51}','{32, 41, 51}')
-  if(dual)change('pkg/reactable/stellarconduct.go',
-    'a.Info.Durability -= r.reduce(attributes.Cryo, a.Info.Durability, 1)',
-    'r.reduce(attributes.Cryo, a.Info.Durability, 1)')
-  if(cd)change('internal/characters/danica/skill.go','anchorResponse = 15','anchorResponse = 0')
-  // Exploratory only. Test whether the observed 1.56 s spacing can be
-  // accounted for by direct normals responding on the 90f lower bound.
-  if(contact)change('internal/characters/danica/skill.go','if c.StatusIsActive(skillICDKey) {',
-    `if c.StatusIsActive(skillICDKey) && !(c.StatusDuration(skillICDKey)<=15 &&
-         atk.Info.AttackTag==attacks.AttackTagNormal && atk.Info.Durability>0) {`)
-  if(swap){
-    const file='internal/characters/anastasya/attack.go'
-    // The last N4 contact appears AFTER switching characters in the HUD.
-    // Separate the launched arrow's stats from the on-contact effects.
-    change(file,'var removed func(action.AnimationState)',`var removed func(action.AnimationState)
-    if counter==3 && len(marks)==2 {queueAfter=marks[0]}`)
-    change(file,'if next == action.ActionSkill || next == action.ActionBurst { return marks[cut-1] }',
-      `if counter==3 && cut==2 && next == action.ActionSwap {return 19}
-       if next == action.ActionSkill || next == action.ActionBurst { return marks[cut-1] }`)
-    change(file,'ap,\n\t\t\tdelay,\n\t\t\tdelay,',
-      `ap,
-       func() int { if counter==3 && i==1 { return marks[0] }; return delay }(),
-       delay,`)
-  }
-  if(horn){
-    // Keep the previous horn independent from the new skill's heal timer.
-    // No refreshing the old expiry. A queued hit may finish only before
-    // the new hitmark AND before the previous horn's natural end.
-    change('internal/characters/vodyanitsa/vodyanitsa.go','skillSrc int','skillSrc int\n    hornSrc int')
-    const file='internal/characters/vodyanitsa/skill.go'
-    change(file,'c.skillSrc = src',`c.skillSrc = src
-    c.Core.Tasks.Add(func() { c.hornSrc = src }, skillHitmark)`)
-    change(file,`func (c *char) skillAttackTask(src int) {
-	if !c.StatusIsActive(skillKey) {
-		return
-	}
-
-	if c.skillSrc != src {`,`func (c *char) skillAttackTask(src int) {
-	if !c.StatusIsActive(skillKey) || c.Core.F >= src + skillDur + c.c2SkillDurBonus() {
-		return
-	}
-
-	if c.hornSrc != src || c.skillSrc != src && c.Core.F >= c.skillSrc + skillHitmark {`)
-  }
-  const dest=join(folder,process.platform==='win32'?'probe.exe':'probe')
-  compile(root,folder,traceOverlay(root,folder,overlay),'observe',dest)
-  return dest
+function buildProbe({dance,horn,field,normal,dual,cd,swap,contact,fifth}){
+  return offline({oldHonor:true,oldICD:true,oldHandoff:true,
+    oldDance:dance,finishHorn:horn,longField:field,fourth:normal,dual,shortGate:cd,swap,contact,fifth})
 }
 
 const video=observations()
@@ -85,7 +25,7 @@ function applications(rows,logs){
     return {ordinal,t,units,frame,applied}
   })
 }
-function inspect(binary:string,script:string):Record<string,any>{
+function inspect(binary:Observer,script:string):Record<string,any>{
   const {hits,events}=runSample(1,binary,script)
   const rows=align(video,hits)
   const key=[23.64,23.73,26.25,29.16,29.61,47.43,53.64,54.24,56.85,73.29]
@@ -128,23 +68,20 @@ function runProbes(standard){
     // Sensitivity only. These inputs are within the recording's resolution.
     oneFrame:[{...launch,fifth:true},configs.revised.replace('wait(2989 ','wait(2990 ').replace('wait(3104 ','wait(3103 ')]
   } as Record<string,[any,string]>
-  const folder=mkdtempSync(join(tmpdir(),'teyvat-contact-check-'))
-  try{
-    for(const [name,[mode,script]] of Object.entries(variants)){
-      const bin=mode===standard?standard:buildProbe(folder,mode)
-      const result=inspect(bin,script)
-      console.log(name,result.matched,result.missing,result.extra.map(x=>x[0]))
-      if(name==='timingHypothesis'||name==='oneFrame'){
-        const {mean,p10,p90,critical,completeCount,samples,rows}=batch(160,bin,script)
-        result.trial={mean,p10,p90,critical,completeCount,samples}
-        result.hits=rows.map(({ordinal,frame,skill,raw,normal,critical,avg,avgCount,c6Mean,c6Count})=>
-          ({ordinal,frame,skill,raw,normal,critical,avg,avgCount,c6Mean,c6Count}))
-      }
-      results[name]=result
+  for(const [name,[mode,script]] of Object.entries(variants)){
+    const bin=mode===standard?standard:buildProbe(mode)
+    const result=inspect(bin,script)
+    console.log(name,result.matched,result.missing,result.extra.map(x=>x[0]))
+    if(name==='timingHypothesis'||name==='oneFrame'){
+      const {mean,p10,p90,critical,completeCount,samples,rows}=batch(160,bin,script)
+      result.trial={mean,p10,p90,critical,completeCount,samples}
+      result.hits=rows.map(({ordinal,frame,skill,raw,normal,critical,avg,avgCount,c6Mean,c6Count})=>
+        ({ordinal,frame,skill,raw,normal,critical,avg,avgCount,c6Mean,c6Count}))
     }
-    return results
-  }finally{rmSync(folder,{recursive:true,force:true})}
+    results[name]=result
+  }
+  return results
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  writeFileSync(new URL('../examples/validation/recording/checks.json',import.meta.url),JSON.stringify(probe(),null,2)+'\n')
+  writeFileSync(join(outputDir(),'checks.json'),JSON.stringify(probe(),null,2)+'\n')
 }

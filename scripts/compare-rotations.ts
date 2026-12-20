@@ -1,14 +1,14 @@
 // Compare against the regular rotations inside one run of the same search.
 // Keep the actual winning scripts so the comparison can be inspected offline.
 import {writeFile} from 'node:fs/promises'
-import {verify, version} from './setup.ts'
+import {verifyRuntime} from '../lib/axis.ts'
 import {initial} from '../public/settings.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
 import {search} from '../lib/engine.ts'
 import {plans} from '../lib/planner.ts'
 import {prepare} from '../lib/config.ts'
 
-verify()
+const {version}=verifyRuntime()
 const cases=[]
 for(const preset of ['奥黛塔星扩散','菲林斯月感电','兹白月结晶','菈乌玛月绽放']){
   const input=initial(catalog,preset)

@@ -160,14 +160,14 @@ function bikeGroups(box,rows){
   box.append(panel)
 }
 
-function hitRow({hit:h,kind,series,gap,scope,dash,chain},chars,jump,extended){
+function hitRow({hit:h,kind,series,gap,scope,dash,chain},chars,jump){
   const row=button('alog-row')
   const name=h.shared?'多人共算':chars[h.index].name
   const stamp=el('span','alog-stamp',(h.frame/60).toFixed(2)+'s')
   stamp.append(el('small','',h.frame+' 帧'))
   row.onclick=()=>jump(h.frame)
   const origin=el('span','alog-origin',name+' · 目标 '+h.target)
-  const ability=kind??reactions[h.ability]??abilityName(chars[h.index].id,h.ability,h.tag,extended)
+  const ability=kind??reactions[h.ability]??abilityName(chars[h.index].id,h.ability,h.tag)
   row.title='跳至第 '+h.frame+' 帧 · '+ability
   origin.append(el('small','',(series?'第 '+series+' 段 · ':'')+ability))
   if(gap!=null)origin.append(el('small','alog-gap',scope+' '+gap+' 帧'+(dash?' · 期间冲刺':'')))
@@ -191,7 +191,7 @@ function hitRow({hit:h,kind,series,gap,scope,dash,chain},chars,jump,extended){
   return row
 }
 
-export function auraLog(root,hits,chars,totalFrames,jump,actions=[],extended=false){
+export function auraLog(root,hits,chars,totalFrames,jump,actions=[]){
   const view=el('div','alog')
   root.replaceChildren(view)
   const rows=classify(hits.filter(h=>h.frame>=0&&h.frame<totalFrames),chars,actions)
@@ -240,7 +240,7 @@ export function auraLog(root,hits,chars,totalFrames,jump,actions=[],extended=fal
   let filtered,offset
   function append(){
     const batch=filtered.slice(offset,offset+36)
-    list.append(...batch.map(r=>hitRow(r,chars,jump,extended)))
+    list.append(...batch.map(r=>hitRow(r,chars,jump)))
     offset+=batch.length
     more.hidden=offset>=filtered.length
     more.textContent='查看更多 · 还剩 '+(filtered.length-offset)+' 条'

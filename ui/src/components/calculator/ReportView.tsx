@@ -35,10 +35,6 @@ const warningNames = {
 const sortDesc = (a, b) => b[1] - a[1]
 const percentage = (n, total) => (total ? ((100 * n) / total).toFixed(1) + '%' : '0%')
 
-export function isKqmEngine(data: any): boolean {
-  if (data?.engineId) return data.engineId === 'kqm'
-  return Boolean(data?.engine?.startsWith?.('KQMSim'))
-}
 
 function aggregateSeconds(damageArr, duration, bucketFrames) {
   if (!Array.isArray(damageArr) || !duration) return null
@@ -178,7 +174,7 @@ function SearchNoteBanner({ data }) {
   )
 }
 
-function StatsTab({ best, chars, extended }) {
+function StatsTab({ best, chars }) {
   const totals = {}
   for (const c of best.characters) {
     for (const [key, v] of Object.entries(c.reactions)) {
@@ -295,7 +291,6 @@ function StatsTab({ best, chars, extended }) {
               key={c.id}
               char={chars[i]}
               charStats={c}
-              extended={extended}
             />
           ))}
         </div>
@@ -304,7 +299,7 @@ function StatsTab({ best, chars, extended }) {
   )
 }
 
-function CharacterSourceBreakdown({ char, charStats, extended }) {
+function CharacterSourceBreakdown({ char, charStats }) {
   const [open, setOpen] = useState(false)
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
@@ -323,7 +318,7 @@ function CharacterSourceBreakdown({ char, charStats, extended }) {
             const pct = charStats.dps > 0 ? (100 * Number(v)) / charStats.dps : 0
             return (
               <div key={k} className="grid grid-cols-[minmax(0,1fr)_80px_48px_64px] items-center gap-2 text-[13px] py-0.5">
-                <span className="truncate">{reactions[k] ?? abilityName(charStats.id, k, undefined, extended)}</span>
+                <span className="truncate">{reactions[k] ?? abilityName(charStats.id, k, undefined)}</span>
                 <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                   <div className="h-full rounded-full bg-primary/70" style={{ width: `${Math.min(100, pct)}%` }} />
                 </div>
@@ -341,7 +336,6 @@ function RankingTab({ data, chars }) {
   const [copied, setCopied] = useState(false)
   const { ranking: rows, best: b, optimization: o } = data
   const nameOf = id => chars.find(c => c.id === id)?.name ?? id
-  const extension = isKqmEngine(data)
   const missing =
     o.traced < o.leaders
       ? `其中 ${o.leaders - o.traced} 套领先手法缺少逐帧记录，只用了常规统计。`
@@ -368,7 +362,7 @@ function RankingTab({ data, chars }) {
   function handleExport() {
     const link = document.createElement('a')
     link.href = URL.createObjectURL(new Blob([data.config], { type: 'text/plain' }))
-    link.download = extension ? 'kqmsim-team.txt' : 'gcsim-team.txt'
+    link.download = 'axis-team.txt'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
   }
@@ -483,8 +477,8 @@ function RankingTab({ data, chars }) {
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
-          本次引擎 · {data.engine}
-          {(extension || b.policy) && '。导出的配置需使用本项目的对应引擎运行。'}
+          {data.engine} · 版本 <code title={data.version}>{data.version?.slice(0, 12)}</code>
+          {' · '}批量首种子 {data.optimization?.firstSeed} · 单场种子 {data.sample?.seed}
         </p>
         <pre className="overflow-auto rounded-xl bg-[#f3f6f7] p-4 text-xs leading-relaxed">
           {data.config}
@@ -497,7 +491,6 @@ function RankingTab({ data, chars }) {
 export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTab }) {
   const [jumpReq, setJumpReq] = useState(null) // { frame, filter, fromTab, nonce }
   const b = data.best
-  const extended = isKqmEngine(data)
   const totalFrames = b.duration * 60
   const traceAvailable = !data.sample?.trace?.warning && data.sample?.trace?.frames === totalFrames
 
@@ -697,7 +690,6 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
               shares={Object.fromEntries(ranked.map(c => [c.id, b.dps ? 100 * c.dps / b.dps : 0]))}
               chars={chars}
               seconds={b.duration}
-              extended={extended}
               embedLedgers={false}
               jumpRequest={jumpReq}
               onOpenLedgerTab={targetTab => setTab(targetTab)}
@@ -762,13 +754,12 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                 totalFrames={totalFrames}
                 onJump={frame => jumpToTimeline(frame, 'aura', 'aura')}
                 actions={data.sample.actions}
-                extended={extended}
               />
             </TabsContent>
           )}
 
           <TabsContent value="stats">
-            <StatsTab best={b} chars={chars} extended={extended} />
+            <StatsTab best={b} chars={chars} />
           </TabsContent>
 
           <TabsContent value="ranking">
@@ -780,7 +771,6 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
               sample={data.sample}
               names={chars.map(c => c.name)}
               chars={chars}
-              extended={extended}
               onJumpToFrame={frame => jumpToTimeline(frame, 'all', 'hits')}
             />
           </TabsContent>

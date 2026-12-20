@@ -4,19 +4,12 @@ import { join } from 'node:path'
 import { execFile } from 'node:child_process'
 import { randomInt } from 'node:crypto'
 import { promisify } from 'node:util'
-import {
-  resolveEngineIdForTeam,
-  selectRuntimeForConfig,
-  selectRuntimeForTeam,
-  type EngineRuntime,
-  type RuntimeOptions,
-} from './engine-runtime.ts'
+import { verifyRuntime, type EngineRuntime, type RuntimeOptions } from './axis.ts'
 import { prepare } from './config.ts'
 import { plans, refinements } from './planner.ts'
 import { partyShield } from './shields.ts'
 import { startFlags } from '../public/settings.ts'
 import { parseSample } from './sample.ts'
-import { replay } from './replay.ts'
 import { effectWindows,sealMeter } from './effects.ts'
 import { energyReport } from './energy.ts'
 import { annotateHits } from './aura.ts'
@@ -31,22 +24,29 @@ export async function simulate(
   sample=false,
   signal?: AbortSignal,
   record=false,
-  firstSeed?: number,
-  runtime?: EngineRuntime
+  firstSeed?: number | string,
+  runtime?: EngineRuntime,
+  panel = false
 ) {
-  const engine=runtime ?? selectRuntimeForConfig(config)
+  const engine=runtime ?? verifyRuntime()
   const dir=await mkdtemp(join(tmpdir(),'teyvat-'))
   try {
     await writeFile(join(dir,'team.txt'),config)
-    const args=sample?['sample']:firstSeed==null?[]:['batch',String(firstSeed)]
+    const mode = panel ? 'panel' : sample ? (record ? 'replay' : 'sample') : 'batch'
+    if (typeof firstSeed === 'number' && !Number.isSafeInteger(firstSeed)) throw Error('请使用十进制种子字符串')
+    const args = firstSeed == null ? [mode] : [mode,String(firstSeed)]
     await run(engine.runner,args,{cwd:dir,timeout:18000,signal,windowsHide:true})
-    const result=JSON.parse(await readFile(join(dir,'out.json'),'utf8'))
-    if(sample && record)result.replay=await replay(result,dir,signal,engine.observer)
+    const result=JSON.parse(await readFile(join(dir,mode==='replay'?'trace.json':'out.json'),'utf8'))
+    if ((result.version ?? result.sim_version) !== engine.version) throw Error('模拟引擎版本已变化，请重启服务')
+    if (mode==='replay') {
+      const {config,character_details,initial_character,target_details,seed,version,total_damage,dps,...trace}=result
+      return {config,character_details,initial_character,target_details,seed,version,total_damage,dps,logs:trace.logs,replay:trace}
+    }
     return result
   } catch(e) {
     if(signal?.aborted) throw signal.reason
     if(e.killed) throw Error('手法计算超时')
-    const msg=(e.stderr || e.stdout || '').trim().split('\n').slice(0,2).join(' ')
+    const msg=(e.stderr || e.stdout || e.message || '').trim().split('\n').slice(0,2).join(' ')
     throw Error(msg.slice(0,260) || '引擎未返回结果，请检查配置')
   } finally {
     await rm(dir,{force:true,recursive:true})
@@ -69,11 +69,10 @@ export function summary(result) {
 }
 
 function readTimeline(raw,team,details) {
-  // Only the verified observer records individual reaction modifiers. replay()
-  // discards its logs when even one action, hit or crit fails to match.
-  const logs=details && !raw.replay?.warning ? raw.replay?.logs??raw.logs : raw.logs
+  const logs=raw.logs
   const sample: any=parseSample({seed:raw.seed,logs},details ? team : undefined)
   annotateHits(sample.hits,raw.replay)
+  sample.version=raw.version
   sample.energy=energyReport(raw.replay,team,sample.actions)
   sample.recovery=recoveryLog(raw.logs,team)
   return sample
@@ -91,12 +90,8 @@ export async function search(
   onProgress?: (ev: any) => void,
   runtimeOpts?: RuntimeOptions
 ) {
-  const prelimEngineId =
-    Array.isArray(input?.team) && input.team.length === 4
-      ? resolveEngineIdForTeam(input.team, runtimeOpts)
-      : 'standard'
-  const {team,base}=prepare(input, prelimEngineId)
-  const runtime=selectRuntimeForTeam(team, runtimeOpts)
+  const {team,base}=prepare(input)
+  const runtime=verifyRuntime(runtimeOpts)
   const started=Date.now()
   const firstSeed=randomInt(1,2**31)
   const deep=input.deep===true

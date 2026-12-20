@@ -124,7 +124,7 @@ function preview(item,summary,hit,names){
   summary.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})
 }
 
-export function hitRow(hit, names, id, extended=false) {
+export function hitRow(hit, names, id) {
   const item = el('details', 'hit-row')
   const summary = el('summary')
   const time = secondsAt(hit).toFixed(2) + '秒'
@@ -133,7 +133,7 @@ export function hitRow(hit, names, id, extended=false) {
   if (hit.crit) dmg.prepend(el('span', 'hit-crit', '暴击'))
   if (hit.shared) dmg.prepend(el('span', 'hit-shared', '共算'))
   const type=attackTypes[hit.tag]
-  const title=reactions[hit.ability] || abilityName(id,hit.ability,hit.tag,extended)
+  const title=reactions[hit.ability] || abilityName(id,hit.ability,hit.tag)
   const ability=type && !title.startsWith(type) && title!=='元素'+type ? type+' · '+title : title
   summary.append(el('time', '', time), el('span', '', names[hit.index]),
     el('span', 'hit-ability', ability), el('span', '', element),
@@ -146,7 +146,7 @@ export function hitRow(hit, names, id, extended=false) {
   return item
 }
 
-export function showHits(container, sample, names, chars, extended=false) {
+export function showHits(container, sample, names, chars) {
   const root = el('section', 'hit-view')
   container.replaceChildren(root)
   if (!sample?.hits?.length) {
@@ -194,7 +194,7 @@ export function showHits(container, sample, names, chars, extended=false) {
   let results, offset
   function appendRows() {
     const batch = results.slice(offset, offset + 60)
-    list.append(...batch.map(hit => hitRow(hit, names, chars?.[hit.index]?.id, extended)))
+    list.append(...batch.map(hit => hitRow(hit, names, chars?.[hit.index]?.id)))
     offset += batch.length
     more.hidden = offset >= results.length
     more.textContent = '展开更多 · 还剩 ' + (results.length - offset) + ' 条'

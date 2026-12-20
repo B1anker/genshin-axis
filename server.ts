@@ -4,11 +4,9 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   getPublicRuntimeInfo,
-  resolveEngineIdForTeam,
-  selectRuntimeForTeam,
   verifyRuntime,
   type RuntimeOptions,
-} from './lib/engine-runtime.ts'
+} from './lib/axis.ts'
 import { search } from './lib/engine.ts'
 import { initialPanel } from './lib/panel.ts'
 import { Invalid, prepare } from './lib/config.ts'
@@ -40,19 +38,9 @@ export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = default
   const enkaCache=new Map<string, { data: any; expires: number }>()
 
   function cachedPanel(input: any, signal?: AbortSignal){
-    const prelimEngineId =
-      Array.isArray(input?.team) && input.team.length === 4
-        ? resolveEngineIdForTeam(input.team, runtimeOpts)
-        : 'standard'
-    const {team}=prepare(input, prelimEngineId)
-    const runtime=selectRuntimeForTeam(team, runtimeOpts)
-    const key=JSON.stringify([
-      runtime.mode,
-      runtime.engineId,
-      runtime.buildId,
-      team.map(({id,level,cons,talents,weapon,weaponLevel,refine,sets,hp,unlocks,stats})=>
-        [id,level,cons,talents,weapon,weaponLevel,refine,sets,hp,unlocks,stats])
-    ])
+    const {base}=prepare(input)
+    const runtime=verifyRuntime(runtimeOpts)
+    const key=JSON.stringify([runtime.buildId,base,'panel','1'])
     if(panelCache.has(key)){
       const hit=panelCache.get(key)
       panelCache.delete(key)
@@ -189,11 +177,7 @@ export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = default
     }
     const parsed=JSON.parse(body)
     if(path==='/simulate' && (req.headers.accept||'').includes('text/event-stream')){
-      const prelimEngineId =
-        Array.isArray(parsed?.team) && parsed.team.length === 4
-          ? resolveEngineIdForTeam(parsed.team, runtimeOpts)
-          : 'standard'
-      prepare(parsed, prelimEngineId)
+      prepare(parsed)
       streaming=true
       res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-cache',...secHeaders})
       const send=(ev: string, data: any)=>{if(!ctrl.signal.aborted && !res.writableEnded)res.write(`event: ${ev}\ndata: ${JSON.stringify(data)}\n\n`)}

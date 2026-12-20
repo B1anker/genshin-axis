@@ -8,19 +8,17 @@ import {prepare} from '../lib/config.ts'
 import {initial} from '../public/settings.ts'
 import {build} from '../public/builds.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
-import {traceBinary} from '../scripts/trace.ts'
-import {rosterBinaries} from '../scripts/kqm.ts'
+import {axisExecutable} from '../lib/axis.ts'
 import {cases} from '../scripts/validation/ice.ts'
 import {energyLedger} from '../scripts/validation/energy-ledger.ts'
 import {energyView} from '../public/video-energy.ts'
 import video from '../examples/validation/energy.json' with {type:'json'}
 
-function observe(config,binary=traceBinary()){
-  assert.ok(binary,'请先运行 bun run trace 构建逐帧记录器')
+function observe(config,binary=axisExecutable()){
   const cwd=mkdtempSync(join(tmpdir(),'energy-ledger-'))
   try{
     writeFileSync(join(cwd,'team.txt'),config)
-    execFileSync(binary,['730003'],{cwd,timeout:30000})
+    execFileSync(binary,['replay','730003'],{cwd,timeout:30000})
     return JSON.parse(readFileSync(join(cwd,'trace.json'),'utf8'))
   }finally{
     rmSync(cwd,{recursive:true,force:true})
@@ -31,7 +29,7 @@ const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,x+' vs '+y)
 
 test('ice observer accounts for every particle batch, receipt and burst decision',()=>{
   const {config}=cases[0]
-  const trace=observe(config,rosterBinaries()?.observer??null)
+  const trace=observe(config,axisExecutable())
   const ledger=energyLedger(trace,config)
   assert.deepEqual(ledger.warnings,[])
   const particles=ledger.events.filter(e=>e.type==='particle')
@@ -60,7 +58,7 @@ test('ice observer accounts for every particle batch, receipt and burst decision
   }
 })
 
-test('standard observer keeps the true catcher on a simultaneous delivery, separates direct refunds and caps',()=>{
+test('Axis replay keeps the true catcher on a simultaneous delivery, separates direct refunds and caps',()=>{
   const input: any=initial(catalog,'雷神国家队')
   input.duration=20
   input.enemy.particles=0
