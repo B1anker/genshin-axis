@@ -9,7 +9,7 @@ import { initial, presets, startFlags } from '../public/settings.ts'
 import { prepare } from '../lib/config.ts'
 import { makeSlotDraft, toMemberBuild } from '../ui/src/components/calculator/CharacterEditDialog.tsx'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
-import { TimelineView } from '../ui/src/components/calculator/TimelineView.tsx'
+import { TimelineView, computeRowCoverage } from '../ui/src/components/calculator/TimelineView.tsx'
 import {
   MIN_SPAN_FRAMES,
   computeDamageStack,
@@ -95,6 +95,78 @@ test('the timeline left column uses real character avatars instead of party pano
     party.map(c => `/icons/characters/${c.icon}.png`)
   )
   assert.ok(!html.includes('/lab-party.webp') && !html.includes('lab-portrait'))
+})
+
+test('computeRowCoverage distinguishes always-on, gapped, low-uptime, and trigger-only rows', () => {
+  const always = computeRowCoverage([{ start: 0, end: 1200, instant: false }], 0, 1200)
+  assert.equal(always.isAlwaysOn, true)
+  assert.equal(always.uptimePct, 100)
+  assert.equal(always.hasGap, false)
+
+  const gapped = computeRowCoverage(
+    [
+      { start: 0, end: 580, instant: false },
+      { start: 600, end: 1200, instant: false },
+    ],
+    0,
+    1200
+  )
+  assert.equal(gapped.isAlwaysOn, false)
+  assert.equal(gapped.hasGap, true)
+  assert.equal(gapped.uptimePct, 98)
+
+  const lowUptime = computeRowCoverage([{ start: 100, end: 700, instant: false }], 0, 1200)
+  assert.equal(lowUptime.isAlwaysOn, false)
+  assert.equal(lowUptime.uptimePct, 50)
+
+  const triggerOnly = computeRowCoverage(
+    [
+      { start: 60, end: 61, instant: true },
+      { start: 120, end: 121, instant: true },
+    ],
+    0,
+    1200
+  )
+  assert.equal(triggerOnly.isAlwaysOn, false)
+  assert.equal(triggerOnly.instantCount, 2)
+  assert.equal(triggerOnly.uptimePct, 0)
+})
+
+test('timeline renders full-width Scheme C layout with always-on bar, counts, and open active effects', () => {
+  const sample = {
+    trace: { warning: 'no replay' },
+    actions: [],
+    hits: [],
+    effects: [
+      {
+        kind: 'set',
+        key: 'tom-4pc',
+        source: 0,
+        recipient: 0,
+        label: '千岩牢固 4件',
+        detail: '攻击力 +20%',
+        start: 0,
+        end: 3600,
+      },
+      {
+        kind: 'skill',
+        key: 'odette-snow-swans-dream',
+        source: 1,
+        recipient: 1,
+        label: '雪鹄之梦',
+        detail: '星烁反应伤害加成',
+        start: 60,
+        end: 420,
+      },
+    ],
+  }
+  const html = renderToStaticMarkup(createElement(TimelineView, { sample, chars: party, seconds: 60 }))
+  assert.match(html, /常驻生效 \(1\)/)
+  assert.match(html, /隐藏常驻/)
+  assert.match(html, /当前帧生效效果/)
+  assert.match(html, /实时面板/)
+  assert.match(html, /全部<span[^>]*>2<\/span>/)
+  assert.match(html, /雪鹄之梦/)
 })
 
 test('timeline drag pan and wheel zoom preserve cursor anchor and clamp within simulation bounds', () => {
