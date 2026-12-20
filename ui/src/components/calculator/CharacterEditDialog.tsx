@@ -33,7 +33,7 @@ import {
   compactName,
 } from '@/components/common/GenshinMedia'
 import { GearPickerDialog } from './GearPickerDialog'
-import { aggregate, build, mainOptions, subOptions } from '@public/builds.ts'
+import { aggregate, build, mainOptions, recommendedSets, subOptions } from '@public/builds.ts'
 import { allowedSwitches, switches } from '@public/mechanics.ts'
 import { maxRefine, weaponInfo } from '@public/gear.ts'
 import { effectStage } from '@public/sets.ts'
@@ -841,6 +841,7 @@ export function CharacterEditDialog({
                           ? `两件套 ${i + 1}`
                           : setModes.find(([k]) => k === setState.mode)?.[1]
                       const info = db.sets.find(s => s.id === id)
+                      const count = setState.mode === 'four' ? 4 : 2
                       const invalid = setInvalidIdx === i
                       const bonuses = info?.bonuses?.filter(
                         b => b.count === 2 || (b.count === 4 && setState.mode === 'four')
@@ -864,7 +865,8 @@ export function CharacterEditDialog({
                                 items: db.sets,
                                 selected: id,
                                 excluded: currentSelectedSets[1 - i] ?? '',
-                                count: setState.mode === 'four' ? 4 : 2,
+                                count,
+                                recommended: recommendedSets(char, count, parsedTeam),
                               })
                             }
                             className={cn(
@@ -1283,6 +1285,8 @@ export function CharacterEditDialog({
         excluded={gearPicker?.excluded ?? ''}
         initialRefine={gearPicker?.refine ?? 1}
         count={gearPicker?.count ?? 4}
+        recommended={gearPicker?.recommended}
+        characterName={compactName(char.name)}
         onChoose={(item, rank) => {
           if (gearPicker?.kind === 'weapon') handleChooseWeapon(item, rank)
           else if (gearPicker?.kind === 'set') handleChooseSet(gearPicker.slotIdx, item)

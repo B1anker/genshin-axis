@@ -13,6 +13,16 @@ export function slotIcon(i){
   return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${slots[i]}"/></svg>`
 }
 const rarity=item=>item.rarity??Math.max(...item.rarities)
+export function orderedGear<T extends {id: string; name: string; effects?: string[]}>(
+  items: T[], selected: string, excluded = '', recommended: string[] = []
+) {
+  const ranks = new Map(recommended.map((id, index) => [id, index]))
+  const rank = (id: string) => ranks.get(id) ?? recommended.length
+  return items.filter(item => item.id !== excluded).sort((a, b) =>
+    rank(a.id) - rank(b.id) ||
+    Number(b.id === selected) - Number(a.id === selected) ||
+    rarity(b) - rarity(a) || a.name.localeCompare(b.name, 'zh'))
+}
 const stars=item=>`<span class="stars rarity-${rarity(item)}" aria-label="${rarity(item)} 星">${'★'.repeat(rarity(item))}</span>`
 export function gearImage(item){
   return `<span class="gear-image rarity-${rarity(item)}"><img src="${esc(item.image)}" alt="" decoding="async"></span>`
@@ -71,8 +81,7 @@ export function pickGear({items,selected,excluded='',refine=1,count=4,choose}){
   const weapons=!!items[0].weaponType
   const kind=weapons?'武器':'圣遗物套装'
   const scope=weapons?items[0].weaponTypeName:count+' 件套'
-  const all=items.filter(w=>w.id!==excluded).sort((a,b)=>
-    Number(b.id===selected)-Number(a.id===selected)||rarity(b)-rarity(a)||a.name.localeCompare(b.name,'zh'))
+  const all=orderedGear(items,selected,excluded)
   const filters=[['','全部'],['5','5 星'],['4','4 星'],...(weapons?[['3','3 星'],['low','1–2 星']]:[])]
   const dlg=document.createElement('dialog')
   dlg.className='gear-dialog'

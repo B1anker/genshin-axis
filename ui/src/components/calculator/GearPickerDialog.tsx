@@ -11,8 +11,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { GearImage, RarityStars, SlotIcon, rarityOf } from '@/components/common/GenshinMedia'
-import { matchingGear, maxRefine, weaponInfo } from '@public/gear.ts'
+import { GearImage, RarityStars, SlotIcon } from '@/components/common/GenshinMedia'
+import { matchingGear, maxRefine, orderedGear, weaponInfo } from '@public/gear.ts'
+
+const noRecommendations: string[] = []
 
 export function GearPickerDialog({
   open,
@@ -22,23 +24,18 @@ export function GearPickerDialog({
   excluded = '',
   initialRefine = 1,
   count = 4,
+  recommended = noRecommendations,
+  characterName = '',
   onChoose,
 }) {
   const isWeapons = Boolean(items?.[0]?.weaponType)
   const kind = isWeapons ? '武器' : '圣遗物套装'
   const scope = isWeapons ? items[0].weaponTypeName : `${count} 件套`
 
-  const all = useMemo(() => {
-    if (!items?.length) return []
-    return items
-      .filter(w => w.id !== excluded)
-      .sort(
-        (a, b) =>
-          Number(b.id === selected) - Number(a.id === selected) ||
-          rarityOf(b) - rarityOf(a) ||
-          a.name.localeCompare(b.name, 'zh')
-      )
-  }, [items, excluded, selected])
+  const all = useMemo(
+    () => orderedGear(items ?? [], selected, excluded, recommended),
+    [items, excluded, selected, recommended]
+  )
 
   const filters = useMemo(
     () => [
@@ -100,9 +97,11 @@ export function GearPickerDialog({
         overlayClassName="z-[60]"
         className="z-[60] h-[min(740px,92dvh)] w-[min(960px,96vw)] max-h-[92dvh]"
       >
-        <DialogHeader>
+        <DialogHeader className="flex-wrap gap-y-1">
           <DialogTitle>选择{kind}</DialogTitle>
-          <Badge variant="secondary">{scope}</Badge>
+          <Badge variant="secondary">
+            {!isWeapons && characterName && `${characterName} · `}{scope}
+          </Badge>
         </DialogHeader>
 
         <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1.65fr)_minmax(0,1fr)] md:grid-cols-[minmax(0,1.86fr)_minmax(290px,1fr)] md:grid-rows-1">
@@ -163,6 +162,7 @@ export function GearPickerDialog({
               {shown.length ? (
                 shown.map(item => {
                   const pressed = currentItem?.id === item.id
+                  const suggested = recommended.includes(item.id)
                   const summary = isWeapons
                     ? weaponInfo(item).stat
                     : item.bonuses.find(b => b.count === 2)?.description
@@ -172,6 +172,7 @@ export function GearPickerDialog({
                       type="button"
                       title={item.name}
                       aria-label={item.name}
+                      aria-description={suggested ? `${characterName}推荐套装` : undefined}
                       aria-pressed={pressed}
                       onClick={() => setCurrentId(item.id)}
                       onDoubleClick={() => confirmSelection(item)}
@@ -183,13 +184,21 @@ export function GearPickerDialog({
                         'active:scale-[0.98]'
                       )}
                     >
-                      <div className="relative w-full">
+                      <div className={cn('relative w-full', !isWeapons && 'grid [&_img]:min-h-0')}>
                         <GearImage
                           item={item}
                           className="!h-[76px] !w-full !aspect-auto rounded-lg"
                         />
+                        {suggested && (
+                          <span className="absolute top-1 left-1 rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
+                            推荐
+                          </span>
+                        )}
                         {item.id === selected && (
-                          <span className="absolute top-1 left-1 rounded-md bg-[#283846]/80 px-1.5 py-0.5 text-[10px] text-white">
+                          <span className={cn(
+                            'absolute left-1 rounded-md bg-[#283846]/80 px-1.5 py-0.5 text-[10px] text-white',
+                            suggested ? 'bottom-1' : 'top-1'
+                          )}>
                             已装备
                           </span>
                         )}

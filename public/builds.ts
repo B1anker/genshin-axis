@@ -176,6 +176,86 @@ const examples = {
   zibai: ['fluteofezpitzal', night, def, def, cd],
 }
 
+const templateKey = (id: string) => id.replace(/^(aether|lumine)/, 'traveler')
+
+// The default four-piece build comes first. These are other ways to play
+// the character, including full sets for characters whose default is 2 + 2.
+const epochal = 'epochaladvent', empyrean = 'empyreansojourn', shadow = 'disenchantmentindeepshadow'
+const blizzard = 'blizzardstrayer', gladiator = 'gladiatorsfinale', echoes = 'echoesofanoffering'
+const flower = 'flowerofparadiselost', song = 'songofdayspast', instructor = 'instructor'
+const petra = 'archaicpetra', whispers = 'nighttimewhispersintheechoingwoods'
+const alternatives: Record<string, string[]> = {
+  anastasya: [shadow, 'heartofthefurnace'], danica: [shadow, tenacity],
+  lohen: [epochal, winds], mitya: [shadow], valeriy: [emblem], vesna: [vv],
+  traveleranemo: [gilded], travelercryo: ['heartofthefurnace', shadow],
+  travelerdendro: [noble], travelerelectro: [noble], travelergeo: [petra],
+  travelerhydro: [empyrean], travelerpyro: [codex],
+  aino: [deepwood, noble], albedo: [husk], alhaitham: [deepwood], aloy: [blizzard],
+  alyosha: [noble], amber: [instructor], aratakiitto: ['retracingbolide'], arlecchino: [gladiator],
+  baizhu: [clam, song], barbara: ['maidenbeloved'], beidou: [empyrean], bennett: [instructor],
+  candace: [emblem], charlotte: [song, clam], chasca: [hunter], chevreuse: [noble],
+  chiori: [husk], chongyun: [emblem, empyrean], citlali: [tenacity, instructor],
+  clorinde: ['thunderingfury', gladiator], collei: [noble], columbina: [aubade], cyno: [gilded],
+  dahlia: [instructor], dehya: ['vourukashasglow', emblem], diluc: [gilded], diona: [instructor],
+  dori: [clam], durin: [empyrean, noble], emilie: [deepwood], escoffier: [tenacity, empyrean],
+  eula: [shadow], faruzan: [tenacity], fischl: [winds, gilded], flins: [gilded],
+  freminet: [shadow], furina: [tenacity, empyrean], gaming: [crimson, 'longnightsoath'],
+  ganyu: [blizzard, epochal], gorou: ['theexile'], hutao: ['shimenawasreminiscence', gilded],
+  iansan: [noble], ifa: [scroll], illuga: [instructor], ineffa: [moon, gilded],
+  jahoda: [moon, song], jean: [noble], kaedeharakazuha: [instructor], kaeya: [blizzard, empyrean],
+  kamisatoayaka: [epochal, emblem], kamisatoayato: [gladiator, echoes], kaveh: [deepwood, gilded],
+  keqing: [gilded], kinich: ['unfinishedreverie'], kirara: [noble, instructor],
+  klee: [crimson], kujousara: [noble], kukishinobu: [gilded, tenacity],
+  lanyan: [noble], lauma: [moon, aubade], layla: [noble], linnea: [moon, husk],
+  lisa: [emblem], lynette: [noble], lyney: ['lavawalker'], mavuika: [scroll, crimson],
+  mika: [song, clam], mona: [tenacity, emblem], mualani: ['heartofdepth'],
+  nahida: [gilded, troupe], navia: [troupe], neuvillette: ['heartofdepth'],
+  nicole: [noble], nilou: [flower, gilded], ningguang: [whispers, noble], noelle: [hunter],
+  odette: [epochal, noble], ororon: [noble], prune: ['celestialgift'], qiqi: [tenacity],
+  raidenshogun: [empyrean, gilded], razor: [gladiator, winds], rosaria: [emblem, blizzard],
+  sandrone: [epochal], sangonomiyakokomi: [tenacity, flower], sayu: [noble],
+  sethos: [gilded], shenhe: [emblem], shikanoinheizou: [gilded], sigewinne: [clam],
+  skirk: [hunter, blizzard], sucrose: [instructor], tartaglia: ['heartofdepth'],
+  thoma: [gilded, noble], tighnari: [gilded, deepwood], varesa: [codex],
+  varka: [gladiator], venti: [winds], vodyanitsa: [clam], wanderer: ['shimenawasreminiscence'],
+  wriothesley: [blizzard, epochal], xiangling: [crimson, empyrean], xianyun: [song],
+  xiao: [hunter, 'longnightsoath'], xilonen: [petra, song], xingqiu: [empyrean, noble],
+  xinyan: [noble], yaemiko: [gilded, empyrean], yanfei: ['wandererstroupe'],
+  yaoyao: [tenacity], yelan: [empyrean], yoimiya: [echoes, crimson],
+  yumemizukimizuki: [gilded], yunjin: [noble], zhongli: [petra, deepwood], zibai: [husk],
+}
+
+// Match two-piece bonuses to the template's main stats, even when its
+// four-piece bonus would be inactive. Include pairs for stacking one stat.
+const pairsByStat: Record<string, string[]> = {
+  [atk]: [gladiator, 'shimenawasreminiscence'], [hp]: [tenacity, 'vourukashasglow'],
+  [def]: [husk, 'defenderswill'], [em]: [gilded, 'wandererstroupe'],
+  [er]: [emblem, empyrean], [healing]: [clam, song], [physical]: ['paleflame', 'bloodstainedchivalry'],
+  'pyro%': [crimson], 'hydro%': ['heartofdepth'], 'cryo%': [blizzard], 'geo%': [petra],
+  'electro%': ['thunderingfury'], 'dendro%': [deepwood], 'anemo%': [vv],
+}
+
+export function recommendedSets({id, element}, count: number, team: {id: string; sets: string[]}[] = []): string[] {
+  const key = templateKey(id)
+  const template = examples[key]
+  if (!template) return []
+  const [, set, sands = atk, cup, crown, focus] = template
+  if (count === 2) {
+    if (Array.isArray(set)) return [...set]
+    const stats = [sands, cup ?? element + '%', crown, focus]
+    const pairs = stats.map(stat => pairsByStat[stat]).filter(Boolean)
+    const choices = [set, ...pairs.map(ids => ids[0]), ...pairs.flat()]
+    return [...new Set<string>(choices)].slice(0, 4)
+  }
+  const other = alternatives[key] ?? []
+  // Match the double Cryo / double Electro preset when a teammate already
+  // provides the non-stacking Heart of the Furnace party bonus.
+  if (id === 'danica' && team.some(c => c.id !== id && c.sets[0] === set && c.sets[1] === set)) {
+    return [...other]
+  }
+  return Array.isArray(set) ? [...other] : [set, ...other]
+}
+
 // Five +20 pieces with 8 or 9 rolls each, counted including the initial lines.
 const distributions = [[3, 3, 1, 2], [2, 3, 2, 1], [2, 2, 2, 2], [3, 2, 1, 2], [3, 2, 2, 1]]
 // These builds exceed 100% CR when their own four-piece effect is up, even
@@ -205,7 +285,7 @@ function piece(main, slot, priorities, cup, preferCD) {
 }
 
 export function build({id, element, weaponType}, catalog) {
-  const key = id.replace(/^(aether|lumine)/, 'traveler')
+  const key = templateKey(id)
   const [weapon, set, sands = atk, cup, crown = 'cr', focus] = examples[key]
   const gear = catalog.weapons.find(item => item.id === weapon && item.weaponType === weaponType)
   if (!gear) throw new Error('武器与角色不匹配 ' + id + ' / ' + weapon)
