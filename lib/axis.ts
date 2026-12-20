@@ -24,8 +24,8 @@ export function sourceHash() {
   for (const path of files.sort()) hash.update(path).update('\0').update(hashFile(join(moduleDir,path)))
   return source = hash.digest('hex')
 }
-export function fingerprint(goVersion: string) {
-  return createHash('sha256').update([sourceHash(),goVersion,process.platform,process.arch].join('/')).digest('hex')
+export function fingerprint(goVersion: string, platform: string = process.platform, arch: string = process.arch) {
+  return createHash('sha256').update([sourceHash(),goVersion,platform,arch].join('/')).digest('hex')
 }
 
 export interface RuntimeOptions { engineRoot?: string }

@@ -1,43 +1,10 @@
-import {readFileSync} from 'node:fs'
+import formulaData from './active-formulas.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
 import {appliedSource} from './hit-effects.ts'
 
 const elements = {pyro:'火',hydro:'水',anemo:'风',electro:'雷',cryo:'冰',geo:'岩',dendro:'草',physical:'物理'}
 const close = (a,b) => Math.abs(a-b) <= Math.max(1e-9,Math.abs(b)*1e-12)
 const weaponNames = new Map(catalog.weapons.map(w => [w.id,w.name]))
-
-const charAscCache = new Map<string, Record<string, any>>()
-function charAscStat(member: any) {
-  const id = member?.id
-  if (!id || member?.level == null) return null
-  let byLevel = charAscCache.get(id)
-  if (!byLevel) {
-    try {
-      const raw = JSON.parse(readFileSync(new URL(`../data/characters/${id}.json`, import.meta.url), 'utf8'))
-      byLevel = raw.statsByLevel ?? {}
-    } catch {
-      byLevel = {}
-    }
-    charAscCache.set(id, byLevel)
-  }
-  return byLevel[String(member.level)]?.ascensionStat ?? null
-}
-
-let weaponSubCache: Map<string, Record<string, any>> | null = null
-function weaponSubStat(member: any) {
-  const id = member?.weapon
-  if (!id || member?.weaponLevel == null) return null
-  if (!weaponSubCache) {
-    weaponSubCache = new Map()
-    try {
-      const list = JSON.parse(readFileSync(new URL('../data/weapons.json', import.meta.url), 'utf8'))
-      for (const w of list) weaponSubCache.set(w.id, w.statsByLevel ?? {})
-    } catch {
-      // leave empty
-    }
-  }
-  return weaponSubCache.get(id)?.[String(member.weaponLevel)]?.substat ?? null
-}
 
 // Inputs must reproduce the observed increment before the UI can present a
 // formula. Never solve for a missing stat or stack count from the final damage.
@@ -165,8 +132,8 @@ function baseCritSources(amount: number, hit: any, member: any, statType: 'cr' |
   const base = statType === 'cr' ? 0.05 : 0.5
   const art = Number(((member.stats?.[statType] ?? 0)/100).toFixed(5))
   const propKey = statType === 'cr' ? 'FIGHT_PROP_CRITICAL' : 'FIGHT_PROP_CRITICAL_HURT'
-  const ascStat = charAscStat(member)
-  const weapStat = weaponSubStat(member)
+  const ascStat = formulaData.characters[member.id]?.ascension?.[member.level]
+  const weapStat = formulaData.weapons[member.weapon]?.[member.weaponLevel]
   const asc = ascStat?.key === propKey && Number.isFinite(ascStat.value) ? ascStat.value : 0
   const weap = weapStat?.key === propKey && Number.isFinite(weapStat.value) ? weapStat.value : 0
   const intrinsic = amount - art

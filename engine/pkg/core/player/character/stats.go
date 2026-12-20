@@ -1,6 +1,7 @@
 package character
 
 import (
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -160,7 +161,9 @@ func (c *CharWrapper) SelectStat(nonExtra bool, stat ...attributes.Stat) attribu
 
 func (c *CharWrapper) MaxHP() float64 {
 	stats := c.SelectStat(false, attributes.BaseHP, attributes.HPP, attributes.HP)
-	return stats.MaxHP()
+	// Keep HP rounding identical on targets with and without hardware FMA.
+	// A single ulp can change whether a later drain crosses a skill threshold.
+	return math.FMA(stats[attributes.BaseHP], 1+stats[attributes.HPP], stats[attributes.HP])
 }
 
 func (c *CharWrapper) TotalAtk() float64 {

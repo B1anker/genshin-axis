@@ -1,6 +1,8 @@
 package character
 
 import (
+	"math"
+
 	"github.com/genshinsim/gcsim/pkg/core/event"
 )
 
@@ -23,7 +25,8 @@ func (c *Character) SetHPByRatio(r float64) {
 }
 
 func (c *Character) ModifyHPByAmount(amt float64) {
-	newHP := c.CurrentHP() + amt
+	// As in CharWrapper.MaxHP, make the fused rounding explicit even on wasm.
+	newHP := math.FMA(c.currentHPRatio, c.MaxHP(), amt)
 	c.SetHPByAmount(newHP)
 }
 

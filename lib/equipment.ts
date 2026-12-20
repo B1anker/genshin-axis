@@ -1,5 +1,8 @@
 import { lstatSync, readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { brotliCompressSync, constants } from 'node:zlib'
 import base from '../public/catalog.json' with {type:'json'}
+import { gearSearchText, maxRefine, weaponInfo } from '../public/gear.ts'
 
 const data=new URL('../data/',import.meta.url)
 const json=file=>JSON.parse(readFileSync(new URL(file,data),'utf8'))
@@ -51,4 +54,45 @@ export function loadEquipment(){
       }))}
   })
   return {catalog:{...base,characters,weapons,sets},images}
+}
+
+// The calculator needs a roster for the pickers and stable IDs to import
+// arbitrary teams. Only the open panel/editor needs localized details.
+export function splitEquipment(catalog: ReturnType<typeof loadEquipment>['catalog']) {
+  const encode = (value: unknown) => {
+    const raw = Buffer.from(JSON.stringify(value))
+    const br = brotliCompressSync(raw, { params: { [constants.BROTLI_PARAM_QUALITY]: 6 } })
+    return { raw, br }
+  }
+  const parts = new Map<string, ReturnType<typeof encode>>()
+  const hash = createHash('sha256')
+  function add(key: string, value: unknown) {
+    const data = encode(value)
+    hash.update(key).update('\0').update(data.raw)
+    parts.set(key + '.json', data)
+  }
+  const characters = catalog.characters.map(({ skills, constellations, ...item }) => {
+    add('char-' + item.id, { skills, constellations })
+    return { ...item, skills: skills.map(({ kind, skillId }) => ({ kind, skillId })) }
+  })
+  const weapons = catalog.weapons.map(w => {
+    const { statsByLevel, passive, effects, ...item } = w
+    const { level, stat } = weaponInfo(w)
+    add('weapon-' + w.id, { statsByLevel: { [level]: statsByLevel[level] }, passive, effects })
+    return { ...item, maxRefine: maxRefine(w), summary: stat }
+  })
+  const sets = catalog.sets.map(({ bonuses, pieces, ...item }) => {
+    add('set-' + item.id, { bonuses, pieces })
+    return { ...item, summary: bonuses.find(b => b.count === 2)?.description ?? '' }
+  })
+  // Search matches all refinement ranks. Fetch the searchable text only
+  // once a query is entered, scoped to the open picker.
+  for (const type of new Set(weapons.map(w => w.weaponType))) {
+    const list = catalog.weapons.filter(w => w.weaponType === type)
+    add('search-' + type, Object.fromEntries(list.map(w => [w.id, gearSearchText(w)])))
+  }
+  add('search-sets', Object.fromEntries(catalog.sets.map(s => [s.id, gearSearchText(s)])))
+  const partsPath = '/catalog-parts/' + hash.digest('hex') + '/'
+  const index = encode({ ...catalog, characters, weapons, sets, partsPath })
+  return { index, parts, partsPath }
 }

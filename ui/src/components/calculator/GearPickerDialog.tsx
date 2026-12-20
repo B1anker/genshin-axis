@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useCatalogPart } from '@/lib/catalog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
@@ -17,6 +18,7 @@ import { matchingGear, maxRefine, orderedGear, weaponInfo } from '@public/gear.t
 const noRecommendations: string[] = []
 
 export function GearPickerDialog({
+  partsPath = '',
   open,
   onOpenChange,
   items,
@@ -54,28 +56,33 @@ export function GearPickerDialog({
 
   const [query, setQuery] = useState('')
   const [starFilter, setStarFilter] = useState('')
-  const [currentId, setCurrentId] = useState(selected)
+  const [currentId, setCurrentId] = useState<string>()
   const [refineState, setRefineState] = useState({ id: selected, rank: initialRefine || 1 })
   const inputRef = useRef(null)
   const gridRef = useRef(null)
   const previewRef = useRef(null)
 
   useEffect(() => {
-    if (open) {
-      setQuery('')
-      setStarFilter('')
-      setCurrentId(selected)
-      setRefineState({ id: selected, rank: initialRefine || 1 })
-      setTimeout(() => inputRef.current?.focus(), 40)
-    }
+    setQuery('')
+    setStarFilter('')
+    setCurrentId(undefined)
+    setRefineState({ id: selected, rank: initialRefine || 1 })
+    if (!open) return
+    const timer = setTimeout(() => inputRef.current?.focus(), 40)
+    return () => clearTimeout(timer)
   }, [open, selected, initialRefine])
 
-  const shown = useMemo(() => matchingGear(all, query, starFilter), [all, query, starFilter])
+  const search = useCatalogPart(partsPath, open && query.trim() ? 'search-' + (isWeapons ? items[0].weaponType : 'sets') : '')
+  const shown = useMemo(
+    () => !open || search.status ? [] : matchingGear(all, query, starFilter, search.data),
+    [open, all, query, starFilter, search.status, search.data]
+  )
 
   const currentItem = useMemo(() => {
-    const match = shown.find(x => x.id === currentId)
+    const match = shown.find(x => x.id === (currentId ?? selected))
     return match ?? shown[0] ?? null
-  }, [shown, currentId])
+  }, [shown, currentId, selected])
+  const detail = useCatalogPart(partsPath, currentItem ? (isWeapons ? 'weapon-' : 'set-') + currentItem.id : '')
 
   const refineOf = item =>
     !item
@@ -170,13 +177,15 @@ export function GearPickerDialog({
               aria-label={`${kind}列表`}
               className="grid flex-1 content-start grid-cols-3 gap-2 overflow-y-auto pb-4 pr-1 sm:grid-cols-4 thin-scrollbar"
             >
-              {shown.length ? (
+              {search.status ? (
+                <div className="col-span-full text-xs">{search.status}</div>
+              ) : shown.length ? (
                 shown.map(item => {
                   const pressed = currentItem?.id === item.id
                   const suggested = recommended.includes(item.id)
-                  const summary = isWeapons
+                  const summary = item.summary ?? (isWeapons
                     ? weaponInfo(item).stat
-                    : item.bonuses.find(b => b.count === 2)?.description
+                    : item.bonuses.find(b => b.count === 2)?.description)
                   return (
                     <button
                       key={item.id}
@@ -244,9 +253,9 @@ export function GearPickerDialog({
             aria-live="polite"
             className="overflow-y-auto border-t border-border bg-[#f6f8f8] p-4 md:border-t-0 md:border-l md:p-5 thin-scrollbar"
           >
-            {currentItem ? (
+            {detail.status ? detail.status : currentItem ? (
               <GearDetailPreview
-                item={currentItem}
+                item={detail.data ? { ...currentItem, ...detail.data } : currentItem}
                 isWeapons={isWeapons}
                 refine={refine}
                 count={count}

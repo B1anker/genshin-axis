@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite'
+import { defineConfig, normalizePath } from 'vite'
+import formulaData from './lib/formula-data.ts'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
@@ -9,6 +10,26 @@ const root = fileURLToPath(new URL('.', import.meta.url))
 export default defineConfig({
   publicDir: false,
   plugins: [react(), tailwindcss()],
+  worker: {
+    format: 'es',
+    plugins: () => [{
+      name: 'axis-formula-data',
+      load(id) {
+        if (id === normalizePath(resolve(root, 'lib/active-formulas.ts'))) {
+          return 'export default { characters: {}, weapons: {} }'
+        }
+        if (id === normalizePath(resolve(root, 'lib/formula-data.ts'))) {
+          return 'export default ' + JSON.stringify(formulaData)
+        }
+      },
+    }],
+    rollupOptions: {
+      output: {
+        entryFileNames: 'ui-asset-[name]-[hash].mjs',
+        chunkFileNames: 'ui-asset-axis-worker-[hash].mjs',
+      },
+    },
+  },
   resolve: {
     alias: {
       '@': resolve(root, 'ui/src'),

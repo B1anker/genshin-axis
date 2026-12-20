@@ -3,6 +3,8 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"math"
+	"os"
 	"strings"
 	"testing"
 )
@@ -13,6 +15,48 @@ type combatEvent struct {
 	Actor int `json:"char_index"`
 	Msg   string
 	Logs  map[string]any
+}
+
+// These two sequences land just above and below half HP on the original
+// arm64 build. A change in rounding can flip Furina's next drain on wasm.
+func TestFurinaDrainThreshold(t *testing.T) {
+	cfg, err := os.ReadFile(fixtures + "/inputs/10.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		seed           uint64
+		hpFrame, drain int
+		wantDrain      bool
+	}{
+		{17, 2915, 2925, true},
+		{18, 2389, 2448, false},
+	} {
+		r, err := sample(string(cfg), tc.seed, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var events []combatEvent
+		if err := json.Unmarshal(r.Logs, &events); err != nil {
+			t.Fatal(err)
+		}
+		var ratio float64
+		drained := false
+		for _, e := range events {
+			if e.Actor != 0 || e.Event != "hurt" {
+				continue
+			}
+			if e.Frame == tc.hpFrame {
+				ratio = e.Logs["current_hp_ratio"].(float64)
+			}
+			if e.Frame == tc.drain && e.Msg == "Salon Solitaire" {
+				drained = true
+			}
+		}
+		if math.Abs(ratio-0.5) > 1e-14 || drained != tc.wantDrain {
+			t.Errorf("seed %d: HP ratio %v, drained %t", tc.seed, ratio, drained)
+		}
+	}
 }
 
 func combatLog(t *testing.T, cfg string, seed uint64) []combatEvent {

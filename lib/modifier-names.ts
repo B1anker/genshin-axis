@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import formulaData from './active-formulas.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
 
 const names = list => new Map(list.map(item => [item.id, item.name]))
@@ -48,33 +48,9 @@ const weaponId = key => {
 }
 const traveler = id => id.replace(/^(aether|lumine)/,'traveler')
 
-const charTalentCache = new Map<string, { passives: string[]; constellations: string[] }>()
-function loadCharacterTalents(charId: string) {
-  if (!charId) return { passives: [], constellations: [] }
-  const cached = charTalentCache.get(charId)
-  if (cached) return cached
-  const candidates = [charId]
-  if (charId.startsWith('traveler')) candidates.push(charId.replace(/^traveler/, 'aether'))
-  for (const fileId of candidates) {
-    try {
-      const raw = JSON.parse(readFileSync(new URL(`../data/characters/${fileId}.json`, import.meta.url), 'utf8'))
-      const entry = {
-        passives: Array.isArray(raw.passives) ? raw.passives.map((p: any) => p?.name ?? '') : [],
-        constellations: Array.isArray(raw.constellations) ? raw.constellations.map((c: any) => c?.name ?? '') : [],
-      }
-      charTalentCache.set(charId, entry)
-      return entry
-    } catch {
-      // try next candidate
-    }
-  }
-  const empty = { passives: [], constellations: [] }
-  charTalentCache.set(charId, empty)
-  return empty
-}
-
 export function talentLabel(charId: string, code: string): string {
-  const { passives, constellations } = loadCharacterTalents(charId)
+  const entry = formulaData.characters[charId] ?? formulaData.characters[charId?.replace(/^traveler/, 'aether')]
+  const { passives = [], constellations = [] } = entry ?? {}
   if (code === 'a1') return passives[0] ? `1阶突破天赋 · ${passives[0]}` : '1阶突破天赋'
   if (code === 'a4') return passives[1] ? `4阶突破天赋 · ${passives[1]}` : '4阶突破天赋'
   if (code === 'passive') return passives[2] ? `固有天赋 · ${passives[2]}` : '固有天赋'
