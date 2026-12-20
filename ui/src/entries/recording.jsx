@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
+import { ThemeToggleButton } from '@/lib/theme'
 import { filterRows, rowsCsv, probeCsv, cohortCsv, timingCsv, timingHitCsv } from '@public/recording.mjs'
 import { evidence, gapReport, crossReport } from '@public/recording-events.mjs'
 import { elementNames, fmt, reactions } from '@public/ui.mjs'
@@ -627,6 +628,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
             <Button size="sm" asChild>
               <a href="/?preset=recording">载入录像配装</a>
             </Button>
+            <ThemeToggleButton className="text-muted-foreground hover:text-foreground" />
           </nav>
         </div>
       </header>

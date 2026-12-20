@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { AlertTriangle, ChevronDown, ChevronRight, Loader2, Minus, Play, Plus, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -30,6 +30,7 @@ import {
   RarityStars,
   SlotIcon,
   StatGrid,
+  compactName,
 } from '@/components/common/GenshinMedia'
 import { GearPickerDialog } from './GearPickerDialog'
 import { aggregate, build, mainOptions, subOptions } from '@public/builds.mjs'
@@ -39,6 +40,17 @@ import { effectStage } from '@public/sets.mjs'
 import { bonusText, combatSkills, effectiveInput } from '@public/talent-editor.mjs'
 import { talentBonuses } from '@public/talents.mjs'
 import { attr, dec } from '@public/ui.mjs'
+import {
+  artifactRollTiers,
+  buildMetrics,
+  extractSubstatRolls,
+  packSubstatRolls,
+  pieceMetrics,
+  quickSubKeys,
+  rollValues,
+  subCap,
+  suggestedRollsForChar,
+} from '@public/quick-build.mjs'
 
 const slotNames = ['生之花', '死之羽', '时之沙', '空之杯', '理之冠']
 const setModes = [
@@ -57,138 +69,239 @@ function setsToState(sets) {
   }
 }
 
-export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db, onApply }) {
-  const char = useMemo(
-    () => db.characters.find(c => c.id === memberBuild?.id),
-    [db.characters, memberBuild?.id]
+function readSets(setState) {
+  const [a = '', b = ''] = setState.drafts[setState.mode] ?? []
+  return setState.mode === 'four' ? [a, a] : [a, b]
+}
+
+function makeSlotDraft(memberBuild, charId) {
+  const unlocks = Object.entries(switches(charId))
+  return {
+    draft: {
+      level: String(memberBuild.level),
+      hp: String(memberBuild.hp ?? 100),
+      cons: String(memberBuild.cons),
+      talents: memberBuild.talents.map(String),
+      unlocks: Object.fromEntries(unlocks.map(([k]) => [k, memberBuild.unlocks?.[k] !== false])),
+      weapon: memberBuild.weapon,
+      weaponLevel: String(memberBuild.weaponLevel),
+      refine: String(memberBuild.refine),
+      pieces: structuredClone(memberBuild.pieces),
+    },
+    setState: setsToState(memberBuild.sets),
+  }
+}
+
+function toMemberBuild(slotEntry, baseMember, db) {
+  const { draft, setState } = slotEntry
+  const char = db.characters.find(c => c.id === baseMember.id)
+  const charWeapons = db.weapons.filter(w => w.weaponType === char.weaponType)
+  const equipped = charWeapons.find(w => w.id === draft.weapon) ?? charWeapons[0]
+  return {
+    id: char.id,
+    level: Number(draft.level),
+    cons: Number(draft.cons),
+    talents: draft.talents.map(Number),
+    hp: Number(draft.hp),
+    unlocks: draft.unlocks,
+    weapon: equipped.id,
+    weaponLevel: Number(draft.weaponLevel),
+    refine: Number(draft.refine),
+    sets: readSets(setState),
+    pieces: draft.pieces.map(p => ({
+      main: p.main,
+      value: Number(p.value) || 0,
+      subs: p.subs.map(([k, v]) => [k, Number(v) || 0]),
+    })),
+    ...(baseMember.technique ? { technique: baseMember.technique } : {}),
+  }
+}
+
+function validatePieces(pieces) {
+  const errors = new Map() // key: `${pieceIdx}-${subIdx}` -> msg
+  const pieceErrors = []
+  for (const [i, p] of pieces.entries()) {
+    const used = new Set([p.main])
+    for (const [j, [k, raw]] of p.subs.entries()) {
+      const v = Number(raw) || 0
+      if (!v) continue
+      const cap = subCap(k)
+      if (k === p.main) {
+        const msg = `${slotNames[i]}副词条「${attr[k]}」与主词条冲突`
+        errors.set(`${i}-${j}`, msg)
+        pieceErrors.push(msg)
+      } else if (used.has(k)) {
+        const msg = `${slotNames[i]}存在重复副词条「${attr[k]}」`
+        errors.set(`${i}-${j}`, msg)
+        pieceErrors.push(msg)
+      } else if (v < 0 || v > cap) {
+        const msg = `${slotNames[i]}的「${attr[k]}」超出上限（最大 ${cap}）`
+        errors.set(`${i}-${j}`, msg)
+        pieceErrors.push(msg)
+      } else {
+        used.add(k)
+      }
+    }
+  }
+  return { errors, firstError: pieceErrors[0] ?? '' }
+}
+
+export function CharacterEditDialog({
+  open,
+  onOpenChange,
+  initialSlot = 0,
+  state,
+  db,
+  onApplyTeam,
+}) {
+  const [slotIndex, setSlotIndex] = useState(initialSlot ?? 0)
+  const [slots, setSlots] = useState([])
+  const [artifactMode, setArtifactMode] = useState('pieces') // 'pieces' | 'quick'
+  const [gearPicker, setGearPicker] = useState(null)
+  const [passiveOpen, setPassiveOpen] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
+  const [setInvalidIdx, setSetInvalidIdx] = useState(-1)
+  const [discardConfirm, setDiscardConfirm] = useState(false)
+  const [previewState, setPreviewState] = useState({ status: 'loading', panel: null, error: '' })
+  const formRef = useRef(null)
+
+  useEffect(() => {
+    if (open && state?.team?.length === 4) {
+      setSlotIndex(initialSlot ?? 0)
+      setSlots(state.team.map(m => makeSlotDraft(m, m.id)))
+      setErrorMsg('')
+      setSetInvalidIdx(-1)
+      setPassiveOpen(false)
+      setDiscardConfirm(false)
+      setPreviewState({ status: 'loading', panel: null, error: '' })
+    }
+  }, [open, initialSlot, state?.team])
+
+  const teamMembers = useMemo(
+    () => (state?.team ?? []).map(b => db.characters.find(c => c.id === b.id)),
+    [state?.team, db.characters]
   )
+
+  const activeSlot = slots[slotIndex]
+  const memberBuild = state?.team?.[slotIndex]
+  const char = teamMembers[slotIndex]
+
   const charWeapons = useMemo(
     () => (char ? db.weapons.filter(w => w.weaponType === char.weaponType) : []),
     [db.weapons, char]
   )
   const unlocks = useMemo(() => (char ? Object.entries(switches(char.id)) : []), [char])
 
-  const [draft, setDraft] = useState(null)
-  const [setState, setSetState] = useState({ mode: 'four', drafts: { four: [''] } })
-  const [gearPicker, setGearPicker] = useState(null)
-  const [passiveOpen, setPassiveOpen] = useState(false)
-  const [errorMsg, setErrorMsg] = useState('')
-  const [setInvalidIdx, setSetInvalidIdx] = useState(-1)
-  const [previewState, setPreviewState] = useState({ status: 'loading', panel: null, error: '' })
-  const formRef = useRef(null)
-
-  function initFromBuild(b) {
-    setDraft({
-      level: String(b.level),
-      hp: String(b.hp ?? 100),
-      cons: String(b.cons),
-      talents: b.talents.map(String),
-      unlocks: Object.fromEntries(unlocks.map(([k]) => [k, b.unlocks?.[k] !== false])),
-      weapon: b.weapon,
-      weaponLevel: String(b.weaponLevel),
-      refine: String(b.refine),
-      pieces: structuredClone(b.pieces),
-    })
-    setSetState(setsToState(b.sets))
-    setErrorMsg('')
-    setSetInvalidIdx(-1)
-    setPassiveOpen(false)
-  }
-
-  useEffect(() => {
-    if (open && memberBuild && char) {
-      initFromBuild(memberBuild)
-    }
-  }, [open, memberBuild, char])
-
   const equipped = useMemo(
-    () => charWeapons.find(w => w.id === draft?.weapon) ?? charWeapons[0],
-    [charWeapons, draft?.weapon]
+    () => charWeapons.find(w => w.id === activeSlot?.draft?.weapon) ?? charWeapons[0],
+    [charWeapons, activeSlot?.draft?.weapon]
   )
 
-  const currentSelectedSets = setState.drafts[setState.mode] ?? []
+  const parsedTeam = useMemo(() => {
+    if (!slots.length || !state?.team?.length) return null
+    return state.team.map((m, i) => toMemberBuild(slots[i], m, db))
+  }, [slots, state?.team, db])
 
-  function currentReadSets() {
-    const [a = '', b = ''] = setState.drafts[setState.mode] ?? []
-    return setState.mode === 'four' ? [a, a] : [a, b]
-  }
+  const dirtySlots = useMemo(() => {
+    if (!parsedTeam || !state?.team) return [false, false, false, false]
+    return parsedTeam.map((b, i) => {
+      const orig = state.team[i]
+      const cleanOrig = toMemberBuild(makeSlotDraft(orig, orig.id), orig, db)
+      return JSON.stringify(b) !== JSON.stringify(cleanOrig)
+    })
+  }, [parsedTeam, state?.team, db])
 
-  const parsedBuild = useMemo(() => {
-    if (!draft || !char) return null
-    return {
-      id: char.id,
-      level: Number(draft.level),
-      cons: Number(draft.cons),
-      talents: draft.talents.map(Number),
-      hp: Number(draft.hp),
-      unlocks: draft.unlocks,
-      weapon: equipped.id,
-      weaponLevel: Number(draft.weaponLevel),
-      refine: Number(draft.refine),
-      sets: currentReadSets(),
-      pieces: draft.pieces.map(p => ({
-        main: p.main,
-        value: Number(p.value) || 0,
-        subs: p.subs.map(([k, v]) => [k, Number(v) || 0]),
-      })),
-    }
-  }, [draft, char, equipped, setState])
+  const hasUnsaved = dirtySlots.some(Boolean)
 
-  // Debounced live panel preview
+  // Debounced live panel preview (retains previous panel while updating to prevent layout flash)
+  const previewPayloadKey = useMemo(() => (parsedTeam ? JSON.stringify(parsedTeam) : ''), [parsedTeam])
+
   useEffect(() => {
-    if (!open || !parsedBuild || !char || !state) return
-    const invalidTalent = draft.talents.some(v => {
+    if (!open || !parsedTeam || !activeSlot || !char || !state) return
+    const invalidTalent = activeSlot.draft.talents.some(v => {
       const n = Number(v)
       return !Number.isInteger(n) || n < 1 || n > 10
     })
     if (invalidTalent) {
-      setPreviewState({
+      setPreviewState(prev => ({
+        ...prev,
         status: 'invalid',
-        panel: null,
         error: '基础天赋等级可填 1 至 10。请在天赋栏核对加成后的等级。',
-      })
+      }))
       return
     }
-    setPreviewState(prev => ({ ...prev, status: 'loading' }))
+    const { firstError } = validatePieces(activeSlot.draft.pieces)
+    if (firstError) {
+      setPreviewState(prev => ({ ...prev, status: 'invalid', error: firstError }))
+      return
+    }
+    setPreviewState(prev => ({ ...prev, status: 'loading', error: '' }))
     const ctrl = new AbortController()
     const timer = setTimeout(async () => {
       try {
-        const idx = state.team.findIndex(b => b.id === char.id)
-        const team = state.team.map((b, j) => (j === idx ? parsedBuild : b))
         const res = await fetch('/panel', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...state, team }),
+          body: JSON.stringify({ ...state, team: parsedTeam }),
           signal: ctrl.signal,
         })
         const data = await res.json()
         if (!res.ok) throw Error(data.error)
         if (!ctrl.signal.aborted) {
-          setPreviewState({ status: 'ready', panel: data.characters[idx], error: '' })
+          setPreviewState({ status: 'ready', panel: data.characters[slotIndex], error: '' })
         }
       } catch (e) {
         if (!ctrl.signal.aborted) {
-          setPreviewState({ status: 'error', panel: null, error: e.message })
+          setPreviewState(prev => ({ ...prev, status: 'error', error: e.message }))
         }
       }
-    }, 180)
+    }, 280)
     return () => {
       clearTimeout(timer)
       ctrl.abort()
     }
-  }, [open, parsedBuild, char, state])
+  }, [open, previewPayloadKey, slotIndex])
 
-  if (!char || !draft || !equipped) return null
+  if (!char || !activeSlot || !equipped || !memberBuild) return null
+
+  const { draft, setState } = activeSlot
+  const currentSelectedSets = setState.drafts[setState.mode] ?? []
+
+  function updateDraft(updater) {
+    setErrorMsg('')
+    setDiscardConfirm(false)
+    setSlots(prev =>
+      prev.map((s, idx) => (idx === slotIndex ? { ...s, draft: updater(s.draft) } : s))
+    )
+  }
+
+  function updateSetState(updater) {
+    setSetInvalidIdx(-1)
+    setErrorMsg('')
+    setDiscardConfirm(false)
+    setSlots(prev =>
+      prev.map((s, idx) => (idx === slotIndex ? { ...s, setState: updater(s.setState) } : s))
+    )
+  }
+
+  function requestClose() {
+    if (hasUnsaved && !discardConfirm) {
+      setDiscardConfirm(true)
+      return
+    }
+    setDiscardConfirm(false)
+    onOpenChange(false)
+  }
 
   const consList = char.id === 'aloy' ? [] : char.constellations
   const consNum = Number(draft.cons)
   const validCons = Number.isInteger(consNum) && consNum >= 0 && consNum <= consList.length ? consNum : 0
-  const teamForTalents = state.team.map(m => {
-    const meta = db.characters.find(x => x.id === m.id)
-    return m.id === char.id ? { ...meta, ...m, cons: validCons } : { ...meta, ...m }
+  const teamForTalents = state.team.map((m, idx) => {
+    const meta = teamMembers[idx]
+    const cNum = idx === slotIndex ? validCons : Number(slots[idx]?.draft?.cons ?? m.cons)
+    return { ...meta, ...m, cons: Number.isInteger(cNum) ? cNum : m.cons }
   })
-  const memberIndex = teamForTalents.findIndex(m => m.id === char.id)
-  const talentBonusesList = talentBonuses(teamForTalents, memberIndex)
+  const talentBonusesList = talentBonuses(teamForTalents, slotIndex)
   const skills = combatSkills(char)
   const skillLabels = ['普通攻击', '元素战技', '元素爆发']
 
@@ -196,17 +309,19 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
   const rLimit = maxRefine(equipped)
   const wRank = Math.min(Number(draft.refine) || 1, rLimit)
   const subOptionEntries = subOptions.map(k => [k, attr[k]])
-  const totals = aggregate(
-    draft.pieces.map(p => ({
-      main: p.main,
-      value: Number(p.value) || 0,
-      subs: p.subs.map(([k, v]) => [k, Number(v) || 0]),
-    }))
-  )
+
+  const numericPieces = draft.pieces.map(p => ({
+    main: p.main,
+    value: Number(p.value) || 0,
+    subs: p.subs.map(([k, v]) => [k, Number(v) || 0]),
+  }))
+  const totals = aggregate(numericPieces)
+  const metrics = buildMetrics(numericPieces)
+  const liveValidation = validatePieces(draft.pieces)
+  const quickRolls = extractSubstatRolls(numericPieces)
 
   function switchSetMode(next) {
-    setSetInvalidIdx(-1)
-    setSetState(prev => {
+    updateSetState(prev => {
       const { mode, drafts } = prev
       const primary =
         drafts[mode]?.[0] || drafts.four?.[0] || drafts.mixed?.[0] || drafts.two?.[0] || ''
@@ -219,7 +334,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
   function handleChooseWeapon(item, rank) {
     const nextInfo = weaponInfo(item)
     const nextLimit = maxRefine(item)
-    setDraft(d => ({
+    updateDraft(d => ({
       ...d,
       weapon: item.id,
       weaponLevel: String(Math.min(Number(d.weaponLevel) || 90, nextInfo.level)),
@@ -227,92 +342,169 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
     }))
   }
 
-  function handleChooseSet(slotIdx, item) {
-    setSetInvalidIdx(-1)
-    setSetState(prev => {
+  function handleChooseSet(sIdx, item) {
+    updateSetState(prev => {
       const arr = [...(prev.drafts[prev.mode] ?? [])]
-      if (item.id && arr[1 - slotIdx] === item.id) return prev
-      arr[slotIdx] = item.id
-      return {
-        ...prev,
-        drafts: { ...prev.drafts, [prev.mode]: arr },
-      }
+      if (item.id && arr[1 - sIdx] === item.id) return prev
+      arr[sIdx] = item.id
+      return { ...prev, drafts: { ...prev.drafts, [prev.mode]: arr } }
     })
   }
 
   function handleMainChange(pieceIdx, key) {
-    setErrorMsg('')
-    setDraft(d => {
-      const pieces = d.pieces.map((p, i) => {
-        if (i !== pieceIdx) return p
-        return {
-          main: key,
-          value: mainOptions[pieceIdx][key],
-          // Never silently transfer a crit or flat roll to a different stat
-          subs: p.subs.map(([sk, sv]) => (sk === key ? [sk, 0] : [sk, sv])),
-        }
-      })
-      return { ...d, pieces }
-    })
+    updateDraft(d => ({
+      ...d,
+      pieces: d.pieces.map((p, i) =>
+        i !== pieceIdx
+          ? p
+          : {
+              main: key,
+              value: mainOptions[pieceIdx][key],
+              subs: p.subs.map(([sk, sv]) => (sk === key ? [sk, 0] : [sk, sv])),
+            }
+      ),
+    }))
   }
 
   function handleSubKeyChange(pieceIdx, subIdx, key) {
-    setErrorMsg('')
-    setDraft(d => {
-      const pieces = d.pieces.map((p, i) => {
-        if (i !== pieceIdx) return p
-        const subs = p.subs.map((pair, j) => (j === subIdx ? [key, pair[1]] : pair))
-        return { ...p, subs }
-      })
-      return { ...d, pieces }
-    })
+    updateDraft(d => ({
+      ...d,
+      pieces: d.pieces.map((p, i) =>
+        i !== pieceIdx
+          ? p
+          : { ...p, subs: p.subs.map((pair, j) => (j === subIdx ? [key, pair[1]] : pair)) }
+      ),
+    }))
   }
 
   function handleSubValChange(pieceIdx, subIdx, valStr) {
-    setErrorMsg('')
-    setDraft(d => {
-      const pieces = d.pieces.map((p, i) => {
-        if (i !== pieceIdx) return p
-        const subs = p.subs.map((pair, j) => (j === subIdx ? [pair[0], valStr] : pair))
-        return { ...p, subs }
+    updateDraft(d => ({
+      ...d,
+      pieces: d.pieces.map((p, i) =>
+        i !== pieceIdx
+          ? p
+          : { ...p, subs: p.subs.map((pair, j) => (j === subIdx ? [pair[0], valStr] : pair)) }
+      ),
+    }))
+  }
+
+  function applyQuickRolls(nextMains, nextRollCounts) {
+    const { pieces } = packSubstatRolls(nextMains, nextRollCounts)
+    updateDraft(d => ({ ...d, pieces }))
+  }
+
+  function handleQuickRollChange(statKey, deltaOrVal, absolute = false) {
+    const mains = draft.pieces.map(p => p.main)
+    const eligibleCount = mains.filter(m => m !== statKey).length
+    const maxRolls = Math.floor((eligibleCount * subCap(statKey)) / rollValues[statKey])
+    const cur = quickRolls[statKey] ?? 0
+    const nextVal = Math.max(0, Math.min(maxRolls, absolute ? Number(deltaOrVal) || 0 : cur + deltaOrVal))
+    applyQuickRolls(mains, { ...quickRolls, [statKey]: nextVal })
+  }
+
+  function commitAll(andRun) {
+    if (!formRef.current?.reportValidity()) return
+    // Validate every edited slot
+    for (let i = 0; i < slots.length; i++) {
+      const s = slots[i]
+      const selSets = s.setState.drafts[s.setState.mode] ?? []
+      const missingSet = selSets.indexOf('')
+      if (missingSet >= 0) {
+        setSlotIndex(i)
+        setSetInvalidIdx(missingSet)
+        return
+      }
+      const { firstError } = validatePieces(s.draft.pieces)
+      if (firstError) {
+        setSlotIndex(i)
+        setErrorMsg(`${teamMembers[i].name}：${firstError}`)
+        return
+      }
+      const badTalent = s.draft.talents.some(v => {
+        const n = Number(v)
+        return !Number.isInteger(n) || n < 1 || n > 10
       })
-      return { ...d, pieces }
-    })
+      if (badTalent) {
+        setSlotIndex(i)
+        setErrorMsg(`${teamMembers[i].name}：基础天赋等级应在 1 至 10 之间`)
+        return
+      }
+    }
+    onApplyTeam(parsedTeam, andRun)
+    setDiscardConfirm(false)
+    onOpenChange(false)
   }
 
   function handleSubmit(e) {
     e.preventDefault()
-    if (!formRef.current?.reportValidity()) return
-    const missingSet = currentSelectedSets.indexOf('')
-    if (missingSet >= 0) {
-      setSetInvalidIdx(missingSet)
-      return
-    }
-    for (const [i, p] of parsedBuild.pieces.entries()) {
-      const used = new Set([p.main])
-      for (const [k, v] of p.subs) {
-        if (!v) continue
-        if (used.has(k) || v > (k === 'hp' ? 2000 : ['em', 'def', 'atk'].includes(k) ? 150 : 50)) {
-          setErrorMsg(`${slotNames[i]}的「${attr[k]}」重复或数值超出范围，请调整。`)
-          return
-        }
-        used.add(k)
-      }
-    }
-    const finalBuild = memberBuild.technique
-      ? { ...parsedBuild, technique: memberBuild.technique }
-      : parsedBuild
-    onApply(finalBuild)
-    onOpenChange(false)
+    commitAll(true)
   }
+
+  const totalEffectiveRolls = quickSubKeys.reduce((sum, k) => sum + (quickRolls[k] ?? 0), 0)
 
   return (
     <>
-      <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className={cn(char.element, 'w-[min(96vw,940px)]')}>
-          <DialogHeader className="py-2.5">
-            <Avatar char={char} className="size-9" />
-            <DialogTitle>{char.name} · 角色配置</DialogTitle>
+      <Dialog
+        open={open}
+        onOpenChange={nextOpen => {
+          if (!nextOpen) requestClose()
+          else onOpenChange(true)
+        }}
+      >
+        <DialogContent
+          onEscapeKeyDown={e => {
+            if (hasUnsaved && !discardConfirm) {
+              e.preventDefault()
+              setDiscardConfirm(true)
+            }
+          }}
+          onPointerDownOutside={e => {
+            if (hasUnsaved) {
+              e.preventDefault()
+              setDiscardConfirm(true)
+            }
+          }}
+          className={cn(char.element, 'w-[min(96vw,960px)]')}
+        >
+          <DialogHeader className="py-2.5 flex-wrap gap-2">
+            <Avatar char={char} className="size-8" />
+            <DialogTitle>{char.name} · 角色配装</DialogTitle>
+
+            {/* 4-character switcher */}
+            <div className="ml-auto mr-7 flex items-center gap-1 rounded-xl bg-muted/70 p-1">
+              {teamMembers.map((m, idx) => {
+                const active = idx === slotIndex
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setSlotIndex(idx)
+                      setErrorMsg('')
+                      setSetInvalidIdx(-1)
+                      setPassiveOpen(false)
+                    }}
+                    className={cn(
+                      m.element,
+                      'relative flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-xs transition-all',
+                      active
+                        ? 'bg-card font-semibold text-[var(--tone)] shadow-2xs'
+                        : 'text-muted-foreground hover:text-foreground'
+                    )}
+                  >
+                    <Avatar char={m} className="!size-5 text-[10px]" />
+                    <span className="hidden sm:inline max-w-16 truncate">{compactName(m.name)}</span>
+                    {dirtySlots[idx] && (
+                      <span
+                        title="有未保存修改"
+                        className="size-1.5 rounded-full bg-primary"
+                      />
+                    )}
+                  </button>
+                )
+              })}
+            </div>
           </DialogHeader>
 
           <div
@@ -320,12 +512,17 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
             className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 border-b border-border bg-[#f2f8f7] px-6 py-2.5"
           >
             {previewState.status === 'invalid' ? (
-              <span className="text-xs text-muted-foreground">{previewState.error}</span>
-            ) : previewState.status === 'error' ? (
+              <span className="text-xs text-[#a65618]">{previewState.error}</span>
+            ) : previewState.status === 'error' && !previewState.panel ? (
               <span className="text-xs text-destructive">初始面板 · {previewState.error}</span>
             ) : previewState.panel ? (
               <>
-                <strong className="text-[13px] font-semibold text-primary">初始面板</strong>
+                <strong className="flex items-center gap-1.5 text-[13px] font-semibold text-primary">
+                  初始面板
+                  {previewState.status === 'loading' && (
+                    <Loader2 className="size-3.5 animate-spin opacity-70" />
+                  )}
+                </strong>
                 <StatGrid char={char} panel={previewState.panel} columns={4} className="flex-1" />
               </>
             ) : (
@@ -346,7 +543,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                     max={100}
                     required
                     value={draft.level}
-                    onChange={e => setDraft(d => ({ ...d, level: e.target.value }))}
+                    onChange={e => updateDraft(d => ({ ...d, level: e.target.value }))}
                   />
                 </div>
                 <div className="space-y-1">
@@ -358,7 +555,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                     max={100}
                     required
                     value={draft.hp}
-                    onChange={e => setDraft(d => ({ ...d, hp: e.target.value }))}
+                    onChange={e => updateDraft(d => ({ ...d, hp: e.target.value }))}
                   />
                 </div>
                 <div className="space-y-1">
@@ -370,7 +567,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                     max={consList.length}
                     required
                     value={draft.cons}
-                    onChange={e => setDraft(d => ({ ...d, cons: e.target.value }))}
+                    onChange={e => updateDraft(d => ({ ...d, cons: e.target.value }))}
                   />
                 </div>
 
@@ -391,7 +588,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                               aria-label={`${r.level} 命 ${r.name}`}
                               aria-pressed={pressed}
                               onClick={() =>
-                                setDraft(d => ({
+                                updateDraft(d => ({
                                   ...d,
                                   cons: String(Number(d.cons) === r.level ? r.level - 1 : r.level),
                                 }))
@@ -410,10 +607,10 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                               />
                               <span
                                 className={cn(
-                                  'absolute -bottom-1 right-[calc(50%-18px)] inline-flex size-4 items-center justify-center rounded-full text-[10px] font-semibold shadow-2xs ring-1 ring-[#dee6e7]',
+                                  'absolute -bottom-1 right-[calc(50%-18px)] inline-flex size-4 items-center justify-center rounded-full text-[10px] font-semibold shadow-2xs ring-1 ring-border',
                                   pressed
                                     ? 'bg-[var(--tone)] text-white'
-                                    : 'bg-white text-[#586d7b]'
+                                    : 'bg-card text-muted-foreground'
                                 )}
                               >
                                 {r.level}
@@ -444,7 +641,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                     bonuses
                   )
                   return (
-                    <div key={s.kind} className="rounded-xl bg-[#f5f7f8] p-3 text-[13px]">
+                    <div key={s.kind} className="rounded-xl bg-muted/75 p-3 text-[13px]">
                       <label
                         htmlFor={`ed-talent-${i}`}
                         className="flex items-center gap-2 font-semibold whitespace-nowrap"
@@ -459,7 +656,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                           {s.name}
                         </span>
                       </label>
-                      <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-[#526774]">
+                      <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                         <span>基础</span>
                         <Input
                           id={`ed-talent-${i}`}
@@ -470,7 +667,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                           required
                           value={draft.talents[i]}
                           onChange={e =>
-                            setDraft(d => {
+                            updateDraft(d => {
                               const next = [...d.talents]
                               next[i] = e.target.value
                               return { ...d, talents: next }
@@ -481,15 +678,15 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                         <div
                           className={cn(
                             'ml-auto flex flex-wrap items-center justify-end gap-1.5',
-                            extra > 0 && 'text-[#096e65]'
+                            extra > 0 && 'text-primary'
                           )}
                         >
                           {extra > 0 && (
-                            <span className="rounded bg-[#d9f0eb] px-1.5 py-0.5 text-[11px] font-medium">
+                            <span className="rounded bg-accent px-1.5 py-0.5 text-[11px] font-medium">
                               {bonusText(bonuses, teamForTalents)}
                             </span>
                           )}
-                          <b className="text-[13px]">生效 Lv.{level ?? '—'}</b>
+                          <b className="text-[13px] text-foreground">生效 Lv.{level ?? '—'}</b>
                         </div>
                       </div>
                       {level === null && (
@@ -498,13 +695,13 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                             <button
                               type="button"
                               onClick={() =>
-                                setDraft(d => {
+                                updateDraft(d => {
                                   const next = [...d.talents]
                                   next[i] = String(corrected)
                                   return { ...d, talents: next }
                                 })
                               }
-                              className="cursor-pointer rounded bg-[#ffebd6] px-2 py-0.5 text-left text-xs underline underline-offset-2 hover:bg-[#ffe0bf]"
+                              className="cursor-pointer rounded bg-[#ffebd6] px-2 py-0.5 text-left text-xs underline underline-offset-2"
                             >
                               生效 {draft.talents[i]} 级？改填基础 {corrected} 级
                             </button>
@@ -534,7 +731,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                         aria-label={label}
                         checked={draft.unlocks[k] !== false}
                         onCheckedChange={v =>
-                          setDraft(d => ({
+                          updateDraft(d => ({
                             ...d,
                             unlocks: { ...d.unlocks, [k]: Boolean(v) },
                           }))
@@ -560,7 +757,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                       refine: Number(draft.refine) || 1,
                     })
                   }
-                  className="col-span-2 flex w-full cursor-pointer items-center gap-3 rounded-xl border border-[#cddcdf] bg-white p-2 pr-3 text-left transition-all duration-150 hover:border-[#48a59e] hover:bg-[#f6fbfa] active:scale-[0.99] md:col-span-1"
+                  className="col-span-2 flex w-full cursor-pointer items-center gap-3 rounded-xl border border-input bg-card p-2 pr-3 text-left transition-all duration-150 hover:border-primary/60 hover:bg-accent/30 active:scale-[0.99] md:col-span-1"
                 >
                   <GearImage item={equipped} />
                   <span className="grid min-w-0 gap-0.5">
@@ -574,7 +771,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                       </span>
                     </span>
                   </span>
-                  <ChevronRight className="ml-auto size-4 text-[#657b8d]" />
+                  <ChevronRight className="ml-auto size-4 text-muted-foreground" />
                 </button>
 
                 <div className="space-y-1">
@@ -586,7 +783,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                     max={wInfo.level}
                     required
                     value={draft.weaponLevel}
-                    onChange={e => setDraft(d => ({ ...d, weaponLevel: e.target.value }))}
+                    onChange={e => updateDraft(d => ({ ...d, weaponLevel: e.target.value }))}
                   />
                 </div>
                 <div className="space-y-1">
@@ -599,7 +796,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                     disabled={rLimit === 1}
                     required
                     value={rLimit === 1 ? '1' : draft.refine}
-                    onChange={e => setDraft(d => ({ ...d, refine: e.target.value }))}
+                    onChange={e => updateDraft(d => ({ ...d, refine: e.target.value }))}
                   />
                 </div>
               </div>
@@ -626,7 +823,7 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                 <div className="flex flex-wrap items-center gap-3">
                   <strong className="text-sm font-semibold">圣遗物套装</strong>
                   <Tabs value={setState.mode} onValueChange={switchSetMode}>
-                    <TabsList aria-label="套装组合" className="bg-[#e3eaec]">
+                    <TabsList aria-label="套装组合">
                       {setModes.map(([id, label]) => (
                         <TabsTrigger key={id} value={id} className="px-3.5 py-1 text-xs">
                           {label}
@@ -671,8 +868,8 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                               })
                             }
                             className={cn(
-                              'flex w-full cursor-pointer items-center gap-3 rounded-xl border bg-white p-2 pr-3 text-left transition-all duration-150 hover:border-[#48a59e] hover:bg-[#f6fbfa] active:scale-[0.99]',
-                              invalid ? 'border-destructive' : 'border-[#cddcdf]'
+                              'flex w-full cursor-pointer items-center gap-3 rounded-xl border bg-card p-2 pr-3 text-left transition-all duration-150 hover:border-primary/60 hover:bg-accent/30 active:scale-[0.99]',
+                              invalid ? 'border-destructive' : 'border-input'
                             )}
                           >
                             <GearImage item={info} />
@@ -685,13 +882,13 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                                 <span>{label}</span>
                               </span>
                             </span>
-                            <ChevronRight className="ml-auto size-4 text-[#657b8d]" />
+                            <ChevronRight className="ml-auto size-4 text-muted-foreground" />
                           </button>
 
                           <div
                             className={cn(
                               'space-y-1.5 self-center text-xs leading-relaxed',
-                              invalid ? 'text-destructive' : 'text-[#425a6a]'
+                              invalid ? 'text-destructive' : 'text-muted-foreground'
                             )}
                           >
                             {!id ? (
@@ -742,78 +939,179 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                 )}
               </section>
 
-              <p className="text-xs text-muted-foreground">
-                套装加成由引擎计算，无需填入词条。百分比按面板显示值填写，例如 46.6。未使用的副词条填
-                0。切换主词条后，相同的副词条会清零。
-              </p>
+              {/* Artifact Mode Switcher + Summary Badges */}
+              <div className="flex flex-wrap items-center gap-3">
+                <Tabs value={artifactMode} onValueChange={setArtifactMode}>
+                  <TabsList aria-label="圣遗物编辑模式">
+                    <TabsTrigger value="pieces" className="px-3 text-xs">
+                      逐件精细编辑
+                    </TabsTrigger>
+                    <TabsTrigger value="quick" className="px-3 text-xs">
+                      <Sparkles className="size-3.5" />
+                      标准词条快配
+                    </TabsTrigger>
+                  </TabsList>
+                </Tabs>
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <Badge variant="secondary">副词条双暴 {metrics.subCv} 分</Badge>
+                  <Badge variant="muted">约 {metrics.totalRolls} 词条</Badge>
+                </div>
+                <span className="text-xs text-muted-foreground ml-auto">
+                  引擎按五件合计词条结算，两种模式实时互通。
+                </span>
+              </div>
 
-              {/* 5 Artifact Pieces */}
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
-                {draft.pieces.map((p, i) => {
-                  const mains = Object.entries(mainOptions[i]).map(([k]) => [k, attr[k]])
-                  return (
-                    <div key={i} className="space-y-1.5 rounded-xl bg-muted/80 p-2.5">
-                      <strong className="flex items-center gap-1.5 px-0.5 text-[13px] font-semibold">
-                        <SlotIcon index={i} />
-                        {slotNames[i]}
-                      </strong>
-
-                      <div className="grid grid-cols-[1fr_54px] gap-1 pb-1">
-                        <Select
-                          value={p.main}
-                          disabled={mains.length <= 1}
-                          onValueChange={v => handleMainChange(i, v)}
-                        >
-                          <SelectTrigger
-                            size="sm"
-                            aria-label={`${slotNames[i]}主词条类型`}
-                            className="h-8 border-[#cae8e2] bg-[#ebfaf6] px-2 text-xs font-semibold text-[#06766a]"
-                          >
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {mains.map(([k, label]) => (
-                              <SelectItem key={k} value={k}>
-                                {label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <Input
-                          type="number"
-                          aria-label={`${slotNames[i]}主词条数值`}
-                          min={0}
-                          max={mainOptions[i][p.main]}
-                          step="any"
-                          required
-                          value={p.value}
-                          onChange={e =>
-                            setDraft(d => ({
-                              ...d,
-                              pieces: d.pieces.map((pc, idx) =>
-                                idx === i ? { ...pc, value: e.target.value } : pc
-                              ),
-                            }))
-                          }
-                          className="h-8 border-[#cae8e2] bg-[#ebfaf6] px-1 text-center text-xs font-semibold text-[#06766a]"
-                        />
-                      </div>
-
-                      {p.subs.map(([sk, sv], j) => (
-                        <div key={j} className="grid grid-cols-[1fr_54px] gap-1">
+              {artifactMode === 'quick' ? (
+                /* Quick Standard Roll Mode */
+                <div className="space-y-3 rounded-xl border border-border bg-muted/40 p-3.5">
+                  {/* Main stats selector for Sands / Goblet / Circlet */}
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    {[2, 3, 4].map(slotIdx => {
+                      const p = draft.pieces[slotIdx]
+                      const mains = Object.entries(mainOptions[slotIdx]).map(([k]) => [k, attr[k]])
+                      return (
+                        <div key={slotIdx} className="space-y-1">
+                          <Label className="flex items-center gap-1.5 text-xs">
+                            <SlotIcon index={slotIdx} className="size-3.5" />
+                            {slotNames[slotIdx]}主词条
+                          </Label>
                           <Select
-                            value={sk}
-                            onValueChange={v => handleSubKeyChange(i, j, v)}
+                            value={p.main}
+                            onValueChange={v => {
+                              const nextMains = draft.pieces.map((pc, idx) =>
+                                idx === slotIdx ? v : pc.main
+                              )
+                              applyQuickRolls(nextMains, quickRolls)
+                            }}
+                          >
+                            <SelectTrigger size="sm" className="h-8 text-xs font-medium">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {mains.map(([k, label]) => (
+                                <SelectItem key={k} value={k}>
+                                  {label} ({mainOptions[slotIdx][k]})
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  {/* Quick Tier Presets */}
+                  <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
+                    <span className="text-xs font-medium text-foreground">一键档位：</span>
+                    {artifactRollTiers.map(tier => (
+                      <Button
+                        key={tier.id}
+                        size="xs"
+                        variant="outline"
+                        title={tier.desc}
+                        onClick={() => {
+                          const mains = draft.pieces.map(p => p.main)
+                          const rolls = suggestedRollsForChar(char, mains, tier.rolls, db)
+                          applyQuickRolls(mains, rolls)
+                        }}
+                      >
+                        {tier.label}
+                      </Button>
+                    ))}
+                    <span className="ml-auto text-xs text-primary font-semibold">
+                      当前主要词条合计：{totalEffectiveRolls} 条
+                    </span>
+                  </div>
+
+                  {/* Per-stat Roll Steppers */}
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {quickSubKeys.map(statKey => {
+                      const count = quickRolls[statKey] ?? 0
+                      const totalVal = count * rollValues[statKey]
+                      const isPct = attr[statKey].endsWith('%')
+                      return (
+                        <div
+                          key={statKey}
+                          className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-xs"
+                        >
+                          <span className="w-24 font-medium text-foreground">
+                            {attr[statKey].replace(' %', '')}
+                          </span>
+                          <div className="flex items-center gap-1">
+                            <Button
+                              variant="outline"
+                              size="icon-xs"
+                              aria-label={`减少${attr[statKey]}词条`}
+                              disabled={count <= 0}
+                              onClick={() => handleQuickRollChange(statKey, -1)}
+                            >
+                              <Minus className="size-3" />
+                            </Button>
+                            <Input
+                              type="number"
+                              min={0}
+                              max={40}
+                              aria-label={`${attr[statKey]}词条数`}
+                              value={count}
+                              onChange={e => handleQuickRollChange(statKey, e.target.value, true)}
+                              className="h-7 w-12 px-1 text-center text-xs font-semibold"
+                            />
+                            <Button
+                              variant="outline"
+                              size="icon-xs"
+                              aria-label={`增加${attr[statKey]}词条`}
+                              onClick={() => handleQuickRollChange(statKey, 1)}
+                            >
+                              <Plus className="size-3" />
+                            </Button>
+                          </div>
+                          <span className="ml-auto text-right font-medium text-primary">
+                            +{dec(totalVal)}
+                            {isPct ? '%' : ''}
+                          </span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              ) : (
+                /* 5 Artifact Pieces Exact Editor */
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+                  {draft.pieces.map((p, i) => {
+                    const mains = Object.entries(mainOptions[i]).map(([k]) => [k, attr[k]])
+                    const pm = pieceMetrics(p)
+                    const usedNonzero = new Set(
+                      p.subs.filter(([, sv]) => Number(sv) > 0).map(([sk]) => sk)
+                    )
+                    return (
+                      <div key={i} className="space-y-1.5 rounded-xl bg-muted/80 p-2.5">
+                        <div className="flex items-center justify-between px-0.5">
+                          <strong className="flex items-center gap-1.5 text-[13px] font-semibold">
+                            <SlotIcon index={i} />
+                            {slotNames[i]}
+                          </strong>
+                          {pm.cv > 0 && (
+                            <span className="text-[10px] font-medium text-primary">
+                              {pm.cv}分
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="grid grid-cols-[1fr_54px] gap-1 pb-1">
+                          <Select
+                            value={p.main}
+                            disabled={mains.length <= 1}
+                            onValueChange={v => handleMainChange(i, v)}
                           >
                             <SelectTrigger
                               size="sm"
-                              aria-label={`${slotNames[i]}副词条${j + 1}类型`}
-                              className="h-8 px-1.5 text-xs"
+                              aria-label={`${slotNames[i]}主词条类型`}
+                              className="h-8 border-primary/30 bg-accent/60 px-2 text-xs font-semibold text-primary"
                             >
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                              {subOptionEntries.map(([k, label]) => (
+                              {mains.map(([k, label]) => (
                                 <SelectItem key={k} value={k}>
                                   {label}
                                 </SelectItem>
@@ -822,21 +1120,86 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                           </Select>
                           <Input
                             type="number"
-                            aria-label={`${slotNames[i]}副词条${j + 1}数值`}
+                            aria-label={`${slotNames[i]}主词条数值`}
                             min={0}
-                            max={2000}
+                            max={mainOptions[i][p.main]}
                             step="any"
                             required
-                            value={sv}
-                            onChange={e => handleSubValChange(i, j, e.target.value)}
-                            className="h-8 px-1 text-center text-xs"
+                            value={p.value}
+                            onChange={e =>
+                              updateDraft(d => ({
+                                ...d,
+                                pieces: d.pieces.map((pc, idx) =>
+                                  idx === i ? { ...pc, value: e.target.value } : pc
+                                ),
+                              }))
+                            }
+                            className="h-8 border-primary/30 bg-accent/60 px-1 text-center text-xs font-semibold text-primary"
                           />
                         </div>
-                      ))}
-                    </div>
-                  )
-                })}
-              </div>
+
+                        {p.subs.map(([sk, sv], j) => {
+                          const rowErr = liveValidation.errors.get(`${i}-${j}`)
+                          return (
+                            <div key={j} className="space-y-0.5">
+                              <div className="grid grid-cols-[1fr_54px] gap-1">
+                                <Select
+                                  value={sk}
+                                  onValueChange={v => handleSubKeyChange(i, j, v)}
+                                >
+                                  <SelectTrigger
+                                    size="sm"
+                                    aria-label={`${slotNames[i]}副词条${j + 1}类型`}
+                                    aria-invalid={Boolean(rowErr) || undefined}
+                                    className={cn(
+                                      'h-8 px-1.5 text-xs',
+                                      rowErr && 'border-destructive'
+                                    )}
+                                  >
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    {subOptionEntries.map(([k, label]) => {
+                                      const conflict =
+                                        k !== sk && (k === p.main || usedNonzero.has(k))
+                                      return (
+                                        <SelectItem key={k} value={k} disabled={conflict}>
+                                          {label}
+                                          {k === p.main ? '（主）' : ''}
+                                        </SelectItem>
+                                      )
+                                    })}
+                                  </SelectContent>
+                                </Select>
+                                <Input
+                                  type="number"
+                                  aria-label={`${slotNames[i]}副词条${j + 1}数值`}
+                                  aria-invalid={Boolean(rowErr) || undefined}
+                                  min={0}
+                                  max={subCap(sk)}
+                                  step="any"
+                                  required
+                                  value={sv}
+                                  onChange={e => handleSubValChange(i, j, e.target.value)}
+                                  className={cn(
+                                    'h-8 px-1 text-center text-xs',
+                                    rowErr && 'border-destructive text-destructive'
+                                  )}
+                                />
+                              </div>
+                              {rowErr && (
+                                <div className="px-0.5 text-[10px] leading-tight text-destructive">
+                                  {rowErr}
+                                </div>
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
 
               {/* Totals */}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
@@ -854,22 +1217,58 @@ export function CharacterEditDialog({ open, onOpenChange, memberBuild, state, db
                   ))}
               </div>
 
-              {errorMsg && (
-                <div className="text-xs font-medium text-destructive" role="alert">
-                  {errorMsg}
+              {(errorMsg || liveValidation.firstError) && (
+                <div className="flex items-center gap-1.5 text-xs font-medium text-destructive" role="alert">
+                  <AlertTriangle className="size-3.5 shrink-0" />
+                  <span>{errorMsg || liveValidation.firstError}</span>
                 </div>
               )}
             </DialogBody>
 
+            {discardConfirm && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-[#fff6e9] px-5 py-2.5 text-xs text-[#96461a]">
+                <span>当前有未保存的配装修改，确定放弃并关闭吗？</span>
+                <div className="flex items-center gap-2">
+                  <Button size="xs" variant="outline" onClick={() => setDiscardConfirm(false)}>
+                    继续编辑
+                  </Button>
+                  <Button
+                    size="xs"
+                    variant="destructive"
+                    onClick={() => {
+                      setDiscardConfirm(false)
+                      onOpenChange(false)
+                    }}
+                  >
+                    放弃修改
+                  </Button>
+                </div>
+              </div>
+            )}
+
             <DialogFooter className="justify-between">
-              <Button variant="ghost" onClick={() => initFromBuild(build(char, db))}>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  const def = build(char, db)
+                  setSlots(prev =>
+                    prev.map((s, idx) => (idx === slotIndex ? makeSlotDraft(def, char.id) : s))
+                  )
+                }}
+              >
                 恢复示例
               </Button>
               <div className="flex items-center gap-2">
-                <Button variant="outline" onClick={() => onOpenChange(false)}>
+                <Button variant="outline" onClick={requestClose}>
                   取消
                 </Button>
-                <Button type="submit">应用设置</Button>
+                <Button variant="secondary" onClick={() => commitAll(false)}>
+                  仅应用
+                </Button>
+                <Button type="submit">
+                  <Play className="size-3.5 fill-current" />
+                  应用并模拟
+                </Button>
               </div>
             </DialogFooter>
           </form>

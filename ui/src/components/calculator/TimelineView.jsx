@@ -1,7 +1,8 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, ChevronLeft, ChevronRight, Pin } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, Crosshair, MousePointer } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Slider } from '@/components/ui/slider'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {
@@ -141,15 +142,26 @@ const decisionsLabel = {
   cd: '能量已满，等 Q 冷却',
 }
 
-export function TimelineView({ sample, chars, seconds, extended = false }) {
+export function TimelineView({
+  sample,
+  chars,
+  seconds,
+  extended = false,
+  embedLedgers = true,
+  jumpRequest = null,
+  onOpenLedgerTab = null,
+}) {
   const { trace, actions } = sample
   const total = seconds * 60
   const limit = Math.max(0, total - 1)
   const available = !trace.warning && trace.frames === total
 
   const [f, setF] = useState(0)
-  const [span, setSpan] = useState(1200)
-  const [locked, setLocked] = useState(false)
+  const [span, setSpan] = useState(() => Math.min(1200, total))
+  const [viewStart, setViewStart] = useState(0)
+  const [hoverFollow, setHoverFollow] = useState(false)
+  const [scrubbing, setScrubbing] = useState(false)
+  const [jumpInput, setJumpInput] = useState('')
   const [filter, setFilter] = useState(
     available && chars.some(c => c.id === 'mavuika') ? 'aura' : 'all'
   )
@@ -178,6 +190,19 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
     }
     return arr
   }, [sample.hits])
+  const peakHit = useMemo(
+    () =>
+      sample.hits.reduce(
+        (best, h) => (h.damage > (best?.damage ?? 0) ? h : best),
+        null
+      ),
+    [sample.hits]
+  )
+  const firstSkippedQ = useMemo(() => {
+    const skips = (sample.energy?.players ?? []).flatMap(p => p.skips ?? [])
+    skips.sort((a, b) => a.frame - b.frame)
+    return skips[0] ?? null
+  }, [sample.energy])
   const names = useMemo(() => chars.map(c => c.name), [chars])
   const summary = useMemo(
     () => (available ? mechanicBreakdown(sample, chars, seconds) : []),
@@ -200,16 +225,32 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
 
   useEffect(() => {
     setF(0)
-    setLocked(false)
+    setViewStart(0)
+    setSpan(Math.min(1200, total))
     setSelectedHit(0)
     setFilter(available && chars.some(c => c.id === 'mavuika') ? 'aura' : 'all')
   }, [sample])
 
-  const start = Math.floor(f / span) * span
-  const end = Math.min(start + span, total)
+  const effectiveSpan = Math.min(span, total)
+  const maxStart = Math.max(0, total - effectiveSpan)
+  const start = clamp(viewStart, 0, maxStart)
+  const end = Math.min(start + effectiveSpan, total)
   const pageLength = Math.max(1, end - start)
   const leftPct = n => clamp(((n - start) * 100) / pageLength, 0, 100)
-  const needlePct = (100 * (f - start)) / pageLength + '%'
+  const needlePct = (100 * clamp(f - start, 0, pageLength)) / pageLength + '%'
+
+  // Respond to external cross-tab jump requests (from Energy, Aura, Hits, or DPS chart)
+  useEffect(() => {
+    if (!jumpRequest) return
+    const target = clamp(Math.round(jumpRequest.frame), 0, limit)
+    if (jumpRequest.filter && (jumpRequest.filter === 'all' || available)) {
+      setFilter(jumpRequest.filter)
+    }
+    setF(target)
+    setHoverFollow(false)
+    setViewStart(clamp(Math.round(target - effectiveSpan / 2), 0, maxStart))
+    lanesRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [jumpRequest?.nonce])
 
   const pageGroups = useMemo(
     () => groups.filter(g => isVisible(g, start, end)),
@@ -292,23 +333,46 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
     return () => ro.disconnect()
   }, [])
 
-  function inspectFrame(next, focusKey = null) {
-    setF(clamp(Math.round(next), 0, limit))
+  function inspectFrame(next, focusKey = null, centerView = false) {
+    const clamped = clamp(Math.round(next), 0, limit)
+    setF(clamped)
     setFocusedRowKey(focusKey)
+    if (centerView || clamped < start || clamped >= end) {
+      setViewStart(clamp(Math.round(clamped - effectiveSpan / 2), 0, maxStart))
+    }
   }
 
   function jumpWithFilter(which, frame) {
     setFilter(which)
-    setLocked(true)
-    setF(clamp(Math.round(frame), 0, limit))
-    lanesRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    setHoverFollow(false)
+    inspectFrame(frame, null, true)
+    lanesRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }
 
   function openFrameModal() {
     if (!latestHits) return
-    setLocked(true)
-    setF(latestHits[0].frame)
+    setHoverFollow(false)
+    inspectFrame(latestHits[0].frame)
     setFrameDialogOpen(true)
+  }
+
+  function handleJumpSubmit(e) {
+    e.preventDefault()
+    const raw = jumpInput.trim().toLowerCase()
+    if (!raw) return
+    let target = null
+    if (raw.startsWith('f')) {
+      const n = Number(raw.slice(1))
+      if (Number.isFinite(n)) target = n
+    } else {
+      const n = Number(raw.replace(/s$/, ''))
+      if (Number.isFinite(n)) target = Math.round(n * 60)
+    }
+    if (target != null) {
+      setHoverFollow(false)
+      inspectFrame(target, null, true)
+      setJumpInput('')
+    }
   }
 
   function positionFromPointer(e) {
@@ -458,41 +522,79 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
           <div className="flex flex-wrap items-center gap-2">
             <div className="w-24">
               <Select
-                value={String(span)}
+                value={String(effectiveSpan)}
                 onValueChange={v => {
-                  setSpan(Number(v))
+                  const nextSpan = Number(v)
+                  setSpan(nextSpan)
+                  setViewStart(clamp(Math.round(f - nextSpan / 2), 0, Math.max(0, total - nextSpan)))
                 }}
               >
                 <SelectTrigger size="sm" aria-label="时间轴缩放" className="h-8 text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="1200">20 秒</SelectItem>
-                  <SelectItem value="600">10 秒</SelectItem>
                   <SelectItem value="300">5 秒</SelectItem>
+                  <SelectItem value="600">10 秒</SelectItem>
+                  <SelectItem value="1200">20 秒</SelectItem>
+                  {total > 1200 && <SelectItem value={String(total)}>全场 ({seconds}s)</SelectItem>}
                 </SelectContent>
               </Select>
             </div>
-            <span className="text-xs text-muted-foreground">悬停查看，点击锁定</span>
-            <div className="ml-auto flex items-center gap-1.5 whitespace-nowrap text-[13px]">
+            <Button
+              variant={hoverFollow ? 'secondary' : 'outline'}
+              size="xs"
+              aria-pressed={hoverFollow}
+              title="开启后鼠标移动自动跟随帧；关闭时需点击或拖动时间轴，避免移向右侧面板时跳帧"
+              onClick={() => setHoverFollow(v => !v)}
+              className="h-8 text-xs"
+            >
+              <MousePointer className="size-3.5" />
+              {hoverFollow ? '悬停跟随：开' : '点击/拖动定位'}
+            </Button>
+            {peakHit && (
+              <Button
+                variant="ghost"
+                size="xs"
+                title={`跳至本场最高单次伤害 (${fmt(peakHit.damage)})`}
+                onClick={() => jumpWithFilter('all', peakHit.frame)}
+                className="h-8 text-xs text-primary"
+              >
+                <Crosshair className="size-3.5" />
+                最高伤 {clock(peakHit.frame)}
+              </Button>
+            )}
+            {firstSkippedQ && (
+              <Button
+                variant="ghost"
+                size="xs"
+                title={`跳至首次 Q 未就绪 (${chars[firstSkippedQ.index]?.name})`}
+                onClick={() => jumpWithFilter(available ? 'energy' : 'all', firstSkippedQ.frame)}
+                className="h-8 text-xs text-[#a65618]"
+              >
+                首次漏Q {clock(firstSkippedQ.frame)}
+              </Button>
+            )}
+            <div className="ml-auto flex items-center gap-1 whitespace-nowrap text-[13px]">
               <Button
                 variant="outline"
                 size="icon-xs"
-                aria-label="前一段时间"
+                aria-label="向左平移视口"
+                title="向左平移半屏"
                 disabled={start === 0}
-                onClick={() => inspectFrame(Math.max(0, start - span))}
+                onClick={() => setViewStart(s => Math.max(0, s - Math.max(60, Math.round(effectiveSpan / 2))))}
               >
                 <ChevronLeft className="size-4" />
               </Button>
-              <b className="min-w-16 text-center font-semibold">
-                {start / 60} – {end / 60} s
+              <b className="min-w-20 text-center text-xs font-semibold">
+                {Number((start / 60).toFixed(1))} – {Number((end / 60).toFixed(1))} s
               </b>
               <Button
                 variant="outline"
                 size="icon-xs"
-                aria-label="后一段时间"
-                disabled={end === total}
-                onClick={() => inspectFrame(end)}
+                aria-label="向右平移视口"
+                title="向右平移半屏"
+                disabled={end >= total}
+                onClick={() => setViewStart(s => Math.min(maxStart, s + Math.max(60, Math.round(effectiveSpan / 2))))}
               >
                 <ChevronRight className="size-4" />
               </Button>
@@ -521,14 +623,22 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
             tabIndex={0}
             aria-label="角色动作与增益时间轴"
             style={{ '--needle': needlePct }}
-            onPointerMove={e => {
-              if (
-                e.pointerType === 'touch' ||
-                locked ||
-                e.target.closest('.fx-tabs, #hitFocus')
-              ) {
-                return
+            onPointerDown={e => {
+              if (e.button !== 0 || e.target.closest('.hit-nav, .fx-tabs, #hitFocus')) return
+              const pos = positionFromPointer(e)
+              if (pos != null) {
+                setScrubbing(true)
+                const rowEl = e.target.closest('.fx-row')
+                inspectFrame(pos, rowEl?.dataset.rowkey ?? null)
               }
+            }}
+            onPointerUp={() => setScrubbing(false)}
+            onPointerCancel={() => setScrubbing(false)}
+            onPointerLeave={() => setScrubbing(false)}
+            onPointerMove={e => {
+              if (e.target.closest('.fx-tabs, #hitFocus')) return
+              const allowMove = scrubbing || (hoverFollow && e.pointerType !== 'touch')
+              if (!allowMove) return
               const pos = positionFromPointer(e)
               if (pos != null) {
                 const rowEl = e.target.closest('.fx-row')
@@ -539,11 +649,31 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
                 }
               }
             }}
-            onKeyDown={e => {
-              if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+            onWheel={e => {
+              if (!e.shiftKey) return
               e.preventDefault()
-              setLocked(true)
-              inspectFrame(f + (e.key === 'ArrowLeft' ? -1 : 1))
+              const steps = [300, 600, 1200, ...(total > 1200 ? [total] : [])]
+              const curIdx = steps.findIndex(s => s >= effectiveSpan)
+              const nextIdx = clamp((curIdx < 0 ? steps.length - 1 : curIdx) + (e.deltaY > 0 ? 1 : -1), 0, steps.length - 1)
+              const nextSpan = steps[nextIdx]
+              setSpan(nextSpan)
+              setViewStart(clamp(Math.round(f - nextSpan / 2), 0, Math.max(0, total - nextSpan)))
+            }}
+            onKeyDown={e => {
+              if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                e.preventDefault()
+                const step = e.shiftKey ? 15 : 1
+                inspectFrame(f + (e.key === 'ArrowLeft' ? -step : step))
+              } else if (e.key === '[' && prevHitFrame) {
+                e.preventDefault()
+                inspectFrame(prevHitFrame.frame)
+              } else if (e.key === ']' && nextHitFrame) {
+                e.preventDefault()
+                inspectFrame(nextHitFrame.frame)
+              } else if (e.key === ' ') {
+                e.preventDefault()
+                setHoverFollow(v => !v)
+              }
             }}
             onClick={e => {
               if (e.target.closest('.hit-nav, .fx-tabs, #hitFocus')) return
@@ -554,7 +684,6 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
                 (!e.detail || jumpAttr.matches('.fx-name, .instant, [data-segment]'))
               const pos = snap ? Number(jumpAttr.dataset.jump) : positionFromPointer(e)
               if (pos == null) return
-              setLocked(true)
               const rowEl = e.target.closest('.fx-row')
               inspectFrame(pos, rowEl?.dataset.rowkey ?? null)
               if (seg) setSelectedHit(Number(seg.dataset.segment))
@@ -639,10 +768,7 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
                       title="上一命中帧"
                       disabled={!prevHitFrame}
                       onClick={() => {
-                        if (prevHitFrame) {
-                          setLocked(true)
-                          inspectFrame(prevHitFrame.frame)
-                        }
+                        if (prevHitFrame) inspectFrame(prevHitFrame.frame)
                       }}
                       className="cursor-pointer rounded p-0.5 text-primary hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
                     >
@@ -654,10 +780,7 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
                       title="下一命中帧"
                       disabled={!nextHitFrame}
                       onClick={() => {
-                        if (nextHitFrame) {
-                          setLocked(true)
-                          inspectFrame(nextHitFrame.frame)
-                        }
+                        if (nextHitFrame) inspectFrame(nextHitFrame.frame)
                       }}
                       className="cursor-pointer rounded p-0.5 text-primary hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
                     >
@@ -717,10 +840,7 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
                       <span>悬停命中刻线查看各段增益，点击锁定。</span>
                       <button
                         type="button"
-                        onClick={() => {
-                          setLocked(true)
-                          inspectFrame(hitFrames[0].frame)
-                        }}
+                        onClick={() => inspectFrame(hitFrames[0].frame)}
                         className="cursor-pointer font-semibold text-primary hover:underline"
                       >
                         首击 {clock(hitFrames[0].frame)} ›
@@ -747,7 +867,6 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
                                 aria-pressed={active}
                                 aria-label={`${names[h.index]} · ${hitLabel(h)} · 目标 ${h.target} · ${fmt(h.damage)}`}
                                 onClick={() => {
-                                  setLocked(true)
                                   setSelectedHit(hi)
                                   inspectFrame(latestHits[0].frame)
                                 }}
@@ -894,7 +1013,7 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
               ? 'Q 色条表示资源与冷却就绪，微粒色条表示飞行时间。菱形标记施放、接球或直接回能。'
               : filter === 'aura'
                 ? '色条表示每个目标帧末的元素底，菱形标出触发反应的人和时刻。点击菱形查看该帧。'
-                : '短刻线标记出招，色条表示持续时间，菱形表示单次触发。点击效果名称跳到生效帧。'}
+                : '快捷键：←/→ 逐帧、Shift+←/→ 步进 15 帧、[/] 上下命中帧、Shift+滚轮缩放。'}
           </div>
 
           {available && (
@@ -903,21 +1022,23 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
                 variant="secondary"
                 size="xs"
                 className="bg-[#edf6f5] text-[#11736c] hover:bg-[#ddf1ee]"
-                onClick={() =>
-                  energySectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-                }
+                onClick={() => {
+                  if (onOpenLedgerTab) onOpenLedgerTab('energy')
+                  else energySectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+                }}
               >
-                能量与爆发 ↓
+                能量与爆发 {onOpenLedgerTab ? '→' : '↓'}
               </Button>
               <Button
                 variant="secondary"
                 size="xs"
                 className="bg-[#edf6f5] text-[#11736c] hover:bg-[#ddf1ee]"
-                onClick={() =>
-                  auraSectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-                }
+                onClick={() => {
+                  if (onOpenLedgerTab) onOpenLedgerTab('aura')
+                  else auraSectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+                }}
               >
-                元素底与反应 ↓
+                元素底与反应 {onOpenLedgerTab ? '→' : '↓'}
               </Button>
             </div>
           )}
@@ -925,19 +1046,21 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
 
         {/* Right Sticky Frame Inspector */}
         <aside className="min-w-0 rounded-2xl border border-border bg-white p-3.5 text-xs space-y-2.5 lg:sticky lg:top-4">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <strong className="text-[15px] font-semibold">实时面板</strong>
             <b className="text-primary">{clock(f)} · {f} 帧</b>
-            <Button
-              variant={locked ? 'default' : 'outline'}
-              size="xs"
-              aria-pressed={locked}
-              onClick={() => setLocked(v => !v)}
-              className="ml-auto"
-            >
-              <Pin className="size-3.5" />
-              {locked ? '解锁' : '锁定'}
-            </Button>
+            <form onSubmit={handleJumpSubmit} className="ml-auto flex items-center gap-1">
+              <Input
+                value={jumpInput}
+                onChange={e => setJumpInput(e.target.value)}
+                placeholder="跳至秒/F帧"
+                aria-label="跳转至指定秒数或帧号"
+                className="h-7 w-22 px-2 text-xs"
+              />
+              <Button type="submit" variant="outline" size="xs" className="h-7 px-2">
+                跳转
+              </Button>
+            </form>
           </div>
 
           <div className="flex items-center gap-2">
@@ -946,10 +1069,7 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
               size="icon-xs"
               aria-label="上一帧"
               disabled={f === 0}
-              onClick={() => {
-                setLocked(true)
-                inspectFrame(f - 1)
-              }}
+              onClick={() => inspectFrame(f - 1)}
             >
               <ChevronLeft className="size-4" />
             </Button>
@@ -959,10 +1079,7 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
               max={limit}
               step={1}
               value={[f]}
-              onValueChange={([val]) => {
-                setLocked(true)
-                inspectFrame(val)
-              }}
+              onValueChange={([val]) => inspectFrame(val)}
               className="flex-1"
             />
             <Button
@@ -970,10 +1087,7 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
               size="icon-xs"
               aria-label="下一帧"
               disabled={f === limit}
-              onClick={() => {
-                setLocked(true)
-                inspectFrame(f + 1)
-              }}
+              onClick={() => inspectFrame(f + 1)}
             >
               <ChevronRight className="size-4" />
             </Button>
@@ -1236,7 +1350,7 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
         帧。图中仅列出可识别的效果。点击「查看公式」核对命中时的快照、增益和实际伤害。
       </div>
 
-      {available && (
+      {available && embedLedgers && (
         <>
           <div ref={energySectionRef}>
             <EnergyPanelView
@@ -1306,8 +1420,7 @@ export function TimelineView({ sample, chars, seconds, extended = false }) {
                                     .map((v, k) => (k === idx ? '[' + clock(v) + ']' : clock(v)))
                                     .join('、')}`,
                                 }))
-                                setLocked(true)
-                                inspectFrame(a.frames[idx])
+                                inspectFrame(a.frames[idx], null, true)
                                 lanesRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
                               }}
                               className={cn(

@@ -1,0 +1,539 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { AlertTriangle, Check, Download, Globe, Loader2, Trash2, Upload, Users } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
+import { Input, Textarea } from '@/components/ui/input'
+import { Badge } from '@/components/ui/badge'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Alert } from '@/components/ui/alert'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { Avatar } from '@/components/common/GenshinMedia'
+import { parseImport } from '@public/importer.mjs'
+import { buildMetrics } from '@public/quick-build.mjs'
+
+const MAX_IMPORT_BYTES = 5 * 1024 * 1024
+const travelerGroup = id => (/^(aether|lumine)/.test(id) ? 'traveler' : id)
+
+export function ImportDialog({
+  open,
+  onOpenChange,
+  initialTab = 'import',
+  db,
+  team,
+  roster,
+  onSaveRoster,
+  onDeleteRosterChar,
+  onClearRoster,
+  onApplyToTeam,
+  onAssignSlot,
+}) {
+  const [tab, setTab] = useState(initialTab)
+  const [rawText, setRawText] = useState('')
+  const [uid, setUid] = useState('')
+  const [fetchingUid, setFetchingUid] = useState(false)
+  const [parseError, setParseError] = useState('')
+  const [parsed, setParsed] = useState(null)
+  const [selectedIds, setSelectedIds] = useState([])
+  const [dragOver, setDragOver] = useState(false)
+  const [rosterQuery, setRosterQuery] = useState('')
+  const fileRef = useRef(null)
+
+  useEffect(() => {
+    if (open) {
+      setTab(initialTab)
+      setParseError('')
+    }
+  }, [open, initialTab])
+
+  const findChar = id => db.characters.find(c => c.id === id)
+  const findWeapon = id => db.weapons.find(w => w.id === id)
+  const findSet = id => db.sets.find(s => s.id === id)
+
+  function runParse(content) {
+    setParseError('')
+    try {
+      const res = parseImport(content, db)
+      if (!res.characters.length) {
+        throw new Error('未在文件中找到本目录收录的角色。')
+      }
+      setParsed(res)
+      setSelectedIds(res.characters.map(c => c.id))
+    } catch (e) {
+      setParsed(null)
+      setSelectedIds([])
+      setParseError(e.message || '解析失败')
+    }
+  }
+
+  function handleFile(file) {
+    if (!file) return
+    if (file.size > MAX_IMPORT_BYTES) {
+      setParseError('文件超过 5 MB 上限，请导出精简数据或确认文件格式。')
+      return
+    }
+    const reader = new FileReader()
+    reader.onload = () => {
+      const text = String(reader.result ?? '')
+      setRawText(text.length > 60000 ? text.slice(0, 60000) + '\n…（文件较大，已直接解析完整内容）' : text)
+      runParse(text)
+    }
+    reader.onerror = () => setParseError('文件读取失败')
+    reader.readAsText(file)
+  }
+
+  async function handleFetchEnka() {
+    const clean = uid.trim()
+    if (!/^\d{9,10}$/.test(clean)) {
+      setParseError('请输入 9–10 位数字 UID。')
+      return
+    }
+    setFetchingUid(true)
+    setParseError('')
+    try {
+      const res = await fetch(`/import/enka?uid=${encodeURIComponent(clean)}`)
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || '拉取失败')
+      setRawText('')
+      runParse(data)
+    } catch (e) {
+      setParseError(e.message || '无法连接 Enka，可改用离线粘贴 JSON。')
+    } finally {
+      setFetchingUid(false)
+    }
+  }
+
+  const chosenEntries = useMemo(
+    () => (parsed?.characters ?? []).filter(c => selectedIds.includes(c.id)),
+    [parsed, selectedIds]
+  )
+
+  const canLoadAsTeam = useMemo(() => {
+    if (chosenEntries.length !== 4) return false
+    const groups = new Set(chosenEntries.map(c => travelerGroup(c.id)))
+    return groups.size === 4
+  }, [chosenEntries])
+
+  const teamMatchedCount = useMemo(
+    () => chosenEntries.filter(c => team.some(m => m.id === c.id)).length,
+    [chosenEntries, team]
+  )
+
+  function toggleSelect(id) {
+    setSelectedIds(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]))
+  }
+
+  function handleImportAction(mode) {
+    if (!chosenEntries.length) return
+    const sourceLabel = parsed.label
+    onSaveRoster(
+      chosenEntries.map(e => ({ id: e.id, build: e.build, source: sourceLabel }))
+    )
+    if (mode === 'team' && canLoadAsTeam) {
+      onApplyToTeam(chosenEntries.map(e => e.build), parsed.options)
+      onOpenChange(false)
+    } else if (mode === 'sync' && teamMatchedCount > 0) {
+      const map = new Map(chosenEntries.map(e => [e.id, e.build]))
+      onApplyToTeam(
+        team.map(m => (map.has(m.id) ? { ...map.get(m.id), ...(m.technique ? { technique: m.technique } : {}) } : m))
+      )
+      onOpenChange(false)
+    } else {
+      setTab('roster')
+    }
+  }
+
+  const rosterEntries = useMemo(() => {
+    const q = rosterQuery.trim().toLowerCase()
+    return Object.entries(roster ?? {})
+      .map(([id, entry]) => ({ id, ...entry, char: findChar(id) }))
+      .filter(e => e.char)
+      .filter(e => !q || e.char.name.toLowerCase().includes(q) || e.id.includes(q))
+      .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
+  }, [roster, rosterQuery, db.characters])
+
+  function setLabel(sets) {
+    const [a, b] = (sets ?? []).filter(Boolean)
+    if (!a) return '无套装'
+    if (a === b) return `${findSet(a)?.name ?? a} ×4`
+    if (b) return `${findSet(a)?.name ?? a} + ${findSet(b)?.name ?? b}`
+    return `${findSet(a)?.name ?? a} ×2`
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="w-[min(96vw,780px)]">
+        <DialogHeader>
+          <DialogTitle>配装导入与角色库</DialogTitle>
+        </DialogHeader>
+
+        <Tabs value={tab} onValueChange={setTab} className="flex min-h-0 flex-1 flex-col gap-0">
+          <div className="border-b border-border bg-muted/30 px-5 py-2">
+            <TabsList>
+              <TabsTrigger value="import">
+                <Upload className="size-3.5" />
+                导入配装
+              </TabsTrigger>
+              <TabsTrigger value="roster">
+                <Users className="size-3.5" />
+                我的角色库 ({Object.keys(roster ?? {}).length})
+              </TabsTrigger>
+            </TabsList>
+          </div>
+
+          <DialogBody className="space-y-4 pt-4">
+            <TabsContent value="import" className="m-0 space-y-4">
+              {/* Dropzone & file upload */}
+              <div
+                onDragOver={e => {
+                  e.preventDefault()
+                  setDragOver(true)
+                }}
+                onDragLeave={() => setDragOver(false)}
+                onDrop={e => {
+                  e.preventDefault()
+                  setDragOver(false)
+                  handleFile(e.dataTransfer.files?.[0])
+                }}
+                className={cn(
+                  'rounded-xl border-2 border-dashed p-4 transition-colors',
+                  dragOver ? 'border-primary bg-accent/50' : 'border-border bg-muted/40'
+                )}
+              >
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="text-sm font-semibold text-foreground">
+                      离线导入 GOOD JSON / Enka JSON / gcsim 配置
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      拖入或选择本地文件（≤ 5 MB），或在下方直接粘贴文本。纯本地解析，不上传任何账号信息。
+                    </p>
+                  </div>
+                  <input
+                    ref={fileRef}
+                    type="file"
+                    accept=".json,.txt,application/json,text/plain"
+                    className="hidden"
+                    onChange={e => {
+                      handleFile(e.target.files?.[0])
+                      e.target.value = ''
+                    }}
+                  />
+                  <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
+                    <Upload className="size-3.5" />
+                    选择文件
+                  </Button>
+                </div>
+
+                <div className="mt-3 flex gap-2">
+                  <Textarea
+                    rows={3}
+                    placeholder="粘贴 GOOD JSON、Enka.Network 展柜 JSON 或 gcsim 配置文本…"
+                    value={rawText}
+                    onChange={e => setRawText(e.target.value)}
+                    className="min-h-[72px] flex-1"
+                  />
+                </div>
+                <div className="mt-2 flex items-center justify-end gap-2">
+                  {rawText && (
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => {
+                        setRawText('')
+                        setParsed(null)
+                        setParseError('')
+                      }}
+                    >
+                      清空
+                    </Button>
+                  )}
+                  <Button size="sm" disabled={!rawText.trim()} onClick={() => runParse(rawText)}>
+                    解析文本
+                  </Button>
+                </div>
+              </div>
+
+              {/* Optional Enka UID fetch */}
+              <div className="rounded-xl border border-border bg-card p-3.5 space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Globe className="size-4 text-primary" />
+                  <strong className="text-xs font-semibold text-foreground">
+                    可选：通过 UID 拉取 Enka.Network 角色展柜
+                  </strong>
+                  <Badge variant="secondary" className="text-[11px]">
+                    需联网 · 仅读公开展柜
+                  </Badge>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Input
+                    value={uid}
+                    onChange={e => setUid(e.target.value.replace(/[^\d]/g, '').slice(0, 10))}
+                    onKeyDown={e => e.key === 'Enter' && handleFetchEnka()}
+                    placeholder="输入 9–10 位数字 UID"
+                    aria-label="原神 UID"
+                    className="h-8 w-48"
+                  />
+                  <Button size="sm" variant="outline" disabled={fetchingUid || uid.length < 9} onClick={handleFetchEnka}>
+                    {fetchingUid ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
+                    {fetchingUid ? '拉取中…' : '拉取展柜'}
+                  </Button>
+                  <span className="text-[11px] text-muted-foreground">
+                    仅向 enka.network 请求公开展柜，UID 不会写入存档或导出。网络不通时请使用上方离线粘贴。
+                  </span>
+                </div>
+              </div>
+
+              {parseError && (
+                <Alert variant="destructive" className="text-xs">
+                  {parseError}
+                </Alert>
+              )}
+
+              {/* Preview List */}
+              {parsed && (
+                <div className="space-y-3 rounded-xl border border-border bg-card p-3.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge>{parsed.label}</Badge>
+                    <strong className="text-sm">
+                      识别到 {parsed.characters.length} 名角色
+                    </strong>
+                    {parsed.skipped.length > 0 && (
+                      <span className="text-xs text-muted-foreground">
+                        （跳过未收录：{parsed.skipped.slice(0, 5).join('、')}
+                        {parsed.skipped.length > 5 ? '…' : ''}）
+                      </span>
+                    )}
+                    <div className="ml-auto flex items-center gap-2 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedIds(parsed.characters.map(c => c.id))}
+                        className="text-primary hover:underline"
+                      >
+                        全选
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedIds([])}
+                        className="text-muted-foreground hover:underline"
+                      >
+                        取消全选
+                      </button>
+                    </div>
+                  </div>
+
+                  {parsed.globalWarnings?.map((w, i) => (
+                    <div key={i} className="text-xs text-muted-foreground">
+                      · {w}
+                    </div>
+                  ))}
+
+                  <div className="max-h-64 divide-y divide-border overflow-y-auto rounded-lg border border-border thin-scrollbar">
+                    {parsed.characters.map(entry => {
+                      const c = findChar(entry.id)
+                      const checked = selectedIds.includes(entry.id)
+                      const metrics = buildMetrics(entry.build.pieces)
+                      return (
+                        <label
+                          key={entry.id}
+                          className={cn(
+                            'flex cursor-pointer items-start gap-3 px-3 py-2.5 text-xs transition-colors hover:bg-muted/50',
+                            checked && 'bg-accent/35'
+                          )}
+                        >
+                          <Checkbox
+                            checked={checked}
+                            onCheckedChange={() => toggleSelect(entry.id)}
+                            className="mt-1"
+                          />
+                          <Avatar char={c} className="size-9" />
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                              <strong className="text-sm text-foreground">{c.name}</strong>
+                              <span className="text-muted-foreground">
+                                Lv.{entry.build.level} · {entry.build.cons}命 · {entry.build.talents.join('/')}
+                              </span>
+                              <span className="text-foreground/85">
+                                {entry.weaponName} 精{entry.build.refine}
+                              </span>
+                              <span className="text-primary font-medium">
+                                {setLabel(entry.build.sets)}
+                              </span>
+                              <span className="ml-auto text-muted-foreground">
+                                副词条 {metrics.subCv}分 · ~{metrics.totalRolls}词条
+                              </span>
+                            </div>
+                            {entry.warnings.length > 0 && (
+                              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#a65618]">
+                                <AlertTriangle className="size-3 shrink-0" />
+                                <span>{entry.warnings.join('；')}</span>
+                              </div>
+                            )}
+                          </div>
+                        </label>
+                      )
+                    })}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={!chosenEntries.length}
+                      onClick={() => handleImportAction('roster')}
+                    >
+                      <Check className="size-3.5" />
+                      存入角色库 ({chosenEntries.length})
+                    </Button>
+                    {teamMatchedCount > 0 && (
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => handleImportAction('sync')}
+                      >
+                        更新当前队伍中 {teamMatchedCount} 名匹配角色
+                      </Button>
+                    )}
+                    {canLoadAsTeam && (
+                      <Button size="sm" onClick={() => handleImportAction('team')} className="ml-auto">
+                        直接载入为当前 4 人队伍
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </TabsContent>
+
+            <TabsContent value="roster" className="m-0 space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <Input
+                  type="search"
+                  placeholder="搜索我的角色库…"
+                  value={rosterQuery}
+                  onChange={e => setRosterQuery(e.target.value)}
+                  className="h-8 max-w-xs"
+                />
+                <span className="text-xs text-muted-foreground">
+                  在「换人」时自动优先使用这里保存的自定义或导入配装。
+                </span>
+                {rosterEntries.length > 0 && (
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    onClick={onClearRoster}
+                    className="ml-auto text-destructive hover:text-destructive"
+                  >
+                    清空角色库
+                  </Button>
+                )}
+              </div>
+
+              {rosterEntries.length ? (
+                <div className="max-h-[400px] divide-y divide-border overflow-y-auto rounded-xl border border-border bg-card thin-scrollbar">
+                  {rosterEntries.map(entry => {
+                    const w = findWeapon(entry.build.weapon)
+                    const metrics = buildMetrics(entry.build.pieces)
+                    const inTeamIdx = team.findIndex(m => m.id === entry.id)
+                    return (
+                      <div key={entry.id} className="flex flex-wrap items-center gap-3 px-3 py-2.5 text-xs">
+                        <Avatar char={entry.char} className="size-9" />
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-x-2">
+                            <strong className="text-sm text-foreground">{entry.char.name}</strong>
+                            <Badge variant="muted" className="text-[10px]">
+                              {entry.source || '自定义'}
+                            </Badge>
+                            {inTeamIdx >= 0 && (
+                              <Badge className="text-[10px]">当前 {inTeamIdx + 1} 号位</Badge>
+                            )}
+                          </div>
+                          <div className="flex flex-wrap gap-x-2.5 text-muted-foreground">
+                            <span>
+                              Lv.{entry.build.level} · {entry.build.cons}命 · {entry.build.talents.join('/')}
+                            </span>
+                            <span>
+                              {w?.name} 精{entry.build.refine}
+                            </span>
+                            <span>{setLabel(entry.build.sets)}</span>
+                            <span>副词条 {metrics.subCv}分</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          {inTeamIdx >= 0 ? (
+                            <Button
+                              size="xs"
+                              variant="outline"
+                              onClick={() => {
+                                onAssignSlot(inTeamIdx, entry.build)
+                                onOpenChange(false)
+                              }}
+                            >
+                              应用到队伍
+                            </Button>
+                          ) : (
+                            <Select
+                              value=""
+                              onValueChange={slotStr => {
+                                if (!slotStr) return
+                                onAssignSlot(Number(slotStr), entry.build)
+                                onOpenChange(false)
+                              }}
+                            >
+                              <SelectTrigger size="sm" className="h-7 w-28 text-xs">
+                                <SelectValue placeholder="放入队伍…" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {team.map((m, idx) => (
+                                  <SelectItem key={idx} value={String(idx)}>
+                                    替换 {idx + 1} 位 ({findChar(m.id)?.name})
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
+                          <Button
+                            variant="ghost"
+                            size="icon-xs"
+                            aria-label={`移除${entry.char.name}`}
+                            onClick={() => onDeleteRosterChar(entry.id)}
+                            className="text-muted-foreground hover:text-destructive"
+                          >
+                            <Trash2 className="size-3.5" />
+                          </Button>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              ) : (
+                <div className="rounded-xl border border-dashed border-border py-12 text-center text-xs text-muted-foreground">
+                  角色库还是空的。你可以从「导入配装」导入 GOOD / Enka / gcsim 数据，或编辑任意角色配装自动记入。
+                </div>
+              )}
+            </TabsContent>
+          </DialogBody>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => onOpenChange(false)}>
+              关闭
+            </Button>
+          </DialogFooter>
+        </Tabs>
+      </DialogContent>
+    </Dialog>
+  )
+}

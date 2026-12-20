@@ -423,7 +423,7 @@ function QJumpBtn({ frame, text, onJump, subtleBg = false }) {
   )
 }
 
-export function EnergyPanelView({ sample, chars, onJump }) {
+export function EnergyPanelView({ sample, chars, onJump, standalone = false }) {
   const [subTab, setSubTab] = useState('burst')
   const [who, setWho] = useState('')
 
@@ -449,7 +449,13 @@ export function EnergyPanelView({ sample, chars, onJump }) {
   const groups = useMemo(() => (subTab === 'produce' ? productionGroups(events) : []), [subTab, events])
 
   return (
-    <div className="mt-5 border-t border-border pt-5 text-[13px] space-y-3" id="energyPanel">
+    <div
+      className={cn(
+        'text-[13px] space-y-3',
+        !standalone && 'mt-5 border-t border-border pt-5'
+      )}
+      id="energyPanel"
+    >
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         <h3 className="text-base font-semibold text-foreground">能量与爆发</h3>
         <span>{mode}开局</span>
@@ -464,42 +470,44 @@ export function EnergyPanelView({ sample, chars, onJump }) {
         </div>
       ))}
 
-      <div className="overflow-hidden rounded-xl border border-border bg-white">
-        <div className="grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center bg-[#f4f8f8] px-2.5 py-2 text-center text-xs text-[#526c7d]">
-          <span className="text-left">角色</span>
-          <span>开局资源</span>
-          <span>产球</span>
-          <span>首次满</span>
-          <span>首次就绪</span>
-          <span>实放 Q</span>
+      <div className="overflow-x-auto rounded-xl border border-border bg-white">
+        <div className="min-w-[460px]">
+          <div className="grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center bg-[#f4f8f8] px-2.5 py-2 text-center text-xs text-[#526c7d]">
+            <span className="text-left">角色</span>
+            <span>开局资源</span>
+            <span>产球</span>
+            <span>首次满</span>
+            <span>首次就绪</span>
+            <span>实放 Q</span>
+          </div>
+          {players.map((p, i) => {
+            const q = opening[i]
+            const c = chars[i]
+            const first = Math.min(p.windows[0]?.start ?? Infinity, p.casts[0]?.frame ?? Infinity)
+            return (
+              <div
+                key={c.id}
+                className={cn(
+                  c.element,
+                  'grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center border-t border-[#e9eef0] px-2.5 py-2 text-center text-xs'
+                )}
+              >
+                <b className="text-left text-[var(--tone)]">{c.name}</b>
+                <span title={resourceName(c.id)}>
+                  {amount(q.value)}/{q.max}
+                </span>
+                <span>{dec(p.particles)}</span>
+                <div>
+                  <QJumpBtn frame={p.full[0]} onJump={onJump} />
+                </div>
+                <div>
+                  <QJumpBtn frame={Number.isFinite(first) ? first : null} onJump={onJump} />
+                </div>
+                <span>{p.casts.length}</span>
+              </div>
+            )
+          })}
         </div>
-        {players.map((p, i) => {
-          const q = opening[i]
-          const c = chars[i]
-          const first = Math.min(p.windows[0]?.start ?? Infinity, p.casts[0]?.frame ?? Infinity)
-          return (
-            <div
-              key={c.id}
-              className={cn(
-                c.element,
-                'grid grid-cols-[minmax(0,1.2fr)_1fr_.6fr_1fr_1.1fr_.8fr] items-center border-t border-[#e9eef0] px-2.5 py-2 text-center text-xs'
-              )}
-            >
-              <b className="text-left text-[var(--tone)]">{c.name}</b>
-              <span title={resourceName(c.id)}>
-                {amount(q.value)}/{q.max}
-              </span>
-              <span>{dec(p.particles)}</span>
-              <div>
-                <QJumpBtn frame={p.full[0]} onJump={onJump} />
-              </div>
-              <div>
-                <QJumpBtn frame={Number.isFinite(first) ? first : null} onJump={onJump} />
-              </div>
-              <span>{p.casts.length}</span>
-            </div>
-          )
-        })}
       </div>
 
       <p className="text-xs text-muted-foreground">

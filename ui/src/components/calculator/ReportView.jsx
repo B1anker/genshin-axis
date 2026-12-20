@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Check, ChevronDown, Copy, Download, Pin } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Copy, Download, Pin } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -16,6 +16,8 @@ import {
 import { Avatar } from '@/components/common/GenshinMedia'
 import { HitListView } from '@/components/common/HitListView'
 import { TimelineView } from './TimelineView'
+import { EnergyPanelView } from './EnergyPanels'
+import { AuraLogView } from './AuraLogView'
 import { abilityName } from '@public/ability-names.mjs'
 import { dec, fmt, reactions } from '@public/ui.mjs'
 
@@ -30,25 +32,47 @@ const warningNames = {
 const sortDesc = (a, b) => b[1] - a[1]
 const percentage = (n, total) => (total ? ((100 * n) / total).toFixed(1) + '%' : '0%')
 
-function DpsAreaChart({ best }) {
-  const [hoverIdx, setHoverIdx] = useState(null)
-  const damage = useMemo(() => {
-    const arr = Array(best.duration).fill(0)
-    best.damage.forEach((v, i) => {
-      arr[Math.min(arr.length - 1, Math.floor((i * best.bucketFrames) / 60))] += v
-    })
-    return arr
-  }, [best])
+function aggregateSeconds(damageArr, duration, bucketFrames) {
+  if (!Array.isArray(damageArr) || !duration) return null
+  const arr = Array(duration).fill(0)
+  damageArr.forEach((v, i) => {
+    arr[Math.min(arr.length - 1, Math.floor((i * (bucketFrames || 60)) / 60))] += v
+  })
+  return arr
+}
 
-  const max = Math.max(...damage, 1)
-  const points = damage.map((v, i) => [(i * 600) / Math.max(1, damage.length - 1), 104 - (100 * v) / max])
+function DpsAreaChart({ best, baseline, onJumpSecond }) {
+  const [hoverIdx, setHoverIdx] = useState(null)
+  const damage = useMemo(
+    () => aggregateSeconds(best.damage, best.duration, best.bucketFrames) ?? [],
+    [best]
+  )
+  const baseDamage = useMemo(
+    () =>
+      baseline?.damage && baseline.duration === best.duration
+        ? aggregateSeconds(baseline.damage, baseline.duration, baseline.bucketFrames)
+        : null,
+    [baseline, best.duration]
+  )
+
+  const max = Math.max(...damage, ...(baseDamage ?? []), 1)
+  const toPoints = arr =>
+    arr.map((v, i) => [(i * 600) / Math.max(1, arr.length - 1), 104 - (100 * v) / max])
+  const points = toPoints(damage)
   const path = 'M' + points.map(p => p.join(',')).join(' L')
+  const basePath = baseDamage ? 'M' + toPoints(baseDamage).map(p => p.join(',')).join(' L') : ''
 
   return (
     <div className="mt-2">
-      <div className="text-[11px] text-muted-foreground">逐秒平均伤害 · 峰值 {fmt(max)}</div>
+      <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+        <span>逐秒平均伤害 · 峰值 {fmt(max)}</span>
+        <span className="flex items-center gap-2">
+          {basePath && <span className="text-[#c57d28]">--- 对照组</span>}
+          {onJumpSecond && <span>点击跳至时间轴</span>}
+        </span>
+      </div>
       <div
-        className="relative mt-1 h-[106px] select-none"
+        className={cn('relative mt-1 h-[106px] select-none', onJumpSecond && 'cursor-pointer')}
         onPointerMove={e => {
           const rect = e.currentTarget.getBoundingClientRect()
           const x = (e.clientX - rect.left) / rect.width
@@ -56,6 +80,9 @@ function DpsAreaChart({ best }) {
           setHoverIdx(idx)
         }}
         onPointerLeave={() => setHoverIdx(null)}
+        onClick={() => {
+          if (hoverIdx != null && onJumpSecond) onJumpSecond(hoverIdx)
+        }}
       >
         <svg
           viewBox="0 0 600 108"
@@ -71,9 +98,20 @@ function DpsAreaChart({ best }) {
             </linearGradient>
           </defs>
           {[4, 54, 104].map(y => (
-            <path key={y} d={`M0 ${y}h600`} stroke="#d7e1e3" strokeDasharray="4 4" />
+            <path key={y} d={`M0 ${y}h600`} stroke="#d7e1e3" strokeOpacity="0.6" strokeDasharray="4 4" />
           ))}
           <path d={`${path}L600 104H0Z`} fill="url(#dps-shade)" />
+          {basePath && (
+            <path
+              d={basePath}
+              fill="none"
+              stroke="#d4882a"
+              strokeWidth="1.6"
+              strokeDasharray="5 3"
+              vectorEffect="non-scaling-stroke"
+              strokeLinejoin="round"
+            />
+          )}
           <path
             d={path}
             fill="none"
@@ -95,12 +133,13 @@ function DpsAreaChart({ best }) {
               style={{ left: points[hoverIdx][0] / 6 + '%' }}
             />
             <div
-              className="pointer-events-none absolute -top-2 rounded-md bg-[#1b2e40]/92 px-2 py-1 text-xs text-white shadow-md animate-in fade-in-0 zoom-in-95 duration-100"
+              className="pointer-events-none absolute -top-2 z-10 rounded-md bg-[#1b2e40]/92 px-2 py-1 text-xs text-white shadow-md whitespace-nowrap"
               style={{
-                left: `clamp(0px, calc(${points[hoverIdx][0] / 6}% - 52px), calc(100% - 132px))`,
+                left: `clamp(0px, calc(${points[hoverIdx][0] / 6}% - 58px), calc(100% - 175px))`,
               }}
             >
               {hoverIdx}–{hoverIdx + 1}s · {fmt(damage[hoverIdx])}
+              {baseDamage ? `（对照 ${fmt(baseDamage[hoverIdx])}）` : ''}
             </div>
           </>
         )}
@@ -266,12 +305,19 @@ function CharacterSourceBreakdown({ char, charStats, extended }) {
       <CollapsibleContent className="bg-muted/30 px-4 pb-3 space-y-1.5">
         {Object.entries(charStats.sources)
           .sort(sortDesc)
-          .map(([k, v]) => (
-            <div key={k} className="flex items-center justify-between text-[13px] py-0.5">
-              <span>{reactions[k] ?? abilityName(charStats.id, k, undefined, extended)}</span>
-              <strong>{fmt(v)}</strong>
-            </div>
-          ))}
+          .map(([k, v]) => {
+            const pct = charStats.dps > 0 ? (100 * v) / charStats.dps : 0
+            return (
+              <div key={k} className="grid grid-cols-[minmax(0,1fr)_80px_48px_64px] items-center gap-2 text-[13px] py-0.5">
+                <span className="truncate">{reactions[k] ?? abilityName(charStats.id, k, undefined, extended)}</span>
+                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                  <div className="h-full rounded-full bg-primary/70" style={{ width: `${Math.min(100, pct)}%` }} />
+                </div>
+                <span className="text-right text-xs text-muted-foreground">{pct.toFixed(1)}%</span>
+                <strong className="text-right">{fmt(v)}</strong>
+              </div>
+            )
+          })}
       </CollapsibleContent>
     </Collapsible>
   )
@@ -435,11 +481,19 @@ function RankingTab({ data, chars }) {
 
 export function ReportView({ data, chars, baseline, onToggleBaseline }) {
   const [tab, setTab] = useState('timeline')
+  const [jumpReq, setJumpReq] = useState(null) // { frame, filter, fromTab, nonce }
   const b = data.best
   const extended = data.engine.startsWith('KQMSim')
+  const totalFrames = b.duration * 60
+  const traceAvailable = !data.sample?.trace?.warning && data.sample?.trace?.frames === totalFrames
+
   const ranked = useMemo(
     () => b.characters.map((c, i) => ({ ...c, meta: chars[i] })).sort((x, y) => y.dps - x.dps),
     [b.characters, chars]
+  )
+  const baselineCharMap = useMemo(
+    () => new Map((baseline?.characters ?? []).map(c => [c.id, c])),
+    [baseline]
   )
   const driver = ranked.find(c => c.id === b.driver)
   const diff = baseline?.dps ? b.dps / baseline.dps - 1 : null
@@ -460,6 +514,20 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
     .filter(k => b.warnings[k] === true)
     .map(k => warningNames[k] ?? k)
 
+  const tabLabels = {
+    timeline: '输出时间轴',
+    energy: '能量与爆发',
+    aura: '元素底与反应',
+    stats: '反应与面板',
+    ranking: '手法对比',
+    hits: '逐击详情',
+  }
+
+  function jumpToTimeline(frame, filter = 'all', fromTab = tab) {
+    setJumpReq({ frame, filter, fromTab: fromTab !== 'timeline' ? fromTab : null, nonce: Date.now() })
+    setTab('timeline')
+  }
+
   return (
     <section className="space-y-4">
       {/* Overview cards */}
@@ -479,7 +547,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
           </div>
           <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
             <div>
-              <strong className="text-[34px] sm:text-[40px] font-bold leading-tight tracking-tight text-[#087970]">
+              <strong className="text-[34px] sm:text-[40px] font-bold leading-tight tracking-tight text-primary">
                 {fmt(b.dps)}
               </strong>
               {diff !== null && (
@@ -503,7 +571,11 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
               ? `对照组 ${baseline.names} · ${fmt(baseline.dps)} DPS`
               : `${b.iterations} 次均值　中间 50% 的结果为 ${fmt(b.q1)} – ${fmt(b.q3)}`}
           </div>
-          <DpsAreaChart best={b} />
+          <DpsAreaChart
+            best={b}
+            baseline={baseline}
+            onJumpSecond={sec => jumpToTimeline(sec * 60, 'all', null)}
+          />
         </Card>
 
         <Card className="px-5 py-4.5">
@@ -513,37 +585,64 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
               {driver.meta.name}站场 · {b.title}
             </span>
           </div>
-          <div className="mt-2.5 grid grid-cols-[1.35fr_.85fr_1.5fr_.7fr] items-center gap-3 text-xs text-muted-foreground h-7">
-            <span>角色</span>
-            <span className="text-right">站场时间</span>
-            <span>伤害占比</span>
-            <span className="text-right">DPS</span>
-          </div>
-          {ranked.map(c => {
-            const share = percentage(c.dps, b.dps)
-            return (
-              <div
-                key={c.id}
-                className={cn(
-                  c.meta.element,
-                  'grid grid-cols-[1.35fr_.85fr_1.5fr_.7fr] items-center gap-3 h-11 text-[13px]'
-                )}
-              >
-                <div className="flex min-w-0 items-center gap-2">
-                  <Avatar char={c.meta} />
-                  <strong className="truncate leading-snug">{c.meta.name}</strong>
-                </div>
-                <span className="text-right">{c.field.toFixed(1)}s</span>
-                <div className="flex items-center gap-2">
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#eef2f5]">
-                    <i className="block h-full rounded-full bg-[var(--bar)]" style={{ width: share }} />
-                  </div>
-                  <b className="min-w-11 text-right text-xs font-medium">{share}</b>
-                </div>
-                <strong className="text-right font-semibold">{fmt(c.dps)}</strong>
+          <div className="overflow-x-auto">
+            <div className="min-w-[330px]">
+              <div className="mt-2.5 grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 text-xs text-muted-foreground h-7">
+                <span>角色</span>
+                <span className="text-right">站场</span>
+                <span>伤害占比</span>
+                <span className="text-right">DPS</span>
               </div>
-            )
-          })}
+              {ranked.map(c => {
+                const share = percentage(c.dps, b.dps)
+                const baseChar = baselineCharMap.get(c.id)
+                const charDiff = baseChar?.dps > 0 ? c.dps / baseChar.dps - 1 : null
+                return (
+                  <div
+                    key={c.id}
+                    className={cn(
+                      c.meta.element,
+                      'grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 min-h-11 py-1 text-[13px]'
+                    )}
+                  >
+                    <div className="flex min-w-0 items-center gap-2">
+                      <Avatar char={c.meta} />
+                      <strong className="truncate leading-snug">{c.meta.name}</strong>
+                    </div>
+                    <span className="text-right text-xs sm:text-[13px]">
+                      {c.field.toFixed(1)}s
+                      {baseChar != null && Math.abs(c.field - baseChar.field) >= 0.3 && (
+                        <small className="block text-[10px] text-muted-foreground">
+                          {c.field - baseChar.field > 0 ? '+' : ''}
+                          {(c.field - baseChar.field).toFixed(1)}s
+                        </small>
+                      )}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                        <i className="block h-full rounded-full bg-[var(--bar)]" style={{ width: share }} />
+                      </div>
+                      <b className="min-w-10 text-right text-xs font-medium">{share}</b>
+                    </div>
+                    <strong className="text-right font-semibold leading-tight">
+                      {fmt(c.dps)}
+                      {charDiff !== null && Math.abs(charDiff) >= 0.005 && (
+                        <small
+                          className={cn(
+                            'block text-[10px] font-medium',
+                            charDiff < 0 ? 'text-[#b64429]' : 'text-primary'
+                          )}
+                        >
+                          {charDiff > 0 ? '+' : ''}
+                          {(charDiff * 100).toFixed(1)}%
+                        </small>
+                      )}
+                    </strong>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
         </Card>
       </div>
 
@@ -553,6 +652,8 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
           <div className="border-b border-border px-4 sm:px-6 pt-1.5 pb-1.5 bg-muted/25">
             <TabsList className="w-full justify-start sm:w-auto overflow-x-auto">
               <TabsTrigger value="timeline">输出时间轴</TabsTrigger>
+              {traceAvailable && <TabsTrigger value="energy">能量与爆发</TabsTrigger>}
+              {traceAvailable && <TabsTrigger value="aura">元素底与反应</TabsTrigger>}
               <TabsTrigger value="stats">反应与面板</TabsTrigger>
               <TabsTrigger value="ranking">手法对比</TabsTrigger>
               <TabsTrigger value="hits">逐击详情</TabsTrigger>
@@ -561,19 +662,35 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
 
           <div className="p-4 sm:p-6">
             <TabsContent value="timeline" className="space-y-3">
-              <div>
-                <h3 className="text-base font-semibold">
-                  {driver.meta.name}站场 · {b.title}
-                </h3>
-                {(comparison || focus) && (
+              <div className="flex flex-wrap items-start gap-2">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-base font-semibold">
+                    {driver.meta.name}站场 · {b.title}
+                  </h3>
+                  {(comparison || focus) && (
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {comparison}
+                      {focus}
+                    </p>
+                  )}
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    {comparison}
-                    {focus}
+                    {b.reason} 时间轴取自单次模拟，实际施放会随能量和冷却变化。
                   </p>
+                </div>
+                {jumpReq?.fromTab && (
+                  <Button
+                    variant="secondary"
+                    size="xs"
+                    onClick={() => {
+                      const prev = jumpReq.fromTab
+                      setJumpReq(null)
+                      setTab(prev)
+                    }}
+                  >
+                    <ArrowLeft className="size-3.5" />
+                    返回「{tabLabels[jumpReq.fromTab]}」
+                  </Button>
                 )}
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {b.reason} 时间轴取自单次模拟，实际施放会随能量和冷却变化。
-                </p>
               </div>
               <SearchNoteBanner data={data} />
               <TimelineView
@@ -581,6 +698,9 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
                 chars={chars}
                 seconds={b.duration}
                 extended={extended}
+                embedLedgers={false}
+                jumpRequest={jumpReq}
+                onOpenLedgerTab={targetTab => setTab(targetTab)}
               />
               {warns.length > 0 && (
                 <p className="text-xs text-muted-foreground">
@@ -588,6 +708,31 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
                 </p>
               )}
             </TabsContent>
+
+            {traceAvailable && (
+              <TabsContent value="energy">
+                <EnergyPanelView
+                  sample={data.sample}
+                  chars={chars}
+                  standalone
+                  onJump={frame => jumpToTimeline(frame, 'energy', 'energy')}
+                />
+              </TabsContent>
+            )}
+
+            {traceAvailable && (
+              <TabsContent value="aura" className="space-y-3">
+                <h3 className="text-base font-semibold">元素底与反应</h3>
+                <AuraLogView
+                  hits={data.sample.hits}
+                  chars={chars}
+                  totalFrames={totalFrames}
+                  onJump={frame => jumpToTimeline(frame, 'aura', 'aura')}
+                  actions={data.sample.actions}
+                  extended={extended}
+                />
+              </TabsContent>
+            )}
 
             <TabsContent value="stats">
               <StatsTab best={b} chars={chars} extended={extended} />
@@ -603,6 +748,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
                 names={chars.map(c => c.name)}
                 chars={chars}
                 extended={extended}
+                onJumpToFrame={frame => jumpToTimeline(frame, 'all', 'hits')}
               />
             </TabsContent>
           </div>

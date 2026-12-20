@@ -1,11 +1,10 @@
 import React, { useMemo, useState } from 'react'
-import { ChevronDown, RotateCcw } from 'lucide-react'
+import { ArrowDownWideNarrow, ChevronDown, Crosshair, RotateCcw, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Badge } from '@/components/ui/badge'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {
   Select,
@@ -27,9 +26,17 @@ const percent = n => numeric.format(n * 100) + '%'
 const factor = n => '×' + Number(n.toFixed(4))
 const reactionName = r => reactions[r] || (r ? '其他反应' : '—')
 
-export function HitDetailRow({ hit, names, charId, extended = false, defaultOpen = false }) {
+export function HitDetailRow({
+  hit,
+  names,
+  charId,
+  extended = false,
+  defaultOpen = false,
+  onJumpToFrame,
+}) {
   const [open, setOpen] = useState(defaultOpen)
   const [hovered, setHovered] = useState(false)
+  const [flipUp, setFlipUp] = useState(false)
 
   const time = secondsAt(hit).toFixed(2) + '秒'
   const element = elementNames[hit.element] || '其他'
@@ -98,10 +105,18 @@ export function HitDetailRow({ hit, names, charId, extended = false, defaultOpen
       className="relative border-b border-[#e7edf1] transition-colors"
     >
       <CollapsibleTrigger
-        onMouseEnter={() => setHovered(true)}
+        onMouseEnter={e => {
+          const rect = e.currentTarget.getBoundingClientRect()
+          setFlipUp(rect.bottom > window.innerHeight - 260)
+          setHovered(true)
+        }}
         onMouseLeave={() => setHovered(false)}
         onFocus={e => {
-          if (e.target.matches(':focus-visible')) setHovered(true)
+          if (e.target.matches(':focus-visible')) {
+            const rect = e.currentTarget.getBoundingClientRect()
+            setFlipUp(rect.bottom > window.innerHeight - 260)
+            setHovered(true)
+          }
         }}
         onBlur={() => setHovered(false)}
         className={cn(
@@ -135,7 +150,10 @@ export function HitDetailRow({ hit, names, charId, extended = false, defaultOpen
       {hovered && !open && (
         <div
           role="tooltip"
-          className="pointer-events-none absolute right-4 top-full z-40 mt-1 max-h-60 w-[min(430px,92vw)] overflow-hidden rounded-xl border border-[#dce6eb] bg-white p-3 shadow-xl animate-in fade-in-0 zoom-in-95 duration-150"
+          className={cn(
+            'pointer-events-none absolute right-4 z-40 max-h-60 w-[min(430px,92vw)] overflow-hidden rounded-xl border border-border bg-card p-3 shadow-xl animate-in fade-in-0 zoom-in-95 duration-150',
+            flipUp ? 'bottom-full mb-1' : 'top-full mt-1'
+          )}
         >
           <FormulaPreviewLine hit={hit} names={names} />
           <div dangerouslySetInnerHTML={{ __html: previewMarkup }} />
@@ -143,6 +161,19 @@ export function HitDetailRow({ hit, names, charId, extended = false, defaultOpen
       )}
 
       <CollapsibleContent className="space-y-3 bg-[#f8fbfc] px-3 py-3">
+        {onJumpToFrame && (
+          <div className="flex justify-end">
+            <Button
+              variant="outline"
+              size="xs"
+              onClick={() => onJumpToFrame(hit.frame)}
+              className="text-primary"
+            >
+              <Crosshair className="size-3.5" />
+              在输出时间轴定位 ({secondsAt(hit).toFixed(2)}s · 第 {hit.frame} 帧)
+            </Button>
+          </div>
+        )}
         <FormulaPanel hit={hit} names={names} />
 
         <Collapsible>
@@ -199,9 +230,13 @@ export function HitDetailRow({ hit, names, charId, extended = false, defaultOpen
   )
 }
 
-export function HitListView({ sample, names, chars, extended = false }) {
+export function HitListView({ sample, names, chars, extended = false, onJumpToFrame }) {
   const [actor, setActor] = useState('')
   const [reaction, setReaction] = useState('')
+  const [skillQuery, setSkillQuery] = useState('')
+  const [critFilter, setCritFilter] = useState('')
+  const [targetFilter, setTargetFilter] = useState('')
+  const [sortBy, setSortBy] = useState('time') // 'time' | 'damage'
   const [fromStr, setFromStr] = useState('')
   const [toStr, setToStr] = useState('')
   const [includeZero, setIncludeZero] = useState(false)
@@ -214,18 +249,36 @@ export function HitListView({ sample, names, chars, extended = false }) {
     return ids.map(id => [id, reactionName(id)])
   }, [hits])
 
+  const targetOptions = useMemo(
+    () => [...new Set(hits.map(h => h.target).filter(t => t != null))].sort((a, b) => a - b),
+    [hits]
+  )
+
   const filtered = useMemo(() => {
     const lo = fromStr === '' ? 0 : Number(fromStr) || 0
     const hi = toStr === '' ? Infinity : Number(toStr)
-    return hits.filter(
-      h =>
-        (includeZero || h.damage > 0) &&
-        (!actor || h.index === Number(actor)) &&
-        (!reaction || (h.reaction || 'none') === reaction) &&
-        secondsAt(h) >= lo &&
-        secondsAt(h) <= hi
-    )
-  }, [hits, actor, reaction, fromStr, toStr, includeZero])
+    const q = skillQuery.trim().toLowerCase()
+    const list = hits.filter(h => {
+      if (!includeZero && !(h.damage > 0)) return false
+      if (actor && h.index !== Number(actor)) return false
+      if (reaction && (h.reaction || 'none') !== reaction) return false
+      if (critFilter === 'crit' && !h.crit) return false
+      if (critFilter === 'noncrit' && h.crit) return false
+      if (targetFilter && h.target !== Number(targetFilter)) return false
+      const sec = secondsAt(h)
+      if (sec < lo || sec > hi) return false
+      if (q) {
+        const title = reactions[h.ability] || abilityName(chars?.[h.index]?.id, h.ability, h.tag, extended)
+        const haystack = `${title} ${h.ability ?? ''} ${names[h.index] ?? ''}`.toLowerCase()
+        if (!haystack.includes(q)) return false
+      }
+      return true
+    })
+    if (sortBy === 'damage') {
+      return [...list].sort((a, b) => b.damage - a.damage || a.frame - b.frame)
+    }
+    return list
+  }, [hits, actor, reaction, skillQuery, critFilter, targetFilter, sortBy, fromStr, toStr, includeZero, chars, extended, names])
 
   if (!hits.length) {
     return <p className="text-sm text-muted-foreground">本轮没有命中记录。</p>
@@ -239,6 +292,10 @@ export function HitListView({ sample, names, chars, extended = false }) {
   function handleReset() {
     setActor('')
     setReaction('')
+    setSkillQuery('')
+    setCritFilter('')
+    setTargetFilter('')
+    setSortBy('time')
     setFromStr('')
     setToStr('')
     setIncludeZero(false)
@@ -248,11 +305,26 @@ export function HitListView({ sample, names, chars, extended = false }) {
   return (
     <section className="space-y-4">
       <p className="text-xs text-muted-foreground">
-        单轮样本 · 悬停预览本击算式与增益，点击查看代入过程和复算差值。反应列标记本段伤害的反应，同帧各段独立结算。
+        单轮样本 · 悬停预览本击算式与增益，点击展开代入过程、复算差值，或直接跳至时间轴对应帧。
       </p>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-[1.3fr_1.3fr_1fr_1fr_auto_auto] items-end">
-        <div className="space-y-1.5">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6 items-end">
+        <div className="col-span-2 space-y-1">
+          <Label htmlFor="hit-skill-q">搜索技能名</Label>
+          <div className="relative">
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              id="hit-skill-q"
+              type="search"
+              placeholder="如 坠日斩、超绽放、裁灭…"
+              value={skillQuery}
+              onChange={e => { setSkillQuery(e.target.value); setLimit(60) }}
+              className="h-9 pl-8 text-xs"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-1">
           <Label>伤害归属</Label>
           <Select value={actor} onValueChange={v => { setActor(v); setLimit(60) }}>
             <SelectTrigger aria-label="伤害归属">
@@ -269,7 +341,7 @@ export function HitListView({ sample, names, chars, extended = false }) {
           </Select>
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           <Label>伤害反应</Label>
           <Select value={reaction} onValueChange={v => { setReaction(v); setLimit(60) }}>
             <SelectTrigger aria-label="伤害反应">
@@ -287,7 +359,54 @@ export function HitListView({ sample, names, chars, extended = false }) {
           </Select>
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1">
+          <Label>暴击筛选</Label>
+          <Select value={critFilter} onValueChange={v => { setCritFilter(v); setLimit(60) }}>
+            <SelectTrigger aria-label="暴击筛选">
+              <SelectValue placeholder="全部命中" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="">全部命中</SelectItem>
+              <SelectItem value="crit">仅暴击</SelectItem>
+              <SelectItem value="noncrit">仅未暴击</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-1">
+          <Label>排序方式</Label>
+          <Select value={sortBy} onValueChange={v => { setSortBy(v); setLimit(60) }}>
+            <SelectTrigger aria-label="排序方式">
+              <ArrowDownWideNarrow className="size-3.5 text-primary shrink-0" />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="time">按时间先后</SelectItem>
+              <SelectItem value="damage">按伤害降序</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {targetOptions.length > 1 && (
+          <div className="space-y-1">
+            <Label>目标</Label>
+            <Select value={targetFilter} onValueChange={v => { setTargetFilter(v); setLimit(60) }}>
+              <SelectTrigger aria-label="按目标筛选">
+                <SelectValue placeholder="全部目标" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="">全部目标</SelectItem>
+                {targetOptions.map(t => (
+                  <SelectItem key={t} value={String(t)}>
+                    目标 {t}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
+
+        <div className="space-y-1">
           <Label htmlFor="hit-from">起始秒数</Label>
           <Input
             id="hit-from"
@@ -300,7 +419,7 @@ export function HitListView({ sample, names, chars, extended = false }) {
           />
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           <Label htmlFor="hit-to">结束秒数</Label>
           <Input
             id="hit-to"
@@ -354,6 +473,7 @@ export function HitListView({ sample, names, chars, extended = false }) {
               names={names}
               charId={chars?.[hit.index]?.id}
               extended={extended}
+              onJumpToFrame={onJumpToFrame}
             />
           ))}
         </div>

@@ -19,6 +19,7 @@ import { Avatar } from '@/components/common/GenshinMedia'
 import { HitAuditSection } from '@/components/video/HitAuditSection'
 import { IceComparisonSection } from '@/components/video/IceComparisonSection'
 import { VideoEnergySection } from '@/components/video/VideoEnergySection'
+import { ThemeToggleButton } from '@/lib/theme'
 import { abilityName } from '@public/ability-names.mjs'
 import { sameTrials } from '@public/video-comparison.mjs'
 import { withAdaptiveRun } from '@public/video-energy.mjs'
@@ -607,30 +608,34 @@ function VideoApp({ results, catalog }) {
                 </p>
               )}
             </div>
-            <div className="hidden md:grid grid-cols-[58px_minmax(160px,2.2fr)_repeat(6,minmax(0,1fr))_14px] gap-2.5 bg-muted px-5 py-2 text-right text-xs font-medium text-muted-foreground">
-              <span className="text-left">桩计时</span>
-              <span className="text-left">角色与技能</span>
-              <span>视频判暴</span>
-              <span>实测</span>
-              <span>修正前</span>
-              <span>修正后</span>
-              <span>误差</span>
-              <span>帧差</span>
-              <span />
+            <div className="overflow-x-auto">
+              <div className="min-w-[680px]">
+                <div className="grid grid-cols-[58px_minmax(160px,2.2fr)_repeat(6,minmax(0,1fr))_14px] gap-2.5 bg-muted px-5 py-2 text-right text-xs font-medium text-muted-foreground">
+                  <span className="text-left">桩计时</span>
+                  <span className="text-left">角色与技能</span>
+                  <span>视频判暴</span>
+                  <span>实测</span>
+                  <span>修正前</span>
+                  <span>修正后</span>
+                  <span>误差</span>
+                  <span>帧差</span>
+                  <span />
+                </div>
+                {filteredHits.rows.length ? (
+                  filteredHits.rows.map(({ h, oldHit }, i) => (
+                    <ShotDetailRow
+                      key={i}
+                      hit={h}
+                      oldHit={oldHit}
+                      fps={team.fps}
+                      people={people}
+                    />
+                  ))
+                ) : (
+                  <p className="py-10 text-center text-sm text-muted-foreground">没有符合当前条件的标注</p>
+                )}
+              </div>
             </div>
-            {filteredHits.rows.length ? (
-              filteredHits.rows.map(({ h, oldHit }, i) => (
-                <ShotDetailRow
-                  key={i}
-                  hit={h}
-                  oldHit={oldHit}
-                  fps={team.fps}
-                  people={people}
-                />
-              ))
-            ) : (
-              <p className="py-10 text-center text-sm text-muted-foreground">没有符合当前条件的标注</p>
-            )}
           </TabsContent>
 
           <TabsContent value="actions" className="pb-3">
@@ -720,6 +725,7 @@ function VideoApp({ results, catalog }) {
             <Button variant="ghost" size="sm" asChild className="text-primary">
               <a href="/">返回计算器</a>
             </Button>
+            <ThemeToggleButton className="text-muted-foreground hover:text-foreground" />
           </nav>
         </div>
       </header>
@@ -727,7 +733,10 @@ function VideoApp({ results, catalog }) {
       <main className="mx-auto w-[min(1152px,93%)] flex-1 space-y-4 pb-6">
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <h1 className="text-[22px] font-semibold">实机核验</h1>
-          <nav className="ml-auto flex items-center gap-2">
+          <nav className="ml-auto flex flex-wrap items-center gap-2">
+            <Button variant="secondary" size="sm" asChild>
+              <a href={`/?video=${encodeURIComponent(team.id)}`}>在计算器中载入此队</a>
+            </Button>
             <Button variant="outline" size="sm" asChild>
               <a
                 download

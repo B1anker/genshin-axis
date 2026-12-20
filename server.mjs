@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { verify } from './scripts/setup.mjs'
 import { search } from './lib/engine.mjs'
 import { initialPanel } from './lib/panel.mjs'
-import { Invalid } from './lib/config.mjs'
+import { Invalid, prepare } from './lib/config.mjs'
 import { loadEquipment } from './lib/equipment.mjs'
 
 verify()
@@ -13,24 +13,88 @@ const sets=catalog.sets.map(({id,rarities,bonuses})=>({id,rarities,bonuses}))
 const host='127.0.0.1'
 const port=Number(process.env.PORT || 4371)
 const mime={html:'text/html',css:'text/css',mjs:'text/javascript',json:'application/json',svg:'image/svg+xml'}
+const secHeaders={
+  'Referrer-Policy':'no-referrer',
+  'X-Content-Type-Options':'nosniff',
+  'Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'"
+}
+const panelCache=new Map()
+const panelInflight=new Map()
+const enkaCache=new Map()
+function cachedPanel(input,signal){
+  const {team}=prepare(input)
+  const key=JSON.stringify(team.map(({id,level,cons,talents,weapon,weaponLevel,refine,sets,hp,unlocks,stats})=>
+    [id,level,cons,talents,weapon,weaponLevel,refine,sets,hp,unlocks,stats]))
+  if(panelCache.has(key)){
+    const hit=panelCache.get(key)
+    panelCache.delete(key)
+    panelCache.set(key,hit)
+    return Promise.resolve(hit)
+  }
+  if(panelInflight.has(key))return panelInflight.get(key)
+  const p=initialPanel(input,signal).then(res=>{
+    panelCache.set(key,res)
+    if(panelCache.size>32)panelCache.delete(panelCache.keys().next().value)
+    return res
+  }).finally(()=>panelInflight.delete(key))
+  panelInflight.set(key,p)
+  return p
+}
+const enkaErrors={
+  400:'UID 格式无效，请检查 9–10 位数字 UID。',
+  404:'未找到该 UID，请确认区服与数字无误。',
+  424:'游戏服务器维护中，Enka 暂不可用。',
+  429:'Enka 请求过于频繁，请稍后再试。',
+  500:'Enka 服务暂时异常，可改用离线粘贴 JSON。',
+  503:'Enka 服务维护中，可改用离线粘贴 JSON。',
+}
+async function fetchEnkaUid(uid,signal){
+  const cached=enkaCache.get(uid)
+  if(cached && cached.expires>Date.now())return cached.data
+  const res=await fetch(`https://enka.network/api/uid/${uid}`,{
+    redirect:'error',
+    headers:{'User-Agent':'teyvat-dps-lab/0.1 (local)'},
+    signal:AbortSignal.any([signal,AbortSignal.timeout(8000)])
+  })
+  if(!res.ok){
+    throw Object.assign(Error(enkaErrors[res.status]??`Enka 返回状态 ${res.status}`),{status:res.status===404||res.status===400?res.status:502})
+  }
+  const data=await res.json()
+  const ttl=Math.max(30,Math.min(600,Number(data.ttl)||60))
+  enkaCache.set(uid,{data,expires:Date.now()+ttl*1000})
+  if(enkaCache.size>16)enkaCache.delete(enkaCache.keys().next().value)
+  return data
+}
 const jobs=new Map([
-  ['/simulate',{run:search,active:0}],
-  ['/panel',{run:initialPanel,active:0}]
+  ['/simulate',{run:search,active:0,max:2}],
+  ['/panel',{run:cachedPanel,active:0,max:4}]
 ])
 const server=createServer(async (req,res)=>{
   function respond(status,body,type='application/json') {
     const image=type.startsWith('image/')
     res.writeHead(status,{'Content-Type':image?type:type+'; charset=utf-8',
-      'Cache-Control':image?'private, max-age=86400':'no-store','Referrer-Policy':'no-referrer',
-      'X-Content-Type-Options':'nosniff',
-      'Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'"})
+      'Cache-Control':image?'private, max-age=86400':'no-store',...secHeaders})
     res.end(Buffer.isBuffer(body)?body:JSON.stringify(body))
   }
   const authority=host+':'+port
   if(req.headers.host!==authority || (req.headers.origin && req.headers.origin!=='http://'+authority))
     return respond(403,{error:'仅允许从本机页面访问'})
-  const path=req.url.split('?')[0]
+  const url=new URL(req.url,'http://'+authority)
+  const path=url.pathname
   if(req.method==='GET') {
+    if(path==='/import/enka'){
+      const uid=(url.searchParams.get('uid')??'').trim()
+      if(!/^\d{9,10}$/.test(uid))return respond(400,{error:'请输入 9–10 位数字 UID。'})
+      const ctrl=new AbortController()
+      res.on('close',()=>{if(!res.writableEnded)ctrl.abort()})
+      try{
+        return respond(200,await fetchEnkaUid(uid,ctrl.signal))
+      }catch(e){
+        if(ctrl.signal.aborted)return
+        const msg=e.name==='TimeoutError'?'连接 Enka 超时，请检查网络或改用离线粘贴 JSON。':e.message||'无法连接 Enka，可改用离线粘贴 JSON。'
+        return respond(e.status||502,{error:msg})
+      }
+    }
     const clip=path.match(/^\/recording-(team\.txt|calibrated\.txt|revised\.txt|frames\.tsv|equipment\.md|checks\.json|(?:reactions|clock|combat-log|element-log|pulse|unseal-comparison|unseal-tail)\.jpg)$/)
     if(clip){
       try{
@@ -85,10 +149,11 @@ const server=createServer(async (req,res)=>{
   const job=jobs.get(path)
   if(req.method!=='POST' || !job) return respond(404,{error:'地址无效'})
   if(req.headers['content-type']?.split(';')[0]!=='application/json') return respond(415,{error:'请提交 JSON'})
-  if(job.active>=2) return respond(429,{error:'计算繁忙，请稍后重试。'})
+  if(job.active>=job.max) return respond(429,{error:'计算繁忙，请稍后重试。'})
   job.active++
   const ctrl=new AbortController()
-  res.on('close',()=>ctrl.abort())
+  res.on('close',()=>{if(!res.writableEnded)ctrl.abort()})
+  let streaming=false
   try {
     let body=''
     req.setEncoding('utf8')
@@ -96,10 +161,28 @@ const server=createServer(async (req,res)=>{
       body+=chunk
       if (body.length>48000) return respond(413,{error:'提交配置过大'})
     }
-    const result=await job.run(JSON.parse(body),ctrl.signal)
-    respond(200,result)
+    const parsed=JSON.parse(body)
+    if(path==='/simulate' && (req.headers.accept||'').includes('text/event-stream')){
+      prepare(parsed)
+      streaming=true
+      res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-cache',...secHeaders})
+      const send=(ev,data)=>{if(!ctrl.signal.aborted && !res.writableEnded)res.write(`event: ${ev}\ndata: ${JSON.stringify(data)}\n\n`)}
+      const result=await search(parsed,ctrl.signal,p=>send('progress',p))
+      send('done',result)
+      if(!res.writableEnded)res.end()
+    } else {
+      const result=await job.run(parsed,ctrl.signal)
+      respond(200,result)
+    }
   } catch(e) {
-    if(!ctrl.signal.aborted) respond(e instanceof Invalid || e instanceof SyntaxError?400:422,{error:e.message})
+    if(!ctrl.signal.aborted && !res.writableEnded){
+      if(streaming){
+        res.write(`event: error\ndata: ${JSON.stringify({error:e.message})}\n\n`)
+        res.end()
+      } else {
+        respond(e instanceof Invalid || e instanceof SyntaxError?400:422,{error:e.message})
+      }
+    }
   } finally {
     job.active--
   }
