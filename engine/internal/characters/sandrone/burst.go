@@ -59,7 +59,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 			StrikeType: attacks.StrikeTypeDefault,
 			Element:    attributes.Cryo,
 			Durability: 25,
-			Mult:       burstRay[c.TalentLvlSkill()],
+			Mult:       burstRay[c.TalentLvlBurst()],
 		}
 
 		switch c.getRadiance() {
@@ -67,13 +67,13 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 			aiRay.Abil += stellarConductText
 			aiRay.AttackTag = attacks.AttackTagDirectStellarConduct
 			aiRay.Durability = 0
-			aiRay.Mult = burstRaySSC[c.TalentLvlSkill()] * c.a1OnBurstRayStellar()
+			aiRay.Mult = burstRaySSC[c.TalentLvlBurst()] * c.a1OnBurstRayStellar()
 			aiRay.IgnoreDefPercent = 1
 		case radianceStellarSwirl:
 			aiRay.Abil += stellarSwirlText
 			aiRay.AttackTag = attacks.AttackTagDirectStellarSwirl
 			aiRay.Durability = 0
-			aiRay.Mult = burstRaySSw[c.TalentLvlSkill()] * c.a1OnBurstRayStellar()
+			aiRay.Mult = burstRaySSw[c.TalentLvlBurst()] * c.a1OnBurstRayStellar()
 			aiRay.IgnoreDefPercent = 1
 		}
 

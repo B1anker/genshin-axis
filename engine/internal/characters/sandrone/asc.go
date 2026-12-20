@@ -20,7 +20,7 @@ func (c *char) a1OnSkill() float64 {
 		return 1.0
 	}
 
-	if c.decode > 50 {
+	if c.decode > 50 && c.getRadiance() != radianceNone {
 		return 4.0
 	}
 
@@ -47,7 +47,9 @@ func (c *char) a1OnBurstRayStellar() float64 {
 		return 1.0
 	}
 
-	return 1.0 + float64(c.a1RefinedTactics)*0.1
+	stacks := c.a1RefinedTactics
+	c.a1RefinedTactics = 0
+	return 1.0 + float64(stacks)*0.1
 }
 
 func (c *char) a4Init() {

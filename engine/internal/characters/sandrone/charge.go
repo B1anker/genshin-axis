@@ -41,6 +41,7 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 	}
 
 	c.currSweepingFireTick = 0
+	c.caLength = 0
 
 	frames, ok := p["frames"]
 	c.caToMaxDecode = !ok
@@ -53,13 +54,18 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 	c.Core.Log.NewEvent(fmt.Sprintf("CA started with Decode (%.2f)", c.decode), glog.LogCharacterEvent, c.Index())
 	c.c2OnCAStart()
 	c.c6OnCaStart()
-	if c.currFagio == stateOverdriveCharge {
+	if c.currFagio == stateOverdriveIdle {
 		c.currFagio = stateOverdriveCharge
 		c.QueueCharTask(func() {
 			src := c.Core.F
 			c.caSrc = src
 			c.decodeReduceSrc = -1
 			c.overdriveTicker(src)
+			// Charging until full cannot gain more Decode while already in
+			// overdrive. Finish after the opening shot unless frames were set.
+			if c.caToMaxDecode {
+				c.exitCA()
+			}
 		}, windup+chargeFirstTick)
 	} else {
 		// heat starts ticking from windup + first tick
@@ -171,7 +177,7 @@ func (c *char) overdriveTicker(src int) {
 	c.Core.QueueAttack(ai, ap, 0, 10)
 
 	delay := 24
-	c.Core.Tasks.Add(func() { c.sweepingFireTicker(src) }, delay)
+	c.Core.Tasks.Add(func() { c.overdriveTicker(src) }, delay)
 }
 
 func (c *char) beamTicker(src int) {
@@ -257,7 +263,9 @@ func (c *char) heatReduceTicker(src int) {
 		amt *= 3
 	}
 	c.reduceDecode(amt)
-	c.Core.Tasks.Add(func() { c.heatReduceTicker(src) }, 0.5*60)
+	if c.decode > 0 {
+		c.Core.Tasks.Add(func() { c.heatReduceTicker(src) }, 0.5*60)
+	}
 }
 
 func (c *char) gainHeatTicker(src int) {
@@ -294,7 +302,8 @@ func (c *char) enterOverdriveCharge() {
 	if c.currFagio != stateOverdriveCharge {
 		return
 	}
-	c.Core.Tasks.Add(func() { c.overdriveTicker(c.caSrc) }, overdriveFirstTick)
+	src := c.caSrc
+	c.Core.Tasks.Add(func() { c.overdriveTicker(src) }, overdriveFirstTick)
 }
 
 func (c *char) addDecode(amt float64) {
@@ -307,6 +316,9 @@ func (c *char) addDecode(amt float64) {
 	c.decode = maxDecode
 
 	reachedMaxDecode := func() {
+		if c.decode < maxDecode {
+			return
+		}
 		if c.currFagio == stateDecoding {
 			c.currFagio = stateOverdriveCharge
 			if c.caToMaxDecode {
