@@ -146,7 +146,7 @@ func (c *char) c6Init() {
 	}
 
 	c.Core.Events.Subscribe(event.OnApplyAttack, hook(0, attacks.AttackTagDirectStellarSwirl), c6Key+"-direct")
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, hook(1, attacks.AttackTagReactionStellarSwirl), c6Key+"-reaction")
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, hook(1, attacks.AttackTagReactionStellarSwirl), c6Key+"-reaction")
 }
 
 func (c *char) c6OnMaxLvlSkill() {

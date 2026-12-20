@@ -123,7 +123,7 @@ func (c *char) c2Init() {
 		atk.Info.Elevation += 0.05
 	}, c2Key)
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 
 		if !atk.Info.AttackTag.IsStellarReact() {
@@ -211,7 +211,7 @@ func (c *char) c6Init() {
 		}
 	}, c6Key)
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 
 		if !atk.Info.AttackTag.IsStellarReact() {

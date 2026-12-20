@@ -47,6 +47,12 @@ func (e *Enemy) HandleAttack(atk *info.AttackEvent) float64 {
 		Write("cata", &cata).
 		Write("abil", atk.Info.Abil).
 		Write("source_frame", atk.SourceFrame)
+	if e.Core.Combat.Debug && (e.Core.Combat.Tracing || atk.SpecialReaction != nil) {
+		evt.Write("attack_sequence", atk.AttackSequence)
+		if r := atk.SpecialReaction; r != nil {
+			evt.Write("trigger", r.Trigger).Write("credit", r.Credit)
+		}
+	}
 	evt.WriteBuildMsg(atk.Snapshot.Logs...)
 
 	if !atk.Info.SourceIsSim {
@@ -62,7 +68,7 @@ func (e *Enemy) HandleAttack(atk *info.AttackEvent) float64 {
 		if atk.Info.TraceSpinStart > 0 {
 			evt.Write("combo", atk.Info.TraceSpinStart)
 		}
-		evt.Write("aura_before", e.ActiveAuraString()).Write("attempted_dur", atk.Info.Durability).Write("snapshot_frame", atk.Snapshot.SourceFrame).Write("attack_sequence", atk.AttackSequence)
+		evt.Write("aura_before", e.ActiveAuraString()).Write("attempted_dur", atk.Info.Durability).Write("snapshot_frame", atk.Snapshot.SourceFrame)
 	}
 	dmg, crit = e.attack(atk, evt, grpMult)
 	if e.Core.Flags.LogDebug {

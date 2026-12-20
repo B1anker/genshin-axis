@@ -1,9 +1,6 @@
 package reactable
 
 import (
-	"fmt"
-	"slices"
-
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
@@ -18,8 +15,6 @@ const (
 	lcSrcKey           = "lunarcharged-cloud-src"
 	lcIcdKey           = "lunarcharged-cloud-icd"
 )
-
-var lcContributorMult = []float64{0.6, 0.3, 0.05, 0.05}
 
 func (r *Reactable) TryAddLC(a *info.AttackEvent) bool {
 	if a.Info.Durability < info.ZeroDur {
@@ -70,25 +65,12 @@ func (r *Reactable) TryAddLC(a *info.AttackEvent) bool {
 	return true
 }
 
-type lcContribution = struct {
-	dmg          float64
-	isCrit       bool
-	charInd      int
-	cr           float64
-	cd           float64
-	em           float64
-	react        float64
-	elev         float64
-	baseDmgBonus float64
-}
-
 func (r *Reactable) DoLCAttack() {
+	trigger := r.lcAtkOwner
 	contrib := r.lcContributors()
-	r.doSingleLCAttack(contrib, true)
+	r.doSingleLCAttack(trigger, contrib, true)
 	if chance, ok := r.core.Flags.Custom[LcExtraHitOverride]; ok && r.core.Rand.Float64() < chance {
-		r.core.Tasks.Add(func() {
-			r.doSingleLCAttack(contrib, false)
-		}, 36)
+		r.core.Tasks.Add(func() { r.doSingleLCAttack(trigger, contrib, false) }, 36)
 	}
 }
 
@@ -103,14 +85,10 @@ func (r *Reactable) lcContributors() [info.MaxChars]bool {
 	return contribMap
 }
 
-func (r *Reactable) doSingleLCAttack(contribMap [info.MaxChars]bool, consumeAura bool) {
-	var terms [info.MaxChars]info.TraceContribution
-	contributions := []lcContribution{}
-
-	ap := combat.NewSingleTargetHit(r.self.Key())
-
+func (r *Reactable) doSingleLCAttack(trigger int, contribMap [info.MaxChars]bool, consumeAura bool) {
 	ai := info.AttackInfo{
 		DamageSrc:        r.self.Key(),
+		Mult:             1,
 		Abil:             string(info.ReactionTypeLunarCharged),
 		AttackTag:        attacks.AttackTagReactionLunarCharge,
 		ICDTag:           attacks.ICDTagNone,
@@ -120,103 +98,15 @@ func (r *Reactable) doSingleLCAttack(contribMap [info.MaxChars]bool, consumeAura
 		IgnoreDefPercent: 1,
 	}
 
-	for charInd, char := range r.core.Player.Chars() {
-		if !contribMap[charInd] {
-			continue
-		}
-
-		ai.ActorIndex = charInd
-		snap := char.Snapshot(&ai)
-
-		ae := info.AttackEvent{
-			Info:        ai,
-			Pattern:     ap,
-			SourceFrame: r.core.F,
-			Snapshot:    snap,
-		}
-
-		// Emit event so PreDamageMods can be applied to the individual LC contributions
-		r.core.Events.Emit(event.OnSpecialReactionAttack, r.self, &ae, r.lcAtkOwner)
-
-		if char.Tracing() {
-			terms[charInd].Sources = make(map[string]float64)
-		}
-		em := ae.Snapshot.Stats[attributes.EM]
-		cr := ae.Snapshot.Stats[attributes.CR]
-		cd := ae.Snapshot.Stats[attributes.CD]
-		react := char.TraceReactBonus(ae.Info, terms[charInd].Sources)
-		totalDmg := combat.CalcSpecialReactionDmg(&terms[charInd], char.Base.Level, react, ae.Info, em)
-		isCrit := false
-
-		if r.core.Rand.Float64() <= cr {
-			totalDmg *= (1 + cd)
-			isCrit = true
-		}
-
-		contributions = append(contributions, lcContribution{totalDmg, isCrit, charInd, cr, cd, em, react, ae.Info.Elevation, ae.Info.BaseDmgBonus})
-	}
-
-	if len(contributions) == 0 {
-		return
-	}
-
-	slices.SortStableFunc(contributions, func(i, j lcContribution) int {
-		diff := j.dmg - i.dmg
-		switch {
-		case diff < 0:
-			return -1
-		case diff > 0:
-			return 1
-		default:
-			return 0
-		}
-	})
-
-	for i, contr := range contributions {
-		if r.core.Combat.Debug {
-			r.core.Combat.Log.NewEvent(fmt.Sprint("lunarcharged contributor ", (i+1)), glog.LogElementEvent, contr.charInd).
-				Write("target", r.self.Key()).
-				Write("damage", contr.dmg).
-				Write("crit", contr.isCrit).
-				Write("reaction_mods", terms[contr.charInd].Sources).
-				Write("base_damage_mods", terms[contr.charInd].BaseMods).
-				Write("base_damage_inputs", terms[contr.charInd].BaseInputs).
-				Write("char_lvl", terms[contr.charInd].Level).
-				Write("reaction_base", terms[contr.charInd].Base).
-				Write("reaction_coefficient", terms[contr.charInd].Coefficient).
-				Write("em_bonus", terms[contr.charInd].EMBonus).
-				Write("special_multiplier", 1.0).Write("flat_dmg", terms[contr.charInd].Flat).
-				Write("mult", lcContributorMult[i]).
-				Write("cr", contr.cr).
-				Write("cd", contr.cd).
-				Write("em", contr.em).
-				Write("contrib_map", contribMap).Write("react_bonus", contr.react).
-				Write("elevation", contr.elev).
-				Write("base damage bonus", contr.baseDmgBonus)
-		}
-
-		ai.FlatDmg += contr.dmg * lcContributorMult[i]
-	}
-
-	// LC is owned by the character that last triggered Lunar Charged
-	ai.ActorIndex = r.lcAtkOwner
-	snap := info.Snapshot{}
-	if contributions[0].isCrit {
-		snap.Stats[attributes.CR] = 1.0
-	}
-
 	var cb info.AttackCBFunc
 	if consumeAura {
 		cb = r.reduceLCAuraCB
 	}
-
-	r.core.QueueAttackWithSnap(
-		ai,
-		snap,
-		ap,
-		0,
-		cb,
-	)
+	// The extra bolt retains the trigger and membership of the first one.
+	// Credit still belongs to the last applier at the time of this bolt.
+	r.core.QueueSpecialReactionAttack(info.SpecialReaction{
+		Target: r.self, Trigger: trigger, Credit: r.lcAtkOwner, Contributors: contribMap,
+	}, ai, 0, 0, cb)
 }
 
 func (r *Reactable) reduceLCAuraCB(a info.AttackCB) {

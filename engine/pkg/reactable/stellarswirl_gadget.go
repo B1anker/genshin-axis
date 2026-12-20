@@ -18,9 +18,9 @@ import (
 )
 
 const (
-	sswGroupRadius = 6
+	sswGroupRadius  = 6
 	sswGroupOpening = true
-	sswUpgrade = true
+	sswUpgrade      = true
 	sswUpgradeCD    = "anastasya-a4-vortex-cd"
 )
 
@@ -137,14 +137,14 @@ func (p *StellarVortex) explode() {
 		radius, mult = 8, 3
 	}
 	ap := combat.NewCircleHitOnTarget(p, nil, radius)
-	mult *= 1 + p.Core.Flags.Custom[StellarSwirlBonusMultKey]
+	ai.Mult = mult * (1 + p.Core.Flags.Custom[StellarSwirlBonusMultKey])
 	for _, e := range p.Core.Combat.Enemies() {
 		if willHit, _ := e.AttackWillLand(ap); !willHit {
 			continue
 		}
-		hit, snap := p.r.calcStellarSwirlDmg(e, ai, ap, p.contributors, mult, p.owner)
-		hit.ActorIndex = p.owner
-		p.Core.QueueAttackWithSnap(hit, snap, combat.NewSingleTargetHit(e.Key()), 0)
+		p.Core.QueueSpecialReactionAttack(info.SpecialReaction{
+			Target: e, Trigger: p.owner, Credit: p.owner, Contributors: p.contributors,
+		}, ai, 0, 0)
 	}
 
 	p.Core.Status.Add(player.StellarSwirlAirborneBuff, 5*60)

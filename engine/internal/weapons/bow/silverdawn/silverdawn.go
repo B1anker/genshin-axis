@@ -79,7 +79,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	c.Events.Subscribe(event.OnSkill, onSkillBurst, "silverdawn-"+char.Base.Key.String())
 	c.Events.Subscribe(event.OnBurst, onSkillBurst, "silverdawn-"+char.Base.Key.String())
 
-	c.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		ae, ok := args[1].(*info.AttackEvent)
 		if !ok {
 			return

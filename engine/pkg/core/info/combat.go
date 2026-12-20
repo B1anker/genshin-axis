@@ -5,11 +5,22 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 )
 
+// SpecialReaction identifies one shared hit. During OnSpecialReactionContrib,
+// AttackEvent.Info.ActorIndex is the contributor, not necessarily the trigger
+// or credited actor. AttackSequence links every contribution to the final hit.
+type SpecialReaction struct {
+	Trigger      int
+	Credit       int
+	Target       Target
+	Contributors [MaxChars]bool
+}
+
 type AttackEvent struct {
-	TraceReactions []string `json:"-"`
-	AttackSequence int
-	Info           AttackInfo
-	Pattern        AttackPattern
+	SpecialReaction *SpecialReaction `json:"-"`
+	TraceReactions  []string         `json:"-"`
+	AttackSequence  int
+	Info            AttackInfo
+	Pattern         AttackPattern
 	// Timing        AttackTiming
 	Snapshot    Snapshot
 	SourceFrame int            // source frame

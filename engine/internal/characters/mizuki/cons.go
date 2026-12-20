@@ -347,7 +347,7 @@ func (c *char) c6() {
 		})
 	}
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		if _, ok := args[0].(*enemy.Enemy); !ok {
 			return
 		}

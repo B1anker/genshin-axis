@@ -17,8 +17,7 @@ func (a *AttackInfo) TraceBaseStat(enabled bool, slot int, stat string, value, p
 	return value
 }
 
-// One per party member, indexed before contribution ranking. The KQM
-// lunar-charged contributor struct does not retain its attack snapshot.
+// Captured once per contributor before ranking, only for logged attacks.
 type TraceContribution struct {
 	Sources     map[string]float64
 	BaseMods    [MaxChars]float64

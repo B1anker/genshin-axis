@@ -31,9 +31,16 @@ func (h *Handler) attack(t info.Target, a *info.AttackEvent) (float64, bool) {
 	return dmg, true
 }
 
-func (h *Handler) ApplyAttack(a *info.AttackEvent) float64 {
+// NextAttackSequence reserves one id before any nested effect can emit a hit.
+func (h *Handler) NextAttackSequence() int {
 	h.attackSequence++
-	a.AttackSequence = h.attackSequence
+	return h.attackSequence
+}
+
+func (h *Handler) ApplyAttack(a *info.AttackEvent) float64 {
+	if a.SpecialReaction == nil {
+		a.AttackSequence = h.NextAttackSequence()
+	}
 	if h.Tracing {
 		a.Info.TraceInitialFlat()
 	}

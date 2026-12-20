@@ -1,12 +1,8 @@
 package linnea
 
 import (
-	"fmt"
-	"slices"
-
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
-	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
@@ -23,8 +19,6 @@ const (
 	c4KeySelf = "linnea-c4-self"
 	c6Key     = "linnea-c6"
 )
-
-var lcrContributorMult = []float64{0.6, 0.3, 0.05, 0.05}
 
 func (c *char) c1Init() {
 	if c.Base.Cons < 1 {
@@ -43,8 +37,8 @@ func (c *char) c1Init() {
 	}, "linnea-c1")
 
 	// this is emitted up to 4 times per attack, but we should only consume 1 stack per "attack"
-	// so we only add damage in OnLunarReactionAttack, but we will consume in OnEnemyDamage
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	// so we only add damage in OnSpecialReactionContrib, but we will consume in OnEnemyHit
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 		switch atk.Info.AttackTag {
 		case attacks.AttackTagReactionLunarCrystallize:
@@ -104,7 +98,7 @@ func (c *char) c1Init() {
 
 		switch atk.Info.AttackTag {
 		case attacks.AttackTagReactionLunarCrystallize:
-			// we added the damage in OnLunarReactionAttack so we only need to reduce stack count here
+			// we added the damage in OnSpecialReactionContrib so we only need to reduce stack count here
 			c.c1Stacks -= stacks
 			return
 		case attacks.AttackTagDirectLunarCrystallize:
@@ -179,14 +173,15 @@ func (c *char) c2TriggerMoonDrift(ae *info.AttackEvent) {
 		return
 	}
 	c.Core.Log.NewEventBuildMsg(glog.LogCharacterEvent, c.Index(), "Triggering C2 Moondrift Harmony")
-	c.Core.Events.Emit(event.OnMoondriftHarmony, c.Core.Combat.PrimaryTarget(), ae)
-	// c.Core.Log.NewEventBuildMsg(glog.LogElementEvent, c.Index(), "Linnea C2 Lunar Crystallize attack triggered")
-	for _, delay := range []int{1, 4, 7} {
-		c.Core.Tasks.Add(func() { c.doSingleLCrAttack() }, delay)
-		if chance, ok := c.Core.Flags.Custom[reactable.LcrExtraHitOverride]; ok && c.Core.Rand.Float64() < chance {
-			c.Core.Tasks.Add(func() { c.doSingleLCrAttack() }, delay)
-		}
+	target := c.Core.Combat.PrimaryTarget()
+	var members [info.MaxChars]bool
+	for i, char := range c.Core.Player.Chars() {
+		members[i] = char.Base.Element == attributes.Hydro || char.Base.Element == attributes.Geo
 	}
+	c.Core.Events.Emit(event.OnMoondriftHarmony, target, ae)
+	reactable.QueueLunarCrystallize(c.Core, info.SpecialReaction{
+		Target: target, Trigger: c.Index(), Credit: c.Index(), Contributors: members,
+	}, []int{1, 4, 7}, 0)
 }
 
 func (c *char) c4Init() {
@@ -253,135 +248,10 @@ func (c *char) c6Init() {
 		}
 	}, c6Key+"-direct")
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 		if atk.Info.AttackTag == attacks.AttackTagReactionLunarCrystallize {
 			atk.Info.Elevation += amt
 		}
 	}, c6Key+"-reaction")
-}
-
-func (c *char) doSingleLCrAttack() {
-	var traceMembers [info.MaxChars]bool
-	var terms [info.MaxChars]info.TraceContribution
-	contributions := []lcrContribution{}
-
-	ap := combat.NewSingleTargetHit(c.Core.Combat.PrimaryTarget().Key())
-
-	// Do we need to make a new one for each character?
-	ai := info.AttackInfo{
-		DamageSrc:        c.Core.Combat.PrimaryTarget().Key(),
-		Abil:             string(info.ReactionTypeLunarCrystallize),
-		AttackTag:        attacks.AttackTagReactionLunarCrystallize,
-		ICDTag:           attacks.ICDTagNone,
-		ICDGroup:         attacks.ICDGroupDefault,
-		StrikeType:       attacks.StrikeTypeDefault,
-		Element:          attributes.Geo,
-		IgnoreDefPercent: 1,
-	}
-
-	for charInd, char := range c.Core.Player.Chars() {
-		switch char.Base.Element {
-		case attributes.Geo:
-		case attributes.Hydro:
-		default:
-			continue
-		}
-
-		traceMembers[charInd] = true
-		ai.ActorIndex = charInd
-		snap := char.Snapshot(&ai)
-
-		ae := info.AttackEvent{
-			Info:        ai,
-			Pattern:     ap,
-			SourceFrame: c.Core.F,
-			Snapshot:    snap,
-		}
-
-		// Emit even so PreDamageMods can be applied to the individual LC contributions
-		// Is there a way to collect these attackMods to show in logs?
-		c.Core.Events.Emit(event.OnSpecialReactionAttack, c.Core.Combat.PrimaryTarget(), &ae, c.Index())
-
-		if char.Tracing() {
-			terms[charInd].Sources = make(map[string]float64)
-		}
-		em := ae.Snapshot.Stats[attributes.EM]
-		cr := ae.Snapshot.Stats[attributes.CR]
-		cd := ae.Snapshot.Stats[attributes.CD]
-
-		flatdmg := combat.CalcSpecialReactionDmg(&terms[charInd], char.Base.Level, char.TraceReactBonus(ae.Info, terms[charInd].Sources), ae.Info, em)
-		isCrit := false
-
-		if c.Core.Rand.Float64() <= cr {
-			flatdmg *= (1 + cd)
-			isCrit = true
-		}
-
-		contributions = append(contributions, lcrContribution{flatdmg, isCrit, charInd, cr, cd, em})
-	}
-
-	if len(contributions) == 0 {
-		return
-	}
-
-	slices.SortStableFunc(contributions, func(i, j lcrContribution) int {
-		diff := j.dmg - i.dmg
-		switch {
-		case diff < 0:
-			return -1
-		case diff > 0:
-			return 1
-		default:
-			return 0
-		}
-	})
-
-	for i, contr := range contributions {
-		if c.Core.Combat.Debug {
-			c.Core.Combat.Log.NewEventBuildMsg(glog.LogElementEvent, contr.charInd, "lunarcrystallize contributor ", fmt.Sprint(i+1)).
-				Write("target", c.Core.Combat.PrimaryTarget().Key()).
-				Write("damage", contr.dmg).
-				Write("crit", contr.isCrit).
-				Write("reaction_mods", terms[contr.charInd].Sources).
-				Write("base_damage_mods", terms[contr.charInd].BaseMods).
-				Write("base_damage_inputs", terms[contr.charInd].BaseInputs).
-				Write("char_lvl", terms[contr.charInd].Level).
-				Write("reaction_base", terms[contr.charInd].Base).
-				Write("reaction_coefficient", terms[contr.charInd].Coefficient).
-				Write("em_bonus", terms[contr.charInd].EMBonus).
-				Write("special_multiplier", 1.0).Write("flat_dmg", terms[contr.charInd].Flat).
-				Write("mult", lcrContributorMult[i]).
-				Write("contrib_map", traceMembers).
-				Write("react_bonus", terms[contr.charInd].ReactBonus).
-				Write("base_damage_bonus", terms[contr.charInd].BaseBonus).
-				Write("elevation", terms[contr.charInd].Elevation).
-				Write("cr", contr.cr).
-				Write("cd", contr.cd).
-				Write("em", contr.em)
-		}
-
-		ai.FlatDmg += contr.dmg * lcrContributorMult[i]
-	}
-
-	snap := info.Snapshot{}
-	if contributions[0].isCrit {
-		snap.Stats[attributes.CR] = 1.0
-	}
-	ai.ActorIndex = c.Index()
-	c.Core.QueueAttackWithSnap(
-		ai,
-		snap,
-		ap,
-		0,
-	)
-}
-
-type lcrContribution = struct {
-	dmg     float64
-	isCrit  bool
-	charInd int
-	cr      float64
-	cd      float64
-	em      float64
 }

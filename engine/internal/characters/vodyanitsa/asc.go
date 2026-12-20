@@ -135,14 +135,8 @@ func (c *char) a4Init() {
 		return
 	}
 
-	activeContrib := false
-	offFieldContrib := false
-
-	// this is emitted up to 4 times per attack, but we should only consume 1 stack each of
-	// Lead Vocal and Chorus per "attack" so we only add damage in OnSpecialReactionAttack, but we
-	// will consume in OnEnemyHit. This relies on OnSpecialReactionAttack to be emitted before the
-	// corresponding OnEnemyHit, even in AoE.
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	// Add to each contribution, then consume once per target on the final hit.
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		ae := args[1].(*info.AttackEvent)
 		owner := ae.Info.ActorIndex
 		if !c.StatusIsActive(a4Key) {
@@ -164,12 +158,6 @@ func (c *char) a4Init() {
 
 		amt = max(min((c.MaxHP()-40000)*260/1000, 6500), 0)
 		ae.Info.FlatDmg += amt
-
-		if owner == c.Core.Player.Active() {
-			activeContrib = true
-		} else {
-			offFieldContrib = true
-		}
 	}, a4Key)
 
 	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
@@ -211,9 +199,18 @@ func (c *char) a4Init() {
 
 			// Based on testing, even if there are multiple off field contributors, only 1 stack
 			// of Chorus is consumed per reaction attack
-			c.a4StacksRemoveReaction(activeContrib, offFieldContrib)
-			activeContrib = false
-			offFieldContrib = false
+			var active, offField bool
+			for i, contributes := range ae.SpecialReaction.Contributors {
+				if !contributes {
+					continue
+				}
+				if i == c.Core.Player.Active() {
+					active = true
+				} else {
+					offField = true
+				}
+			}
+			c.a4StacksRemoveReaction(active, offField)
 			return
 		default:
 			return

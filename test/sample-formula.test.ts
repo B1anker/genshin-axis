@@ -91,3 +91,18 @@ test('original Linnea C2 events without a contribution map require the full Geo 
   assert.equal(parse('pyro',2).contributors,undefined)
   assert.equal(parse('hydro',1).contributors,undefined)
 })
+
+test('simultaneous shared hits keep distinct snapshot, trigger and credit even at equal damage', () => {
+  const shot = (attack_sequence,index,snapshot_frame) => event('element',30,{
+    attack_sequence,trigger:2,credit:3,snapshot_frame,target:1,damage:100,crit:false,
+    cr:.5,cd:1,em:0,mult:.6,contrib_map:[index===0,index===1,false,false]
+  },'lunarcrystallize contributor 1',index)
+  function impact(attack_sequence) {
+    const info = {attack_sequence,trigger:2,credit:3,target:1,source_frame:30,abil:'lunarcrystallize',damage:60}
+    return [event('damage',30,{...info,'attack-tag':31},'',3),event('calc',30,{...info,flat_dmg:60},'',3)]
+  }
+  const {hits} = parseSample({logs:[shot(41,0,20),shot(42,1,30),...impact(42),...impact(41),...impact(42)]})
+  assert.deepEqual(hits.map(h=>h.contributors?.[0].index),[1,0,undefined])
+  assert.deepEqual(hits.map(h=>h.contributors?.[0].snapshotFrame),[30,20,undefined])
+  assert.deepEqual([hits[0].trigger,hits[0].index,hits[0].attackSequence],[2,3,42])
+})

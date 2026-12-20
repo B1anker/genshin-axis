@@ -84,7 +84,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	}
 
 	key := fmt.Sprintf("%v-%v", buffName, char.Base.Key.String())
-	c.Events.Subscribe(event.OnSpecialReactionAttack, onLunarReactionAttackF, key)
+	c.Events.Subscribe(event.OnSpecialReactionContrib, onLunarReactionAttackF, key)
 	c.Events.Subscribe(event.OnEnemyDamage, onDmgF, key)
 	c.Events.Subscribe(event.OnLunarCharged, onReactF, key)
 	c.Events.Subscribe(event.OnLunarBloom, onReactF, key)

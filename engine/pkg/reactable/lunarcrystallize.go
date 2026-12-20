@@ -2,12 +2,10 @@ package reactable
 
 import (
 	"fmt"
-	"slices"
 
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
-	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/construct"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
@@ -24,9 +22,8 @@ const (
 )
 
 var (
-	lcrContributorMult = []float64{0.6, 0.3, 0.05, 0.05}
-	moondriftOffset    = []info.Point{{Y: 1, X: 0}, {Y: -0.5, X: 0.866}, {Y: -0.5, X: -0.866}}
-	lcrHitmarks        = []int{13, 13 + 12, 13 + 12 + 12}
+	moondriftOffset = []info.Point{{Y: 1, X: 0}, {Y: -0.5, X: 0.866}, {Y: -0.5, X: -0.866}}
+	lcrHitmarks     = []int{13, 13 + 12, 13 + 12 + 12}
 )
 
 func (r *Reactable) TryAddLCr(a *info.AttackEvent) bool {
@@ -121,39 +118,20 @@ func (r *Reactable) extendNearbyLunarCrystallizeConstructDur() {
 	}
 }
 
-type lcrContribution = struct {
-	dmg     float64
-	isCrit  bool
-	charInd int
-	ae      info.AttackEvent
-}
-
 func (r *Reactable) DoLCrAttack(owner int) {
-	DoLCrAttackWithContrib(r.lcrContributors(), r.self, r.core, owner)
+	QueueLunarCrystallize(r.core, info.SpecialReaction{Target: r.self, Trigger: owner, Credit: owner, Contributors: r.lcrContributors()}, lcrHitmarks, lcrTravel)
 	// clear contributors after obtaining the contributor map
 	for _, char := range r.core.Player.Chars() {
 		r.removeLCrContributor(char.Index())
 	}
 }
 
-// Perform a Lunar Crystallize reaction 3-hit attack with the given contributors
-func DoLCrAttackWithContrib(contribMap [info.MaxChars]bool, target info.Target, core *core.Core, owner int) {
-	for _, delay := range lcrHitmarks {
-		core.Tasks.Add(func() { doSingleLCrAttack(contribMap, target, core, owner) }, delay)
-		if chance, ok := core.Flags.Custom[LcrExtraHitOverride]; ok && core.Rand.Float64() < chance {
-			core.Tasks.Add(func() { doSingleLCrAttack(contribMap, target, core, owner) }, delay)
-		}
-	}
-}
-
-func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core *core.Core, owner int) {
-	var terms [info.MaxChars]info.TraceContribution
-	contributions := []lcrContribution{}
-
-	ap := combat.NewSingleTargetHit(target.Key())
-
+// QueueLunarCrystallize also serves Linnea C2, which has distinct hitmarks
+// and no projectile travel. Roll each extra hit only once per hitmark.
+func QueueLunarCrystallize(c *core.Core, r info.SpecialReaction, hitmarks []int, travel int) {
 	ai := info.AttackInfo{
-		DamageSrc:        target.Key(),
+		DamageSrc:        r.Target.Key(),
+		Mult:             1,
 		Abil:             string(info.ReactionTypeLunarCrystallize),
 		AttackTag:        attacks.AttackTagReactionLunarCrystallize,
 		ICDTag:           attacks.ICDTagNone,
@@ -163,97 +141,10 @@ func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core 
 		IgnoreDefPercent: 1,
 	}
 
-	for charInd, char := range core.Player.Chars() {
-		if !contribMap[charInd] {
-			continue
+	for _, delay := range hitmarks {
+		c.QueueSpecialReactionAttack(r, ai, delay, delay+travel)
+		if chance, ok := c.Flags.Custom[LcrExtraHitOverride]; ok && c.Rand.Float64() < chance {
+			c.QueueSpecialReactionAttack(r, ai, delay, delay+travel)
 		}
-
-		ai.ActorIndex = charInd
-		snap := char.Snapshot(&ai)
-
-		ae := info.AttackEvent{
-			Info:        ai,
-			Pattern:     ap,
-			SourceFrame: core.F,
-			Snapshot:    snap,
-		}
-
-		// Emit event so PreDamageMods can be applied to the individual LCr contributions
-		core.Events.Emit(event.OnSpecialReactionAttack, target, &ae, owner)
-
-		if char.Tracing() {
-			terms[charInd].Sources = make(map[string]float64)
-		}
-		em := ae.Snapshot.Stats[attributes.EM]
-		cr := ae.Snapshot.Stats[attributes.CR]
-		cd := ae.Snapshot.Stats[attributes.CD]
-
-		flatdmg := combat.CalcSpecialReactionDmg(&terms[charInd], char.Base.Level, char.TraceReactBonus(ae.Info, terms[charInd].Sources), ae.Info, em)
-		isCrit := false
-
-		if core.Rand.Float64() <= cr {
-			flatdmg *= (1 + cd)
-			isCrit = true
-		}
-
-		contributions = append(contributions, lcrContribution{flatdmg, isCrit, charInd, ae})
 	}
-
-	if len(contributions) == 0 {
-		return
-	}
-
-	slices.SortStableFunc(contributions, func(i, j lcrContribution) int {
-		diff := j.dmg - i.dmg
-		switch {
-		case diff < 0:
-			return -1
-		case diff > 0:
-			return 1
-		default:
-			return 0
-		}
-	})
-
-	for i := range contributions {
-		contr := &contributions[i]
-		if core.Combat.Debug {
-			core.Combat.Log.NewEvent(fmt.Sprint("lunarcrystallize contributor ", (i+1)), glog.LogElementEvent, contr.charInd).
-				Write("target", target.Key()).
-				Write("damage", contr.dmg).
-				Write("crit", contr.isCrit).
-				Write("reaction_mods", terms[contr.charInd].Sources).
-				Write("base_damage_mods", terms[contr.charInd].BaseMods).
-				Write("base_damage_inputs", terms[contr.charInd].BaseInputs).
-				Write("char_lvl", terms[contr.charInd].Level).
-				Write("reaction_base", terms[contr.charInd].Base).
-				Write("reaction_coefficient", terms[contr.charInd].Coefficient).
-				Write("em_bonus", terms[contr.charInd].EMBonus).
-				Write("special_multiplier", 1.0).
-				Write("mult", lcrContributorMult[i]).
-				Write("contrib_map", contribMap).
-				Write("cr", contr.ae.Snapshot.Stats[attributes.CR]).
-				Write("cd", contr.ae.Snapshot.Stats[attributes.CD]).
-				Write("em", contr.ae.Snapshot.Stats[attributes.EM]).
-				Write("base_damage_bonus", contr.ae.Info.BaseDmgBonus).
-				Write("react_bonus", terms[contr.charInd].ReactBonus).
-				Write("flat_dmg", contr.ae.Info.FlatDmg).
-				Write("elevation", contr.ae.Info.Elevation)
-		}
-
-		ai.FlatDmg += contr.dmg * lcrContributorMult[i]
-	}
-
-	snap := info.Snapshot{}
-	if contributions[0].isCrit {
-		snap.Stats[attributes.CR] = 1.0
-	}
-	// LCr is owned by the character that last triggered Lunar Crystallize for this instance of Lunar Crystallize
-	ai.ActorIndex = owner
-	core.QueueAttackWithSnap(
-		ai,
-		snap,
-		ap,
-		lcrTravel,
-	)
 }
