@@ -4,28 +4,32 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "bun": ">=1.2"
   },
   "scripts": {
-    "setup": "node scripts/setup.mjs && npm run trace",
-    "trace": "node scripts/trace.mjs && node scripts/kqm.mjs",
-    "start": "node server.mjs",
-    "dev": "node server.mjs",
+    "setup": "bun scripts/setup.ts && bun run trace",
+    "trace": "bun scripts/trace.ts && bun scripts/kqm.ts",
+    "start": "bun server.ts",
+    "dev": "bun server.ts",
     "build": "vite build",
-    "test": "node --test test/*.test.mjs",
-    "catalog": "node scripts/catalog.mjs",
-    "impact": "node scripts/impact.mjs",
-    "validate:recording": "node scripts/validate-recording.mjs",
-    "validate:timing": "node scripts/validate-timing.mjs",
-    "validate:cross": "node scripts/validate-cross.mjs",
-    "validate:gaps": "node scripts/validate-recording-gaps.mjs",
-    "validate:hits": "node scripts/validate-hits.mjs",
-    "validate:video": "node scripts/validate-video.mjs",
-    "validate:energy": "node scripts/validate-energy.mjs",
-    "validate:policy": "node scripts/validate-policy.mjs"
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "catalog": "bun scripts/catalog.ts",
+    "impact": "bun scripts/impact.ts",
+    "validate:recording": "bun scripts/validate-recording.ts",
+    "validate:timing": "bun scripts/validate-timing.ts",
+    "validate:cross": "bun scripts/validate-cross.ts",
+    "validate:gaps": "bun scripts/validate-recording-gaps.ts",
+    "validate:hits": "bun scripts/validate-hits.ts",
+    "validate:video": "bun scripts/validate-video.ts",
+    "validate:energy": "bun scripts/validate-energy.ts",
+    "validate:policy": "bun scripts/validate-policy.ts"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.5.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -36,6 +40,7 @@
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4"
   }
 }
