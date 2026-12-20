@@ -129,7 +129,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		}
 
 		atk := args[1].(*info.AttackEvent)
-		if !atk.Info.AttackTag.IsStellarReact() {
+		if atk.Info.ActorIndex != char.Index() || !atk.Info.AttackTag.IsStellarReact() {
 			return
 		}
 

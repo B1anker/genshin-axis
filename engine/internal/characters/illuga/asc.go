@@ -15,9 +15,10 @@ var (
 )
 
 const (
-	a1CR = 0.05
-	a1CD = 0.1
-	a1EM = 50
+	a1CritKey = "illuga-a1-crit"
+	a1CR      = 0.05
+	a1CD      = 0.1
+	a1EM      = 50
 )
 
 func (c *char) a1Init() {
@@ -40,7 +41,7 @@ func (c *char) a1Init() {
 			return
 		}
 
-		if atk.Info.ActorIndex == c.Index() {
+		if !c.Core.Player.ByIndex(atk.Info.ActorIndex).StatusIsActive(a1CritKey) {
 			return
 		}
 
@@ -59,7 +60,7 @@ func (c *char) a1() {
 			continue
 		}
 		char.AddAttackMod(character.AttackMod{
-			Base: modifier.NewBaseWithHitlag("illuga-a1-crit", 20*60),
+			Base: modifier.NewBaseWithHitlag(a1CritKey, 20*60),
 			Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
 				if atk.Info.Element != attributes.Geo {
 					return nil
