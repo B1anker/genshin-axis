@@ -116,8 +116,6 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 17px; height: 17
 .lab-header nav button:last-child { padding-left: min(1.8vw,34px); border-left: 1px solid #fff9; }
 .lab-header button:is(:hover,[data-state=open]) { color: #ffdfad; }
 .lab-mast button:focus-visible { outline-color: #ffe9c1; }
-.lab-portrait { background: var(--muted) url(/lab-party.webp) no-repeat; background-size: 800% auto; }
-.lab-page .avatar.rotation-face { height: auto; }
 .lab-details, .lab-notices:not(:empty), .lab-tab-body > [data-slot=tabs-content]:not(.lab-timeline,[hidden]) {
   max-width: 1440px;
   margin-inline: auto;
