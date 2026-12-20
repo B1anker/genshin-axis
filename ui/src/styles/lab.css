@@ -99,7 +99,7 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 17px; height: 17
   text-shadow: inherit;
 }
 .lab-preset svg { color: currentColor; width: 1em; height: 1em; }
-.lab-preset img { width: 1.16em; }
+.lab-preset .lab-element { width: 1.16em; height: 1.16em; }
 .lab-preset [data-slot=select-value] { overflow: hidden; text-overflow: ellipsis; }
 .lab-header nav {
   margin-left: auto;
@@ -292,7 +292,7 @@ body:has(.lab-page) [data-slot=dropdown-menu-item] svg { width: 17px; height: 17
   .lab-team-tools > div:last-child { grid-column: 2; grid-row: 1; }
   .lab-header { gap: 1.5vw; }
   .lab-header .lab-preset { font-size: 14px; gap: .2em; }
-  .lab-preset img { display: none; }
+  .lab-preset .lab-element { display: none; }
   .lab-header nav { gap: 0; font-size: 14px; }
   .lab-header nav button:last-child { border: none; padding-left: .35em; }
   .lab-command { font-size: 13px; }

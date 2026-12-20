@@ -44,7 +44,7 @@ func (s *Snapshot) TraceStats(key, stage string, values []float64, source *int) 
 	}
 	for k, amount := range values {
 		col := attributes.Stat(k)
-		if amount != 0 && (col == attributes.DmgP || (col >= attributes.PyroP && col <= attributes.PhyP)) {
+		if amount != 0 && (col == attributes.DmgP || col == attributes.CR || col == attributes.CD || (col >= attributes.PyroP && col <= attributes.PhyP)) {
 			s.TraceBonus(col, TraceSource{Key: key, Stage: stage, Amount: amount, Source: source})
 		}
 	}
@@ -80,9 +80,9 @@ func (a *AttackInfo) TraceInitialFlat() {
 }
 
 type TraceBefore struct {
-	flat, dmg, ele float64
-	element        attributes.Stat
-	nflat, nbonus  int
+	flat, dmg, ele, cr, cd, elev float64
+	element                      attributes.Stat
+	nflat, nbonus, nelev         int
 }
 
 func (a *AttackEvent) TraceBefore() TraceBefore {
@@ -90,8 +90,18 @@ func (a *AttackEvent) TraceBefore() TraceBefore {
 		return TraceBefore{}
 	}
 	st := attributes.EleToDmgP(a.Info.Element)
-	return TraceBefore{a.Info.FlatDmg, a.Snapshot.Stats[attributes.DmgP], a.Snapshot.Stats[st],
-		st, len(a.Info.TraceFlat), len(a.Snapshot.TraceBonuses)}
+	return TraceBefore{
+		a.Info.FlatDmg,
+		a.Snapshot.Stats[attributes.DmgP],
+		a.Snapshot.Stats[st],
+		a.Snapshot.Stats[attributes.CR],
+		a.Snapshot.Stats[attributes.CD],
+		a.Info.Elevation,
+		st,
+		len(a.Info.TraceFlat),
+		len(a.Snapshot.TraceBonuses),
+		len(a.Info.TraceElevation),
+	}
 }
 
 func (a *AttackEvent) TraceAttackMod(before TraceBefore, key string, values []float64) {
@@ -112,6 +122,11 @@ func (a *AttackEvent) TraceAfter(before TraceBefore, key, stage string) {
 	if before.nflat == len(a.Info.TraceFlat) {
 		traceAppend(&a.Info.TraceFlat, TraceSource{Key: key, Stage: stage, Amount: a.Info.FlatDmg - before.flat})
 	}
+	if before.nelev == len(a.Info.TraceElevation) {
+		if d := a.Info.Elevation - before.elev; math.Abs(d) > 1e-12 {
+			traceAppend(&a.Info.TraceElevation, TraceSource{Key: key, Stage: stage, Amount: d})
+		}
+	}
 	if before.nbonus != len(a.Snapshot.TraceBonuses) {
 		return
 	}
@@ -121,12 +136,40 @@ func (a *AttackEvent) TraceAfter(before TraceBefore, key, stage string) {
 	if d := a.Snapshot.Stats[before.element] - before.ele; before.element != attributes.NoStat && math.Abs(d) > 1e-12 {
 		a.Snapshot.TraceBonus(before.element, TraceSource{Key: key, Stage: stage, Amount: d})
 	}
+	if d := a.Snapshot.Stats[attributes.CR] - before.cr; math.Abs(d) > 1e-12 {
+		a.Snapshot.TraceBonus(attributes.CR, TraceSource{Key: key, Stage: stage, Amount: d})
+	}
+	if d := a.Snapshot.Stats[attributes.CD] - before.cd; math.Abs(d) > 1e-12 {
+		a.Snapshot.TraceBonus(attributes.CD, TraceSource{Key: key, Stage: stage, Amount: d})
+	}
+}
+
+func (a *AttackEvent) TraceLogCritAndElevation(log glog.Event) {
+	if len(a.Info.TraceElevation) > 0 {
+		log.Write("elevation_sources", a.Info.TraceElevation)
+	}
+	var cr, cd []TraceSource
+	for _, row := range a.Snapshot.TraceBonuses {
+		switch row.column {
+		case attributes.CR:
+			cr = append(cr, row)
+		case attributes.CD:
+			cd = append(cd, row)
+		}
+	}
+	if len(cr) > 0 {
+		log.Write("cr_sources", cr)
+	}
+	if len(cd) > 0 {
+		log.Write("cd_sources", cd)
+	}
 }
 
 func (a *AttackEvent) TraceLogSources(log glog.Event, st attributes.Stat) {
 	if len(a.Info.TraceFlat) > 0 {
 		log.Write("flat_sources", a.Info.TraceFlat)
 	}
+	a.TraceLogCritAndElevation(log)
 	if a.Info.AttackTag.IsReaction() {
 		return
 	}

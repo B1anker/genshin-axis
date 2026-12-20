@@ -1,3 +1,4 @@
+import {abilityName} from './ability-names.ts'
 import {elementNames,esc,reactions} from './ui.ts'
 
 const percent=n=>Number((100*n).toFixed(2))+'%'
@@ -23,6 +24,44 @@ export function hitLabel(hit){
   const transform=reactions[hit.transformReaction]
   if(transform&&name&&name!==transform)return transform+' · '+name
   return (transform||name||elem+'伤')+(hit.shared?' · 共算':'')
+}
+
+function hitTagLabel(tag){
+  if(tag===4||tag===5)return '战技 E'
+  if(tag===6)return '爆发 Q'
+  if(tag===1||tag===38)return '普攻'
+  if(tag===2||tag===39)return '重击'
+  if(tag===3)return '下落'
+  if(tag===7)return '圣遗物'
+  if(tag===8)return '武器'
+  return ''
+}
+
+export function hitSourceName(hit,char){
+  const name=abilityName(char?.id??char,hit.ability,hit.tag)
+  const prefix=hitTagLabel(hit.tag)
+  if(!prefix)return name
+  if(prefix==='战技 E'){
+    if(name==='元素战技')return '战技 E'
+    if(name==='长按战技')return '长按战技 E'
+  }else if(prefix==='爆发 Q'&&name==='元素爆发'){
+    return '爆发 Q'
+  }else if(
+    (prefix==='普攻'&&/^(普攻|普通攻击)/.test(name))||
+    (prefix==='重击'&&name.startsWith('重击'))||
+    (prefix==='下落'&&/(下落|下坠)/.test(name))||
+    ((prefix==='圣遗物'||prefix==='武器')&&name.startsWith(prefix))
+  ){
+    return name
+  }
+  return prefix+' · '+name
+}
+
+// Name the actual source for direct hits; reaction hits keep their reaction label.
+export function hitSourceLabel(hit,char){
+  const label=hitLabel(hit)
+  if(hit.shared||hitKind(hit)!=='ordinary')return label
+  return hitSourceName(hit,char)+' · '+label.replace(/^普通/,'')
 }
 
 // Keep the row layout stable across frames. A generic swirl modifier may also

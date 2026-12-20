@@ -83,7 +83,7 @@ test('flat-only direct damage has no reaction multiplier and no crit damage on a
       react_base_dmg_bonus:.14,base_damage_mods:[0,.14,0,0]})
   ]
   assert.deepEqual(parseSample({logs},team).hits[0].applied,[
-    {kind:'skill',source:3,key:'danica-a1-cryo',label:'1阶突破天赋',detail:'目标冰抗性 -30%'}
+    {kind:'skill',source:3,key:'danica-a1-cryo',label:'1阶突破天赋 · 古海浪的咏歌',detail:'目标冰抗性 -30%'}
   ])
 })
 

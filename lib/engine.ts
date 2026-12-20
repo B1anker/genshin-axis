@@ -70,7 +70,13 @@ export function summary(result) {
 
 function readTimeline(raw,team,details) {
   const logs=raw.logs
-  const sample: any=parseSample({seed:raw.seed,logs},details ? team : undefined)
+  const sample: any=parseSample({
+    seed:raw.seed,
+    logs,
+    enemies:raw.replay?.enemies,
+    target_details:raw.target_details,
+    character_details:raw.character_details
+  },details ? team : undefined)
   annotateHits(sample.hits,raw.replay)
   sample.version=raw.version
   sample.dps=raw.dps

@@ -60,7 +60,16 @@ export function damageFormula(hit,names=[]){
   }
   function modifiers(x){
     if(c.damage_grp_mult!==1)x=advance('伤害组',term(c.damage_grp_mult,'伤害组系数'),x)
-    if(c.elevation_bonus)x=advance('提升',boost(c.elevation_bonus,'提升加成'),x)
+    if(c.elevation_bonus){
+      step('提升系数（擢升）','1 + '+pct(c.elevation_bonus),1+c.elevation_bonus,times,
+        ['「提升（擢升）」是星反应 / 月反应独有的独立乘区（通常来自高命座效果），与基础伤害加成、反应增伤互相乘算。'],'提升加成')
+      if(hit.sources?.elevation?.length){
+        statBreakdown('提升加成来源','提升加成',c.elevation_bonus,hit.sources.elevation)
+      }else{
+        statBreakdown('提升加成来源','提升加成',c.elevation_bonus,[{label:'未拆分的部分',value:c.elevation_bonus}])
+      }
+      x=advance('提升',boost(c.elevation_bonus,'提升加成'),x)
+    }
     return x
   }
   function sourceTerm(type,value,label){
@@ -143,6 +152,14 @@ export function damageFormula(hit,names=[]){
     step('精通加成',`${scale} × ${number(em)} ÷ (${constant} + ${number(em)})`,value,pct)
     return rate(value,'精通加成')
   }
+  function statBreakdown(label,ref,value,rawSources,extraLines=[]){
+    const list=(rawSources??[]).filter(s=>finite(s.value)&&(s.value!==0||s.key==='enemy-base-res'&&rawSources.length>1))
+    if(!list.length)return
+    const items=list.map(s=>({
+      ...s,who:[Number.isInteger(s.source)?name(s.source):'',s.label].filter(Boolean).join(' · ')
+    }))
+    steps.push({label,ref,math:items.map(s=>pct(s.value)).join(' + '),result:pct(value),lines:extraLines,items,percentage:true})
+  }
   function crit(record,triggered){
     if(typeof triggered!=='boolean')throw new Missing('本击暴击判定')
     const cd=term(record.cd,'暴击伤害').value
@@ -150,12 +167,22 @@ export function damageFormula(hit,names=[]){
     const value=triggered?1+cd:1
     const math=triggered?'1 + '+pct(cd):'未暴击，暴伤 '+pct(cd)+' 不参与'
     step('暴击判定',math,value,times,[chance+'本击'+(triggered?'暴击':'未暴击')+'。暴击率只用于判定。'],'暴击系数')
+    if(record===c){
+      if(hit.sources?.cr?.length&&finite(record.cr)){
+        const rawCr=hit.sources.cr.reduce((total,s)=>total+s.value,0)
+        const capped=(record.cr===1&&rawCr>1+1e-6)||(record.cr===0&&rawCr<-1e-6)
+        statBreakdown('暴击率来源','暴击系数',record.cr,hit.sources.cr,capped?[`面板合计 ${pct(rawCr)}，暴击率判定范围 0%–100%。`]:[])
+      }
+      if(hit.sources?.cd?.length&&finite(record.cd)){
+        statBreakdown('暴击伤害来源','暴击系数',record.cd,hit.sources.cd)
+      }
+    }
     return term(value,'暴击系数')
   }
   function defense(){
     if(c.ignore_def===1){
       check('防御系数',1,c.def_mod)
-      step('防御系数','无视防御 100%',1,times)
+      step('防御系数','无视防御 100%',1,times,[kind==='ordinary'?'本击无视目标 100% 防御。':'反应伤害默认无视目标 100% 防御。'])
       return term(1,'防御系数')
     }
     if(![c.char_lvl,c.target_lvl,c.def_adj,c.ignore_def].every(finite)){
@@ -167,6 +194,14 @@ export function damageFormula(hit,names=[]){
     check('防御系数',value,c.def_mod)
     step('防御系数',`${a} ÷ [${a} + ${b} × (1 + ${pct(c.def_adj)}) × (1 − ${pct(c.ignore_def)})]`,value,times,
       [`角色等级 ${c.char_lvl} + 100，目标等级 ${c.target_lvl} + 100。防御修正 ${pct(c.def_adj)}，无视防御 ${pct(c.ignore_def)}。`])
+    if(hit.sources?.def?.length){
+      statBreakdown('防御修正来源','防御系数',c.def_adj,hit.sources.def)
+    }else if(c.def_adj){
+      statBreakdown('防御修正来源','防御系数',c.def_adj,[{label:'未拆分的部分',value:c.def_adj}])
+    }
+    if(c.ignore_def>0){
+      step('无视防御',pct(c.ignore_def),c.ignore_def,pct,['来自技能或命座的无视防御效果。'],'防御系数')
+    }
     return term(value,'防御系数')
   }
   function resistance(){
@@ -175,6 +210,9 @@ export function damageFormula(hit,names=[]){
     const formula=r<0?`1 − (${pct(r)}) ÷ 2`:r<.75?`1 − ${pct(r)}`:`1 ÷ (4 × ${pct(r)} + 1)`
     check('抗性系数',value,c.res_mod)
     step('抗性系数',formula,value,times,[(elementNames[hit.element]??'目标')+'抗 '+pct(r)+(r<0?'，负抗性部分折半。':r>=.75?'，抗性达到 75%。':'。')])
+    if(hit.sources?.res?.length){
+      statBreakdown('实际抗性来源','抗性系数',r,hit.sources.res)
+    }
     return term(value,'抗性系数')
   }
   function skill(){
@@ -189,8 +227,23 @@ export function damageFormula(hit,names=[]){
       const field=hit.reaction==='stellar-conduct'
       const label=field?'辉域倍率':'反应系数'
       const factor=term(c.reaction_coefficient,label)
-      const stacks=field&&finite(c.polestar_stacks)?'极星辉域 '+c.polestar_stacks+' 层':title
-      step(label,stacks,factor.value,times)
+      if(field&&finite(c.polestar_stacks)){
+        if(c.polestar_stacks===0){
+          step(label,'极星辉域 0 层（×1）',factor.value,times,
+            ['当前极星辉域为 0 层（未触发或尚未完成首次 4 秒周期结算），基础倍率为 ×1。1–12 层公式：1.4 + 层数 × 0.05（最高 12 层 ×2）。'])
+        }else{
+          step(label,'1.4 + '+c.polestar_stacks+' × 0.05',factor.value,times,
+            ['极星辉域 '+c.polestar_stacks+' 层：1 层起为 ×1.45，每多 1 层 +0.05（上限 12 层 ×2）。每 4 秒按上一周期领域内冰/雷元素附着次数结算层数。'])
+        }
+      }else if(hit.reaction==='lunarcharged'){
+        step(label,'×3',factor.value,times,['月感电直伤固定反应系数为 ×3。'])
+      }else if(hit.reaction==='lunarcrystallize'){
+        step(label,'×1.6',factor.value,times,['月结晶直伤固定反应系数为 ×1.6。'])
+      }else if(hit.reaction==='stellar-swirl'){
+        step(label,factor.value===1?'×1':'1 + '+pct(factor.value-1),factor.value,times,['星扩散直伤系数为 1 + 额外星扩散系数。'])
+      }else{
+        step(label,title,factor.value,times)
+      }
       x=advance(label,factor,x)
       check('反应基础伤害',x.value,c.base_dmg)
       const em=mastery(c.em,6,2000,c.em_bonus)
@@ -284,7 +337,14 @@ export function damageFormula(hit,names=[]){
     const k=term(p.reaction_coefficient,'反应系数')
     let x=product(k,sum(one,em,bonus),level,boost(b,'基础伤害加成'))
     x=flat(x,term(p.flat_dmg,'附加伤害'))
-    if(p.elevation)x=product(x,boost(p.elevation,'提升加成'))
+    if(p.elevation){
+      step('提升系数（擢升）','1 + '+pct(p.elevation),1+p.elevation,times,
+        ['「提升（擢升）」是星反应 / 月反应独有的独立乘区（通常来自高命座效果），与基础伤害加成、反应增伤互相乘算。'],'提升加成')
+      if(p.elevation_sources?.length){
+        statBreakdown('提升加成来源','提升加成',p.elevation,p.elevation_sources)
+      }
+      x=product(x,boost(p.elevation,'提升加成'))
+    }
     if(p.special_multiplier!==1)x=product(x,term(p.special_multiplier,'独立倍率'))
     x=product(x,crit(p,p.crit))
     check(who+'的个人伤害',x.value,p.damage)

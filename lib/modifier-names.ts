@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import catalog from '../public/catalog.json' with {type:'json'}
 
 const names = list => new Map(list.map(item => [item.id, item.name]))
@@ -47,8 +48,47 @@ const weaponId = key => {
 }
 const traveler = id => id.replace(/^(aether|lumine)/,'traveler')
 
-export function modifierName(key, member, team = [member]) {
-  if (/^(?:[a-z]+-res|hydro-res-hpp|anemo-res-(?:stam|cd)|dendro-res-(?:50|30|20))$/.test(key)) {
+const charTalentCache = new Map<string, { passives: string[]; constellations: string[] }>()
+function loadCharacterTalents(charId: string) {
+  if (!charId) return { passives: [], constellations: [] }
+  const cached = charTalentCache.get(charId)
+  if (cached) return cached
+  const candidates = [charId]
+  if (charId.startsWith('traveler')) candidates.push(charId.replace(/^traveler/, 'aether'))
+  for (const fileId of candidates) {
+    try {
+      const raw = JSON.parse(readFileSync(new URL(`../data/characters/${fileId}.json`, import.meta.url), 'utf8'))
+      const entry = {
+        passives: Array.isArray(raw.passives) ? raw.passives.map((p: any) => p?.name ?? '') : [],
+        constellations: Array.isArray(raw.constellations) ? raw.constellations.map((c: any) => c?.name ?? '') : [],
+      }
+      charTalentCache.set(charId, entry)
+      return entry
+    } catch {
+      // try next candidate
+    }
+  }
+  const empty = { passives: [], constellations: [] }
+  charTalentCache.set(charId, empty)
+  return empty
+}
+
+export function talentLabel(charId: string, code: string): string {
+  const { passives, constellations } = loadCharacterTalents(charId)
+  if (code === 'a1') return passives[0] ? `1阶突破天赋 · ${passives[0]}` : '1阶突破天赋'
+  if (code === 'a4') return passives[1] ? `4阶突破天赋 · ${passives[1]}` : '4阶突破天赋'
+  if (code === 'passive') return passives[2] ? `固有天赋 · ${passives[2]}` : '固有天赋'
+  if (code[0] === 'c') {
+    const n = Number(code.slice(1))
+    const name = Number.isInteger(n) && n >= 1 ? constellations[n - 1] : ''
+    return name ? `${n}命 · ${name}` : `${code[1]}命`
+  }
+  return code
+}
+
+export function modifierName(key, member, team = [member], options: { detailed?: boolean } = {}) {
+  const detailed = options.detailed !== false
+  if (/^(?:[a-z]+-res|cryo-res-lunarcharge|hydro-res-hpp|anemo-res-(?:stam|cd)|dendro-res-(?:50|30|20))$/.test(key)) {
     const element = elements.get(key.split('-')[0])
     if (element) return '双'+element+'共鸣'
   }
@@ -68,7 +108,9 @@ export function modifierName(key, member, team = [member]) {
     const source = team.find(c => traveler(c.id) === id || c.id === id)
     if (!source) return key
     const code = talent[2]
-    const title = code === 'passive' ? '固有天赋' : code[0] === 'a' ? code[1]+'阶突破天赋' : code[1]+'命'
+    const title = detailed
+      ? talentLabel(source.id, code)
+      : (code === 'passive' ? '固有天赋' : code[0] === 'a' ? code[1]+'阶突破天赋' : code[1]+'命')
     return source.name+' · '+title
   }
 

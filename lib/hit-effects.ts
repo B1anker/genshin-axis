@@ -1,6 +1,6 @@
 import catalog from '../public/catalog.json' with {type:'json'}
 import {identify, statText} from './effects.ts'
-import {modifierName} from './modifier-names.ts'
+import {modifierName, talentLabel} from './modifier-names.ts'
 
 const weaponNames = new Map(catalog.weapons.map(w => [w.id,w.name]))
 // AttackMod keys that do not carry the weapon's catalog ID.
@@ -45,8 +45,12 @@ function sourceFor(key, recipient, team) {
     return
   }
   const weapon = member.weapon
-  const stem = key.replace(/-(?:na-dmg|skill-buff|bonus-buff|dmg%|dmgp|base|other|buff|na|ele|skill)$/,'').replaceAll('-','')
-  if (weapon && (weapons[key] === weapon || stem === weapon ||
+  const charSuffix = member.id ? new RegExp(`-${member.id}$`) : null
+  const stripped = charSuffix ? key.replace(charSuffix, '') : key
+  const stem = stripped
+    .replace(/-(?:on-skill-hit|on-stellar-damage|na-dmg|skill-buff|bonus-buff|dmg%|dmgp|base|other|buff|na|ele|skill)$/,'')
+    .replaceAll('-','')
+  if (weapon && (weapons[key] === weapon || weapons[stripped] === weapon || stem === weapon ||
       key === 'wavebreaker' && ['wavebreakersfin','mouunsmoon','akuoumaru'].includes(weapon))) {
     return {kind:'weapon',label:weaponNames.get(weapon),source:recipient}
   }
@@ -129,12 +133,15 @@ const hitSkills = new Map([
   ['mizuki-swirl-buff',['yumemizukimizuki','元素战技']],
   ['kaveh-q-dmg-bonus',['kaveh','元素爆发']],
   ['lohen-hexerei',['lohen','魔导']],
-  ['mona-hexerei-astral-glow-vaporize',['mona','魔导']]
+  ['mona-hexerei-astral-glow-vaporize',['mona','魔导']],
+  ['columbina-elevation-direct',['columbina','命座 · 月反应擢升']],
+  ['columbina-elevation-reaction',['columbina','命座 · 月反应擢升']],
+  ['lauma-lunarbloom-bonus-c6',['lauma',talentLabel('lauma','c6')]]
 ])
 export function appliedSource(key,recipient,team,personal = false) {
   if (typeof key !== 'string' || !team?.[recipient]) return null
   const member = team[recipient]
-  if (/^(pyro-res|hydro-res-hpp|dendro-res-50)$/.test(key))
+  if (/^(pyro-res|hydro-res-hpp|dendro-res-50|cryo-res-lunarcharge)$/.test(key))
     return {kind:'team',label:modifierName(key,member,team),source:null}
   if (key === 'traveler-story-quest-buffs' && /^(aether|lumine)/.test(member.id))
     return {kind:'skill',label:modifierName(key,member,team),source:recipient}
@@ -145,7 +152,8 @@ export function appliedSource(key,recipient,team,personal = false) {
   }
   if (key === 'cinnabar-'+member.id && member.weapon === 'cinnabarspindle')
     return {kind:'weapon',label:weaponNames.get(member.weapon),source:recipient}
-  const weapon = hitWeapons.get(key)
+  const hitWeaponId = hitWeapons.get(key) ?? (member.id ? hitWeapons.get(key.replace(new RegExp(`-${member.id}$`), '')) : undefined)
+  const weapon = hitWeaponId
   if (weapon) {
     const owners = team.flatMap((m,i) => m.weapon === weapon ? [i] : [])
     if (!owners.length || !weaponNames.has(weapon)) return null

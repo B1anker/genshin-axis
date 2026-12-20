@@ -196,7 +196,7 @@ func (h *Handler) Emit(e Event, args ...any) {
 	if h.Tracing && e == OnApplyAttack && len(args) > 0 {
 		hit, _ = buf[0].(*info.AttackEvent)
 	}
-	if h.Tracing && e == OnEnemyHit && len(args) > 1 {
+	if h.Tracing && (e == OnEnemyHit || e == OnSpecialReactionContrib) && len(args) > 1 {
 		hit, _ = buf[1].(*info.AttackEvent)
 	}
 	for _, v := range hooks {

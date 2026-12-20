@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { hitKind, hitLabel } from '@public/bonuses.ts'
+import { hitKind, hitSourceLabel } from '@public/bonuses.ts'
 import { hitLevels, turnLabel } from '@public/timeline.ts'
 import { fmt } from '@public/ui.ts'
 
@@ -144,6 +144,92 @@ interface TooltipState {
   text: string
 }
 
+interface HitVisualStyle {
+  fill: number
+  gradTop?: number
+  gradBottom?: number
+  edge?: number
+  core?: number
+  glow?: number
+  shape: 'pill' | 'star' | 'diamond' | 'dot'
+}
+
+function hitVisualStyle(hit: any, fallbackElement: string | undefined, dark: boolean): HitVisualStyle {
+  const rx = hit.reaction
+  if (rx === 'stellar-conduct') {
+    if (hit.element === 'cryo') {
+      return { shape: 'star', fill: 0xb3f2fb, gradTop: 0xffffff, gradBottom: 0xb3f2fb, edge: 0x4eb5cc, glow: 0x8ee6f8 }
+    }
+    if (hit.element === 'electro') {
+      return { shape: 'star', fill: 0x908dd3, gradTop: 0xffffff, gradBottom: 0x908dd3, edge: 0x5c589e, glow: 0xb2afe6 }
+    }
+    return { shape: 'star', fill: 0xb3f2fb, gradTop: 0xffffff, gradBottom: 0xb3f2fb, edge: 0x4eb5cc, glow: 0x8ee6f8 }
+  }
+  if (rx === 'stellar-swirl') {
+    return { shape: 'star', fill: 0x9cf2dd, gradTop: 0xffffff, gradBottom: 0x9cf2dd, edge: 0x2e9e86, glow: 0x6ee6ca }
+  }
+  if (rx === 'lunarcharged') {
+    return { shape: 'diamond', fill: 0xb886f8, gradTop: 0xf2eeff, gradBottom: 0xb886f8, edge: 0x5b32a8, glow: 0xc8a8ff }
+  }
+  if (rx === 'lunarbloom') {
+    return { shape: 'diamond', fill: 0x4de8a2, gradTop: 0xe8fffa, gradBottom: 0x4de8a2, edge: 0x1b7a51, glow: 0x88f2c4 }
+  }
+  if (rx === 'lunarcrystallize') {
+    return { shape: 'diamond', fill: 0xffd768, gradTop: 0xfffbe8, gradBottom: 0xffd768, edge: 0xb87a14, glow: 0xffe496 }
+  }
+  const elem = hit.element || fallbackElement
+  const barColor = paletteOf(elem, dark).bar
+  if (hitKind(hit) === 'transform') {
+    return { shape: 'dot', fill: barColor }
+  }
+  const amp = rx === 'melt' || rx === 'vaporize' || rx === 'aggravate' || rx === 'spread'
+  if (elem === 'cryo') {
+    return {
+      shape: 'pill',
+      fill: 0xb8fcfe,
+      edge: 0x5ec6d8,
+      glow: 0x7ce9f8,
+      core: amp ? 0xffffff : undefined,
+    }
+  }
+  if (elem === 'electro') {
+    return {
+      shape: 'pill',
+      fill: 0xd7a3f9,
+      edge: 0x9b5fd6,
+      glow: 0xd7a3f9,
+      core: amp ? 0xffffff : undefined,
+    }
+  }
+  return {
+    shape: 'pill',
+    fill: barColor,
+    edge: barColor,
+    glow: barColor,
+    core: amp ? 0xffffff : undefined,
+  }
+}
+
+function starPoly(cx: number, cy: number, outer: number, inner: number) {
+  const pts: number[] = []
+  for (let i = 0; i < 8; i++) {
+    const r = i % 2 === 0 ? outer : inner
+    const a = (i * Math.PI) / 4 - Math.PI / 2
+    pts.push(cx + Math.cos(a) * r, cy + Math.sin(a) * r)
+  }
+  return pts
+}
+
+function diamondPoly(cx: number, cy: number, r: number) {
+  return [cx, cy - r, cx + r, cy, cx, cy + r, cx - r, cy]
+}
+
+function laneBarMetrics(laneHeight: number) {
+  const barH = clamp(Math.round(laneHeight * 0.48), 24, 44)
+  const barOffsetY = Math.max(4, Math.round(laneHeight * 0.08))
+  return { barH, barOffsetY }
+}
+
 export function computeDamageStack(hitFrames: any[], span: number, width: number, fixedH = 64) {
   if (!hitFrames.length) return { depth: 1, levels: [] as number[], height: 0 }
   const safeW = Math.max(240, width)
@@ -224,6 +310,7 @@ export function PixiRotationCanvas({
     labelsLayer: any
     textPool: any[]
     badgeText: any
+    gradients: Map<string, any>
   } | null>(null)
 
   const drawRef = useRef<() => void>(() => {})
@@ -332,12 +419,22 @@ export function PixiRotationCanvas({
         labelsLayer,
         textPool: [],
         badgeText,
+        gradients: new Map(),
       }
       drawRef.current()
     })
 
     return () => {
       disposed = true
+      const grads = pixiStateRef.current?.gradients
+      if (grads) {
+        for (const g of grads.values()) {
+          try {
+            g.destroy?.()
+          } catch {}
+        }
+        grads.clear()
+      }
       pixiStateRef.current = null
       if (initialized && appInstance) {
         appInstance.destroy(true, { children: true })
@@ -345,55 +442,77 @@ export function PixiRotationCanvas({
     }
   }, [])
 
-  // Precompute hit segment hitboxes for fast drawing & pointer hit-testing
+  // Precompute flat per-lane hit markers so same-frame hits stack uniformly instead of squashing
   const visibleHits = useMemo(() => {
-    if (!hitFrames.length || width <= 0 || damageHeight <= 0) return []
+    if (!hitFrames.length || width <= 0) return []
     const margin = span * 0.02
     const damageTop = rulerHeight + chars.length * laneHeight
-    const padY = 4
-    const usableH = Math.max(12, damageHeight - padY * 2)
-    const rowPitch = Math.min(17, usableH / stackDepth)
-    const rowGap = rowPitch >= 10 ? 2 : rowPitch >= 5 ? 1 : 0.5
-    const slotH = Math.max(1.2, rowPitch - rowGap)
+    const { barH, barOffsetY } = laneBarMetrics(laneHeight)
     const currentFrame = latestHits?.[0]?.frame
     const items: {
+      lane: number
       frame: number
       cx: number
-      segments: { seg: number; hit: any; y: number; h: number; color: number; active: boolean }[]
+      seg: number
+      hit: any
+      y: number
+      h: number
+      style: HitVisualStyle
+      crit: boolean
+      active: boolean
     }[] = []
+
+    const laneCount = chars.length + (damageHeight > 0 ? 1 : 0)
+    const buckets: { frame: number; cx: number; seg: number; hit: any }[][] =
+      Array.from({ length: laneCount }, () => [])
+
     for (let idx = 0; idx < hitFrames.length; idx++) {
       const entry = hitFrames[idx]
       if (entry.frame < start - margin || entry.frame > end + margin) continue
       const cx = ((entry.frame - start) / span) * width
-      const lv = stackLevels[idx] ?? 0
-      const slotTop = damageTop + padY + lv * rowPitch + rowGap / 2
-      const count = entry.data.length
-      const gap = count > 1 && slotH >= count * 2.4 ? (slotH >= count * 5 ? 1 : 0.5) : 0
-      const segH = Math.min(14, Math.max(0.8, (slotH - gap * (count - 1)) / count))
-      const usedH = segH * count + gap * (count - 1)
-      let y = slotTop + (slotH - usedH) / 2
-      const segments = entry.data.map((h: any, hi: number) => {
-        const el = chars[h.index]?.element
-        const kind = hitKind(h)
-        const color = el
-          ? paletteOf(el, dark).bar
-          : kind === 'stellar'
-            ? 0x8b5cf6
-            : kind === 'lunar'
-              ? 0x3b82f6
-              : 0x0d9488
-        const segObj = {
-          seg: hi,
-          hit: h,
+      for (let hi = 0; hi < entry.data.length; hi++) {
+        const h = entry.data[hi]
+        const lane = h.shared ? chars.length : clamp(h.index ?? 0, 0, Math.max(0, chars.length - 1))
+        if (lane >= laneCount) continue
+        buckets[lane].push({ frame: entry.frame, cx, seg: hi, hit: h })
+      }
+    }
+
+    for (let lane = 0; lane < laneCount; lane++) {
+      const list = buckets[lane]
+      if (!list.length) continue
+      const stripTop =
+        lane < chars.length
+          ? rulerHeight + lane * laneHeight + barOffsetY + barH + 3
+          : damageTop + 3
+      const stripH =
+        lane < chars.length
+          ? Math.max(14, laneHeight - barOffsetY - barH - 6)
+          : Math.max(14, damageHeight - 6)
+      const { levels, depth } = hitLevels(list.map(item => item.cx), 7)
+      const rowCount = Math.max(1, depth)
+      const rowPitch = Math.min(11, stripH / rowCount)
+      const rowGap = rowPitch >= 8 ? 1.5 : 1
+      const baseH = clamp(rowPitch - rowGap, 5.5, 9)
+
+      for (let i = 0; i < list.length; i++) {
+        const entry = list[i]
+        const lv = levels[i] ?? 0
+        const y = stripTop + lv * rowPitch + (rowPitch - baseH) / 2
+        const style = hitVisualStyle(entry.hit, chars[entry.hit.index]?.element, dark)
+        items.push({
+          lane,
+          frame: entry.frame,
+          cx: entry.cx,
+          seg: entry.seg,
+          hit: entry.hit,
           y,
-          h: segH,
-          color,
-          active: currentFrame === entry.frame && selectedHit === hi,
-        }
-        y += segH + gap
-        return segObj
-      })
-      items.push({ frame: entry.frame, cx, segments })
+          h: baseH,
+          style,
+          crit: !!entry.hit.crit,
+          active: currentFrame === entry.frame && selectedHit === entry.seg,
+        })
+      }
     }
     return items
   }, [
@@ -407,8 +526,6 @@ export function PixiRotationCanvas({
     latestHits,
     start,
     end,
-    stackLevels,
-    stackDepth,
     selectedHit,
     dark,
   ])
@@ -486,7 +603,7 @@ export function PixiRotationCanvas({
       const y = rulerHeight + i * laneHeight - 0.5
       gridGfx.moveTo(0, y).lineTo(width, y).stroke({ width: 1, color: ruleColor, alpha: ruleAlpha })
     }
-    if (hitFrames.length) {
+    if (damageHeight > 0 && hitFrames.length) {
       gridGfx.moveTo(0, totalHeight - 0.5).lineTo(width, totalHeight - 0.5).stroke({
         width: 1,
         color: ruleColor,
@@ -565,9 +682,9 @@ export function PixiRotationCanvas({
     }
 
     // 3. Character Action Turn Bars
-    const barH = clamp(Math.round(laneHeight * 0.52), 26, 50)
-    const barRadius = clamp(Math.round(barH * 0.22), 5, 11)
-    const barFontSize = clamp(Math.round(barH * 0.44), 12, 20)
+    const { barH, barOffsetY } = laneBarMetrics(laneHeight)
+    const barRadius = clamp(Math.round(barH * 0.22), 5, 10)
+    const barFontSize = clamp(Math.round(barH * 0.44), 12, 19)
     const winStart = Math.max(0, Math.floor(start))
     const winEnd = Math.ceil(end)
 
@@ -575,7 +692,7 @@ export function PixiRotationCanvas({
       const c = chars[i]
       const pal = paletteOf(c.element, dark)
       const laneTop = rulerHeight + i * laneHeight
-      const barY = laneTop + Math.round((laneHeight - barH) / 2)
+      const barY = laneTop + barOffsetY
       const charTurns = groups.filter(g => g.index === i && g.end > start && g.start < end)
       let rightCursor = 2
 
@@ -664,27 +781,79 @@ export function PixiRotationCanvas({
       }
     }
 
-    // 4. Hit / Damage markers
+    // 4. Hit / Damage markers inside each character lane (and shared lane when present)
+    const getGradient = (top: number, bottom: number) => {
+      const key = `${top.toString(16)}-${bottom.toString(16)}`
+      let g = ctx.gradients.get(key)
+      if (!g) {
+        g = new PIXI.FillGradient({
+          type: 'linear',
+          start: { x: 0, y: 0 },
+          end: { x: 0, y: 1 },
+          colorStops: [
+            { offset: 0, color: top },
+            { offset: 1, color: bottom },
+          ],
+          textureSpace: 'local',
+        })
+        ctx.gradients.set(key, g)
+      }
+      return g
+    }
+
     for (const item of visibleHits) {
-      for (const seg of item.segments) {
-        const isHov = hovered?.kind === 'hit' && hovered.frame === item.frame && hovered.seg === seg.seg
-        const r = Math.min(2, seg.h / 2)
-        hitsGfx
-          .roundRect(item.cx - 3, seg.y, 6, seg.h, r)
-          .fill({ color: seg.color, alpha: seg.active || isHov ? 1 : 0.92 })
-        if (seg.h >= 3.5) {
-          hitsGfx.roundRect(item.cx - 3, seg.y, 6, seg.h, r).stroke({
-            width: 1,
-            color: 0x000000,
-            alpha: 0.14,
+      const isHov = hovered?.kind === 'hit' && hovered.frame === item.frame && hovered.seg === item.seg
+      const { style, crit, active } = item
+      const cy = item.y + item.h / 2
+      if (style.shape === 'star' || style.shape === 'diamond') {
+        const r = crit ? clamp(item.h * 0.62, 4.8, 6.0) : clamp(item.h * 0.52, 4.0, 5.0)
+        const poly = style.shape === 'star'
+          ? (rad: number) => starPoly(item.cx, cy, rad, rad * 0.42)
+          : (rad: number) => diamondPoly(item.cx, cy, rad)
+        const alpha = active || isHov ? 1 : crit ? 1 : 0.48
+        if (style.gradTop != null && style.gradBottom != null) {
+          hitsGfx.poly(poly(r)).fill({ fill: getGradient(style.gradTop, style.gradBottom), alpha })
+        } else {
+          hitsGfx.poly(poly(r)).fill({ color: style.fill, alpha })
+        }
+        if (style.edge != null) {
+          hitsGfx.poly(poly(r)).stroke({
+            width: crit ? 0.9 : 0.8,
+            color: style.edge,
+            alpha: dark ? 0.5 : 0.75,
           })
         }
-        if (seg.active || isHov) {
-          hitsGfx.roundRect(item.cx - 4, seg.y - 1, 8, seg.h + 2, Math.min(2.5, r + 1)).stroke({
-            width: 2,
-            color: pointerColor,
-            alpha: 1,
+        if (active || isHov) {
+          hitsGfx.poly(poly(r + 2.4)).stroke({ width: 1.8, color: pointerColor, alpha: 1 })
+        }
+      } else if (style.shape === 'dot') {
+        const r = clamp(item.h * 0.36, 2.8, 3.6)
+        hitsGfx.circle(item.cx, cy, r).fill({ color: style.fill, alpha: active || isHov ? 1 : 0.8 })
+        if (active || isHov) {
+          hitsGfx.circle(item.cx, cy, r + 2).stroke({ width: 1.8, color: pointerColor, alpha: 1 })
+        }
+      } else {
+        const w = crit ? 5.5 : 4.8
+        const h = crit ? item.h : Math.max(5, item.h * 0.84)
+        const py = cy - h / 2
+        const rad = Math.min(2, h / 2)
+        hitsGfx
+          .roundRect(item.cx - w / 2, py, w, h, rad)
+          .fill({ color: style.fill, alpha: active || isHov ? 1 : crit ? 0.98 : 0.36 })
+        hitsGfx
+          .roundRect(item.cx - w / 2, py, w, h, rad)
+          .stroke({
+            width: 0.85,
+            color: style.edge ?? style.fill,
+            alpha: crit ? (dark ? 0.45 : 0.72) : 0.62,
           })
+        if (style.core != null && h >= 4) {
+          hitsGfx.circle(item.cx, cy, 1.1).fill({ color: style.core, alpha: 0.9 })
+        }
+        if (active || isHov) {
+          hitsGfx
+            .roundRect(item.cx - w / 2 - 1.5, py - 1.5, w + 3, h + 3, Math.min(2.5, rad + 1))
+            .stroke({ width: 1.8, color: pointerColor, alpha: 1 })
         }
       }
     }
@@ -742,12 +911,51 @@ export function PixiRotationCanvas({
       return null
     }
 
-    // Check character lanes
+    // Determine lane & check damage hit markers first
     const charBottom = rulerHeight + chars.length * laneHeight
+    const laneIdx =
+      localY < charBottom
+        ? clamp(Math.floor((localY - rulerHeight) / laneHeight), 0, chars.length - 1)
+        : chars.length
+
+    if (hitFrames.length) {
+      let bestItem: (typeof visibleHits)[number] | null = null
+      let bestDist = Infinity
+      for (const item of visibleHits) {
+        if (item.lane !== laneIdx) continue
+        const dx = Math.abs(item.cx - localX)
+        if (dx > 8) continue
+        if (localY < item.y - 3 || localY > item.y + item.h + 3) continue
+        const dist = dx + Math.abs(item.y + item.h / 2 - localY)
+        if (dist < bestDist) {
+          bestDist = dist
+          bestItem = item
+        }
+      }
+      if (bestItem) {
+        const h = bestItem.hit
+        const parts = [
+          clock(bestItem.frame),
+          h.shared ? '多人共算' : '',
+          hitSourceLabel(h, chars[h.index]),
+          fmt(h.damage),
+          h.crit ? '暴击' : '',
+        ].filter(Boolean)
+        return {
+          kind: 'hit',
+          frame: bestItem.frame,
+          seg: bestItem.seg,
+          hit: h,
+          tip: parts.join(' · '),
+        }
+      }
+    }
+
+    // Check character turn bar
     if (localY < charBottom) {
-      const idx = clamp(Math.floor((localY - rulerHeight) / laneHeight), 0, chars.length - 1)
-      const barH = clamp(Math.round(laneHeight * 0.52), 26, 50)
-      const barY = rulerHeight + idx * laneHeight + Math.round((laneHeight - barH) / 2)
+      const idx = laneIdx
+      const { barH, barOffsetY } = laneBarMetrics(laneHeight)
+      const barY = rulerHeight + idx * laneHeight + barOffsetY
       if (localY >= barY - 2 && localY <= barY + barH + 2) {
         const frameAtX = start + (localX / width) * span
         const hitTurn = groups.find(
@@ -772,53 +980,6 @@ export function PixiRotationCanvas({
             jumpFrame,
             tip: `${clock(hitTurn.start)} – ${clock(hitTurn.end)} · ${chars[idx].name} ${label}`,
           }
-        }
-      }
-      return null
-    }
-
-    // Check damage hit lane (snap to nearest hit mark within 9px)
-    if (hitFrames.length && localY >= charBottom) {
-      let bestItem: (typeof visibleHits)[number] | null = null
-      let bestDist = 9
-      for (const item of visibleHits) {
-        const d = Math.abs(item.cx - localX)
-        if (d <= bestDist) {
-          // Check vertical proximity to any segment in this mark
-          const firstY = item.segments[0].y - 3
-          const lastSeg = item.segments[item.segments.length - 1]
-          const lastY = lastSeg.y + lastSeg.h + 3
-          if (localY >= firstY && localY <= lastY) {
-            bestDist = d
-            bestItem = item
-          }
-        }
-      }
-      if (!bestItem) {
-        // Fallback: closest horizontal mark in damage track
-        for (const item of visibleHits) {
-          const d = Math.abs(item.cx - localX)
-          if (d <= 6 && d < bestDist) {
-            bestDist = d
-            bestItem = item
-          }
-        }
-      }
-      if (bestItem) {
-        let picked = bestItem.segments[0]
-        for (const seg of bestItem.segments) {
-          if (localY >= seg.y - 1 && localY <= seg.y + seg.h + 1) {
-            picked = seg
-            break
-          }
-        }
-        const h = picked.hit
-        return {
-          kind: 'hit',
-          frame: bestItem.frame,
-          seg: picked.seg,
-          hit: h,
-          tip: `${clock(bestItem.frame)} · ${names[h.index]} · ${hitLabel(h)} · ${fmt(h.damage)}`,
         }
       }
     }
@@ -930,7 +1091,7 @@ export function PixiRotationCanvas({
               Math.abs(b.frame - frameAtX) < Math.abs(a.frame - frameAtX) ? b : a
             )
             if (Math.abs(nearest.cx - x) <= 18) {
-              onSelectHit(nearest.frame, nearest.segments[0].hit)
+              onSelectHit(nearest.frame, nearest.hit)
               return
             }
           }
@@ -956,7 +1117,7 @@ export function PixiRotationCanvas({
             top: tooltip.y + 'px',
             transform: 'translate(-50%, -100%)',
           }}
-          className="pointer-events-none absolute z-20 max-w-xs rounded-md bg-[#1b2e40]/92 px-2 py-1 text-[11.5px] font-medium whitespace-nowrap text-white shadow-md"
+          className="pointer-events-none absolute z-20 w-max max-w-[min(480px,calc(100vw-24px))] truncate rounded-md bg-[#1b2e40]/92 px-2 py-1 text-[11.5px] font-medium text-white shadow-md"
         >
           {tooltip.text}
         </div>
@@ -1300,7 +1461,7 @@ export function PixiEffectsCanvas({
             top: tooltip.y + 'px',
             transform: 'translate(-50%, -100%)',
           }}
-          className="pointer-events-none absolute z-20 max-w-xs rounded-md bg-[#1b2e40]/92 px-2 py-1 text-[11.5px] font-medium whitespace-nowrap text-white shadow-md"
+          className="pointer-events-none absolute z-20 w-max max-w-[min(480px,calc(100vw-24px))] truncate rounded-md bg-[#1b2e40]/92 px-2 py-1 text-[11.5px] font-medium text-white shadow-md"
         >
           {tooltip.text}
         </div>

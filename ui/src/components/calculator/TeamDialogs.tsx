@@ -692,7 +692,6 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
       duration: String(state.duration ?? 60),
       delay: String(state.delay ?? 12),
       particleDelay: String(state.particleDelay ?? 100),
-      polestarMs: String(state.polestarMs ?? 4000),
       energyMode: startMode,
       starts: starts.map(f => (f ? 'empty' : 'full')),
       particles: String(e.particles ?? 0),
@@ -734,7 +733,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
         deep: form.depth === 'deep',
         delay: Number(form.delay),
         particleDelay: Number(form.particleDelay),
-        polestarMs: enablesStellarConduct(state.team) ? Number(form.polestarMs) : 4000,
+        polestarMs: 4000,
         duration: Number(form.duration),
         iterations: Number(form.iterations),
         ...startSettings(state, flags),
@@ -895,27 +894,6 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                 />
               </div>
             </div>
-
-            {enablesStellarConduct(state.team) && (
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 items-end">
-                <div className="space-y-1.5">
-                  <Label htmlFor="bs-polestar">极星辉域结算周期（毫秒）</Label>
-                  <Input
-                    id="bs-polestar"
-                    type="number"
-                    min={3800}
-                    max={4000}
-                    required
-                    value={form.polestarMs}
-                    onChange={e => setForm(f => ({ ...f, polestarMs: e.target.value }))}
-                  />
-                </div>
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  默认
-                  4000。复现录像时，可用多次图标变层的时间差除以经过的周期数，填入实测值。只调整结算节拍，不改变附着次数、技能冷却和增益时长。
-                </p>
-              </div>
-            )}
 
             {form.energyMode === 'mixed' && (
               <div className="grid grid-cols-1 gap-3 rounded-xl bg-muted/70 p-3 sm:grid-cols-2">

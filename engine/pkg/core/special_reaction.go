@@ -157,5 +157,6 @@ func (c *Core) logContribution(part specialReactionContrib, rank int, weight, mu
 	// A sample contains the actual bonus total but no per-slot attribution.
 	if c.Combat.Tracing {
 		entry.Write("base_damage_mods", terms.BaseMods).Write("base_damage_inputs", terms.BaseInputs)
+		atk.TraceLogCritAndElevation(entry)
 	}
 }

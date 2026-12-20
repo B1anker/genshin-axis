@@ -1,7 +1,7 @@
 import { $,esc,fmt,dec,icon,btn,elementNames,modal,reactions } from './ui.ts'
 import {hitRow} from './hits.ts'
 import {formulaPreview} from './formula-view.ts'
-import {bonusHtml,hitKind,hitLabel,reactionRows} from './bonuses.ts'
+import {bonusHtml,hitKind,hitSourceLabel,reactionRows} from './bonuses.ts'
 import {abilityName} from './ability-names.ts'
 import {liveBurst,energyPanel,energyTracks} from './energy.ts'
 import {auraLog,auraText} from './aura-log.ts'
@@ -16,8 +16,8 @@ code.danica_entry='自动盾'
 seq.danica_guard='护持之志（E开盾）'
 code.danica_guard='E开盾'
 for (let slot=1;slot<=4;slot++) {
-  seq['unseal'+slot]='解封第 '+slot+' 位队友'
-  code['unseal'+slot]='解'+slot
+  seq['unseal'+slot]='裁灭 · 第 '+slot+' 位'
+  code['unseal'+slot]='裁'+slot
 }
 const elementSlot={pyro:12,hydro:13,cryo:14,electro:15,anemo:16,geo:17,dendro:18,physical:19}
 const resistance=['def','pyro','hydro','dendro','electro','cryo','anemo','geo','physical']
@@ -40,7 +40,14 @@ export function atFrame(series,frame){
 }
 
 const actionKey=a=>a.variant??a.action
-export const actionTitle=a=>seq[actionKey(a)]??a.action
+export const actionTitle=(a,chars?)=>{
+  const k=actionKey(a)
+  if(chars&&/^unseal([1-4])$/.test(k)){
+    const who=chars[Number(k[6])-1]?.name
+    if(who)return '裁灭 · '+who
+  }
+  return seq[k]??a.action
+}
 const shortAction=a=>code[actionKey(a)]??a.action
 
 export function collapseActions(actions){
@@ -394,8 +401,8 @@ export function renderTimeline(el,sample,chars,seconds){
     box.innerHTML=`<div class="hit-pick">
       <button type="button" data-detail title="查看代入公式与复算差值">${clock(frame)} · ${frame} 帧 ›</button>
       <div>${latestHits.map((h,i)=>`<button type="button" class="${hitKind(h)}" data-which="${i}"
-        aria-label="${esc(names[h.index]+' · '+hitLabel(h)+' · 目标 '+h.target+' · '+fmt(h.damage))}">
-        ${latestHits.length>1?(i+1)+' · ':''}${esc(hitLabel(h))} ${fmt(h.damage)}</button>`).join('')}</div>
+        aria-label="${esc(names[h.index]+' · '+hitSourceLabel(h,chars[h.index])+' · 目标 '+h.target+' · '+fmt(h.damage))}">
+        ${latestHits.length>1?(i+1)+' · ':''}${esc(hitSourceLabel(h,chars[h.index]))} ${fmt(h.damage)}</button>`).join('')}</div>
       </div><div id="hitResult"></div>`
     previewHit(selectedHit)
   }
@@ -453,7 +460,7 @@ export function renderTimeline(el,sample,chars,seconds){
     if(force||action!==current||index!==activeIndex){
       activeIndex=index
       action=current
-      const label=current?clock(current.frame)+'　'+actionTitle(current):'开场'
+      const label=current?clock(current.frame)+'　'+actionTitle(current,chars):'开场'
       $('nowAction').textContent=(chars[index]?.name??'')+'　'+label
     }
     if(available){
@@ -500,7 +507,7 @@ export function renderTimeline(el,sample,chars,seconds){
       </div><div class="tl-track">
       ${pageHits.map(({frame,data})=>`<div class="hit-mark" style="left:${left(frame)}%" data-jump="${frame}">
         ${data.map((h,i)=>`<button type="button" class="${hitKind(h)}" data-segment="${i}" data-jump="${frame}"
-          aria-label="${esc(clock(frame)+' '+names[h.index]+' '+hitLabel(h)+' '+fmt(h.damage))}"></button>`).join('')}</div>`).join('')}
+          aria-label="${esc(clock(frame)+' '+names[h.index]+' '+hitSourceLabel(h,chars[h.index])+' '+fmt(h.damage))}"></button>`).join('')}</div>`).join('')}
       ${line}</div></div><div id="hitFocus"></div>`:''
     lanes.innerHTML=`<div class="tl-row tl-ruler"><b>角色动作</b><div class="tl-scale" id="timeScale">${axis}${line}</div></div>`+
       chars.map((c,i)=>`<div class="tl-row ${c.element}">
@@ -533,7 +540,7 @@ export function renderTimeline(el,sample,chars,seconds){
       const c=chars[g.index]
       const moves=collapseActions(g.actions.filter(a=>a.frame>=start&&a.frame<end))
       return `<div class="turn ${c.element}"><time>${g.start<start?'延续':clock(g.start)}</time><strong>${esc(c.name)}</strong><div class="moves">
-      ${moves.map(a=>`<button class="move ${esc(a.action)}" data-frames="${a.frames.join(',')}" title="${a.frames.map(clock).join('、')}">${esc(actionTitle(a))}${a.frames.length>1?' ×'+a.frames.length:''}</button>`).join('<span>›</span>')||'等待下一动作'}</div><div class="hint moveTime"></div></div>`
+      ${moves.map(a=>`<button class="move ${esc(a.action)}" data-frames="${a.frames.join(',')}" title="${a.frames.map(clock).join('、')}">${esc(actionTitle(a,chars))}${a.frames.length>1?' ×'+a.frames.length:''}</button>`).join('<span>›</span>')||'等待下一动作'}</div><div class="hint moveTime"></div></div>`
     }).join('')
     inspect(f,true,focus)
     fitLabels(lanes)
