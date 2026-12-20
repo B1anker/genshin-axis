@@ -1,12 +1,13 @@
 # 固定回放的角色、产球与反应归属
 
-[22 队汇总](details.tsv)按每队 160 场、每场 60 秒统计。复跑时在仓库根目录执行以下命令。临时目录中的 details.tsv 保留每场的角色与来源计数，可以按队号、种子和 [M2 逐场摘要](m2-seeds.tsv.gz) 关联。
+[22 队汇总](details.tsv)按每队 160 场、每场 60 秒统计。复跑时在仓库根目录执行以下命令。[逐场明细压缩包](detail-seeds.tsv.gz)保留每场的角色与来源计数，可以按队号、种子和 [M2 逐场摘要](m2-seeds.tsv.gz) 关联。
 
 ```sh
 out=$(mktemp -d)
 AXIS_AUDIT_DETAILS="$out/details.tsv" bun docs/engine/audit.mjs .engine/axis 160 > "$out/replay.tsv"
 python3 docs/engine/details.py "$out/details.tsv" --check-batch .engine/axis > "$out/teams.tsv"
 cmp "$out/teams.tsv" docs/engine/details.tsv
+gzip -dc docs/engine/detail-seeds.tsv.gz | cmp - "$out/details.tsv"
 ```
 
 仅原生 replay 提供全部字段。开关指定额外的 TSV 文件，标准输出沿用原摘要。加 `AXIS_AUDIT_TEAM=18` 可缩小到一队检查原始计数。汇总脚本要求完整的 3,520 行，缺失、重复或顺序错误都会中止。可选的 `--check-batch` 再用相同种子独立运行批量，按队核对 DPS 均值、各角色爆发次数和各角色各类反应次数。队号需按文本读取，角色名为引擎英文键。对象和数组列使用 JSON，复合键以 `|` 分隔。
