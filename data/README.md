@@ -58,6 +58,6 @@ python3 scripts/fetch_gamedata.py --offline
 python3 scripts/fetch_gamedata.py --icons-only
 ```
 
-演算室的七种元素图标单独存放在 `public/lab-*.png`。来源为 `https://gi.yatta.moe/assets/UI/UI_Buff_Element_{Ice,Electric,Wind,Rock,Grass,Water,Fire}.png`，分别对应冰、雷、风、岩、草、水、火。
+原轴的七种元素图标单独存放在 `public/lab-*.png`。来源为 `https://gi.yatta.moe/assets/UI/UI_Buff_Element_{Ice,Electric,Wind,Rock,Grass,Water,Fire}.png`，分别对应冰、雷、风、岩、草、水、火。
 
 角色、技能、天赋、武器、圣遗物名称与美术资源版权归属相应权利人，仅供非官方开发与资料整理使用。

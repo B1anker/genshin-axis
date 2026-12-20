@@ -1,4 +1,4 @@
-# 提瓦特演算室
+# 原轴 · 原神配队 DPS 计算器
 
 四人配队、逐件圣遗物编辑、自动排轴和 DPS 比较。计算在本机执行，默认采用 [gcsim v2.52.1](https://github.com/genshinsim/gcsim/releases/tag/v2.52.1) 的本地构建，扩展角色和装备使用 [KQMSim 9ce7ab8](https://github.com/KQM-git/kqmsim/tree/9ce7ab83049dbabffbb456e9a29ada595f8e96c2) 的本地构建。适合在同一组假设下比较队伍、配装和手法。
 

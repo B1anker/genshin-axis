@@ -19,7 +19,7 @@ import { Avatar } from '@/components/common/GenshinMedia'
 import { HitAuditSection } from '@/components/video/HitAuditSection'
 import { IceComparisonSection } from '@/components/video/IceComparisonSection'
 import { VideoEnergySection } from '@/components/video/VideoEnergySection'
-import { ThemeToggleButton } from '@/lib/theme'
+import { AuditHeader } from '@/components/common/AuditHeader'
 import { abilityName } from '@public/ability-names.ts'
 import { sameTrials } from '@public/video-comparison.ts'
 import { withAdaptiveRun } from '@public/video-energy.ts'
@@ -723,26 +723,14 @@ function VideoApp({ results, catalog }) {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b border-border bg-white">
-        <div className="mx-auto flex h-16 w-[min(1152px,93%)] items-center gap-3">
-          <a
-            href="/"
-            className="flex items-center gap-2.5 text-lg font-bold text-foreground no-underline"
-          >
-            <img src="/star.svg" width="32" height="32" alt="" />
-            提瓦特演算室
-          </a>
-          <nav className="ml-auto flex items-center gap-1.5">
-            <Button variant="ghost" size="sm" asChild className="text-primary">
-              <a href="/recording.html">六命冰神打桩核验</a>
-            </Button>
-            <Button variant="ghost" size="sm" asChild className="text-primary">
-              <a href="/">返回计算器</a>
-            </Button>
-            <ThemeToggleButton className="text-muted-foreground hover:text-foreground" />
-          </nav>
-        </div>
-      </header>
+      <AuditHeader>
+        <Button variant="ghost" size="sm" asChild className="text-primary">
+          <a href="/recording.html">六命冰神打桩核验</a>
+        </Button>
+        <Button variant="ghost" size="sm" asChild className="text-primary">
+          <a href="/">返回计算器</a>
+        </Button>
+      </AuditHeader>
 
       <main className="mx-auto w-[min(1152px,93%)] flex-1 space-y-4 pb-6">
         <div className="mt-6 flex flex-wrap items-center gap-3">
