@@ -98,7 +98,7 @@ test('Beidou C6 Revelation affects live Cryo resistance only when enabled', asyn
     team:party('beidou','odette','kaeya','layla').map(meta=>build(meta,catalog))}
   input.team[0].cons = 6
   const run = async (revelation:boolean) => {
-    input.team[0].unlocks = {revelation}
+    Object.assign(input.team[0], {unlocks:{revelation}})
     const {base,team} = prepare(input)
     const raw = await simulate(base+'active kaeya; kaeya skill; beidou burst; kaeya burst; wait(400);',true,undefined,true,'42')
     return parseSample(raw,team).hits.flatMap(hit=>hit.applied)

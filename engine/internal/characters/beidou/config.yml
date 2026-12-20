@@ -14,7 +14,7 @@ talents:
   - shieldBase: skill(Shield DMG Absorption|1)
   - skillbonus: skill(DMG Bonus on Hit Taken)
 
-  - skillbase: burst(Skill DMG)
+  - skillbase: skill(Base DMG)
   - burstonhit: burst(Skill DMG)
   - burstproc: burst(Lightning DMG)
 
@@ -84,6 +84,7 @@ abilities:
   - name: skill
     params:
       counter: Number of counter hits. Default 0. 2 for perfect counter. Does not affect frames.
+      hold: Extra frames spent holding before release. Defaults to zero.
     hitbox:
       - name: E-Base
         shape: Circle

@@ -19,8 +19,9 @@ var (
 )
 
 const (
-	skillHitmark   = 23
-	particleICDKey = "beidou-particle-icd"
+	skillHitmark     = 23
+	particleICDKey   = "beidou-particle-icd"
+	holdRefundICDKey = "beidou-hold-refund-icd"
 )
 
 func init() {
@@ -32,11 +33,15 @@ func init() {
 }
 
 func (c *char) Skill(p map[string]int) (action.Info, error) {
-	// 0 for base dmg, 1 for 1x bonus, 2 for max bonus
-	counter := p["counter"]
-	if counter >= 2 {
-		counter = 2
-		c.a4()
+	// hold adds frames before release. Legacy counter-only casts do not
+	// imply a hold or grant a refund. Incoming hits still count towards two.
+	hold := max(0, p["hold"])
+	counter := min(2, max(0, p["counter"]))
+	if c.revelation {
+		counter = min(2, counter+hold/48)
+	}
+	if counter == 2 {
+		c.QueueCharTask(c.a4, hold)
 	}
 
 	ai := info.AttackInfo{
@@ -60,9 +65,9 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, skillRadius[counter]),
-		skillHitmark,
-		skillHitmark,
-		c.makeParticleCB(counter),
+		skillHitmark+hold,
+		skillHitmark+hold,
+		c.makeSkillCB(counter, hold > 0),
 	)
 
 	// add shield
@@ -74,23 +79,28 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		Name:       "Tidecaller (Shield)",
 		HP:         shieldPer[c.TalentLvlSkill()]*c.MaxHP() + shieldBase[c.TalentLvlSkill()],
 		Ele:        attributes.Electro,
-		Expires:    c.Core.F + skillHitmark, // last until hitmark
+		Expires:    c.Core.F + skillHitmark + hold, // last until hitmark
 	})
 
-	c.SetCDWithDelay(action.ActionSkill, 450, 4)
+	c.SetCDWithDelay(action.ActionSkill, 450, 4+hold)
 
 	return action.Info{
-		Frames:          frames.NewAbilFunc(skillFrames),
-		AnimationLength: skillFrames[action.InvalidAction],
-		CanQueueAfter:   skillFrames[action.ActionDash], // earliest cancel
+		Frames:          frames.NewAbilFuncWithOffset(skillFrames, hold),
+		AnimationLength: skillFrames[action.InvalidAction] + hold,
+		CanQueueAfter:   skillFrames[action.ActionDash] + hold, // earliest cancel
 		State:           action.SkillState,
 	}, nil
 }
 
-func (c *char) makeParticleCB(counter int) info.AttackCBFunc {
+func (c *char) makeSkillCB(counter int, held bool) info.AttackCBFunc {
 	return func(a info.AttackCB) {
 		if a.Target.Type() != info.TargettableEnemy {
 			return
+		}
+		if held && c.revelation && counter > 0 && !c.StatusIsActive(holdRefundICDKey) {
+			c.AddStatus(holdRefundICDKey, 15*60, false)
+			c.ReduceActionCooldown(action.ActionSkill, 4*60*counter)
+			c.AddEnergy("beidou-hold-refund", 8*float64(counter))
 		}
 		if c.StatusIsActive(particleICDKey) {
 			return
