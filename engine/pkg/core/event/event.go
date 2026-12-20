@@ -95,8 +95,14 @@ const (
 type Handler struct {
 	Tracing bool
 	events  [][]ehook
+	// Each nested Emit gets its own buffer. A hook may trigger a second
+	// event while its siblings still need the original arguments.
+	argBufs [][]any
+	depth   int
 }
 
+// Hook receives arguments borrowed for this call. Retain the values you
+// need, never the slice or a pointer to a slice element. See TestHookArgs.
 type Hook func(args ...any)
 
 type Eventter interface {
@@ -170,22 +176,40 @@ func (h *Handler) Unsubscribe(e Event, key string) {
 }
 
 func (h *Handler) Emit(e Event, args ...any) {
+	hooks := h.events[e]
+	if len(hooks) == 0 {
+		return
+	}
+	if h.depth == len(h.argBufs) {
+		h.argBufs = append(h.argBufs, make([]any, 7))
+	}
+	buf := h.argBufs[h.depth]
+	if len(args) > len(buf) {
+		buf = make([]any, len(args))
+		h.argBufs[h.depth] = buf
+	}
+	// A hook's append must allocate its own backing array.
+	buf = buf[:len(args):len(args)]
+	copy(buf, args)
+	h.depth++
 	var hit *info.AttackEvent
 	if h.Tracing && e == OnApplyAttack && len(args) > 0 {
-		hit, _ = args[0].(*info.AttackEvent)
+		hit, _ = buf[0].(*info.AttackEvent)
 	}
 	if h.Tracing && e == OnEnemyHit && len(args) > 1 {
-		hit, _ = args[1].(*info.AttackEvent)
+		hit, _ = buf[1].(*info.AttackEvent)
 	}
-	for _, v := range h.events[e] {
+	for _, v := range hooks {
 		if v.f != nil {
 			if hit == nil {
-				v.f(args...)
+				v.f(buf...)
 				continue
 			}
 			before := hit.TraceBefore()
-			v.f(args...)
+			v.f(buf...)
 			hit.TraceAfter(before, v.key, "event")
 		}
 	}
+	h.depth--
+	clear(buf)
 }
