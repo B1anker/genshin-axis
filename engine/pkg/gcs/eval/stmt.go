@@ -1,6 +1,8 @@
 package eval
 
 import (
+	"errors"
+
 	"github.com/genshinsim/gcsim/pkg/gcs/ast"
 )
 
@@ -32,6 +34,11 @@ func (e *Eval) evalStmt(s ast.Stmt, env *Env) (Obj, error) {
 }
 
 func (e *Eval) evalBlock(b *ast.BlockStmt, env *Env) (Obj, error) {
+	select {
+	case <-e.StopCh:
+		return nil, ErrTerminated
+	default:
+	}
 	// blocks are effectively a list of statements, so we just need to loop through
 	// and evalNode
 	// blocks should create a new environment
@@ -165,8 +172,12 @@ func (e *Eval) evalWhileStmt(w *ast.WhileStmt, env *Env) (Obj, error) {
 
 func (e *Eval) evalForStmt(f *ast.ForStmt, env *Env) (Obj, error) {
 	scope := NewEnv(env)
+	// errors from init and post are ignored, except termination: once the sim is done, no more
+	// of the program may run (RunSync resumes the program on the sim's goroutine)
 	if f.Init != nil {
-		e.evalStmt(f.Init, scope)
+		if _, err := e.evalStmt(f.Init, scope); errors.Is(err, ErrTerminated) {
+			return nil, err
+		}
 	}
 
 	for {
@@ -193,7 +204,9 @@ func (e *Eval) evalForStmt(f *ast.ForStmt, env *Env) (Obj, error) {
 		}
 
 		if f.Post != nil {
-			e.evalStmt(f.Post, scope)
+			if _, err := e.evalStmt(f.Post, scope); errors.Is(err, ErrTerminated) {
+				return nil, err
+			}
 		}
 	}
 	return &null{}, nil

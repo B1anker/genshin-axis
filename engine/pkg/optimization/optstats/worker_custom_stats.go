@@ -3,9 +3,8 @@ package optstats
 import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/gcs/ast"
-	"github.com/genshinsim/gcsim/pkg/gcs/eval"
-	"github.com/genshinsim/gcsim/pkg/simulation"
 	"github.com/genshinsim/gcsim/pkg/stats"
+	"github.com/genshinsim/gcsim/pkg/worker"
 )
 
 type PoolCustomStats[T any] struct {
@@ -46,40 +45,41 @@ func (p *PoolCustomStats[T]) worker() {
 	for {
 		select {
 		case job := <-p.QueueCh:
-			// fmt.Printf("got job: %s\n", job.Cfg.PrettyPrint())
-			c, err := simulation.NewCore(job.Seed, false, job.Cfg)
-			if err != nil {
-				p.errCh <- err
-				break
+			if err := p.run(job); err != nil {
+				select {
+				case p.errCh <- err:
+				case <-p.StopCh:
+					return
+				}
 			}
-			eval, err := eval.NewEvaluator(job.File, job.Actions, c)
-			if err != nil {
-				p.errCh <- err
-				break
-			}
-			s, err := simulation.New(job.Cfg, eval, c)
-			if err != nil {
-				p.errCh <- err
-				break
-			}
-			t, err := job.Cstat(c)
-			if err != nil {
-				p.errCh <- err
-				break
-			}
-			res, err := s.Run()
-			if err != nil {
-				p.errCh <- err
-				break
-			}
-			p.customCh <- t.Flush(c)
-			p.respCh <- res
-
-		case _, ok := <-p.StopCh:
-			if !ok {
-				// stopping
-				return
-			}
+		case <-p.StopCh:
+			return
 		}
 	}
+}
+
+func (p *PoolCustomStats[T]) run(job JobCustomStats[T]) error {
+	j := worker.Job{File: job.File, Cfg: job.Cfg, Actions: job.Actions, Seed: job.Seed}
+	s, err := j.NewSimulation(p.StopCh)
+	if err != nil {
+		return err
+	}
+	t, err := job.Cstat(s.C)
+	if err != nil {
+		return err
+	}
+	res, err := s.Run()
+	if err != nil {
+		return err
+	}
+	select {
+	case p.customCh <- t.Flush(s.C):
+	case <-p.StopCh:
+		return nil
+	}
+	select {
+	case p.respCh <- res:
+	case <-p.StopCh:
+	}
+	return nil
 }

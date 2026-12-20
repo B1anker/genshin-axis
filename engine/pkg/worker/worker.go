@@ -22,6 +22,26 @@ type Job struct {
 	Seed    int64
 }
 
+// NewSimulation gives the synchronous evaluator and the frame loop the same
+// stop signal, including for workers that collect custom statistics.
+func (job Job) NewSimulation(stop <-chan bool) (*simulation.Simulation, error) {
+	c, err := simulation.NewCore(job.Seed, false, job.Cfg)
+	if err != nil {
+		return nil, err
+	}
+	ev, err := eval.NewEvaluator(job.File, job.Actions, c)
+	if err != nil {
+		return nil, err
+	}
+	ev.StopCh = stop
+	s, err := simulation.New(job.Cfg, ev, c)
+	if err != nil {
+		return nil, err
+	}
+	s.StopCh = stop
+	return s, nil
+}
+
 // New creates a new Pool. Jobs can be sent to new pool by sending to p.QueueCh
 // Closing p.StopCh will cause the pool to stop executing any queued jobs and currently working
 // workers will no longer send back responses
@@ -43,34 +63,26 @@ func (p *Pool) worker() {
 	for {
 		select {
 		case job := <-p.QueueCh:
-			// fmt.Printf("got job: %s\n", job.Cfg.PrettyPrint())
-			c, err := simulation.NewCore(job.Seed, false, job.Cfg)
-			if err != nil {
-				p.errCh <- err
-				break
+			s, err := job.NewSimulation(p.StopCh)
+			var res stats.Result
+			if err == nil {
+				res, err = s.Run()
 			}
-			eval, err := eval.NewEvaluator(job.File, job.Actions, c)
 			if err != nil {
-				p.errCh <- err
-				break
+				select {
+				case p.errCh <- err:
+				case <-p.StopCh:
+					return
+				}
+				continue
 			}
-			s, err := simulation.New(job.Cfg, eval, c)
-			if err != nil {
-				p.errCh <- err
-				break
-			}
-			res, err := s.Run()
-			if err != nil {
-				p.errCh <- err
-				break
-			}
-			p.respCh <- res
-
-		case _, ok := <-p.StopCh:
-			if !ok {
-				// stopping
+			select {
+			case p.respCh <- res:
+			case <-p.StopCh:
 				return
 			}
+		case <-p.StopCh:
+			return
 		}
 	}
 }

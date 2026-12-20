@@ -46,7 +46,6 @@ func RunWithConfigCustomStats[T any](
 	errCh := make(chan error)
 	customCh := make(chan T)
 	pool := WorkerNewWithCustomStats(simcfg.Settings.NumberOfWorkers, respCh, errCh, customCh)
-	pool.StopCh = make(chan bool)
 
 	// spin off a go func that will queue jobs for as long as the total queued < iter
 	// this should block as queue gets full
@@ -55,12 +54,16 @@ func RunWithConfigCustomStats[T any](
 		// make all the seeds
 		wip := 0
 		for wip < simcfg.Settings.Iterations {
-			pool.QueueCh <- JobCustomStats[T]{
+			select {
+			case pool.QueueCh <- JobCustomStats[T]{
 				File:    file,
 				Cfg:     simcfg.Copy(),
 				Actions: gcsl.Copy(),
 				Seed:    src.Int63(),
 				Cstat:   cstat,
+			}:
+			case <-pool.StopCh:
+				return
 			}
 			wip++
 		}
@@ -75,8 +78,9 @@ func RunWithConfigCustomStats[T any](
 		case result := <-customCh:
 			cagg(result)
 		case result := <-respCh:
+			summary := agg.Summarize(&result)
 			for _, a := range aggregators {
-				a.Add(result)
+				a.Add(&summary)
 			}
 			count += 1
 		case err := <-errCh:
