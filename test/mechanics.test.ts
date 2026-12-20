@@ -93,13 +93,22 @@ test('Venti, Klee and Albedo support Hexerei in all parties', async () => {
   assert.notEqual(ventiSwirlOrSkillOn, ventiSwirlOrSkillOff)
 })
 
-test('Beidou warning is limited to C6 with a Stellar enabler',()=>{
-  const team: any[]=party('beidou','odette','sucrose','layla')
-  assert.deepEqual(coverage(team).warnings,[])
-  team[0]={...team[0],cons:6}
-  assert.match(coverage(team).warnings.join(''),/北斗六命/)
-  team[1]=party('kaeya')[0]
-  assert.deepEqual(coverage(team).warnings,[])
+test('Beidou C6 Revelation affects live Cryo resistance only when enabled', async () => {
+  const input = {...initial(catalog,'雷神国家队'), duration:20, iterations:8, driver:'beidou',
+    team:party('beidou','odette','kaeya','layla').map(meta=>build(meta,catalog))}
+  input.team[0].cons = 6
+  const run = async (revelation:boolean) => {
+    input.team[0].unlocks = {revelation}
+    const {base,team} = prepare(input)
+    const raw = await simulate(base+'active kaeya; kaeya skill; beidou burst; kaeya burst; wait(400);',true,undefined,true,'42')
+    return parseSample(raw,team).hits.flatMap(hit=>hit.applied)
+  }
+  const key = 'beidou-c6-revelation-cryo'
+  assert.deepEqual(coverage(input.team).warnings,[])
+  const applied = (await run(true)).find(row=>row.key===key)
+  assert.equal(applied?.source,0)
+  assert.equal(applied?.detail,'目标冰抗性 -15%')
+  assert.ok(!(await run(false)).some(row=>row.key===key))
 })
 
 test('two Moonsigns do not grant Lunar conversion and enabled reactions may have zero observations', () => {

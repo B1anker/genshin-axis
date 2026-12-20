@@ -7,9 +7,51 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/modifier"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 const c4Key = "beidou-c4"
+
+func (c *char) c6EM(dur int) {
+	m := make([]float64, attributes.EndStatType)
+	m[attributes.EM] = 200
+	for _, ch := range c.Core.Player.Chars() {
+		ch.AddStatMod(character.StatMod{
+			Base:         modifier.NewBase("beidou-c6-revelation-em", dur),
+			AffectedStat: attributes.EM,
+			Amount: func() []float64 {
+				if c.Core.Player.Active() != ch.Index() || !c.StatusIsActive(reactable.PolestarFieldKey) {
+					return nil
+				}
+				return m
+			},
+		})
+	}
+}
+
+// Use the existing C6 radius and pulse, but never extend Cryo RES shred
+// beyond either Stormbreaker or the owner's Polestar Field buff.
+func (c *char) c6Cryo(e info.Enemy, end int) {
+	expiry := c.StatusExpiry(reactable.PolestarFieldKey)
+	if expiry < 0 || expiry > end {
+		expiry = end
+	}
+	if expiry <= c.Core.F {
+		return
+	}
+	e.AddResistMod(info.ResistMod{
+		Base:  modifier.NewBase("beidou-c6-revelation-cryo", expiry-c.Core.F),
+		Ele:   attributes.Cryo,
+		Value: -.15,
+	})
+	if expiry < end {
+		// The field refreshes one frame before expiry. Carry the remaining
+		// portion of this pulse through a refresh between two C6 checks.
+		c.Core.Tasks.Add(func() { c.c6Cryo(e, end) }, expiry-c.Core.F)
+	}
+}
 
 // Upon being attacked, Beidou's Normal Attacks gain an additional instance of 20% Electro DMG for 10s.
 func (c *char) c4Init() {

@@ -8,7 +8,7 @@ import { allowedSwitches, switches } from '../public/mechanics.ts'
 import { prepare } from '../lib/config.ts'
 
 test('revelation toggles survive a save round-trip and are sent to the character that owns them', () => {
-  for (const id of ['wriothesley','cyno','yumemizukimizuki']) {
+  for (const id of ['beidou','wriothesley','cyno','yumemizukimizuki']) {
     const state = initial(catalog,'雷神国家队')
     state.team[0] = build(catalog.characters.find(c => c.id === id)!,catalog)
     assert.ok(switches(id).revelation && allowedSwitches(id).revelation)

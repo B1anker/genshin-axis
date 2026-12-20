@@ -76,6 +76,8 @@ const skills = {
   'zibai-skill':['zibai','月转时隙'], 'durin-burst-white':['durin','白化法·如光流变'],
   'odette-snow-swans-dream':['odette','雪鹄之梦','星烁反应伤害加成'],
   'faruzan-q-shred':['faruzan','元素爆发 · 减抗'], 'faruzan-q-dmg-bonus':['faruzan','元素爆发 · 增伤'],
+  'beidou-c6-revelation-em':['beidou','六命 · 辉映精通','辉映期间提升当前场上角色的元素精通'],
+  'beidou-c6-revelation-cryo':['beidou','六命 · 辉映减冰抗'],
   kleec2:['klee','可莉 · 2命'], beidouc6:['beidou','北斗 · 6命']
 }
 const setKeys = {

@@ -88,6 +88,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 
 	// apply after hitmark
 	if c.Base.Cons >= 6 {
+		if c.revelation {
+			c.c6EM(dur)
+		}
 		for i := 30; i <= dur; i += 30 {
 			c.Core.Tasks.Add(func() {
 				enemies := c.Core.Combat.EnemiesWithinArea(combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), nil)
@@ -97,6 +100,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 						Ele:   attributes.Electro,
 						Value: -0.15,
 					})
+					if c.revelation {
+						c.c6Cryo(v, min(c.Core.F+90, c.StatusExpiry(burstKey)))
+					}
 				}
 			}, i)
 		}

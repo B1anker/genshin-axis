@@ -2,7 +2,7 @@ import supported from '../engine/cmd/axis/capabilities.json' with { type: 'json'
 
 // Keep persistent keys independent of which controls this build exposes.
 const savedHexerei = new Set(['fischl','sucrose','razor','mona','durin','varka','nicole','prune','lohen','venti','klee','albedo'])
-const savedRevelation = new Set(['cyno','diona','qiqi','wriothesley','yaemiko','yumemizukimizuki'])
+const savedRevelation = new Set(['beidou','cyno','diona','qiqi','wriothesley','yaemiko','yumemizukimizuki'])
 const cap = {hexerei:new Set(supported.hexerei), revelation:new Set(supported.revelation)}
 
 const moonsign = new Set(['flins', 'ineffa', 'aino', 'lauma', 'columbina', 'jahoda', 'illuga', 'zibai', 'linnea'])
@@ -74,8 +74,5 @@ export function coverage(team: any[], best?: any) {
   const magic = team.filter(c => cap.hexerei.has(c.id))
   const learned = magic.filter(c => c.unlocks?.hexerei !== false).length
   if (magic.length) labels.push('魔导 ' + learned + ' 人 · ' + (learned >= 2 ? '满足双魔导' : '未达双魔导'))
-  if (team.some(c => c.id === 'beidou' && c.cons === 6) && conduct.some(id => ids.has(id))) {
-    warnings.push('当前引擎未计入北斗六命在星超导状态下的冰抗降低与精通加成。')
-  }
   return { labels, reactions, warnings }
 }
