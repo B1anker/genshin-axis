@@ -1,5 +1,7 @@
 # 原生引擎迁移记录
 
+[固定队伍验收报告](report.md)包含两条基线、首处分歧、配对结果和复跑命令。锁定的 294 个上游提交见[处置清单](commits.tsv)。
+
 ## M0 固定输入与旧程序
 
 2026-12-20 核对远端 main 为 684b709b301181f353eed7f3f15ab9378f83fba0，PR #2 为 1293bc68b25f86c7fabfeb8efd069c7016497848。用两个独立的 Git 导出目录分别重建交接点 beb382a63ebbca0af810840aa01f5d77e3d71935 和 main。后者更新了构建校验、运行时、比较器、测试及界面。data 和 examples 无差异，原片、手法及历史实验可从该 main 提交完整恢复。
@@ -17,7 +19,7 @@ Go 1.27.0 darwin/arm64，Bun 1.4.5。两版程序分别具有相同 SHA-256。
 
 - teams.tsv 标明原路由。inputs 每队固定 60 秒、两线程、种子 1 至 160，保留原始文本。全程禁用自动搜索。
 - check.py 只读取外部旧程序。两版 K 的 results.tsv 与交接包逐字节相同，含 22 队均值、标准差和种子 1 的 5,247 次命中、计算项、动作、能量及 Q 决策和资源记录。standard.tsv 单列原路由的 17 队 G，两版也一致。其余 5 队只测 K。
-- bun docs/engine/audit.mjs /path/to/observe 160 生成逐种子摘要。传入 axis 文件时默认执行 replay，末尾追加 sample 可比对关闭额外追踪的路径。按事件原序独立记录伤害、判暴前数值、暴率、暴伤、判暴结果、动作、能量、附着及帧末面板。仅规范化对象键序，不重排事件。
+- bun docs/engine/audit.mjs /path/to/observe 160 生成逐种子摘要。传入 axis 文件时默认执行 replay，末尾追加 sample 可比对关闭额外追踪的路径。按事件原序独立记录伤害、判暴前数值、暴率、暴伤、判暴结果、动作、能量、附着及帧末面板。规范化对象键序和同帧增益区间，保留事件顺序。
 
 ## M1 原样迁入
 
@@ -33,6 +35,8 @@ Go 1.27.0 darwin/arm64，Bun 1.4.5。两版程序分别具有相同 SHA-256。
 - 全量分别运行旧 K 记录器、M1 记录器、M2 的 sample 与 replay。3,520 场合计 839,731 击，前十列逐种子全等。额外的附着、决策、资源、人物、敌人、元素底和前台记录也相同。
 - 第 20 队种子 6 首次发现第 0 帧增益区间的列举次序不同。用同一旧程序复跑可见妮露两套 2 件套、双水和双草共鸣分别以不同顺序列举。旧版对 M1 有 55 场，对 M2 有 61 场。按开始帧、角色和增益名规范化区间后，三版重新跑完 160 个种子，所有字段相同。没有重排任何动作、命中或能量事件。
 - 并发检测在原异步脚本执行器发现 Run 与 Exit 读写错误状态存在竞争。留待 M6 同步执行器处理。
+
+另用 M1 逐字节还原的运行源码，在临时目录通过 GenerateSampleWithSeed 直接重放 3520 场，关闭额外追踪。旧 run 无 reacted 字段和产球帧。使用 AXIS_AUDIT_RECEIPTS=1 对齐共同字段，保留逐击数值、判暴、增幅、激化、原序动作和所有能量到账及扣能参数。与 M2 sample 的摘要完全相同。含产球和反应的全量核对使用上面的旧 observe 路径。AXIS_AUDIT_STANDARD=1 限于旧 G 的 17 个可运行队伍。
 
 ## M3 逐组修正
 
@@ -86,3 +90,27 @@ python3 docs/engine/bench.py /path/to/m5 /path/to/m6a /path/to/m6b
 ### 单场公式复核
 
 未追踪的 sample 把没有采集的基础加成来源写成全零数组，界面复算因此忽略真实合计。只在 replay 中发出拆分字段，sample 沿用合计并标明来源缺失，结算本身不变。种子 1 的 533 击月、星伤均可复算。另一组单目标、双目标的 938 次共享命中含 2721 项贡献，按独立权重复算通过。
+
+### 干净检出验收
+
+从 `8ae352c` 导出完整仓库，在无 .engine 和 node_modules 的目录中执行以下命令，使用已缓存的锁定依赖。Go 23 个含测试的包及 Bun 65 个测试文件的 332 项测试均通过。重建的 public/catalog.json 与 main 相同，录像结果去掉构建版本后与原有 recording.json 一致。前端构建有超过 500 kB 的分块提示。上游来源文件保留原始行尾、空格和哈希，包括三份 YAML、三份 Go 示例或测试以及交接 CSV，跨整次导入的 git diff --check 会报告这些历史空白。
+
+```sh
+bun install --frozen-lockfile
+bun run build:engine
+bun run typecheck
+bun run build
+bun test
+(cd engine && go test ./...)
+bun run validate:recording
+bun run catalog
+```
+
+干净目录与迁移工作树的程序逐字节一致。重新跑 22 队的批量、逐场回放和无额外追踪的样本。最终 839449 击，sample 与 replay 前十列完全相同，回放与 M5、M6 摘要完全相同。以下哈希按未压缩 TSV 原始字节计算。
+
+| 产物 | SHA-256 |
+| --- | --- |
+| darwin/arm64 Axis 程序 | cc409bb3d48280d3ea739fc2422363ec346df25b87d650abf1f258f837eca146 |
+| 旧 K 运行器与 M2 样本共同字段 | 13db5ccd2f4e92c856d806bf43dddd92a5e9c4183d28bbdd503aa21ebbf28735 |
+| 旧 K 记录器与 M2 回放 | 6f2b3af42899002a2c59e5535e457e9849f891fa68816d062c2555b1069072cb |
+| M5、两组性能优化及最终版回放 | 350d1392a27790cd1063bf978d9f238f29b42649ae37f5487579cb18ca2714e5 |

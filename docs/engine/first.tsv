@@ -1,0 +1,21 @@
+队号	基线	种子	首差帧	首差角色	技能或事件	原因	旧目标	旧来源	旧帧	旧值	新目标	新来源	新帧	新值	首次动作差帧	动作差类型
+01	G	1	113	xingqiu	particle	energy	—	xingqiu	13	32.13797703	—	xingqiu	13	32.1377703	—	—
+02	G	1	49	zhongli	Stone Stele (Hold)	pre_crit_dmg	1	Stone Stele (Hold)	1	1364.047128535398	1	Stone Stele (Hold)	1	1364.04495540615	—	—
+03	G	1	113	xingqiu	particle	energy	—	xingqiu	13	32.13797703	—	xingqiu	13	32.1377703	—	—
+04	G	1	73	xilonen	Blade Roller 0	pre_crit_dmg	1	Blade Roller 0	56	1998.9199031110218	1	Blade Roller 0	56	1998.9121346133552	525	action_lock
+09	G	1	19	furina	Salon Solitaire: Ousia Bubble	pre_crit_dmg	1	Salon Solitaire: Ousia Bubble	1	3708.8120533078204	1	Salon Solitaire: Ousia Bubble	1	3708.759651193357	—	—
+10	G	1	19	furina	Salon Solitaire: Ousia Bubble	pre_crit_dmg	1	Salon Solitaire: Ousia Bubble	1	3502.7669392351636	1	Salon Solitaire: Ousia Bubble	1	3502.8193413496283	—	—
+11	G	1	126	kaedeharakazuha	swirl-pyro	pre_crit_dmg	1	swirl-pyro	125	6702.886099793689	1	swirl-pyro	125	6702.88841616024	—	—
+12	G	1	5	shenhe	Spring Spirit Summoning (Press)	pre_crit_dmg	1	Spring Spirit Summoning (Press)	5	5733.424073245696	1	Spring Spirit Summoning (Press)	5	5733.420424348828	—	—
+13	G	1	49	zhongli	Stone Stele (Hold)	pre_crit_dmg	1	Stone Stele (Hold)	1	1324.6274280515997	1	Stone Stele (Hold)	1	1324.6252549223514	—	—
+14	G	1	49	zhongli	Stone Stele (Hold)	pre_crit_dmg	1	Stone Stele (Hold)	1	1324.6274280515997	1	Stone Stele (Hold)	1	1324.6252549223514	—	—
+15	G	1	49	zhongli	Stone Stele (Hold)	pre_crit_dmg	1	Stone Stele (Hold)	1	1324.6274280515997	1	Stone Stele (Hold)	1	1324.6252549223514	—	—
+15	K	1	583	keqing	Charge 0	source_frame	1	Charge 0	583	9068.665261726535	1	Charge 0	562	9068.665261726535	—	—
+17	G	1	122	yaemiko	Sesshou Sakura Tick	pre_crit_dmg	1	Sesshou Sakura Tick	121	3541.487692689603	1	Sesshou Sakura Tick	121	3541.4875687345725	—	—
+18	G	1	116	aino	particle	energy	—	favonius-aino	16	15.963190812000002	—	favonius-aino	16	15.963108120000001	—	—
+18	K	1	2843	flins	Thunderous Symphony	modifiers	1	Thunderous Symphony	2799	177573.80474161453	1	Thunderous Symphony	2799	178733.59100242896	—	—
+19	G	1	239	linnea	particle	energy	—	columbina	139	1.9425318020000002	—	columbina	139	1.94251802	250	action_lock
+19	K	1	512	zibai	particle queued	energy	1	lunarcrystallize	512	30175.99540567842	—	zibai	512	1	1258	resource_cd
+20	G	1	17	nilou	Dance of Haftkarsvar	pre_crit_dmg	1	Dance of Haftkarsvar	1	1848.4354666924335	1	Dance of Haftkarsvar	1	1848.402945679258	—	—
+21	G	1	113	xingqiu	particle	energy	—	xingqiu	13	32.13797703	—	xingqiu	13	32.1377703	—	—
+22	G	1	113	durin	particle	energy	—	xingqiu	13	5.827595406	—	xingqiu	13	5.82755406	—	—

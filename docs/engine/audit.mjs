@@ -5,13 +5,13 @@ import { join, resolve, basename } from 'node:path'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 
-const [exe, count = '160', mode = 'replay'] = process.argv.slice(2)
-const bin = resolve(exe)
-const legacy = basename(bin).startsWith('observe')
 const sha = data => createHash('sha256').update(data).digest('hex')
 const hash = obj => sha(JSON.stringify(obj))
 const fields = (o, keys) => keys.map(k => o[k])
 const hit = 'target abil ele attack-tag damage crit reacted amp cata'.split(' ')
+// Unlike its observer, the old sample command never emitted "reacted".
+// Preserve the column position and compare amp, cata and the actual damage.
+const receiptsOnly = process.env.AXIS_AUDIT_RECEIPTS === '1'
 const term = 'target abil damage cr cd pre_crit_dmg is_crit em total_scaling flat_dmg'.split(' ')
 const extra = 'source_frame src_frame triggers aura_before aura_apply_before aura_after attempted_dur applied_dur'.split(' ')
 const stable = x => Array.isArray(x) ? x.map(stable) : x && typeof x === 'object'
@@ -23,7 +23,9 @@ export function summary(t) {
   for (const {event,frame,char_index,msg,logs = {}} of t.logs) {
     const who = [frame,char_index]
     if (event === 'damage' && logs.target > 0 && 'damage' in logs && !('damage_pre_shield' in logs)) {
-      hits.push([...who,...fields(logs,hit)])
+      const values = fields(logs,hit)
+      if (receiptsOnly) values[hit.indexOf('reacted')] = null
+      hits.push([...who,...values])
       total += logs.damage
       aura.push([...who,...fields(logs,extra)])
     }
@@ -32,17 +34,30 @@ export function summary(t) {
       actions.push([...who,logs.action,msg])
       if (logs.action === 'burst') q++
     }
-    if (event === 'energy') energy.push([...who,msg,stable(logs)])
+    if (event === 'energy') {
+      // The archived non-recording runner only had receipts and drains.
+      // Keep separate full audits for the queue and its production frame.
+      if (receiptsOnly) {
+        if (msg === 'particle queued') continue
+        const {produced, ...receipt} = logs
+        energy.push([...who,msg,stable(receipt)])
+      } else energy.push([...who,msg,stable(logs)])
+    }
   }
   assert(hits.length && calc.length && actions.length && energy.length)
   const base = [hits.length,total/60,q,energy.length,...[hits,calc,actions,energy].map(hash)]
   if (!t.bursts) return base
   assert(t.decisions.length && t.players.length && t.frames)
-  return [...base,...[aura,t.decisions,t.bursts,t.players,t.auras,t.enemies,t.active,// Buff intervals form a set. Preserve multiplicity, stats and both endpoints.
-    stable(t.statMods.toSorted((a,b) => a.start-b.start || a.index-b.index || a.key.localeCompare(b.key)))].map(hash)]
+  // Buff intervals form a set. Preserve multiplicity, stats and both endpoints.
+  const buffs = t.statMods.toSorted((a,b) => a.start-b.start || a.index-b.index || a.key.localeCompare(b.key))
+  return [...base,...[aura,t.decisions,t.bursts,t.players,t.auras,t.enemies,t.active,stable(buffs)].map(hash)]
 }
 
 if (import.meta.main) {
+  const [exe, count = '160', mode = 'replay'] = process.argv.slice(2)
+  const bin = resolve(exe)
+  const legacy = basename(bin).startsWith('observe')
+  if (receiptsOnly) assert.equal(mode,'sample')
   assert(+count >= 1 && +count <= 160 && Number.isInteger(+count))
   const jobs = []
   for (const line of readFileSync(join(import.meta.dir,'results.tsv'),'utf8').trim().split('\n').slice(1)) {
@@ -52,6 +67,12 @@ if (import.meta.main) {
     for (let seed = 1; seed <= +count; seed++) jobs.push({id,path,seed:String(seed)})
   }
   assert.equal(jobs.length,22*Number(count))
+  if (process.env.AXIS_AUDIT_STANDARD) {
+    const keys = readFileSync(join(import.meta.dir,'teams.tsv'),'utf8').trim().split('\n')
+      .map(line => line.split('\t')).filter(row => row[2] === '标准').map(row => row[0])
+    assert.equal(keys.length,17)
+    jobs.splice(0,jobs.length,...jobs.filter(job => keys.includes(job.id)))
+  }
   if (process.env.AXIS_AUDIT_TEAM) {
     const selected = jobs.filter(x => x.id === process.env.AXIS_AUDIT_TEAM)
     assert.equal(selected.length, +count)
