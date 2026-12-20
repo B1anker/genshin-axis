@@ -11,6 +11,10 @@ const code: Record<string, string>={hold:'长E',attack:'A',skill:'E',burst:'Q',c
 const types={skill:'技能',set:'圣遗物',weapon:'武器',team:'队伍'}
 seq.final='终结劈'
 code.final='劈'
+seq.danica_entry='护持之志（切入自动开盾）'
+code.danica_entry='自动盾'
+seq.danica_guard='护持之志（E开盾）'
+code.danica_guard='E开盾'
 for (let slot=1;slot<=4;slot++) {
   seq['unseal'+slot]='解封第 '+slot+' 位队友'
   code['unseal'+slot]='解'+slot
@@ -35,12 +39,16 @@ export function atFrame(series,frame){
   return series[l-1]?.data
 }
 
-function collapse(actions){
+const actionKey=a=>a.variant??a.action
+export const actionTitle=a=>seq[actionKey(a)]??a.action
+const shortAction=a=>code[actionKey(a)]??a.action
+
+export function collapseActions(actions){
   const moves=[]
   for(const a of actions){
     const tail=moves.at(-1)
-    if(tail?.name===a.action)tail.frames.push(a.frame)
-    else moves.push({name:a.action,frames:[a.frame]})
+    if(tail&&actionKey(tail)===actionKey(a))tail.frames.push(a.frame)
+    else moves.push({action:a.action,variant:a.variant,frames:[a.frame]})
   }
   return moves
 }
@@ -64,9 +72,9 @@ export function turnLabel(turn,start=0,end=Infinity){
   const actions=turn.actions.filter(a=>a.frame>=start&&a.frame<end)
   if(!actions.length){
     const last=turn.actions.findLast(a=>a.frame<start)
-    return last?'续'+(code[last.action]||last.action):'切'
+    return last?'续'+shortAction(last):'切'
   }
-  return collapse(actions).map(m=>(code[m.name]??m.name)+(m.frames.length>1?'×'+m.frames.length:'')).join(' ')
+  return collapseActions(actions).map(m=>shortAction(m)+(m.frames.length>1?'×'+m.frames.length:'')).join(' ')
 }
 
 export function effectRows(effects,start,end){
@@ -242,6 +250,19 @@ export function auraTracks(sample,chars,total){
 // effect. In particular, one detonation can hit several enemies.
 export function mechanicBreakdown(sample,chars,seconds){
   const rows=[]
+  // Several party shields can coexist. Count the union of real windows
+  // in this replay, never the sum of durations or a defensive stance.
+  const shields=sample.effects.filter(e=>e.shield && e.start<seconds*60).sort((a,b)=>a.start-b.start)
+  if(shields.length){
+    let covered=0,until=0
+    for(const s of shields){
+      const end=Math.min(seconds*60,s.end)
+      covered+=Math.max(0,end-Math.max(s.start,until))
+      until=Math.max(until,end)
+    }
+    const frame=shields[0].start
+    rows.push({frame,label:'首次上盾 '+clock(frame)+' · 全场覆盖 '+pct(covered/(seconds*60))})
+  }
   const seals=new Set(sample.effects.filter(e=>e.key==='anastasya-sealed').map(e=>e.start))
   if(seals.size)rows.push({frame:[...seals][0],label:'封存 '+seals.size+' 次'})
   for(const [id,prefix,title] of [
@@ -432,7 +453,7 @@ export function renderTimeline(el,sample,chars,seconds,extended=false){
     if(force||action!==current||index!==activeIndex){
       activeIndex=index
       action=current
-      const label=current?clock(current.frame)+'　'+(seq[current.action]??current.action):'开场'
+      const label=current?clock(current.frame)+'　'+actionTitle(current):'开场'
       $('nowAction').textContent=(chars[index]?.name??'')+'　'+label
     }
     if(available){
@@ -510,9 +531,9 @@ export function renderTimeline(el,sample,chars,seconds,extended=false){
     lanes.querySelectorAll('.fx-row').forEach((node,i)=>{node._items=rows[i].items})
     $('order').innerHTML=page.map(g=>{
       const c=chars[g.index]
-      const moves=collapse(g.actions.filter(a=>a.frame>=start&&a.frame<end))
+      const moves=collapseActions(g.actions.filter(a=>a.frame>=start&&a.frame<end))
       return `<div class="turn ${c.element}"><time>${g.start<start?'延续':clock(g.start)}</time><strong>${esc(c.name)}</strong><div class="moves">
-      ${moves.map(a=>`<button class="move ${esc(a.name)}" data-frames="${a.frames.join(',')}" title="${a.frames.map(clock).join('、')}">${esc(seq[a.name]??a.name)}${a.frames.length>1?' ×'+a.frames.length:''}</button>`).join('<span>›</span>')||'等待下一动作'}</div><div class="hint moveTime"></div></div>`
+      ${moves.map(a=>`<button class="move ${esc(a.action)}" data-frames="${a.frames.join(',')}" title="${a.frames.map(clock).join('、')}">${esc(actionTitle(a))}${a.frames.length>1?' ×'+a.frames.length:''}</button>`).join('<span>›</span>')||'等待下一动作'}</div><div class="hint moveTime"></div></div>`
     }).join('')
     inspect(f,true,focus)
     fitLabels(lanes)

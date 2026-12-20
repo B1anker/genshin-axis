@@ -101,6 +101,7 @@ export function ArchiveDialog({
   open,
   onOpenChange,
   list,
+  onSaveCurrent,
   onLoad,
   onDelete,
   onRename,
@@ -167,6 +168,7 @@ export function ArchiveDialog({
       <DialogContent className="w-[min(94vw,640px)]">
         <DialogHeader>
           <DialogTitle>我的队伍 ({list.length})</DialogTitle>
+          <Button size="sm" onClick={onSaveCurrent}>保存当前队伍</Button>
         </DialogHeader>
         <DialogBody className="space-y-3 pt-4">
           {list.length > 0 && (
@@ -336,7 +338,7 @@ export function HelpDialog({ open, onOpenChange, db }) {
           <section>
             <h3 className="text-[15px] font-semibold text-foreground mb-1">怎样找到新角色</h3>
             <p>
-              点击「换人」再选「新角色」，也可以搜索「冰神」找到安娜丝塔夏。使用
+              点击角色卡下方的「换人」，再选「新角色」，也可以搜索「冰神」找到安娜丝塔夏。使用
               {listNames([...extraCharacters, ...calibratedCharacters], db.characters)}
               ，或装备{listNames([...extraWeapons, ...calibratedWeapons], db.weapons)}、
               {listNames(extraSets, db.sets)}时，全队自动切换到 KQMSim
@@ -347,28 +349,28 @@ export function HelpDialog({ open, onOpenChange, db }) {
           <section>
             <h3 className="text-[15px] font-semibold text-foreground mb-1">如何找到站场角色</h3>
             <p>
-              自动模式让四人分别站场，按各自领先手法的逐击记录，尝试调整挂元素、接球、技能顺序和切人时机。Q
-              需要就绪才能施放，等待也占战斗时间。深度优化还会遍历队友的六种顺序，比较连段和技能取舍。所有候选沿用当前配装，按整场平均
+              自动模式比较站场人选，按逐击记录调整挂元素、接球、技能顺序和切人时机。其他队友开局无法提供队伍护盾时，优先让达妮卡上盾。想让她站场输出，可在战斗设置中指定。
+              Q 需要就绪才能施放，等待也占战斗时间。深度优化还会比较队友顺序、连段和技能取舍。所有候选沿用当前配装，按整场平均
               DPS 排名。
             </p>
           </section>
           <section>
             <h3 className="text-[15px] font-semibold text-foreground mb-1">配队机制</h3>
             <p>
-              队伍下方列出共鸣、月兆、魔导人数和元素匹配的月、星反应。模拟后显示入选手法的平均触发次数，技能直接造成的月、星伤害可在逐击详情查看。魔导课业、部分角色的星反应强化和旅行者剧情加成默认开启，可在对应角色的「配装」中关闭。
+              在顶栏下方的「队伍配置」中，可以直接查看各角色的初始面板、共鸣、月兆、魔导人数和元素匹配的月、星反应。模拟后显示入选手法的平均触发次数，技能直接造成的月、星伤害可在逐击详情查看。魔导课业、部分角色的星反应强化和旅行者剧情加成默认开启，可在对应角色的「配装」中关闭。
             </p>
           </section>
           <section>
             <h3 className="text-[15px] font-semibold text-foreground mb-1">试试只换圣遗物</h3>
             <p>
-              选择「雷神绫人 · 常规」，计算后点「设为对照」，再选「雷神绫人 ·
+              选择「雷神绫人 · 常规」，计算后点队伍平均 DPS，选择「设为对照」，再选「雷神绫人 ·
               三精通」。后者只把雷电将军的沙、杯、冠改成精通主词条，并将冲突的精通副词条清零。看站场人选、超绽放次数和队伍总伤分别怎么变。
             </p>
           </section>
           <section>
             <h3 className="text-[15px] font-semibold text-foreground mb-1">核对输出时间轴</h3>
             <p>
-              悬停查看四人面板，点击锁定，按左右箭头逐帧对照。E 为元素战技，Q 为元素爆发，A
+              点击或拖动时间轴查看四人面板，按左右箭头逐帧对照。E 为元素战技，Q 为元素爆发，A
               为普通攻击。在「草行久超绽放」里点击「深林的记忆 4件」查看目标草抗，再点「摩耶之殿 ·
               精通分享」查看前台精通变化。点击命中记录可查看该击的实际计算。
             </p>
@@ -391,7 +393,7 @@ export function HelpDialog({ open, onOpenChange, db }) {
           <section>
             <h3 className="text-[15px] font-semibold text-foreground mb-1">如何比较手法</h3>
             <p>
-              先在「战斗设置」指定站场人，模拟后设为对照，再到队伍下方切换手法。选择进阶会指定对应角色站场，切回常规时保留站场人。玛薇卡的双玛头按引擎能执行的重击、闪避和终结劈近似，计入冲刺碰撞。丝柯克可选「2A
+              先在「战斗设置」指定站场人，模拟后点击队伍平均 DPS 设为对照，再到「队伍配置」中切换手法。选择进阶会指定对应角色站场，切回常规时保留站场人。玛薇卡的双玛头按引擎能执行的重击、闪避和终结劈近似，计入冲刺碰撞。丝柯克可选「2A
               闪与重击收裂隙」或「5A 闪接 3A 重闪」。A、重、闪分别表示普攻、重击和闪避。
             </p>
           </section>
@@ -771,7 +773,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">自动比较四人站场</SelectItem>
+                    <SelectItem value="">自动选择站场角色</SelectItem>
                     {teamMembers.map(c => (
                       <SelectItem key={c.id} value={c.id}>
                         {c.name}
@@ -809,14 +811,15 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="quick">自动优化 · 反应与循环</SelectItem>
-                    <SelectItem value="deep">深度优化 · 全部队友顺序</SelectItem>
+                    <SelectItem value="deep">深度优化 · 队友顺序与连段</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <p className="text-xs leading-relaxed text-muted-foreground sm:col-span-2">
                 两种模式都保留当前配装和充能效率，按元素附着、反应归属和 Q
-                就绪时机调整手法。深度优化会遍历队友的六种顺序，额外比较连段长短和技能取舍。
+                就绪时机调整手法。深度优化还会比较队友顺序、连段长短和技能取舍。
+                {teamMembers.some(c => c.id === 'danica') && !form.driver && '其他队友开局无法提供队伍护盾时，优先让达妮卡上盾。指定达妮卡站场可改用清扫者手法。'}
               </p>
 
               <div className="space-y-1.5">

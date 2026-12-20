@@ -2,6 +2,7 @@
 // hitlag, current energy, cooldowns, aura and which candidate wins.
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { supportCombo } from './support-actions.ts'
+import { guardReady, partyShield } from './shields.ts'
 import {ordinaryBurst,leaveTurn,prepareBurst} from './adaptive.ts'
 export {ordinaryBurst} from './adaptive.ts'
 
@@ -38,6 +39,7 @@ const attacksTrigger = new Set(['xingqiu', 'yelan', 'thoma', 'beidou', 'fischl']
 const set4 = (c, set) => c.sets?.[0] === set && c.sets[1] === set
 
 function priority(c, driver, mode) {
+  if (mode.odetteFirst && c.id==='odette') return 0
   // Apply Cryo after Bennett's Pyro and as close to Sunfell Slice as
   // possible. Deep search can still compare every support permutation.
   if (driver.id === 'mavuika' && c.id === 'citlali') return 31
@@ -237,12 +239,42 @@ function honor(mode,cons) {
     A(id, (mode.fast ? 5 : mode.lean ? 15 : 10) + 3*(mode.shift??0)))
 }
 
-// A return to the field with full will automatically casts Danica's
-// defensive skill. Delay the burst until after the entry when possible.
-function guard(team, driver, mode) {
-  if (driver.id==='danica' || !team.some(c=>c.id==='danica')) return
-  return block('if .danica.onfield == 0 && .danica.will >= 100 && .danica.status.danica-entry-skill-cd == 0',
-    lines('danica swap;', !mode.lean && Q('danica',mode),leaveTurn(mode.recovery,'danica')))
+// Reserve both ends of setup for support Danica, including after support
+// permutations, timing changes and adaptive energy handoffs. Her entry is
+// automatic. Requesting a normal E while the anchor is up just queues a
+// second attack after that entry, without extending the shield.
+function guardSetup(supports, mode) {
+  const danica = supports.find(c=>c.id==='danica')
+  if (!danica) return {allies:supports, order:supports}
+  const allies = supports.filter(c=>c!==danica)
+  const anchor = 'if .danica.status.danica-skill == 0 && .danica.skill.ready { danica skill; }'
+  const defend = '.danica.status.danica-maid-defend'
+  const burst = !mode.lean && !mode.shieldOnly && Q('danica',mode)
+  const opening = lines(anchor, danica.cons>=2 && burst &&
+    block('if .danica.onfield && '+defend+' > 0',burst))
+  // An empty opening or a team without another Cryo/Electro support may
+  // leave Will short. Give pending hits time to land, then charge with her
+  // real anchor normals and leave the field before triggering Protect.
+  const charge = block('if '+defend+' == 0 && .danica.will < 100', lines(
+    poll('.danica.will >= 100', 45),
+    block('if .danica.will < 100',lines(anchor,
+      repeat(4, lines(
+        'if .danica.will >= 100 || '+defend+' > 0 { break; }',
+        'if i >= 2 && .danica.will == 0 { break; }', A('danica'))),
+      poll('.danica.will >= 100', 45)))))
+  // Anastasya may have sealed herself with her support burst.
+  const relay = allies.find(c=>c.id!=='anastasya')
+  const finish = lines(charge,
+    // A near-ready refresh would otherwise miss the whole next combo.
+    block('if .danica.will >= 100 && .danica.status.danica-entry-skill-cd <= 60',
+      poll('.danica.status.danica-entry-skill-cd == 0',60)),
+    block('if .danica.onfield && '+guardReady, relay.id+' swap;'),
+    block('if .danica.onfield == 0 && '+guardReady,
+      lines('danica swap;', burst, leaveTurn(mode.recovery,'danica'))))
+  const reason = danica.cons>=2
+    ? '达妮卡开场直接触发护持之志，后续心意满且护持冷却结束时回场续盾。'
+    : '达妮卡先 E 放定锚，队友命中攒心意，不足时补普攻。满值后在站场连段前切回自动上盾。'
+  return {allies, order:[danica,...allies], opening, finish, reason}
 }
 function skills(c, mode, driver, weave) {
   const { id } = c
@@ -252,7 +284,7 @@ function skills(c, mode, driver, weave) {
     'valeriy skill;\nif .valeriy.charge.ready { valeriy charge; }'), !mode.lean && Q(id,mode))
   if (!driver && id==='anastasya') return block('if .anastasya.sealed == 0',
     lines(skill, (mode.full || mode.sync) && Q(id,mode)))
-  if (!driver && id==='danica') return lines(skill, mode.full && Q(id,mode))
+  if (!driver && id==='odette' && mode.odetteFirst) return lines(Q(id,mode),skill)
   if (!driver && id==='mitya') return lines(skill, !mode.lean && Q(id,mode))
   if (!driver && id==='vesna') return lines(skill, !mode.lean && Q(id,mode),
     'if .vesna.status.vesna-skill > 45 && .vesna.skill.ready { vesna skill; }')
@@ -284,8 +316,11 @@ function skills(c, mode, driver, weave) {
       `if .xingqiu.skill.ready && firstSkill && .xingqiu.status.sacrificial-cd > 0 { xingqiu skill;${extend} }`)
   }
   if (!driver && mode.both !== id) {
-    if (mode.skip === id) return skill
-    if (mode.onlyBurst === id || mode.lean && burstSupports.has(id)) return Q(id,mode)
+    if (mode.skip === id && !partyShield(c)?.burst) return skill
+    if (mode.onlyBurst === id || mode.lean && burstSupports.has(id)) {
+      // Keep a way to charge a shield burst from an empty start.
+      return partyShield(c)?.burst ? Q(id,mode)+' else '+skill : Q(id,mode)
+    }
   }
   const useBurst = driver || mode.both === id || mode.full || !lowPriorityQ.has(id) || set4(c, 'noblesseoblige')
   const burst = useBurst && Q(id,mode)
@@ -443,7 +478,8 @@ function candidate(team, driver, mode, permutation) {
   const has = key => team.some(c => c.id === key)
   const ordered = team.filter(c => c !== driver).sort((a, b) =>
     priority(a, driver, mode) - priority(b, driver, mode) || a.id.localeCompare(b.id))
-  const supports = arrange(ordered,permutation,mode)
+  const guard = guardSetup(arrange(ordered,permutation,mode),mode)
+  const supports = guard.order
   const melt = id === 'mavuika' && has('citlali')
   const supportMode = melt && mode.sync ? {...mode,meltSetup:true} : mode
   // Casting Mavuika's E immediately after Citlali can consume the Cryo
@@ -455,9 +491,10 @@ function candidate(team, driver, mode, permutation) {
   const period = (has('xingqiu') ? 21 * 60 + 10 : 20 * 60) + (mode.periodDelta ?? 0)
   const body = lines(
     mode.sync && 'let startFrame = f();',
+    guard.opening,
     prepared && (id==='mitya'?mityaHold:E(id)),
-    ...supports.map(c => supportTurn(c, supportMode, skills(c, supportMode, false, weave))),
-    guard(team,driver,mode),
+    ...guard.allies.map(c => supportTurn(c, supportMode, skills(c, supportMode, false, weave))),
+    guard.finish,
     align(id,mode,'entry'),
     onField(driver, mode, prepared, weave),
     extraSkill(mode),
@@ -466,11 +503,11 @@ function candidate(team, driver, mode, permutation) {
     mode.sync && block('while f() - startFrame < ' + period, A(id)),
     leaveTurn(mode.recovery,id)
   )
-  const first = prepared ? driver : supports[0]
-  const reason = [mode.detail]
+  const first = prepared && !guard.opening ? driver : supports[0]
+  const reason = [guard.reason,mode.detail]
   const technique = techniqueNote(driver, mode)
   const showOrder = id === 'mavuika' || id === 'skirk'
-  if (showOrder) {
+  if (showOrder && !guard.opening) {
     const opening = prepared ? `${driver.name}战技起手，` : ''
     reason.push(`${opening}依次尝试${supports.map(c=>c.name).join('、')}的技能，再由${driver.name}站场。`)
     if (melt && supports.at(-1).id === 'citlali') reason.push('茜特菈莉最后铺冰，争取让玛薇卡爆发首击融化。')
@@ -489,12 +526,12 @@ function candidate(team, driver, mode, permutation) {
   else if (id === 'nahida' && has('kukishinobu') && team.some(c => c.element === 'hydro')) {
     reason.push('纳西妲普攻补草，配合水元素生成草原核，让久岐忍触发超绽放。')
   }
-  else if (prepared && !showOrder) reason.push(`${driver.name}先用战技，再让队友铺场。`)
+  else if (prepared && !showOrder && !guard.opening) reason.push(`${driver.name}先用战技，再让队友铺场。`)
   else if (mode.skip !== 'bennett' && mode.skip !== 'xiangling' && has('bennett') && has('xiangling') && id !== 'bennett' &&
     (id === 'xiangling' || supports.findIndex(c=>c.id==='bennett') < supports.findIndex(c=>c.id==='xiangling'))) {
     reason.push('班尼特爆发就绪时，先开领域再让香菱施放旋火轮。')
   }
-  else if (!showOrder) reason.push(`${first.name}起手，随后由${driver.name}接替站场。`)
+  else if (!showOrder && !guard.opening) reason.push(`${first.name}起手，随后由${driver.name}接替站场。`)
   return {
     driver: id, title: mode.title, reason: reason.join(''), order:supports.map(c=>c.id),
     script: lines(`active ${first.id};`, block('while 1', body))
@@ -554,10 +591,10 @@ function specialCandidate(team, driver, permutation, options) {
 
   const other = team.filter(c => c !== driver && c !== odette).sort((a,b) =>
     priority(a, driver, fast) - priority(b, driver, fast) || a.id.localeCompare(b.id))
-  const trigger = odette && other.find(c => c.element === 'anemo' || c.element === 'electro')
+  const trigger = odette && other.find(c => c.id!=='danica' && (c.element === 'anemo' || c.element === 'electro'))
   const preferred = [...other.filter(c => c !== trigger), odette, trigger].filter(c => c && c !== driver)
-  const supports = arrange(preferred,permutation,fast)
-  const setup = [...supports]
+  const guard = guardSetup(arrange(preferred,permutation,fast),fast)
+  const setup = [...guard.allies]
   if (driver === odette) setup.splice(trigger ? setup.indexOf(trigger) : setup.length, 0, odette)
   const lauma = lines(Q('lauma',fast), block('if .lauma.skill.ready',
     'if .dew > 0 { lauma skill[hold=1]; } else { lauma skill; }'))
@@ -576,14 +613,15 @@ function specialCandidate(team, driver, permutation, options) {
   const attacks = special?.body ?? (id === 'odette' ? A(id, 6+change) :
     hold && id === 'lauma' ? lines(lauma, A(id, 7+change)) : onField(driver, fast, false, false))
   const reason = [
+    guard.reason,
     odette && '在奥黛塔的二段战技窗口内回切，强化召唤物。',
     hold && '菈乌玛有草露时长按战技，否则点按。',
     special?.reason, techniqueNote(driver, fast)
   ].filter(Boolean).join('')
   return {
     driver: id, title: special?.title ?? (odette ? '奥黛塔二段战技' : '菈乌玛消耗草露'),
-    reason, order: supports.map(c => c.id),
-    script: lines(`active ${setup[0].id};`, block('while 1', lines(...setupActions, guard(team,driver,fast), align(id,fast,'entry'), attacks, extraSkill(fast),leaveTurn(fast.recovery,id))))
+    reason, order: guard.order.map(c => c.id),
+    script: lines(`active ${guard.opening ? 'danica' : setup[0].id};`, block('while 1', lines(guard.opening, ...setupActions, guard.finish, align(id,fast,'entry'), attacks, extraSkill(fast),leaveTurn(fast.recovery,id))))
   }
 }
 
@@ -635,7 +673,16 @@ export function plans(team, deep=false) {
     const regular = members.flatMap(driver => modes.flatMap(mode =>
       permutations.map(order => make(driver,mode,order))))
     const extra = members.flatMap(driver => permutations.map(order => make(driver,null,order)))
-    return regular.concat(extra.filter(Boolean))
+    // Odette's Q then E can charge the anchor without spending the recast
+    // window. Compare handing off immediately and using Danica's ready Q.
+    const shield = members.some(c=>c.id==='danica') && members.some(c=>c.id==='odette') ?
+      members.filter(c=>c.id!=='danica' && c.id!=='odette').flatMap(driver=>
+        [true,false].map(shieldOnly=>make(driver,{
+          title:'奥黛塔先 Q 后 E · '+(shieldOnly?'上盾快切':'护卫爆发'),
+          detail:shieldOnly?'奥黛塔先 Q 后 E，达妮卡上盾后省去爆发。':'奥黛塔先 Q 后 E，达妮卡上盾后尝试开 Q。',
+          fast:true,odetteFirst:true,shieldOnly
+        },orders[0]))) : []
+    return regular.concat(extra.filter(Boolean),shield)
   })
 }
 

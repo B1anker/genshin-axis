@@ -1,3 +1,5 @@
+import {guardReady} from './shields.ts'
+
 // Only trusted planner ids and fixed policy parameters reach this generator.
 // These conditions run *inside* each simulated rotation. Observations from
 // the previous seed never decide whether to attack or who picks up a batch.
@@ -55,10 +57,13 @@ export function handoff(policy,holder){
     const c='.'+id
     const need=`${c}.energy + ${c}.incomingoff < ${c}.energymax`
     const canFill=policy.catch==='early'?'':` && ${c}.energy + ${c}.incoming >= ${c}.energymax`
-    return `if .${holder}.onfield && ${unlocked(id)}${c}.swap.ready && ${c}.arrival > ${policy.delay} && ${need}${canFill} {
+    const guard=policy.guardBurst && id==='danica'
+    const ready=guard?' && '+guardReady:''
+    const follow=guard?'\n  if .danica.status.danica-maid-defend > 0 && .danica.burst.ready { danica burst; }':''
+    return `if .${holder}.onfield && ${unlocked(id)}${c}.swap.ready && ${c}.arrival > ${policy.delay} && ${need}${canFill}${ready} {
   ${mark('swap',id)}
   ${id} swap;
-  if ${c}.arrival > 0 && ${c}.energy < ${c}.energymax { wait(${c}.arrival); }
+  if ${c}.arrival > 0 && ${c}.energy < ${c}.energymax { wait(${c}.arrival); }${follow}
 }`
   }).join(' else ')
 }

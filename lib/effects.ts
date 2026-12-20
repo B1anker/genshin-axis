@@ -1,3 +1,4 @@
+import {partyShield} from './shields.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
 import {modifierName} from './modifier-names.ts'
 
@@ -111,6 +112,7 @@ const teamKeys = {
 }
 const sourceOf = members => members.length === 1 ? members[0] : null
 const identity = (kind,label,source,detail = '') => ({kind,label,source,detail})
+
 export function identify(key,recipient,team) {
   const member = team[recipient] ?? team[0]
   if (Object.hasOwn(teamKeys,key)) return identity('team',teamKeys[key],null)
@@ -253,6 +255,12 @@ export function effectWindows(sample,team,durationFrames) {
   const measured = Array.isArray(sample.statMods)
   const active = activeIntervals(sample,team,durationFrames)
   const enemyWindows = new Map()
+  const shieldWindows = new Map()
+  const shields = new Map<string,{id:string,label:string,source:number}>()
+  team.forEach((c,source)=>{
+    const shield = partyShield(c)
+    for (const name of shield?.names ?? []) shields.set(name,{id:c.id,label:shield.label,source})
+  })
   const vortices = new Map()
   function add(start,end,key,info,recipient,target = null,detail = info?.detail) {
     start = Math.max(0,start)
@@ -271,6 +279,22 @@ export function effectWindows(sample,team,durationFrames) {
   for (const [i,row] of events.entries()) {
     const {event,msg,logs,frame,ended,char_index:index} = row
     const recipient = team[index] ? index : null
+    if (event === 'shield') {
+      const shield = shields.get(logs?.name)
+      if (!shield) continue
+      const {id,label,source} = shield
+      // Thoma's E and Q replace the same shield. A refresh may shorten
+      // its lifetime. Only merge adjacent windows after all ends are known.
+      const cast = msg === 'shield added' || msg === 'shield overridden'
+      if (!cast && msg !== 'shield broken' && msg !== 'shield expired') continue
+      const prev = shieldWindows.get(id)
+      if (prev) prev.end = Math.min(prev.end,frame)
+      if (cast && Number.isInteger(logs.expiry)) {
+        const info = {...identity('skill',label,source,'保护当前场上角色'),shield:true}
+        shieldWindows.set(id,add(frame,logs.expiry,id+'-shield',info,null))
+      } else shieldWindows.delete(id)
+      continue
+    }
     if (event === 'character' && msg === 'stellar vortex' && logs) {
       const {vortex,origin,phase,wandering,level,upgraded,stacks} = logs
       const previous = vortices.get(vortex)

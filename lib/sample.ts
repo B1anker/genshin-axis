@@ -128,8 +128,16 @@ export function parseSample(sample: any, team?: any[]): Record<string, any> {
   const effects = []
   const pending = new Map()
   const crystallize = new Map()
+  const danicaGuards = new Map<number, number>()
   for (const [position, { event, frame, char_index: index, logs: data, msg }] of sample.logs.entries()) {
     if (!data || index < 0 || !Number.isInteger(index)) continue
+    // Guard starts on cast. Its later Skill Entry hit may miss or fall
+    // outside the simulation. Hitlag extensions are not new casts.
+    if (event === 'status' && data.key === 'danica-maid-defend' &&
+        (msg === 'status mod added' || msg === 'status added' || msg === 'status mod refreshed')) {
+      danicaGuards.set(frame, index)
+      continue
+    }
     if (event === 'element' && Array.isArray(data.contrib_map) &&
         msg === 'lunarcrystallize contributor '+data.contrib_map.filter(Boolean).length) {
       const key = frame+':'+data.target
@@ -187,6 +195,15 @@ export function parseSample(sample: any, team?: any[]): Record<string, any> {
       }
       if (hit.shared) hit.contributors = getContributors(sample, position, hit, data, team, crystallize)
     }
+  }
+  // Keep the recorded skill action for replay comparisons. Only a guard
+  // paired with a same-frame switch is automatic (C2 can cast it on field).
+  if (danicaGuards.size) for (const [i, move] of actions.entries()) {
+    if (move.action !== 'skill' || danicaGuards.get(move.frame) !== move.index) continue
+    const prev = actions[i-1]
+    move.variant = prev?.action === 'swap' && prev.frame === move.frame && prev.index === move.index
+      ? 'danica_entry' : 'danica_guard'
+    danicaGuards.delete(move.frame)
   }
   return { seed: sample.seed, actions, hits, ...(team?{effects}:{}) }
 }

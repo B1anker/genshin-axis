@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { ArrowLeft, Check, ChevronDown, Copy, Download, Pin } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Copy, Download, Ellipsis, Pin } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -13,6 +13,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import {
+  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem,
+} from '@/components/ui/dropdown-menu'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { HitListView } from '@/components/common/HitListView'
 import { TimelineView } from './TimelineView'
@@ -41,7 +44,7 @@ function aggregateSeconds(damageArr, duration, bucketFrames) {
   return arr
 }
 
-function DpsAreaChart({ best, baseline, onJumpSecond }) {
+export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compact = false }) {
   const [hoverIdx, setHoverIdx] = useState(null)
   const damage = useMemo(
     () => aggregateSeconds(best.damage, best.duration, best.bucketFrames) ?? [],
@@ -62,6 +65,47 @@ function DpsAreaChart({ best, baseline, onJumpSecond }) {
   const path = 'M' + points.map(p => p.join(',')).join(' L')
   const basePath = baseDamage ? 'M' + toPoints(baseDamage).map(p => p.join(',')).join(' L') : ''
 
+  const gradientId = React.useId()
+  const chart = (
+    <svg
+      viewBox="0 0 600 108"
+      preserveAspectRatio="none"
+      role="img"
+      aria-label={`逐秒平均伤害，峰值 ${fmt(max)}`}
+      className={compact ? "lab-spark" : "block h-[87px] w-full overflow-visible"}
+    >
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor={compact ? "#23c1df" : "#0caa94"} stopOpacity=".29" />
+          <stop offset="1" stopColor={compact ? "#23c1df" : "#0caa94"} stopOpacity=".02" />
+        </linearGradient>
+      </defs>
+      {!compact && [4, 54, 104].map(y => (
+        <path key={y} d={`M0 ${y}h600`} stroke="#d7e1e3" strokeOpacity="0.6" strokeDasharray="4 4" />
+      ))}
+      <path d={`${path}L600 104H0Z`} fill={`url(#${gradientId})`} />
+      {basePath && (
+        <path
+          d={basePath}
+          fill="none"
+          stroke="#d4882a"
+          strokeWidth="1.6"
+          strokeDasharray="5 3"
+          vectorEffect="non-scaling-stroke"
+          strokeLinejoin="round"
+        />
+      )}
+      <path
+        d={path}
+        fill="none"
+        stroke={compact ? "#15a7bf" : "#0b9789"}
+        strokeWidth={compact ? 1.4 : 2}
+        vectorEffect="non-scaling-stroke"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+  if (compact) return chart
   return (
     <div className="mt-2">
       <div className="flex items-center justify-between text-[11px] text-muted-foreground">
@@ -84,43 +128,7 @@ function DpsAreaChart({ best, baseline, onJumpSecond }) {
           if (hoverIdx != null && onJumpSecond) onJumpSecond(hoverIdx)
         }}
       >
-        <svg
-          viewBox="0 0 600 108"
-          preserveAspectRatio="none"
-          role="img"
-          aria-label={`逐秒平均伤害，峰值 ${fmt(max)}`}
-          className="block h-[87px] w-full overflow-visible"
-        >
-          <defs>
-            <linearGradient id="dps-shade" x1="0" y1="0" x2="0" y2="1">
-              <stop stopColor="#0caa94" stopOpacity=".29" />
-              <stop offset="1" stopColor="#0caa94" stopOpacity=".02" />
-            </linearGradient>
-          </defs>
-          {[4, 54, 104].map(y => (
-            <path key={y} d={`M0 ${y}h600`} stroke="#d7e1e3" strokeOpacity="0.6" strokeDasharray="4 4" />
-          ))}
-          <path d={`${path}L600 104H0Z`} fill="url(#dps-shade)" />
-          {basePath && (
-            <path
-              d={basePath}
-              fill="none"
-              stroke="#d4882a"
-              strokeWidth="1.6"
-              strokeDasharray="5 3"
-              vectorEffect="non-scaling-stroke"
-              strokeLinejoin="round"
-            />
-          )}
-          <path
-            d={path}
-            fill="none"
-            stroke="#0b9789"
-            strokeWidth="2"
-            vectorEffect="non-scaling-stroke"
-            strokeLinejoin="round"
-          />
-        </svg>
+        {chart}
         <div className="flex justify-between text-[11px] text-muted-foreground">
           {[0, 0.25, 0.5, 0.75, 1].map(n => (
             <span key={n}>{dec(n * best.duration)}s</span>
@@ -159,6 +167,7 @@ function SearchNoteBanner({ data }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-[#eef8f6] px-3.5 py-2 text-[13px] font-medium text-primary">
       <span>配装不变 · {data.ranking.length} 套手法</span>
+      {o.reserveGuard && <span>达妮卡优先上盾</span>}
       <span className="text-foreground">{score}</span>
     </div>
   )
@@ -423,7 +432,8 @@ function RankingTab({ data, chars }) {
         <h3 className="text-[15px] font-semibold">按整场平均 DPS 排名</h3>
         <p className="text-xs text-muted-foreground">
           {data.close ? '前两名差距在约两倍合并标准误内，排名可能随抽样改变。' : ''}
-          结果只代表本轮候选。部分站场角色会预先施放战技，表中队友顺序只列其余三人。
+          结果只代表本轮候选。表中列出队友首次出场的计划顺序，回切以时间轴为准。
+          {chars.some(c => c.id === 'danica') && '达妮卡的战技次数包含切入时自动触发的护持之志。'}
         </p>
         <Table>
           <TableHeader>
@@ -479,8 +489,7 @@ function RankingTab({ data, chars }) {
   )
 }
 
-export function ReportView({ data, chars, baseline, onToggleBaseline }) {
-  const [tab, setTab] = useState('timeline')
+export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTab }) {
   const [jumpReq, setJumpReq] = useState(null) // { frame, filter, fromTab, nonce }
   const b = data.best
   const extended = data.engine.startsWith('KQMSim')
@@ -515,6 +524,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
     .map(k => warningNames[k] ?? k)
 
   const tabLabels = {
+    overview: '伤害总览',
     timeline: '输出时间轴',
     energy: '能量与爆发',
     aura: '元素底与反应',
@@ -523,145 +533,171 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
     hits: '逐击详情',
   }
 
+  const activeTab = !traceAvailable && (tab === 'aura' || tab === 'energy') ? 'timeline' : tab
+  const otherTabs = ['overview', 'ranking', 'stats', ...(traceAvailable ? ['aura'] : [])]
   function jumpToTimeline(frame, filter = 'all', fromTab = tab) {
     setJumpReq({ frame, filter, fromTab: fromTab !== 'timeline' ? fromTab : null, nonce: Date.now() })
     setTab('timeline')
   }
 
   return (
-    <section className="space-y-4">
-      {/* Overview cards */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[43fr_57fr]">
-        <Card className="px-5 py-4.5">
-          <div className="flex items-center gap-2">
-            <h2 className="text-[17px] font-semibold">队伍平均 DPS</h2>
-            <Button
-              variant={baseline ? 'secondary' : 'outline'}
-              size="xs"
-              onClick={onToggleBaseline}
-              className="ml-auto text-xs"
-            >
-              <Pin className="size-3.5" />
-              {baseline ? '清除对照' : '设为对照'}
-            </Button>
-          </div>
-          <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
-            <div>
-              <strong className="text-[34px] sm:text-[40px] font-bold leading-tight tracking-tight text-primary">
-                {fmt(b.dps)}
-              </strong>
-              {diff !== null && (
-                <span
-                  className={cn(
-                    'ml-1.5 align-super text-xs font-semibold',
-                    diff < 0 ? 'text-[#b64429]' : 'text-primary'
-                  )}
-                >
-                  {diff > 0 ? '+' : ''}
-                  {(diff * 100).toFixed(1)}%
-                </span>
-              )}
-            </div>
-            <div className="ml-auto text-xs text-muted-foreground">
-              总伤害 <b className="ml-1 text-[15px] text-foreground">{fmt(b.total)}</b>
-            </div>
-          </div>
-          <div className="text-xs text-muted-foreground">
-            {baseline
-              ? `对照组 ${baseline.names} · ${fmt(baseline.dps)} DPS`
-              : `${b.iterations} 次均值　中间 50% 的结果为 ${fmt(b.q1)} – ${fmt(b.q3)}`}
-          </div>
-          <DpsAreaChart
-            best={b}
-            baseline={baseline}
-            onJumpSecond={sec => jumpToTimeline(sec * 60, 'all', null)}
-          />
-        </Card>
-
-        <Card className="px-5 py-4.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-[17px] font-semibold">伤害贡献</h2>
-            <span className="ml-auto text-xs text-muted-foreground">
-              {driver.meta.name}站场 · {b.title}
-            </span>
-          </div>
-          <div className="overflow-x-auto">
-            <div className="min-w-[330px]">
-              <div className="mt-2.5 grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 text-xs text-muted-foreground h-7">
-                <span>角色</span>
-                <span className="text-right">站场</span>
-                <span>伤害占比</span>
-                <span className="text-right">DPS</span>
-              </div>
-              {ranked.map(c => {
-                const share = percentage(c.dps, b.dps)
-                const baseChar = baselineCharMap.get(c.id)
-                const charDiff = baseChar?.dps > 0 ? c.dps / baseChar.dps - 1 : null
-                return (
-                  <div
-                    key={c.id}
-                    className={cn(
-                      c.meta.element,
-                      'grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 min-h-11 py-1 text-[13px]'
-                    )}
+    <section className="lab-report">
+      <Tabs value={activeTab} onValueChange={setTab} className="gap-0">
+        <div className="lab-reports-bar">
+          <TabsList aria-label="模拟结果" className="lab-tabs">
+            {['timeline', ...(traceAvailable ? ['energy'] : []), 'hits'].map(key => (
+              <TabsTrigger key={key} value={key}>
+                {activeTab === key && <img src="/lab-star.webp" alt="" />}
+                {tabLabels[key]}
+              </TabsTrigger>
+            ))}
+            {otherTabs.includes(tab) && <TabsTrigger value={tab}>{tabLabels[tab]}</TabsTrigger>}
+          </TabsList>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button type="button" className="lab-more" aria-label="更多分析" title="更多分析">
+                <Ellipsis />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {otherTabs.map(key => (
+                <DropdownMenuItem key={key} onSelect={() => setTab(key)}>
+                  {tabLabels[key]}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <div id="timeline-zoom" />
+        </div>
+        <div className="lab-tab-body">
+          <TabsContent value="overview" className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-[43fr_57fr]">
+              <Card className="px-5 py-4.5">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-[17px] font-semibold">队伍平均 DPS</h2>
+                  <Button
+                    variant={baseline ? 'secondary' : 'outline'}
+                    size="xs"
+                    onClick={onToggleBaseline}
+                    className="ml-auto text-xs"
                   >
-                    <div className="flex min-w-0 items-center gap-2">
-                      <Avatar char={c.meta} />
-                      <strong className="truncate leading-snug">{c.meta.name}</strong>
+                    <Pin className="size-3.5" />
+                    {baseline ? '清除对照' : '设为对照'}
+                  </Button>
+                </div>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
+                  <div>
+                    <strong className="text-[34px] sm:text-[40px] font-bold leading-tight tracking-tight text-primary">
+                      {fmt(b.dps)}
+                    </strong>
+                    {diff !== null && (
+                      <span
+                        className={cn(
+                          'ml-1.5 align-super text-xs font-semibold',
+                          diff < 0 ? 'text-[#b64429]' : 'text-primary'
+                        )}
+                      >
+                        {diff > 0 ? '+' : ''}
+                        {(diff * 100).toFixed(1)}%
+                      </span>
+                    )}
+                  </div>
+                  <div className="ml-auto text-xs text-muted-foreground">
+                    总伤害 <b className="ml-1 text-[15px] text-foreground">{fmt(b.total)}</b>
+                  </div>
+                </div>
+                <div className="text-xs text-muted-foreground">
+                  {baseline
+                    ? `对照组 ${baseline.names} · ${fmt(baseline.dps)} DPS`
+                    : `${b.iterations} 次均值　中间 50% 的结果为 ${fmt(b.q1)} – ${fmt(b.q3)}`}
+                </div>
+                <DpsAreaChart
+                  best={b}
+                  baseline={baseline}
+                  onJumpSecond={sec => jumpToTimeline(sec * 60, 'all', null)}
+                />
+              </Card>
+
+              <Card className="px-5 py-4.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-[17px] font-semibold">伤害贡献</h2>
+                  <span className="ml-auto text-xs text-muted-foreground">
+                    {driver.meta.name}站场 · {b.title}
+                  </span>
+                </div>
+                <div className="overflow-x-auto">
+                  <div className="min-w-[330px]">
+                    <div className="mt-2.5 grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 text-xs text-muted-foreground h-7">
+                      <span>角色</span>
+                      <span className="text-right">站场</span>
+                      <span>伤害占比</span>
+                      <span className="text-right">DPS</span>
                     </div>
-                    <span className="text-right text-xs sm:text-[13px]">
-                      {c.field.toFixed(1)}s
-                      {baseChar != null && Math.abs(c.field - baseChar.field) >= 0.3 && (
-                        <small className="block text-[10px] text-muted-foreground">
-                          {c.field - baseChar.field > 0 ? '+' : ''}
-                          {(c.field - baseChar.field).toFixed(1)}s
-                        </small>
-                      )}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                        <i className="block h-full rounded-full bg-[var(--bar)]" style={{ width: share }} />
-                      </div>
-                      <b className="min-w-10 text-right text-xs font-medium">{share}</b>
-                    </div>
-                    <strong className="text-right font-semibold leading-tight">
-                      {fmt(c.dps)}
-                      {charDiff !== null && Math.abs(charDiff) >= 0.005 && (
-                        <small
+                    {ranked.map(c => {
+                      const share = percentage(c.dps, b.dps)
+                      const baseChar = baselineCharMap.get(c.id)
+                      const charDiff = baseChar?.dps > 0 ? c.dps / baseChar.dps - 1 : null
+                      return (
+                        <div
+                          key={c.id}
                           className={cn(
-                            'block text-[10px] font-medium',
-                            charDiff < 0 ? 'text-[#b64429]' : 'text-primary'
+                            c.meta.element,
+                            'grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 min-h-11 py-1 text-[13px]'
                           )}
                         >
-                          {charDiff > 0 ? '+' : ''}
-                          {(charDiff * 100).toFixed(1)}%
-                        </small>
-                      )}
-                    </strong>
+                          <div className="flex min-w-0 items-center gap-2">
+                            <Avatar char={c.meta} />
+                            <strong className="truncate leading-snug">{c.meta.name}</strong>
+                          </div>
+                          <span className="text-right text-xs sm:text-[13px]">
+                            {c.field.toFixed(1)}s
+                            {baseChar != null && Math.abs(c.field - baseChar.field) >= 0.3 && (
+                              <small className="block text-[10px] text-muted-foreground">
+                                {c.field - baseChar.field > 0 ? '+' : ''}
+                                {(c.field - baseChar.field).toFixed(1)}s
+                              </small>
+                            )}
+                          </span>
+                          <div className="flex items-center gap-2">
+                            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                              <i className="block h-full rounded-full bg-[var(--bar)]" style={{ width: share }} />
+                            </div>
+                            <b className="min-w-10 text-right text-xs font-medium">{share}</b>
+                          </div>
+                          <strong className="text-right font-semibold leading-tight">
+                            {fmt(c.dps)}
+                            {charDiff !== null && Math.abs(charDiff) >= 0.005 && (
+                              <small
+                                className={cn(
+                                  'block text-[10px] font-medium',
+                                  charDiff < 0 ? 'text-[#b64429]' : 'text-primary'
+                                )}
+                              >
+                                {charDiff > 0 ? '+' : ''}
+                                {(charDiff * 100).toFixed(1)}%
+                              </small>
+                            )}
+                          </strong>
+                        </div>
+                      )
+                    })}
                   </div>
-                )
-              })}
+                </div>
+              </Card>
             </div>
-          </div>
-        </Card>
-      </div>
-
-      {/* Tabs Panel */}
-      <Card className="overflow-hidden">
-        <Tabs value={tab} onValueChange={setTab} className="gap-0">
-          <div className="border-b border-border px-4 sm:px-6 pt-1.5 pb-1.5 bg-muted/25">
-            <TabsList className="w-full justify-start sm:w-auto overflow-x-auto">
-              <TabsTrigger value="timeline">输出时间轴</TabsTrigger>
-              {traceAvailable && <TabsTrigger value="energy">能量与爆发</TabsTrigger>}
-              {traceAvailable && <TabsTrigger value="aura">元素底与反应</TabsTrigger>}
-              <TabsTrigger value="stats">反应与面板</TabsTrigger>
-              <TabsTrigger value="ranking">手法对比</TabsTrigger>
-              <TabsTrigger value="hits">逐击详情</TabsTrigger>
-            </TabsList>
-          </div>
-
-          <div className="p-4 sm:p-6">
-            <TabsContent value="timeline" className="space-y-3">
+          </TabsContent>
+          <TabsContent value="timeline" className="lab-timeline">
+            <TimelineView
+              sample={data.sample}
+              shares={Object.fromEntries(ranked.map(c => [c.id, b.dps ? 100 * c.dps / b.dps : 0]))}
+              chars={chars}
+              seconds={b.duration}
+              extended={extended}
+              embedLedgers={false}
+              jumpRequest={jumpReq}
+              onOpenLedgerTab={targetTab => setTab(targetTab)}
+            />
+            <div className="mx-auto max-w-7xl p-4 space-y-3">
               <div className="flex flex-wrap items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <h3 className="text-base font-semibold">
@@ -693,67 +729,58 @@ export function ReportView({ data, chars, baseline, onToggleBaseline }) {
                 )}
               </div>
               <SearchNoteBanner data={data} />
-              <TimelineView
-                sample={data.sample}
-                chars={chars}
-                seconds={b.duration}
-                extended={extended}
-                embedLedgers={false}
-                jumpRequest={jumpReq}
-                onOpenLedgerTab={targetTab => setTab(targetTab)}
-              />
               {warns.length > 0 && (
                 <p className="text-xs text-muted-foreground">
                   引擎记录到等待或限制（{warns.join('、')}），耗时已计入。
                 </p>
               )}
-            </TabsContent>
+            </div>
+          </TabsContent>
 
-            {traceAvailable && (
-              <TabsContent value="energy">
-                <EnergyPanelView
-                  sample={data.sample}
-                  chars={chars}
-                  standalone
-                  onJump={frame => jumpToTimeline(frame, 'energy', 'energy')}
-                />
-              </TabsContent>
-            )}
-
-            {traceAvailable && (
-              <TabsContent value="aura" className="space-y-3">
-                <h3 className="text-base font-semibold">元素底与反应</h3>
-                <AuraLogView
-                  hits={data.sample.hits}
-                  chars={chars}
-                  totalFrames={totalFrames}
-                  onJump={frame => jumpToTimeline(frame, 'aura', 'aura')}
-                  actions={data.sample.actions}
-                  extended={extended}
-                />
-              </TabsContent>
-            )}
-
-            <TabsContent value="stats">
-              <StatsTab best={b} chars={chars} extended={extended} />
-            </TabsContent>
-
-            <TabsContent value="ranking">
-              <RankingTab data={data} chars={chars} />
-            </TabsContent>
-
-            <TabsContent value="hits">
-              <HitListView
+          {traceAvailable && (
+            <TabsContent value="energy">
+              <EnergyPanelView
                 sample={data.sample}
-                names={chars.map(c => c.name)}
                 chars={chars}
-                extended={extended}
-                onJumpToFrame={frame => jumpToTimeline(frame, 'all', 'hits')}
+                standalone
+                onJump={frame => jumpToTimeline(frame, 'energy', 'energy')}
               />
             </TabsContent>
-          </div>
-        </Tabs>
-      </Card>
+          )}
+
+          {traceAvailable && (
+            <TabsContent value="aura" className="space-y-3">
+              <h3 className="text-base font-semibold">元素底与反应</h3>
+              <AuraLogView
+                hits={data.sample.hits}
+                chars={chars}
+                totalFrames={totalFrames}
+                onJump={frame => jumpToTimeline(frame, 'aura', 'aura')}
+                actions={data.sample.actions}
+                extended={extended}
+              />
+            </TabsContent>
+          )}
+
+          <TabsContent value="stats">
+            <StatsTab best={b} chars={chars} extended={extended} />
+          </TabsContent>
+
+          <TabsContent value="ranking">
+            <RankingTab data={data} chars={chars} />
+          </TabsContent>
+
+          <TabsContent value="hits">
+            <HitListView
+              sample={data.sample}
+              names={chars.map(c => c.name)}
+              chars={chars}
+              extended={extended}
+              onJumpToFrame={frame => jumpToTimeline(frame, 'all', 'hits')}
+            />
+          </TabsContent>
+        </div>
+      </Tabs>
     </section>
   )
 }

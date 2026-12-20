@@ -8,6 +8,11 @@ import {recoveryOptions} from './adaptive.ts'
 export function adaptiveVariants(parent,team,delay){
   const variants=[], seen=new Set([parent.script])
   for(const {title,note,policy} of recoveryOptions(team,{...parent,delay})){
+    // Catching particles can itself trigger Protect before the planned
+    // return. Only burst on that handoff if the parent planned a guard Q.
+    if(parent.driver!=='danica' && policy.targets.includes('danica') && parent.script.includes('danica burst;')){
+      policy.guardBurst=true
+    }
     const p=parent.adjust({recovery:policy},title,note)
     if(seen.has(p.script))continue
     variants.push({...p,kind:'adaptive',policy})

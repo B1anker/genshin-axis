@@ -1,20 +1,20 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowLeft,
-  ArrowLeftRight,
-  ArrowRight,
-  ChevronRight,
   Clock,
-  FolderOpen,
+  Layers,
+  UserRound,
+  Moon,
+  Sun,
+  Settings,
+  BookOpen,
+  Film,
   HelpCircle,
   Loader2,
-  Pencil,
   Play,
   Repeat,
   RotateCcw,
   Save,
-  SlidersHorizontal,
   Sparkles,
   Square,
   Target,
@@ -35,8 +35,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { GearImage, StatGrid } from '@/components/common/GenshinMedia'
-import { ReportView } from '@/components/calculator/ReportView'
+import { TeamCards } from '@/components/calculator/TeamCards'
+import { ElementIcon } from '@/components/calculator/PartyArt'
+import {
+  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem,
+  DropdownMenuSeparator,
+} from '@/components/ui/dropdown-menu'
+import { ReportView, DpsAreaChart } from '@/components/calculator/ReportView'
 import {
   ArchiveDialog,
   BattleSettingsDialog,
@@ -47,7 +52,7 @@ import {
 import { CharacterEditDialog } from '@/components/calculator/CharacterEditDialog'
 import { PanelDetailDialog } from '@/components/calculator/PanelDetailDialog'
 import { ImportDialog } from '@/components/calculator/ImportDialog'
-import { ThemeToggleButton } from '@/lib/theme'
+import { useTheme } from '@/lib/theme'
 import { coverage, enablesStellarConduct } from '@public/mechanics.ts'
 import { usesExtension } from '@public/roster.ts'
 import { initial, presets, startFlags, techniques } from '@public/settings.ts'
@@ -55,8 +60,11 @@ import { dec, elementNames, fmt, reactions } from '@public/ui.ts'
 import { parseImport } from '@public/importer.ts'
 import { applyTeamTier, teamTierPresets } from '@public/quick-build.ts'
 import '@/styles/shadcn.css'
+import '@/styles/lab.css'
+import '@/styles/rotation.css'
 
 const store = 'teyvat.v1.'
+const simulationVersion = 2
 const recordingName = '原片 · 六命冰神打桩'
 
 function readStore(key, fallback) {
@@ -74,8 +82,6 @@ function readSession(key, fallback) {
     return fallback
   }
 }
-
-const abbreviated = name => name.replace('元素)', '）').replace(' (', '（')
 
 function makeBaselineSnapshot(result, members, partyLabel, conditionsKey, findChar) {
   const b = result.best
@@ -157,25 +163,13 @@ async function fetchSimulationStream(targetState, signal, onProgress) {
   return finalResult
 }
 
-function MemberPortraitImg({ char }) {
-  const [hidden, setHidden] = useState(false)
-  if (hidden) return null
-  const src = char.image || `/icons/characters/${char.icon}.png`
-  return (
-    <img
-      className="face pointer-events-none absolute -right-2 -bottom-2.5 w-[54%] max-w-[151px] transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_4px_5px_rgba(43,51,65,0.12)]"
-      alt=""
-      src={src}
-      onError={() => setHidden(true)}
-    />
-  )
-}
-
 function CalculatorApp({ db, recording, videoTeam }) {
   const [state, setState] = useState(() => {
     if (videoTeam) return videoTeam
-    const fromRecording = new URLSearchParams(location.search).get('preset') === 'recording'
-    return fromRecording ? structuredClone(recording) : readStore('current', initial(db))
+    const preset = new URLSearchParams(location.search).get('preset')
+    if (preset === 'recording') return structuredClone(recording)
+    if (preset && Object.hasOwn(presets, preset)) return initial(db, preset)
+    return readStore('current', initial(db, '冰神双冰双雷'))
   })
   const [savedList, setSavedList] = useState(() => readStore('saved', []))
   const [roster, setRoster] = useState(() => readStore('roster', {}))
@@ -198,10 +192,9 @@ function CalculatorApp({ db, recording, videoTeam }) {
   const [panelsState, setPanelsState] = useState({ status: 'loading', panels: null, error: '' })
   const [panelRefreshNonce, setPanelRefreshNonce] = useState(0)
 
-  // Drag reorder state
-  const [dragIdx, setDragIdx] = useState(null)
-
   // Dialogs state
+  const [dark, toggleTheme] = useTheme()
+  const [reportTab, setReportTab] = useState('timeline')
   const [saveOpen, setSaveOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
@@ -214,7 +207,6 @@ function CalculatorApp({ db, recording, videoTeam }) {
 
   const simCtrlRef = useRef(null)
   const findChar = useCallback(id => db.characters.find(c => c.id === id), [db.characters])
-  const findSet = useCallback(id => db.sets.find(s => s.id === id), [db.sets])
   const members = useMemo(() => state.team.map(c => findChar(c.id)), [state.team, findChar])
   const partyLabel = useMemo(() => members.map(c => c.name).join(' / '), [members])
   const stateKey = useMemo(() => JSON.stringify(state), [state])
@@ -330,7 +322,7 @@ function CalculatorApp({ db, recording, videoTeam }) {
         setSimStatus('idle')
         setSimProgress(null)
         try {
-          sessionStorage.setItem(store + 'lastSim', JSON.stringify({ stateKey: key, result: data }))
+          sessionStorage.setItem(store + 'lastSim', JSON.stringify({ version: simulationVersion, stateKey: key, result: data }))
         } catch { /* sessionStorage quota is non-critical */ }
       } catch (e) {
         if (!ctrl.signal.aborted) {
@@ -357,7 +349,7 @@ function CalculatorApp({ db, recording, videoTeam }) {
   // Initial mount: restore cached result if matching, avoid auto-locking UI on heavy deep search
   useEffect(() => {
     const cached = readSession('lastSim', null)
-    if (cached && cached.stateKey === stateKey && cached.result) {
+    if (cached?.version === simulationVersion && cached.stateKey === stateKey && cached.result) {
       setSimPack({ result: cached.result, members, stateKey })
       setSimStatus('idle')
     } else if (state.deep && !videoTeam) {
@@ -377,7 +369,14 @@ function CalculatorApp({ db, recording, videoTeam }) {
       setRedoStack([])
     }
     setState(nextState)
-    persist('current', nextState)
+    if (persist('current', nextState)) {
+      // Once edited, a shared example should reload the user's changes.
+      const url = new URL(location.href)
+      if (Object.hasOwn(presets, url.searchParams.get('preset'))) {
+        url.searchParams.delete('preset')
+        history.replaceState(history.state, '', url)
+      }
+    }
     if (toastLabel) showToast(toastLabel, recordHistory)
     if (andRun) {
       runSimulation(nextState)
@@ -499,172 +498,273 @@ function CalculatorApp({ db, recording, videoTeam }) {
     return msgs
   }, [simStatus, result, isStale, baseline, conditionsKey, findChar])
 
-  function setSummaryText(sets) {
-    const [a, b] = (sets ?? []).filter(Boolean)
-    if (!a) return { text: '无套装', icons: [] }
-    const sA = findSet(a)
-    if (a === b) return { text: `${sA?.name ?? a} ×4`, icons: sA ? [sA] : [] }
-    if (b) {
-      const sB = findSet(b)
-      return { text: `${sA?.name ?? a} + ${sB?.name ?? b}`, icons: [sA, sB].filter(Boolean) }
-    }
-    return { text: `${sA?.name ?? a} ×2`, icons: sA ? [sA] : [] }
-  }
-
   const progressPct = simProgress?.total
     ? Math.min(100, Math.round((100 * simProgress.done) / simProgress.total))
     : 0
 
   return (
     <TooltipProvider>
-      <div className="min-h-screen flex flex-col">
-        {/* Header */}
-        <header className="border-b border-border bg-card">
-          <div className="mx-auto flex h-16 w-[min(1152px,93%)] items-center gap-2">
-            <div className="flex items-center gap-2.5 text-lg sm:text-[19px] font-bold tracking-wide text-foreground">
-              <img src="/star.svg" width="32" height="32" alt="" className="hidden min-[391px]:block" />
-              提瓦特演算室
-            </div>
-            <span className="hidden lg:inline border-l border-border ml-2 pl-4 text-[13px] text-muted-foreground">
-              原神配队 DPS 计算器
-            </span>
-            <nav className="ml-auto flex items-center gap-1 sm:gap-1.5">
-              <Button variant="ghost" size="sm" asChild className="text-muted-foreground hover:text-foreground">
-                <a href="/video.html">实机核验</a>
-              </Button>
-              <Button
-                variant="ghost"
+      <div className="lab-page">
+        <div className="lab-mast">
+          <header className="lab-header">
+            <h1><img src="/lab-star.webp" alt="" />提瓦特演算室</h1>
+            <Select
+              value={presetName || '__custom__'}
+              onValueChange={val => {
+                if (val === '__custom__') return
+                if (val === recordingName) {
+                  commitChange(structuredClone(recording), true, `已载入「${recordingName}」`)
+                  return
+                }
+                const next = initial(db, val)
+                commitChange(
+                  { ...state, team: next.team, emptyById: {}, driver: '' },
+                  true,
+                  `已切换示例「${val}」`
+                )
+              }}
+            >
+              <SelectTrigger
                 size="sm"
-                asChild
-                className="hidden md:inline-flex text-muted-foreground hover:text-foreground"
+                aria-label="切换示例队伍"
+                className="lab-preset"
               >
-                <a href="/recording.html">木桩原片</a>
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setImportTab('import')
-                  setImportOpen(true)
-                }}
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <Upload className="size-4" />
-                <span className="hidden sm:inline">导入/角色库</span>
-                <span className="sm:hidden">导入</span>
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setArchiveOpen(true)}
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <FolderOpen className="size-4" />
-                <span className="hidden sm:inline">我的队伍</span>
-                <span className="sm:hidden">存档</span>
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setHelpOpen(true)}
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <HelpCircle className="size-4" />
-                <span className="hidden sm:inline">说明</span>
-              </Button>
-              <ThemeToggleButton className="text-muted-foreground hover:text-foreground" />
+                <ElementIcon element={members[0].element} />
+                <SelectValue data-slot="select-value" placeholder="自定义队伍" />
+              </SelectTrigger>
+              <SelectContent>
+                {!presetName && (
+                  <SelectItem value="__custom__" disabled>
+                    自定义队伍
+                  </SelectItem>
+                )}
+                <SelectItem value={recordingName}>{recordingName}</SelectItem>
+                {Object.keys(presets).map(k => (
+                  <SelectItem key={k} value={k}>
+                    {k}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <nav aria-label="演算室工具">
+              <button type="button" aria-label="角色库" title="导入 / 角色库"
+                onClick={() => { setImportTab('roster'); setImportOpen(true) }}>
+                <UserRound /><span>角色库</span>
+              </button>
+              <button type="button" aria-label="我的队伍" title="我的队伍"
+                onClick={() => setArchiveOpen(true)}>
+                <Layers /><span>我的队伍</span>
+              </button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button type="button" aria-label="演算室设置" title="演算室设置"><Settings /></button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48">
+                  <DropdownMenuItem onSelect={() => setSaveOpen(true)}><Save />保存队伍</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => { setImportTab('import'); setImportOpen(true) }}>
+                    <Upload />导入配装
+                  </DropdownMenuItem>
+                  <DropdownMenuItem disabled={!undoStack.length} onSelect={handleUndo}>
+                    <RotateCcw />撤销
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild><a href="/video.html"><BookOpen />实机核验</a></DropdownMenuItem>
+                  <DropdownMenuItem asChild><a href="/recording.html"><Film />木桩原片</a></DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => setHelpOpen(true)}><HelpCircle />计算说明</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={toggleTheme}>
+                    {dark ? <Sun /> : <Moon />}{dark ? '切换浅色主题' : '切换深色主题'}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </nav>
-          </div>
-        </header>
-
-        <main className="mx-auto w-[min(1152px,93%)] flex-1 pb-6">
-          {/* Title & Preset / Tier / Save Toolbar */}
-          <div className="mt-6 mb-4 flex flex-wrap items-center gap-2.5">
-            <h1 className="text-[22px] font-semibold tracking-tight">队伍配置</h1>
-            <div className="w-[185px] sm:w-[215px]">
-              <Select
-                value={presetName || '__custom__'}
-                onValueChange={val => {
-                  if (val === '__custom__') return
-                  if (val === recordingName) {
-                    commitChange(structuredClone(recording), true, `已载入「${recordingName}」`)
-                    return
-                  }
-                  const next = initial(db, val)
-                  commitChange(
-                    { ...state, team: next.team, emptyById: {}, driver: '' },
-                    true,
-                    `已切换示例「${val}」`
-                  )
-                }}
-              >
-                <SelectTrigger
-                  size="sm"
-                  aria-label="切换示例队伍"
-                  className="border-primary/25 font-medium text-primary hover:bg-accent/50"
+          </header>
+        </div>
+        <main>
+          <section className="lab-details" aria-labelledby="party-title">
+            <div className="lab-team-tools flex flex-wrap items-center gap-3 mb-3">
+              <h2 id="party-title">队伍配置</h2>
+              {/* Team-wide standard tier preset */}
+              <div className="w-[155px] sm:w-[175px]">
+                <Select
+                  value=""
+                  onValueChange={tierId => {
+                    if (!tierId) return
+                    const tier = teamTierPresets.find(t => t.id === tierId)
+                    const nextTeam = applyTeamTier(state.team, tierId, db)
+                    commitChange({ ...state, team: nextTeam }, false, `已应用「${tier?.label}」`)
+                  }}
                 >
-                  <SelectValue placeholder="自定义队伍" />
-                </SelectTrigger>
-                <SelectContent>
-                  {!presetName && (
-                    <SelectItem value="__custom__" disabled>
-                      自定义队伍
-                    </SelectItem>
-                  )}
-                  <SelectItem value={recordingName}>{recordingName}</SelectItem>
-                  {Object.keys(presets).map(k => (
-                    <SelectItem key={k} value={k}>
-                      {k}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                  <SelectTrigger size="sm" aria-label="一键统一全队练度" className="text-xs">
+                    <Sparkles className="size-3.5 text-primary shrink-0" />
+                    <SelectValue>统一练度档位</SelectValue>
+                  </SelectTrigger>
+                  <SelectContent>
+                    {teamTierPresets.map(t => (
+                      <SelectItem key={t.id} value={t.id}>
+                        {t.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <label
+                title="全队切换，逐人设置请打开战斗设置"
+                className="flex cursor-pointer items-center gap-2 text-[13px] text-foreground/85 whitespace-nowrap select-none"
+              >
+                <Switch
+                  aria-label="全队零能量开局"
+                  checked={zeroChecked}
+                  indeterminate={zeroIndeterminate}
+                  onCheckedChange={checked => {
+                    commitChange({ ...state, empty: checked, emptyById: {} }, true)
+                  }}
+                />
+                <span>{zeroIndeterminate ? `零能量 ${zerosCount}/4` : '零能量开局'}</span>
+              </label>
+              <div className="ml-auto flex items-center gap-1.5">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={!undoStack.length}
+                  title="撤销上一步修改 (Ctrl/Cmd+Z)"
+                  aria-label="撤销"
+                  onClick={handleUndo}
+                >
+                  <RotateCcw className="size-3.5" />
+                  <span className="hidden sm:inline">撤销</span>
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => setSaveOpen(true)}>
+                  <Save className="size-4" />
+                  保存队伍
+                </Button>
+              </div>
             </div>
 
-            {/* Team-wide standard tier preset */}
-            <div className="w-[155px] sm:w-[175px]">
-              <Select
-                value=""
-                onValueChange={tierId => {
-                  if (!tierId) return
-                  const tier = teamTierPresets.find(t => t.id === tierId)
-                  const nextTeam = applyTeamTier(state.team, tierId, db)
-                  commitChange({ ...state, team: nextTeam }, false, `已应用「${tier?.label}」`)
-                }}
-              >
-                <SelectTrigger size="sm" aria-label="一键统一全队练度" className="text-xs">
-                  <Sparkles className="size-3.5 text-primary shrink-0" />
-                  <SelectValue placeholder="统一练度档位" />
-                </SelectTrigger>
-                <SelectContent>
-                  {teamTierPresets.map(t => (
-                    <SelectItem key={t.id} value={t.id}>
-                      {t.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+            <TeamCards
+              db={db}
+              state={state}
+              members={members}
+              starts={starts}
+              panelsState={panelsState}
+              onEdit={setEditSlot}
+              onSwap={setSwapSlot}
+              onMove={moveSlot}
+              onPanel={setPanelSlot}
+              onRetry={() => setPanelRefreshNonce(n => n + 1)}
+            />
 
-            <div className="ml-auto flex items-center gap-1.5">
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={!undoStack.length}
-                title="撤销上一步修改 (Ctrl/Cmd+Z)"
-                aria-label="撤销"
-                onClick={handleUndo}
-              >
-                <RotateCcw className="size-3.5" />
-                <span className="hidden sm:inline">撤销</span>
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => setSaveOpen(true)}>
-                <Save className="size-4" />
-                保存队伍
-              </Button>
-            </div>
+            {/* Team Mechanics */}
+            <section aria-label="配队加成与机制" className="mt-3 space-y-2">
+              {(mechanicsInfo.info.labels.length > 0 || mechanicsInfo.info.reactions.length > 0) && (
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs">
+                  <b className="font-semibold text-foreground">配队机制</b>
+                  {mechanicsInfo.info.labels.map((label, idx) => {
+                    const inactive = label.includes('未') || label.includes('缺少')
+                    return (
+                      <Badge key={idx} variant={inactive ? 'muted' : 'default'}>
+                        {label}
+                      </Badge>
+                    )
+                  })}
+                  {mechanicsInfo.info.reactions.map(({ key, mean }) => {
+                    const countText = !mechanicsInfo.best
+                      ? '可触发'
+                      : mean > 0
+                        ? `平均 ${mean < 0.05 ? '不足 0.1' : dec(mean)} 次`
+                        : '本轮未触发'
+                    return (
+                      <Badge key={key} variant={mean === 0 ? 'muted' : 'default'}>
+                        {reactions[key]} · {countText}
+                      </Badge>
+                    )
+                  })}
+                </div>
+              )}
+              {mechanicsInfo.info.warnings.map((w, i) => (
+                <Alert key={i} variant="warning" className="py-2 text-xs">
+                  {w}
+                </Alert>
+              ))}
+            </section>
+
+            {/* Techniques */}
+            {techSupports.length > 0 && (
+              <Card className="mt-3 px-4 py-3 space-y-2.5">
+                {techSupports.map(c => {
+                  const name = findChar(c.id).name
+                  const other = state.driver && state.driver !== c.id
+                  const description =
+                    c.id === 'mavuika'
+                      ? '进阶手法用两次闪避衔接转圈和终结劈。目标在前方 1.5 米。'
+                      : c.technique === 'fiveThree'
+                        ? '五次普攻后闪避，接三次普攻、重击和闪避。'
+                        : '进阶手法用闪避取消普攻后摇，重击吸收虚境裂隙。'
+                  return (
+                    <div key={c.id} className="flex flex-wrap items-center gap-3">
+                      <span className="text-[13px] font-semibold whitespace-nowrap">{name}手法</span>
+                      <div className="w-56">
+                        <Select
+                          value={c.technique ?? 'standard'}
+                          onValueChange={val => {
+                            const nextTeam = state.team.map(item =>
+                              item.id === c.id ? { ...item, technique: val } : item
+                            )
+                            const nextDriver = val !== 'standard' ? c.id : state.driver
+                            commitChange({ ...state, team: nextTeam, driver: nextDriver }, true)
+                          }}
+                        >
+                          <SelectTrigger size="sm" aria-label={`${name}手法`} className="text-primary font-medium">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {Object.entries<string>(techniques[c.id]).map(([k, label]) => (
+                              <SelectItem key={k} value={k}>
+                                {label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <span className="text-xs text-muted-foreground">
+                        {other ? `当前由${findChar(state.driver).name}站场。` : ''}
+                        {description} 选择进阶时自动指定{name}站场。
+                      </span>
+                    </div>
+                  )
+                })}
+              </Card>
+            )}
+
+          </section>
+          <div className="lab-command">
+            <button type="button" className="lab-conditions" onClick={() => setSettingsOpen(true)}
+              title={`战斗设置 · Lv.${state.enemy.level} · ${state.enemy.count} 个目标`}>
+              <span><Settings />战斗设置</span>
+              <span><Target />{['', '单体', '双目标', '三目标'][state.enemy.count]}
+                {state.enemy.count > 1 && ` · ${state.enemy.spacing ?? 1.5} 米`}</span>
+              <span><Clock />{state.duration} 秒
+                {state.polestarMs && state.polestarMs !== 4000 && enablesStellarConduct(state.team)
+                  ? ` · 辉域 ${state.polestarMs} 毫秒` : ''}</span>
+              <span><Repeat />{state.iterations} 次</span>
+              <span><Wand2 />{state.driver ? `${findChar(state.driver).name}站场` : state.deep ? '深度排轴' : '自动排轴'}</span>
+            </button>
+            <button type="button" className="lab-dps" disabled={!result}
+              title="查看伤害贡献与对照" onClick={() => setReportTab('overview')}>
+              <span>{isStale ? '上次' : '队伍平均'} DPS</span>
+              <strong>{result ? fmt(result.best.dps) : '—'}</strong>
+              {result && <DpsAreaChart best={result.best} compact />}
+            </button>
+            {simStatus === 'running' ? (
+              <button type="button" className="lab-start" onClick={cancelSimulation}>
+                <Square />取消模拟
+              </button>
+            ) : (
+              <button type="button" className="lab-start" onClick={() => runSimulation(state)}>
+                <Play />{isStale ? '重新模拟' : '开始模拟'}
+              </button>
+            )}
           </div>
-
           {toast && (
             <div
               role="status"
@@ -698,346 +798,8 @@ function CalculatorApp({ db, recording, videoTeam }) {
             </p>
           )}
 
-          {/* 4 Character Cards (with set/refine/talent badges & drag/button reorder) */}
-          <section
-            aria-label="四名角色"
-            className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"
-          >
-            {state.team.map((b, i) => {
-              const c = findChar(b.id)
-              const w = db.weapons.find(x => x.id === b.weapon)
-              const panel = panelsState.panels?.[i]
-              const setInfo = setSummaryText(b.sets)
-              const isDriver = state.driver === b.id
-              const isZero = starts[i]
-              return (
-                <Card
-                  key={`${b.id}-${i}`}
-                  draggable
-                  onDragStart={() => setDragIdx(i)}
-                  onDragOver={e => e.preventDefault()}
-                  onDrop={() => {
-                    if (dragIdx != null && dragIdx !== i) moveSlot(dragIdx, i)
-                    setDragIdx(null)
-                  }}
-                  onDragEnd={() => setDragIdx(null)}
-                  className={cn(
-                    c.element,
-                    'overflow-hidden transition-opacity',
-                    dragIdx === i && 'opacity-60 ring-2 ring-primary/40'
-                  )}
-                >
-                  <button
-                    type="button"
-                    aria-label={`配置${c.name}`}
-                    onClick={() => setEditSlot(i)}
-                    className="portrait-banner group relative block h-[106px] sm:h-[122px] w-full cursor-pointer overflow-hidden text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                  >
-                    <span className="portrait-marks" aria-hidden="true">
-                      ✦
-                    </span>
-                    <MemberPortraitImg char={c} />
-                    <span className="relative z-10 flex h-full w-[66%] flex-col items-start justify-center gap-0.5 pl-3 sm:pl-3.5">
-                      <span className="flex flex-wrap items-center gap-1 text-[11px] font-semibold text-[var(--tone)]">
-                        <span>
-                          {elementNames[c.element]} Lv.{b.level} · {b.cons}命
-                        </span>
-                        {isDriver && (
-                          <span className="rounded bg-[var(--tone)] px-1 text-[9px] text-white">
-                            站场
-                          </span>
-                        )}
-                        {isZero && (
-                          <span className="rounded bg-[#b64429] px-1 text-[9px] text-white">
-                            零能
-                          </span>
-                        )}
-                      </span>
-                      <strong className="text-[16px] sm:text-[18px] font-bold leading-snug tracking-wide text-foreground">
-                        {abbreviated(c.name)}
-                      </strong>
-                      <span
-                        title={`${w?.name ?? ''} 精炼 ${b.refine} 阶`}
-                        className="flex max-w-full items-center gap-1 text-[11px] text-muted-foreground"
-                      >
-                        <GearImage item={w} className="!w-[20px] rounded-md" />
-                        <span className="truncate">{w?.name}</span>
-                        <span className="shrink-0 font-semibold text-foreground/80">精{b.refine}</span>
-                      </span>
-                      <span
-                        title={`${setInfo.text} · 天赋 ${b.talents.join('/')}`}
-                        className="flex max-w-full items-center gap-1 text-[10.5px] text-muted-foreground"
-                      >
-                        {setInfo.icons[0] && (
-                          <GearImage item={setInfo.icons[0]} className="!w-[16px] rounded-sm" />
-                        )}
-                        <span className="truncate">{setInfo.text}</span>
-                        <span className="shrink-0 opacity-80">· {b.talents.join('/')}</span>
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    disabled={panelsState.status === 'loading' && !panel}
-                    aria-label={`查看${c.name}初始面板`}
-                    onClick={() => {
-                      if (panelsState.status === 'error') {
-                        setPanelRefreshNonce(n => n + 1)
-                      } else if (panel) {
-                        setPanelSlot(i)
-                      }
-                    }}
-                    className={cn(
-                      'block w-full min-h-[124px] px-3 sm:px-3.5 py-2.5 text-left text-xs transition-colors',
-                      panelsState.status === 'loading' && !panel
-                        ? 'cursor-wait'
-                        : 'cursor-pointer hover:bg-[color-mix(in_srgb,var(--pastel),transparent_78%)]'
-                    )}
-                  >
-                    {panelsState.status === 'loading' && !panel ? (
-                      <span className="text-muted-foreground">正在读取初始面板…</span>
-                    ) : panelsState.status === 'error' && !panel ? (
-                      <>
-                        <span className="block font-medium text-destructive">
-                          初始面板读取失败 · 重试
-                        </span>
-                        <span className="mt-1 block text-muted-foreground">
-                          {panelsState.error}
-                        </span>
-                      </>
-                    ) : panel ? (
-                      <>
-                        <span className="mb-1.5 flex items-center text-xs font-semibold text-foreground">
-                          初始面板
-                          {panelsState.status === 'loading' && (
-                            <Loader2 className="ml-1.5 size-3 animate-spin text-muted-foreground" />
-                          )}
-                          <span className="ml-auto flex items-center gap-0.5 text-[11px] font-medium text-[var(--tone)]">
-                            详情 <ChevronRight className="size-3.5" />
-                          </span>
-                        </span>
-                        <StatGrid char={c} panel={panel} />
-                      </>
-                    ) : null}
-                  </button>
-
-                  <div className="flex items-center gap-1 border-t border-border px-1.5 py-1.5">
-                    <Button
-                      variant="ghost"
-                      size="icon-xs"
-                      disabled={i === 0}
-                      title="向左移动站位"
-                      aria-label={`将${c.name}左移`}
-                      onClick={() => moveSlot(i, i - 1)}
-                      className="size-6 text-muted-foreground"
-                    >
-                      <ArrowLeft className="size-3" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="xs"
-                      aria-label={`编辑${c.name}配装`}
-                      onClick={() => setEditSlot(i)}
-                      className="flex-1 px-1.5 text-xs text-muted-foreground hover:text-[var(--tone)]"
-                    >
-                      <Pencil className="size-3" />
-                      配装
-                    </Button>
-                    <span className="h-3.5 w-px bg-border" aria-hidden="true" />
-                    <Button
-                      variant="ghost"
-                      size="xs"
-                      aria-label={`替换${c.name}`}
-                      onClick={() => setSwapSlot(i)}
-                      className="flex-1 px-1.5 text-xs text-muted-foreground hover:text-[var(--tone)]"
-                    >
-                      <ArrowLeftRight className="size-3" />
-                      换人
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon-xs"
-                      disabled={i === 3}
-                      title="向右移动站位"
-                      aria-label={`将${c.name}右移`}
-                      onClick={() => moveSlot(i, i + 1)}
-                      className="size-6 text-muted-foreground"
-                    >
-                      <ArrowRight className="size-3" />
-                    </Button>
-                  </div>
-                </Card>
-              )
-            })}
-          </section>
-
-          {/* Team Mechanics */}
-          <section aria-label="配队加成与机制" className="mt-3 space-y-2">
-            {(mechanicsInfo.info.labels.length > 0 || mechanicsInfo.info.reactions.length > 0) && (
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs">
-                <b className="font-semibold text-foreground">配队机制</b>
-                {mechanicsInfo.info.labels.map((label, idx) => {
-                  const inactive = label.includes('未') || label.includes('缺少')
-                  return (
-                    <Badge key={idx} variant={inactive ? 'muted' : 'default'}>
-                      {label}
-                    </Badge>
-                  )
-                })}
-                {mechanicsInfo.info.reactions.map(({ key, mean }) => {
-                  const countText = !mechanicsInfo.best
-                    ? '可触发'
-                    : mean > 0
-                      ? `平均 ${mean < 0.05 ? '不足 0.1' : dec(mean)} 次`
-                      : '本轮未触发'
-                  return (
-                    <Badge key={key} variant={mean === 0 ? 'muted' : 'default'}>
-                      {reactions[key]} · {countText}
-                    </Badge>
-                  )
-                })}
-              </div>
-            )}
-            {mechanicsInfo.info.warnings.map((w, i) => (
-              <Alert key={i} variant="warning" className="py-2 text-xs">
-                {w}
-              </Alert>
-            ))}
-          </section>
-
-          {/* Techniques */}
-          {techSupports.length > 0 && (
-            <Card className="mt-3 px-4 py-3 space-y-2.5">
-              {techSupports.map(c => {
-                const name = findChar(c.id).name
-                const other = state.driver && state.driver !== c.id
-                const description =
-                  c.id === 'mavuika'
-                    ? '进阶手法用两次闪避衔接转圈和终结劈。目标在前方 1.5 米。'
-                    : c.technique === 'fiveThree'
-                      ? '五次普攻后闪避，接三次普攻、重击和闪避。'
-                      : '进阶手法用闪避取消普攻后摇，重击吸收虚境裂隙。'
-                return (
-                  <div key={c.id} className="flex flex-wrap items-center gap-3">
-                    <span className="text-[13px] font-semibold whitespace-nowrap">{name}手法</span>
-                    <div className="w-56">
-                      <Select
-                        value={c.technique ?? 'standard'}
-                        onValueChange={val => {
-                          const nextTeam = state.team.map(item =>
-                            item.id === c.id ? { ...item, technique: val } : item
-                          )
-                          const nextDriver = val !== 'standard' ? c.id : state.driver
-                          commitChange({ ...state, team: nextTeam, driver: nextDriver }, true)
-                        }}
-                      >
-                        <SelectTrigger size="sm" aria-label={`${name}手法`} className="text-primary font-medium">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Object.entries<string>(techniques[c.id]).map(([k, label]) => (
-                            <SelectItem key={k} value={k}>
-                              {label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <span className="text-xs text-muted-foreground">
-                      {other ? `当前由${findChar(state.driver).name}站场。` : ''}
-                      {description} 选择进阶时自动指定{name}站场。
-                    </span>
-                  </div>
-                )
-              })}
-            </Card>
-          )}
-
-          {/* Control Bar */}
-          <Card className="mt-3.5 mb-5 flex flex-wrap items-center gap-3 px-4 py-3 lg:flex-nowrap lg:gap-4">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setSettingsOpen(true)}
-              className="font-semibold text-foreground"
-            >
-              <SlidersHorizontal className="size-4 text-primary" />
-              战斗设置
-            </Button>
-
-            <button
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              className="order-3 flex w-full cursor-pointer flex-wrap items-center justify-between gap-x-5 gap-y-1.5 rounded-lg px-2 py-1 text-[13px] text-muted-foreground transition-colors hover:bg-muted/70 lg:order-none lg:w-auto lg:justify-start lg:border-l lg:border-border lg:pl-5"
-            >
-              <span className="flex items-center gap-1.5">
-                <Target className="size-4 opacity-70" />
-                Lv.{state.enemy.level} · {['', '单体', '双目标', '三目标'][state.enemy.count]}
-                {state.enemy.count > 1 ? ` · ${state.enemy.spacing ?? 1.5} 米` : ''}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="size-4 opacity-70" />
-                {state.duration} 秒
-                {state.polestarMs &&
-                state.polestarMs !== 4000 &&
-                enablesStellarConduct(state.team)
-                  ? ` · 辉域 ${state.polestarMs} 毫秒`
-                  : ''}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Repeat className="size-4 opacity-70" />
-                {state.iterations} 次
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Wand2 className="size-4 opacity-70" />
-                {state.driver
-                  ? `${findChar(state.driver).name}站场`
-                  : state.deep
-                    ? '深度排轴'
-                    : '自动排轴'}
-              </span>
-            </button>
-
-            <label
-              title="全队切换，逐人设置请打开战斗设置"
-              className="ml-auto flex cursor-pointer items-center gap-2 text-[13px] text-foreground/85 whitespace-nowrap select-none"
-            >
-              <Switch
-                aria-label="全队零能量开局"
-                checked={zeroChecked}
-                indeterminate={zeroIndeterminate}
-                onCheckedChange={checked => {
-                  commitChange({ ...state, empty: checked, emptyById: {} }, true)
-                }}
-              />
-              <span>{zeroIndeterminate ? `零能量 ${zerosCount}/4` : '零能量开局'}</span>
-            </label>
-
-            {simStatus === 'running' ? (
-              <Button
-                size="lg"
-                variant="destructive"
-                onClick={cancelSimulation}
-                className="min-w-[132px] sm:min-w-[152px]"
-              >
-                <Square className="size-3.5 fill-current" />
-                取消模拟
-              </Button>
-            ) : (
-              <Button
-                size="lg"
-                onClick={() => runSimulation(state)}
-                className="min-w-[132px] sm:min-w-[152px]"
-              >
-                <Play className="size-4 fill-current" />
-                {isStale ? '重新模拟' : '开始模拟'}
-              </Button>
-            )}
-          </Card>
-
           {/* Status Notices & Live Progress */}
-          <div role="status" aria-live="polite" className="space-y-3">
+          <div role="status" aria-live="polite" className="lab-notices space-y-3">
             {storageNotice && <Alert variant="destructive">{storageNotice}</Alert>}
 
             {simStatus === 'running' && (
@@ -1101,6 +863,8 @@ function CalculatorApp({ db, recording, videoTeam }) {
           {result && (
             <div className={cn(isStale && 'opacity-70 transition-opacity')}>
               <ReportView
+                tab={reportTab}
+                setTab={setReportTab}
                 data={result}
                 chars={resultMembers}
                 baseline={baseline}
@@ -1175,6 +939,7 @@ function CalculatorApp({ db, recording, videoTeam }) {
           open={archiveOpen}
           onOpenChange={setArchiveOpen}
           list={savedList}
+          onSaveCurrent={() => { setArchiveOpen(false); setSaveOpen(true) }}
           onLoad={loadedState => commitChange(loadedState, true, '已载入存档队伍')}
           onDelete={idx => {
             const next = savedList.filter((_, i) => i !== idx)

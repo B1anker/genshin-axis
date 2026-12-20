@@ -1,0 +1,313 @@
+/* The time ruler, actions and hit markers all use the same horizontal scale. */
+.lab-page .rotation-view {
+  --track-rule: color-mix(in srgb, var(--foreground) 15%, transparent);
+  --pointer: #d18a24;
+  --amber-ink: #ac6e13;
+  --lane-height: clamp(56px, min(5.35vw, 7.15vh), 100px);
+  --ruler-height: clamp(62px, min(5vw, 6.6vh), 90px);
+  --bar-height: clamp(30px, min(2.68vw, 3.65vh), 50px);
+}
+
+.lab-page .rotation-zoom,
+.lab-page .rotation-tracks,
+.lab-page .rotation-readout {
+  font-family: var(--lab-font);
+  color: var(--foreground);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.lab-page .rotation-zoom {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 30px);
+  font-size: clamp(15px, 1.5vw, 26px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.lab-page .rotation-zoom button {
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 2.8vw, 48px);
+  height: clamp(26px, 2vw, 36px);
+  border: 1px solid color-mix(in srgb, currentColor 47%, transparent);
+  border-radius: 6px;
+}
+.lab-page .rotation-zoom svg { width: 1.2em; height: 1.2em; stroke-width: 1.5; }
+.lab-page .rotation-zoom button:disabled,
+.lab-page .rotation-step:disabled { opacity: 0.35; }
+.lab-page .rotation-zoom button:enabled:hover,
+.lab-page .rotation-step:enabled:hover {
+  color: var(--primary);
+  background-color: var(--accent);
+  border-color: currentColor;
+}
+
+.lab-page .rotation-tracks {
+  --col: clamp(160px, 21.1vw, 405px);
+  padding-inline: min(.55vw, 10px) min(1.6vw, 30px);
+  user-select: none;
+  touch-action: pan-y;
+}
+.lab-page .rotation-tracks .tl-scale {
+  grid-column: 2;
+  height: var(--ruler-height);
+  box-shadow: inset 0 -1px var(--track-rule);
+  font-size: clamp(13px, 1.15vw, 20px);
+  font-weight: 500;
+}
+.lab-page .scale-tick {
+  position: absolute;
+  bottom: 0;
+  height: 14%;
+  border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+.lab-page .scale-tick.major {
+  height: 24%;
+  border-color: color-mix(in srgb, currentColor 44%, transparent);
+}
+.lab-page .scale-tick time {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  transform: translateX(-50%);
+  line-height: 1.55;
+}
+.lab-page .last-tick time { transform: translateX(-82%); }
+.lab-page .rotation-position {
+  position: absolute;
+  left: clamp(2.45em, var(--needle), 100% - 2.45em);
+  top: 10%;
+  transform: translateX(-50%);
+  padding-inline: .2em;
+  color: #fff;
+  background: #b4751a;
+  border: 1px solid #d9a457;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 2px #ffdd984f;
+  font-size: 1.05em;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.35;
+  min-width: 4.2em;
+  z-index: 5;
+}
+.lab-page .rotation-point {
+  position: absolute;
+  left: var(--needle);
+  bottom: 24%;
+  transform: translate(-50%,50%);
+  width: 1em;
+  height: 1em;
+  color: var(--pointer);
+  stroke: var(--background);
+  z-index: 5;
+}
+.lab-page .rotation-tracks .tl-line {
+  width: 2px;
+  transform: translateX(-1px);
+  background: var(--pointer);
+  border: 0;
+}
+.lab-page .rotation-tracks .tl-scale .tl-line { top: 76%; }
+.lab-page .rotation-tracks .tl-track {
+  height: var(--lane-height);
+  background: linear-gradient(to right, var(--track-rule) 1px, transparent 1px) left / 10% 100%;
+  box-shadow: inset -1px 0 var(--track-rule);
+}
+.lab-page .rotation-member {
+  font-size: clamp(15px, min(1.52vw, 2.05vh), 26px);
+  box-shadow: inset 0 -1px var(--track-rule);
+}
+.lab-page .rotation-member:nth-child(2) { box-shadow: inset 0 1px var(--track-rule), inset 0 -1px var(--track-rule); }
+.lab-page .rotation-member-label {
+  display: flex;
+  align-items: center;
+  gap: min(1.5vw, 28px);
+  padding-inline: min(1.4vw, 26px) 8px;
+  line-height: 1.32;
+}
+.lab-page .rotation-face {
+  display: block;
+  width: calc(var(--lane-height) * .79);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px #fff8e9, 0 0 0 2.5px #ce995f;
+  flex: none;
+}
+.lab-page .rotation-share {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  color: var(--tone);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 1.08em;
+}
+.lab-page .rotation-element { width: 1em; height: 1em; object-fit: contain; }
+html:not(.dark) .lab-page .rotation-element { filter: brightness(.8) saturate(1.7); }
+.lab-page .rotation-member.cryo { --bar-fill: #aff2f9; --tone: #196985; }
+.lab-page .rotation-member.electro { --bar-fill: #e0bfff; --tone: #7942bd; }
+.lab-page .rotation-member .tl-action {
+  top: 50%;
+  transform: translateY(-50%);
+  height: var(--bar-height);
+  background: var(--bar-fill, var(--pastel));
+  box-shadow: inset 0 7px 11px #ffffff57, inset 0 -1px 1px color-mix(in srgb, var(--bar) 44%, transparent);
+  border-radius: clamp(5px, .66vw, 12px);
+  color: var(--foreground);
+  font-size: clamp(13px, min(1.32vw, 1.87vh), 23px);
+}
+.lab-page .rotation-member .tl-action.lit:not(:hover) { outline: none; filter: none; }
+.lab-page .rotation-member .tl-action i { opacity: 0; }
+.lab-page .rotation-member .tl-action:is(:hover, :focus-visible) i { opacity: .6; }
+.lab-page .rotation-member .turn-caption {
+  font-size: inherit;
+  left: 0;
+  line-height: var(--bar-height);
+  font-weight: 700;
+  font-style: italic;
+  z-index: 2;
+}
+.lab-page .rotation-member .turn-caption em { word-spacing: .66em; }
+.lab-page .rotation-member .turn-caption time {
+  font-weight: 500;
+  font-size: .94em;
+  border-right: 1px solid;
+  padding-right: .6em;
+  margin-right: .8em;
+}
+.lab-page .rotation-member .turn-end {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  padding-left: 7px;
+  font-size: .95em;
+  font-weight: 500;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.lab-page .rotation-tracks .tl-damage .tl-track {
+  grid-column: 2;
+  min-height: clamp(42px, min(4vw,5.35vh), 75px);
+}
+.lab-page .rotation-tracks .hit-mark {
+  width: 6px;
+  padding-block: 2px;
+  gap: 1px;
+}
+.lab-page .rotation-tracks .hit-mark button {
+  background: var(--bar);
+  box-shadow: inset 0 0 0 1px #0002, inset 0 0 4px #fff9;
+  max-height: 14px;
+  opacity: .95;
+}
+.lab-page .rotation-tracks .hit-mark button.cryo { --bar: #61d9f4; }
+.lab-page .rotation-tracks .hit-mark button.electro { --bar: #c388f6; }
+.lab-page .rotation-tracks .hit-mark button:is(:hover, :focus-visible, [aria-pressed=true]) {
+  outline: 2px solid var(--pointer);
+  z-index: 3;
+}
+
+.lab-page .rotation-readout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(2vw, 40px);
+  min-height: clamp(66px, min(6vw,8vh), 105px);
+  border-bottom: 1px solid var(--track-rule);
+}
+.lab-page .rotation-readout > img { width: min(1.15vw,22px); }
+.lab-page .rotation-readout::before, .lab-page .rotation-readout::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #d3ac7880;
+  margin-inline: 2vw -2vw;
+}
+.lab-page .rotation-readout::after { margin-inline: -2vw 2vw; }
+.lab-page .rotation-step {
+  display: grid;
+  place-items: center;
+  width: clamp(38px,3.8vw,70px);
+  height: clamp(35px,3.1vw,60px);
+  border: 1px solid #c49460;
+  border-radius: 9px;
+  background: var(--card);
+}
+.lab-page .rotation-step svg { width: 75%; height: 75%; stroke-width: 1.5; }
+.lab-page .rotation-selected {
+  width: min(59vw, 1120px);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.16fr 1fr;
+  align-items: center;
+  line-height: 1;
+  font-weight: 700;
+  font-size: clamp(19px, 1.95vw, 38px);
+}
+.lab-page .rotation-selected:hover { text-decoration: underline; text-underline-offset: .18em; }
+.lab-page .rotation-selected.stellar { --tone: #7545ac; }
+.lab-page .rotation-selected > * {
+  padding-inline: .35em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lab-page .rotation-selected > span { border-left: 1px solid #b2804c; }
+.lab-page .rotation-selected > time,
+.lab-page .rotation-selected > b {
+  font-size: 1.28em;
+  font-style: italic;
+  line-height: 1.4;
+}
+.lab-page .rotation-selected > time { color: var(--amber-ink); }
+.lab-page .rotation-selected > b { color: var(--tone); }
+.lab-page .rotation-selected > .rotation-reaction {
+  border-right: 1px solid #b2804c;
+  color: var(--tone);
+  line-height: 1.25;
+}
+.lab-page .rotation-reaction .rotation-element { display: inline-block; margin-right: .45em; vertical-align: -.1em; }
+.lab-page .rotation-details {
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: 18px min(2vw,32px);
+}
+
+.dark .lab-page .rotation-view { --pointer: #eeb661; --amber-ink: #f0ba60; }
+.dark .lab-page .rotation-member.cryo { --bar-fill: #1c5260; --tone: #a4ebf7; }
+.dark .lab-page .rotation-member.electro { --bar-fill: #543a77; --tone: #dfbeff; }
+.dark .lab-page .rotation-selected.stellar { --tone: #d6b3ff; }
+
+@media (max-width: 1023px) {
+  .lab-page .rotation-view { --lane-height: 56px; --ruler-height: 62px; }
+  .lab-page .rotation-selected { width: 70vw; }
+  .lab-page .rotation-member .turn-caption em { word-spacing: .38em; }
+  .lab-page .rotation-tracks { padding-right: 22px; }
+  .lab-page .rotation-position { top: 5%; }
+}
+@media (max-width: 760px) {
+  .lab-page .rotation-tracks { --col: 127px; }
+  .lab-page .rotation-face { width: 32px; }
+  .lab-page .rotation-member { font-size: 13px; }
+  .lab-page .rotation-member-label { gap: 7px; }
+  .lab-page .rotation-member .tl-action { font-size: 12px; }
+  .lab-page .rotation-tracks .tl-track { background-size: 20% 100%; }
+  .lab-page .scale-tick:not(.primary) time { display: none; }
+  .lab-page .rotation-readout { gap: 1.2vw; }
+  .lab-page .rotation-readout > img, .lab-page .rotation-readout::before, .lab-page .rotation-readout::after { display: none; }
+  .lab-page .rotation-selected { width: 79vw; font-size: 15px; }
+}
+@media (max-width: 540px) {
+  .lab-page .rotation-zoom { gap: 5px; font-size: 13px; }
+  .lab-page .rotation-zoom button { width: 27px; }
+  .lab-page .rotation-tracks { --col: 88px; padding-right: 15px; }
+  .lab-page .rotation-face { display: none; }
+  .lab-page .rotation-tracks .tl-scale { font-size: 11px; }
+  .lab-page .rotation-member .turn-caption em { word-spacing: .1em; }
+  .lab-page .rotation-selected { grid-template-columns: repeat(2,1fr); font-size: 14px; }
+  .lab-page .rotation-selected > span,
+  .lab-page .rotation-selected > .rotation-reaction { border: 0; }
+  .lab-page .rotation-selected > * { padding-block: 3px; }
+  .lab-page .rotation-step { width: 30px; height: 35px; }
+}

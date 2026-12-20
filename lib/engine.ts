@@ -11,6 +11,8 @@ import { usesExtension } from '../public/roster.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
 import { prepare } from './config.ts'
 import { plans, refinements } from './planner.ts'
+import { partyShield } from './shields.ts'
+import { startFlags } from '../public/settings.ts'
 import { parseSample } from './sample.ts'
 import { replay } from './replay.ts'
 import { effectWindows,sealMeter } from './effects.ts'
@@ -95,7 +97,16 @@ export async function search(input: any, signal?: AbortSignal, onProgress?: (ev:
   const started=Date.now()
   const firstSeed=randomInt(1,2**31)
   const deep=input.deep===true
-  const raw=plans(team,deep).filter(p=>!input.driver || p.driver===input.driver)
+  // Purge consumes the same resource as Protect and cancels the C2 shield.
+  // Keep the sole shield provider in support unless the user chose a driver.
+  const empty=startFlags(input)
+  const reserveGuard=!input.driver && team.some(c=>c.id==='danica') &&
+    !team.some((c,i)=>{
+      const shield=partyShield(c)
+      return c.id!=='danica' && shield && (shield.burst!=='create' || !empty[i])
+    })
+  const raw=plans(team,deep).filter(p=>input.driver ? p.driver===input.driver :
+    !reserveGuard || p.driver!=='danica')
   // Equal scripts should never get a second shot at the top by chance.
   const seen=new Set()
   function unique(p){
@@ -200,7 +211,7 @@ export async function search(input: any, signal?: AbortSignal, onProgress?: (ev:
   sample.effects.sort((a,b)=>a.start-b.start)
   const close=!!second && best.dps-second.dps < 2*Math.hypot(best.sd,second.sd)/Math.sqrt(input.iterations)
   const ranking=successful.map(({driver,title,order,dps,sd,kind})=>({driver,title,order,dps,sd,kind}))
-  const optimization={initialCount,firstSeed,adaptive:successful.length-beforeAdaptive,
+  const optimization={initialCount,firstSeed,reserveGuard,adaptive:successful.length-beforeAdaptive,
     timed:successful.length-beforeTiming, traced,leaders:leaders.length,
     initial:{driver:initial.driver,title:initial.title,sd:initial.sd,
       characters:initial.characters.map(({id,actions,reactions})=>({id,actions,reactions}))}}

@@ -1,5 +1,6 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, ChevronLeft, ChevronRight, Crosshair, MousePointer } from 'lucide-react'
+import React, { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ChevronDown, ChevronLeft, ChevronRight, Crosshair, Diamond, Minus, MousePointer, Plus, Sparkle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -15,6 +16,7 @@ import {
 import { compactName } from '@/components/common/GenshinMedia'
 import { FormulaPreviewLine } from '@/components/common/FormulaPanel'
 import { FrameHitsDialog } from './FrameHitsDialog'
+import { ElementIcon, Portrait } from './PartyArt'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
 import { abilityName } from '@public/ability-names.ts'
@@ -22,7 +24,9 @@ import { auraText } from '@public/aura-log.ts'
 import { bonusHtml, hitKind, hitLabel, reactionRows } from '@public/bonuses.ts'
 import { energyTracks } from '@public/energy.ts'
 import {
+  actionTitle,
   atFrame,
+  collapseActions,
   effectRows,
   hitLevels,
   mechanicBreakdown,
@@ -31,25 +35,6 @@ import {
   turns,
 } from '@public/timeline.ts'
 import { dec, elementNames, fmt, reactions } from '@public/ui.ts'
-
-const seqNames = {
-  hold: '长按战技',
-  attack: '普攻',
-  skill: '战技',
-  burst: '爆发',
-  charge: '重击',
-  aim: '瞄准',
-  swap: '切人',
-  dash: '冲刺',
-  jump: '跳跃',
-  high_plunge: '高空下落',
-  low_plunge: '低空下落',
-  special_skill: '特殊战技',
-  walk: '移动',
-  wait: '等待',
-  final: '终结劈',
-}
-for (let slot = 1; slot <= 4; slot++) seqNames['unseal' + slot] = '解封第 ' + slot + ' 位队友'
 
 const typesMap = { skill: '技能', set: '圣遗物', weapon: '武器', team: '队伍' }
 const elementSlot = {
@@ -67,6 +52,34 @@ const clock = f => (f / 60).toFixed(2) + 's'
 const pct = v => (v * 100).toFixed(1) + '%'
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const isVisible = (e, start, end) => e.start < end && e.end > start
+const defaultWindow = 20 * 60
+const secondsText = frame => Number((frame / 60).toFixed(2))
+
+// Open the first window on a substantial reaction, ignoring low-damage setup hits.
+function openingHit(hits) {
+  const first = hits.filter(h => h.frame < defaultWindow && h.damage > 0)
+  const peak = first.reduce((max, h) => Math.max(max, h.damage), 0)
+  return first.find(h => h.reaction && h.damage >= peak / 3) ?? first[0]
+}
+
+function TimelineZoom({ start, end, steps, index, onZoom }) {
+  const [host, setHost] = useState<HTMLElement | null>(null)
+  useLayoutEffect(() => {
+    setHost(document.getElementById('timeline-zoom'))
+  }, [])
+  const controls = (
+    <div className="rotation-zoom">
+      <button type="button" aria-label="缩小时间轴" disabled={index === steps.length - 1} onClick={() => onZoom(steps[index + 1])}>
+        <Minus />
+      </button>
+      <span>{secondsText(start)} – {secondsText(end)} s</span>
+      <button type="button" aria-label="放大时间轴" disabled={index === 0} onClick={() => onZoom(steps[index - 1])}>
+        <Plus />
+      </button>
+    </div>
+  )
+  return host ? createPortal(controls, host) : controls
+}
 
 const qLabels = {
   normal: '普通 Q',
@@ -150,14 +163,16 @@ export function TimelineView({
   embedLedgers = true,
   jumpRequest = null,
   onOpenLedgerTab = null,
+  shares = {} as Record<string, number>,
 }) {
   const { trace, actions } = sample
   const total = seconds * 60
   const limit = Math.max(0, total - 1)
   const available = !trace.warning && trace.frames === total
 
-  const [f, setF] = useState(0)
-  const [span, setSpan] = useState(() => Math.min(1200, total))
+  const firstHit = useMemo(() => openingHit(sample.hits), [sample.hits])
+  const [f, setF] = useState(firstHit?.frame ?? 0)
+  const [span, setSpan] = useState(() => Math.min(defaultWindow, total))
   const [viewStart, setViewStart] = useState(0)
   const [hoverFollow, setHoverFollow] = useState(false)
   const [scrubbing, setScrubbing] = useState(false)
@@ -165,7 +180,7 @@ export function TimelineView({
   const [filter, setFilter] = useState(
     available && chars.some(c => c.id === 'mavuika') ? 'aura' : 'all'
   )
-  const [selectedHit, setSelectedHit] = useState(0)
+  const [chosenHit, setChosenHit] = useState(firstHit)
   const [focusedRowKey, setFocusedRowKey] = useState(null)
   const [frameDialogOpen, setFrameDialogOpen] = useState(false)
   const [recoveryOpen, setRecoveryOpen] = useState(false)
@@ -174,7 +189,7 @@ export function TimelineView({
   const [moveCounters, setMoveCounters] = useState({})
 
   const lanesRef = useRef(null)
-  const scaleRef = useRef(null)
+  const effectsRef = useRef(null)
   const damageTrackRef = useRef(null)
   const energySectionRef = useRef(null)
   const auraSectionRef = useRef(null)
@@ -224,10 +239,10 @@ export function TimelineView({
   )
 
   useEffect(() => {
-    setF(0)
+    setF(firstHit?.frame ?? 0)
     setViewStart(0)
-    setSpan(Math.min(1200, total))
-    setSelectedHit(0)
+    setSpan(Math.min(defaultWindow, total))
+    setChosenHit(firstHit)
     setFilter(available && chars.some(c => c.id === 'mavuika') ? 'aura' : 'all')
   }, [sample])
 
@@ -238,6 +253,19 @@ export function TimelineView({
   const pageLength = Math.max(1, end - start)
   const leftPct = n => clamp(((n - start) * 100) / pageLength, 0, 100)
   const needlePct = (100 * clamp(f - start, 0, pageLength)) / pageLength + '%'
+  const zoomSteps = [300, 600, defaultWindow].filter(step => step < total).concat(total)
+  const zoomIndex = zoomSteps.indexOf(effectiveSpan)
+  function zoomTo(nextSpan: number) {
+    setSpan(nextSpan)
+    setViewStart(clamp(Math.round(f - nextSpan / 2), 0, Math.max(0, total - nextSpan)))
+  }
+
+  function pan(direction: number) {
+    const offset = direction * Math.round(effectiveSpan / 2)
+    const nextStart = clamp(start + offset, 0, maxStart)
+    setViewStart(nextStart)
+    setF(clamp(f, nextStart, nextStart + effectiveSpan - 1))
+  }
 
   // Respond to external cross-tab jump requests (from Energy, Aura, Hits, or DPS chart)
   useEffect(() => {
@@ -279,9 +307,7 @@ export function TimelineView({
   )
   const latestHits = useMemo(() => atFrame(hitFrames, f), [hitFrames, f])
 
-  useEffect(() => {
-    setSelectedHit(0)
-  }, [latestHits])
+  const selectedHit = Math.max(0, latestHits?.indexOf(chosenHit) ?? 0)
 
   // Smart label positioning and hit track vertical stacking
   const [hitStackLayout, setHitStackLayout] = useState({ height: 27, tops: [], heights: [] })
@@ -303,34 +329,63 @@ export function TimelineView({
     const container = lanesRef.current
     if (!container) return
     for (const row of container.querySelectorAll('.tl-track')) {
-      const labels = row.querySelectorAll('.tl-action span')
+      const labels = row.querySelectorAll('.tl-action .turn-caption')
       if (!labels.length) continue
       const width = row.clientWidth
       let right = 0
-      for (const label of labels) {
+      for (const [i, label] of labels.entries()) {
         const bar = label.parentElement
         const x = bar.offsetLeft
         const space = bar.offsetWidth
-        const maxWidth = Math.min(width, Math.max(space, Math.min(85, width - right)))
+        const next = labels[i + 1]?.parentElement.offsetLeft ?? width
+        const startTime = label.querySelector('time')
+        const endTime = bar.querySelector('.turn-end')
+        if (startTime) {
+          startTime.hidden = false
+          startTime.hidden = label.scrollWidth > space
+        }
+        // Keep the shield and the subsequent manual E readable together,
+        // including very short turns at the right edge of the window.
+        const guard = label.hasAttribute('data-guard')
+        const maxWidth = guard
+          ? Math.max(0, next - right)
+          : Math.min(next - x, Math.max(space, Math.min(85, width - right)))
         label.style.maxWidth = maxWidth + 'px'
         const w = label.offsetWidth
-        const pos = clamp(x + (space - w) / 2, Math.min(right, width - w), width - w)
+        const lastLeft = (guard ? next : width) - w
+        const pos = clamp(x + (space - w) / 2, Math.min(right, lastLeft), lastLeft)
         label.style.left = pos - x + 'px'
         label.classList.toggle('outside', w > space)
         right = pos + w + 3
+        if (endTime) {
+          endTime.hidden = false
+          endTime.hidden = w > space || x + space + endTime.offsetWidth + 8 > next
+          if (!endTime.hidden) right = x + space + endTime.offsetWidth + 8
+        }
       }
     }
   }
 
   useLayoutEffect(() => {
     relayout()
-  }, [start, end, pageHits, pageGroups, span])
+    const ro = new ResizeObserver(relayout)
+    // The ruler changes width with the tracks but is unaffected by hit stacking.
+    ro.observe(lanesRef.current.querySelector('.tl-scale'))
+    return () => ro.disconnect()
+  }, [start, end, pageHits, pageGroups])
+
+  const wheelZoom = useEffectEvent((e: WheelEvent) => {
+    if (!e.shiftKey) return
+    e.preventDefault()
+    zoomTo(zoomSteps[clamp(zoomIndex + (e.deltaY > 0 ? 1 : -1), 0, zoomSteps.length - 1)])
+  })
 
   useEffect(() => {
-    if (!lanesRef.current) return
-    const ro = new ResizeObserver(relayout)
-    ro.observe(lanesRef.current)
-    return () => ro.disconnect()
+    const tracks = [lanesRef.current, effectsRef.current]
+    for (const el of tracks) el.addEventListener('wheel', wheelZoom, { passive: false })
+    return () => {
+      for (const el of tracks) el.removeEventListener('wheel', wheelZoom)
+    }
   }, [])
 
   function inspectFrame(next, focusKey = null, centerView = false) {
@@ -378,7 +433,7 @@ export function TimelineView({
   function positionFromPointer(e) {
     const mark = e.target.closest('.hit-mark')
     if (mark) return Number(mark.dataset.jump)
-    const bounds = scaleRef.current?.getBoundingClientRect()
+    const bounds = e.target.closest('.tl-track, .tl-scale')?.getBoundingClientRect()
     if (!bounds) return null
     const x = e.clientX - bounds.left
     if (x < 0 || x > bounds.width) return null
@@ -464,376 +519,383 @@ export function TimelineView({
     [sample.effects]
   )
 
+  function scrub(e: React.PointerEvent) {
+    const target = e.target as HTMLElement
+    if (target.closest('.fx-tabs, #hitFocus')) return
+    const pos = positionFromPointer(e)
+    if (pos == null) return
+    const row = target.closest<HTMLElement>('.fx-row')
+    inspectFrame(pos, row?.dataset.rowkey ?? null)
+    const segment = target.closest<HTMLElement>('[data-segment]')
+    if (segment) setChosenHit(atFrame(hitFrames, pos)?.[Number(segment.dataset.segment)])
+    return true
+  }
+
+  const trackInteraction: React.HTMLAttributes<HTMLDivElement> = {
+    tabIndex: 0,
+    style: { '--needle': needlePct } as React.CSSProperties,
+    onPointerDown(e) {
+      if (e.button === 0 && scrub(e)) setScrubbing(true)
+    },
+    onPointerUp: () => setScrubbing(false),
+    onPointerCancel: () => setScrubbing(false),
+    onPointerLeave: () => setScrubbing(false),
+    onPointerMove(e) {
+      if (scrubbing || (hoverFollow && e.pointerType !== 'touch')) scrub(e)
+    },
+    onKeyDown(e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        const step = e.shiftKey ? 15 : 1
+        inspectFrame(f + (e.key === 'ArrowLeft' ? -step : step))
+      } else if (e.key === '[' && prevHitFrame) {
+        e.preventDefault()
+        inspectFrame(prevHitFrame.frame)
+      } else if (e.key === ']' && nextHitFrame) {
+        e.preventDefault()
+        inspectFrame(nextHitFrame.frame)
+      } else if (e.key === ' ' && e.target === e.currentTarget) {
+        e.preventDefault()
+        setHoverFollow(v => !v)
+      }
+    },
+    onClick(e) {
+      const target = e.target as HTMLElement
+      const jump = target.closest<HTMLElement>('[data-jump]')
+      if (!jump || (e.detail && !jump.matches('.fx-name, .instant, [data-segment]'))) return
+      const frame = Number(jump.dataset.jump)
+      inspectFrame(frame, target.closest<HTMLElement>('.fx-row')?.dataset.rowkey ?? null)
+      if (jump.dataset.segment != null) setChosenHit(atFrame(hitFrames, frame)?.[Number(jump.dataset.segment)])
+    },
+  }
+
+  const hitElement = selectedHitObj?.element
+  const stellar = selectedHitObj && hitKind(selectedHitObj) === 'stellar'
   return (
-    <div className="space-y-4">
-      {recoveryRows.length > 0 && (
-        <Collapsible open={recoveryOpen} onOpenChange={setRecoveryOpen} className="pb-1">
-          <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-primary hover:underline">
-            <ChevronDown
-              className={cn('size-4 transition-transform duration-150', recoveryOpen && 'rotate-180')}
-            />
-            本场动态调整 · {recoveryRows.length} 次
-          </CollapsibleTrigger>
-          <CollapsibleContent className="mt-2 space-y-2">
-            <div className="text-xs text-muted-foreground">
-              点击记录锁定决策帧。能量为该角色出招前的数值，在途按前台接球预估，尚未到账。
-              {recoveryRows.some(r => r.kind === 'favonius') && '队友缺能也可能触发西风补 A。'}
+    <div className="rotation-view">
+      <TimelineZoom start={start} end={end} steps={zoomSteps} index={zoomIndex} onZoom={zoomTo} />
+      <div
+        ref={lanesRef}
+        {...trackInteraction}
+        aria-label="角色动作与增益时间轴"
+        className="tl-lanes rotation-tracks focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <div className="tl-row">
+          <b className="sr-only">角色动作</b>
+          <div className="tl-scale">
+            {Array.from({ length: 41 }, (_, i) => (
+              <span
+                key={i}
+                className={cn('scale-tick', i % 4 === 0 && 'major', i % 8 === 0 && 'primary', i === 40 && 'last-tick')}
+                style={{ left: i * 2.5 + '%' }}
+              >
+                {i % 4 === 0 && <time>{secondsText(start + pageLength * i / 40)}s</time>}
+              </span>
+            ))}
+            <span className="rotation-position">
+              <time>{(f / 60).toFixed(2)} s</time>
+            </span>
+            <Diamond className="rotation-point" fill="currentColor" />
+            <span className="tl-line" />
+          </div>
+        </div>
+
+        {chars.map((c, i) => (
+          <div key={c.id} className={cn('tl-row rotation-member', c.element)}>
+            <div className="rotation-member-label" title={c.name}>
+              <Portrait char={c} className="rotation-face" />
+              <div className="min-w-0">
+                <strong className="block truncate">{compactName(c.name)}</strong>
+                <span className="rotation-share">
+                  <ElementIcon element={c.element} className="rotation-element" />
+                  {shares[c.id] != null && `${shares[c.id].toFixed(1)}%`}
+                </span>
+              </div>
             </div>
-            <div className="max-h-60 space-y-1 overflow-y-auto rounded-xl border border-border p-1.5 thin-scrollbar">
-              {recoveryRows.map(({ frame, kind, index, energy, max, incoming }, idx) => {
-                const now = energy < max && Number(energy.toFixed(2)) >= max ? '<' + max : Number(energy.toFixed(2))
+            <div className="tl-track">
+              {pageGroups.filter(g => g.index === i).map(g => {
+                const label = turnLabel(g, start, end)
+                const title = `${clock(g.start)} – ${clock(g.end)} · ${c.name} ${label}`
+                const actStart = Math.max(start, g.start)
+                const actSpan = Math.max(1, Math.min(end, g.end) - actStart)
                 return (
                   <button
-                    key={idx}
+                    key={g.start}
                     type="button"
-                    onClick={() => jumpWithFilter(available ? 'energy' : 'all', frame)}
-                    className="grid w-full cursor-pointer grid-cols-[90px_1fr] sm:grid-cols-[123px_1.3fr_1fr] items-center gap-x-3 gap-y-0.5 rounded-lg px-2.5 py-1.5 text-left text-xs odd:bg-muted/70 hover:bg-[#e4f5f2] transition-colors"
+                    title={title}
+                    aria-label={title}
+                    data-jump={Math.min(end - 1, Math.max(g.actions[0]?.frame ?? g.start, start))}
+                    style={{
+                      left: leftPct(g.start) + '%',
+                      width: leftPct(g.end) - leftPct(g.start) + '%',
+                    }}
+                    className={cn('tl-action', g.start <= f && f < g.end && 'lit')}
                   >
-                    <span className="font-medium text-primary">
-                      {clock(frame)} <small className="font-normal text-muted-foreground">{frame} 帧</small>
+                    {g.actions.filter(a => a.frame >= start && a.frame < end).map((a, ai) => (
+                      <i key={ai} style={{ left: (100 * (a.frame - actStart)) / actSpan + '%' }} />
+                    ))}
+                    <span
+                      className="turn-caption"
+                      data-guard={g.actions.some(a => a.variant === 'danica_entry' || a.variant === 'danica_guard') || undefined}
+                    >
+                      {g.start >= start && <time>{clock(g.start)}</time>}
+                      <em>{label}</em>
                     </span>
-                    <span className="flex flex-wrap gap-x-2">
-                      <b className={cn(chars[index].element, 'text-[var(--tone)] min-w-[78px]')}>
-                        {compactName(chars[index].name)}
-                      </b>
-                      <span>{decisionsLabel[kind]}</span>
-                    </span>
-                    <span className="col-span-2 sm:col-span-1 flex gap-3 text-muted-foreground">
-                      {max > 0 ? (
-                        <>
-                          <span>能量 {now} / {max}</span>
-                          <span>在途 {Number(incoming.toFixed(2))}</span>
-                        </>
-                      ) : (
-                        '不使用元素能量'
-                      )}
-                    </span>
+                    {g.end <= end && <time className="turn-end">{clock(g.end)}</time>}
                   </button>
                 )
               })}
-            </div>
-          </CollapsibleContent>
-        </Collapsible>
-      )}
-
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.32fr)_minmax(370px,1fr)]">
-        {/* Left Main Timeline */}
-        <div className="min-w-0 space-y-2.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="w-24">
-              <Select
-                value={String(effectiveSpan)}
-                onValueChange={v => {
-                  const nextSpan = Number(v)
-                  setSpan(nextSpan)
-                  setViewStart(clamp(Math.round(f - nextSpan / 2), 0, Math.max(0, total - nextSpan)))
-                }}
-              >
-                <SelectTrigger size="sm" aria-label="时间轴缩放" className="h-8 text-xs">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="300">5 秒</SelectItem>
-                  <SelectItem value="600">10 秒</SelectItem>
-                  <SelectItem value="1200">20 秒</SelectItem>
-                  {total > 1200 && <SelectItem value={String(total)}>全场 ({seconds}s)</SelectItem>}
-                </SelectContent>
-              </Select>
-            </div>
-            <Button
-              variant={hoverFollow ? 'secondary' : 'outline'}
-              size="xs"
-              aria-pressed={hoverFollow}
-              title="开启后鼠标移动自动跟随帧；关闭时需点击或拖动时间轴，避免移向右侧面板时跳帧"
-              onClick={() => setHoverFollow(v => !v)}
-              className="h-8 text-xs"
-            >
-              <MousePointer className="size-3.5" />
-              {hoverFollow ? '悬停跟随：开' : '点击/拖动定位'}
-            </Button>
-            {peakHit && (
-              <Button
-                variant="ghost"
-                size="xs"
-                title={`跳至本场最高单次伤害 (${fmt(peakHit.damage)})`}
-                onClick={() => jumpWithFilter('all', peakHit.frame)}
-                className="h-8 text-xs text-primary"
-              >
-                <Crosshair className="size-3.5" />
-                最高伤 {clock(peakHit.frame)}
-              </Button>
-            )}
-            {firstSkippedQ && (
-              <Button
-                variant="ghost"
-                size="xs"
-                title={`跳至首次 Q 未就绪 (${chars[firstSkippedQ.index]?.name})`}
-                onClick={() => jumpWithFilter(available ? 'energy' : 'all', firstSkippedQ.frame)}
-                className="h-8 text-xs text-[#a65618]"
-              >
-                首次漏Q {clock(firstSkippedQ.frame)}
-              </Button>
-            )}
-            <div className="ml-auto flex items-center gap-1 whitespace-nowrap text-[13px]">
-              <Button
-                variant="outline"
-                size="icon-xs"
-                aria-label="向左平移视口"
-                title="向左平移半屏"
-                disabled={start === 0}
-                onClick={() => setViewStart(s => Math.max(0, s - Math.max(60, Math.round(effectiveSpan / 2))))}
-              >
-                <ChevronLeft className="size-4" />
-              </Button>
-              <b className="min-w-20 text-center text-xs font-semibold">
-                {Number((start / 60).toFixed(1))} – {Number((end / 60).toFixed(1))} s
-              </b>
-              <Button
-                variant="outline"
-                size="icon-xs"
-                aria-label="向右平移视口"
-                title="向右平移半屏"
-                disabled={end >= total}
-                onClick={() => setViewStart(s => Math.min(maxStart, s + Math.max(60, Math.round(effectiveSpan / 2))))}
-              >
-                <ChevronRight className="size-4" />
-              </Button>
+              <span className="tl-line" />
             </div>
           </div>
+        ))}
 
-          {summary.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-              <span>本轮样本 · 点击定位首次触发</span>
-              {summary.map((r, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => jumpWithFilter('all', r.frame)}
-                  className="cursor-pointer rounded-md bg-[#eef7f5] px-2 py-1 text-xs font-medium text-primary transition-colors hover:bg-[#d9efeb] hover:underline"
-                >
-                  {r.label}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Lanes */}
-          <div
-            ref={lanesRef}
-            tabIndex={0}
-            aria-label="角色动作与增益时间轴"
-            style={{ '--needle': needlePct } as React.CSSProperties}
-            onPointerDown={e => {
-              const targetEl = e.target as HTMLElement
-              if (e.button !== 0 || targetEl.closest('.hit-nav, .fx-tabs, #hitFocus')) return
-              const pos = positionFromPointer(e)
-              if (pos != null) {
-                setScrubbing(true)
-                const rowEl = targetEl.closest('.fx-row') as HTMLElement | null
-                inspectFrame(pos, rowEl?.dataset.rowkey ?? null)
-              }
-            }}
-            onPointerUp={() => setScrubbing(false)}
-            onPointerCancel={() => setScrubbing(false)}
-            onPointerLeave={() => setScrubbing(false)}
-            onPointerMove={e => {
-              const targetEl = e.target as HTMLElement
-              if (targetEl.closest('.fx-tabs, #hitFocus')) return
-              const allowMove = scrubbing || (hoverFollow && e.pointerType !== 'touch')
-              if (!allowMove) return
-              const pos = positionFromPointer(e)
-              if (pos != null) {
-                const rowEl = targetEl.closest('.fx-row') as HTMLElement | null
-                inspectFrame(pos, rowEl?.dataset.rowkey ?? null)
-                const seg = targetEl.closest('[data-segment]') as HTMLElement | null
-                if (seg && Number(seg.dataset.segment) !== selectedHit) {
-                  setSelectedHit(Number(seg.dataset.segment))
-                }
-              }
-            }}
-            onWheel={e => {
-              if (!e.shiftKey) return
-              e.preventDefault()
-              const steps = [300, 600, 1200, ...(total > 1200 ? [total] : [])]
-              const curIdx = steps.findIndex(s => s >= effectiveSpan)
-              const nextIdx = clamp((curIdx < 0 ? steps.length - 1 : curIdx) + (e.deltaY > 0 ? 1 : -1), 0, steps.length - 1)
-              const nextSpan = steps[nextIdx]
-              setSpan(nextSpan)
-              setViewStart(clamp(Math.round(f - nextSpan / 2), 0, Math.max(0, total - nextSpan)))
-            }}
-            onKeyDown={e => {
-              if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-                e.preventDefault()
-                const step = e.shiftKey ? 15 : 1
-                inspectFrame(f + (e.key === 'ArrowLeft' ? -step : step))
-              } else if (e.key === '[' && prevHitFrame) {
-                e.preventDefault()
-                inspectFrame(prevHitFrame.frame)
-              } else if (e.key === ']' && nextHitFrame) {
-                e.preventDefault()
-                inspectFrame(nextHitFrame.frame)
-              } else if (e.key === ' ') {
-                e.preventDefault()
-                setHoverFollow(v => !v)
-              }
-            }}
-            onClick={e => {
-              const targetEl = e.target as HTMLElement
-              if (targetEl.closest('.hit-nav, .fx-tabs, #hitFocus')) return
-              const seg = targetEl.closest('[data-segment]') as HTMLElement | null
-              const jumpAttr = targetEl.closest('[data-jump]') as HTMLElement | null
-              const snap =
-                jumpAttr &&
-                (!e.detail || jumpAttr.matches('.fx-name, .instant, [data-segment]'))
-              const pos = snap ? Number(jumpAttr.dataset.jump) : positionFromPointer(e)
-              if (pos == null) return
-              const rowEl = targetEl.closest('.fx-row') as HTMLElement | null
-              inspectFrame(pos, rowEl?.dataset.rowkey ?? null)
-              if (seg) setSelectedHit(Number(seg.dataset.segment))
-            }}
-            className="tl-lanes rounded-2xl bg-[#f5f8f9] p-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {/* Ruler */}
-            <div className="tl-row text-muted-foreground">
-              <b>角色动作</b>
-              <div ref={scaleRef} className="tl-scale flex justify-between pb-1.5 text-[11px]">
-                {[0, 1, 2, 3, 4].map(i => (
-                  <span
-                    key={i}
-                    className={
-                      i > 0 && i < 4
-                        ? 'absolute -translate-x-1/2'
-                        : undefined
-                    }
-                    style={i === 1 ? { left: '25%' } : i === 2 ? { left: '50%' } : i === 3 ? { left: '75%' } : undefined}
-                  >
-                    {Number(((start + (pageLength * i) / 4) / 60).toFixed(2))}s
-                  </span>
-                ))}
-                <span className="tl-line" />
-              </div>
-            </div>
-
-            {/* Character rows */}
-            {chars.map((c, i) => (
-              <div key={c.id} className={cn('tl-row', c.element)}>
-                <strong className="truncate pr-1.5 text-[var(--tone)]">{compactName(c.name)}</strong>
-                <div className="tl-track">
-                  {pageGroups
-                    .filter(g => g.index === i)
-                    .map((g, gi) => {
-                      const label = turnLabel(g, start, end)
-                      const title = `${clock(g.start)} – ${clock(g.end)} · ${c.name} ${label}`
-                      const actStart = Math.max(start, g.start)
-                      const actSpan = Math.max(1, Math.min(end, g.end) - actStart)
-                      return (
-                        <button
-                          key={gi}
-                          type="button"
-                          title={title}
-                          aria-label={title}
-                          data-jump={Math.min(end - 1, Math.max(g.actions[0]?.frame ?? g.start, start))}
-                          style={{
-                            left: leftPct(g.start) + '%',
-                            width: leftPct(g.end) - leftPct(g.start) + '%',
-                          }}
-                          className={cn(
-                            'tl-action cursor-pointer',
-                            g.start <= f && f < g.end && 'lit'
-                          )}
-                        >
-                          {g.actions
-                            .filter(a => a.frame >= start && a.frame < end)
-                            .map((a, ai) => (
-                              <i
-                                key={ai}
-                                style={{ left: (100 * (a.frame - actStart)) / actSpan + '%' }}
-                              />
-                            ))}
-                          <span title={label}>{label}</span>
-                        </button>
-                      )
-                    })}
-                  <span className="tl-line" />
-                </div>
-              </div>
-            ))}
-
-            {/* Hit marks lane */}
-            {hitFrames.length > 0 && (
-              <>
-                <div className="tl-row tl-damage my-1.5 text-muted-foreground">
-                  <div className="hit-nav flex items-center gap-0.5">
-                    <b className="mr-0.5 text-foreground/85">逐击增益</b>
-                    <button
-                      type="button"
-                      aria-label="上一命中帧"
-                      title="上一命中帧"
-                      disabled={!prevHitFrame}
-                      onClick={() => {
-                        if (prevHitFrame) inspectFrame(prevHitFrame.frame)
-                      }}
-                      className="cursor-pointer rounded p-0.5 text-primary hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      <ChevronLeft className="size-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="下一命中帧"
-                      title="下一命中帧"
-                      disabled={!nextHitFrame}
-                      onClick={() => {
-                        if (nextHitFrame) inspectFrame(nextHitFrame.frame)
-                      }}
-                      className="cursor-pointer rounded p-0.5 text-primary hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      <ChevronRight className="size-3.5" />
-                    </button>
-                  </div>
-
+        {hitFrames.length > 0 && (
+          <div className="tl-row tl-damage">
+            <b className="sr-only">逐击增益</b>
+            <div ref={damageTrackRef} className="tl-track" style={{ height: hitStackLayout.height + 'px' }}>
+              {pageHits.map(({ frame, data }, idx) => {
+                const isCurrent = latestHits?.[0]?.frame === frame
+                return (
                   <div
-                    ref={damageTrackRef}
-                    className="tl-track border-b border-[#dce7e9]"
-                    style={{ height: hitStackLayout.height + 'px' }}
+                    key={frame}
+                    data-jump={frame}
+                    className={cn('hit-mark', isCurrent && 'current')}
+                    style={{
+                      left: leftPct(frame) + '%',
+                      top: hitStackLayout.tops[idx] ?? '0%',
+                      height: hitStackLayout.heights[idx] ?? '100%',
+                    }}
                   >
-                    {pageHits.map(({ frame, data }, idx) => {
-                      const isCurrent = latestHits && latestHits[0]?.frame === frame
-                      return (
-                        <div
-                          key={frame}
-                          data-jump={frame}
-                          className={cn('hit-mark', isCurrent && 'current')}
-                          style={{
-                            left: leftPct(frame) + '%',
-                            top: hitStackLayout.tops[idx] ?? '0%',
-                            height: hitStackLayout.heights[idx] ?? '100%',
-                          }}
-                        >
-                          {data.map((h, hi) => (
-                            <button
-                              key={hi}
-                              type="button"
-                              className={cn(hitKind(h), 'cursor-pointer')}
-                              data-segment={hi}
-                              data-jump={frame}
-                              aria-pressed={isCurrent && selectedHit === hi ? 'true' : undefined}
-                              aria-label={`${clock(frame)} ${names[h.index]} ${hitLabel(h)} ${fmt(h.damage)}`}
-                              onFocus={e => {
-                                if (e.target.matches(':focus-visible')) {
-                                  inspectFrame(frame)
-                                  setSelectedHit(hi)
-                                }
-                              }}
-                            />
-                          ))}
-                        </div>
-                      )
-                    })}
-                    <span className="tl-line" />
+                    {data.map((h, hi) => (
+                      <button
+                        key={hi}
+                        type="button"
+                        className={cn(hitKind(h), chars[h.index]?.element)}
+                        data-segment={hi}
+                        data-jump={frame}
+                        aria-pressed={isCurrent && selectedHit === hi ? 'true' : undefined}
+                        aria-label={`${clock(frame)} ${names[h.index]} ${hitLabel(h)} ${fmt(h.damage)}`}
+                        onFocus={e => {
+                          if (e.target.matches(':focus-visible')) {
+                            inspectFrame(frame)
+                            setChosenHit(h)
+                          }
+                        }}
+                      />
+                    ))}
                   </div>
-                </div>
+                )
+              })}
+              <span className="tl-line" />
+            </div>
+          </div>
+        )}
+      </div>
 
-                {/* Hit focus box */}
+      {hitFrames.length > 0 && (
+        <div className="rotation-readout">
+          <img src="/lab-star.webp" alt="" />
+          <button
+            type="button"
+            aria-label="上一命中帧"
+            disabled={!prevHitFrame}
+            className="rotation-step"
+            onClick={() => inspectFrame(prevHitFrame.frame)}
+          >
+            <ChevronLeft />
+          </button>
+          {selectedHitObj ? (
+            <button
+              type="button"
+              title="查看本击完整计算"
+              onClick={openFrameModal}
+              className={cn('rotation-selected', hitElement, stellar && 'stellar')}
+            >
+              <time>{(selectedHitObj.frame / 60).toFixed(2)} s</time>
+              <span>{selectedHitObj.shared ? '多人共算' : names[selectedHitObj.index]}</span>
+              <span className="rotation-reaction">
+                {stellar
+                  ? <Sparkle aria-hidden="true" className="rotation-element" fill="currentColor" />
+                  : <ElementIcon element={hitElement} className="rotation-element" />}
+                {hitLabel(selectedHitObj)}
+              </span>
+              <b>{fmt(selectedHitObj.damage)}</b>
+            </button>
+          ) : (
+            <button type="button" onClick={() => inspectFrame(hitFrames[0].frame)}>
+              首击 {clock(hitFrames[0].frame)}
+            </button>
+          )}
+          <button
+            type="button"
+            aria-label="下一命中帧"
+            disabled={!nextHitFrame}
+            className="rotation-step"
+            onClick={() => inspectFrame(nextHitFrame.frame)}
+          >
+            <ChevronRight />
+          </button>
+          <img src="/lab-star.webp" alt="" />
+        </div>
+      )}
+
+      <div className="rotation-details space-y-4">
+        {recoveryRows.length > 0 && (
+          <Collapsible open={recoveryOpen} onOpenChange={setRecoveryOpen} className="pb-1">
+            <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-primary hover:underline">
+              <ChevronDown
+                className={cn('size-4 transition-transform duration-150', recoveryOpen && 'rotate-180')}
+              />
+              本场动态调整 · {recoveryRows.length} 次
+            </CollapsibleTrigger>
+            <CollapsibleContent className="mt-2 space-y-2">
+              <div className="text-xs text-muted-foreground">
+                点击记录锁定决策帧。能量为该角色出招前的数值，在途按前台接球预估，尚未到账。
+                {recoveryRows.some(r => r.kind === 'favonius') && '队友缺能也可能触发西风补 A。'}
+              </div>
+              <div className="max-h-60 space-y-1 overflow-y-auto rounded-xl border border-border p-1.5 thin-scrollbar">
+                {recoveryRows.map(({ frame, kind, index, energy, max, incoming }, idx) => {
+                  const now = energy < max && Number(energy.toFixed(2)) >= max ? '<' + max : Number(energy.toFixed(2))
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => jumpWithFilter(available ? 'energy' : 'all', frame)}
+                      className="grid w-full cursor-pointer grid-cols-[90px_1fr] sm:grid-cols-[123px_1.3fr_1fr] items-center gap-x-3 gap-y-0.5 rounded-lg px-2.5 py-1.5 text-left text-xs odd:bg-muted/70 hover:bg-[#e4f5f2] transition-colors"
+                    >
+                      <span className="font-medium text-primary">
+                        {clock(frame)} <small className="font-normal text-muted-foreground">{frame} 帧</small>
+                      </span>
+                      <span className="flex flex-wrap gap-x-2">
+                        <b className={cn(chars[index].element, 'text-[var(--tone)] min-w-[78px]')}>
+                          {compactName(chars[index].name)}
+                        </b>
+                        <span>{decisionsLabel[kind]}</span>
+                      </span>
+                      <span className="col-span-2 sm:col-span-1 flex gap-3 text-muted-foreground">
+                        {max > 0 ? (
+                          <>
+                            <span>能量 {now} / {max}</span>
+                            <span>在途 {Number(incoming.toFixed(2))}</span>
+                          </>
+                        ) : (
+                          '不使用元素能量'
+                        )}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
+        )}
+
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.32fr)_minmax(370px,1fr)]">
+          {/* Left Main Timeline */}
+          <div className="min-w-0 space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="w-24">
+                <Select
+                  value={String(effectiveSpan)}
+                  onValueChange={v => zoomTo(Number(v))}
+                >
+                  <SelectTrigger size="sm" aria-label="时间轴缩放" className="h-8 text-xs">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {zoomSteps.map(step => (
+                      <SelectItem key={step} value={String(step)}>
+                        {step === total ? `全场 (${seconds}s)` : `${step / 60} 秒`}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button
+                variant={hoverFollow ? 'secondary' : 'outline'}
+                size="xs"
+                aria-pressed={hoverFollow}
+                title="开启后鼠标移动自动跟随帧；关闭时需点击或拖动时间轴，避免移向右侧面板时跳帧"
+                onClick={() => setHoverFollow(v => !v)}
+                className="h-8 text-xs"
+              >
+                <MousePointer className="size-3.5" />
+                {hoverFollow ? '悬停跟随：开' : '点击/拖动定位'}
+              </Button>
+              {peakHit && (
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  title={`跳至本场最高单次伤害 (${fmt(peakHit.damage)})`}
+                  onClick={() => jumpWithFilter('all', peakHit.frame)}
+                  className="h-8 text-xs text-primary"
+                >
+                  <Crosshair className="size-3.5" />
+                  最高伤 {clock(peakHit.frame)}
+                </Button>
+              )}
+              {firstSkippedQ && (
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  title={`跳至首次 Q 未就绪 (${chars[firstSkippedQ.index]?.name})`}
+                  onClick={() => jumpWithFilter(available ? 'energy' : 'all', firstSkippedQ.frame)}
+                  className="h-8 text-xs text-[#a65618]"
+                >
+                  首次漏Q {clock(firstSkippedQ.frame)}
+                </Button>
+              )}
+              <div className="ml-auto flex items-center gap-1 whitespace-nowrap text-[13px]">
+                <Button
+                  variant="outline"
+                  size="icon-xs"
+                  aria-label="向左平移视口"
+                  title="向左平移半屏"
+                  disabled={start === 0}
+                  onClick={() => pan(-1)}
+                >
+                  <ChevronLeft className="size-4" />
+                </Button>
+                <b className="min-w-20 text-center text-xs font-semibold">
+                  {Number((start / 60).toFixed(1))} – {Number((end / 60).toFixed(1))} s
+                </b>
+                <Button
+                  variant="outline"
+                  size="icon-xs"
+                  aria-label="向右平移视口"
+                  title="向右平移半屏"
+                  disabled={end >= total}
+                  onClick={() => pan(1)}
+                >
+                  <ChevronRight className="size-4" />
+                </Button>
+              </div>
+            </div>
+
+            {summary.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                <span>本轮样本 · 点击定位首次触发</span>
+                {summary.map((r, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => jumpWithFilter('all', r.frame)}
+                    className="cursor-pointer rounded-md bg-[#eef7f5] px-2 py-1 text-xs font-medium text-primary transition-colors hover:bg-[#d9efeb] hover:underline"
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div
+              ref={effectsRef}
+              {...trackInteraction}
+              aria-label="增益效果时间轴"
+              className="tl-lanes rounded-2xl bg-[#f5f8f9] p-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {hitFrames.length > 0 && (
                 <div
                   id="hitFocus"
                   className="rounded-xl border border-border bg-white px-3 py-2 text-xs"
@@ -870,7 +932,7 @@ export function TimelineView({
                                 aria-pressed={active}
                                 aria-label={`${names[h.index]} · ${hitLabel(h)} · 目标 ${h.target} · ${fmt(h.damage)}`}
                                 onClick={() => {
-                                  setSelectedHit(hi)
+                                  setChosenHit(h)
                                   inspectFrame(latestHits[0].frame)
                                 }}
                                 className={cn(
@@ -918,539 +980,532 @@ export function TimelineView({
                     </>
                   )}
                 </div>
-              </>
-            )}
-
-            {/* Effect Filter Tabs */}
-            <div className="fx-tabs mt-2.5 flex flex-wrap gap-1 border-t border-border pt-2.5">
-              {choices.map(([k, label]) => (
-                <button
-                  key={k}
-                  type="button"
-                  aria-pressed={filter === k}
-                  onClick={() => setFilter(k)}
-                  className={cn(
-                    'cursor-pointer rounded-md px-2.5 py-1 text-xs transition-colors',
-                    filter === k
-                      ? 'bg-[#d9efeb] font-semibold text-[#076960]'
-                      : 'text-muted-foreground hover:bg-white/70 hover:text-foreground'
-                  )}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            {/* Effect Rows */}
-            <div className="mt-1.5 max-h-[340px] overflow-y-auto overflow-x-hidden pr-1 thin-scrollbar">
-              {rows.length ? (
-                rows.map((row, ri) => {
-                  const rowKey = [row.kind, row.source, row.label].join('/')
-                  const owner =
-                    row.source == null || row.label.startsWith(chars[row.source].name + ' · ')
-                      ? ''
-                      : chars[row.source].name + ' · '
-                  const title = owner + row.label
-                  const repeated = rows.some(r => r !== row && r.label === row.label)
-                  const label = (repeated ? owner : '') + row.label.replace(/ · ([24])件套/, ' $1件')
-                  const tone =
-                    row.kind === 'aura' && elementSlot[row.key]
-                      ? row.key
-                      : row.source != null
-                        ? chars[row.source].element
-                        : ''
-                  const isLit = row.items.some(e => e.start <= f && f < e.end)
-                  return (
-                    <div
-                      key={`${rowKey}-${ri}`}
-                      data-rowkey={rowKey}
-                      className={cn('tl-row fx-row', `fx-${row.kind}`, tone, isLit && 'lit')}
-                    >
-                      <button
-                        type="button"
-                        title={title}
-                        data-jump={row.start}
-                        className={cn(
-                          'flex cursor-pointer items-center gap-1.5 py-0.5 pr-2 text-left text-[11.5px] leading-5 transition-colors hover:text-[var(--fx)]',
-                          isLit ? 'font-semibold text-[var(--fx)]' : 'text-[#506274]'
-                        )}
-                      >
-                        <i className="size-1.5 shrink-0 rounded-[2px] bg-[var(--fx)]" />
-                        <span className="truncate">{label}</span>
-                      </button>
-                      <div className="tl-track">
-                        {row.spans.map((g, gi) => {
-                          const tip =
-                            title +
-                            ' · ' +
-                            clock(g.start) +
-                            (g.instant ? '' : ' – ' + clock(g.end))
-                          return (
-                            <button
-                              key={gi}
-                              type="button"
-                              aria-label={tip}
-                              title={tip}
-                              data-jump={Math.max(start, g.start)}
-                              className={cn('fx-span cursor-pointer', g.instant && 'instant')}
-                              style={{
-                                left: leftPct(g.start) + '%',
-                                width: leftPct(g.end) - leftPct(g.start) + '%',
-                              }}
-                            />
-                          )
-                        })}
-                        <span className="tl-line" />
-                      </div>
-                    </div>
-                  )
-                })
-              ) : (
-                <div className="py-3 text-xs text-muted-foreground">这段时间没有相应的效果记录。</div>
               )}
-            </div>
-          </div>
-
-          <div className="text-xs leading-relaxed text-muted-foreground">
-            {filter === 'energy'
-              ? 'Q 色条表示资源与冷却就绪，微粒色条表示飞行时间。菱形标记施放、接球或直接回能。'
-              : filter === 'aura'
-                ? '色条表示每个目标帧末的元素底，菱形标出触发反应的人和时刻。点击菱形查看该帧。'
-                : '快捷键：←/→ 逐帧、Shift+←/→ 步进 15 帧、[/] 上下命中帧、Shift+滚轮缩放。'}
-          </div>
-
-          {available && (
-            <div className="flex flex-wrap gap-2">
-              <Button
-                variant="secondary"
-                size="xs"
-                className="bg-[#edf6f5] text-[#11736c] hover:bg-[#ddf1ee]"
-                onClick={() => {
-                  if (onOpenLedgerTab) onOpenLedgerTab('energy')
-                  else energySectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-                }}
-              >
-                能量与爆发 {onOpenLedgerTab ? '→' : '↓'}
-              </Button>
-              <Button
-                variant="secondary"
-                size="xs"
-                className="bg-[#edf6f5] text-[#11736c] hover:bg-[#ddf1ee]"
-                onClick={() => {
-                  if (onOpenLedgerTab) onOpenLedgerTab('aura')
-                  else auraSectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-                }}
-              >
-                元素底与反应 {onOpenLedgerTab ? '→' : '↓'}
-              </Button>
-            </div>
-          )}
-        </div>
-
-        {/* Right Sticky Frame Inspector */}
-        <aside className="min-w-0 rounded-2xl border border-border bg-white p-3.5 text-xs space-y-2.5 lg:sticky lg:top-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <strong className="text-[15px] font-semibold">实时面板</strong>
-            <b className="text-primary">{clock(f)} · {f} 帧</b>
-            <form onSubmit={handleJumpSubmit} className="ml-auto flex items-center gap-1">
-              <Input
-                value={jumpInput}
-                onChange={e => setJumpInput(e.target.value)}
-                placeholder="跳至秒/F帧"
-                aria-label="跳转至指定秒数或帧号"
-                className="h-7 w-22 px-2 text-xs"
-              />
-              <Button type="submit" variant="outline" size="xs" className="h-7 px-2">
-                跳转
-              </Button>
-            </form>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="icon-xs"
-              aria-label="上一帧"
-              disabled={f === 0}
-              onClick={() => inspectFrame(f - 1)}
-            >
-              <ChevronLeft className="size-4" />
-            </Button>
-            <Slider
-              aria-label="选中帧"
-              min={0}
-              max={limit}
-              step={1}
-              value={[f]}
-              onValueChange={([val]) => inspectFrame(val)}
-              className="flex-1"
-            />
-            <Button
-              variant="outline"
-              size="icon-xs"
-              aria-label="下一帧"
-              disabled={f === limit}
-              onClick={() => inspectFrame(f + 1)}
-            >
-              <ChevronRight className="size-4" />
-            </Button>
-          </div>
-
-          <div className="flex min-h-5 items-center gap-2 text-[#43566a]">
-            <span>
-              {chars[activeIndex]?.name ?? ''}　
-              {currentAction
-                ? `${clock(currentAction.frame)}　${seqNames[currentAction.action] ?? currentAction.action}`
-                : '开场'}
-            </span>
-            {latestHits && (
-              <button
-                type="button"
-                onClick={openFrameModal}
-                className="ml-auto cursor-pointer whitespace-nowrap font-medium text-primary hover:underline"
-              >
-                {latestHits[0].frame === f ? '本帧' : '上次 ' + clock(latestHits[0].frame)} ·{' '}
-                {latestHits.length} 次命中 ›
-              </button>
-            )}
-          </div>
-
-          {available ? (
-            <>
-              <div className="space-y-0.5">
-                <div className="grid grid-cols-[6.3em_repeat(4,minmax(0,1fr))] items-center rounded-md bg-muted px-1 py-1 text-center font-semibold">
-                  <span className="text-left text-muted-foreground font-medium">角色</span>
-                  {chars.map((c, i) => (
-                    <span
-                      key={c.id}
-                      className={cn(
-                        c.element,
-                        'truncate rounded px-0.5 py-0.5 leading-tight',
-                        i === activeIndex ? 'bg-[var(--tone)] text-white' : 'text-[var(--tone)]'
-                      )}
-                    >
-                      {compactName(c.name)}
-                    </span>
-                  ))}
-                </div>
-
-                {liveStatMeta.main.map(([label, k, rate, group], idx) => (
-                  <LiveStatRow
-                    key={idx}
-                    label={label}
-                    k={k}
-                    rate={rate}
-                    group={group}
-                    chars={chars}
-                    initialPlayers={initialPlayers}
-                    currentPlayers={currentPlayers}
-                  />
+              {/* Effect Filter Tabs */}
+              <div className="fx-tabs mt-2.5 flex flex-wrap gap-1 border-t border-border pt-2.5">
+                {choices.map(([k, label]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={filter === k}
+                    onClick={() => setFilter(k)}
+                    className={cn(
+                      'cursor-pointer rounded-md px-2.5 py-1 text-xs transition-colors',
+                      filter === k
+                        ? 'bg-[#d9efeb] font-semibold text-[#076960]'
+                        : 'text-muted-foreground hover:bg-white/70 hover:text-foreground'
+                    )}
+                  >
+                    {label}
+                  </button>
                 ))}
+              </div>
 
-                {/* Live Burst status */}
-                {sample.energy && (
-                  <div className="border-t border-[#edf1f3] pt-0.5">
-                    {['Q 资源', 'Q 冷却', 'Q 状态'].map((rowLabel, rowKind) => (
+              {/* Effect Rows */}
+              <div className="mt-1.5 max-h-[340px] overflow-y-auto overflow-x-hidden pr-1 thin-scrollbar">
+                {rows.length ? (
+                  rows.map((row, ri) => {
+                    const rowKey = [row.kind, row.source, row.label].join('/')
+                    const owner =
+                      row.source == null || row.label.startsWith(chars[row.source].name + ' · ')
+                        ? ''
+                        : chars[row.source].name + ' · '
+                    const title = owner + row.label
+                    const repeated = rows.some(r => r !== row && r.label === row.label)
+                    const label = (repeated ? owner : '') + row.label.replace(/ · ([24])件套/, ' $1件')
+                    const tone =
+                      row.kind === 'aura' && elementSlot[row.key]
+                        ? row.key
+                        : row.source != null
+                          ? chars[row.source].element
+                          : ''
+                    const isLit = row.items.some(e => e.start <= f && f < e.end)
+                    return (
                       <div
-                        key={rowLabel}
-                        className="grid min-h-6 grid-cols-[6.3em_repeat(4,minmax(0,1fr))] items-center border-b border-[#edf1f3] px-1 text-right"
+                        key={`${rowKey}-${ri}`}
+                        data-rowkey={rowKey}
+                        className={cn('tl-row fx-row', `fx-${row.kind}`, tone, isLit && 'lit')}
                       >
-                        <span className="text-left text-muted-foreground">{rowLabel}</span>
-                        {chars.map((c, i) => {
-                          const q = atFrame(trace.bursts[i], f)
-                          const inCast = sample.energy.players[i].pending.some(
-                            ([a, b]) => f >= a && f < b
-                          )
-                          const small = qIndependent(q.mode)
-                          const seal = seals.find(
-                            e => e.recipient === i && e.start <= f && f < e.end
-                          )
-                          if (rowKind === 0) {
+                        <button
+                          type="button"
+                          title={title}
+                          data-jump={row.start}
+                          className={cn(
+                            'fx-name flex cursor-pointer items-center gap-1.5 py-0.5 pr-2 text-left text-[11.5px] leading-5 transition-colors hover:text-[var(--fx)]',
+                            isLit ? 'font-semibold text-[var(--fx)]' : 'text-[#506274]'
+                          )}
+                        >
+                          <i className="size-1.5 shrink-0 rounded-[2px] bg-[var(--fx)]" />
+                          <span className="truncate">{label}</span>
+                        </button>
+                        <div className="tl-track">
+                          {row.spans.map((g, gi) => {
+                            const tip =
+                              title +
+                              ' · ' +
+                              clock(g.start) +
+                              (g.instant ? '' : ' – ' + clock(g.end))
                             return (
-                              <span
-                                key={c.id}
-                                title={`${qResource(c.id)} ${Number(q.value.toFixed(2))} / ${q.max}，${qLabels[q.mode]} 需要 ${q.need}`}
-                                className="font-medium whitespace-nowrap"
-                              >
-                                {qCurrent(q)}/{q.max}
-                              </span>
+                              <button
+                                key={gi}
+                                type="button"
+                                aria-label={tip}
+                                title={tip}
+                                data-jump={Math.max(start, g.start)}
+                                className={cn('fx-span cursor-pointer', g.instant && 'instant')}
+                                style={{
+                                  left: leftPct(g.start) + '%',
+                                  width: leftPct(g.end) - leftPct(g.start) + '%',
+                                }}
+                              />
                             )
-                          }
-                          if (rowKind === 1) {
-                            return (
-                              <span
-                                key={c.id}
-                                title={`普通 Q 冷却。${small ? '当前特殊 Q 独立结算。' : ''}${q.until > f ? `按当前冷却将于 ${clock(q.until)} 结束。` : ''}`}
-                                className="font-medium whitespace-nowrap"
-                              >
-                                {inCast ? '待起算' : q.until > f ? clock(q.until - f) : '0s'}
-                              </span>
-                            )
-                          }
-                          let statusText = inCast
-                            ? '施放中'
-                            : q.ready
-                              ? q.mode === 'flash'
-                                ? '强化就绪'
-                                : small
-                                  ? '小Q就绪'
-                                  : '就绪'
-                              : q.charges < 1 && !small
-                                ? '冷却中'
-                                : qShortfall(q) || '未就绪'
-                          let statusCls =
-                            !inCast && q.ready
-                              ? 'text-[#08765d]'
-                              : !inCast && q.value < q.need
-                                ? 'text-[#a65618]'
-                                : ''
-                          if (seal) {
-                            const meter = atFrame(trace.seal ?? [], f)
-                            statusText = meter ? `封存 ${meter.progress}/${meter.total}` : '封存中'
-                            statusCls = 'text-[#a65618]'
-                          }
-                          return (
-                            <span key={c.id} className={cn('font-medium whitespace-nowrap', statusCls)}>
-                              {statusText}
-                            </span>
-                          )
-                        })}
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <Collapsible open={moreStatsOpen} onOpenChange={setMoreStatsOpen} className="pt-1.5">
-                  <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-primary hover:underline">
-                    <ChevronDown
-                      className={cn('size-3.5 transition-transform', moreStatsOpen && 'rotate-180')}
-                    />
-                    全部元素伤害、生命上限与防御
-                  </CollapsibleTrigger>
-                  <CollapsibleContent className="pt-1">
-                    {liveStatMeta.more.map(([label, k, rate, group], idx) => (
-                      <LiveStatRow
-                        key={idx}
-                        label={label}
-                        k={k}
-                        rate={rate}
-                        group={group}
-                        chars={chars}
-                        initialPlayers={initialPlayers}
-                        currentPlayers={currentPlayers}
-                      />
-                    ))}
-                  </CollapsibleContent>
-                </Collapsible>
-
-                <div className="pt-1 text-[11px] leading-relaxed text-muted-foreground">
-                  <i className="not-italic font-semibold text-[#007b55]">绿色</i>、
-                  <em className="not-italic font-semibold text-[#bf510f]">橙色</em>
-                  表示较开场提高、降低。星、月反应增伤单列，不含精通、独立倍率与特定招式加成。—
-                  表示本轮未涉及或缺少记录。
-                </div>
-              </div>
-
-              {/* Enemy status */}
-              <div className="space-y-1 rounded-lg bg-muted px-2.5 py-2 text-[#576878]">
-                {Object.entries(trace.enemies).map(([id, row]) => {
-                  const cur = atFrame(row, f)
-                  const base = row[0].data
-                  const changed = resistanceKeys.flatMap((e, i) => {
-                    const label = i === 0 ? '防御修正' : elementNames[e] + '抗'
-                    if (Math.abs(cur[i] - base[i]) < 1e-7) return []
-                    return [`${label} ${dec(base[i] * 100)}% → ${dec(cur[i] * 100)}%`]
-                  })
-                  const full = resistanceKeys
-                    .map((e, i) => (i === 0 ? '防御修正' : elementNames[e] + '抗') + ' ' + pct(cur[i]))
-                    .join('　')
-                  const bottom = trace.auras?.[id]
-                    ? auraText(atFrame(trace.auras[id], f))
-                    : '未记录'
-                  return (
-                    <div key={id} title={full}>
-                      目标 {id}　<b className="font-semibold text-[#08736e]">元素底 {bottom}</b>　
-                      {changed.length ? (
-                        <b className="font-semibold text-[#08736e]">{changed.join('　')}</b>
-                      ) : (
-                        '抗性与防御无变化'
-                      )}
-                    </div>
-                  )
-                })}
-                {resistanceNotes(trace, f, latestHits) && (
-                  <div className="text-[#9d5316]">{resistanceNotes(trace, f, latestHits)}</div>
-                )}
-              </div>
-            </>
-          ) : (
-            <div className="rounded-lg bg-[#fff7e7] px-3 py-2 text-xs text-[#815c2b]">
-              {trace.warning ?? '本次回放缺少完整面板。'}
-            </div>
-          )}
-
-          {/* Now Effects */}
-          <div className="pt-1">
-            <div className="mb-1 text-[13px] font-semibold">
-              当前效果
-              <span className="ml-1.5 text-xs font-normal text-muted-foreground">
-                {groupedActiveEffects.length ? `· ${groupedActiveEffects.length}` : ''}
-              </span>
-            </div>
-            <div className="max-h-40 divide-y divide-[#edf1f3] overflow-y-auto thin-scrollbar">
-              {groupedActiveEffects.length ? (
-                groupedActiveEffects.map((list, i) => {
-                  const e = list[0]
-                  const effectNames = new Set(
-                    list
-                      .map(item => {
-                        const by = item.source == null ? '' : chars[item.source]?.name
-                        const dst =
-                          item.recipient != null && item.recipient !== item.source
-                            ? chars[item.recipient]?.name
-                            : ''
-                        return [by, dst, item.target != null ? '目标 ' + item.target : '']
-                          .filter(Boolean)
-                          .join(' → ')
-                      })
-                      .filter(Boolean)
-                  )
-                  const who =
-                    e.target == null &&
-                    list.length >= 4 &&
-                    new Set(list.map(x => x.recipient)).size === 4
-                      ? (e.source != null ? chars[e.source].name + ' → ' : '') + '全队'
-                      : [...effectNames].join('、')
-                  const timeStr =
-                    e.end - e.start === 1 ? '瞬时' : `${clock(e.start)} – ${clock(e.end)}`
-                  return (
-                    <div
-                      key={i}
-                      className={cn(`fx-${e.kind}`, 'flex items-baseline gap-2 py-1.5 leading-snug')}
-                    >
-                      <i className="w-10 shrink-0 rounded bg-[color-mix(in_srgb,var(--fx)_12%,white)] py-0.5 text-center text-[11px] font-semibold not-italic text-[var(--fx)]">
-                        {typesMap[e.kind] ?? (e.kind === 'energy' ? '能量' : '附着')}
-                      </i>
-                      <div className="min-w-0 break-words">
-                        <strong>{e.label}</strong> {e.detail}
-                        <div className="text-[11px] text-muted-foreground">
-                          {who}　{timeStr}
+                          })}
+                          <span className="tl-line" />
                         </div>
                       </div>
-                    </div>
-                  )
-                })
-              ) : (
-                <div className="py-1 text-muted-foreground">此帧没有记录到额外效果。</div>
-              )}
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <div className="text-xs leading-relaxed text-muted-foreground">
-        面板取单轮样本每帧结束时的数值，每秒 60
-        帧。图中仅列出可识别的效果。点击「查看公式」核对命中时的快照、增益和实际伤害。
-      </div>
-
-      {available && embedLedgers && (
-        <>
-          <div ref={energySectionRef}>
-            <EnergyPanelView
-              sample={sample}
-              chars={chars}
-              onJump={frame => jumpWithFilter('energy', frame)}
-            />
-          </div>
-
-          <div ref={auraSectionRef} className="mt-5 border-t border-border pt-5 space-y-3">
-            <h3 className="text-base font-semibold">元素底与反应</h3>
-            <AuraLogView
-              hits={sample.hits}
-              chars={chars}
-              totalFrames={total}
-              onJump={frame => jumpWithFilter('aura', frame)}
-              actions={actions}
-              extended={extended}
-            />
-          </div>
-        </>
-      )}
-
-      {/* Action Sequence Breakdown */}
-      <div className="pt-2 space-y-2">
-        <h3 className="text-[15px] font-semibold">动作明细</h3>
-        <div className="divide-y divide-[#edf1f3]">
-          {pageGroups.map((g, gi) => {
-            const c = chars[g.index]
-            const moves = []
-            for (const a of g.actions.filter(x => x.frame >= start && x.frame < end)) {
-              const tail = moves.at(-1)
-              if (tail?.name === a.action) tail.frames.push(a.frame)
-              else moves.push({ name: a.action, frames: [a.frame] })
-            }
-            return (
-              <div
-                key={gi}
-                className={cn(
-                  c.element,
-                  'grid grid-cols-[56px_72px_1fr] sm:grid-cols-[78px_100px_1fr] items-center gap-y-1 py-2 text-[13px]'
-                )}
-              >
-                <time className="text-muted-foreground">
-                  {g.start < start ? '延续' : clock(g.start)}
-                </time>
-                <strong className="text-[var(--tone)]">{c.name}</strong>
-                <div className="flex flex-wrap items-center gap-1.5 text-[#8497a6]">
-                  {moves.length
-                    ? moves.map((a, mi) => {
-                        const label =
-                          (seqNames[a.name] ?? a.name) +
-                          (a.frames.length > 1 ? ' ×' + a.frames.length : '')
-                        return (
-                          <React.Fragment key={mi}>
-                            {mi > 0 && <span>›</span>}
-                            <button
-                              type="button"
-                              title={a.frames.map(clock).join('、')}
-                              onClick={() => {
-                                const moveId = `${gi}-${mi}`
-                                const idx = (moveCounters[moveId] ?? 0) % a.frames.length
-                                setMoveCounters(m => ({ ...m, [moveId]: idx + 1 }))
-                                setMoveNotice(n => ({
-                                  ...n,
-                                  [gi]: `${label}　${a.frames
-                                    .map((v, k) => (k === idx ? '[' + clock(v) + ']' : clock(v)))
-                                    .join('、')}`,
-                                }))
-                                inspectFrame(a.frames[idx], null, true)
-                                lanesRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-                              }}
-                              className={cn(
-                                'cursor-pointer rounded-md px-2 py-1 text-xs transition-all active:scale-95',
-                                a.name === 'burst'
-                                  ? 'bg-[var(--tone)] text-white hover:brightness-110'
-                                  : a.name === 'skill'
-                                    ? 'bg-[var(--pastel)] text-[var(--tone)] hover:brightness-95'
-                                    : 'bg-[#f2f5f7] text-[#43566a] hover:bg-[#e5ecf0]'
-                              )}
-                            >
-                              {label}
-                            </button>
-                          </React.Fragment>
-                        )
-                      })
-                    : '等待下一动作'}
-                </div>
-                {moveNotice[gi] && (
-                  <div className="col-start-3 text-xs text-muted-foreground">{moveNotice[gi]}</div>
+                    )
+                  })
+                ) : (
+                  <div className="py-3 text-xs text-muted-foreground">这段时间没有相应的效果记录。</div>
                 )}
               </div>
-            )
-          })}
+            </div>
+
+            <div className="text-xs leading-relaxed text-muted-foreground">
+              {filter === 'energy'
+                ? 'Q 色条表示资源与冷却就绪，微粒色条表示飞行时间。菱形标记施放、接球或直接回能。'
+                : filter === 'aura'
+                  ? '色条表示每个目标帧末的元素底，菱形标出触发反应的人和时刻。点击菱形查看该帧。'
+                  : '快捷键：←/→ 逐帧、Shift+←/→ 步进 15 帧、[/] 上下命中帧、Shift+滚轮缩放。'}
+            </div>
+
+            {available && (
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="secondary"
+                  size="xs"
+                  className="bg-[#edf6f5] text-[#11736c] hover:bg-[#ddf1ee]"
+                  onClick={() => {
+                    if (onOpenLedgerTab) onOpenLedgerTab('energy')
+                    else energySectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+                  }}
+                >
+                  能量与爆发 {onOpenLedgerTab ? '→' : '↓'}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="xs"
+                  className="bg-[#edf6f5] text-[#11736c] hover:bg-[#ddf1ee]"
+                  onClick={() => {
+                    if (onOpenLedgerTab) onOpenLedgerTab('aura')
+                    else auraSectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+                  }}
+                >
+                  元素底与反应 {onOpenLedgerTab ? '→' : '↓'}
+                </Button>
+              </div>
+            )}
+          </div>
+
+          {/* Right Sticky Frame Inspector */}
+          <aside className="min-w-0 rounded-2xl border border-border bg-white p-3.5 text-xs space-y-2.5 lg:sticky lg:top-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <strong className="text-[15px] font-semibold">实时面板</strong>
+              <b className="text-primary">{clock(f)} · {f} 帧</b>
+              <form onSubmit={handleJumpSubmit} className="ml-auto flex items-center gap-1">
+                <Input
+                  value={jumpInput}
+                  onChange={e => setJumpInput(e.target.value)}
+                  placeholder="跳至秒/F帧"
+                  aria-label="跳转至指定秒数或帧号"
+                  className="h-7 w-22 px-2 text-xs"
+                />
+                <Button type="submit" variant="outline" size="xs" className="h-7 px-2">
+                  跳转
+                </Button>
+              </form>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="icon-xs"
+                aria-label="上一帧"
+                disabled={f === 0}
+                onClick={() => inspectFrame(f - 1)}
+              >
+                <ChevronLeft className="size-4" />
+              </Button>
+              <Slider
+                aria-label="选中帧"
+                min={0}
+                max={limit}
+                step={1}
+                value={[f]}
+                onValueChange={([val]) => inspectFrame(val)}
+                className="flex-1"
+              />
+              <Button
+                variant="outline"
+                size="icon-xs"
+                aria-label="下一帧"
+                disabled={f === limit}
+                onClick={() => inspectFrame(f + 1)}
+              >
+                <ChevronRight className="size-4" />
+              </Button>
+            </div>
+
+            <div className="flex min-h-5 items-center gap-2 text-[#43566a]">
+              <span>
+                {chars[activeIndex]?.name ?? ''}　
+                {currentAction
+                  ? `${clock(currentAction.frame)}　${actionTitle(currentAction)}`
+                  : '开场'}
+              </span>
+              {latestHits && (
+                <button
+                  type="button"
+                  onClick={openFrameModal}
+                  className="ml-auto cursor-pointer whitespace-nowrap font-medium text-primary hover:underline"
+                >
+                  {latestHits[0].frame === f ? '本帧' : '上次 ' + clock(latestHits[0].frame)} ·{' '}
+                  {latestHits.length} 次命中 ›
+                </button>
+              )}
+            </div>
+
+            {available ? (
+              <>
+                <div className="space-y-0.5">
+                  <div className="grid grid-cols-[6.3em_repeat(4,minmax(0,1fr))] items-center rounded-md bg-muted px-1 py-1 text-center font-semibold">
+                    <span className="text-left text-muted-foreground font-medium">角色</span>
+                    {chars.map((c, i) => (
+                      <span
+                        key={c.id}
+                        className={cn(
+                          c.element,
+                          'truncate rounded px-0.5 py-0.5 leading-tight',
+                          i === activeIndex ? 'bg-[var(--tone)] text-white' : 'text-[var(--tone)]'
+                        )}
+                      >
+                        {compactName(c.name)}
+                      </span>
+                    ))}
+                  </div>
+
+                  {liveStatMeta.main.map(([label, k, rate, group], idx) => (
+                    <LiveStatRow
+                      key={idx}
+                      label={label}
+                      k={k}
+                      rate={rate}
+                      group={group}
+                      chars={chars}
+                      initialPlayers={initialPlayers}
+                      currentPlayers={currentPlayers}
+                    />
+                  ))}
+
+                  {/* Live Burst status */}
+                  {sample.energy && (
+                    <div className="border-t border-[#edf1f3] pt-0.5">
+                      {['Q 资源', 'Q 冷却', 'Q 状态'].map((rowLabel, rowKind) => (
+                        <div
+                          key={rowLabel}
+                          className="grid min-h-6 grid-cols-[6.3em_repeat(4,minmax(0,1fr))] items-center border-b border-[#edf1f3] px-1 text-right"
+                        >
+                          <span className="text-left text-muted-foreground">{rowLabel}</span>
+                          {chars.map((c, i) => {
+                            const q = atFrame(trace.bursts[i], f)
+                            const inCast = sample.energy.players[i].pending.some(
+                              ([a, b]) => f >= a && f < b
+                            )
+                            const small = qIndependent(q.mode)
+                            const seal = seals.find(
+                              e => e.recipient === i && e.start <= f && f < e.end
+                            )
+                            if (rowKind === 0) {
+                              return (
+                                <span
+                                  key={c.id}
+                                  title={`${qResource(c.id)} ${Number(q.value.toFixed(2))} / ${q.max}，${qLabels[q.mode]} 需要 ${q.need}`}
+                                  className="font-medium whitespace-nowrap"
+                                >
+                                  {qCurrent(q)}/{q.max}
+                                </span>
+                              )
+                            }
+                            if (rowKind === 1) {
+                              return (
+                                <span
+                                  key={c.id}
+                                  title={`普通 Q 冷却。${small ? '当前特殊 Q 独立结算。' : ''}${q.until > f ? `按当前冷却将于 ${clock(q.until)} 结束。` : ''}`}
+                                  className="font-medium whitespace-nowrap"
+                                >
+                                  {inCast ? '待起算' : q.until > f ? clock(q.until - f) : '0s'}
+                                </span>
+                              )
+                            }
+                            let statusText = inCast
+                              ? '施放中'
+                              : q.ready
+                                ? q.mode === 'flash'
+                                  ? '强化就绪'
+                                  : small
+                                    ? '小Q就绪'
+                                    : '就绪'
+                                : q.charges < 1 && !small
+                                  ? '冷却中'
+                                  : qShortfall(q) || '未就绪'
+                            let statusCls =
+                              !inCast && q.ready
+                                ? 'text-[#08765d]'
+                                : !inCast && q.value < q.need
+                                  ? 'text-[#a65618]'
+                                  : ''
+                            if (seal) {
+                              const meter = atFrame(trace.seal ?? [], f)
+                              statusText = meter ? `封存 ${meter.progress}/${meter.total}` : '封存中'
+                              statusCls = 'text-[#a65618]'
+                            }
+                            return (
+                              <span key={c.id} className={cn('font-medium whitespace-nowrap', statusCls)}>
+                                {statusText}
+                              </span>
+                            )
+                          })}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <Collapsible open={moreStatsOpen} onOpenChange={setMoreStatsOpen} className="pt-1.5">
+                    <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-primary hover:underline">
+                      <ChevronDown
+                        className={cn('size-3.5 transition-transform', moreStatsOpen && 'rotate-180')}
+                      />
+                      全部元素伤害、生命上限与防御
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="pt-1">
+                      {liveStatMeta.more.map(([label, k, rate, group], idx) => (
+                        <LiveStatRow
+                          key={idx}
+                          label={label}
+                          k={k}
+                          rate={rate}
+                          group={group}
+                          chars={chars}
+                          initialPlayers={initialPlayers}
+                          currentPlayers={currentPlayers}
+                        />
+                      ))}
+                    </CollapsibleContent>
+                  </Collapsible>
+
+                  <div className="pt-1 text-[11px] leading-relaxed text-muted-foreground">
+                    <i className="not-italic font-semibold text-[#007b55]">绿色</i>、
+                    <em className="not-italic font-semibold text-[#bf510f]">橙色</em>
+                    表示较开场提高、降低。星、月反应增伤单列，不含精通、独立倍率与特定招式加成。—
+                    表示本轮未涉及或缺少记录。
+                  </div>
+                </div>
+
+                {/* Enemy status */}
+                <div className="space-y-1 rounded-lg bg-muted px-2.5 py-2 text-[#576878]">
+                  {Object.entries(trace.enemies).map(([id, row]) => {
+                    const cur = atFrame(row, f)
+                    const base = row[0].data
+                    const changed = resistanceKeys.flatMap((e, i) => {
+                      const label = i === 0 ? '防御修正' : elementNames[e] + '抗'
+                      if (Math.abs(cur[i] - base[i]) < 1e-7) return []
+                      return [`${label} ${dec(base[i] * 100)}% → ${dec(cur[i] * 100)}%`]
+                    })
+                    const full = resistanceKeys
+                      .map((e, i) => (i === 0 ? '防御修正' : elementNames[e] + '抗') + ' ' + pct(cur[i]))
+                      .join('　')
+                    const bottom = trace.auras?.[id]
+                      ? auraText(atFrame(trace.auras[id], f))
+                      : '未记录'
+                    return (
+                      <div key={id} title={full}>
+                        目标 {id}　<b className="font-semibold text-[#08736e]">元素底 {bottom}</b>　
+                        {changed.length ? (
+                          <b className="font-semibold text-[#08736e]">{changed.join('　')}</b>
+                        ) : (
+                          '抗性与防御无变化'
+                        )}
+                      </div>
+                    )
+                  })}
+                  {resistanceNotes(trace, f, latestHits) && (
+                    <div className="text-[#9d5316]">{resistanceNotes(trace, f, latestHits)}</div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="rounded-lg bg-[#fff7e7] px-3 py-2 text-xs text-[#815c2b]">
+                {trace.warning ?? '本次回放缺少完整面板。'}
+              </div>
+            )}
+
+            {/* Now Effects */}
+            <div className="pt-1">
+              <div className="mb-1 text-[13px] font-semibold">
+                当前效果
+                <span className="ml-1.5 text-xs font-normal text-muted-foreground">
+                  {groupedActiveEffects.length ? `· ${groupedActiveEffects.length}` : ''}
+                </span>
+              </div>
+              <div className="max-h-40 divide-y divide-[#edf1f3] overflow-y-auto thin-scrollbar">
+                {groupedActiveEffects.length ? (
+                  groupedActiveEffects.map((list, i) => {
+                    const e = list[0]
+                    const effectNames = new Set(
+                      list
+                        .map(item => {
+                          const by = item.source == null ? '' : chars[item.source]?.name
+                          const dst =
+                            item.recipient != null && item.recipient !== item.source
+                              ? chars[item.recipient]?.name
+                              : ''
+                          return [by, dst, item.target != null ? '目标 ' + item.target : '']
+                            .filter(Boolean)
+                            .join(' → ')
+                        })
+                        .filter(Boolean)
+                    )
+                    const who =
+                      e.target == null &&
+                      list.length >= 4 &&
+                      new Set(list.map(x => x.recipient)).size === 4
+                        ? (e.source != null ? chars[e.source].name + ' → ' : '') + '全队'
+                        : [...effectNames].join('、')
+                    const timeStr =
+                      e.end - e.start === 1 ? '瞬时' : `${clock(e.start)} – ${clock(e.end)}`
+                    return (
+                      <div
+                        key={i}
+                        className={cn(`fx-${e.kind}`, 'flex items-baseline gap-2 py-1.5 leading-snug')}
+                      >
+                        <i className="w-10 shrink-0 rounded bg-[color-mix(in_srgb,var(--fx)_12%,white)] py-0.5 text-center text-[11px] font-semibold not-italic text-[var(--fx)]">
+                          {typesMap[e.kind] ?? (e.kind === 'energy' ? '能量' : '附着')}
+                        </i>
+                        <div className="min-w-0 break-words">
+                          <strong>{e.label}</strong> {e.detail}
+                          <div className="text-[11px] text-muted-foreground">
+                            {who}　{timeStr}
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })
+                ) : (
+                  <div className="py-1 text-muted-foreground">此帧没有记录到额外效果。</div>
+                )}
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div className="text-xs leading-relaxed text-muted-foreground">
+          面板取单轮样本每帧结束时的数值，每秒 60
+          帧。图中仅列出可识别的效果。点击「查看公式」核对命中时的快照、增益和实际伤害。
+        </div>
+
+        {available && embedLedgers && (
+          <>
+            <div ref={energySectionRef}>
+              <EnergyPanelView
+                sample={sample}
+                chars={chars}
+                onJump={frame => jumpWithFilter('energy', frame)}
+              />
+            </div>
+
+            <div ref={auraSectionRef} className="mt-5 border-t border-border pt-5 space-y-3">
+              <h3 className="text-base font-semibold">元素底与反应</h3>
+              <AuraLogView
+                hits={sample.hits}
+                chars={chars}
+                totalFrames={total}
+                onJump={frame => jumpWithFilter('aura', frame)}
+                actions={actions}
+                extended={extended}
+              />
+            </div>
+          </>
+        )}
+
+        {/* Action Sequence Breakdown */}
+        <div className="pt-2 space-y-2">
+          <h3 className="text-[15px] font-semibold">动作明细</h3>
+          <div className="divide-y divide-[#edf1f3]">
+            {pageGroups.map((g, gi) => {
+              const c = chars[g.index]
+              const moves = collapseActions(g.actions.filter(x => x.frame >= start && x.frame < end))
+              return (
+                <div
+                  key={gi}
+                  className={cn(
+                    c.element,
+                    'grid grid-cols-[56px_72px_1fr] sm:grid-cols-[78px_100px_1fr] items-center gap-y-1 py-2 text-[13px]'
+                  )}
+                >
+                  <time className="text-muted-foreground">
+                    {g.start < start ? '延续' : clock(g.start)}
+                  </time>
+                  <strong className="text-[var(--tone)]">{c.name}</strong>
+                  <div className="flex flex-wrap items-center gap-1.5 text-[#8497a6]">
+                    {moves.length
+                      ? moves.map((a, mi) => {
+                          const label =
+                            actionTitle(a) +
+                            (a.frames.length > 1 ? ' ×' + a.frames.length : '')
+                          return (
+                            <React.Fragment key={mi}>
+                              {mi > 0 && <span>›</span>}
+                              <button
+                                type="button"
+                                title={a.frames.map(clock).join('、')}
+                                onClick={() => {
+                                  const moveId = `${gi}-${mi}`
+                                  const idx = (moveCounters[moveId] ?? 0) % a.frames.length
+                                  setMoveCounters(m => ({ ...m, [moveId]: idx + 1 }))
+                                  setMoveNotice(n => ({
+                                    ...n,
+                                    [gi]: `${label}　${a.frames
+                                      .map((v, k) => (k === idx ? '[' + clock(v) + ']' : clock(v)))
+                                      .join('、')}`,
+                                  }))
+                                  inspectFrame(a.frames[idx], null, true)
+                                  lanesRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+                                }}
+                                className={cn(
+                                  'cursor-pointer rounded-md px-2 py-1 text-xs transition-all active:scale-95',
+                                  a.action === 'burst'
+                                    ? 'bg-[var(--tone)] text-white hover:brightness-110'
+                                    : a.action === 'skill'
+                                      ? 'bg-[var(--pastel)] text-[var(--tone)] hover:brightness-95'
+                                      : 'bg-[#f2f5f7] text-[#43566a] hover:bg-[#e5ecf0]'
+                                )}
+                              >
+                                {label}
+                              </button>
+                            </React.Fragment>
+                          )
+                        })
+                      : '等待下一动作'}
+                  </div>
+                  {moveNotice[gi] && (
+                    <div className="col-start-3 text-xs text-muted-foreground">{moveNotice[gi]}</div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
         </div>
       </div>
-
       <FrameHitsDialog
         open={frameDialogOpen}
         onOpenChange={setFrameDialogOpen}

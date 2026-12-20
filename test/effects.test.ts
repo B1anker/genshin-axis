@@ -6,6 +6,7 @@ import {simulate} from '../lib/engine.ts'
 import {prepare} from '../lib/config.ts'
 import {plans} from '../lib/planner.ts'
 import {initial} from '../public/settings.ts'
+import {effectRows} from '../public/timeline.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
 
 const grass = '草行久超绽放'
@@ -108,6 +109,58 @@ test('Jade Shield combines only identical full groups per enemy',()=>{
   assert.equal(rows.filter(r=>r.target===1).length,1)
   assert.match(rows.find(r=>r.target===1).detail,/全元素与物理抗性 -20%/)
   assert.equal(rows.filter(r=>r.target===2).length,8)
+})
+
+const shield = (name,frame,expiry?,msg='shield added') =>
+  ({event:'shield',msg,frame,ended:frame,char_index:-1,logs:{name,expiry}})
+
+test('shield windows follow refreshes, breaks and early expiry without inferring shields from stance',()=>{
+  const team = [{id:'danica'},{id:'thoma'},{id:'diona'}]
+  const logs = [
+    status('danica-maid-defend',1,200,'status mod added'),
+    shield('Thoma Skill',10,150), shield('Danica Skill',15,170),
+    shield('Icy Paws (Shield)',20,40), shield('Icy Paws (Shield)',20,80,'shield overridden'),
+    shield('Thoma Burst',30,70,'shield overridden'),
+    shield('Danica Skill',35,170,'shield taking damage'),
+    shield('Danica Skill',45,170,'shield broken'),
+    shield('Icy Paws (Shield)',60,undefined,'shield expired'),
+    shield('Danica Skill',95,300)
+  ]
+  assert.deepEqual(effectWindows({logs},team,200).map(r=>[r.key,r.start,r.end,r.source]),[
+    ['danica-maid-defend',1,200,0],['thoma-shield',10,70,1],['danica-shield',15,45,0],
+    ['diona-shield',20,60,2],['danica-shield',95,200,0]
+  ])
+})
+
+test('only team shields with a matching source count, excluding counters, personal shields and crystals',()=>{
+  const team = [{id:'beidou',cons:1},{id:'yanfei',cons:4},{id:'noelle'},{id:'columbina',cons:1}]
+  const names = ['Tidecaller (Shield)','Devotion (Shield)','Rainsea Shield','Crystallize cryo',
+    'Danica Skill',"Sea Beast's Scourge (Shield)",'Supreme Amnesty (Shield)','Noelle Skill']
+  const logs = names.map(name=>shield(name,1,180))
+  assert.deepEqual(effectWindows({logs},team,200).map(r=>r.key),['beidou-shield','yanfei-shield','noelle-shield'])
+  assert.deepEqual(effectWindows({logs},[{id:'beidou',cons:0},{id:'yanfei',cons:3}],200),[])
+})
+
+test('both CLIs and observers keep real shields separate from stance and resistance effects',async()=>{
+  verify()
+  for (const [name,script,id,other] of [
+    ['冰神双冰双雷','active danica; danica skill; odette skill, burst; mitya skill, burst; danica swap;','danica','danica-maid-defend'],
+    ['雷神绫人 · 常规','active zhongli; zhongli skill[hold=1];','zhongli','zhongli']
+  ]) {
+    const {base,team}=setup(name)
+    const sample=await simulate(base+script+' wait(1800);\n',true,undefined,true)
+    assert.ok(!sample.replay.warning,sample.replay.warning)
+    for (const record of [sample,sample.replay]) {
+      const event=record.logs.find(e=>e.event==='shield' && e.msg==='shield added')
+      const rows=effectRows(effectWindows(record,team,1800),0,1800)
+      const row=rows.find(r=>r.key===id+'-shield')
+      assert.ok(event && row && rows.some(r=>r.key===other))
+      assert.equal(row.source,team.findIndex(c=>c.id===id))
+      assert.equal(row.recipient,null)
+      if (id==='danica') assert.equal(row.label,'御卫护盾')
+      assert.deepEqual(row.spans,[{start:event.frame,end:Math.min(1800,event.logs.expiry),instant:false}])
+    }
+  }
 })
 
 test('CLI enemy events differentiate DEF, elemental resistance and physical resistance',()=>{

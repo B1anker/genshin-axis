@@ -8,7 +8,7 @@ import {effectWindows} from '../lib/effects.ts'
 import {parseSample} from '../lib/sample.ts'
 import catalog from '../public/catalog.json' with {type:'json'}
 import {initial} from '../public/settings.ts'
-import {atFrame,turns,turnLabel,effectRows,resistanceNotes} from '../public/timeline.ts'
+import {actionTitle,atFrame,collapseActions,turns,turnLabel,effectRows,resistanceNotes} from '../public/timeline.ts'
 
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7, a+' ≠ '+b)
 
@@ -148,4 +148,43 @@ test('short actions survive swaps and page edges without counting attacks on bot
   assert.equal(turnLabel(result[2],300,600),'A×2')
   assert.equal(turnLabel(result[2],600,900),'A×2 冲')
   assert.equal(turnLabel(result[3],600,900),'切')
+})
+
+test('Danica guards on re-entry before her manual E, even if the replay ends before impact',async()=>{
+  const input={...initial(catalog,'冰神双冰双雷'),duration:30,iterations:8}
+  const {base,team}=prepare(input)
+  const sample=await simulate(base+`active danica;
+danica skill;
+anastasya skill[hold=1], attack:3;
+wait(960);
+danica skill;
+wait(1800);
+`,true,undefined,true)
+  assert.ok(!sample.replay.warning,sample.replay.warning)
+  for (const {logs} of [sample,sample.replay]) {
+    const shield=logs.find(e=>e.event==='shield' && e.msg==='shield added' && e.logs.name==='Danica Skill')
+    assert.ok(shield && logs.some(e=>e.msg==='Skill Entry' && e.frame>shield.frame))
+    const {actions}=parseSample({logs},team)
+    const turnsInOrder=turns(actions,input.duration*60)
+    assert.equal(turnLabel(turnsInOrder[0]),'E')
+    const guard=turnsInOrder.at(-1)
+    assert.equal(turnLabel(guard),'自动盾 E')
+    assert.deepEqual(guard.actions.map(a=>a.action),['skill','skill'])
+    assert.deepEqual(collapseActions(guard.actions).map(actionTitle),['护持之志（切入自动开盾）','战技'])
+    assert.equal(guard.actions[0].frame,shield.frame)
+    const cut=parseSample({logs:logs.filter(e=>e.frame<=shield.frame)})
+    assert.equal(turnLabel(turns(cut.actions,shield.frame+1).at(-1)),'自动盾')
+  }
+})
+
+test('on-field guard is a manual E and hitlag or a different actor cannot create a second guard',()=>{
+  const status=(frame,msg)=>({event:'status',frame,char_index:1,msg,logs:{key:'danica-maid-defend'}})
+  const skill=(frame,char_index)=>({event:'action',frame,char_index,logs:{action:'skill'}})
+  const {actions}=parseSample({logs:[
+    status(1,'status mod added'),skill(1,1),status(61,'mod extended'),skill(61,1),
+    status(121,'status mod added'),skill(121,0),skill(180,0)
+  ]})
+  const [guard,other]=turns(actions,240)
+  assert.equal(turnLabel(guard),'E开盾 E')
+  assert.equal(turnLabel(other),'E×2')
 })

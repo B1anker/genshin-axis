@@ -12,7 +12,7 @@ const catalogBody=Buffer.from(JSON.stringify(catalog))
 const sets=catalog.sets.map(({id,rarities,bonuses})=>({id,rarities,bonuses}))
 const host='127.0.0.1'
 const port=Number(process.env.PORT || 4371)
-const mime={html:'text/html',css:'text/css',mjs:'text/javascript',json:'application/json',svg:'image/svg+xml'}
+const mime={html:'text/html',css:'text/css',mjs:'text/javascript',json:'application/json',svg:'image/svg+xml',png:'image/png',webp:'image/webp'}
 const secHeaders={
   'Referrer-Policy':'no-referrer',
   'X-Content-Type-Options':'nosniff',
@@ -139,7 +139,7 @@ const server=createServer(async (req,res)=>{
       catch{return respond(404,{error:'图标不存在'})}
     }
     const file=path==='/'?'index.html':path.slice(1)
-    if(/^[a-z0-9_-]+\.(html|css|mjs|json|svg)$/.test(file)) {
+    if(/^[a-z0-9_-]+\.(html|css|mjs|json|svg|png|webp)$/.test(file)) {
       try {
         const data=await readFile(new URL('./public/'+file,import.meta.url))
         return respond(200,data,mime[file.split('.')[1]])
