@@ -1,4 +1,7 @@
-.engine/
+.engine
 node_modules/
 .DS_Store
 *.log
+public/*.mjs
+public/shadcn.css
+public/ui-asset-*

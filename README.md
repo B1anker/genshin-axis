@@ -7,6 +7,7 @@
 使用 Bun 1.2 或更新版本、curl 和 tar。初次编译两套引擎及逐帧记录器需要 Go 1.27.0 或更新版本。
 
 ```sh
+bun install
 bun run setup
 bun start
 ```
