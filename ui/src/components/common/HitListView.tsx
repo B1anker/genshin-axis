@@ -18,6 +18,7 @@ import { auraText } from '@public/aura-log.ts'
 import { bonusHtml } from '@public/bonuses.ts'
 import { elementNames, reactions } from '@public/ui.ts'
 import { FormulaPanel, FormulaPreviewLine } from './FormulaPanel'
+import { HitEvidencePanel, countHitBuffs } from './HitEvidencePanel'
 
 const numeric = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
 const attackTypes = ['', '普攻', '重击', '下落攻击', '战技', '长按战技', '爆发', '圣遗物', '武器']
@@ -51,7 +52,7 @@ export function HitDetailRow({
     type && !title.startsWith(type) && title !== '元素' + type ? `${type} · ${title}` : title
 
   const previewMarkup = useMemo(() => (hovered && !open ? bonusHtml(hit, names) : ''), [hovered, open, hit, names])
-  const detailBonusMarkup = useMemo(() => (open ? bonusHtml(hit, names) : ''), [open, hit, names])
+  const buffCount = useMemo(() => countHitBuffs(hit), [hit])
 
   const c = hit.calc
   const mathRows = useMemo(() => {
@@ -182,52 +183,15 @@ export function HitDetailRow({
         <FormulaPanel hit={hit} names={names} />
 
         <Collapsible>
-          <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1.5 px-1 text-xs font-medium text-primary hover:underline">
-            <ChevronDown className="size-3.5" />
+          <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1.5 px-1 text-xs font-medium text-primary hover:underline [&[data-state=open]>svg]:rotate-180">
+            <ChevronDown className="size-3.5 transition-transform duration-150" />
             命中时的增益、属性与元素附着
-          </CollapsibleTrigger>
-          <CollapsibleContent className="mt-2 space-y-3 rounded-xl border border-border/70 bg-white p-3">
-            <div dangerouslySetInnerHTML={{ __html: detailBonusMarkup }} />
-            {hit.shared && (
-              <div className="space-y-1.5 border-t border-border/60 pt-2 text-xs">
-                {!hit.contributors?.length ? (
-                  <p className="text-muted-foreground">
-                    这次反应按多人的贡献结算，日志不足以核实各自的数值。
-                  </p>
-                ) : (
-                  <>
-                    <p className="text-muted-foreground">
-                      伤害记在{names[hit.index]}名下。各自判定暴击，按下列权重合计后再计算抗性。
-                    </p>
-                    {hit.contributors.map((p, idx) => (
-                      <div
-                        key={idx}
-                        className="grid grid-cols-1 gap-1 border-b border-border/60 py-1.5 sm:grid-cols-[minmax(110px,auto)_1fr_auto] sm:items-center"
-                      >
-                        <strong>
-                          {names[p.index]}
-                          {p.level ? ` ${p.level} 级` : ''}
-                        </strong>
-                        <span className="text-muted-foreground">
-                          {`精通 ${numeric.format(p.em)} · 暴击率 ${percent(p.cr)} · 暴伤 ${percent(p.cd)}`}
-                        </span>
-                        <b className="text-primary">
-                          {(p.crit ? '暴击 ' : '') + numeric.format(p.damage) + ' × ' + percent(p.mult)}
-                        </b>
-                      </div>
-                    ))}
-                  </>
-                )}
-              </div>
+            {buffCount > 0 && (
+              <span className="font-normal text-muted-foreground">· {buffCount} 项增益</span>
             )}
-            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
-              {mathRows.map(([k, v]) => (
-                <div key={k} className="rounded-lg bg-muted/60 px-2.5 py-2">
-                  <dt className="text-[11px] text-muted-foreground">{k}</dt>
-                  <dd className="mt-0.5 text-xs font-semibold text-foreground">{v}</dd>
-                </div>
-              ))}
-            </dl>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <HitEvidencePanel hit={hit} names={names} mathRows={mathRows} />
           </CollapsibleContent>
         </Collapsible>
       </CollapsibleContent>

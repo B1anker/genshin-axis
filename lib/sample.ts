@@ -1,5 +1,5 @@
 import {appliedEffects, hitEffects, reactionEffects} from './hit-effects.ts'
-import {hitSources} from './hit-sources.ts'
+import {elevationSources, hitSources} from './hit-sources.ts'
 
 // AttackTagOverloadDamage and following tags, in gcsim's pkg/core/attacks/attack.go.
 // A skill name like "Passion Overload" is not itself a reaction.
@@ -116,6 +116,10 @@ function contributorBlock(sample,position,hit,calc,team,shots) {
     if (Array.isArray(logs.base_damage_inputs)) contributor.base_damage_inputs = logs.base_damage_inputs
     for (const key of contributionFields) if (Number.isFinite(logs[key])) contributor[key] = logs[key]
     if (logs.reaction_mods) contributor.reaction_mods = logs.reaction_mods
+    if (team && Array.isArray(logs.elevation_sources)) {
+      const elev = elevationSources(logs.elevation, logs.elevation_sources, {index, damage}, team)
+      if (elev.length) contributor.elevation_sources = elev
+    }
     if (team) contributor.applied = reactionEffects(contributor,hit.tag,index,team)
     group.unshift(contributor)
     if (rank === 1) {
@@ -132,6 +136,16 @@ function contributorBlock(sample,position,hit,calc,team,shots) {
   }
 }
 
+const enemyResOrder = ['pyro','hydro','dendro','electro','cryo','anemo','geo','physical']
+function enemyInitialFromDetails(sample: any, target: number) {
+  const direct = sample.enemies?.[String(target)]?.[0]?.data ?? sample.enemies?.[target]?.[0]?.data
+  if (Array.isArray(direct)) return direct
+  const resist = sample.target_details?.[target - 1]?.resist
+  if (!resist || typeof resist !== 'object') return undefined
+  const values = enemyResOrder.map(k => resist[k])
+  return values.every(Number.isFinite) ? [0, ...values] : undefined
+}
+
 export function parseSample(sample: any, team?: any[]): Record<string, any> {
   const actions = []
   const hits = []
@@ -140,8 +154,13 @@ export function parseSample(sample: any, team?: any[]): Record<string, any> {
   const crystallize = new Map()
   const bySequence = new Map<number, number>()
   const danicaGuards = new Map<number, number>()
+  const initialStats = new Map<number, number[]>()
   for (const [position, { event, frame, char_index: index, logs: data, msg }] of sample.logs.entries()) {
     if (!data || index < 0 || !Number.isInteger(index)) continue
+    if (team && frame === 0 && event === 'character' && msg === 'stat calc done for '+team[index]?.id && Array.isArray(data.final_stats)) {
+      initialStats.set(index, data.final_stats)
+      continue
+    }
     // Guard starts on cast. Its later Skill Entry hit may miss or fall
     // outside the simulation. Hitlag extensions are not new casts.
     if (event === 'status' && data.key === 'danica-maid-defend' &&
@@ -208,7 +227,12 @@ export function parseSample(sample: any, team?: any[]): Record<string, any> {
       const fields = hit.shared ? sharedFields : calcFields
       hit.calc = Object.fromEntries(fields.filter(k => k in data).map(k => [k, data[k]]))
       if (team) {
-        hit.sources = hitSources(data,hit,team)
+        const initialEnemy = enemyInitialFromDetails(sample, hit.target)
+        hit.sources = hitSources(data,hit,team,{
+          damageLog: sample.logs[position].logs,
+          initialStats: initialStats.get(hit.index),
+          initialEnemy,
+        })
         hit.applied = appliedEffects(sample.logs[position].logs,hit,team)
         if (hit.calc.reaction_kind) addFlatReactionEffects(hit,team)
       }

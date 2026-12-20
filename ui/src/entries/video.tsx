@@ -123,7 +123,7 @@ function ActionTurnsList({
                       <small className="block text-[11px] font-normal text-muted-foreground">
                         {seconds(a.t)}
                       </small>
-                      {keyLabels[a.action] ?? a.action.replace('unseal', '解封 ')}
+                      {keyLabels[a.action] ?? a.action.replace('unseal', '裁灭 ')}
                     </span>
                   ))}
                 </div>

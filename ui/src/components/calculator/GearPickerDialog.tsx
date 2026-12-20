@@ -55,7 +55,7 @@ export function GearPickerDialog({
   const [query, setQuery] = useState('')
   const [starFilter, setStarFilter] = useState('')
   const [currentId, setCurrentId] = useState(selected)
-  const [refine, setRefine] = useState(initialRefine)
+  const [refineState, setRefineState] = useState({ id: selected, rank: initialRefine || 1 })
   const inputRef = useRef(null)
   const gridRef = useRef(null)
   const previewRef = useRef(null)
@@ -65,7 +65,7 @@ export function GearPickerDialog({
       setQuery('')
       setStarFilter('')
       setCurrentId(selected)
-      setRefine(initialRefine || 1)
+      setRefineState({ id: selected, rank: initialRefine || 1 })
       setTimeout(() => inputRef.current?.focus(), 40)
     }
   }, [open, selected, initialRefine])
@@ -77,6 +77,16 @@ export function GearPickerDialog({
     return match ?? shown[0] ?? null
   }, [shown, currentId])
 
+  const refineOf = item =>
+    !item
+      ? 1
+      : item.id === refineState.id
+        ? refineState.rank
+        : item.id === selected
+          ? initialRefine || 1
+          : 1
+  const refine = refineOf(currentItem)
+
   useEffect(() => {
     if (gridRef.current) gridRef.current.scrollTop = 0
   }, [query, starFilter])
@@ -87,8 +97,9 @@ export function GearPickerDialog({
 
   function confirmSelection(item = currentItem) {
     if (!item) return
+    const chosenRefine = refineOf(item)
     onOpenChange(false)
-    onChoose(item, isWeapons ? Math.min(refine, maxRefine(item)) : undefined)
+    onChoose(item, isWeapons ? Math.min(chosenRefine, maxRefine(item)) : undefined)
   }
 
   return (
@@ -187,7 +198,7 @@ export function GearPickerDialog({
                       <div className={cn('relative w-full', !isWeapons && 'grid [&_img]:min-h-0')}>
                         <GearImage
                           item={item}
-                          className="!h-[76px] !w-full !aspect-auto rounded-lg"
+                          className="!h-[76px] !w-full !aspect-auto rounded-lg p-1.5"
                         />
                         {suggested && (
                           <span className="absolute top-1 left-1 rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
@@ -239,7 +250,7 @@ export function GearPickerDialog({
                 isWeapons={isWeapons}
                 refine={refine}
                 count={count}
-                onRefineChange={setRefine}
+                onRefineChange={r => currentItem && setRefineState({ id: currentItem.id, rank: r })}
               />
             ) : (
               <p className="py-12 text-center text-xs text-muted-foreground">没有可预览的装备</p>

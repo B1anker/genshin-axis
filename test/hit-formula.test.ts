@@ -43,7 +43,7 @@ test('Odette uses the actual capped talents, field, EM and hit crit, separately 
   assert.match(base.lines[2],/米提亚.*元素精通.*14%/)
   assert.ok(f.expression.includes('(1 + 49.793673% + '+Number((star.calc.react_bonus*100).toFixed(6))+'%)'))
   assert.match(f.symbolic,/辉域倍率.*精通加成.*星反应增伤.*抗性系数.*暴击系数/)
-  assert.ok(f.steps.some(s=>s.math==='极星辉域 '+star.calc.polestar_stacks+' 层'))
+  assert.ok(f.steps.some(s=>s.label==='辉域倍率'&&(star.calc.polestar_stacks===0?s.math==='极星辉域 0 层（×1）':s.math==='1.4 + '+star.calc.polestar_stacks+' × 0.05')))
   assert.match(f.raw,/0.558050235/)
   assert.match(formulaPreview(star,names,true),/查看公式/)
   assert.doesNotMatch(damageFormula(ice,names).symbolic,/辉域倍率|星反应/)

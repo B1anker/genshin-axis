@@ -3,7 +3,7 @@
   --track-rule: color-mix(in srgb, var(--foreground) 15%, transparent);
   --pointer: #d18a24;
   --amber-ink: #ac6e13;
-  --lane-height: clamp(56px, min(5.35vw, 7.15vh), 100px);
+  --lane-height: clamp(64px, min(5.8vw, 7.8vh), 106px);
   --ruler-height: clamp(62px, min(5vw, 6.6vh), 90px);
   --bar-height: clamp(30px, min(2.68vw, 3.65vh), 50px);
 }
@@ -89,7 +89,6 @@
   font-size: 1.08em;
 }
 .lab-page .rotation-element { width: 1em; height: 1em; object-fit: contain; }
-html:not(.dark) .lab-page .rotation-element { filter: brightness(.8) saturate(1.7); }
 .lab-page .rotation-member.cryo { --tone: #196985; }
 .lab-page .rotation-member.electro { --tone: #7942bd; }
 
@@ -120,9 +119,9 @@ html:not(.dark) .lab-page .rotation-element { filter: brightness(.8) saturate(1.
 }
 .lab-page .rotation-step svg { width: 75%; height: 75%; stroke-width: 1.5; }
 .lab-page .rotation-selected {
-  width: min(59vw, 1120px);
+  width: min(68vw, 1220px);
   display: grid;
-  grid-template-columns: 1fr 1fr 1.16fr 1fr;
+  grid-template-columns: 0.78fr 0.88fr 1.6fr 0.85fr;
   align-items: center;
   line-height: 1;
   font-weight: 700;
@@ -130,6 +129,9 @@ html:not(.dark) .lab-page .rotation-element { filter: brightness(.8) saturate(1.
 }
 .lab-page .rotation-selected:hover { text-decoration: underline; text-underline-offset: .18em; }
 .lab-page .rotation-selected.stellar { --tone: #7545ac; }
+.lab-page .rotation-selected.stellar.cryo { --tone: #1c88a8; }
+.lab-page .rotation-selected.stellar.electro { --tone: #6763b5; }
+.lab-page .rotation-selected.stellar.anemo { --tone: #19856a; }
 .lab-page .rotation-selected > * {
   padding-inline: .35em;
   white-space: nowrap;
@@ -149,6 +151,7 @@ html:not(.dark) .lab-page .rotation-element { filter: brightness(.8) saturate(1.
   border-right: 1px solid #b2804c;
   color: var(--tone);
   line-height: 1.25;
+  font-size: 0.78em;
 }
 .lab-page .rotation-reaction .rotation-element { display: inline-block; margin-right: .45em; vertical-align: -.1em; }
 .lab-page .rotation-details {
@@ -161,9 +164,12 @@ html:not(.dark) .lab-page .rotation-element { filter: brightness(.8) saturate(1.
 .dark .lab-page .rotation-member.cryo { --tone: #a4ebf7; }
 .dark .lab-page .rotation-member.electro { --tone: #dfbeff; }
 .dark .lab-page .rotation-selected.stellar { --tone: #d6b3ff; }
+.dark .lab-page .rotation-selected.stellar.cryo { --tone: #b3f2fb; }
+.dark .lab-page .rotation-selected.stellar.electro { --tone: #b8b5eb; }
+.dark .lab-page .rotation-selected.stellar.anemo { --tone: #9cf2dd; }
 
 @media (max-width: 1023px) {
-  .lab-page .rotation-view { --lane-height: 56px; --ruler-height: 62px; }
+  .lab-page .rotation-view { --lane-height: 62px; --ruler-height: 62px; }
   .lab-page .rotation-selected { width: 70vw; }
   .lab-page .rotation-tracks { padding-right: 22px; }
 }

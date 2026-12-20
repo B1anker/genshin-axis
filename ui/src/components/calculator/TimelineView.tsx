@@ -14,8 +14,8 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Avatar, compactName } from '@/components/common/GenshinMedia'
-import { FormulaPreviewLine } from '@/components/common/FormulaPanel'
 import { FrameHitsDialog } from './FrameHitsDialog'
+import { HitBreakdownCard } from './HitBreakdownCard'
 import { ElementIcon } from './PartyArt'
 import {
   MIN_SPAN_FRAMES,
@@ -25,9 +25,8 @@ import {
 } from './PixiTimeline'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
-import { abilityName } from '@public/ability-names.ts'
 import { auraText } from '@public/aura-log.ts'
-import { bonusHtml, hitKind, hitLabel, reactionRows } from '@public/bonuses.ts'
+import { hitKind, hitLabel, hitSourceLabel, hitSourceName, reactionRows } from '@public/bonuses.ts'
 import { energyTracks } from '@public/energy.ts'
 import {
   actionTitle,
@@ -190,6 +189,7 @@ export function TimelineView({
   const [frameDialogOpen, setFrameDialogOpen] = useState(false)
   const [recoveryOpen, setRecoveryOpen] = useState(false)
   const [moreStatsOpen, setMoreStatsOpen] = useState(false)
+  const [nowEffectsOpen, setNowEffectsOpen] = useState(false)
   const [moveNotice, setMoveNotice] = useState({})
   const [moveCounters, setMoveCounters] = useState({})
   const [trackMetrics, setTrackMetrics] = useState({ rulerH: 68, laneH: 72, trackW: 760 })
@@ -482,10 +482,6 @@ export function TimelineView({
   )
 
   const selectedHitObj = latestHits?.[selectedHit]
-  const selectedHitMarkup = useMemo(
-    () => (selectedHitObj ? bonusHtml(selectedHitObj, names) : ''),
-    [selectedHitObj, names]
-  )
 
   const prevHitFrame = useMemo(() => hitFrames.findLast(h => h.frame < f), [hitFrames, f])
   const nextHitFrame = useMemo(() => hitFrames.find(h => h.frame > f), [hitFrames, f])
@@ -519,7 +515,12 @@ export function TimelineView({
   const stellar = selectedHitObj && hitKind(selectedHitObj) === 'stellar'
   const winStartInt = Math.max(0, Math.floor(start))
   const winEndInt = Math.ceil(end)
-  const rotationRowCount = 1 + chars.length + (hitFrames.length > 0 ? 1 : 0)
+  const hasSharedHits = useMemo(
+    () => hitFrames.some(e => e.data.some(h => h.shared)),
+    [hitFrames]
+  )
+  const sharedLaneHeight = hasSharedHits ? 30 : 0
+  const rotationRowCount = 1 + chars.length + (hasSharedHits ? 1 : 0)
 
   return (
     <div className="rotation-view">
@@ -561,12 +562,12 @@ export function TimelineView({
           </div>
         ))}
 
-        {hitFrames.length > 0 && (
+        {hasSharedHits && (
           <div
-            className="col-start-1 rotation-damage-spacer"
-            style={{ height: damageStack.height + 'px' }}
+            className="col-start-1 flex items-center justify-end pr-3 text-xs font-medium text-muted-foreground"
+            style={{ height: sharedLaneHeight + 'px' }}
           >
-            <b className="sr-only">逐击增益</b>
+            共算反应
           </div>
         )}
 
@@ -584,7 +585,7 @@ export function TimelineView({
           hoverFollow={hoverFollow}
           rulerHeight={trackMetrics.rulerH}
           laneHeight={trackMetrics.laneH}
-          damageHeight={damageStack.height}
+          damageHeight={sharedLaneHeight}
           stackDepth={damageStack.depth}
           stackLevels={damageStack.levels}
           rowSpan={rotationRowCount}
@@ -625,7 +626,7 @@ export function TimelineView({
                 key={`${frame}-${hi}`}
                 type="button"
                 aria-pressed={isCurrent && selectedHit === hi ? 'true' : undefined}
-                aria-label={`${clock(frame)} ${names[h.index]} ${hitLabel(h)} ${fmt(h.damage)}`}
+                aria-label={`${clock(frame)} ${names[h.index]} ${hitSourceLabel(h, chars[h.index])} ${fmt(h.damage)}`}
                 onClick={() => {
                   inspectFrame(frame)
                   setChosenHit(h)
@@ -635,6 +636,36 @@ export function TimelineView({
           })}
         </div>
       </div>
+
+      {hitFrames.length > 0 && (
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 pt-1.5 text-[11px] text-muted-foreground">
+          <span className="inline-flex items-center gap-1">
+            <i className="inline-block h-2.5 w-1.5 rounded-[1px] bg-[#b8fcfe] ring-1 ring-[#5ec6d8]" />
+            竖条 常规直伤（元素原色）
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <b className="text-[#7bdcf2]">✦</b>
+            <b className="text-[#908dd3]">✦</b>
+            <b className="text-[#6ee6ca]">✦</b>
+            星反应（冰超导 / 雷超导 / 星扩散）
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <b className="text-[#b886f8]">◆</b>
+            <b className="text-[#4de8a2]">◆</b>
+            <b className="text-[#ffd768]">◆</b>
+            月反应（月感电 / 月绽放 / 月结晶）
+          </span>
+          <span>● 剧变反应</span>
+          <span className="inline-flex items-center gap-1">
+            <i className="inline-block h-2.5 w-1.5 rounded-[1px] bg-[#b8fcfe] ring-1 ring-[#5ec6d8]" />
+            实心 = 暴击
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <i className="inline-block h-2 w-1 rounded-[1px] bg-[#b8fcfe]/35 ring-1 ring-[#5ec6d8]/60" />
+            半透小点 = 未暴击
+          </span>
+        </div>
+      )}
 
       {hitFrames.length > 0 && (
         <div className="rotation-readout">
@@ -657,11 +688,17 @@ export function TimelineView({
             >
               <time>{(selectedHitObj.frame / 60).toFixed(2)} s</time>
               <span>{selectedHitObj.shared ? '多人共算' : names[selectedHitObj.index]}</span>
-              <span className="rotation-reaction">
+              <span
+                className="rotation-reaction"
+                title={hitSourceLabel(selectedHitObj, chars[selectedHitObj.index])}
+              >
                 {stellar
                   ? <Sparkle aria-hidden="true" className="rotation-element" fill="currentColor" />
                   : <ElementIcon element={hitElement} className="rotation-element" />}
-                {hitLabel(selectedHitObj)}
+                {!selectedHitObj.shared && hitKind(selectedHitObj) === 'ordinary'
+                  ? hitSourceName(selectedHitObj, chars[selectedHitObj.index]) +
+                    (reactions[selectedHitObj.reaction] ? ' · ' + reactions[selectedHitObj.reaction] : '')
+                  : hitLabel(selectedHitObj)}
               </span>
               <b>{fmt(selectedHitObj.damage)}</b>
             </button>
@@ -848,10 +885,10 @@ export function TimelineView({
               {hitFrames.length > 0 && (
                 <div
                   id="hitFocus"
-                  className="rounded-xl border border-border bg-white px-3 py-2 text-xs"
+                  className="min-h-[161px] rounded-xl border border-border bg-white px-3 py-2.5 text-xs"
                 >
                   {!latestHits ? (
-                    <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
+                    <div className="flex min-h-[139px] items-center justify-center gap-2 text-muted-foreground">
                       <span>悬停命中刻线查看各段增益，点击锁定。</span>
                       <button
                         type="button"
@@ -863,7 +900,7 @@ export function TimelineView({
                     </div>
                   ) : (
                     <>
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex h-6 items-center gap-2">
                         <button
                           type="button"
                           title="查看代入公式与复算差值"
@@ -880,7 +917,7 @@ export function TimelineView({
                                 key={hi}
                                 type="button"
                                 aria-pressed={active}
-                                aria-label={`${names[h.index]} · ${hitLabel(h)} · 目标 ${h.target} · ${fmt(h.damage)}`}
+                                aria-label={`${names[h.index]} · ${hitSourceLabel(h, chars[h.index])} · 目标 ${h.target} · ${fmt(h.damage)}`}
                                 onClick={() => {
                                   setChosenHit(h)
                                   inspectFrame(latestHits[0].frame)
@@ -893,7 +930,7 @@ export function TimelineView({
                                 )}
                               >
                                 {latestHits.length > 1 ? `${hi + 1} · ` : ''}
-                                {hitLabel(h)} {fmt(h.damage)}
+                                {hitSourceLabel(h, chars[h.index])} {fmt(h.damage)}
                               </button>
                             )
                           })}
@@ -901,30 +938,12 @@ export function TimelineView({
                       </div>
 
                       {selectedHitObj && (
-                        <div className="mt-1.5 max-h-[260px] overflow-y-auto pr-1 thin-scrollbar">
-                          <div className="font-semibold text-foreground">
-                            {[
-                              selectedHitObj.shared ? '多人共算' : names[selectedHitObj.index],
-                              reactions[selectedHitObj.ability] ||
-                                abilityName(
-                                  chars[selectedHitObj.index].id,
-                                  selectedHitObj.ability,
-                                  selectedHitObj.tag,
-                                ),
-                              '目标 ' + selectedHitObj.target,
-                              selectedHitObj.crit ? '暴击' : '',
-                              fmt(selectedHitObj.damage) + ' 伤害',
-                            ]
-                              .filter(Boolean)
-                              .join(' · ')}
-                          </div>
-                          <FormulaPreviewLine
-                            hit={selectedHitObj}
-                            names={names}
-                            onDetail={openFrameModal}
-                          />
-                          <div dangerouslySetInnerHTML={{ __html: selectedHitMarkup }} />
-                        </div>
+                        <HitBreakdownCard
+                          hit={selectedHitObj}
+                          chars={chars}
+                          names={names}
+                          onDetail={openFrameModal}
+                        />
                       )}
                     </>
                   )}
@@ -1081,7 +1100,7 @@ export function TimelineView({
               <span>
                 {chars[activeIndex]?.name ?? ''}　
                 {currentAction
-                  ? `${clock(currentAction.frame)}　${actionTitle(currentAction)}`
+                  ? `${clock(currentAction.frame)}　${actionTitle(currentAction, chars)}`
                   : '开场'}
               </span>
               {latestHits && (
@@ -1151,9 +1170,18 @@ export function TimelineView({
                                 <span
                                   key={c.id}
                                   title={`${qResource(c.id)} ${Number(q.value.toFixed(2))} / ${q.max}，${qLabels[q.mode]} 需要 ${q.need}`}
-                                  className="font-medium whitespace-nowrap"
+                                  className="pl-1 font-medium whitespace-nowrap"
                                 >
-                                  {qCurrent(q)}/{q.max}
+                                  <span>{qCurrent(q)}/{q.max}</span>
+                                  <div className="mt-0.5 h-[3px] w-full overflow-hidden rounded-full bg-[#e4eaee]">
+                                    <div
+                                      className={cn(
+                                        'h-full rounded-full transition-[width]',
+                                        q.value >= q.need ? 'bg-[#08765d]' : 'bg-[#7b96a8]'
+                                      )}
+                                      style={{ width: `${Math.min(100, Math.max(0, (q.value / (q.max || 1)) * 100))}%` }}
+                                    />
+                                  </div>
                                 </span>
                               )
                             }
@@ -1224,23 +1252,30 @@ export function TimelineView({
                     </CollapsibleContent>
                   </Collapsible>
 
-                  <div className="pt-1 text-[11px] leading-relaxed text-muted-foreground">
-                    <i className="not-italic font-semibold text-[#007b55]">绿色</i>、
-                    <em className="not-italic font-semibold text-[#bf510f]">橙色</em>
-                    表示较开场提高、降低。星、月反应增伤单列，不含精通、独立倍率与特定招式加成。—
-                    表示本轮未涉及或缺少记录。
+                  <div
+                    className="pt-1 text-[11px] leading-relaxed text-muted-foreground"
+                    title="绿色、橙色表示较开场提高、降低。星、月反应增伤单列，不含精通、独立倍率与特定招式加成。— 表示本轮未涉及或缺少记录。"
+                  >
+                    <i className="not-italic font-semibold text-[#007b55]">绿升</i> /{' '}
+                    <em className="not-italic font-semibold text-[#bf510f]">橙降</em>（较开场）· — 表示未涉及
                   </div>
                 </div>
 
                 {/* Enemy status */}
-                <div className="space-y-1 rounded-lg bg-muted px-2.5 py-2 text-[#576878]">
+                <div className="space-y-1.5 rounded-lg bg-muted px-2.5 py-2 text-[#576878]">
                   {Object.entries(trace.enemies).map(([id, row]) => {
                     const cur = atFrame(row, f)
                     const base = row[0].data
                     const changed = resistanceKeys.flatMap((e, i) => {
                       const label = i === 0 ? '防御修正' : elementNames[e] + '抗'
                       if (Math.abs(cur[i] - base[i]) < 1e-7) return []
-                      return [`${label} ${dec(base[i] * 100)}% → ${dec(cur[i] * 100)}%`]
+                      return [
+                        {
+                          label,
+                          value: `${dec(cur[i] * 100)}%`,
+                          tip: `${label} ${dec(base[i] * 100)}% → ${dec(cur[i] * 100)}%`,
+                        },
+                      ]
                     })
                     const full = resistanceKeys
                       .map((e, i) => (i === 0 ? '防御修正' : elementNames[e] + '抗') + ' ' + pct(cur[i]))
@@ -1249,18 +1284,29 @@ export function TimelineView({
                       ? auraText(atFrame(trace.auras[id], f))
                       : '未记录'
                     return (
-                      <div key={id} title={full}>
-                        目标 {id}　<b className="font-semibold text-[#08736e]">元素底 {bottom}</b>　
+                      <div key={id} title={full} className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+                        <span className="font-medium text-foreground">目标 {id}</span>
+                        <span className="rounded bg-[#e3f3f1] px-1.5 py-0.5 font-semibold text-[#08736e]">
+                          元素底 {bottom}
+                        </span>
                         {changed.length ? (
-                          <b className="font-semibold text-[#08736e]">{changed.join('　')}</b>
+                          changed.map(ch => (
+                            <span
+                              key={ch.label}
+                              title={ch.tip}
+                              className="rounded border border-[#bfe2dd] bg-white px-1.5 py-0.5 font-semibold tabular-nums text-[#08736e]"
+                            >
+                              {ch.label} {ch.value}
+                            </span>
+                          ))
                         ) : (
-                          '抗性与防御无变化'
+                          <span className="text-muted-foreground">抗性与防御无变化</span>
                         )}
                       </div>
                     )
                   })}
                   {resistanceNotes(trace, f, latestHits) && (
-                    <div className="text-[#9d5316]">{resistanceNotes(trace, f, latestHits)}</div>
+                    <div className="text-[11px] text-[#9d5316]">{resistanceNotes(trace, f, latestHits)}</div>
                   )}
                 </div>
               </>
@@ -1271,61 +1317,92 @@ export function TimelineView({
             )}
 
             {/* Now Effects */}
-            <div className="pt-1">
-              <div className="mb-1 text-[13px] font-semibold">
-                当前效果
-                <span className="ml-1.5 text-xs font-normal text-muted-foreground">
-                  {groupedActiveEffects.length ? `· ${groupedActiveEffects.length}` : ''}
-                </span>
-              </div>
-              <div className="max-h-40 divide-y divide-[#edf1f3] overflow-y-auto thin-scrollbar">
-                {groupedActiveEffects.length ? (
-                  groupedActiveEffects.map((list, i) => {
-                    const e = list[0]
-                    const effectNames = new Set(
-                      list
-                        .map(item => {
-                          const by = item.source == null ? '' : chars[item.source]?.name
-                          const dst =
-                            item.recipient != null && item.recipient !== item.source
-                              ? chars[item.recipient]?.name
-                              : ''
-                          return [by, dst, item.target != null ? '目标 ' + item.target : '']
-                            .filter(Boolean)
-                            .join(' → ')
-                        })
-                        .filter(Boolean)
-                    )
-                    const who =
-                      e.target == null &&
-                      list.length >= 4 &&
-                      new Set(list.map(x => x.recipient)).size === 4
-                        ? (e.source != null ? chars[e.source].name + ' → ' : '') + '全队'
-                        : [...effectNames].join('、')
-                    const timeStr =
-                      e.end - e.start === 1 ? '瞬时' : `${clock(e.start)} – ${clock(e.end)}`
-                    return (
-                      <div
-                        key={i}
-                        className={cn(`fx-${e.kind}`, 'flex items-baseline gap-2 py-1.5 leading-snug')}
+            <Collapsible open={nowEffectsOpen} onOpenChange={setNowEffectsOpen} className="pt-1">
+              <CollapsibleTrigger className="flex w-full cursor-pointer flex-wrap items-center gap-1.5 text-left text-[13px] font-semibold">
+                <ChevronDown
+                  className={cn(
+                    'size-3.5 shrink-0 text-muted-foreground transition-transform',
+                    nowEffectsOpen && 'rotate-180'
+                  )}
+                />
+                <span>当前效果</span>
+                {groupedActiveEffects.length > 0 && (
+                  <span className="text-xs font-normal text-muted-foreground">
+                    · {groupedActiveEffects.length}
+                  </span>
+                )}
+                {groupedActiveEffects.length > 0 && (
+                  <span className="ml-auto flex flex-wrap items-center gap-1">
+                    {Object.entries(
+                      groupedActiveEffects.reduce<Record<string, number>>((acc, list) => {
+                        const k = list[0].kind
+                        acc[k] = (acc[k] ?? 0) + 1
+                        return acc
+                      }, {})
+                    ).map(([k, count]) => (
+                      <i
+                        key={k}
+                        className={cn(
+                          `fx-${k}`,
+                          'rounded bg-[color-mix(in_srgb,var(--fx)_12%,white)] px-1.5 py-0.5 text-[10px] font-semibold not-italic tabular-nums text-[var(--fx)]'
+                        )}
                       >
-                        <i className="w-10 shrink-0 rounded bg-[color-mix(in_srgb,var(--fx)_12%,white)] py-0.5 text-center text-[11px] font-semibold not-italic text-[var(--fx)]">
-                          {typesMap[e.kind] ?? (e.kind === 'energy' ? '能量' : '附着')}
-                        </i>
-                        <div className="min-w-0 break-words">
-                          <strong>{e.label}</strong> {e.detail}
-                          <div className="text-[11px] text-muted-foreground">
-                            {who}　{timeStr}
+                        {typesMap[k] ?? (k === 'energy' ? '能量' : '附着')} {count}
+                      </i>
+                    ))}
+                  </span>
+                )}
+              </CollapsibleTrigger>
+              <CollapsibleContent className="pt-1">
+                <div className="max-h-40 divide-y divide-[#edf1f3] overflow-y-auto thin-scrollbar">
+                  {groupedActiveEffects.length ? (
+                    groupedActiveEffects.map((list, i) => {
+                      const e = list[0]
+                      const effectNames = new Set(
+                        list
+                          .map(item => {
+                            const by = item.source == null ? '' : chars[item.source]?.name
+                            const dst =
+                              item.recipient != null && item.recipient !== item.source
+                                ? chars[item.recipient]?.name
+                                : ''
+                            return [by, dst, item.target != null ? '目标 ' + item.target : '']
+                              .filter(Boolean)
+                              .join(' → ')
+                          })
+                          .filter(Boolean)
+                      )
+                      const who =
+                        e.target == null &&
+                        list.length >= 4 &&
+                        new Set(list.map(x => x.recipient)).size === 4
+                          ? (e.source != null ? chars[e.source].name + ' → ' : '') + '全队'
+                          : [...effectNames].join('、')
+                      const timeStr =
+                        e.end - e.start === 1 ? '瞬时' : `${clock(e.start)} – ${clock(e.end)}`
+                      return (
+                        <div
+                          key={i}
+                          className={cn(`fx-${e.kind}`, 'flex items-baseline gap-2 py-1.5 leading-snug')}
+                        >
+                          <i className="w-10 shrink-0 rounded bg-[color-mix(in_srgb,var(--fx)_12%,white)] py-0.5 text-center text-[11px] font-semibold not-italic text-[var(--fx)]">
+                            {typesMap[e.kind] ?? (e.kind === 'energy' ? '能量' : '附着')}
+                          </i>
+                          <div className="min-w-0 break-words">
+                            <strong>{e.label}</strong> {e.detail}
+                            <div className="text-[11px] text-muted-foreground">
+                              {who}　{timeStr}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    )
-                  })
-                ) : (
-                  <div className="py-1 text-muted-foreground">此帧没有记录到额外效果。</div>
-                )}
-              </div>
-            </div>
+                      )
+                    })
+                  ) : (
+                    <div className="py-1 text-muted-foreground">此帧没有记录到额外效果。</div>
+                  )}
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
           </aside>
         </div>
 
@@ -1382,7 +1459,7 @@ export function TimelineView({
                     {moves.length
                       ? moves.map((a, mi) => {
                           const label =
-                            actionTitle(a) +
+                            actionTitle(a, chars) +
                             (a.frames.length > 1 ? ' ×' + a.frames.length : '')
                           return (
                             <React.Fragment key={mi}>

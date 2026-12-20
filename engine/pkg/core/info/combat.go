@@ -52,6 +52,7 @@ func (g CritGroup) Resolve(target TargetKey, rolled bool) bool {
 
 type AttackInfo struct {
 	TraceFlat        []TraceSource             `json:"-"`
+	TraceElevation   []TraceSource             `json:"-"`
 	TraceTransform   map[string]any            `json:"-"`
 	TraceCatalyze    map[string]any            `json:"-"`
 	TraceSpinStart   int                       `json:"-"`

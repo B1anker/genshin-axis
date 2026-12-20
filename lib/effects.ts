@@ -118,7 +118,7 @@ const identity = (kind,label,source,detail = '') => ({kind,label,source,detail})
 export function identify(key,recipient,team) {
   const member = team[recipient] ?? team[0]
   if (Object.hasOwn(teamKeys,key)) return identity('team',teamKeys[key],null)
-  if (/^(dendro-res-(20|30)|geo-res|cryo-res)$/.test(key))
+  if (/^(dendro-res-(20|30)|geo-res|cryo-res|cryo-res-lunarcharge)$/.test(key))
     return identity('team',modifierName(key,member,team),null)
   if (Object.hasOwn(skills,key)) {
     const [id,title,detail] = skills[key]

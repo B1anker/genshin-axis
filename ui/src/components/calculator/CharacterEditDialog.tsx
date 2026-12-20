@@ -1099,7 +1099,7 @@ export function CharacterEditDialog({
                           )}
                         </div>
 
-                        <div className="grid grid-cols-[1fr_54px] gap-1 pb-1">
+                        <div className="grid grid-cols-[minmax(0,1fr)_48px] gap-1 pb-1">
                           <Select
                             value={p.main}
                             disabled={mains.length <= 1}
@@ -1108,14 +1108,14 @@ export function CharacterEditDialog({
                             <SelectTrigger
                               size="sm"
                               aria-label={`${slotNames[i]}主词条类型`}
-                              className="h-8 border-primary/30 bg-accent/60 px-2 text-xs font-semibold text-primary"
+                              className="h-8 gap-0.5 border-primary/30 bg-accent/60 px-1.5 text-[11.5px] font-semibold text-primary [&_svg]:size-3.5"
                             >
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
                               {mains.map(([k, label]) => (
                                 <SelectItem key={k} value={k}>
-                                  {label}
+                                  {label.replace(' %', '%')}
                                 </SelectItem>
                               ))}
                             </SelectContent>
@@ -1144,7 +1144,7 @@ export function CharacterEditDialog({
                           const rowErr = liveValidation.errors.get(`${i}-${j}`)
                           return (
                             <div key={j} className="space-y-0.5">
-                              <div className="grid grid-cols-[1fr_54px] gap-1">
+                              <div className="grid grid-cols-[minmax(0,1fr)_48px] gap-1">
                                 <Select
                                   value={sk}
                                   onValueChange={v => handleSubKeyChange(i, j, v)}
@@ -1154,7 +1154,7 @@ export function CharacterEditDialog({
                                     aria-label={`${slotNames[i]}副词条${j + 1}类型`}
                                     aria-invalid={Boolean(rowErr) || undefined}
                                     className={cn(
-                                      'h-8 px-1.5 text-xs',
+                                      'h-8 gap-0.5 px-1.5 text-[11.5px] [&_svg]:size-3.5',
                                       rowErr && 'border-destructive'
                                     )}
                                   >
@@ -1166,7 +1166,7 @@ export function CharacterEditDialog({
                                         k !== sk && (k === p.main || usedNonzero.has(k))
                                       return (
                                         <SelectItem key={k} value={k} disabled={conflict}>
-                                          {label}
+                                          {label.replace(' %', '%')}
                                           {k === p.main ? '（主）' : ''}
                                         </SelectItem>
                                       )

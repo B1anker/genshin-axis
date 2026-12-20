@@ -381,6 +381,7 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 			Write("target", e.Key())
 		if e.Core.Combat.Tracing {
 			calc.Write("base_damage_mods", atk.Info.TraceBaseMods).Write("base_damage_inputs", atk.Info.TraceBaseInputs)
+			atk.TraceLogCritAndElevation(calc)
 		}
 	}
 

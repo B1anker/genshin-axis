@@ -70,7 +70,7 @@ test('only validated totals and formulas are reported, even if rounded snapshots
 test('no ordinary buffs for direct or shared special reactions, no double counting reaction terms', () => {
   assert.deepEqual(sources(facts,36).element,[])
   assert.deepEqual(sources(facts,32).dmg,[])
-  assert.deepEqual(sources(facts,35),{flat:[],dmg:[],element:[]})
+  assert.deepEqual(sources(facts,35),{flat:[],dmg:[],element:[],res:[],def:[],cr:[],cd:[],elevation:[]})
   const values = {flat_dmg:6500,reaction_flat:3000,secondary_reaction:{reaction_flat:2500},
     flat_sources:[{key:'skill-flat',stage:'skill',amount:1000,source:0}]}
   assert.equal(sources(values,24).flat[0].value,1000)

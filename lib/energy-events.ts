@@ -68,7 +68,7 @@ function identify(key,team,index,particle) {
   const talent = talentAliases.get(key) ?? key
   if (/^[a-z]+-(a[14]|c[1-6])(-|$)/.test(talent)) {
     for (const [i,m] of team.entries()) {
-      const label = modifierName(talent,m)
+      const label = modifierName(talent,m,[m],{detailed:false})
       if (label !== talent) return tagged('skill',label,i)
     }
   }
