@@ -17,6 +17,7 @@
     "catalog": "bun scripts/catalog.ts",
     "impact": "bun scripts/impact.ts",
     "validate:recording": "bun scripts/validate-recording.ts",
+    "validate:timing": "bun scripts/validate-timing.ts",
     "validate:cross": "bun scripts/validate-cross.ts",
     "validate:gaps": "bun scripts/validate-recording-gaps.ts",
     "validate:hits": "bun scripts/validate-hits.ts",

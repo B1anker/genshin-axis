@@ -1,7 +1,24 @@
 // Optional replay input for a fifth normal interrupted by the C6 skill.
 // The normal starts (and advances the seal) but none of its hits connect.
 // Keep this distinct from a plain four-normal combo and from cut=1/2.
-export function patchHonor(overlay,{honorTiming=true}={}) {
+export function patchHonor(overlay,{honorTiming=true,releaseOnContact=honorTiming}={}) {
+  // Keep the previous credit timing only for archived replay controls.
+  const legacyCredit=releaseOnContact?'':'c.burstHonorOnAttack(counter)'
+  const contact=releaseOnContact?`
+    // The N5 seal event survives a C6 cancel. Award progress once at
+    // the first strike marker, independently of damage or target count.
+    // Never transfer a pending strike into a later burst.
+    if counter != 4 {
+        c.burstHonorOnAttack(counter)
+    } else if c.unsealPoints > 0 && c.sealMode == honor {
+        serial := c.burstSrc
+        c.Core.Tasks.Add(func() {
+            if c.burstSrc == serial && c.sealMode == honor {
+                c.burstHonorOnAttack(counter)
+            }
+        }, marks[0])
+    }
+`:''
   overlay('internal/characters/anastasya/attack.go', [
     // Glory N4 only. Across 14 complete strings, the median contact
     // gaps from hit 1 are 15.3f and 23.4f. Change the shared hitmarks
@@ -12,6 +29,7 @@ export function patchHonor(overlay,{honorTiming=true}={}) {
 		delay -= elapsed`],
     ['c.burstHonorOnAttack(counter)', `}
 
+	${contact}
 	queueAfter := marks[len(marks)-1]
 	var removed func(action.AnimationState)
 	if cut, explicit := p["cut"]; explicit && cut == 0 && counter == 4 && c.StatusIsActive(c6HonorReadyKey) {
@@ -33,19 +51,19 @@ export function patchHonor(overlay,{honorTiming=true}={}) {
 		removed = func(next action.AnimationState) {
 			if next == action.SkillState && c.Core.F-start < marks[0] {
 				interrupted = true
-				c.burstHonorOnAttack(counter)
+				${legacyCredit}
 			}
 		}
 		// An unavailable or omitted follow-up cannot erase a normal.
 		c.Core.Tasks.Add(func() {
 			if !interrupted {
-				c.burstHonorOnAttack(counter)
+				${legacyCredit}
 				queueHits(marks[0])
 			}
 		}, marks[0])
 	} else {
 		queueHits(0)
-		c.burstHonorOnAttack(counter)
+		${legacyCredit}
 	}`],
     ['CanQueueAfter:   marks[len(marks)-1],', 'CanQueueAfter:   queueAfter,\n\t\tOnRemoved:       removed,']
   ])
