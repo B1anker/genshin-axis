@@ -290,3 +290,46 @@ func TestDionaRevelationWindow(t *testing.T) {
 		}
 	}
 }
+
+func TestLinneaC4Defense(t *testing.T) {
+	for _, cons := range []int{3, 4} {
+		c := fieldTeam(t, keys.Linnea, cons, keys.Diona, keys.Zibai)
+		var before [3]float64
+		for i, w := range c.Player.Chars() {
+			before[i] = w.Stat(attributes.DEFP)
+		}
+		trigger := func() {
+			c.Events.Emit(event.OnMoondriftHarmony, c.Combat.PrimaryTarget(), &info.AttackEvent{})
+		}
+		check := func(want ...float64) {
+			t.Helper()
+			for i, w := range c.Player.Chars() {
+				bonus := want[i]
+				if cons < 4 {
+					bonus = 0
+				}
+				got := w.Stat(attributes.DEFP) - before[i]
+				if math.Abs(got-bonus) > 1e-8 {
+					t.Fatalf("C%d frame %d char %d: DEF bonus %g, want %g", cons, c.F, i, got, bonus)
+				}
+			}
+		}
+		check(0, 0, 0)
+		trigger()
+		check(.5, 0, 0)
+		c.Player.SetActive(1)
+		check(.25, .25, 0)
+		for range 100 {
+			advanceCoreFrame(c)
+		}
+		trigger()
+		check(.25, .25, 0)
+		c.Player.SetActive(2)
+		for range 299 {
+			advanceCoreFrame(c)
+		}
+		check(.25, 0, .25)
+		advanceCoreFrame(c)
+		check(0, 0, 0)
+	}
+}

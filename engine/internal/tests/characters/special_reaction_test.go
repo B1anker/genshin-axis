@@ -216,6 +216,10 @@ func TestLinneaConsumesOneStackPerSharedHit(t *testing.T) {
 // G119's proximity estimate is an offline comparison. It is deliberately
 // excluded from the production attack decision until verified in game.
 func TestLinneaC2SharedMembership(t *testing.T) {
+	checkLinneaC2SharedMembership(t, nil)
+}
+
+func checkLinneaC2SharedMembership(t *testing.T, enableDistanceProbe func(*core.Core)) {
 	for _, tc := range []struct {
 		name         string
 		hasConstruct bool
@@ -225,6 +229,9 @@ func TestLinneaC2SharedMembership(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			c, targets := makeCore(1)
+			if enableDistanceProbe != nil {
+				enableDistanceProbe(c)
+			}
 			c.Rand.Seed(1)
 			e := targets[0]
 			c.Combat.DefaultTarget = e.Key()
@@ -274,12 +281,12 @@ func TestLinneaC2SharedMembership(t *testing.T) {
 			for range 130 {
 				advanceCoreFrame(c)
 			}
-			t.Logf("K hit frames %v, G119 proximity satisfied %v", frames, nearby)
-			if !tc.hasConstruct && len(frames) > 0 {
-				t.Fatalf("unexpected harmony without construct: %v", frames)
+			var want []int
+			if tc.hasConstruct && (enableDistanceProbe == nil || nearby) {
+				want = []int{115, 118, 121}
 			}
-			if nearby && !slices.Equal(frames, []int{115, 118, 121}) {
-				t.Fatalf("wrong C2 timing: %v", frames)
+			if !slices.Equal(frames, want) {
+				t.Fatalf("C2 hit frames %v, want %v", frames, want)
 			}
 		})
 	}
