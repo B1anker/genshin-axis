@@ -1,12 +1,63 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import {loadEquipment} from '../lib/equipment.ts'
-import {matchingGear,maxRefine,weaponInfo} from '../public/gear.ts'
+import {matchingGear,maxRefine,orderedGear,weaponInfo} from '../public/gear.ts'
+import {build,recommendedSets} from '../public/builds.ts'
+import {initial} from '../public/settings.ts'
 import {combatSkills,bonusText,effectiveInput} from '../public/talent-editor.ts'
 import {talentBonuses,talentLevels} from '../public/talents.ts'
 
 const {catalog:db}=loadEquipment()
 const find=(id,cons=0)=>({...db.characters.find(c=>c.id===id),cons,talents:[10,10,10]})
+
+test('artifact suggestions match each playable character and the requested set size',()=>{
+  const ids=new Set(db.sets.map(s=>s.id))
+  for(const char of db.characters){
+    const [a,b]=build(char,db).sets
+    const four=recommendedSets(char,4)
+    const two=recommendedSets(char,2)
+    for(const choices of [four,two]){
+      assert.ok(choices.length>=2 && choices.every(id=>ids.has(id)),char.id)
+      assert.equal(new Set(choices).size,choices.length,char.id)
+    }
+    if(a===b) assert.equal(four[0],a,char.id)
+    else {
+      assert.deepEqual(two,[a,b],char.id)
+      assert.ok(!four.includes(a) && !four.includes(b),char.id)
+    }
+  }
+  assert.deepEqual(recommendedSets(find('luminecryo'),4),recommendedSets(find('aethercryo'),4))
+  assert.notDeepEqual(recommendedSets(find('luminecryo'),4),recommendedSets(find('lumineanemo'),4))
+  assert.ok(recommendedSets(find('zhongli'),2).includes('vourukashasglow'))
+  assert.ok(recommendedSets(find('xingqiu'),4).includes('empyreansojourn'))
+})
+
+test('recommendations lead the picker without changing the catalog or bypassing filters',()=>{
+  const before=db.sets.map(s=>s.id)
+  const suggested=recommendedSets(find('anastasya'),4)
+  const list=orderedGear(db.sets,'goldentroupe','',suggested)
+  assert.equal(list[0].id,'epochaladvent')
+  assert.deepEqual(list.slice(0,suggested.length+1).map(s=>s.id),[...suggested,'goldentroupe'])
+  assert.equal(list.length,db.sets.length)
+  assert.equal(matchingGear(list,'攻击力','5')[0].id,'epochaladvent')
+  assert.deepEqual(matchingGear(list,'肇史','4'),[])
+  assert.deepEqual(db.sets.map(s=>s.id),before)
+  const pair=recommendedSets(find('nilou'),2)
+  const second=orderedGear(db.sets,'',pair[0],pair)
+  assert.equal(second[0].id,'vourukashasglow')
+  assert.ok(!second.some(s=>s.id===pair[0]))
+  assert.equal(orderedGear(db.weapons,'dullblade')[0].id,'dullblade')
+})
+
+test('Danica checks the other slots for an active four-piece furnace bonus',()=>{
+  const {team}=initial(db,'冰神双冰双雷')
+  const suggest=()=>recommendedSets(find('danica'),4,team)
+  assert.equal(suggest()[0],'disenchantmentindeepshadow')
+  assert.ok(!suggest().includes('heartofthefurnace'))
+  team.find(c=>c.id==='odette').sets[1]=''
+  team.find(c=>c.id==='danica').sets=['heartofthefurnace','heartofthefurnace']
+  assert.equal(suggest()[0],'heartofthefurnace')
+})
 
 test('the selector can match local stat, description, shorthand, rarity and English id',()=>{
   const swords=db.weapons.filter(x=>x.weaponType==='sword')
