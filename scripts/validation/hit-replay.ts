@@ -3,19 +3,19 @@
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-import {fileURLToPath} from 'node:url'
 import {compile,traceOverlay} from '../trace.ts'
-import {combatOverlay,revision} from '../kqm.ts'
+import {combatOverlay} from '../kqm.ts'
+import {getKqmSourceRoot} from '../build-sources.ts'
 import {parseSample} from '../../lib/sample.ts'
 import {traceVideo} from '../validate-video.ts'
 import {observations} from './observations.ts'
 import {recorded} from './recorded.ts'
 
-const root=fileURLToPath(new URL('../../.engine/kqm/kqmsim-'+revision,import.meta.url))
 export const ids=Object.keys(recorded.actual)
 export const prior={honorTiming:false,applicationTimer:false,handoff:false,guard:false,dance:false,coord:false,linked:false,snapshot:false,contacts:false}
 
 export function compileObserver(dir:string,precision:any,experiment?:any){
+  const root=getKqmSourceRoot()
   const overlay=combatOverlay(dir,{precision})
   experiment?.(overlay,root)
   // The clip opens with two residual Hunter's Precision stacks. This

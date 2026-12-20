@@ -1,6 +1,6 @@
 import catalog from '../public/catalog.json' with {type:'json'}
 import { aggregate, mainOptions, subOptions } from '../public/builds.ts'
-import { switches,enablesStellarConduct } from '../public/mechanics.ts'
+import { allowedSwitches, switches, enablesStellarConduct, type EngineId } from '../public/mechanics.ts'
 import { startFlags,techniques } from '../public/settings.ts'
 
 const elements = ['pyro','hydro','electro','cryo','dendro','anemo','geo','physical']
@@ -31,7 +31,7 @@ function member(c) {
   range(c.refine,1,5,'精炼')
   range(c.hp??100,1,100,'初始生命值')
   const unlocks=c.unlocks===undefined?{}:c.unlocks
-  const allowed=switches(meta.id)
+  const allowed=allowedSwitches(meta.id)
   check(unlocks && typeof unlocks==='object' && !Array.isArray(unlocks) &&
     Object.entries(unlocks).every(([key,v])=>Object.hasOwn(allowed,key) && typeof v==='boolean'),
     meta.name+'的解锁设置无效')
@@ -54,7 +54,7 @@ function member(c) {
 }
 // Only catalog identifiers, controlled loops and validated numeric literals reach gcsim.
 // In particular, the engine's "import" directive is never accepted from the client.
-export function prepare(input) {
+export function prepare(input: any, engineId: EngineId = 'standard') {
   check(Array.isArray(input?.team) && input.team.length===4,'队伍需要四位角色')
   const team: ReturnType<typeof member>[] = input.team.map(member)
   const ids = team.map(c=>/^(aether|lumine)/.test(c.id)?'traveler':c.id)
@@ -91,7 +91,7 @@ export function prepare(input) {
     lines.push('target lvl='+enemy.level+' '+res+' freeze_resist='+(enemy.immune?1:0)+' pos='+decimal(x)+','+y+' radius=0.75'+drop+';')
   }
   for(const [i,c] of team.entries()) {
-    const flags=Object.keys(switches(c.id)).filter(k=>c.unlocks[k]===false).map(k=>','+k+'=0').join('')
+    const flags=Object.keys(switches(c.id,engineId)).filter(k=>c.unlocks[k]===false).map(k=>','+k+'=0').join('')
     const params=' +params=[start_hp%='+c.hp+(starts[i]?',start_energy=0':'')+flags+']'
     lines.push('',c.id+' char lvl='+c.level+'/'+(c.level===90?90:cap(c.level))+' cons='+c.cons+' talent='+c.talents.join(',')+params+';')
     const w=catalog.weapons.find(w=>w.id===c.weapon)

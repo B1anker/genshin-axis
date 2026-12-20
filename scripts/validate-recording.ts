@@ -1,6 +1,6 @@
 // Local two-clip audit. Simulate first. HUD amounts never affect input,
 // RNG, action timing, resource checks or the selection of the reference seed.
-import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs'
+import {mkdirSync,readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve,join} from 'node:path'
 import {tmpdir} from 'node:os'
@@ -10,6 +10,7 @@ import input from '../public/recording-team.json' with {type:'json'}
 import {prepare} from '../lib/config.ts'
 import {parseSample} from '../lib/sample.ts'
 import {rosterBinaries,revision,combatOverlay} from './kqm.ts'
+import {getKqmSourceRoot} from './build-sources.ts'
 import {traceVideo} from './validate-video.ts'
 import {abilityName} from '../public/ability-names.ts'
 import {reactions,elementNames} from '../public/ui.ts'
@@ -303,13 +304,13 @@ export function assemble(before:any,strict:any,pulse:any,replay:any,legacy?:any)
 // The original recording experiments must remain reproducible even
 // when a measured timing graduates to the production roster.
 export function withPreviousObserver(fn:any,options:Record<string,any>={precision:{honorTiming:false,applicationTimer:false,handoff:false}},experiment?:any){
-  const root=fileURLToPath(new URL('../.engine/kqm/kqmsim-'+revision,import.meta.url))
+  const root=getKqmSourceRoot(options?.engineRoot)
   const folder=mkdtempSync(join(tmpdir(),'teyvat-recording-control-'))
   try{
     const binary=join(folder,process.platform==='win32'?'observe.exe':'observe')
     const overlay=combatOverlay(folder,options)
     experiment?.(overlay,root)
-    compile(root,folder,traceOverlay(root,folder,overlay),'observe',binary)
+    compile(root,folder,traceOverlay(root,folder,overlay),'observe',binary,options?.engineRoot)
     return fn(binary)
   }finally{rmSync(folder,{recursive:true,force:true})}
 }
@@ -324,13 +325,21 @@ export function audit(iterations=160){
   return assemble(before,...live,legacy)
 }
 
-export function publish(data){
+export function publish(data: any, outDir?: string){
+  if (outDir) {
+    mkdirSync(outDir, { recursive: true })
+    for (const [name, script] of Object.entries(configs)) writeFileSync(join(outDir, name + '.txt'), script)
+    writeFileSync(join(outDir, 'recording.json'), JSON.stringify(data) + '\n')
+    return
+  }
   for(const [name,script] of Object.entries(configs))writeFileSync(new URL(name+'.txt',dir),script)
   writeFileSync(new URL('../public/recording.json',import.meta.url),JSON.stringify(data)+'\n')
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  const outIdx=process.argv.indexOf('--out')
+  const outDir=outIdx>=0?resolve(process.argv[outIdx+1]):undefined
   const data=audit()
-  publish(data)
+  publish(data,outDir)
   for(const sample of [data.before,data.legacy,data,data.calibrated,data.revised]){
     const {mean,p10,p90,matchedDps,metrics,completeCount}=sample
     console.log({mean,p10,p90,matchedDps,metrics,completeCount})

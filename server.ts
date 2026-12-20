@@ -1,44 +1,29 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
-import { verify } from './scripts/setup.ts'
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import {
+  getPublicRuntimeInfo,
+  resolveEngineIdForTeam,
+  selectRuntimeForTeam,
+  verifyRuntime,
+  type RuntimeOptions,
+} from './lib/engine-runtime.ts'
 import { search } from './lib/engine.ts'
 import { initialPanel } from './lib/panel.ts'
 import { Invalid, prepare } from './lib/config.ts'
 import { loadEquipment } from './lib/equipment.ts'
 
-verify()
 const {catalog,images}=loadEquipment()
 const catalogBody=Buffer.from(JSON.stringify(catalog))
 const sets=catalog.sets.map(({id,rarities,bonuses})=>({id,rarities,bonuses}))
-const host='127.0.0.1'
-const port=Number(process.env.PORT || 4371)
+const defaultHost='127.0.0.1'
+const defaultPort=Number(process.env.PORT || 4371)
 const mime={html:'text/html',css:'text/css',mjs:'text/javascript',json:'application/json',svg:'image/svg+xml',png:'image/png',webp:'image/webp'}
 const secHeaders={
   'Referrer-Policy':'no-referrer',
   'X-Content-Type-Options':'nosniff',
   'Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'"
-}
-const panelCache=new Map<string, any>()
-const panelInflight=new Map<string, Promise<any>>()
-const enkaCache=new Map<string, { data: any; expires: number }>()
-function cachedPanel(input: any, signal?: AbortSignal){
-  const {team}=prepare(input)
-  const key=JSON.stringify(team.map(({id,level,cons,talents,weapon,weaponLevel,refine,sets,hp,unlocks,stats})=>
-    [id,level,cons,talents,weapon,weaponLevel,refine,sets,hp,unlocks,stats]))
-  if(panelCache.has(key)){
-    const hit=panelCache.get(key)
-    panelCache.delete(key)
-    panelCache.set(key,hit)
-    return Promise.resolve(hit)
-  }
-  if(panelInflight.has(key))return panelInflight.get(key)
-  const p=initialPanel(input,signal).then(res=>{
-    panelCache.set(key,res)
-    if(panelCache.size>32)panelCache.delete(panelCache.keys().next().value)
-    return res
-  }).finally(()=>panelInflight.delete(key))
-  panelInflight.set(key,p)
-  return p
 }
 const enkaErrors: Record<number, string>={
   400:'UID 格式无效，请检查 9–10 位数字 UID。',
@@ -48,40 +33,81 @@ const enkaErrors: Record<number, string>={
   500:'Enka 服务暂时异常，可改用离线粘贴 JSON。',
   503:'Enka 服务维护中，可改用离线粘贴 JSON。',
 }
-async function fetchEnkaUid(uid: string, signal: AbortSignal){
-  const cached=enkaCache.get(uid)
-  if(cached && cached.expires>Date.now())return cached.data
-  const res=await fetch(`https://enka.network/api/uid/${uid}`,{
-    redirect:'error',
-    headers:{'User-Agent':'teyvat-dps-lab/0.1 (local)'},
-    signal:AbortSignal.any([signal,AbortSignal.timeout(8000)])
-  })
-  if(!res.ok){
-    throw Object.assign(Error(enkaErrors[res.status]??`Enka 返回状态 ${res.status}`),{status:res.status===404||res.status===400?res.status:502})
+
+export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = defaultHost, fallbackPort = defaultPort) {
+  const panelCache=new Map<string, any>()
+  const panelInflight=new Map<string, Promise<any>>()
+  const enkaCache=new Map<string, { data: any; expires: number }>()
+
+  function cachedPanel(input: any, signal?: AbortSignal){
+    const prelimEngineId =
+      Array.isArray(input?.team) && input.team.length === 4
+        ? resolveEngineIdForTeam(input.team, runtimeOpts)
+        : 'standard'
+    const {team}=prepare(input, prelimEngineId)
+    const runtime=selectRuntimeForTeam(team, runtimeOpts)
+    const key=JSON.stringify([
+      runtime.mode,
+      runtime.engineId,
+      runtime.buildId,
+      team.map(({id,level,cons,talents,weapon,weaponLevel,refine,sets,hp,unlocks,stats})=>
+        [id,level,cons,talents,weapon,weaponLevel,refine,sets,hp,unlocks,stats])
+    ])
+    if(panelCache.has(key)){
+      const hit=panelCache.get(key)
+      panelCache.delete(key)
+      panelCache.set(key,hit)
+      return Promise.resolve(hit)
+    }
+    if(panelInflight.has(key))return panelInflight.get(key)!
+    const p=initialPanel(input,signal,runtimeOpts).then(res=>{
+      panelCache.set(key,res)
+      if(panelCache.size>32)panelCache.delete(panelCache.keys().next().value!)
+      return res
+    }).finally(()=>panelInflight.delete(key))
+    panelInflight.set(key,p)
+    return p
   }
-  const data: any=await res.json()
-  const ttl=Math.max(30,Math.min(600,Number(data.ttl)||60))
-  enkaCache.set(uid,{data,expires:Date.now()+ttl*1000})
-  if(enkaCache.size>16)enkaCache.delete(enkaCache.keys().next().value)
-  return data
-}
-const jobs=new Map<string, { run: (input: any, signal?: AbortSignal) => Promise<any>; active: number; max: number }>([
-  ['/simulate',{run:search,active:0,max:2}],
-  ['/panel',{run:cachedPanel,active:0,max:4}]
-])
-const server=createServer(async (req,res)=>{
-  function respond(status,body,type='application/json') {
-    const image=type.startsWith('image/')
-    res.writeHead(status,{'Content-Type':image?type:type+'; charset=utf-8',
-      'Cache-Control':image?'private, max-age=86400':'no-store',...secHeaders})
-    res.end(Buffer.isBuffer(body)?body:JSON.stringify(body))
+
+  async function fetchEnkaUid(uid: string, signal: AbortSignal){
+    const cached=enkaCache.get(uid)
+    if(cached && cached.expires>Date.now())return cached.data
+    const res=await fetch(`https://enka.network/api/uid/${uid}`,{
+      redirect:'error',
+      headers:{'User-Agent':'teyvat-dps-lab/0.1 (local)'},
+      signal:AbortSignal.any([signal,AbortSignal.timeout(8000)])
+    })
+    if(!res.ok){
+      throw Object.assign(Error(enkaErrors[res.status]??`Enka 返回状态 ${res.status}`),{status:res.status===404||res.status===400?res.status:502})
+    }
+    const data: any=await res.json()
+    const ttl=Math.max(30,Math.min(600,Number(data.ttl)||60))
+    enkaCache.set(uid,{data,expires:Date.now()+ttl*1000})
+    if(enkaCache.size>16)enkaCache.delete(enkaCache.keys().next().value!)
+    return data
   }
-  const authority=host+':'+port
-  if(req.headers.host!==authority || (req.headers.origin && req.headers.origin!=='http://'+authority))
-    return respond(403,{error:'仅允许从本机页面访问'})
-  const url=new URL(req.url,'http://'+authority)
-  const path=url.pathname
-  if(req.method==='GET') {
+
+  const jobs=new Map<string, { run: (input: any, signal?: AbortSignal) => Promise<any>; active: number; max: number }>([
+    ['/simulate',{run:(input,signal)=>search(input,signal,undefined,runtimeOpts),active:0,max:2}],
+    ['/panel',{run:cachedPanel,active:0,max:4}]
+  ])
+
+  const server=createServer(async (req,res)=>{
+    function respond(status: number, body: any, type='application/json') {
+      const image=type.startsWith('image/')
+      res.writeHead(status,{'Content-Type':image?type:type+'; charset=utf-8',
+        'Cache-Control':image?'private, max-age=86400':'no-store',...secHeaders})
+      res.end(Buffer.isBuffer(body)?body:JSON.stringify(body))
+    }
+    const addr=server.address()
+    const activePort=typeof addr==='object' && addr?.port ? addr.port : fallbackPort
+    const authority=host+':'+activePort
+    if(req.headers.host!==authority || (req.headers.origin && req.headers.origin!=='http://'+authority))
+      return respond(403,{error:'仅允许从本机页面访问'})
+    const url=new URL(req.url!,'http://'+authority)
+    const path=url.pathname
+    if(req.method==='GET') {
+      if(path==='/runtime.json')return respond(200,getPublicRuntimeInfo(runtimeOpts))
     if(path==='/import/enka'){
       const uid=(url.searchParams.get('uid')??'').trim()
       if(!/^\d{9,10}$/.test(uid))return respond(400,{error:'请输入 9–10 位数字 UID。'})
@@ -163,18 +189,22 @@ const server=createServer(async (req,res)=>{
     }
     const parsed=JSON.parse(body)
     if(path==='/simulate' && (req.headers.accept||'').includes('text/event-stream')){
-      prepare(parsed)
+      const prelimEngineId =
+        Array.isArray(parsed?.team) && parsed.team.length === 4
+          ? resolveEngineIdForTeam(parsed.team, runtimeOpts)
+          : 'standard'
+      prepare(parsed, prelimEngineId)
       streaming=true
       res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-cache',...secHeaders})
-      const send=(ev,data)=>{if(!ctrl.signal.aborted && !res.writableEnded)res.write(`event: ${ev}\ndata: ${JSON.stringify(data)}\n\n`)}
-      const result=await search(parsed,ctrl.signal,p=>send('progress',p))
+      const send=(ev: string, data: any)=>{if(!ctrl.signal.aborted && !res.writableEnded)res.write(`event: ${ev}\ndata: ${JSON.stringify(data)}\n\n`)}
+      const result=await search(parsed,ctrl.signal,p=>send('progress',p),runtimeOpts)
       send('done',result)
       if(!res.writableEnded)res.end()
     } else {
       const result=await job.run(parsed,ctrl.signal)
       respond(200,result)
     }
-  } catch(e) {
+  } catch(e: any) {
     if(!ctrl.signal.aborted && !res.writableEnded){
       if(streaming){
         res.write(`event: error\ndata: ${JSON.stringify({error:e.message})}\n\n`)
@@ -186,5 +216,12 @@ const server=createServer(async (req,res)=>{
   } finally {
     job.active--
   }
-})
-server.listen(port,host,()=>console.log('提瓦特演算室 http://'+host+':'+port))
+  })
+  return server
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  verifyRuntime()
+  const server = createAppServer()
+  server.listen(defaultPort, defaultHost, () => console.log('提瓦特演算室 http://' + defaultHost + ':' + defaultPort))
+}

@@ -83,7 +83,7 @@ function readSession(key, fallback) {
   }
 }
 
-function makeBaselineSnapshot(result, members, partyLabel, conditionsKey, findChar) {
+export function makeBaselineSnapshot(result, members, partyLabel, conditionsKey, findChar) {
   const b = result.best
   return {
     names: `${findChar(b.driver)?.name ?? b.driver}站场 · ${partyLabel}`,
@@ -104,7 +104,30 @@ function makeBaselineSnapshot(result, members, partyLabel, conditionsKey, findCh
     })),
     conditions: conditionsKey,
     engine: result.engine,
+    engineId: result.engineId,
+    buildId: result.buildId,
   }
+}
+
+export function isLastSimCompatible(cached: any, expectedStateKey: string, expectedBuildId = '') {
+  if (!cached || cached.version !== simulationVersion || cached.stateKey !== expectedStateKey || !cached.result) {
+    return false
+  }
+  if (expectedBuildId) {
+    const cachedBuildId = cached.buildId ?? cached.result?.buildId ?? ''
+    if (cachedBuildId !== expectedBuildId) return false
+  }
+  return true
+}
+
+export function hasBaselineEngineMismatch(baseline: any, result: any): boolean {
+  if (!baseline || !result) return false
+  if (baseline.engineId && result.engineId) {
+    if (baseline.engineId !== result.engineId) return true
+    if (baseline.buildId && result.buildId && baseline.buildId !== result.buildId) return true
+    return false
+  }
+  return Boolean(baseline.engine && baseline.engine !== result.engine)
 }
 
 async function fetchSimulationStream(targetState, signal, onProgress) {
@@ -163,7 +186,7 @@ async function fetchSimulationStream(targetState, signal, onProgress) {
   return finalResult
 }
 
-function CalculatorApp({ db, recording, videoTeam }) {
+function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
   const [state, setState] = useState(() => {
     if (videoTeam) return videoTeam
     const preset = new URLSearchParams(location.search).get('preset')
@@ -213,6 +236,12 @@ function CalculatorApp({ db, recording, videoTeam }) {
   const panelKey = useMemo(() => JSON.stringify(state.team), [state.team])
   const stateRef = useRef(state)
   stateRef.current = state
+
+  const activeEngineId: 'kqm' | 'standard' = useMemo(
+    () => (runtime?.mode === 'unified' || usesExtension(state.team, db) ? 'kqm' : 'standard'),
+    [runtime?.mode, state.team, db]
+  )
+  const activeBuildId = runtime?.engines?.[activeEngineId]?.buildId ?? runtime?.buildId ?? ''
 
   const recordingTeamKey = useMemo(() => JSON.stringify(recording.team), [recording.team])
   const isRecording = panelKey === recordingTeamKey
@@ -322,7 +351,16 @@ function CalculatorApp({ db, recording, videoTeam }) {
         setSimStatus('idle')
         setSimProgress(null)
         try {
-          sessionStorage.setItem(store + 'lastSim', JSON.stringify({ version: simulationVersion, stateKey: key, result: data }))
+          sessionStorage.setItem(
+            store + 'lastSim',
+            JSON.stringify({
+              version: simulationVersion,
+              buildId: data.buildId ?? activeBuildId,
+              engineId: data.engineId ?? activeEngineId,
+              stateKey: key,
+              result: data,
+            })
+          )
         } catch { /* sessionStorage quota is non-critical */ }
       } catch (e) {
         if (!ctrl.signal.aborted) {
@@ -334,7 +372,7 @@ function CalculatorApp({ db, recording, videoTeam }) {
         if (simCtrlRef.current === ctrl) simCtrlRef.current = null
       }
     },
-    [findChar]
+    [findChar, activeBuildId, activeEngineId]
   )
 
   function cancelSimulation() {
@@ -349,7 +387,7 @@ function CalculatorApp({ db, recording, videoTeam }) {
   // Initial mount: restore cached result if matching, avoid auto-locking UI on heavy deep search
   useEffect(() => {
     const cached = readSession('lastSim', null)
-    if (cached?.version === simulationVersion && cached.stateKey === stateKey && cached.result) {
+    if (isLastSimCompatible(cached, stateKey, activeBuildId)) {
       setSimPack({ result: cached.result, members, stateKey })
       setSimStatus('idle')
     } else if (state.deep && !videoTeam) {
@@ -453,9 +491,9 @@ function CalculatorApp({ db, recording, videoTeam }) {
       cons: c.cons,
     }))
     const best = simStatus === 'idle' && !isStale ? result?.best : null
-    const info = coverage(team, best)
-    if (usesExtension(state.team, db)) {
-      info.labels.push('KQMSim · 本地扩展')
+    const info = coverage(team, best, activeEngineId)
+    if (activeEngineId === 'kqm') {
+      info.labels.push(runtime?.mode === 'unified' ? 'KQMSim · 统一引擎' : 'KQMSim · 本地扩展')
       const limits = []
       const has = id => team.some(c => c.id === id)
       if (has('anastasya')) limits.push('冰神封存、裁灭可用期和荣勋转移可在时间轴查看')
@@ -466,7 +504,7 @@ function CalculatorApp({ db, recording, videoTeam }) {
       if (limits.length) info.warnings.push(limits.join('。') + '。')
     }
     return { info, best }
-  }, [state, db, findChar, result, simStatus, isStale])
+  }, [state, db, findChar, result, simStatus, isStale, activeEngineId, runtime?.mode])
 
   const starts = startFlags(state)
   const zerosCount = starts.filter(Boolean).length
@@ -492,8 +530,9 @@ function CalculatorApp({ db, recording, videoTeam }) {
     if (baseline && baseline.conditions && baseline.conditions !== conditionsKey) {
       msgs.push('两组的战斗条件或排轴设置不同，也会影响 DPS 差异。')
     }
-    if (baseline && baseline.engine && baseline.engine !== result.engine) {
-      msgs.push(`对照组使用 ${baseline.engine}，当前使用 ${result.engine}，引擎差异也可能影响结果。`)
+    if (hasBaselineEngineMismatch(baseline, result)) {
+      const baseLabel = baseline.engine || baseline.engineId || '历史引擎'
+      msgs.push(`对照组使用 ${baseLabel}，当前使用 ${result.engine}，引擎或构建版本差异也可能影响结果。`)
     }
     return msgs
   }, [simStatus, result, isStale, baseline, conditionsKey, findChar])
@@ -1001,7 +1040,7 @@ function CalculatorApp({ db, recording, videoTeam }) {
           }}
         />
 
-        <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} db={db} />
+        <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} db={db} engineMode={runtime?.mode ?? 'legacy'} />
 
         <BattleSettingsDialog
           open={settingsOpen}
@@ -1018,6 +1057,7 @@ function CalculatorApp({ db, recording, videoTeam }) {
           slotIndex={swapSlot ?? 0}
           db={db}
           roster={roster}
+          engineId={activeEngineId}
           onPick={nextBuild => replaceMember(swapSlot, nextBuild, false)}
         />
 
@@ -1027,6 +1067,7 @@ function CalculatorApp({ db, recording, videoTeam }) {
           initialSlot={editSlot ?? 0}
           state={state}
           db={db}
+          engineId={activeEngineId}
           onApplyTeam={(nextTeam, andRun) => {
             // Auto-save edited characters to local roster for future swaps
             const changedEntries = nextTeam
@@ -1052,9 +1093,11 @@ function CalculatorApp({ db, recording, videoTeam }) {
 }
 
 async function boot() {
-  const [db, recording] = await Promise.all(
-    ['/catalog.json', '/recording-team.json'].map(url => fetch(url).then(r => r.json()))
-  )
+  const [db, recording, runtime] = await Promise.all([
+    fetch('/catalog.json').then(r => r.json()),
+    fetch('/recording-team.json').then(r => r.json()),
+    fetch('/runtime.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
+  ])
   let videoTeam = null
   const videoId = new URLSearchParams(location.search).get('video')
   if (videoId && /^(ice|danica|swirl)$/.test(videoId)) {
@@ -1076,8 +1119,10 @@ async function boot() {
     } catch { /* fallback to default */ }
   }
   createRoot(document.getElementById('root')).render(
-    <CalculatorApp db={db} recording={recording} videoTeam={videoTeam} />
+    <CalculatorApp db={db} recording={recording} videoTeam={videoTeam} runtime={runtime} />
   )
 }
 
-boot()
+if (typeof document !== 'undefined') {
+  boot()
+}

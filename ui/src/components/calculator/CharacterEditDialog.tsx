@@ -34,7 +34,7 @@ import {
 } from '@/components/common/GenshinMedia'
 import { GearPickerDialog } from './GearPickerDialog'
 import { aggregate, build, mainOptions, subOptions } from '@public/builds.ts'
-import { switches } from '@public/mechanics.ts'
+import { allowedSwitches, switches, type EngineId } from '@public/mechanics.ts'
 import { maxRefine, weaponInfo } from '@public/gear.ts'
 import { effectStage } from '@public/sets.ts'
 import { bonusText, combatSkills, effectiveInput } from '@public/talent-editor.ts'
@@ -74,15 +74,15 @@ function readSets(setState) {
   return setState.mode === 'four' ? [a, a] : [a, b]
 }
 
-function makeSlotDraft(memberBuild, charId) {
-  const unlocks = Object.entries(switches(charId))
+export function makeSlotDraft(memberBuild, charId) {
+  const legal = Object.keys(allowedSwitches(charId))
   return {
     draft: {
       level: String(memberBuild.level),
       hp: String(memberBuild.hp ?? 100),
       cons: String(memberBuild.cons),
       talents: memberBuild.talents.map(String),
-      unlocks: Object.fromEntries(unlocks.map(([k]) => [k, memberBuild.unlocks?.[k] !== false])),
+      unlocks: Object.fromEntries(legal.map(k => [k, memberBuild.unlocks?.[k] !== false])),
       weapon: memberBuild.weapon,
       weaponLevel: String(memberBuild.weaponLevel),
       refine: String(memberBuild.refine),
@@ -92,7 +92,7 @@ function makeSlotDraft(memberBuild, charId) {
   }
 }
 
-function toMemberBuild(slotEntry, baseMember, db) {
+export function toMemberBuild(slotEntry, baseMember, db) {
   const { draft, setState } = slotEntry
   const char = db.characters.find(c => c.id === baseMember.id)
   const charWeapons = db.weapons.filter(w => w.weaponType === char.weaponType)
@@ -152,6 +152,7 @@ export function CharacterEditDialog({
   initialSlot = 0,
   state,
   db,
+  engineId = 'standard' as EngineId,
   onApplyTeam,
 }) {
   const [slotIndex, setSlotIndex] = useState(initialSlot ?? 0)
@@ -190,7 +191,7 @@ export function CharacterEditDialog({
     () => (char ? db.weapons.filter(w => w.weaponType === char.weaponType) : []),
     [db.weapons, char]
   )
-  const unlocks = useMemo(() => (char ? Object.entries(switches(char.id)) : []), [char])
+  const unlocks = useMemo(() => (char ? Object.entries(switches(char.id, engineId)) : []), [char, engineId])
 
   const equipped = useMemo(
     () => charWeapons.find(w => w.id === activeSlot?.draft?.weapon) ?? charWeapons[0],

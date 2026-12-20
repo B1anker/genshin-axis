@@ -4,11 +4,13 @@ import { join } from 'node:path'
 import { execFile } from 'node:child_process'
 import { randomInt } from 'node:crypto'
 import { promisify } from 'node:util'
-import { version } from '../scripts/setup.ts'
-import { standardBinaries } from '../scripts/trace.ts'
-import { rosterBinaries,revision } from '../scripts/kqm.ts'
-import { usesExtension } from '../public/roster.ts'
-import catalog from '../public/catalog.json' with {type:'json'}
+import {
+  resolveEngineIdForTeam,
+  selectRuntimeForConfig,
+  selectRuntimeForTeam,
+  type EngineRuntime,
+  type RuntimeOptions,
+} from './engine-runtime.ts'
 import { prepare } from './config.ts'
 import { plans, refinements } from './planner.ts'
 import { partyShield } from './shields.ts'
@@ -23,25 +25,16 @@ import { timingVariants,shortlist,adaptiveVariants,shortlistAdaptive } from './o
 import { recoveryLog } from './adaptive.ts'
 
 const run=promisify(execFile)
-const standard=standardBinaries()
-const extended=rosterBinaries()
-// simulate() also accepts generated configs without a separate team array.
-// Keep panel, ranking and replay routing on the same predicate as the UI.
-function needsExtension(config) {
-  const team=new Map()
-  for (const [,id,kind,gear] of config.matchAll(/^([a-z0-9]+) (?:char |add (weapon|set)="([a-z0-9]+)")/gm)) {
-    if(!kind)team.set(id,{id,sets:[]})
-    else if(team.has(id)){
-      if(kind==='weapon')team.get(id).weapon=gear
-      else team.get(id).sets.push(gear)
-    }
-  }
-  return usesExtension([...team.values()],catalog)
-}
-export async function simulate(config: string, sample=false, signal?: AbortSignal, record=false, firstSeed?: number) {
-  const fork=needsExtension(config)
-  const engine=fork?extended:standard
-  if(!engine)throw Error((fork?'扩展角色':'标准')+'引擎未安装或版本已变更，请运行 bun run setup 并重启服务。')
+
+export async function simulate(
+  config: string,
+  sample=false,
+  signal?: AbortSignal,
+  record=false,
+  firstSeed?: number,
+  runtime?: EngineRuntime
+) {
+  const engine=runtime ?? selectRuntimeForConfig(config)
   const dir=await mkdtemp(join(tmpdir(),'teyvat-'))
   try {
     await writeFile(join(dir,'team.txt'),config)
@@ -86,14 +79,24 @@ function readTimeline(raw,team,details) {
   return sample
 }
 
-async function observe(config,team,signal) {
-  const raw=await simulate(config,true,signal,true)
+async function observe(config: string, team: any[], signal: AbortSignal | undefined, runtime: EngineRuntime) {
+  const raw=await simulate(config,true,signal,true,undefined,runtime)
   const sample=readTimeline(raw,team,false)
   return {...rotationFeedback(sample,team,raw.replay),traced:!!sample.energy && sample.hits.some(h=>h.aura)}
 }
 
-export async function search(input: any, signal?: AbortSignal, onProgress?: (ev: any) => void) {
-  const {team,base}=prepare(input)
+export async function search(
+  input: any,
+  signal?: AbortSignal,
+  onProgress?: (ev: any) => void,
+  runtimeOpts?: RuntimeOptions
+) {
+  const prelimEngineId =
+    Array.isArray(input?.team) && input.team.length === 4
+      ? resolveEngineIdForTeam(input.team, runtimeOpts)
+      : 'standard'
+  const {team,base}=prepare(input, prelimEngineId)
+  const runtime=selectRuntimeForTeam(team, runtimeOpts)
   const started=Date.now()
   const firstSeed=randomInt(1,2**31)
   const deep=input.deep===true
@@ -131,7 +134,7 @@ export async function search(input: any, signal?: AbortSignal, onProgress?: (ev:
         signal?.throwIfAborted()
         const p=pool.shift()
         try {
-          const data=summary(await simulate(base+p.script+'\n',false,signal,false,firstSeed))
+          const data=summary(await simulate(base+p.script+'\n',false,signal,false,firstSeed,runtime))
           if (data.duration!==input.duration || data.iterations!==input.iterations || !Number.isFinite(data.dps))
             throw Error('未执行完整时长或次数')
           if (data.characters.some((c,i)=>c.id!==team[i].id)) throw Error('角色顺序不一致')
@@ -171,7 +174,7 @@ export async function search(input: any, signal?: AbortSignal, onProgress?: (ev:
     signal?.throwIfAborted()
     let feedback
     try {
-      feedback=await observe(base+parent.script+'\n',team,signal)
+      feedback=await observe(base+parent.script+'\n',team,signal,runtime)
       if (feedback.traced) traced++
     } catch(e) {
       if(signal?.aborted) throw signal.reason
@@ -200,7 +203,7 @@ export async function search(input: any, signal?: AbortSignal, onProgress?: (ev:
   // This is a separate realization, not an average action timeline.
   emit('sample','生成入选手法逐帧时间轴',0,1)
   const config=base+best.script+'\n'
-  const rawSample=await simulate(config,true,signal,true)
+  const rawSample=await simulate(config,true,signal,true,undefined,runtime)
   const sample=readTimeline(rawSample,team,true)
   emit('sample','生成入选手法逐帧时间轴',1,1)
   const {logs,statMods,decisions,...trace}=rawSample.replay
@@ -215,7 +218,13 @@ export async function search(input: any, signal?: AbortSignal, onProgress?: (ev:
     timed:successful.length-beforeTiming, traced,leaders:leaders.length,
     initial:{driver:initial.driver,title:initial.title,sd:initial.sd,
       characters:initial.characters.map(({id,actions,reactions})=>({id,actions,reactions}))}}
-  const fork=usesExtension(team)
-  const engine=fork?'KQMSim '+revision.slice(0,7)+' · 本地扩展':'gcsim '+version+' · 本地充能修正'
-  return {version:fork?revision:version,engine,best,ranking,failed,config,sample,close,firstPass,refined,optimization}
+  return {
+    version:runtime.version,
+    engine:runtime.engine,
+    engineId:runtime.engineId,
+    engineMode:runtime.mode,
+    buildId:runtime.buildId,
+    sourceVersion:runtime.sourceVersion,
+    best,ranking,failed,config,sample,close,firstPass,refined,optimization
+  }
 }

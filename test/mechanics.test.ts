@@ -3,8 +3,12 @@ import assert from 'node:assert/strict'
 import catalog from '../public/catalog.json' with {type:'json'}
 import { initial } from '../public/settings.ts'
 import { coverage, switches } from '../public/mechanics.ts'
+import { build } from '../public/builds.ts'
 import { prepare, Invalid } from '../lib/config.ts'
 import { simulate } from '../lib/engine.ts'
+import { selectRuntimeForTeam } from '../lib/engine-runtime.ts'
+import { runObserverSeed } from '../scripts/compare-engines.ts'
+import { parseSample } from '../lib/sample.ts'
 import { verify } from '../scripts/setup.ts'
 
 verify()
@@ -35,13 +39,69 @@ test('a second learned Hexerei enables the buffs on actual damage, not just on t
   assert.ok(!JSON.stringify(off).includes('fischl-hexerei-em'))
 })
 
-test('missing Hexerei cases warn by name and cannot count as learned', () => {
-  const {labels,warnings} = coverage(party('fischl','venti','albedo','klee'))
+test('missing Hexerei cases warn by name in standard engine while KQM supports Venti, Klee, and Albedo Hexerei on seed 456', async () => {
+  const {labels,warnings} = coverage(party('fischl','venti','albedo','klee'), undefined, 'standard')
   assert.ok(labels.some(l=>l.includes('未达双魔导')))
   for (const id of ['venti','albedo','klee']) {
     assert.ok(warnings.join('').includes(party(id)[0].name))
-    assert.equal(switches(id).hexerei,undefined)
+    assert.equal(switches(id, 'standard').hexerei, undefined)
+    assert.equal(switches(id, 'kqm').hexerei, '已完成魔导课业')
   }
+
+  const kqmCov = coverage(party('fischl','venti','albedo','klee'), undefined, 'kqm')
+  assert.ok(kqmCov.labels.some(l=>l.includes('魔导 4 人 · 满足双魔导')))
+  assert.deepEqual(kqmCov.warnings, [])
+
+  // KQM Revelation gap warning for Cyno/Wriothesley only when paired with Stellar-Conduct enabler
+  const cynoConduct: any[] = party('cyno', 'anastasya', 'fischl', 'xingqiu')
+  assert.match(coverage(cynoConduct, undefined, 'kqm').warnings.join(''), /赛诺.*星反应强化/)
+  assert.deepEqual(coverage(party('cyno', 'nahida', 'fischl', 'xingqiu'), undefined, 'kqm').warnings, [])
+
+  // Exact PLAN.md §4.1 verification: ['fischl', 'venti', 'xingqiu', 'anastasya'] on fixed seed 456
+  const baseState: any = {
+    ...initial(catalog, '菲谢尔双魔导'),
+    duration: 25,
+    iterations: 8,
+    team: ['fischl', 'venti', 'xingqiu', 'anastasya'].map(id => build(party(id)[0], catalog)),
+  }
+  Object.assign(baseState.team[2], { weapon: 'skywardblade', refine: 1 })
+  const script =
+    'active xingqiu; xingqiu burst; fischl skill; venti skill; venti attack:3; xingqiu attack:2; fischl attack:4;\n'
+
+  const rt = selectRuntimeForTeam(baseState.team, { mode: 'unified' })
+  assert.ok(rt.observer)
+
+  const prepOn = prepare(baseState, 'kqm')
+  assert.ok(coverage(prepOn.team, undefined, 'kqm').labels.some(l => l.includes('魔导 2 人 · 满足双魔导')))
+  assert.doesNotMatch(prepOn.base, /venti char .*hexerei=0/)
+
+  const stateOff = structuredClone(baseState)
+  stateOff.team[1].unlocks = { hexerei: false }
+  const prepOff = prepare(stateOff, 'kqm')
+  assert.ok(coverage(prepOff.team, undefined, 'kqm').labels.some(l => l.includes('魔导 1 人 · 未达双魔导')))
+  assert.match(prepOff.base, /venti char .*hexerei=0/)
+
+  const [traceOn, traceOff] = await Promise.all([
+    runObserverSeed(rt.observer!, prepOn.base + script, 456),
+    runObserverSeed(rt.observer!, prepOff.base + script, 456),
+  ])
+
+  assert.ok(JSON.stringify(traceOn.logs).includes('fischl-hexerei-em'), 'Expected fischl-hexerei-em when Venti Hexerei is on')
+  assert.ok(!JSON.stringify(traceOff.logs).includes('fischl-hexerei-em'), 'Expected no fischl-hexerei-em when Venti Hexerei is off')
+
+  // Fischl gains +90 EM after Electro-Charged under double Hexerei
+  const fischlCalcsOn = traceOn.logs.filter((e: any) => e.char_index === 0 && e.event === 'calc')
+  const fischlCalcsOff = traceOff.logs.filter((e: any) => e.char_index === 0 && e.event === 'calc')
+  const maxEmOn = Math.max(...fischlCalcsOn.map((e: any) => e.logs.em))
+  const maxEmOff = Math.max(...fischlCalcsOff.map((e: any) => e.logs.em))
+  near(maxEmOn - maxEmOff, 90)
+
+  // Venti Swirl / Anemo skill damage differs when Hexerei is active vs disabled
+  const sampleOn = parseSample(traceOn, prepOn.team)
+  const sampleOff = parseSample(traceOff, prepOff.team)
+  const ventiSwirlOrSkillOn = sampleOn.hits.filter((h: any) => h.index === 1).reduce((s: number, h: any) => s + h.damage, 0)
+  const ventiSwirlOrSkillOff = sampleOff.hits.filter((h: any) => h.index === 1).reduce((s: number, h: any) => s + h.damage, 0)
+  assert.notEqual(ventiSwirlOrSkillOn, ventiSwirlOrSkillOff)
 })
 
 test('Beidou warning is limited to C6 with a Stellar enabler',()=>{

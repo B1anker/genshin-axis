@@ -1,6 +1,6 @@
 // Regenerate the source-clip audit. No changes to builds or user rotations.
-import {writeFileSync} from 'node:fs'
-import {resolve} from 'node:path'
+import {mkdirSync,writeFileSync} from 'node:fs'
+import {join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {rosterBinaries} from './kqm.ts'
 import {observeVideo,traceVideo} from './validate-video.ts'
@@ -39,7 +39,10 @@ export function generate(){
   return hitReport({...runs,raw:runs.now.raw},production)
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  const outIdx=process.argv.indexOf('--out')
+  const outDir=outIdx>=0?resolve(process.argv[outIdx+1]):undefined
   const report=generate()
-  writeFileSync(new URL('../examples/validation/audit.json',import.meta.url),JSON.stringify(report)+'\n')
+  const target=outDir?(mkdirSync(outDir,{recursive:true}),join(outDir,'audit.json')):new URL('../examples/validation/audit.json',import.meta.url)
+  writeFileSync(target,JSON.stringify(report)+'\n')
   console.log('匹配',report.matchedCount,'共同命中',report.comparedCount,'逐击绝对误差',report.beforeWape.toFixed(2),'→',report.wape.toFixed(2),'%')
 }

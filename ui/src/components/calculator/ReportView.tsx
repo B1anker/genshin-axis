@@ -35,6 +35,11 @@ const warningNames = {
 const sortDesc = (a, b) => b[1] - a[1]
 const percentage = (n, total) => (total ? ((100 * n) / total).toFixed(1) + '%' : '0%')
 
+export function isKqmEngine(data: any): boolean {
+  if (data?.engineId) return data.engineId === 'kqm'
+  return Boolean(data?.engine?.startsWith?.('KQMSim'))
+}
+
 function aggregateSeconds(damageArr, duration, bucketFrames) {
   if (!Array.isArray(damageArr) || !duration) return null
   const arr = Array(duration).fill(0)
@@ -336,7 +341,7 @@ function RankingTab({ data, chars }) {
   const [copied, setCopied] = useState(false)
   const { ranking: rows, best: b, optimization: o } = data
   const nameOf = id => chars.find(c => c.id === id)?.name ?? id
-  const extension = data.engine.startsWith('KQMSim')
+  const extension = isKqmEngine(data)
   const missing =
     o.traced < o.leaders
       ? `其中 ${o.leaders - o.traced} 套领先手法缺少逐帧记录，只用了常规统计。`
@@ -492,7 +497,7 @@ function RankingTab({ data, chars }) {
 export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTab }) {
   const [jumpReq, setJumpReq] = useState(null) // { frame, filter, fromTab, nonce }
   const b = data.best
-  const extended = data.engine.startsWith('KQMSim')
+  const extended = isKqmEngine(data)
   const totalFrames = b.duration * 60
   const traceAvailable = !data.sample?.trace?.warning && data.sample?.trace?.frames === totalFrames
 

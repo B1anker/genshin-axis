@@ -1,5 +1,6 @@
 import {compile,traceOverlay} from '../trace.ts'
-import {combatOverlay,revision} from '../kqm.ts'
+import {combatOverlay} from '../kqm.ts'
+import {getKqmCacheDir,getKqmSourceRoot} from '../build-sources.ts'
 import {patchVodyanitsa as legacy} from './legacy-vortex.ts'
 import {mkdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -7,8 +8,6 @@ import {execFile} from 'node:child_process'
 import {join} from 'node:path'
 import {promisify} from 'node:util'
 
-const cache=fileURLToPath(new URL('../../.engine/kqm/',import.meta.url))
-const root=join(cache,'kqmsim-'+revision)
 const measure=fileURLToPath(new URL('./measure.go',import.meta.url))
 const previous={vortex:legacy,seal:false,danica:false}
 // Only used from the local benchmark. These toggles are never accepted from
@@ -30,8 +29,10 @@ const variants={
 }
 const built=new Map()
 function binary(name,trace=false){
+  const cache=getKqmCacheDir()
+  const root=getKqmSourceRoot()
   const program=trace?'observe':'measure'
-  const key=name+'/'+program
+  const key=cache+':'+name+'/'+program
   if (!built.has(key)) {
     if(!Object.hasOwn(variants,name))throw Error('unknown test '+name)
     const dir=join(cache,'impact',name)

@@ -2,8 +2,10 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, renameSync, chmodSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 import { platform, arch } from 'node:process'
+import { verifyRuntime } from '../lib/engine-runtime.ts'
+import { getEngineCacheRoot } from './build-sources.ts'
 
 const hashes = {
   darwin_arm64: '87c71a668385045bbc82018226a1cd2e41793341c9add2bbf1cbef88f8607b47',
@@ -17,24 +19,26 @@ export const version = 'v2.52.1'
 const os = platform === 'win32' ? 'windows' : platform
 const ext = platform === 'win32' ? '.exe' : ''
 const asset = os+'_'+(arch === 'x64' ? 'amd64' : arch)+ext
-const cache = fileURLToPath(new URL('../.engine/',import.meta.url))
-export const executable = cache+'gcsim'+ext
+export const getGcsimExecutable = (engineRoot?: string) => join(getEngineCacheRoot(engineRoot), 'gcsim' + ext)
+export const executable = getGcsimExecutable()
 function ok(path) {
   return existsSync(path) && createHash('sha256').update(readFileSync(path)).digest('hex') === hashes[asset]
 }
 export function verify() {
-  if (!ok(executable)) throw Error('未找到校验通过的 gcsim '+version+'，请先运行 bun run setup。')
+  verifyRuntime()
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (!hashes[asset]) throw Error('gcsim 暂不支持 '+asset)
+  const cache = getEngineCacheRoot()
+  const targetExe = getGcsimExecutable(cache)
   mkdirSync(cache,{recursive:true})
-  if (!ok(executable)) {
-    const tmp = executable+'.download'
+  if (!ok(targetExe)) {
+    const tmp = targetExe+'.download'
     const url='https://github.com/genshinsim/gcsim/releases/download/'+version+'/gcsim_'+asset
     execFileSync('curl',['--fail','--location','--retry','2','--proto','=https',url,'-o',tmp],{stdio:'inherit'})
     if (!ok(tmp)) throw Error('下载的程序校验失败')
     chmodSync(tmp,0o755)
-    renameSync(tmp,executable)
+    renameSync(tmp,targetExe)
   }
   console.log('gcsim '+version+' · SHA-256 校验通过')
 }
