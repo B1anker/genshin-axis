@@ -18,6 +18,7 @@ func init() {
 }
 
 type buffer struct {
+	stats.Stream
 	events     [][]stats.DamageEvent
 	buckets    []float64
 	cumuChar   [][]float64
@@ -39,7 +40,6 @@ func NewStat(core *core.Core) (stats.Collector, error) {
 		targetKey := target.Key()
 		attack := args[1].(*info.AttackEvent)
 		damage := args[2].(float64)
-		crit := args[3].(bool)
 
 		// TODO: validate if this is still true?
 		// No need to pull damage stats for non-enemies
@@ -71,37 +71,40 @@ func NewStat(core *core.Core) (stats.Collector, error) {
 		}
 		out.buckets[bucket] += damage
 
-		// TODO: ActionId population
-		// TODO: Modifiers population
-		// TODO: Mitigation population
-		event := stats.DamageEvent{
-			Frame:   attack.SourceFrame,
-			Source:  attack.Info.Abil,
-			Target:  int(targetKey),
-			Element: attack.Info.Element.String(),
-			Crit:    crit,
-			Damage:  damage,
-		}
-
+		var modifier stats.ReactionModifier
 		if attack.Info.Amped {
 			switch attack.Info.AmpType {
 			case info.ReactionTypeVaporize:
-				event.ReactionModifier = stats.Vaporize
+				modifier = stats.Vaporize
 			case info.ReactionTypeMelt:
-				event.ReactionModifier = stats.Melt
+				modifier = stats.Melt
 			}
 		}
 
 		if attack.Info.Catalyzed {
 			switch attack.Info.CatalyzedType {
 			case info.ReactionTypeAggravate:
-				event.ReactionModifier = stats.Aggravate
+				modifier = stats.Aggravate
 			case info.ReactionTypeSpread:
-				event.ReactionModifier = stats.Spread
+				modifier = stats.Spread
 			}
 		}
 
-		out.events[attack.Info.ActorIndex] = append(out.events[attack.Info.ActorIndex], event)
+		actor := attack.Info.ActorIndex
+		element := attack.Info.Element.String()
+		if out.Sink != nil {
+			out.Sink.AddDamage(actor, int(targetKey), attack.Info.Abil, element, modifier, damage)
+			return
+		}
+		out.events[actor] = append(out.events[actor], stats.DamageEvent{
+			Frame:            attack.SourceFrame,
+			Source:           attack.Info.Abil,
+			Target:           int(targetKey),
+			Element:          element,
+			Crit:             args[3].(bool),
+			Damage:           damage,
+			ReactionModifier: modifier,
+		})
 	}, "stats-dmg-log")
 
 	return &out, nil

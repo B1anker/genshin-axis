@@ -15,6 +15,7 @@ func init() {
 }
 
 type buffer struct {
+	stats.Stream
 	events [][]stats.EnergyEvent
 }
 
@@ -29,11 +30,17 @@ func NewStat(core *core.Core) (stats.Collector, error) {
 		amount := args[2].(float64)
 		source := args[3].(string)
 
+		gained := character.Energy - preEnergy
+		wasted := preEnergy + amount - character.Energy
+		if out.Sink != nil {
+			out.Sink.AddEnergy(character.Index(), source, gained+wasted)
+			return
+		}
 		event := stats.EnergyEvent{
 			Frame:   core.F,
 			Source:  source,
-			Gained:  character.Energy - preEnergy,
-			Wasted:  preEnergy + amount - character.Energy,
+			Gained:  gained,
+			Wasted:  wasted,
 			Current: character.Energy,
 		}
 

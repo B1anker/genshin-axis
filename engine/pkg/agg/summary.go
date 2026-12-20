@@ -6,7 +6,6 @@ import (
 	"iter"
 
 	"github.com/genshinsim/gcsim/pkg/core/action"
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/stats"
 )
 
@@ -152,18 +151,22 @@ func isSourceKey(key, source, modifier string) bool {
 
 // Summarize reduces result to a Summary. The Summary shares slices and maps with result.
 func Summarize(result *stats.Result) Summary {
-	s := Summary{
-		Seed:          result.Seed,
-		Duration:      result.Duration,
-		TotalDamage:   result.TotalDamage,
-		DPS:           result.DPS,
-		DamageBuckets: result.DamageBuckets,
-		ShieldResults: result.ShieldResults,
-		TargetOverlap: result.TargetOverlap,
-		EndStats:      result.EndStats,
-		Characters:    make([]CharacterSummary, len(result.Characters)),
-		Enemies:       make([]EnemySummary, len(result.Enemies)),
-	}
+	return NewIteration(len(result.Characters)).Finish(result)
+}
+
+// Finish folds in the fields supplied at the end of the simulation. When the
+// collectors streamed their events, the corresponding raw slices are empty.
+func (it *Iteration) Finish(result *stats.Result) Summary {
+	s := &it.summary
+	s.Seed = result.Seed
+	s.Duration = result.Duration
+	s.TotalDamage = result.TotalDamage
+	s.DPS = result.DPS
+	s.DamageBuckets = result.DamageBuckets
+	s.ShieldResults = result.ShieldResults
+	s.TargetOverlap = result.TargetOverlap
+	s.EndStats = result.EndStats
+	s.Enemies = make([]EnemySummary, len(result.Enemies))
 
 	for i := range result.Characters {
 		char := &result.Characters[i]
@@ -176,40 +179,32 @@ func Summarize(result *stats.Result) Summary {
 		}
 
 		for _, ev := range char.ActionEvents {
-			c.Actions.add(ev.Action, 1)
+			it.AddAction(i, ev.Action)
 		}
 
-		s.Reactions += len(char.ReactionEvents)
 		for _, ev := range char.ReactionEvents {
-			c.Reactions.add(ev.Reaction, 1)
+			it.AddReaction(i, ev.Reaction)
 		}
 
+		for _, amount := range it.perChar[i].heal {
+			s.Heal += amount
+		}
 		for _, h := range char.HealEvents {
 			s.Heal += h.Heal
 		}
 
+		for _, amount := range it.perChar[i].energy {
+			s.Energy += amount
+		}
 		for _, ev := range char.EnergyEvents {
 			s.Energy += ev.Gained + ev.Wasted
 			c.Energy.add(ev.Source, ev.Gained+ev.Wasted)
 		}
 
-		elements := attributes.ElementStrings()
-		c.DamageByElement = Sums{Keys: elements, Values: make([]float64, len(elements))}
-		var instances []float64 // by DamageBySource index
 		for _, ev := range char.DamageEvents {
-			c.DamageByTarget = addTargetDamage(c.DamageByTarget, ev.Target, ev.Damage)
-			c.DamageByElement.add(ev.Element, ev.Damage)
-			c.Damage += ev.Damage
-			j := c.DamageBySource.sourceIndex(ev.Source, ev.ReactionModifier)
-			c.DamageBySource.Values[j] += ev.Damage
-			if j == len(instances) {
-				instances = append(instances, 0)
-			}
-			if ev.Damage > 0 {
-				instances[j] += 1
-			}
+			it.AddDamage(i, ev.Target, ev.Source, ev.Element, ev.ReactionModifier, ev.Damage)
 		}
-		for j, n := range instances {
+		for j, n := range it.perChar[i].instances {
 			if n > 0 {
 				c.DamageInstances.Keys = append(c.DamageInstances.Keys, c.DamageBySource.Keys[j])
 				c.DamageInstances.Values = append(c.DamageInstances.Values, n)
@@ -224,7 +219,7 @@ func Summarize(result *stats.Result) Summary {
 			CumulativeDamage: result.Enemies[i].CumulativeDamage,
 		}
 	}
-	return s
+	return *s
 }
 
 func (f *FailureTimes) add(fail stats.ActionFailInterval) {

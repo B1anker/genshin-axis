@@ -67,7 +67,7 @@ func execute(args []string, stdout io.Writer) error {
 	}
 	switch mode {
 	case "panel":
-		output, err = sample(cfg, 1, false)
+		output, err = sampleOptions{seed: 1, panelOnly: true}.run(cfg)
 	case "batch":
 		output, err = batch(cfg, seed)
 	case "sample", "replay":

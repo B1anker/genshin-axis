@@ -22,7 +22,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/gcs/parser"
 	"github.com/genshinsim/gcsim/pkg/model"
 	"github.com/genshinsim/gcsim/pkg/result"
-	"github.com/genshinsim/gcsim/pkg/stats"
 	"github.com/genshinsim/gcsim/pkg/worker"
 )
 
@@ -134,9 +133,9 @@ func run(ctx context.Context, file *ast.File, cfg string, simcfg *info.ActionLis
 	}
 
 	// set up a pool
-	respCh := make(chan stats.Result)
+	respCh := make(chan agg.Summary)
 	errCh := make(chan error)
-	pool := worker.New(simcfg.Settings.NumberOfWorkers, respCh, errCh)
+	pool := worker.NewBatch(simcfg.Settings.NumberOfWorkers, respCh, errCh)
 
 	// spin off a go func that will queue jobs for as long as the total queued < iter
 	// this should block as queue gets full
@@ -164,8 +163,7 @@ func run(ctx context.Context, file *ast.File, cfg string, simcfg *info.ActionLis
 	count := 0
 	for count < simcfg.Settings.Iterations {
 		select {
-		case result := <-respCh:
-			summary := agg.Summarize(&result)
+		case summary := <-respCh:
 			for _, a := range aggregators {
 				a.Add(&summary)
 			}

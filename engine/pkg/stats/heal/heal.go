@@ -15,6 +15,7 @@ func init() {
 }
 
 type buffer struct {
+	stats.Stream
 	events [][]stats.HealEvent
 }
 
@@ -25,8 +26,12 @@ func NewStat(core *core.Core) (stats.Collector, error) {
 
 	core.Events.Subscribe(event.OnHeal, func(args ...any) {
 		info := args[0].(*info.HealInfo)
-		target := args[1].(int)
 		amount := args[2].(float64)
+		if out.Sink != nil {
+			out.Sink.AddHeal(info.Caller, amount)
+			return
+		}
+		target := args[1].(int)
 
 		event := stats.HealEvent{
 			Frame:  core.F,

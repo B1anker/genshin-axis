@@ -17,6 +17,7 @@ func init() {
 }
 
 type buffer struct {
+	stats.Stream
 	energySpent []float64
 	failures    [][]stats.ActionFailInterval
 	// per char, the actions that failed and haven't been executed since, in the order they
@@ -69,12 +70,14 @@ func NewStat(core *core.Core) (stats.Collector, error) {
 			out.energySpent[char] += core.Player.Chars()[char].EnergyMax
 		}
 
-		// TODO: ActionId population
-		event := stats.ActionEvent{
-			Frame:  core.F,
-			Action: e.String(),
+		if out.Sink != nil {
+			out.Sink.AddAction(char, e.String())
+		} else {
+			out.actionEvents[char] = append(out.actionEvents[char], stats.ActionEvent{
+				Frame:  core.F,
+				Action: e.String(),
+			})
 		}
-		out.actionEvents[char] = append(out.actionEvents[char], event)
 
 		if i := findFailure(out.activeFailures[char], e); i != -1 {
 			out.addFailure(core, char, out.activeFailures[char][i])

@@ -16,9 +16,20 @@ func init() {
 }
 
 type buffer struct {
+	stats.Stream
 	reactionUptime  []map[string]int
 	enemyReactions  [][]stats.ReactionStatusInterval
 	activeReactions []map[info.ReactionModKey]int
+}
+
+func (b *buffer) addInterval(enemyIndex int, key info.ReactionModKey, start, end int) {
+	name := key.String()
+	b.reactionUptime[enemyIndex][name] += end - start
+	if b.Sink == nil {
+		b.enemyReactions[enemyIndex] = append(b.enemyReactions[enemyIndex], stats.ReactionStatusInterval{
+			Start: start, End: end, Type: name,
+		})
+	}
 }
 
 func enemyIndex(core *core.Core, e *enemy.Enemy) int {
@@ -40,16 +51,6 @@ func NewStat(core *core.Core) (stats.Collector, error) {
 	for i := 0; i < len(core.Combat.Enemies()); i++ {
 		out.reactionUptime[i] = make(map[string]int)
 		out.activeReactions[i] = make(map[info.ReactionModKey]int)
-	}
-
-	addInterval := func(enemyIndex int, key info.ReactionModKey, start, end int) {
-		interval := stats.ReactionStatusInterval{
-			Start: start,
-			End:   end,
-			Type:  key.String(),
-		}
-		out.enemyReactions[enemyIndex] = append(out.enemyReactions[enemyIndex], interval)
-		out.reactionUptime[enemyIndex][key.String()] += end - start
 	}
 
 	core.Events.Subscribe(event.OnAuraDurabilityAdded, func(args ...any) {
@@ -91,7 +92,7 @@ func NewStat(core *core.Core) (stats.Collector, error) {
 		if !ok {
 			return
 		}
-		addInterval(idx, key, start, core.F)
+		out.addInterval(idx, key, start, core.F)
 		delete(out.activeReactions[idx], key)
 	}, "stats-status-aura-depleted")
 
@@ -101,13 +102,7 @@ func NewStat(core *core.Core) (stats.Collector, error) {
 func (b buffer) Flush(core *core.Core, result *stats.Result) {
 	for e := 0; e < len(core.Combat.Enemies()); e++ {
 		for k, start := range b.activeReactions[e] {
-			interval := stats.ReactionStatusInterval{
-				Start: start,
-				End:   core.F,
-				Type:  k.String(),
-			}
-			b.enemyReactions[e] = append(b.enemyReactions[e], interval)
-			b.reactionUptime[e][k.String()] += core.F - start
+			b.addInterval(e, k, start, core.F)
 		}
 
 		result.Enemies[e].ReactionStatus = b.enemyReactions[e]

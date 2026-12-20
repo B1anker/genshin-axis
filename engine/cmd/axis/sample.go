@@ -27,44 +27,60 @@ type sampleResult struct {
 }
 
 func sample(cfg string, seed uint64, trace bool) (*sampleResult, error) {
+	return sampleOptions{seed: seed, trace: trace}.run(cfg)
+}
+
+type sampleOptions struct {
+	seed      uint64
+	trace     bool
+	panelOnly bool
+}
+
+func (opts sampleOptions) run(cfg string) (*sampleResult, error) {
 	file := ast.NewFile()
 	input, script, err := simulator.Parse(file, cfg)
 	if err != nil {
 		return nil, err
 	}
-	c, err := simulation.NewCore(int64(seed), true, input)
+	c, err := simulation.NewCore(int64(opts.seed), true, input)
 	if err != nil {
 		return nil, err
 	}
 	if err := configure(c); err != nil {
 		return nil, err
 	}
-	evaluator, err := eval.NewEvaluator(file, script, c)
+	out := &sampleResult{
+		Version: version,
+		Config:  cfg,
+		Seed:    strconv.FormatUint(opts.seed, 10),
+	}
+	if opts.panelOnly {
+		out.CharacterDetails, err = simulation.InitialPanel(input, c)
+		if err != nil {
+			return nil, err
+		}
+	} else {
+		evaluator, err := eval.NewEvaluator(file, script, c)
+		if err != nil {
+			return nil, err
+		}
+		s, err := simulation.NewSample(input, evaluator, c, opts.trace)
+		if err != nil {
+			return nil, err
+		}
+		result, err := s.Run()
+		if err != nil {
+			return nil, err
+		}
+		out.Trace = s.Trace
+		out.CharacterDetails = s.InitialDetails
+		out.TotalDamage, out.DPS = result.TotalDamage, result.DPS
+	}
+	out.InitialCharacter = input.InitialChar.String()
+	out.TargetDetails = simulator.TargetDetails(input)
+	out.Logs, err = c.Log.Dump()
 	if err != nil {
 		return nil, err
 	}
-	s, err := simulation.NewSample(input, evaluator, c, trace)
-	if err != nil {
-		return nil, err
-	}
-	result, err := s.Run()
-	if err != nil {
-		return nil, err
-	}
-	logs, err := c.Log.Dump()
-	if err != nil {
-		return nil, err
-	}
-	return &sampleResult{
-		Trace:            s.Trace,
-		Version:          version,
-		Config:           cfg,
-		Seed:             strconv.FormatUint(seed, 10),
-		InitialCharacter: input.InitialChar.String(),
-		CharacterDetails: s.InitialDetails,
-		TargetDetails:    simulator.TargetDetails(input),
-		Logs:             logs,
-		TotalDamage:      result.TotalDamage,
-		DPS:              result.DPS,
-	}, nil
+	return out, nil
 }

@@ -54,6 +54,7 @@ func init() {
 }
 
 type buffer struct {
+	stats.Stream
 	events [][]stats.ReactionEvent
 }
 
@@ -64,8 +65,12 @@ func NewStat(core *core.Core) (stats.Collector, error) {
 
 	eventSubFunc := func(reaction info.ReactionType) func(args ...any) {
 		return func(args ...any) {
-			target := args[0].(info.Target)
 			attack := args[1].(*info.AttackEvent)
+			if out.Sink != nil {
+				out.Sink.AddReaction(attack.Info.ActorIndex, string(reaction))
+				return
+			}
+			target := args[0].(info.Target)
 
 			event := stats.ReactionEvent{
 				Frame:    attack.SourceFrame,

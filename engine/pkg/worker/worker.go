@@ -1,6 +1,7 @@
 package worker
 
 import (
+	"github.com/genshinsim/gcsim/pkg/agg"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/gcs/ast"
 	"github.com/genshinsim/gcsim/pkg/gcs/eval"
@@ -9,8 +10,6 @@ import (
 )
 
 type Pool struct {
-	respCh  chan stats.Result
-	errCh   chan error
 	QueueCh chan Job
 	StopCh  chan bool
 }
@@ -46,38 +45,45 @@ func (job Job) NewSimulation(stop <-chan bool) (*simulation.Simulation, error) {
 // Closing p.StopCh will cause the pool to stop executing any queued jobs and currently working
 // workers will no longer send back responses
 func New(maxWorker int, respCh chan stats.Result, errCh chan error) *Pool {
+	return newPool(maxWorker, respCh, errCh, (*simulation.Simulation).Run)
+}
+
+// NewBatch sends one reduced summary per job instead of retaining hit records.
+func NewBatch(maxWorker int, respCh chan agg.Summary, errCh chan error) *Pool {
+	return newPool(maxWorker, respCh, errCh, (*simulation.Simulation).RunSummary)
+}
+
+func newPool[T any](maxWorker int, respCh chan T, errCh chan error, run func(*simulation.Simulation) (T, error)) *Pool {
 	p := &Pool{
-		respCh:  respCh,
-		errCh:   errCh,
 		QueueCh: make(chan Job),
 		StopCh:  make(chan bool),
 	}
 	// create workers
 	for range maxWorker {
-		go p.worker()
+		go worker(p, respCh, errCh, run)
 	}
 	return p
 }
 
-func (p *Pool) worker() {
+func worker[T any](p *Pool, respCh chan T, errCh chan error, run func(*simulation.Simulation) (T, error)) {
 	for {
 		select {
 		case job := <-p.QueueCh:
 			s, err := job.NewSimulation(p.StopCh)
-			var res stats.Result
+			var res T
 			if err == nil {
-				res, err = s.Run()
+				res, err = run(s)
 			}
 			if err != nil {
 				select {
-				case p.errCh <- err:
+				case errCh <- err:
 				case <-p.StopCh:
 					return
 				}
 				continue
 			}
 			select {
-			case p.respCh <- res:
+			case respCh <- res:
 			case <-p.StopCh:
 				return
 			}

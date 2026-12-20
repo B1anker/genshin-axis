@@ -4,6 +4,7 @@ package simulation
 import (
 	"slices"
 
+	"github.com/genshinsim/gcsim/pkg/agg"
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/info"
@@ -44,7 +45,17 @@ Simulation should maintain the following:
 
 **/
 
-func New(cfg *info.ActionList, eval action.Evaluator, c *core.Core) (*Simulation, error) {
+// InitialPanel stops at the same frame-zero snapshot used by a debug sample,
+// before installing any event collectors or starting the rotation.
+func InitialPanel(cfg *info.ActionList, c *core.Core) ([]*model.Character, error) {
+	s, err := setup(cfg, c)
+	if err != nil {
+		return nil, err
+	}
+	return s.CharacterDetails(), nil
+}
+
+func setup(cfg *info.ActionList, c *core.Core) (*Simulation, error) {
 	var err error
 	s := &Simulation{}
 	s.cfg = cfg
@@ -74,6 +85,30 @@ func New(cfg *info.ActionList, eval action.Evaluator, c *core.Core) (*Simulation
 	setupNightsoulBurst(c)
 	setupAscendantGleam(c)
 
+	return s, nil
+}
+
+// RunSummary is the batch entry point. Only this simulation's collectors are
+// switched to streaming, leaving Run's raw result and replay contracts intact.
+func (s *Simulation) RunSummary() (agg.Summary, error) {
+	it := agg.NewIteration(len(s.C.Player.Chars()))
+	for _, collector := range s.collectors {
+		if stream, ok := collector.(interface{ StreamTo(stats.BatchSink) }); ok {
+			stream.StreamTo(it)
+		}
+	}
+	result, err := s.Run()
+	if err != nil {
+		return agg.Summary{}, err
+	}
+	return it.Finish(&result), nil
+}
+
+func New(cfg *info.ActionList, eval action.Evaluator, c *core.Core) (*Simulation, error) {
+	s, err := setup(cfg, c)
+	if err != nil {
+		return nil, err
+	}
 	for _, collector := range stats.Collectors() {
 		enabled := cfg.Settings.CollectStats
 		if len(enabled) > 0 && !slices.Contains(enabled, collector.Name) {
