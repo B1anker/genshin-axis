@@ -38,6 +38,7 @@ export default defineConfig({
             : `ui-chunk-${safe}.mjs`
         },
         manualChunks(id) {
+          if (id.includes('node_modules/pixi.js')) return 'ui-pixi'
           if (id.includes('node_modules')) return 'ui-vendor'
           if (id.includes('/ui/src/components/ui/') || id.includes('/ui/src/lib/')) return 'ui-kit'
           if (id.includes('/ui/src/components/common/') || id.includes('/public/')) return 'ui-shared'

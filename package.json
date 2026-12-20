@@ -7,10 +7,10 @@
     "bun": ">=1.2"
   },
   "scripts": {
-    "setup": "bun scripts/setup.ts && bun run trace",
+    "setup": "bun scripts/setup.ts && bun run trace && bun run build",
     "trace": "bun scripts/trace.ts && bun scripts/kqm.ts",
-    "start": "bun server.ts",
-    "dev": "bun server.ts",
+    "start": "bun run build && bun server.ts",
+    "dev": "bun run build && bun server.ts",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
@@ -34,6 +34,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.94.0",
+    "pixi.js": "^8.24.0",
     "radix-ui": "^1.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

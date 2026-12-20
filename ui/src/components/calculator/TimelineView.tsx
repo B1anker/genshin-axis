@@ -1,6 +1,6 @@
-import React, { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ChevronDown, ChevronLeft, ChevronRight, Crosshair, Diamond, Minus, MousePointer, Plus, Sparkle } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, Crosshair, Minus, MousePointer, Plus, Sparkle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -13,10 +13,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { compactName } from '@/components/common/GenshinMedia'
+import { Avatar, compactName } from '@/components/common/GenshinMedia'
 import { FormulaPreviewLine } from '@/components/common/FormulaPanel'
 import { FrameHitsDialog } from './FrameHitsDialog'
-import { ElementIcon, Portrait } from './PartyArt'
+import { ElementIcon } from './PartyArt'
+import {
+  MIN_SPAN_FRAMES,
+  PixiEffectsCanvas,
+  PixiRotationCanvas,
+  computeDamageStack,
+} from './PixiTimeline'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
 import { abilityName } from '@public/ability-names.ts'
@@ -28,7 +34,6 @@ import {
   atFrame,
   collapseActions,
   effectRows,
-  hitLevels,
   mechanicBreakdown,
   resistanceNotes,
   turnLabel,
@@ -62,18 +67,20 @@ function openingHit(hits) {
   return first.find(h => h.reaction && h.damage >= peak / 3) ?? first[0]
 }
 
-function TimelineZoom({ start, end, steps, index, onZoom }) {
+function TimelineZoom({ start, end, span, minSpan, total, steps, onZoom }) {
   const [host, setHost] = useState<HTMLElement | null>(null)
   useLayoutEffect(() => {
     setHost(document.getElementById('timeline-zoom'))
   }, [])
+  const nextWider = steps.find(s => s > span + 1) ?? total
+  const nextNarrower = [...steps].reverse().find(s => s < span - 1) ?? minSpan
   const controls = (
     <div className="rotation-zoom">
-      <button type="button" aria-label="缩小时间轴" disabled={index === steps.length - 1} onClick={() => onZoom(steps[index + 1])}>
+      <button type="button" aria-label="缩小时间轴" disabled={span >= total - 0.5} onClick={() => onZoom(nextWider)}>
         <Minus />
       </button>
       <span>{secondsText(start)} – {secondsText(end)} s</span>
-      <button type="button" aria-label="放大时间轴" disabled={index === 0} onClick={() => onZoom(steps[index - 1])}>
+      <button type="button" aria-label="放大时间轴" disabled={span <= minSpan + 0.5} onClick={() => onZoom(nextNarrower)}>
         <Plus />
       </button>
     </div>
@@ -175,7 +182,6 @@ export function TimelineView({
   const [span, setSpan] = useState(() => Math.min(defaultWindow, total))
   const [viewStart, setViewStart] = useState(0)
   const [hoverFollow, setHoverFollow] = useState(false)
-  const [scrubbing, setScrubbing] = useState(false)
   const [jumpInput, setJumpInput] = useState('')
   const [filter, setFilter] = useState(
     available && chars.some(c => c.id === 'mavuika') ? 'aura' : 'all'
@@ -187,12 +193,14 @@ export function TimelineView({
   const [moreStatsOpen, setMoreStatsOpen] = useState(false)
   const [moveNotice, setMoveNotice] = useState({})
   const [moveCounters, setMoveCounters] = useState({})
+  const [trackMetrics, setTrackMetrics] = useState({ rulerH: 68, laneH: 72, trackW: 760 })
 
-  const lanesRef = useRef(null)
-  const effectsRef = useRef(null)
-  const damageTrackRef = useRef(null)
-  const energySectionRef = useRef(null)
-  const auraSectionRef = useRef(null)
+  const lanesRef = useRef<HTMLDivElement | null>(null)
+  const rulerRowRef = useRef<HTMLDivElement | null>(null)
+  const memberRowRef = useRef<HTMLDivElement | null>(null)
+  const effectsRef = useRef<HTMLDivElement | null>(null)
+  const energySectionRef = useRef<HTMLDivElement | null>(null)
+  const auraSectionRef = useRef<HTMLDivElement | null>(null)
 
   const groups = useMemo(() => turns(actions, total), [actions, total])
   const effects = useMemo(() => [...sample.effects].sort((a, b) => a.start - b.start), [sample.effects])
@@ -246,25 +254,31 @@ export function TimelineView({
     setFilter(available && chars.some(c => c.id === 'mavuika') ? 'aura' : 'all')
   }, [sample])
 
-  const effectiveSpan = Math.min(span, total)
+  const minSpan = Math.min(MIN_SPAN_FRAMES, Math.max(1, total))
+  const effectiveSpan = clamp(span, minSpan, total)
   const maxStart = Math.max(0, total - effectiveSpan)
   const start = clamp(viewStart, 0, maxStart)
   const end = Math.min(start + effectiveSpan, total)
-  const pageLength = Math.max(1, end - start)
-  const leftPct = n => clamp(((n - start) * 100) / pageLength, 0, 100)
-  const needlePct = (100 * clamp(f - start, 0, pageLength)) / pageLength + '%'
-  const zoomSteps = [300, 600, defaultWindow].filter(step => step < total).concat(total)
-  const zoomIndex = zoomSteps.indexOf(effectiveSpan)
+  const zoomSteps = [MIN_SPAN_FRAMES, 300, 600, defaultWindow]
+    .filter(step => step < total)
+    .concat(total)
+  const matchedZoomStep = zoomSteps.find(step => Math.abs(step - effectiveSpan) <= 1)
+
   function zoomTo(nextSpan: number) {
-    setSpan(nextSpan)
-    setViewStart(clamp(Math.round(f - nextSpan / 2), 0, Math.max(0, total - nextSpan)))
+    const clampedSpan = clamp(nextSpan, minSpan, total)
+    setSpan(clampedSpan)
+    setViewStart(clamp(f - clampedSpan / 2, 0, Math.max(0, total - clampedSpan)))
+  }
+
+  function updateViewport(nextStart: number, nextSpan?: number) {
+    const s = nextSpan != null ? clamp(nextSpan, minSpan, total) : effectiveSpan
+    if (nextSpan != null) setSpan(s)
+    setViewStart(clamp(nextStart, 0, Math.max(0, total - s)))
   }
 
   function pan(direction: number) {
-    const offset = direction * Math.round(effectiveSpan / 2)
-    const nextStart = clamp(start + offset, 0, maxStart)
-    setViewStart(nextStart)
-    setF(clamp(f, nextStart, nextStart + effectiveSpan - 1))
+    const offset = direction * (effectiveSpan / 2)
+    setViewStart(clamp(start + offset, 0, maxStart))
   }
 
   // Respond to external cross-tab jump requests (from Energy, Aura, Hits, or DPS chart)
@@ -309,84 +323,65 @@ export function TimelineView({
 
   const selectedHit = Math.max(0, latestHits?.indexOf(chosenHit) ?? 0)
 
-  // Smart label positioning and hit track vertical stacking
-  const [hitStackLayout, setHitStackLayout] = useState({ height: 27, tops: [], heights: [] })
-
-  const relayout = () => {
-    const track = damageTrackRef.current
-    if (track && track.clientWidth) {
-      const xs = pageHits.map(h => (leftPct(h.frame) * track.clientWidth) / 100)
-      const firstMark = track.querySelector('.hit-mark')
-      const { depth, levels } = hitLevels(xs, (firstMark?.offsetWidth ?? 5) + 1)
-      const h = clamp(depth * 15, 27, 120)
-      setHitStackLayout({
-        height: h,
-        tops: levels.map(lv => (100 * lv) / depth + '%'),
-        heights: levels.map(() => 100 / depth + '%'),
-      })
-    }
-
+  useLayoutEffect(() => {
     const container = lanesRef.current
     if (!container) return
-    for (const row of container.querySelectorAll('.tl-track')) {
-      const labels = row.querySelectorAll('.tl-action .turn-caption')
-      if (!labels.length) continue
-      const width = row.clientWidth
-      let right = 0
-      for (const [i, label] of labels.entries()) {
-        const bar = label.parentElement
-        const x = bar.offsetLeft
-        const space = bar.offsetWidth
-        const next = labels[i + 1]?.parentElement.offsetLeft ?? width
-        const startTime = label.querySelector('time')
-        const endTime = bar.querySelector('.turn-end')
-        if (startTime) {
-          startTime.hidden = false
-          startTime.hidden = label.scrollWidth > space
-        }
-        // Keep the shield and the subsequent manual E readable together,
-        // including very short turns at the right edge of the window.
-        const guard = label.hasAttribute('data-guard')
-        const maxWidth = guard
-          ? Math.max(0, next - right)
-          : Math.min(next - x, Math.max(space, Math.min(85, width - right)))
-        label.style.maxWidth = maxWidth + 'px'
-        const w = label.offsetWidth
-        const lastLeft = (guard ? next : width) - w
-        const pos = clamp(x + (space - w) / 2, Math.min(right, lastLeft), lastLeft)
-        label.style.left = pos - x + 'px'
-        label.classList.toggle('outside', w > space)
-        right = pos + w + 3
-        if (endTime) {
-          endTime.hidden = false
-          endTime.hidden = w > space || x + space + endTime.offsetWidth + 8 > next
-          if (!endTime.hidden) right = x + space + endTime.offsetWidth + 8
-        }
-      }
+    const measure = () => {
+      const rulerH = rulerRowRef.current?.offsetHeight || 68
+      const laneH = memberRowRef.current?.offsetHeight || 72
+      const labelW = memberRowRef.current?.offsetWidth || 180
+      const trackW = Math.max(200, container.clientWidth - labelW)
+      setTrackMetrics(prev =>
+        prev.rulerH === rulerH && prev.laneH === laneH && prev.trackW === trackW
+          ? prev
+          : { rulerH, laneH, trackW }
+      )
     }
-  }
-
-  useLayoutEffect(() => {
-    relayout()
-    const ro = new ResizeObserver(relayout)
-    // The ruler changes width with the tracks but is unaffected by hit stacking.
-    ro.observe(lanesRef.current.querySelector('.tl-scale'))
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(container)
     return () => ro.disconnect()
-  }, [start, end, pageHits, pageGroups])
-
-  const wheelZoom = useEffectEvent((e: WheelEvent) => {
-    if (!e.shiftKey) return
-    e.preventDefault()
-    zoomTo(zoomSteps[clamp(zoomIndex + (e.deltaY > 0 ? 1 : -1), 0, zoomSteps.length - 1)])
-  })
-
-  useEffect(() => {
-    const tracks = [lanesRef.current, effectsRef.current]
-    for (const el of tracks) el.addEventListener('wheel', wheelZoom, { passive: false })
-    return () => {
-      for (const el of tracks) el.removeEventListener('wheel', wheelZoom)
-    }
   }, [])
+
+  const fixedDamageHeight = clamp(Math.round(trackMetrics.laneH * 0.88), 56, 72)
+  const quantizedSpan = Math.max(1, Math.round(effectiveSpan / 8) * 8)
+  const quantizedWidth = Math.max(200, Math.round(trackMetrics.trackW / 16) * 16)
+  const damageStack = useMemo(
+    () => computeDamageStack(hitFrames, quantizedSpan, quantizedWidth, fixedDamageHeight),
+    [hitFrames, quantizedSpan, quantizedWidth, fixedDamageHeight]
+  )
+
+  const fxRowsMeta = useMemo(
+    () =>
+      rows.map(row => {
+        const rowKey = [row.kind, row.source, row.label].join('/')
+        const owner =
+          row.source == null || row.label.startsWith(chars[row.source].name + ' · ')
+            ? ''
+            : chars[row.source].name + ' · '
+        const title = owner + row.label
+        const repeated = rows.some(r => r !== row && r.label === row.label)
+        const label = (repeated ? owner : '') + row.label.replace(/ · ([24])件套/, ' $1件')
+        const tone =
+          row.kind === 'aura' && elementSlot[row.key]
+            ? row.key
+            : row.source != null
+              ? chars[row.source].element
+              : ''
+        const isLit = row.items.some(e => e.start <= f && f < e.end)
+        return {
+          row,
+          rowKey,
+          title,
+          label,
+          kind: row.kind,
+          tone,
+          isLit,
+          spans: row.spans,
+        }
+      }),
+    [rows, chars, f]
+  )
 
   function inspectFrame(next, focusKey = null, centerView = false) {
     const clamped = clamp(Math.round(next), 0, limit)
@@ -428,24 +423,6 @@ export function TimelineView({
       inspectFrame(target, null, true)
       setJumpInput('')
     }
-  }
-
-  function positionFromPointer(e) {
-    const mark = e.target.closest('.hit-mark')
-    if (mark) return Number(mark.dataset.jump)
-    const bounds = e.target.closest('.tl-track, .tl-scale')?.getBoundingClientRect()
-    if (!bounds) return null
-    const x = e.clientX - bounds.left
-    if (x < 0 || x > bounds.width) return null
-    const instant = e.target.closest('.instant')
-    if (instant) return Number(instant.dataset.jump)
-    const frame = start + pageLength * (x / bounds.width)
-    if (pageHits.length && e.target.closest('.tl-damage')) {
-      return pageHits.reduce((a, b) =>
-        Math.abs(b.frame - frame) < Math.abs(a.frame - frame) ? b : a
-      ).frame
-    }
-    return Math.min(end - 1, Math.floor(frame))
   }
 
   const currentAction = useMemo(() => actions.findLast(a => a.frame <= f), [actions, f])
@@ -519,30 +496,8 @@ export function TimelineView({
     [sample.effects]
   )
 
-  function scrub(e: React.PointerEvent) {
-    const target = e.target as HTMLElement
-    if (target.closest('.fx-tabs, #hitFocus')) return
-    const pos = positionFromPointer(e)
-    if (pos == null) return
-    const row = target.closest<HTMLElement>('.fx-row')
-    inspectFrame(pos, row?.dataset.rowkey ?? null)
-    const segment = target.closest<HTMLElement>('[data-segment]')
-    if (segment) setChosenHit(atFrame(hitFrames, pos)?.[Number(segment.dataset.segment)])
-    return true
-  }
-
-  const trackInteraction: React.HTMLAttributes<HTMLDivElement> = {
+  const keyboardInteraction: React.HTMLAttributes<HTMLDivElement> = {
     tabIndex: 0,
-    style: { '--needle': needlePct } as React.CSSProperties,
-    onPointerDown(e) {
-      if (e.button === 0 && scrub(e)) setScrubbing(true)
-    },
-    onPointerUp: () => setScrubbing(false),
-    onPointerCancel: () => setScrubbing(false),
-    onPointerLeave: () => setScrubbing(false),
-    onPointerMove(e) {
-      if (scrubbing || (hoverFollow && e.pointerType !== 'touch')) scrub(e)
-    },
     onKeyDown(e) {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault()
@@ -559,51 +514,43 @@ export function TimelineView({
         setHoverFollow(v => !v)
       }
     },
-    onClick(e) {
-      const target = e.target as HTMLElement
-      const jump = target.closest<HTMLElement>('[data-jump]')
-      if (!jump || (e.detail && !jump.matches('.fx-name, .instant, [data-segment]'))) return
-      const frame = Number(jump.dataset.jump)
-      inspectFrame(frame, target.closest<HTMLElement>('.fx-row')?.dataset.rowkey ?? null)
-      if (jump.dataset.segment != null) setChosenHit(atFrame(hitFrames, frame)?.[Number(jump.dataset.segment)])
-    },
   }
 
   const hitElement = selectedHitObj?.element
   const stellar = selectedHitObj && hitKind(selectedHitObj) === 'stellar'
+  const winStartInt = Math.max(0, Math.floor(start))
+  const winEndInt = Math.ceil(end)
+  const rotationRowCount = 1 + chars.length + (hitFrames.length > 0 ? 1 : 0)
+
   return (
     <div className="rotation-view">
-      <TimelineZoom start={start} end={end} steps={zoomSteps} index={zoomIndex} onZoom={zoomTo} />
+      <TimelineZoom
+        start={start}
+        end={end}
+        span={effectiveSpan}
+        minSpan={minSpan}
+        total={total}
+        steps={zoomSteps}
+        onZoom={zoomTo}
+      />
       <div
         ref={lanesRef}
-        {...trackInteraction}
+        {...keyboardInteraction}
         aria-label="角色动作与增益时间轴"
-        className="tl-lanes rotation-tracks focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="tl-lanes rotation-tracks rotation-grid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <div className="tl-row">
+        <div ref={rulerRowRef} className="col-start-1 rotation-ruler-spacer">
           <b className="sr-only">角色动作</b>
-          <div className="tl-scale">
-            {Array.from({ length: 41 }, (_, i) => (
-              <span
-                key={i}
-                className={cn('scale-tick', i % 4 === 0 && 'major', i % 8 === 0 && 'primary', i === 40 && 'last-tick')}
-                style={{ left: i * 2.5 + '%' }}
-              >
-                {i % 4 === 0 && <time>{secondsText(start + pageLength * i / 40)}s</time>}
-              </span>
-            ))}
-            <span className="rotation-position">
-              <time>{(f / 60).toFixed(2)} s</time>
-            </span>
-            <Diamond className="rotation-point" fill="currentColor" />
-            <span className="tl-line" />
-          </div>
         </div>
 
         {chars.map((c, i) => (
-          <div key={c.id} className={cn('tl-row rotation-member', c.element)}>
+          <div
+            key={c.id}
+            ref={i === 0 ? memberRowRef : undefined}
+            className={cn('col-start-1 rotation-member', c.element)}
+          >
             <div className="rotation-member-label" title={c.name}>
-              <Portrait char={c} className="rotation-face" />
+              <Avatar char={c} className="rotation-face" />
               <div className="min-w-0">
                 <strong className="block truncate">{compactName(c.name)}</strong>
                 <span className="rotation-share">
@@ -612,85 +559,82 @@ export function TimelineView({
                 </span>
               </div>
             </div>
-            <div className="tl-track">
-              {pageGroups.filter(g => g.index === i).map(g => {
-                const label = turnLabel(g, start, end)
-                const title = `${clock(g.start)} – ${clock(g.end)} · ${c.name} ${label}`
-                const actStart = Math.max(start, g.start)
-                const actSpan = Math.max(1, Math.min(end, g.end) - actStart)
-                return (
-                  <button
-                    key={g.start}
-                    type="button"
-                    title={title}
-                    aria-label={title}
-                    data-jump={Math.min(end - 1, Math.max(g.actions[0]?.frame ?? g.start, start))}
-                    style={{
-                      left: leftPct(g.start) + '%',
-                      width: leftPct(g.end) - leftPct(g.start) + '%',
-                    }}
-                    className={cn('tl-action', g.start <= f && f < g.end && 'lit')}
-                  >
-                    {g.actions.filter(a => a.frame >= start && a.frame < end).map((a, ai) => (
-                      <i key={ai} style={{ left: (100 * (a.frame - actStart)) / actSpan + '%' }} />
-                    ))}
-                    <span
-                      className="turn-caption"
-                      data-guard={g.actions.some(a => a.variant === 'danica_entry' || a.variant === 'danica_guard') || undefined}
-                    >
-                      {g.start >= start && <time>{clock(g.start)}</time>}
-                      <em>{label}</em>
-                    </span>
-                    {g.end <= end && <time className="turn-end">{clock(g.end)}</time>}
-                  </button>
-                )
-              })}
-              <span className="tl-line" />
-            </div>
           </div>
         ))}
 
         {hitFrames.length > 0 && (
-          <div className="tl-row tl-damage">
+          <div
+            className="col-start-1 rotation-damage-spacer"
+            style={{ height: damageStack.height + 'px' }}
+          >
             <b className="sr-only">逐击增益</b>
-            <div ref={damageTrackRef} className="tl-track" style={{ height: hitStackLayout.height + 'px' }}>
-              {pageHits.map(({ frame, data }, idx) => {
-                const isCurrent = latestHits?.[0]?.frame === frame
-                return (
-                  <div
-                    key={frame}
-                    data-jump={frame}
-                    className={cn('hit-mark', isCurrent && 'current')}
-                    style={{
-                      left: leftPct(frame) + '%',
-                      top: hitStackLayout.tops[idx] ?? '0%',
-                      height: hitStackLayout.heights[idx] ?? '100%',
-                    }}
-                  >
-                    {data.map((h, hi) => (
-                      <button
-                        key={hi}
-                        type="button"
-                        className={cn(hitKind(h), chars[h.index]?.element)}
-                        data-segment={hi}
-                        data-jump={frame}
-                        aria-pressed={isCurrent && selectedHit === hi ? 'true' : undefined}
-                        aria-label={`${clock(frame)} ${names[h.index]} ${hitLabel(h)} ${fmt(h.damage)}`}
-                        onFocus={e => {
-                          if (e.target.matches(':focus-visible')) {
-                            inspectFrame(frame)
-                            setChosenHit(h)
-                          }
-                        }}
-                      />
-                    ))}
-                  </div>
-                )
-              })}
-              <span className="tl-line" />
-            </div>
           </div>
         )}
+
+        <PixiRotationCanvas
+          chars={chars}
+          names={names}
+          groups={groups}
+          hitFrames={hitFrames}
+          total={total}
+          start={start}
+          span={effectiveSpan}
+          f={f}
+          selectedHit={selectedHit}
+          latestHits={latestHits}
+          hoverFollow={hoverFollow}
+          rulerHeight={trackMetrics.rulerH}
+          laneHeight={trackMetrics.laneH}
+          damageHeight={damageStack.height}
+          stackDepth={damageStack.depth}
+          stackLevels={damageStack.levels}
+          rowSpan={rotationRowCount}
+          onViewportChange={updateViewport}
+          onInspectFrame={frame => inspectFrame(frame)}
+          onSelectHit={(frame, hit) => {
+            setChosenHit(hit)
+            setF(clamp(Math.round(frame), 0, limit))
+          }}
+          onCenterFrame={() =>
+            setViewStart(clamp(Math.round(f - effectiveSpan / 2), 0, maxStart))
+          }
+        />
+
+        <div className="sr-only">
+          {pageGroups.map(g => {
+            const c = chars[g.index]
+            const label = turnLabel(g, winStartInt, winEndInt)
+            const title = `${clock(g.start)} – ${clock(g.end)} · ${c.name} ${label}`
+            const jump = Math.min(
+              winEndInt - 1,
+              Math.max(g.actions[0]?.frame ?? g.start, winStartInt)
+            )
+            return (
+              <button
+                key={`${g.index}-${g.start}`}
+                type="button"
+                className="tl-action"
+                aria-label={title}
+                onClick={() => inspectFrame(jump)}
+              />
+            )
+          })}
+          {pageHits.map(({ frame, data }) => {
+            const isCurrent = latestHits?.[0]?.frame === frame
+            return data.map((h, hi) => (
+              <button
+                key={`${frame}-${hi}`}
+                type="button"
+                aria-pressed={isCurrent && selectedHit === hi ? 'true' : undefined}
+                aria-label={`${clock(frame)} ${names[h.index]} ${hitLabel(h)} ${fmt(h.damage)}`}
+                onClick={() => {
+                  inspectFrame(frame)
+                  setChosenHit(h)
+                }}
+              />
+            ))
+          })}
+        </div>
       </div>
 
       {hitFrames.length > 0 && (
@@ -795,15 +739,22 @@ export function TimelineView({
           {/* Left Main Timeline */}
           <div className="min-w-0 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="w-24">
+              <div className="w-26">
                 <Select
-                  value={String(effectiveSpan)}
-                  onValueChange={v => zoomTo(Number(v))}
+                  value={matchedZoomStep != null ? String(matchedZoomStep) : '__custom__'}
+                  onValueChange={v => {
+                    if (v !== '__custom__') zoomTo(Number(v))
+                  }}
                 >
                   <SelectTrigger size="sm" aria-label="时间轴缩放" className="h-8 text-xs">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
+                    {matchedZoomStep == null && (
+                      <SelectItem value="__custom__" disabled>
+                        {Number((effectiveSpan / 60).toFixed(1))} 秒
+                      </SelectItem>
+                    )}
                     {zoomSteps.map(step => (
                       <SelectItem key={step} value={String(step)}>
                         {step === total ? `全场 (${seconds}s)` : `${step / 60} 秒`}
@@ -816,12 +767,12 @@ export function TimelineView({
                 variant={hoverFollow ? 'secondary' : 'outline'}
                 size="xs"
                 aria-pressed={hoverFollow}
-                title="开启后鼠标移动自动跟随帧；关闭时需点击或拖动时间轴，避免移向右侧面板时跳帧"
+                title="开启后鼠标移动自动跟随帧；关闭时左右拖动平移时间轴、点击定位帧"
                 onClick={() => setHoverFollow(v => !v)}
                 className="h-8 text-xs"
               >
                 <MousePointer className="size-3.5" />
-                {hoverFollow ? '悬停跟随：开' : '点击/拖动定位'}
+                {hoverFollow ? '悬停跟随：开' : '点击定位 / 拖动平移'}
               </Button>
               {peakHit && (
                 <Button
@@ -891,7 +842,7 @@ export function TimelineView({
 
             <div
               ref={effectsRef}
-              {...trackInteraction}
+              {...keyboardInteraction}
               aria-label="增益效果时间轴"
               className="tl-lanes rounded-2xl bg-[#f5f8f9] p-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
@@ -1003,68 +954,40 @@ export function TimelineView({
 
               {/* Effect Rows */}
               <div className="mt-1.5 max-h-[340px] overflow-y-auto overflow-x-hidden pr-1 thin-scrollbar">
-                {rows.length ? (
-                  rows.map((row, ri) => {
-                    const rowKey = [row.kind, row.source, row.label].join('/')
-                    const owner =
-                      row.source == null || row.label.startsWith(chars[row.source].name + ' · ')
-                        ? ''
-                        : chars[row.source].name + ' · '
-                    const title = owner + row.label
-                    const repeated = rows.some(r => r !== row && r.label === row.label)
-                    const label = (repeated ? owner : '') + row.label.replace(/ · ([24])件套/, ' $1件')
-                    const tone =
-                      row.kind === 'aura' && elementSlot[row.key]
-                        ? row.key
-                        : row.source != null
-                          ? chars[row.source].element
-                          : ''
-                    const isLit = row.items.some(e => e.start <= f && f < e.end)
-                    return (
-                      <div
-                        key={`${rowKey}-${ri}`}
-                        data-rowkey={rowKey}
-                        className={cn('tl-row fx-row', `fx-${row.kind}`, tone, isLit && 'lit')}
-                      >
-                        <button
-                          type="button"
-                          title={title}
-                          data-jump={row.start}
-                          className={cn(
-                            'fx-name flex cursor-pointer items-center gap-1.5 py-0.5 pr-2 text-left text-[11.5px] leading-5 transition-colors hover:text-[var(--fx)]',
-                            isLit ? 'font-semibold text-[var(--fx)]' : 'text-[#506274]'
-                          )}
+                {fxRowsMeta.length ? (
+                  <div className="tl-row items-start">
+                    <div className="min-w-0">
+                      {fxRowsMeta.map((meta, ri) => (
+                        <div
+                          key={`${meta.rowKey}-${ri}`}
+                          className={cn('fx-row flex h-[22px] items-center', `fx-${meta.kind}`, meta.tone, meta.isLit && 'lit')}
                         >
-                          <i className="size-1.5 shrink-0 rounded-[2px] bg-[var(--fx)]" />
-                          <span className="truncate">{label}</span>
-                        </button>
-                        <div className="tl-track">
-                          {row.spans.map((g, gi) => {
-                            const tip =
-                              title +
-                              ' · ' +
-                              clock(g.start) +
-                              (g.instant ? '' : ' – ' + clock(g.end))
-                            return (
-                              <button
-                                key={gi}
-                                type="button"
-                                aria-label={tip}
-                                title={tip}
-                                data-jump={Math.max(start, g.start)}
-                                className={cn('fx-span cursor-pointer', g.instant && 'instant')}
-                                style={{
-                                  left: leftPct(g.start) + '%',
-                                  width: leftPct(g.end) - leftPct(g.start) + '%',
-                                }}
-                              />
-                            )
-                          })}
-                          <span className="tl-line" />
+                          <button
+                            type="button"
+                            title={meta.title}
+                            onClick={() => inspectFrame(meta.row.start, meta.rowKey)}
+                            className={cn(
+                              'fx-name flex w-full cursor-pointer items-center gap-1.5 py-0.5 pr-2 text-left text-[11.5px] leading-5 transition-colors hover:text-[var(--fx)]',
+                              meta.isLit ? 'font-semibold text-[var(--fx)]' : 'text-[#506274]'
+                            )}
+                          >
+                            <i className="size-1.5 shrink-0 rounded-[2px] bg-[var(--fx)]" />
+                            <span className="truncate">{meta.label}</span>
+                          </button>
                         </div>
-                      </div>
-                    )
-                  })
+                      ))}
+                    </div>
+                    <PixiEffectsCanvas
+                      rowsMeta={fxRowsMeta}
+                      total={total}
+                      start={start}
+                      span={effectiveSpan}
+                      f={f}
+                      hoverFollow={hoverFollow}
+                      onViewportChange={updateViewport}
+                      onInspectFrame={(frame, key) => inspectFrame(frame, key ?? null)}
+                    />
+                  </div>
                 ) : (
                   <div className="py-3 text-xs text-muted-foreground">这段时间没有相应的效果记录。</div>
                 )}
@@ -1073,10 +996,10 @@ export function TimelineView({
 
             <div className="text-xs leading-relaxed text-muted-foreground">
               {filter === 'energy'
-                ? 'Q 色条表示资源与冷却就绪，微粒色条表示飞行时间。菱形标记施放、接球或直接回能。'
+                ? 'Q 色条表示资源与冷却就绪，微粒色条表示飞行时间。菱形标记施放、接球或直接回能。支持左右拖动与滚轮缩放。'
                 : filter === 'aura'
-                  ? '色条表示每个目标帧末的元素底，菱形标出触发反应的人和时刻。点击菱形查看该帧。'
-                  : '快捷键：←/→ 逐帧、Shift+←/→ 步进 15 帧、[/] 上下命中帧、Shift+滚轮缩放。'}
+                  ? '色条表示每个目标帧末的元素底，菱形标出触发反应的人和时刻。支持左右拖动与滚轮缩放。'
+                  : '左右拖动平移时间轴，鼠标滚轮缩放，点击定位帧。快捷键：←/→ 逐帧、Shift+←/→ 步进 15 帧、[/] 上下命中帧。'}
             </div>
 
             {available && (
@@ -1443,7 +1366,9 @@ export function TimelineView({
           <div className="divide-y divide-[#edf1f3]">
             {pageGroups.map((g, gi) => {
               const c = chars[g.index]
-              const moves = collapseActions(g.actions.filter(x => x.frame >= start && x.frame < end))
+              const moves = collapseActions(
+                g.actions.filter(x => x.frame >= winStartInt && x.frame < winEndInt)
+              )
               return (
                 <div
                   key={gi}

@@ -6,6 +6,12 @@ import catalog from '../public/catalog.json' with { type: 'json' }
 import { initial, presets, startFlags } from '../public/settings.ts'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
 import { TimelineView } from '../ui/src/components/calculator/TimelineView.tsx'
+import {
+  MIN_SPAN_FRAMES,
+  computeDamageStack,
+  panViewport,
+  zoomViewport,
+} from '../ui/src/components/calculator/PixiTimeline.tsx'
 
 const character = (id: string) => catalog.characters.find(c => c.id === id)
 const party = presets['冰神双冰双雷'].map(character)
@@ -75,4 +81,45 @@ test('the timeline shows Danica’s automatic shield separately from her next E'
   assert.ok(attributes(html, 'button.tl-action', 'aria-label').some(label => label.includes('自动盾 E')))
   assert.match(html, /护持之志（切入自动开盾）/)
   assert.doesNotMatch(html, /E×2|战技 ×2/)
+})
+
+test('the timeline left column uses real character avatars instead of party panorama crops', () => {
+  const sample = { trace: { warning: 'no replay' }, effects: [], actions: [], hits: [] }
+  const html = renderToStaticMarkup(createElement(TimelineView, { sample, chars: party, seconds: 60 }))
+  assert.deepEqual(
+    attributes(html, '.rotation-member-label img.face', 'src'),
+    party.map(c => `/icons/characters/${c.icon}.png`)
+  )
+  assert.ok(!html.includes('/lab-party.webp') && !html.includes('lab-portrait'))
+})
+
+test('timeline drag pan and wheel zoom preserve cursor anchor and clamp within simulation bounds', () => {
+  const total = 3600
+  // Dragging right (positive deltaPx) shifts viewport toward earlier frames and clamps at 0
+  assert.equal(panViewport(600, 1200, total, 200, 800), 300)
+  assert.equal(panViewport(100, 1200, total, 800, 800), 0)
+  // Dragging left (negative deltaPx) shifts toward later frames and clamps at total - span
+  assert.equal(panViewport(2000, 1200, total, -800, 800), 2400)
+
+  // Wheel zoom in keeps the frame under anchorRatio stationary
+  const anchorRatio = 0.25
+  const anchorBefore = 600 + anchorRatio * 1200
+  const zoomedIn = zoomViewport(600, 1200, total, -150, anchorRatio)
+  assert.ok(zoomedIn.span < 1200 && zoomedIn.span >= MIN_SPAN_FRAMES)
+  assert.ok(Math.abs(zoomedIn.start + anchorRatio * zoomedIn.span - anchorBefore) < 1e-6)
+
+  // Extreme zoom in/out clamps to [MIN_SPAN_FRAMES, total]
+  const maxIn = zoomViewport(600, 150, total, -5000, 0.5)
+  assert.equal(maxIn.span, MIN_SPAN_FRAMES)
+  const maxOut = zoomViewport(600, 2400, total, 5000, 0.5)
+  assert.equal(maxOut.span, total)
+  assert.equal(maxOut.start, 0)
+
+  // Damage track height stays fixed across zoom levels even as vertical stacking depth grows
+  const denseHits = Array.from({ length: 20 }, (_, i) => ({ frame: 600 + i * 2, data: [{}] }))
+  const zoomedInStack = computeDamageStack(denseHits, 120, 800, 64)
+  const zoomedOutStack = computeDamageStack(denseHits, 3600, 800, 64)
+  assert.ok(zoomedOutStack.depth > zoomedInStack.depth)
+  assert.equal(zoomedInStack.height, 64)
+  assert.equal(zoomedOutStack.height, 64)
 })
