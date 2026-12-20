@@ -539,7 +539,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
       <div className="lab-page">
         <div className="lab-mast">
           <header className="lab-header">
-            <h1><img src="/lab-star.webp" alt="" />提瓦特演算室</h1>
+            <h1><img src="/yuanzhou-dark.svg" alt="原轴" width="1178" height="632" /></h1>
             <Select
               value={presetName || '__custom__'}
               onValueChange={val => {
@@ -578,7 +578,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
                 ))}
               </SelectContent>
             </Select>
-            <nav aria-label="演算室工具">
+            <nav aria-label="原轴工具">
               <button type="button" aria-label="角色库" title="导入 / 角色库"
                 onClick={() => { setImportTab('roster'); setImportOpen(true) }}>
                 <UserRound /><span>角色库</span>
@@ -589,7 +589,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime = null }) {
               </button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button type="button" aria-label="演算室设置" title="演算室设置"><Settings /></button>
+                  <button type="button" aria-label="原轴设置" title="原轴设置"><Settings /></button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuItem onSelect={() => setSaveOpen(true)}><Save />保存队伍</DropdownMenuItem>

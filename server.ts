@@ -189,5 +189,5 @@ export function createAppServer(runtimeOpts: RuntimeOptions = {}, host = default
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   verifyRuntime()
   const server = createAppServer()
-  server.listen(defaultPort, defaultHost, () => console.log('提瓦特演算室 http://' + defaultHost + ':' + defaultPort))
+  server.listen(defaultPort, defaultHost, () => console.log('原轴 http://' + defaultHost + ':' + defaultPort))
 }

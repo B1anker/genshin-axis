@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
-import { ThemeToggleButton } from '@/lib/theme'
+import { AuditHeader } from '@/components/common/AuditHeader'
 import { filterRows, rowsCsv, probeCsv, cohortCsv, timingCsv, timingHitCsv } from '@public/recording.ts'
 import { evidence, gapReport, crossReport } from '@public/recording-events.ts'
 import { elementNames, fmt, reactions } from '@public/ui.ts'
@@ -621,29 +621,17 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b border-border bg-white">
-        <div className="mx-auto flex h-16 w-[min(1152px,93%)] items-center gap-3">
-          <a
-            href="/"
-            className="flex items-center gap-2.5 text-lg font-bold text-foreground no-underline"
-          >
-            <img src="/star.svg" width="32" height="32" alt="" />
-            提瓦特演算室
-          </a>
-          <nav className="ml-auto flex flex-wrap items-center gap-1.5">
-            <Button variant="ghost" size="sm" asChild className="text-primary">
-              <a href="/video.html">零命录像核验</a>
-            </Button>
-            <Button variant="ghost" size="sm" asChild className="text-primary">
-              <a href="/">返回计算器</a>
-            </Button>
-            <Button size="sm" asChild>
-              <a href="/?preset=recording">载入录像配装</a>
-            </Button>
-            <ThemeToggleButton className="text-muted-foreground hover:text-foreground" />
-          </nav>
-        </div>
-      </header>
+      <AuditHeader>
+        <Button variant="ghost" size="sm" asChild className="text-primary">
+          <a href="/video.html">零命录像核验</a>
+        </Button>
+        <Button variant="ghost" size="sm" asChild className="text-primary">
+          <a href="/">返回计算器</a>
+        </Button>
+        <Button size="sm" asChild>
+          <a href="/?preset=recording">载入录像配装</a>
+        </Button>
+      </AuditHeader>
 
       <main className="mx-auto w-[min(1152px,93%)] flex-1 space-y-4 pb-6">
         {/* Title bar & quick downloads */}

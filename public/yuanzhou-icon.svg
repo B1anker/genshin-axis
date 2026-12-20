@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 728" width="728" height="728" role="img" aria-label="原轴">
+  <title>原轴</title>
+<g transform="translate(0 0) scale(1)"><g stroke="#33214E" stroke-linejoin="round" stroke-linecap="round" stroke-width="32" fill="#FFFAF4">
+ <rect x="42" y="42" width="644" height="644" rx="150" fill="#33214E" stroke="none"/>
+ <g transform="translate(64 66) scale(.823)">
+ <g stroke="#FFFAF4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="78">
+  <path d="M87 184H303M213 104L97 349H306M242 285V608M81 518L307 470"/>
+  <rect x="415" y="199" width="237" height="362" rx="42"/>
+  <path d="M416 379H650"/>
+ </g>
+ <path d="M534 163V597" stroke="#FFB647" stroke-width="62" stroke-linecap="round"/>
+ <path d="M475 84H593Q615 84 601 106L552 166Q534 188 516 166L467 106Q453 84 475 84Z" fill="#FFB647" stroke="#FFB647" stroke-width="20" stroke-linejoin="round"/></g>
+ <path d="M150 627H576" stroke="#9077FA" stroke-width="25"/>
+ <path d="M504 627H578" stroke="#FFB647" stroke-width="25"/>
+ <circle cx="504" cy="627" r="24" fill="#FFB647" stroke="none"/>
+</g></g>
+</svg>
