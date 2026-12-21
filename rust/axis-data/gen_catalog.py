@@ -29,6 +29,15 @@ CHAR_KEYS = [
     "ororon",
     "varesa",
     "xilonen",
+    "aino",
+    "columbina",
+    "flins",
+    "illuga",
+    "ineffa",
+    "jahoda",
+    "lauma",
+    "linnea",
+    "zibai",
 ]
 
 WEAPON_KEYS = [

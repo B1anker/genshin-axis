@@ -156,8 +156,121 @@ impl Sim {
                         });
                     }
                 }
+                Element::Geo => {
+                    let geo_active = |sim: &Sim| -> bool {
+                        if sim.player_is_shielded() {
+                            return true;
+                        }
+                        let ppos = sim.player_pos;
+                        sim.constructs_by_type(CONSTRUCT_LUNAR_CRYSTALLIZE)
+                            .iter()
+                            .any(|c| ppos.distance(c.pos) < 20.0)
+                    };
+                    self.subscribe(crate::events::EV_ENEMY_DAMAGE, "geo res", move |sim, ev| {
+                        let (e, actor) = match ev {
+                            crate::events::Event::EnemyDamage { enemy, actor, .. } => (*enemy, *actor),
+                            _ => return,
+                        };
+                        if sim.active == actor && geo_active(sim) {
+                            sim.add_enemy_resist_mod(e, "geo-res", Element::Geo, -0.2, 900, true);
+                        }
+                    });
+                    let mut m = new_stats();
+                    m[DMG_P] = 0.15;
+                    for idx in 0..self.chars.len() {
+                        let b = m;
+                        self.add_attack_mod(
+                            idx,
+                            "geo-res",
+                            -1,
+                            false,
+                            Box::new(move |sim, ci, _, _, _| {
+                                if sim.active == ci && geo_active(sim) {
+                                    Some(b)
+                                } else {
+                                    None
+                                }
+                            }),
+                        );
+                    }
+                }
                 _ => {}
             }
+        }
+        self.setup_ascendant_gleam();
+    }
+
+    pub fn setup_ascendant_gleam(&mut self) {
+        if self.get_moonsign_level() < 2 {
+            return;
+        }
+        let buff = std::rc::Rc::new(std::cell::Cell::new(0.0f64));
+        let src = std::rc::Rc::new(std::cell::Cell::new(-1i32));
+        for &ev_id in &[crate::events::EV_SKILL, crate::events::EV_BURST] {
+            let b = buff.clone();
+            let s = src.clone();
+            let key = if ev_id == crate::events::EV_SKILL {
+                "ascendant-gleam-on-skill"
+            } else {
+                "ascendant-gleam-on-burst"
+            };
+            self.subscribe(ev_id, key, move |sim, _ev| {
+                let ci = sim.active;
+                if sim.chars[ci].moonsign != 0 {
+                    return;
+                }
+                let cur_src = sim.f;
+                s.set(cur_src);
+                for i in 0..sim.chars.len() {
+                    let b_read = b.clone();
+                    sim.add_react_bonus_mod(
+                        i,
+                        "ascendant-gleam",
+                        1200,
+                        false,
+                        Box::new(move |_, _, ai| {
+                            if tag::is_lunar(ai.attack_tag) {
+                                b_read.get()
+                            } else {
+                                0.0
+                            }
+                        }),
+                    );
+                }
+                fn update(
+                    sim: &mut Sim,
+                    ci: usize,
+                    cur_src: i32,
+                    b: std::rc::Rc<std::cell::Cell<f64>>,
+                    s: std::rc::Rc<std::cell::Cell<i32>>,
+                ) {
+                    if s.get() != cur_src || !sim.mod_active(ci, "ascendant-gleam") {
+                        return;
+                    }
+                    let val = match sim.chars[ci].element {
+                        Element::Electro | Element::Pyro | Element::Cryo => {
+                            let atk = sim.non_extra_stat(ci, BASE_ATK) * (1.0 + sim.non_extra_stat(ci, ATKP))
+                                + sim.non_extra_stat(ci, ATK);
+                            (atk * 0.009 / 100.0).min(0.36)
+                        }
+                        Element::Hydro => {
+                            let hp = sim.non_extra_stat(ci, BASE_HP)
+                                .mul_add(1.0 + sim.non_extra_stat(ci, HPP), sim.non_extra_stat(ci, HP));
+                            (hp * 0.006 / 1000.0).min(0.36)
+                        }
+                        Element::Dendro | Element::Anemo => (sim.non_extra_stat(ci, EM) * 0.0225 / 100.0).min(0.36),
+                        Element::Geo => {
+                            let def = sim.non_extra_stat(ci, BASE_DEF) * (1.0 + sim.non_extra_stat(ci, DEFP))
+                                + sim.non_extra_stat(ci, DEF);
+                            (def * 0.01 / 100.0).min(0.36)
+                        }
+                        _ => return,
+                    };
+                    b.set(val);
+                    sim.add_task(Box::new(move |sim| update(sim, ci, cur_src, b, s)), 60);
+                }
+                update(sim, ci, cur_src, b.clone(), s.clone());
+            });
         }
     }
 

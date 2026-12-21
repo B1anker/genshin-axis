@@ -10,8 +10,7 @@ pub struct PanelData {
     pub stats: [f64; STAT_COUNT],
     pub hp: f64,
     pub energy: f64,
-    pub stellar_swirl: f64,
-    pub lunarcharged: f64,
+    pub reactions: [f64; 6],
 }
 
 #[derive(Clone, PartialEq)]
@@ -120,15 +119,20 @@ impl TraceRecorder {
                 });
                 self.last_mods[i].insert(key, idx);
             }
-            let sw_ai = AttackInfo::new(i, "", tag::REACTION_STELLAR_SWIRL, Element::Anemo);
-            let lc_ai = AttackInfo::new(i, "", tag::REACTION_LUNAR_CHARGE, Element::Electro);
-            let panel = PanelData {
-                stats,
-                hp: sim.current_hp(i),
-                energy: ch.energy,
-                stellar_swirl: sim.react_bonus(i, &sw_ai),
-                lunarcharged: sim.react_bonus(i, &lc_ai),
+            let rb = |t: i32| {
+                let mut ai = crate::combat::AttackInfo::new(i, "", t, Element::NoElement);
+                ai.trace_preview = true;
+                sim.react_bonus(i, &ai)
             };
+            let reactions = [
+                rb(crate::combat::tag::DIRECT_LUNAR_CHARGED),
+                rb(crate::combat::tag::DIRECT_LUNAR_BLOOM),
+                rb(crate::combat::tag::DIRECT_LUNAR_CRYSTALLIZE),
+                rb(crate::combat::tag::REACTION_LUNAR_CHARGE),
+                rb(crate::combat::tag::REACTION_LUNAR_CRYSTALLIZE),
+                rb(crate::combat::tag::REACTION_STELLAR_SWIRL),
+            ];
+            let panel = PanelData { stats, hp: sim.current_hp(i), energy: ch.energy, reactions };
             let changed = match &self.last_player[i] {
                 Some(prev) => prev != &panel,
                 None => true,
@@ -189,6 +193,12 @@ pub fn burst_at(sim: &Sim, idx: usize, frame: i32, ok: bool) -> BurstState {
         "varesa" => {
             if sim.mod_active(idx, "apex-drive") {
                 b.mode = "apex";
+                b.need = 30.0;
+            }
+        }
+        "flins" => {
+            if sim.mod_active(idx, "thunderous-symphony") {
+                b.mode = "symphony";
                 b.need = 30.0;
             }
         }

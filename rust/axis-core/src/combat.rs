@@ -84,6 +84,15 @@ pub mod tag {
     pub fn is_direct(t: i32) -> bool {
         matches!(t, DIRECT_LUNAR_CHARGED | DIRECT_LUNAR_BLOOM | DIRECT_LUNAR_CRYSTALLIZE | DIRECT_STELLAR_CONDUCT | DIRECT_STELLAR_SWIRL)
     }
+    pub fn is_lunar_direct(t: i32) -> bool {
+        matches!(t, DIRECT_LUNAR_CHARGED | DIRECT_LUNAR_BLOOM | DIRECT_LUNAR_CRYSTALLIZE)
+    }
+    pub fn is_lunar_react(t: i32) -> bool {
+        matches!(t, REACTION_LUNAR_CHARGE | REACTION_LUNAR_CRYSTALLIZE)
+    }
+    pub fn is_lunar(t: i32) -> bool {
+        is_lunar_direct(t) || is_lunar_react(t)
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -129,6 +138,12 @@ pub mod icd_tag {
     pub const ORORON_BURST: u32 = 30;
     pub const VARESA_COMBAT_CYCLE: u32 = 31;
     pub const XILONEN_SKATE: u32 = 32;
+    pub const AINO_BURST_MOON_HIT: u32 = 33;
+    pub const JAHODA_CONS: u32 = 34;
+    pub const ELEMENTAL_BURST_PYRO: u32 = 35;
+    pub const ELEMENTAL_BURST_HYDRO: u32 = 36;
+    pub const ELEMENTAL_BURST_ELECTRO: u32 = 37;
+    pub const ELEMENTAL_BURST_CRYO: u32 = 38;
 }
 
 pub mod icd_group {
@@ -147,7 +162,10 @@ pub mod icd_group {
     pub const KINICH_LOOP_SHOT: usize = 12;
     pub const KINICH_SCALESPIKER_CANNON: usize = 13;
     pub const ORORON_BURST: usize = 14;
-    pub const COUNT: usize = 15;
+    pub const AINO_BURST_MOON_HIT: usize = 15;
+    pub const JAHODA_BURST: usize = 16;
+    pub const JAHODA_CONS: usize = 17;
+    pub const COUNT: usize = 18;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -167,6 +185,9 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::KINICH_LOOP_SHOT => 120,
         icd_group::KINICH_SCALESPIKER_CANNON => 72,
         icd_group::ORORON_BURST => 180,
+        icd_group::AINO_BURST_MOON_HIT => 108,
+        icd_group::JAHODA_BURST => 900,
+        icd_group::JAHODA_CONS => 900,
         _ => 150,
     }
 }
@@ -209,6 +230,15 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
         icd_group::ORORON_BURST => {
             if val == 0 { 1.0 } else { 0.0 }
         }
+        icd_group::AINO_BURST_MOON_HIT => {
+            if val == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::JAHODA_BURST => {
+            if val < 20 && val % 4 == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::JAHODA_CONS => {
+            if val < 10 && val % 2 == 0 { 1.0 } else { 0.0 }
+        }
         _ => 1.0,
     }
 }
@@ -242,6 +272,17 @@ pub mod reaction_type {
     pub const AGGRAVATE: &str = "aggravate";
     pub const SPREAD: &str = "spread";
     pub const BLOOM: &str = "bloom";
+    pub const LUNAR_CHARGED: &str = "lunarcharged";
+    pub const LUNAR_BLOOM: &str = "lunarbloom";
+    pub const LUNAR_CRYSTALLIZE: &str = "lunarcrystallize";
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct SpecialReaction {
+    pub target: usize,
+    pub trigger: usize,
+    pub credit: usize,
+    pub contributors: [bool; 4],
 }
 
 #[derive(Clone, Debug)]
@@ -306,9 +347,32 @@ impl TraceSource {
 }
 
 #[derive(Clone, Debug)]
+pub struct TraceBaseInput {
+    pub stat: &'static str,
+    pub value: f64,
+    pub per: f64,
+    pub rate: f64,
+    pub cap: f64,
+}
+
+impl TraceBaseInput {
+    pub fn to_value(&self) -> serde_json::Value {
+        serde_json::json!({
+            "stat": self.stat,
+            "value": self.value,
+            "per": self.per,
+            "rate": self.rate,
+            "cap": self.cap,
+        })
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct AttackInfo {
     pub trace_flat: Vec<TraceSource>,
     pub trace_elevation: Vec<TraceSource>,
+    pub trace_base_mods: [f64; 4],
+    pub trace_base_inputs: [Option<TraceBaseInput>; 4],
     pub trace_transform: Option<serde_json::Map<String, serde_json::Value>>,
     pub trace_catalyze: Option<serde_json::Map<String, serde_json::Value>>,
     pub actor_index: usize,
@@ -344,6 +408,7 @@ pub struct AttackInfo {
     pub hit_weak_point: bool,
     pub no_impulse: bool,
     pub additional_tags: Vec<i32>,
+    pub trace_preview: bool,
 }
 
 impl AttackInfo {
@@ -351,6 +416,8 @@ impl AttackInfo {
         AttackInfo {
             trace_flat: Vec::new(),
             trace_elevation: Vec::new(),
+            trace_base_mods: [0.0; 4],
+            trace_base_inputs: [None, None, None, None],
             trace_transform: None,
             trace_catalyze: None,
             actor_index,
@@ -386,6 +453,16 @@ impl AttackInfo {
             hit_weak_point: false,
             no_impulse: false,
             additional_tags: Vec::new(),
+            trace_preview: false,
+        }
+    }
+
+    pub fn add_lunar_base_dmg(&mut self, tracing: bool, slot: usize, stat: &'static str, value: f64, per: f64, rate: f64, cap: f64) {
+        let bonus = (value / per * rate).min(cap);
+        self.base_dmg_bonus += bonus;
+        if tracing && slot < 4 {
+            self.trace_base_mods[slot] += bonus;
+            self.trace_base_inputs[slot] = Some(TraceBaseInput { stat, value, per, rate, cap });
         }
     }
     pub fn has_tag(&self, t: i32) -> bool {
@@ -500,6 +577,7 @@ pub struct AttackEvent {
     pub trace_reactions: Vec<String>,
     pub attack_sequence: i32,
     pub attack_id: u64,
+    pub special_reaction: Option<SpecialReaction>,
 }
 
 impl AttackEvent {
@@ -514,6 +592,7 @@ impl AttackEvent {
             trace_reactions: Vec::new(),
             attack_sequence: 0,
             attack_id: 0,
+            special_reaction: None,
         }
     }
 }

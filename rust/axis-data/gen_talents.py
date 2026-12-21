@@ -29,6 +29,15 @@ SOURCES = {
     "ororon": "engine/internal/characters/ororon/zz_ororon.dm.go",
     "varesa": "engine/internal/characters/varesa/zz_varesa.dm.go",
     "xilonen": "engine/internal/characters/xilonen/zz_xilonen.dm.go",
+    "aino": "engine/internal/characters/aino/zz_aino.dm.go",
+    "columbina": "engine/internal/characters/columbina/zz_columbina.dm.go",
+    "flins": "engine/internal/characters/flins/zz_flins.dm.go",
+    "illuga": "engine/internal/characters/illuga/zz_illuga.dm.go",
+    "ineffa": "engine/internal/characters/ineffa/zz_ineffa.dm.go",
+    "jahoda": "engine/internal/characters/jahoda/zz_jahoda.dm.go",
+    "lauma": "engine/internal/characters/lauma/zz_lauma.dm.go",
+    "linnea": "engine/internal/characters/linnea/zz_linnea.dm.go",
+    "zibai": "engine/internal/characters/zibai/zz_zibai.dm.go",
 }
 
 
