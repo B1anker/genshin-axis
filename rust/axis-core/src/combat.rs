@@ -145,6 +145,8 @@ pub mod icd_tag {
     pub const ELEMENTAL_BURST_ELECTRO: u32 = 37;
     pub const ELEMENTAL_BURST_CRYO: u32 = 38;
     pub const ELEMENTAL_BURST_ANEMO: u32 = 39;
+    pub const LYNEY_END_BOOM: u32 = 40;
+    pub const LYNEY_END_BOOM_ENHANCED: u32 = 41;
 }
 
 pub mod icd_group {
@@ -170,7 +172,8 @@ pub mod icd_group {
     pub const CHARLOTTE_MARK: usize = 19;
     pub const CHEVREUSE_BURST_MINES: usize = 20;
     pub const NAVIA_BURST: usize = 21;
-    pub const COUNT: usize = 22;
+    pub const LYNEY_EXTRA: usize = 22;
+    pub const COUNT: usize = 23;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -184,6 +187,7 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::CHARLOTTE_MARK => 720,
         icd_group::CHEVREUSE_BURST_MINES => 180,
         icd_group::NAVIA_BURST => 720,
+        icd_group::LYNEY_EXTRA => 60,
         icd_group::CHASCA_BURST => 90,
         icd_group::CHASCA_SHADOWHUNT => 90,
         icd_group::CHASCA_SHINING => 90,
@@ -211,7 +215,7 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
             let i = if (val as usize) < SEQ.len() { val as usize } else { SEQ.len() - 1 };
             SEQ[i]
         }
-        icd_group::POLE_EXTRA_ATTACK | icd_group::BURNING => {
+        icd_group::POLE_EXTRA_ATTACK | icd_group::BURNING | icd_group::LYNEY_EXTRA => {
             if val == 0 { 1.0 } else { 0.0 }
         }
         icd_group::CHASCA_BURST | icd_group::CHASCA_SHINING => {

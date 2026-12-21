@@ -23,6 +23,7 @@ CHAR_KEYS = [
     "chevreuse",
     "freminet",
     "lynette",
+    "lyney",
     "gaming",
     "navia",
     "xianyun",

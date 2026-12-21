@@ -2202,6 +2202,8 @@ impl Sim {
             ("chevreuse", "xingqiu-n0") => 12,
             ("gaming", "xingqiu-n0" | "yelan-n0") => 18,
             ("navia", "xingqiu-n0" | "yelan-n0") => 19,
+            ("lyney", "xingqiu-n0") => 12,
+            ("lyney", "yelan-n0") => 5,
             ("aino", "xingqiu-n0") => 24,
             ("aino", "yelan-n0") => 16,
             ("columbina" | "lauma", "xingqiu-n0" | "yelan-n0") => 10,
