@@ -404,8 +404,10 @@ impl Snapshot {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct AttackCB {
+/// Go `info.AttackCB`: per-target hit data plus the attack event it belongs to
+/// (snapshot, pattern and info), borrowed for the duration of the callbacks.
+#[derive(Clone)]
+pub struct AttackCB<'a> {
     pub target_key: i32,
     pub target_is_enemy: bool,
     pub damage: f64,
@@ -415,9 +417,10 @@ pub struct AttackCB {
     pub attack_tag: i32,
     pub element: Element,
     pub source_frame: i32,
+    pub event: &'a AttackEvent,
 }
 
-pub type AttackCallback = Rc<RefCell<dyn FnMut(&mut Sim, &AttackCB)>>;
+pub type AttackCallback = Rc<RefCell<dyn FnMut(&mut Sim, &AttackCB<'_>)>>;
 
 #[derive(Clone)]
 pub struct AttackEvent {

@@ -122,6 +122,7 @@ fn setup_a1(sim: &mut Sim, idx: usize) {
             ele: Element::Cryo,
             hp: stats_total_def(&snap.stats) * 4.0,
             expires: sim.f + 1200,
+            on_overwrite: None,
         });
     });
 }
@@ -515,6 +516,7 @@ impl CharacterKit for NoelleKit {
                     ele: Element::Geo,
                     hp: shield_hp,
                     expires: sim.f + 720,
+                    on_overwrite: None,
                 });
 
                 sim.set_var(idx, "noelle-shield-timer", (sim.f + 720) as f64);

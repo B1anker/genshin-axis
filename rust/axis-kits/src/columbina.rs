@@ -223,6 +223,7 @@ fn gravity_tick(sim: &mut Sim, idx: usize, do_clear: bool) {
                     ele: Element::Hydro,
                     hp,
                     expires: sim.f + 8 * 60,
+                    on_overwrite: None,
                 });
             }
             _ => {}

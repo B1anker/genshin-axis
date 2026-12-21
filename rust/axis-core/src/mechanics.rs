@@ -103,6 +103,9 @@ pub struct Shield {
     pub ele: Element,
     pub hp: f64,
     pub expires: i32,
+    /// Go `Shield.OnOverwrite`: runs when a shield of the same type and target
+    /// replaces this one (Noelle C4 explodes the old Breastplate).
+    pub on_overwrite: Option<Box<dyn FnOnce(&mut Sim)>>,
 }
 
 impl Shield {
@@ -254,12 +257,27 @@ impl Sim {
     }
 
     pub fn add_shield(&mut self, shd: Shield) {
+        // we always assume over write of the same type and target
         let typ = shd.typ;
         let target = shd.target;
-        match self.shields.iter().position(|s| s.typ == typ && s.target == target) {
-            Some(i) => self.shields[i] = shd,
-            None => self.shields.push(shd),
+        let existing = self.shields.iter().position(|s| s.typ == typ && s.target == target);
+        if self.debug {
+            let eidx = self.log_new("shield", -1, if existing.is_some() { "shield overridden" } else { "shield added" });
+            self.log_w(eidx, "overwrite", existing.is_some());
+            self.log_w(eidx, "name", shd.name.clone());
+            self.log_w(eidx, "hp", shd.hp);
+            self.log_w(eidx, "ele", shd.ele.name());
+            self.log_w(eidx, "expiry", shd.expires);
         }
+        if let Some(i) = existing {
+            let old = std::mem::replace(&mut self.shields[i], shd);
+            if let Some(cb) = old.on_overwrite {
+                cb(self);
+            }
+        } else {
+            self.shields.push(shd);
+        }
+        self.emit(Event::Shielded { typ, target });
     }
 
     pub fn character_is_shielded(&self, char: usize, active: usize) -> bool {

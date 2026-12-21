@@ -776,6 +776,7 @@ impl Sim {
                     attack_tag,
                     element,
                     source_frame,
+                    event: &ae_for_task,
                 };
                 for callback in ae_for_task.callbacks.iter() {
                     let mut f = callback.borrow_mut();

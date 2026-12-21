@@ -178,9 +178,8 @@ fn kit_factory(key: &str) -> Option<Box<dyn CharacterKit>> {
 }
 
 /// Go kits with a Hexerei (lunar mode) variant and whether that mode is on when the
-/// `hexerei` param is absent. The Rust kits only implement the non-Hexerei paths, so a
-/// character whose Hexerei mode is on is rejected instead of silently diverging.
-const HEXEREI_KITS: [(&str, bool); 11] = [
+/// `hexerei` param is absent (each kit reads the flag itself, like Go's `c.IsHexerei`).
+pub const HEXEREI_KITS: [(&str, bool); 11] = [
     ("albedo", false),
     ("durin", true),
     ("fischl", true),
@@ -194,7 +193,9 @@ const HEXEREI_KITS: [(&str, bool); 11] = [
     ("venti", false),
 ];
 
-fn hexerei_enabled(key: &str, params: &std::collections::HashMap<String, i32>) -> bool {
+/// Whether `key`'s Hexerei mode is on for the given character params (Go sets
+/// `c.IsHexerei` from the `hexerei` param with a per-kit default).
+pub fn hexerei_enabled(key: &str, params: &std::collections::HashMap<String, i32>) -> bool {
     match HEXEREI_KITS.iter().find(|(k, _)| *k == key) {
         Some((_, default_on)) => params.get("hexerei").map(|v| *v != 0).unwrap_or(*default_on),
         None => false,
@@ -205,11 +206,6 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
     let mut sim = Sim::new(cfg, source, seed, debug)?;
     for i in 0..sim.chars.len() {
         let key = sim.chars[i].key.clone();
-        if hexerei_enabled(&key, &sim.chars[i].params) {
-            return Err(format!(
-                "{key}: hexerei mode is not supported by the Rust engine; add +params=[hexerei=0]"
-            ));
-        }
         let kit = kit_factory(&key).ok_or_else(|| format!("invalid character: {key}"))?;
         let meta = kit_meta(&key).ok_or_else(|| format!("invalid character: {key}"))?;
         sim.chars[i].energy_max = meta.energy_max;

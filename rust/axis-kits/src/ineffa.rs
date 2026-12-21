@@ -91,6 +91,7 @@ fn add_shield(sim: &mut Sim, idx: usize) {
         ele: Element::Electro,
         hp,
         expires: sim.f + 20 * 60,
+        on_overwrite: None,
     });
     if sim.chars[idx].cons >= 1 {
         sim.add_status(idx, C1_KEY, 1200, true);

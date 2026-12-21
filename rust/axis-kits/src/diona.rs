@@ -136,6 +136,7 @@ fn paw_shield_cb(idx: usize, shd_hp: f64, skill_src: i32, dur: i32) -> AttackCal
                     ele: Element::Cryo,
                     hp: shd_hp,
                     expires: f + dur, // 15 sec
+                    on_overwrite: None,
                 });
             }
         }

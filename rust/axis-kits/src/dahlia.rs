@@ -112,6 +112,7 @@ fn gen_shield(sim: &mut Sim, idx: usize) {
         ele: Element::Hydro,
         hp: shield_hp(sim, idx),
         expires: -1, // the queued remove task handles expiry (hitlag affected)
+        on_overwrite: None,
     });
 }
 
