@@ -385,6 +385,7 @@ pub struct Construct {
 #[derive(Clone, Debug)]
 pub struct Shield {
     pub key: String,
+    pub target: i32,
     pub hp: f64,
     pub expiry: i32,
     pub ele: Element,
@@ -880,19 +881,21 @@ impl Sim {
     }
 
     // ---- shields ----
-    pub fn add_shield(&mut self, key: &str, hp: f64, dur: i32, ele: Element) {
+    pub fn add_shield(&mut self, key: &str, target: i32, hp: f64, dur: i32, ele: Element) {
         let expiry = self.f + dur;
         if let Some(s) = self.shields.iter_mut().find(|s| s.key == key) {
+            s.target = target;
             s.hp = hp;
             s.expiry = expiry;
             s.ele = ele;
         } else {
-            self.shields.push(Shield { key: key.to_string(), hp, expiry, ele });
+            self.shields.push(Shield { key: key.to_string(), target, hp, expiry, ele });
         }
     }
     pub fn player_is_shielded(&self) -> bool {
         let f = self.f;
-        self.shields.iter().any(|s| s.expiry > f && s.hp > 0.0)
+        let act = self.active as i32;
+        self.shields.iter().any(|s| s.expiry > f && s.hp > 0.0 && (s.target == -1 || s.target == act))
     }
     pub fn tick_shields(&mut self) {
         let f = self.f;
@@ -1853,8 +1856,14 @@ impl Sim {
             _ => return Err(format!("unsupported action {}", action.name())),
         }
         if action != Action::Attack {
-            for c in self.chars.iter_mut() {
-                c.normal_counter = 0;
+            for i in 0..self.chars.len() {
+                if self.chars[i].key == "zibai"
+                    && self.chars[i].cons >= 4
+                    && self.mod_active(i, "zibai-skill")
+                {
+                    continue;
+                }
+                self.chars[i].normal_counter = 0;
             }
         }
         if action != Action::Swap && self.debug {
@@ -1877,7 +1886,9 @@ impl Sim {
 
     fn use_ability(&mut self, action: Action, params: &HashMap<String, i32>) -> Result<(), String> {
         let idx = self.active;
-        if action == Action::Burst {
+        if action == Action::Skill {
+            self.emit(Event::Skill { char_idx: idx });
+        } else if action == Action::Burst {
             self.emit(Event::Burst { char_idx: idx });
         }
         let mut kit = self.chars[idx]
@@ -2011,9 +2022,20 @@ fn enemy_from_config(t: &TargetConfig, key: i32) -> Enemy {
 impl Sim {
     pub fn animation_start_delay(&self, idx: usize, key: &str) -> i32 {
         let k = self.chars[idx].key.as_str();
-        match k {
-            "xingqiu" | "bennett" | "xiangling" if key == "xingqiu-n0" => 7,
-            "raidenshogun" if key == "xingqiu-n0" => 13,
+        match (k, key) {
+            ("xingqiu" | "bennett" | "xiangling", "xingqiu-n0") => 7,
+            ("raidenshogun", "xingqiu-n0") => 13,
+            ("aino", "xingqiu-n0") => 24,
+            ("aino", "yelan-n0") => 16,
+            ("columbina" | "lauma", "xingqiu-n0" | "yelan-n0") => 10,
+            ("flins", "xingqiu-n0") => 15,
+            ("illuga", "xingqiu-n0") => 11,
+            ("ineffa" | "linnea", "xingqiu-n0") => 12,
+            ("jahoda", "xingqiu-n0") => 13,
+            ("jahoda", "yelan-n0") => 11,
+            ("linnea", "yelan-n0") => 5,
+            ("zibai", "xingqiu-n0") => 18,
+            ("zibai", "yelan-n0") => 7,
             _ => 0,
         }
     }

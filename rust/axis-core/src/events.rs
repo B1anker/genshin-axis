@@ -45,6 +45,7 @@ pub const EVENT_KINDS: &[&str] = &[
     "crystallize_pyro",
     "crystallize_cryo",
     "crystallize_electro",
+    "skill",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -81,6 +82,7 @@ pub const EV_CRYSTALLIZE_HYDRO: usize = 30;
 pub const EV_CRYSTALLIZE_PYRO: usize = 31;
 pub const EV_CRYSTALLIZE_CRYO: usize = 32;
 pub const EV_CRYSTALLIZE_ELECTRO: usize = 33;
+pub const EV_SKILL: usize = 34;
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -135,6 +137,7 @@ pub enum Event {
     CrystallizePyro { enemy: usize, actor: usize },
     CrystallizeCryo { enemy: usize, actor: usize },
     CrystallizeElectro { enemy: usize, actor: usize },
+    Skill { char_idx: usize },
 }
 
 impl Event {
@@ -174,6 +177,7 @@ impl Event {
             Event::CrystallizePyro { .. } => EV_CRYSTALLIZE_PYRO,
             Event::CrystallizeCryo { .. } => EV_CRYSTALLIZE_CRYO,
             Event::CrystallizeElectro { .. } => EV_CRYSTALLIZE_ELECTRO,
+            Event::Skill { .. } => EV_SKILL,
         }
     }
 }

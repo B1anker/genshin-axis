@@ -81,7 +81,7 @@ fn add_shield(sim: &mut Sim, idx: usize) {
     let talent = char_talent(sim, idx, 1);
     let atk = total_atk(sim, idx);
     let hp = T::SHIELDATK[talent] * atk + T::SHIELDFLAT[talent];
-    sim.add_shield("Optical Flow Shield Barrier", hp, 1200, Element::Electro);
+    sim.add_shield("Optical Flow Shield Barrier", -1, hp, 1200, Element::Electro);
     if sim.chars[idx].cons >= 1 {
         sim.add_status(idx, C1_KEY, 1200, true);
     }
@@ -168,6 +168,7 @@ fn c2_make_cb(idx: usize) -> AttackCallback {
             if sim.enemies[hit_e].key != target_key {
                 return;
             }
+            sim.unsubscribe(EV_ENEMY_HIT, "ineffa-c2-enemyhit");
             if !atk_done_2.get() {
                 atk_done_2.set(true);
                 let mut ai = AttackInfo::new(idx, "Punishment Edit (C2)", tag::DIRECT_LUNAR_CHARGED, Element::Electro);
@@ -176,7 +177,6 @@ fn c2_make_cb(idx: usize) -> AttackCallback {
                 let pat = sim.pat_circle_on_enemy(e, 6.0);
                 sim.queue_attack(ai, pat, 0, 0, Vec::new());
             }
-            sim.unsubscribe(EV_ENEMY_HIT, "ineffa-c2-enemyhit");
         });
     }))
 }
