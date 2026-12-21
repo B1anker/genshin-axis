@@ -167,7 +167,8 @@ pub mod icd_group {
     pub const JAHODA_CONS: usize = 17;
     pub const CHARLOTTE_KAMERA: usize = 18;
     pub const CHARLOTTE_MARK: usize = 19;
-    pub const COUNT: usize = 20;
+    pub const CHEVREUSE_BURST_MINES: usize = 20;
+    pub const COUNT: usize = 21;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -179,6 +180,7 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::BURNING => 120,
         icd_group::CHARLOTTE_KAMERA => 240,
         icd_group::CHARLOTTE_MARK => 720,
+        icd_group::CHEVREUSE_BURST_MINES => 180,
         icd_group::CHASCA_BURST => 90,
         icd_group::CHASCA_SHADOWHUNT => 90,
         icd_group::CHASCA_SHINING => 90,
@@ -236,6 +238,9 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
         }
         icd_group::CHARLOTTE_KAMERA => {
             if val == 0 || val == 4 { 1.0 } else { 0.0 }
+        }
+        icd_group::CHEVREUSE_BURST_MINES => {
+            if val == 0 || val == 3 { 1.0 } else { 0.0 }
         }
         icd_group::AINO_BURST_MOON_HIT => {
             if val == 0 { 1.0 } else { 0.0 }

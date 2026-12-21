@@ -1726,7 +1726,12 @@ impl Sim {
         }
     }
     pub fn abil_stam_cost(&self, idx: usize, action: Action, p: &HashMap<String, i32>) -> f64 {
-        let r = 1.0;
+        // Kaeya and Chevreuse share the same non-stacking team utility modifier.
+        // The last registered owner supplies the modifier, as in the Go handler.
+        let r = if action == Action::Dash
+            && self.chars.iter().rev().find(|c| matches!(c.key.as_str(), "kaeya" | "chevreuse"))
+                .map(|c| c.hp_ratio > 0.0).unwrap_or(false)
+        { 0.8 } else { 1.0 };
         r * self.action_stam(idx, action, p)
     }
 
@@ -2164,6 +2169,7 @@ impl Sim {
             ("chasca", "xingqiu-n0") => if self.ns_has_blessing(idx) { 5 } else { 12 },
             ("varesa", "xingqiu-n0") => if self.ns_has_blessing(idx) { 23 } else { 34 },
             ("charlotte", "xingqiu-n0") => 6,
+            ("chevreuse", "xingqiu-n0") => 12,
             ("aino", "xingqiu-n0") => 24,
             ("aino", "yelan-n0") => 16,
             ("columbina" | "lauma", "xingqiu-n0" | "yelan-n0") => 10,

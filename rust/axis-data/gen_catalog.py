@@ -20,6 +20,7 @@ CHAR_KEYS = [
     "ningguang",
     "sucrose",
     "charlotte",
+    "chevreuse",
     "freminet",
     "xianyun",
     "chasca",
