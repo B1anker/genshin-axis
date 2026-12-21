@@ -5,7 +5,9 @@ use axis_core::events::*;
 use axis_core::sim::*;
 use axis_data::talents::aratakiitto as T;
 use axis_gcsl::attr::*;
+use std::cell::RefCell;
 use std::collections::HashMap;
+use std::rc::Rc;
 pub struct AratakiIttoKit;
 const FRAMES: [[i32; FRAMES_LEN]; 4] = {
     let mut t = [[0; FRAMES_LEN]; 4];
@@ -16,6 +18,17 @@ const FRAMES: [[i32; FRAMES_LEN]; 4] = {
     t
 };
 const HITMARKS: [&[i32]; 4] = [&[23], &[25], &[16], &[48]];
+fn skill_particle_cb(idx: usize) -> AttackCallback {
+    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+        if !cb.target_is_enemy || sim.mod_active(idx, "itto-particle-icd") {
+            return;
+        }
+        sim.add_status(idx, "itto-particle-icd", 12, true);
+        let count = if sim.rng.float64() < 0.5 { 4.0 } else { 3.0 };
+        let delay = sim.chars[idx].particle_delay;
+        sim.queue_particle("aratakiitto", count, Element::Geo, delay);
+    }))
+}
 fn add_stacks(sim: &mut Sim, idx: usize, n: i32) {
     let count = (sim.ivar(idx, "superlative") + n).clamp(0, 5);
     sim.set_var(idx, "superlative", count as f64);
@@ -29,6 +42,7 @@ impl CharacterKit for AratakiIttoKit {
             if let Event::CharacterSwap { prev, .. } = ev {
                 if *prev == idx {
                     sim.delete_mod(idx, "itto-q");
+                    sim.delete_mod(idx, "itto-q-atkspd");
                     sim.infusions[idx] = None;
                 }
             }
@@ -41,6 +55,11 @@ impl CharacterKit for AratakiIttoKit {
     fn as_any(&self) -> &dyn std::any::Any {
         self
     }
+    fn snapshot(&self, sim: &Sim, idx: usize, ai: &mut AttackInfo) {
+        if sim.mod_active(idx, "itto-q") && matches!(ai.attack_tag, tag::NORMAL | tag::EXTRA | tag::PLUNGE) {
+            ai.element = Element::Geo;
+        }
+    }
     fn action(
         &mut self,
         sim: &mut Sim,
@@ -51,19 +70,17 @@ impl CharacterKit for AratakiIttoKit {
         match action {
             Action::Attack => {
                 let n = sim.chars[idx].normal_counter as usize;
-                let ele = if sim.mod_active(idx, "itto-q") {
-                    Element::Geo
-                } else {
-                    Element::Physical
-                };
                 let mut ai = attack_info(
                     idx,
                     format!("Normal {n}"),
                     tag::NORMAL,
-                    ele,
+                    Element::Physical,
                     T::ATTACK[n][char_talent(sim, idx, 0)],
                 );
                 ai.strike_type = StrikeType::Blunt;
+                ai.hitlag_factor = 0.01;
+                ai.hitlag_halt_frames = [4.8, 4.8, 6.0, 6.0][n];
+                ai.can_be_defense_halted = true;
                 let ap = sim.pat_circle_on_player(None, [3.0, 3.0, 3.5, 4.0][n]);
                 sim.queue_attack(ai, ap, HITMARKS[n][0], HITMARKS[n][0], Vec::new());
                 match n {
@@ -101,11 +118,7 @@ impl CharacterKit for AratakiIttoKit {
                     idx,
                     name,
                     tag::EXTRA,
-                    if sim.mod_active(idx, "itto-q") {
-                        Element::Geo
-                    } else {
-                        Element::Physical
-                    },
+                    Element::Physical,
                     mult,
                 );
                 ai.icd_tag = icd_tag::NORMAL_ATTACK;
@@ -138,18 +151,20 @@ impl CharacterKit for AratakiIttoKit {
                     T::SKILL[char_talent(sim, idx, 1)],
                 );
                 ai.strike_type = StrikeType::Blunt;
+                ai.hitlag_halt_frames = 1.2;
+                ai.hitlag_factor = 0.01;
                 ai.is_deployable = true;
-                let ap = sim.pat_circle_player_to_primary(3.0);
-                sim.queue_attack(
-                    ai,
-                    ap,
-                    34,
-                    34,
-                    vec![particle_cb(idx, "aratakiitto", Element::Geo, 3.0, 12)],
-                );
-                add_stacks(sim, idx, 1);
-                sim.set_cd_with_delay(idx, Action::Skill, 600, 20);
-                Ok(ActionInfo::abil(init_abil_slice(42), 34, AnimState::Skill))
+                let ap = sim.pat_circle_player_to_primary(3.5);
+                sim.queue_attack(ai, ap, 14, 18, vec![skill_particle_cb(idx)]);
+                sim.add_task(Box::new(move |sim| add_stacks(sim, idx, 1)), 18);
+                sim.set_cd_with_delay(idx, Action::Skill, 600, 14);
+                let mut fr = init_abil_slice(42);
+                fr[CHARGE] = 28;
+                fr[SKILL] = 28;
+                fr[DASH] = 28;
+                fr[JUMP] = 28;
+                fr[SWAP] = 41;
+                Ok(ActionInfo::abil(fr, 28, AnimState::Skill))
             }
             Action::Burst => {
                 if params.get("prestack").copied().unwrap_or(0) != 0 {
@@ -163,8 +178,15 @@ impl CharacterKit for AratakiIttoKit {
                     Some(st)
                 });
                 sim.add_stat_mod(idx, "itto-q", 795, true, ATK, true, amount, None);
-                set_infusion(sim, idx, "itto-q", Element::Geo, 795);
-                add_stat(sim, idx, "itto-q-atkspd", 795, ATK_SPD, 0.1);
+                let atk_spd: StatFn = Box::new(|sim, _| {
+                    if sim.anim_state != AnimState::NormalAttack {
+                        return None;
+                    }
+                    let mut st = new_stats();
+                    st[ATK_SPD] = 0.1;
+                    Some(st)
+                });
+                sim.add_stat_mod(idx, "itto-q-atkspd", 795, true, ATK_SPD, false, atk_spd, None);
                 if sim.chars[idx].cons >= 1 {
                     sim.add_task(Box::new(move |sim| add_stacks(sim, idx, 2)), 75);
                 }

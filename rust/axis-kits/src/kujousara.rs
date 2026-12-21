@@ -1,6 +1,7 @@
 use crate::common::*;
 use axis_core::action::*;
 use axis_core::combat::*;
+use axis_core::geometry::{calc_offset_point, degrees_to_direction, AttackPattern, Point, Shape};
 use axis_core::sim::*;
 use axis_data::talents::kujousara as T;
 use axis_gcsl::attr::*;
@@ -16,9 +17,19 @@ const FRAMES: [[i32; FRAMES_LEN]; 5] = {
     t
 };
 const HITMARKS: [i32; 5] = [14, 13, 19, 19, 32];
-fn attack_buff(sim: &mut Sim, idx: usize, delay: i32) {
+fn attack_buff(sim: &mut Sim, idx: usize, ap: &axis_core::geometry::AttackPattern, delay: i32) {
+    let ap = ap.clone();
     sim.add_task(
         Box::new(move |sim| {
+            let player = axis_core::geometry::Circle::new(sim.player_pos, sim.player_radius, sim.player_dir, 360.0);
+            let collision = match &ap.shape {
+                Shape::Circle(c) => player.intersect_circle(c),
+                Shape::Rectangle(r) => r.intersect_circle(&player),
+                Shape::SingleTarget(_) => false,
+            };
+            if !collision {
+                return;
+            }
             let active = sim.active;
             let amount = T::ATKBUFF[char_talent(sim, idx, 1)] * sim.snapshot_stats(idx)[BASE_ATK];
             let extra: StatFn = Box::new(move |_, _| {
@@ -128,12 +139,12 @@ impl CharacterKit for KujouSaraKit {
                     let ap = sim.pat_circle_player_to_primary(3.0);
                     sim.queue_attack(
                         crow,
-                        ap,
+                        ap.clone(),
                         50,
                         140 + params.get("travel").copied().unwrap_or(10),
                         vec![particle_cb(idx, "kujousara", Element::Electro, 3.0, 6)],
                     );
-                    attack_buff(sim, idx, 141);
+                    attack_buff(sim, idx, &ap,141);
                     return Ok(ActionInfo::abil(
                         simple_ability_frames(60, 50),
                         50,
@@ -157,11 +168,17 @@ impl CharacterKit for KujouSaraKit {
                         0.3 * T::SKILL[char_talent(sim, idx, 1)],
                     );
                     let ap = sim.pat_circle_on_player(None, 3.0);
-                    sim.queue_attack(ai, ap, 50, 103, Vec::new());
-                    attack_buff(sim, idx, 104);
+                    sim.queue_attack(ai, ap.clone(), 50, 103, Vec::new());
+                    attack_buff(sim, idx, &ap,104);
                 }
                 sim.set_cd_with_delay(idx, Action::Skill, 600, 7);
-                Ok(ActionInfo::abil(init_abil_slice(52), 52, AnimState::Skill))
+                let mut fr = init_abil_slice(52);
+                fr[ATTACK] = 29;
+                fr[AIM] = 30;
+                fr[BURST] = 32;
+                fr[JUMP] = 51;
+                fr[SWAP] = 50;
+                Ok(ActionInfo::abil(fr, 29, AnimState::Skill))
             }
             Action::Burst => {
                 let t = char_talent(sim, idx, 2);
@@ -172,12 +189,15 @@ impl CharacterKit for KujouSaraKit {
                     Element::Electro,
                     T::BURSTMAIN[t],
                 );
-                ai.durability = 50.0;
-                let ap = sim.pat_circle_player_to_primary(4.0);
-                sim.queue_attack(ai, ap, 20, 51, Vec::new());
-                attack_buff(sim, idx, 52);
-                let clusters = if sim.chars[idx].cons >= 2 { 6 } else { 4 };
-                for j in 0..clusters {
+                ai.durability = 25.0;
+                ai.icd_tag = icd_tag::NONE;
+                let ap = sim.pat_circle_player_to_primary(6.0);
+                sim.queue_attack(ai, ap.clone(), 0, 51, Vec::new());
+                attack_buff(sim, idx, &ap,52);
+                let clusters = if sim.chars[idx].cons >= 4 { 6 } else { 4 };
+                let burst_pos = sim.enemies[sim.primary_enemy_idx()].pos;
+                let burst_dir = sim.player_dir;
+                for i in 0..clusters {
                     let ai = attack_info(
                         idx,
                         "Tengu Juurai: Stormcluster",
@@ -185,13 +205,21 @@ impl CharacterKit for KujouSaraKit {
                         Element::Electro,
                         T::BURSTCLUSTER[t],
                     );
-                    let ap = sim.pat_circle_player_to_primary(3.0);
-                    sim.queue_attack(ai, ap, 20, 100 + 18 * j, Vec::new());
-                    attack_buff(sim, idx, 101 + 18 * j);
+                    let direction = degrees_to_direction(i as f64 * 360.0 / clusters as f64).rotate(burst_dir);
+                    let pos = calc_offset_point(burst_pos, Point::new(0.0, 3.6), direction);
+                    let ap = AttackPattern::new_circle(pos, 3.0, direction, 360.0);
+                    sim.queue_attack(ai, ap.clone(), 0, 100, Vec::new());
+                    attack_buff(sim, idx, &ap,101);
                 }
-                sim.set_cd_with_delay(idx, Action::Burst, 1200, 20);
+                sim.set_cd_with_delay(idx, Action::Burst, 1200, 47);
                 sim.consume_energy(idx, 50);
-                Ok(ActionInfo::abil(init_abil_slice(80), 51, AnimState::Burst))
+                let mut fr = init_abil_slice(80);
+                fr[ATTACK] = 78;
+                fr[SKILL] = 57;
+                fr[DASH] = 58;
+                fr[JUMP] = 58;
+                fr[SWAP] = 56;
+                Ok(ActionInfo::abil(fr, 56, AnimState::Burst))
             }
             other => make_ability(other),
         }

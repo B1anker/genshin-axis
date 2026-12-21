@@ -102,6 +102,18 @@ fn ayaka_c6(sim: &mut Sim, idx: usize) {
     );
 }
 
+fn skill_particle_cb(idx: usize) -> AttackCallback {
+    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+        if !cb.target_is_enemy || sim.mod_active(idx, "ayaka-particle-icd") {
+            return;
+        }
+        sim.add_status(idx, "ayaka-particle-icd", 18, false);
+        let count = if sim.rng.float64() < 0.5 { 5.0 } else { 4.0 };
+        let delay = sim.chars[idx].particle_delay;
+        sim.queue_particle("kamisatoayaka", count, Element::Cryo, delay);
+    }))
+}
+
 fn a4_cb(idx: usize) -> AttackCallback {
     let done = Rc::new(Cell::new(false));
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
@@ -162,6 +174,12 @@ impl CharacterKit for KamisatoAyakaKit {
                         T::ATTACK[n][i][talent],
                     );
                     ai.strike_type = StrikeType::Slash;
+                    const HITLAG: [&[f64]; 5] = [&[1.8], &[1.8], &[3.6], &[0.0, 0.0, 1.8], &[0.0]];
+                    const FACTOR: [&[f64]; 5] = [&[0.01], &[0.01], &[0.01], &[0.0, 0.0, 0.05], &[0.01]];
+                    const DEF_HALT: [&[bool]; 5] = [&[true], &[true], &[true], &[false, false, true], &[false]];
+                    ai.hitlag_halt_frames = HITLAG[n][i];
+                    ai.hitlag_factor = FACTOR[n][i];
+                    ai.can_be_defense_halted = DEF_HALT[n][i];
                     if n == 4 {
                         ai.icd_group = icd_group::POLE_EXTRA_ATTACK;
                     }
@@ -237,7 +255,7 @@ impl CharacterKit for KamisatoAyakaKit {
                     ap,
                     0,
                     33,
-                    vec![particle_cb(idx, "kamisatoayaka", Element::Cryo, 4.0, 18)],
+                    vec![skill_particle_cb(idx)],
                 );
                 sim.set_cd(idx, Action::Skill, 600);
                 let mut fr = init_abil_slice(49);
@@ -265,6 +283,7 @@ impl CharacterKit for KamisatoAyakaKit {
                 let talent = char_talent(sim, idx, 2);
                 for i in 0..20 {
                     let bloom = i == 19;
+                    let hitmark = if bloom { 404 } else { 104 + i * 15 };
                     let mut ai = attack_info(
                         idx,
                         if bloom {
@@ -286,7 +305,7 @@ impl CharacterKit for KamisatoAyakaKit {
                         StrikeType::Slash
                     };
                     let ap = sim.pat_circle_player_to_primary(if bloom { 5.0 } else { 3.0 });
-                    sim.queue_attack(ai.clone(), ap.clone(), 104, 104 + i * 15, vec![c4_cb(idx)]);
+                    sim.queue_attack(ai.clone(), ap.clone(), 104, hitmark, vec![c4_cb(idx)]);
                     if sim.chars[idx].cons >= 2 {
                         for _ in 0..2 {
                             let mut mini = ai.clone();
@@ -297,7 +316,7 @@ impl CharacterKit for KamisatoAyakaKit {
                             );
                             let mini_ap =
                                 sim.pat_circle_player_to_primary(if bloom { 3.0 } else { 1.5 });
-                            sim.queue_attack(mini, mini_ap, 104, 104 + i * 15, vec![c4_cb(idx)]);
+                            sim.queue_attack(mini, mini_ap, 104, hitmark, vec![c4_cb(idx)]);
                         }
                     }
                 }

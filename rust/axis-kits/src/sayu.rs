@@ -188,16 +188,37 @@ impl CharacterKit for SayuKit {
         params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
-            Action::Attack => normal_action(
-                sim,
-                idx,
-                &ATTACK_FRAMES,
-                &ATTACK_HITMARKS,
-                &[2.5, 2.0, 2.5, 2.8],
-                Element::Physical,
-                StrikeType::Blunt,
-                |n, i, t| T::ATTACK[n][i][t],
-            ),
+            Action::Attack => {
+                let n = sim.chars[idx].normal_counter as usize;
+                let t = char_talent(sim, idx, 0);
+                const HITLAG: [&[f64]; 4] = [&[6.0], &[6.0], &[0.0, 4.8], &[4.8]];
+                const DEF_HALT: [&[bool]; 4] = [&[true], &[true], &[false, true], &[true]];
+                const RADII: [f64; 4] = [2.5, 2.0, 2.5, 2.8];
+                for i in 0..ATTACK_HITMARKS[n].len() {
+                    let mut ai = attack_info(
+                        idx,
+                        format!("Normal {n}"),
+                        tag::NORMAL,
+                        Element::Physical,
+                        T::ATTACK[n][i][t],
+                    );
+                    ai.strike_type = StrikeType::Blunt;
+                    ai.hitlag_factor = 0.01;
+                    ai.hitlag_halt_frames = HITLAG[n][i];
+                    ai.can_be_defense_halted = DEF_HALT[n][i];
+                    let ap = sim.pat_circle_player_to_primary(RADII[n]);
+                    let hm = ATTACK_HITMARKS[n][i];
+                    sim.queue_char_task(
+                        idx,
+                        Box::new(move |sim| sim.queue_attack(ai, ap, 0, 0, Vec::new())),
+                        hm,
+                    );
+                }
+                let last = *ATTACK_HITMARKS[n].last().unwrap();
+                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, last);
+                advance_normal(sim, idx);
+                Ok(info)
+            }
             Action::Skill => {
                 let short_hold = params.get("short_hold").copied().unwrap_or(0) != 0;
                 let hold = if short_hold {
@@ -347,25 +368,39 @@ impl CharacterKit for SayuKit {
                 } else {
                     1.0
                 };
-                for hitmark in (145..685).step_by(90) {
-                    let ai = tick_ai.clone();
-                    let snap = tick_snap.clone();
-                    sim.add_task(
-                        Box::new(move |sim| {
-                            let active = sim.active;
-                            let c1 = sim.chars[idx].cons >= 1;
-                            let need_heal = sim.chars[active].hp_ratio <= 0.7 || c1;
-                            if !need_heal || c1 {
-                                let ap = sim.pat_circle_player_to_primary(radius);
-                                sim.queue_attack_with_snap(ai, snap, ap, 0, Vec::new());
-                            }
-                            if need_heal {
-                                sim.heal(idx, active, "Muji-Muji Daruma", tick_heal, tick_bonus);
-                            }
-                        }),
-                        hitmark,
-                    );
-                }
+                let tick_source = sim.f;
+                sim.queue_char_task(
+                    idx,
+                    Box::new(move |sim| {
+                        for hitmark in (125..665).step_by(90) {
+                            let ai = tick_ai.clone();
+                            let snap = tick_snap.clone();
+                            sim.add_task(
+                                Box::new(move |sim| {
+                                    let active = sim.active;
+                                    let c1 = sim.chars[idx].cons >= 1;
+                                    let need_heal = sim.chars[active].hp_ratio <= 0.7 || c1;
+                                    if !need_heal || c1 {
+                                        let ap = sim.pat_circle_player_to_primary(radius);
+                                        sim.queue_attack_with_snap_source(
+                                            ai,
+                                            snap,
+                                            ap,
+                                            0,
+                                            Vec::new(),
+                                            tick_source,
+                                        );
+                                    }
+                                    if need_heal {
+                                        sim.heal(idx, active, "Muji-Muji Daruma", tick_heal, tick_bonus);
+                                    }
+                                }),
+                                hitmark,
+                            );
+                        }
+                    }),
+                    20,
+                );
                 sim.set_cd(idx, Action::Burst, 1200);
                 sim.consume_energy(idx, 7);
                 let mut frames = simple_ability_frames(65, 64);

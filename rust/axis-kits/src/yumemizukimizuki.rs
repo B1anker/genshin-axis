@@ -94,6 +94,19 @@ fn queue_cloud_task(
     );
 }
 
+fn revelation_share_em(sim: &mut Sim, idx: usize, src: i32) {
+    if sim.ivar(idx, "cloud_src") != src || !sim.mod_active(idx, "dreamdrifter-state") {
+        return;
+    }
+    let em = sim.non_extra_stat(idx, EM) * 0.1;
+    sim.set_var(idx, "revelation_em", em);
+    sim.queue_char_task(
+        idx,
+        Box::new(move |sim| revelation_share_em(sim, idx, src)),
+        30,
+    );
+}
+
 fn snack_effect(sim: &mut Sim, idx: usize, ai: AttackInfo, snap: Snapshot) {
     let active = sim.active;
     let c4 = sim.chars[idx].cons >= 4;
@@ -118,6 +131,29 @@ fn snack_effect(sim: &mut Sim, idx: usize, ai: AttackInfo, snap: Snapshot) {
 
 impl CharacterKit for YumemizukiMizukiKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
+        if *sim.chars[idx].params.get("revelation").unwrap_or(&1) > 0 {
+            let em = sim.non_extra_stat(idx, EM) * 0.1;
+            sim.set_var(idx, "revelation_em", em);
+            for ci in 0..sim.chars.len() {
+                sim.add_stat_mod(
+                    ci,
+                    "mizuki-revelation-share-em",
+                    -1,
+                    false,
+                    EM,
+                    true,
+                    Box::new(move |sim, _| {
+                        if !sim.mod_active(idx, "dreamdrifter-state") {
+                            return None;
+                        }
+                        let mut stats = new_stats();
+                        stats[EM] = sim.var(idx, "revelation_em");
+                        Some(stats)
+                    }),
+                    None,
+                );
+            }
+        }
         for ci in 0..sim.chars.len() {
             sim.add_react_bonus_mod(
                 ci,
@@ -230,6 +266,23 @@ impl CharacterKit for YumemizukiMizukiKit {
         Ok(())
     }
 
+    fn action_ready(
+        &self,
+        sim: &Sim,
+        idx: usize,
+        action: Action,
+        _params: &HashMap<String, i32>,
+    ) -> Option<(bool, Failure)> {
+        if !sim.mod_active(idx, "dreamdrifter-state") {
+            return None;
+        }
+        match action {
+            Action::Skill => Some((true, Failure::NoFailure)),
+            Action::Dash | Action::Swap | Action::Burst | Action::Walk => None,
+            _ => Some((false, Failure::NoFailure)),
+        }
+    }
+
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
         self
     }
@@ -328,6 +381,9 @@ impl CharacterKit for YumemizukiMizukiKit {
                 cloud.hitlag_factor = 0.05;
                 let snap = snap_for(sim, idx, &mut cloud);
                 queue_cloud_task(sim, idx, src, 18, cloud, snap, travel);
+                if *sim.chars[idx].params.get("revelation").unwrap_or(&1) > 0 {
+                    revelation_share_em(sim, idx, src);
+                }
                 sim.set_cd_with_delay(idx, Action::Skill, 900, 23);
                 Ok(ActionInfo::abil(frames, 30, AnimState::Skill))
             }
@@ -363,6 +419,12 @@ impl CharacterKit for YumemizukiMizukiKit {
                     snack.hitlag_factor = 0.05;
                     sim.add_task(
                         Box::new(move |sim| {
+                            // Go randomizes snack Y/X magnitude and sign on spawn. Keep the
+                            // same four draws so subsequent crit and energy rolls stay aligned.
+                            sim.rng.float64();
+                            sim.rng.float64();
+                            sim.rng.float64();
+                            sim.rng.float64();
                             let snap = snap_for(sim, idx, &mut snack);
                             sim.add_task(
                                 Box::new(move |sim| snack_effect(sim, idx, snack, snap)),

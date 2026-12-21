@@ -37,3 +37,41 @@ for (const name of reactionFixtures) {
     120_000,
   )
 }
+
+const inazumaFixtures = [
+  'aratakiitto',
+  'chiori',
+  'gorou',
+  'kaedeharakazuha',
+  'kamisatoayaka',
+  'kamisatoayato',
+  'kirara',
+  'kujousara',
+  'kukishinobu',
+  'raidenshogun',
+  'sangonomiyakokomi',
+  'sayu',
+  'shikanoinheizou',
+  'thoma',
+  'yaemiko',
+  'yoimiya',
+  'yumemizukimizuki',
+]
+
+for (const name of inazumaFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Inazuma fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare([
+        '--input',
+        `rust/fixtures/inazuma/${name}.txt`,
+        '--seeds',
+        '1',
+        '--skip-batch',
+        '--skip-replay-metadata',
+      ])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}

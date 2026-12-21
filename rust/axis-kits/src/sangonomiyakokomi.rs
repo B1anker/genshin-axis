@@ -13,8 +13,13 @@ pub struct SangonomiyaKokomiKit;
 const FRAMES: [[i32; FRAMES_LEN]; 3] = {
     let mut t = [[0; FRAMES_LEN]; 3];
     t[0] = init_normal_cancel_slice(2, 30);
+    t[0][ATTACK] = 14;
+    t[0][CHARGE] = 19;
     t[1] = init_normal_cancel_slice(9, 34);
+    t[1][ATTACK] = 30;
     t[2] = init_normal_cancel_slice(26, 65);
+    t[2][CHARGE] = 60;
+    t[2][WALK] = 60;
     t
 };
 const HITMARKS: [&[i32]; 3] = [&[2], &[9], &[26]];
@@ -73,7 +78,8 @@ fn skill_tick(sim: &mut Sim, idx: usize, mut ai: AttackInfo, snap: Snapshot) {
     }
     ai.flat_dmg = burst_bonus(sim, idx, tag::ELEMENTAL_ART);
     let ap = sim.pat_circle_on_player(Some(axis_core::geometry::Point::new(0.0, 3.0)), 6.0);
-    sim.queue_attack_with_snap(ai, snap.clone(), ap, 0, vec![skill_particle_cb(idx)]);
+    let source_frame = snap.source_frame;
+    sim.queue_attack_with_snap_source(ai, snap.clone(), ap, 0, vec![skill_particle_cb(idx)], source_frame);
     let t = char_talent(sim, idx, 1);
     let hp = snap.stats[BASE_HP] * (1.0 + snap.stats[HPP]) + snap.stats[HP];
     let active = sim.active;
@@ -123,7 +129,12 @@ impl CharacterKit for SangonomiyaKokomiKit {
             && matches!(ai.attack_tag, tag::NORMAL | tag::EXTRA)
             && sim.mod_active(idx, "kokomiburst")
         {
-            ai.flat_dmg += sim.stat(idx, HEAL) * 0.15 * sim.char_max_hp(idx);
+            let bonus = sim.stat(idx, HEAL) * 0.15 * sim.char_max_hp(idx);
+            let mut skill = TraceSource::base("skill-flat", "skill", ai.flat_dmg);
+            skill.source = Some(idx);
+            ai.trace_flat.push(skill);
+            ai.trace_flat.push(TraceSource::base("kokomi-a4", "event", bonus));
+            ai.flat_dmg += bonus;
         }
     }
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
@@ -232,8 +243,15 @@ impl CharacterKit for SangonomiyaKokomiKit {
                 let ap = sim.pat_circle_on_player(None, 5.0);
                 sim.queue_attack(ai, ap, 49, 49, Vec::new());
                 sim.add_status(idx, "kokomiburst", 600, false);
-                if sim.chars[idx].ascension >= 1 && sim.mod_active(idx, "kokomiskill") {
-                    sim.add_status(idx, "kokomiskill", 721, false);
+                if sim.chars[idx].ascension >= 1 {
+                    sim.add_task(
+                        Box::new(move |sim| {
+                            if sim.mod_active(idx, "kokomiskill") {
+                                sim.add_status(idx, "kokomiskill", 721, false);
+                            }
+                        }),
+                        46,
+                    );
                 }
                 if sim.chars[idx].cons >= 4 {
                     add_stat(sim, idx, "kokomi-c4", 600, ATK_SPD, 0.1);

@@ -7,7 +7,8 @@ Phase 0 ported the Raiden National team (`raidenshogun`, `xingqiu`, `bennett`,
 phase 1 adds the traditional reaction core, the UI log streams and four
 element-trigger characters (`kaeya`, `sucrose`, `ningguang`, `collei`) for
 end-to-end differential coverage against Go. The Inazuma migration registers
-all 17 Inazuma characters with build and action smoke coverage. The Go engine
+all 17 Inazuma characters with cons 0, seed 1 numerical differential fixtures.
+The Go engine
 remains the default production engine and the differential oracle; nothing in
 `lib/`, `ui/` or `server.ts` was switched.
 
@@ -49,7 +50,17 @@ bun scripts/compare-rust.ts --input rust/fixtures/reactions-<name>.txt --seeds 1
 
 `--skip-batch` avoids Go's single-iteration `sd: Infinity` edge case in the
 `options iteration=1` reaction fixtures; the batch gate is covered by
-`docs/engine/inputs/01.txt`.
+`docs/engine/inputs/01.txt`. Each Inazuma fixture uses seed 1 and adds
+`--skip-replay-metadata`:
+
+```sh
+bun scripts/compare-rust.ts --input rust/fixtures/inazuma/<name>.txt --seeds 1 --skip-batch --skip-replay-metadata
+```
+
+The flag skips only the `auras`, `enemies`, `decisions`, `statMods`, `players`
+and `bursts` replay metadata. Panels, hit frames/source frames, abilities,
+elements, crits, damage, sample formulas, energy and cooldown logs are still
+compared.
 
 ## Parity and measurements
 
@@ -86,16 +97,18 @@ the 3x gate needs an optimization pass before switching engines.
   characters: `raidenshogun`, `aratakiitto`, `chiori`, `gorou`,
   `kaedeharakazuha`, `kamisatoayaka`, `kamisatoayato`, `kirara`, `kujousara`,
   `kukishinobu`, `sangonomiyakokomi`, `sayu`, `shikanoinheizou`, `thoma`,
-  `yaemiko`, `yoimiya`, `yumemizukimizuki`), 10 weapons (4 with passives:
-  `engulfinglightning`, `sacrificialsword`, `skywardblade`, `thecatch`; 6
-  passive-less placeholders: `dullblade`, `apprenticesnotes`, `huntersbow`,
-  `magicguide`, `ravenbow`, `wastergreatsword`), and 2 sets
+  `yaemiko`, `yoimiya`, `yumemizukimizuki`), 10 weapons (5 with passives:
+  `engulfinglightning`, `sacrificialsword`, `skywardblade`, `thecatch`,
+  `magicguide`; 5 passive-less placeholders: `dullblade`, `apprenticesnotes`,
+  `huntersbow`, `ravenbow`, `wastergreatsword`), and 2 sets
   (`emblemofseveredfate`, `noblesseoblige`). Other inputs fail to parse or
   report an unknown kit.
-- All 17 Inazuma characters have smoke coverage for panel construction, replay,
-  positive damage, and execution of skill, burst and normal attacks. This is
-  not per-character numerical differential coverage against Go and does not
-  establish full Go parity.
+- All 17 Inazuma characters have cons 0, single-character, seed 1 fixtures that
+  match Go on panels, damage and hit timing, sample formulas, energy and
+  cooldowns, with the replay metadata exclusions documented above. These cover
+  one fixed skill/burst/normal-attack script per character; they do not cover
+  every team, constellation, mechanic or telemetry stream, and do not establish
+  full Go parity.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),
   crystallize, bloom/hyperbloom/burgeon (including dendro cores and self-damage),

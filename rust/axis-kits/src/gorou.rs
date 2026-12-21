@@ -188,26 +188,26 @@ impl CharacterKit for GorouKit {
             }
             Action::Burst => {
                 let t = char_talent(sim, idx, 2);
-                let mut ai = attack_info(
-                    idx,
-                    "Juuga: Forward Unto Victory",
-                    tag::ELEMENTAL_BURST,
-                    Element::Geo,
-                    T::BURST[t],
-                );
-                ai.use_def = true;
-                if sim.chars[idx].ascension >= 4 {
-                    ai.flat_dmg = total_def(sim, idx) * 0.156;
-                }
                 sim.add_task(
                     Box::new(move |sim| {
+                        let mut ai = attack_info(
+                            idx,
+                            "Juuga: Forward Unto Victory",
+                            tag::ELEMENTAL_BURST,
+                            Element::Geo,
+                            T::BURST[t],
+                        );
+                        ai.use_def = true;
+                        if sim.chars[idx].ascension >= 4 {
+                            ai.flat_dmg = total_def(sim, idx) * 0.156;
+                        }
                         let ap = sim.pat_circle_on_player(None, 5.0);
                         sim.queue_attack(ai, ap, 0, 0, Vec::new());
                         sim.add_status(idx, "gorou-burst", 540, false);
                         let src = sim.f;
                         sim.set_var(idx, "burst_src", src as f64);
                         sim.set_var(idx, "field_src", src as f64);
-                        buff_tick(sim, idx, src);
+                        sim.add_task(Box::new(move |sim| buff_tick(sim, idx, src)), 17);
                         sim.add_task(Box::new(move |sim| collapse_tick(sim, idx, src)), 90);
                         if sim.chars[idx].ascension >= 1 {
                             add_team_stat(sim, idx, "gorou-a1", 720, DEFP, 0.25, true);
@@ -217,7 +217,12 @@ impl CharacterKit for GorouKit {
                 );
                 sim.set_cd(idx, Action::Burst, 1200);
                 sim.consume_energy(idx, 7);
-                Ok(ActionInfo::abil(init_abil_slice(56), 31, AnimState::Burst))
+                let mut fr = init_abil_slice(56);
+                fr[ATTACK] = 53;
+                fr[DASH] = 42;
+                fr[JUMP] = 43;
+                fr[SWAP] = 55;
+                Ok(ActionInfo::abil(fr, 42, AnimState::Burst))
             }
             other => make_ability(other),
         }

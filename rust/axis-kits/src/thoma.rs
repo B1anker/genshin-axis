@@ -113,6 +113,38 @@ fn fiery_collapse(sim: &mut Sim, idx: usize) {
     sim.add_status(idx, "thoma-q-icd", 60, true);
 }
 
+fn burst_tick(sim: &mut Sim, idx: usize, src: i32) {
+    sim.queue_char_task(
+        idx,
+        Box::new(move |sim| {
+            if !sim.mod_active(idx, "thoma-q")
+                || sim.ivar(idx, "thoma-burst-tick-src") != src
+                || sim.anim_state != AnimState::NormalAttack
+            {
+                return;
+            }
+            if sim.chars[sim.active].normal_counter == 1
+                && sim.f - sim.current_state_start() < 11
+            {
+                return;
+            }
+            fiery_collapse(sim, idx);
+            burst_tick(sim, idx, src);
+        }),
+        60,
+    );
+}
+
+fn burst_state_check(sim: &mut Sim, idx: usize) {
+    if !sim.mod_active(idx, "thoma-q") || sim.mod_active(idx, "thoma-q-icd") {
+        return;
+    }
+    fiery_collapse(sim, idx);
+    let src = sim.f;
+    sim.set_var(idx, "thoma-burst-tick-src", src as f64);
+    burst_tick(sim, idx, src);
+}
+
 impl CharacterKit for ThomaKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         sim.subscribe(EV_STATE_CHANGE, "thoma-burst", move |sim, ev| {
@@ -125,9 +157,7 @@ impl CharacterKit for ThomaKit {
             ) {
                 return;
             }
-            if sim.mod_active(idx, "thoma-q") && !sim.mod_active(idx, "thoma-q-icd") {
-                fiery_collapse(sim, idx);
-            }
+            sim.add_task(Box::new(move |sim| burst_state_check(sim, idx)), 11);
         });
         if sim.chars[idx].ascension >= 1 {
             sim.subscribe(EV_CHARACTER_SWAP, "thoma-a1-swap", move |sim, _ev| {
@@ -152,16 +182,47 @@ impl CharacterKit for ThomaKit {
         _params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
-            Action::Attack => normal_action(
-                sim,
-                idx,
-                &ATTACK_FRAMES,
-                &ATTACK_HITMARKS,
-                &[2.0, 2.0, 2.6, 2.2],
-                Element::Physical,
-                StrikeType::Slash,
-                |n, i, t| T::ATTACK[n][i][t],
-            ),
+            Action::Attack => {
+                let n = sim.chars[idx].normal_counter as usize;
+                let talent = char_talent(sim, idx, 0);
+                const HITLAG: [&[f64]; 4] = [&[3.6], &[5.4], &[0.0, 0.0], &[0.0]];
+                const DEF_HALT: [&[bool]; 4] = [&[true], &[true], &[false, false], &[false]];
+                for i in 0..ATTACK_HITMARKS[n].len() {
+                    let mut ai = attack_info(
+                        idx,
+                        format!("Normal {n}"),
+                        tag::NORMAL,
+                        Element::Physical,
+                        T::ATTACK[n][i][talent],
+                    );
+                    ai.strike_type = if n == 3 { StrikeType::Spear } else { StrikeType::Slash };
+                    ai.hitlag_factor = 0.01;
+                    ai.hitlag_halt_frames = HITLAG[n][i];
+                    ai.can_be_defense_halted = DEF_HALT[n][i];
+                    let ap = if n < 2 {
+                        sim.pat_circle_player_to_primary(2.0)
+                    } else {
+                        sim.pat_box_on_player(
+                            Some(axis_core::geometry::Point::new(
+                                0.0,
+                                if n == 2 { -1.0 } else { 0.5 },
+                            )),
+                            if n == 2 { 2.6 } else { 2.2 },
+                            if n == 2 { 3.5 } else { 6.5 },
+                        )
+                    };
+                    let hm = ATTACK_HITMARKS[n][i];
+                    sim.queue_char_task(
+                        idx,
+                        Box::new(move |sim| sim.queue_attack(ai, ap, 0, 0, Vec::new())),
+                        hm,
+                    );
+                }
+                let last = *ATTACK_HITMARKS[n].last().unwrap();
+                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, last);
+                advance_normal(sim, idx);
+                Ok(info)
+            }
             Action::Charge => {
                 let talent = char_talent(sim, idx, 0);
                 let mut ai = attack_info(

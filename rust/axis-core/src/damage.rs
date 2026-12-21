@@ -12,6 +12,9 @@ impl Sim {
     }
 
     pub fn make_snapshot(&mut self, idx: usize, ai: &mut AttackInfo) -> Snapshot {
+        if let Some(kit) = self.chars[idx].kit.as_ref() {
+            kit.snapshot(self, idx, ai);
+        }
         let orig_ele = ai.element;
         let snap_log = if self.debug {
             let evt = self.log_new("snapshot", idx as i32, ai.abil.clone());
@@ -151,11 +154,24 @@ impl Sim {
         dmg_delay: i32,
         callbacks: Vec<AttackCallback>,
     ) {
+        let source_frame = self.f;
+        self.queue_attack_with_snap_source(a, s, p, dmg_delay, callbacks, source_frame);
+    }
+
+    pub fn queue_attack_with_snap_source(
+        &mut self,
+        a: AttackInfo,
+        s: Snapshot,
+        p: AttackPattern,
+        dmg_delay: i32,
+        callbacks: Vec<AttackCallback>,
+        source_frame: i32,
+    ) {
         let ae = AttackEvent {
             info: a,
             pattern: p,
             snapshot: s,
-            source_frame: self.f,
+            source_frame,
             callbacks,
             reacted: false,
             trace_reactions: Vec::new(),

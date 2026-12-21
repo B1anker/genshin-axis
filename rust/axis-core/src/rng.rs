@@ -153,7 +153,9 @@ impl GoRand {
         }
     }
     pub fn intn(&mut self, n: i32) -> i32 {
-        if n <= 1 {
+        assert!(n > 0, "invalid argument to Intn");
+        if n == 1 {
+            self.int63();
             return 0;
         }
         // Int31n path (n <= 2^31-1)

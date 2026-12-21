@@ -18,7 +18,7 @@ const FRAMES: [[i32; FRAMES_LEN]; 5] = {
     t
 };
 const HITMARKS: [&[i32]; 5] = [&[13], &[11], &[16, 25], &[15], &[15, 19, 27]];
-const RADII: [f64; 5] = [1.5, 1.5, 1.5, 1.8, 2.0];
+const RADII: [f64; 5] = [1.5, 1.5, 1.5, 1.5, 2.2];
 fn absorb(sim: &Sim) -> Element {
     for ele in [
         Element::Pyro,
@@ -88,16 +88,37 @@ impl CharacterKit for KaedeharaKazuhaKit {
         params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
-            Action::Attack => normal_action(
-                sim,
-                idx,
-                &FRAMES,
-                &HITMARKS,
-                &RADII,
-                Element::Physical,
-                StrikeType::Slash,
-                |n, i, t| T::ATTACK[n][i][t],
-            ),
+            Action::Attack => {
+                let n = sim.chars[idx].normal_counter as usize;
+                let t = char_talent(sim, idx, 0);
+                const HITLAG: [&[f64]; 5] = [&[1.8], &[1.8], &[0.6, 3.0], &[3.6], &[0.0, 0.0, 0.0]];
+                const FACTOR: [&[f64]; 5] = [&[0.01], &[0.01], &[0.01, 0.01], &[0.01], &[0.05, 0.05, 0.05]];
+                const DEF_HALT: [&[bool]; 5] = [&[true], &[true], &[false, true], &[true], &[true, false, true]];
+                for i in 0..HITMARKS[n].len() {
+                    let mut ai = attack_info(
+                        idx,
+                        format!("Normal {n}"),
+                        tag::NORMAL,
+                        Element::Physical,
+                        T::ATTACK[n][i][t],
+                    );
+                    ai.strike_type = StrikeType::Slash;
+                    ai.hitlag_halt_frames = HITLAG[n][i];
+                    ai.hitlag_factor = FACTOR[n][i];
+                    ai.can_be_defense_halted = DEF_HALT[n][i];
+                    let ap = sim.pat_circle_on_player(None, RADII[n]);
+                    let hm = HITMARKS[n][i];
+                    sim.queue_char_task(
+                        idx,
+                        Box::new(move |sim| sim.queue_attack(ai, ap, 0, 0, Vec::new())),
+                        hm,
+                    );
+                }
+                let last = *HITMARKS[n].last().unwrap();
+                let info = normal_attack_info(sim, idx, &FRAMES, n, last);
+                advance_normal(sim, idx);
+                Ok(info)
+            }
             Action::Charge => {
                 let t = char_talent(sim, idx, 0);
                 for i in 0..2 {
@@ -127,7 +148,7 @@ impl CharacterKit for KaedeharaKazuhaKit {
                     if hold {
                         "Chihayaburu (Hold)"
                     } else {
-                        "Chihayaburu"
+                        "Chihayaburu (Press)"
                     },
                     tag::ELEMENTAL_ART,
                     Element::Anemo,
@@ -168,7 +189,7 @@ impl CharacterKit for KaedeharaKazuhaKit {
                     idx,
                     Action::Skill,
                     if hold { 540 } else { 360 },
-                    if hold { 5 } else { 1 },
+                    if hold { 31 } else { 8 },
                 );
                 Ok(ActionInfo::abil(
                     simple_ability_frames(if hold { 175 } else { 77 }, if hold { 33 } else { 10 }),
@@ -188,6 +209,8 @@ impl CharacterKit for KaedeharaKazuhaKit {
                 initial.icd_tag = icd_tag::NONE;
                 initial.strike_type = StrikeType::Slash;
                 initial.durability = 50.0;
+                initial.hitlag_halt_frames = 3.0;
+                initial.hitlag_factor = 0.05;
                 let ap =
                     sim.pat_circle_on_player(Some(axis_core::geometry::Point::new(0.0, 1.0)), 9.0);
                 sim.queue_attack(initial, ap.clone(), 82, 82, Vec::new());
@@ -215,31 +238,37 @@ impl CharacterKit for KaedeharaKazuhaKit {
                     }),
                     81,
                 );
-                for i in 0..5 {
-                    let dot = dot.clone();
-                    let snap = snap.clone();
-                    let absorbed = absorbed.clone();
-                    let absorb_snap = absorb_snap.clone();
-                    let ap = ap.clone();
-                    sim.add_task(
-                        Box::new(move |sim| {
-                            let ele = from_code(sim.var(idx, "q_absorb"));
-                            if ele != Element::NoElement {
-                                let mut ai = absorbed;
-                                ai.element = ele;
-                                sim.queue_attack_with_snap(
-                                    ai,
-                                    absorb_snap,
-                                    ap.clone(),
-                                    0,
-                                    Vec::new(),
-                                );
-                            }
-                            sim.queue_attack_with_snap(dot, snap, ap, 0, Vec::new());
-                        }),
-                        140 + i * 117,
-                    );
-                }
+                sim.queue_char_task(
+                    idx,
+                    Box::new(move |sim| {
+                        for i in 0..5 {
+                            let dot = dot.clone();
+                            let snap = snap.clone();
+                            let absorbed = absorbed.clone();
+                            let absorb_snap = absorb_snap.clone();
+                            let ap = ap.clone();
+                            sim.add_task(
+                                Box::new(move |sim| {
+                                    let ele = from_code(sim.var(idx, "q_absorb"));
+                                    if ele != Element::NoElement {
+                                        let mut ai = absorbed;
+                                        ai.element = ele;
+                                        sim.queue_attack_with_snap(
+                                            ai,
+                                            absorb_snap,
+                                            ap.clone(),
+                                            0,
+                                            Vec::new(),
+                                        );
+                                    }
+                                    sim.queue_attack_with_snap(dot, snap, ap, 0, Vec::new());
+                                }),
+                                57 + i * 117,
+                            );
+                        }
+                    }),
+                    83,
+                );
                 if sim.chars[idx].cons >= 1 {
                     sim.reset_action_cooldown(idx, Action::Skill);
                 }

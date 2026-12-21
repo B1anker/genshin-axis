@@ -1,5 +1,7 @@
 use crate::common::*;
 use axis_core::action::*;
+use std::cell::RefCell;
+use std::rc::Rc;
 use axis_core::combat::*;
 use axis_core::sim::*;
 use axis_data::talents::chiori as T;
@@ -9,8 +11,11 @@ pub struct ChioriKit;
 const FRAMES: [[i32; FRAMES_LEN]; 4] = {
     let mut t = [[0; FRAMES_LEN]; 4];
     t[0] = init_normal_cancel_slice(17, 22);
+    t[0][ATTACK] = 19;
     t[1] = init_normal_cancel_slice(16, 33);
+    t[1][ATTACK] = 22;
     t[2] = init_normal_cancel_slice(32, 42);
+    t[2][ATTACK] = 41;
     t[3] = init_normal_cancel_slice(37, 59);
     t
 };
@@ -18,27 +23,38 @@ const HITMARKS: [&[i32]; 4] = [&[17], &[16], &[24, 32], &[37]];
 fn hybrid(sim: &Sim, idx: usize, ai: &mut AttackInfo, def_mult: f64) {
     ai.flat_dmg = stats_total_def(&sim.snapshot_stats(idx)) * def_mult;
 }
+fn doll_particle_cb(idx: usize) -> AttackCallback {
+    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+        if !cb.target_is_enemy || sim.mod_active(idx, "chiori-particle-icd") {
+            return;
+        }
+        sim.add_status(idx, "chiori-particle-icd", 180, true);
+        let count = if sim.rng.float64() < 0.2 { 2.0 } else { 1.0 };
+        let delay = sim.chars[idx].particle_delay;
+        sim.queue_particle("chiori", count, Element::Geo, delay);
+    }))
+}
 fn doll_tick(sim: &mut Sim, idx: usize, src: i32, doll: i32) {
     if sim.ivar(idx, "doll_src") != src || sim.ivar(idx, &format!("doll_{doll}")) == 0 {
         return;
     }
-    let t = char_talent(sim, idx, 1);
-    let mut ai = attack_info(
-        idx,
-        "Fluttering Hasode (Tamato)",
-        tag::ELEMENTAL_ART,
-        Element::Geo,
-        T::TURRETATKSCALING[t],
-    );
-    ai.strike_type = StrikeType::Blunt;
-    hybrid(sim, idx, &mut ai, T::TURRETDEFSCALING[t]);
-    let ap = sim.pat_circle_player_to_primary(1.2);
-    sim.queue_attack(
-        ai,
-        ap,
-        0,
+    sim.add_task(
+        Box::new(move |sim| {
+            let t = char_talent(sim, idx, 1);
+            let mut ai = attack_info(
+                idx,
+                "Fluttering Hasode (Tamato)",
+                tag::ELEMENTAL_ART,
+                Element::Geo,
+                T::TURRETATKSCALING[t],
+            );
+            ai.strike_type = StrikeType::Blunt;
+            let snap = snap_for(sim, idx, &mut ai);
+            ai.flat_dmg = stats_total_def(&snap.stats) * T::TURRETDEFSCALING[t];
+            let ap = sim.pat_circle_player_to_primary(1.2);
+            sim.queue_attack_with_snap(ai, snap, ap, 0, vec![doll_particle_cb(idx)]);
+        }),
         5,
-        vec![particle_cb(idx, "chiori", Element::Geo, 1.0, 180)],
     );
     sim.add_task(Box::new(move |sim| doll_tick(sim, idx, src, doll)), 216);
 }
@@ -62,19 +78,42 @@ impl CharacterKit for ChioriKit {
         match action {
             Action::Attack => {
                 if sim.mod_active(idx, "chiori-a1-window") {
+                    sim.set_var(idx, "a1_triggered", 1.0);
                     set_infusion(sim, idx, "chiori-a1", Element::Geo, 300);
                     sim.delete_mod(idx, "chiori-a1-window");
                 }
-                normal_action(
-                    sim,
-                    idx,
-                    &FRAMES,
-                    &HITMARKS,
-                    &[1.5, 1.5, 1.8, 2.0],
-                    Element::Physical,
-                    StrikeType::Slash,
-                    |n, i, t| T::ATTACK[n][i][t],
-                )
+                let n = sim.chars[idx].normal_counter as usize;
+                let t = char_talent(sim, idx, 0);
+                const HITLAG: [&[f64]; 4] = [&[1.8], &[1.8], &[3.6, 0.0], &[0.0]];
+                const FACTOR: [&[f64]; 4] = [&[0.01], &[0.01], &[0.01, 0.01], &[0.05]];
+                const DEF_HALT: [&[bool]; 4] = [&[true], &[true], &[true, false], &[true]];
+                const RADII: [f64; 4] = [1.6, 1.8, 1.8, 2.8];
+                for i in 0..HITMARKS[n].len() {
+                    let mut ai = attack_info(
+                        idx,
+                        format!("Normal {n}"),
+                        tag::NORMAL,
+                        Element::Physical,
+                        T::ATTACK[n][i][t],
+                    );
+                    ai.strike_type = StrikeType::Slash;
+                    ai.hitlag_factor = FACTOR[n][i];
+                    ai.hitlag_halt_frames = HITLAG[n][i];
+                    ai.can_be_defense_halted = DEF_HALT[n][i];
+                    let ap = sim.pat_circle_player_to_primary(RADII[n]);
+                    let hm = HITMARKS[n][i];
+                    sim.add_task(
+                        Box::new(move |sim| {
+                            let snap = snap_for(sim, idx, &mut ai);
+                            sim.queue_attack_with_snap(ai, snap, ap, 0, Vec::new());
+                        }),
+                        hm,
+                    );
+                }
+                let last = *HITMARKS[n].last().unwrap();
+                let info = normal_attack_info(sim, idx, &FRAMES, n, last);
+                advance_normal(sim, idx);
+                Ok(info)
             }
             Action::Charge => {
                 let t = char_talent(sim, idx, 0);
@@ -98,6 +137,7 @@ impl CharacterKit for ChioriKit {
             }
             Action::Skill => {
                 if sim.mod_active(idx, "chiori-a1-window") {
+                    sim.set_var(idx, "a1_triggered", 1.0);
                     sim.delete_mod(idx, "chiori-a1-window");
                     add_stat(sim, idx, "chiori-a1", 480, GEO_P, 0.2);
                     return Ok(ActionInfo::abil(init_abil_slice(1), 1, AnimState::Skill));
@@ -149,13 +189,34 @@ impl CharacterKit for ChioriKit {
                     }),
                     spawn,
                 );
-                sim.add_task(
-                    Box::new(move |sim| sim.add_status(idx, "chiori-a1-window", 78, true)),
+                sim.queue_char_task(
+                    idx,
+                    Box::new(move |sim| {
+                        sim.set_var(idx, "a1_triggered", 0.0);
+                        sim.add_status(idx, "chiori-a1-window", 78, true);
+                        sim.queue_char_task(
+                            idx,
+                            Box::new(move |sim| {
+                                if sim.ivar(idx, "a1_triggered") == 0 {
+                                    set_infusion(sim, idx, "chiori-a1", Element::Geo, 300);
+                                    sim.delete_mod(idx, "chiori-a1-window");
+                                }
+                            }),
+                            78,
+                        );
+                    }),
                     if hold == 1 { 42 } else { 26 },
                 );
                 sim.set_cd_with_delay(idx, Action::Skill, 960, spawn);
                 let mut fr = init_abil_slice(if hold == 1 { 88 } else { 51 });
+                if hold == 0 {
+                    fr[ATTACK] = 42;
+                    fr[BURST] = 43;
+                    fr[DASH] = 42;
+                    fr[JUMP] = 42;
+                }
                 fr[SKILL] = if hold == 1 { 44 } else { 30 };
+                fr[SWAP] = if hold == 1 { 87 } else { 49 };
                 Ok(ActionInfo::abil(fr, fr[SKILL], AnimState::Skill))
             }
             Action::Burst => {
@@ -168,18 +229,22 @@ impl CharacterKit for ChioriKit {
                     T::BURSTATKSCALING[t],
                 );
                 ai.strike_type = StrikeType::Blunt;
-                hybrid(sim, idx, &mut ai, T::BURSTDEFSCALING[t]);
                 sim.add_task(
                     Box::new(move |sim| {
                         let snap = snap_for(sim, idx, &mut ai);
-                        let ap = sim.pat_circle_on_player(None, 6.0);
+                        ai.flat_dmg = stats_total_def(&snap.stats) * T::BURSTDEFSCALING[t];
+                        let ap = sim.pat_circle_on_player(None, 12.0);
                         sim.queue_attack_with_snap(ai, snap, ap, 1, Vec::new());
                     }),
                     91,
                 );
-                sim.consume_energy(idx, 51);
+                sim.consume_energy(idx, 10);
                 sim.set_cd(idx, Action::Burst, 810);
-                Ok(ActionInfo::abil(init_abil_slice(101), 92, AnimState::Burst))
+                let mut fr = init_abil_slice(101);
+                fr[SKILL] = 100;
+                fr[DASH] = 100;
+                fr[SWAP] = 99;
+                Ok(ActionInfo::abil(fr, 99, AnimState::Burst))
             }
             other => make_ability(other),
         }

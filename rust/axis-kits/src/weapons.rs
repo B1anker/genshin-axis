@@ -127,6 +127,28 @@ pub fn init_weapon(sim: &mut Sim, idx: usize, key: &str, refine: i32) {
                 sim.queue_attack(ai, pat, 0, 1, Vec::new());
             });
         }
+        "magicguide" => {
+            let dmgp = 0.09 + 0.03 * r;
+            let amount: AttackFn = Box::new(move |sim, _ci, _info, key, is_enemy| {
+                if !is_enemy {
+                    return None;
+                }
+                let affected = sim.enemies.iter().any(|enemy| {
+                    enemy.key == key
+                        && (enemy.has_aura(Element::Hydro)
+                            || enemy.has_aura(Element::Electro)
+                            || enemy.has_aura(Element::Cryo))
+                });
+                if affected {
+                    let mut st = new_stats();
+                    st[DMG_P] = dmgp;
+                    Some(st)
+                } else {
+                    None
+                }
+            });
+            sim.add_attack_mod(idx, "magic-guide", -1, false, amount);
+        }
         "thecatch" => {
             let dmgp = 0.12 + 0.04 * r;
             let cr = 0.045 + 0.015 * r;

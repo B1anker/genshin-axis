@@ -1108,7 +1108,7 @@ impl Sim {
         }), 30, fnow);
     }
 
-    fn calc_random_point_from_center(&mut self, center: Point, min_r: f64, max_r: f64) -> Point {
+    pub fn calc_random_point_from_center(&mut self, center: Point, min_r: f64, max_r: f64) -> Point {
         loop {
             let px = -1.0 + self.rng.float64() * 2.0;
             let py = -1.0 + self.rng.float64() * 2.0;

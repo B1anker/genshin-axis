@@ -137,6 +137,12 @@ impl CharacterKit for YoimiyaKit {
         });
         Ok(())
     }
+    fn snapshot(&self, sim: &Sim, idx: usize, ai: &mut AttackInfo) {
+        if sim.mod_active(idx, "yoimiyaskill") && ai.attack_tag == tag::NORMAL {
+            ai.element = Element::Pyro;
+            ai.mult *= T::SKILL[char_talent(sim, idx, 1)];
+        }
+    }
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
         self
     }
@@ -156,11 +162,6 @@ impl CharacterKit for YoimiyaKit {
                 let talent = char_talent(sim, idx, 0);
                 let travel = params.get("travel").copied().unwrap_or(10);
                 let skill = sim.mod_active(idx, "yoimiyaskill");
-                let skill_mult = if skill {
-                    T::SKILL[char_talent(sim, idx, 1)]
-                } else {
-                    1.0
-                };
                 let mut total = 0.0;
                 for i in 0..T::ATTACK[n].len() {
                     let base = T::ATTACK[n][i][talent];
@@ -169,12 +170,8 @@ impl CharacterKit for YoimiyaKit {
                         idx,
                         format!("Normal {n}"),
                         tag::NORMAL,
-                        if skill {
-                            Element::Pyro
-                        } else {
-                            Element::Physical
-                        },
-                        base * skill_mult,
+                        Element::Physical,
+                        base,
                     );
                     ai.strike_type = StrikeType::Pierce;
                     if !skill {

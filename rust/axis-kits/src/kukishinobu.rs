@@ -40,7 +40,7 @@ fn ring_particle_cb(idx: usize) -> AttackCallback {
 }
 
 fn ring_tick(sim: &mut Sim, idx: usize, src: i32) {
-    if sim.ivar(idx, "ring_src") != src || !sim.mod_active(idx, "kuki-e") {
+    if sim.ivar(idx, "ring_src") != src {
         return;
     }
     let talent = char_talent(sim, idx, 1);
@@ -70,7 +70,9 @@ fn ring_tick(sim: &mut Sim, idx: usize, src: i32) {
         heal,
         bonus,
     );
-    sim.add_task(Box::new(move |sim| ring_tick(sim, idx, src)), 90);
+    if sim.mod_active(idx, "kuki-e") {
+        sim.add_task(Box::new(move |sim| ring_tick(sim, idx, src)), 90);
+    }
 }
 
 impl CharacterKit for KukiShinobuKit {
@@ -144,16 +146,27 @@ impl CharacterKit for KukiShinobuKit {
         _params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
-            Action::Attack => normal_action(
-                sim,
-                idx,
-                &ATTACK_FRAMES,
-                &ATTACK_HITMARKS,
-                &[1.5, 1.5, 3.0, 2.2],
-                Element::Physical,
-                StrikeType::Slash,
-                |n, _i, t| T::AUTO[n][t],
-            ),
+            Action::Attack => {
+                let n = sim.chars[idx].normal_counter as usize;
+                let t = char_talent(sim, idx, 0);
+                let mut ai = attack_info(
+                    idx,
+                    format!("Normal {n}"),
+                    tag::NORMAL,
+                    Element::Physical,
+                    T::AUTO[n][t],
+                );
+                ai.strike_type = StrikeType::Slash;
+                ai.hitlag_halt_frames = [1.8, 1.8, 3.6, 6.0][n];
+                ai.hitlag_factor = 0.01;
+                ai.can_be_defense_halted = true;
+                let ap = sim.pat_circle_on_player(None, [1.5, 1.5, 3.0, 2.2][n]);
+                let hm = ATTACK_HITMARKS[n][0];
+                sim.queue_attack(ai, ap, hm, hm, Vec::new());
+                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, hm);
+                advance_normal(sim, idx);
+                Ok(info)
+            }
             Action::Charge => {
                 let talent = char_talent(sim, idx, 0);
                 for (i, hitmark) in [14, 25].into_iter().enumerate() {

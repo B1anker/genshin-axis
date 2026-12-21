@@ -10,8 +10,11 @@ pub struct YaeMikoKit;
 const FRAMES: [[i32; FRAMES_LEN]; 3] = {
     let mut t = [[0; FRAMES_LEN]; 3];
     t[0] = init_normal_cancel_slice(14, 28);
+    t[0][ATTACK] = 16;
     t[1] = init_normal_cancel_slice(22, 40);
+    t[1][ATTACK] = 36;
     t[2] = init_normal_cancel_slice(33, 79);
+    t[2][CHARGE] = 74;
     t
 };
 const HITMARKS: [&[i32]; 3] = [&[14], &[22], &[33]];
@@ -25,6 +28,8 @@ fn totem_tick(sim: &mut Sim, idx: usize, src: i32) {
     if !(0..3).any(|i| sim.ivar(idx, &format!("totem_{i}")) == src) {
         return;
     }
+    let enemy_count = sim.enemies.len() as i32;
+    sim.rng.intn(enemy_count);
     let count = totem_count(sim, idx);
     let level = (count + if sim.chars[idx].cons >= 2 { 1 } else { 0 }).clamp(1, 4) - 1;
     let mut ai = attack_info(
@@ -73,7 +78,7 @@ fn make_totem(sim: &mut Sim, idx: usize) {
                 sim.set_var(idx, "totems", totem_count(sim, idx) as f64);
             }
         }),
-        866,
+        1466,
     );
 }
 impl CharacterKit for YaeMikoKit {
@@ -136,7 +141,7 @@ impl CharacterKit for YaeMikoKit {
                     T::ATTACK[n][char_talent(sim, idx, 0)],
                 );
                 let ap = sim.pat_circle_player_to_primary(RADII[n]);
-                sim.queue_attack(ai, ap, HITMARKS[n][0], HITMARKS[n][0] + travel, Vec::new());
+                sim.queue_attack(ai, ap, 0, HITMARKS[n][0] + travel, Vec::new());
                 let info = normal_attack_info(sim, idx, &FRAMES, n, HITMARKS[n][0]);
                 advance_normal(sim, idx);
                 Ok(info)
@@ -221,17 +226,16 @@ impl CharacterKit for YaeMikoKit {
                         sim.reset_action_cooldown(idx, Action::Skill);
                     }
                 }
-                for i in 0..3 {
-                    sim.set_var(idx, &format!("totem_{i}"), 0.0);
-                }
-                sim.set_var(idx, "totems", 0.0);
+                // Revelation is enabled by default in Go and preserves the totems.
                 sim.consume_energy(idx, 2);
                 sim.set_cd(idx, Action::Burst, 1320);
-                Ok(ActionInfo::abil(
-                    init_abil_slice(114),
-                    100,
-                    AnimState::Burst,
-                ))
+                let mut fr = init_abil_slice(114);
+                fr[ATTACK] = 112;
+                fr[SKILL] = 113;
+                fr[DASH] = 103;
+                fr[JUMP] = 104;
+                fr[SWAP] = 101;
+                Ok(ActionInfo::abil(fr, 101, AnimState::Burst))
             }
             other => make_ability(other),
         }

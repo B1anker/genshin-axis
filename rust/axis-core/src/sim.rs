@@ -140,6 +140,16 @@ pub trait CharacterKit {
     fn condition(&mut self, _sim: &Sim, _idx: usize, _fields: &[String]) -> Option<Result<f64, String>> {
         None
     }
+    fn action_ready(
+        &self,
+        _sim: &Sim,
+        _idx: usize,
+        _action: Action,
+        _p: &HashMap<String, i32>,
+    ) -> Option<(bool, Failure)> {
+        None
+    }
+    fn snapshot(&self, _sim: &Sim, _idx: usize, _ai: &mut AttackInfo) {}
     fn on_enemy_hit(&mut self, _sim: &Sim, _idx: usize, _atk: &mut AttackInfo, _enemy: usize) {}
     fn action_stam(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
         None
@@ -1194,6 +1204,13 @@ impl Sim {
 
     // ---- action readiness ----
     pub fn action_ready(&self, idx: usize, action: Action, params: &HashMap<String, i32>) -> (bool, Failure) {
+        if let Some(result) = self.chars[idx]
+            .kit
+            .as_ref()
+            .and_then(|kit| kit.action_ready(self, idx, action, params))
+        {
+            return result;
+        }
         match action {
             Action::Burst => {
                 if !self.flags.ignore_burst_energy && self.chars[idx].energy != self.chars[idx].energy_max {

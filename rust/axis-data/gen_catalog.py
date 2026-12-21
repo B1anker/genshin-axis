@@ -5,6 +5,7 @@ Run from the repository root after updating the fetched game data:
     python rust/axis-data/gen_catalog.py
 """
 import json
+from decimal import Decimal, ROUND_HALF_UP, localcontext
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,13 +21,20 @@ WEAPONS = {
 }
 
 
+def seven_significant_digits(value):
+    # Go's %.7g rounds exact decimal ties away from zero; Python uses ties-to-even.
+    with localcontext() as ctx:
+        ctx.rounding = ROUND_HALF_UP
+        return float(f"{Decimal(str(value)):.7g}")
+
+
 def promotion_rows(raw):
     return [
         {
             "max_level": row["unlockMaxLevel"],
             "props": [
                 # The Go catalog generator emits seven significant digits.
-                {"prop": prop["key"], "value": float(f"{prop['value']:.7g}")}
+                {"prop": prop["key"], "value": seven_significant_digits(prop["value"])}
                 for prop in row["addProps"]
             ],
         }
@@ -42,7 +50,7 @@ def character(raw):
         "body": "BODY_" + raw["bodyType"], "region": "ASSOC_TYPE_" + raw["region"],
         "base_hp": props["FIGHT_PROP_BASE_HP"]["initValue"],
         "base_atk": props["FIGHT_PROP_BASE_ATTACK"]["initValue"],
-        "base_def": props["FIGHT_PROP_BASE_DEFENSE"]["initValue"], "em": 0,
+        "base_def": seven_significant_digits(props["FIGHT_PROP_BASE_DEFENSE"]["initValue"]), "em": 0,
         "hp_curve": props["FIGHT_PROP_BASE_HP"]["type"],
         "atk_curve": props["FIGHT_PROP_BASE_ATTACK"]["type"],
         "def_curve": props["FIGHT_PROP_BASE_DEFENSE"]["type"],

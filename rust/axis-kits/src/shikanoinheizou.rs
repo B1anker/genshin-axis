@@ -177,16 +177,38 @@ impl CharacterKit for ShikanoinHeizouKit {
         params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
-            Action::Attack => normal_action(
-                sim,
-                idx,
-                &ATTACK_FRAMES,
-                &ATTACK_HITMARKS,
-                &[2.0, 2.0, 2.2, 2.0, 2.4],
-                Element::Anemo,
-                StrikeType::Default,
-                |n, i, t| T::ATTACK[n][i][t],
-            ),
+            Action::Attack => {
+                let n = sim.chars[idx].normal_counter as usize;
+                let t = char_talent(sim, idx, 0);
+                const HITLAG: [&[f64]; 5] = [&[1.8], &[1.8], &[3.6], &[0.0, 0.0, 5.4], &[7.2]];
+                const DEF_HALT: [&[bool]; 5] = [
+                    &[true],
+                    &[true],
+                    &[true],
+                    &[false, false, true],
+                    &[true],
+                ];
+                const RADII: [f64; 5] = [2.0, 2.0, 2.2, 2.0, 2.4];
+                for i in 0..ATTACK_HITMARKS[n].len() {
+                    let mut ai = attack_info(
+                        idx,
+                        format!("Normal {n}"),
+                        tag::NORMAL,
+                        Element::Anemo,
+                        T::ATTACK[n][i][t],
+                    );
+                    ai.hitlag_factor = 0.01;
+                    ai.hitlag_halt_frames = HITLAG[n][i];
+                    ai.can_be_defense_halted = DEF_HALT[n][i];
+                    let ap = sim.pat_circle_player_to_primary(RADII[n]);
+                    let hm = ATTACK_HITMARKS[n][i];
+                    sim.queue_attack(ai, ap, hm, hm, Vec::new());
+                }
+                let last = *ATTACK_HITMARKS[n].last().unwrap();
+                let info = normal_attack_info(sim, idx, &ATTACK_FRAMES, n, last);
+                advance_normal(sim, idx);
+                Ok(info)
+            }
             Action::Charge => {
                 let talent = char_talent(sim, idx, 0);
                 let mut ai = attack_info(
