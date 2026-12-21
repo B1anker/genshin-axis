@@ -10,6 +10,7 @@ pub struct PanelData {
     pub stats: [f64; STAT_COUNT],
     pub hp: f64,
     pub energy: f64,
+    pub lunarbloom: f64,
 }
 
 #[derive(Clone, PartialEq)]
@@ -118,10 +119,15 @@ impl TraceRecorder {
                 });
                 self.last_mods[i].insert(key, idx);
             }
-            let panel = PanelData { stats, hp: sim.current_hp(i), energy: ch.energy };
+            let lb_ai = AttackInfo::new(i, "", tag::DIRECT_LUNAR_BLOOM, Element::Dendro);
+            let lunarbloom = sim.react_bonus(i, &lb_ai);
+            let panel = PanelData { stats, hp: sim.current_hp(i), energy: ch.energy, lunarbloom };
             let changed = match &self.last_player[i] {
                 Some(prev) => {
-                    prev.stats != panel.stats || prev.hp != panel.hp || prev.energy != panel.energy
+                    prev.stats != panel.stats
+                        || prev.hp != panel.hp
+                        || prev.energy != panel.energy
+                        || prev.lunarbloom != panel.lunarbloom
                 }
                 None => true,
             };

@@ -37,6 +37,14 @@ pub fn char_talent(sim: &Sim, idx: usize, which: usize) -> usize {
     sim.chars[idx].talent_lvl(which)
 }
 
+pub fn total_atk(sim: &Sim, idx: usize) -> f64 {
+    stats_total_atk(&sim.snapshot_stats(idx))
+}
+
+pub fn total_def(sim: &Sim, idx: usize) -> f64 {
+    stats_total_def(&sim.snapshot_stats(idx))
+}
+
 pub fn make_ability(action: Action) -> Result<ActionInfo, String> {
     Err(format!("action {} not implemented for prototype team", action.name()))
 }

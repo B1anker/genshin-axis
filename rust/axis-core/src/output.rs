@@ -154,7 +154,7 @@ pub fn trace_fields_json(sim: &Sim) -> Map<String, Value> {
                     "hp": p.hp,
                     "energy": p.energy,
                     "reactions": {
-                        "stellar-conduct": 0.0, "stellar-swirl": 0.0, "lunarcharged": 0.0, "lunarbloom": 0.0,
+                        "stellar-conduct": 0.0, "stellar-swirl": 0.0, "lunarcharged": 0.0, "lunarbloom": p.lunarbloom,
                         "lunarcrystallize": 0.0, "stellar-swirl-shared": 0.0, "lunarcharged-shared": 0.0,
                         "lunarcrystallize-shared": 0.0, "stacks": Value::Null, "stellar-conduct-coefficient": 1.0
                     }

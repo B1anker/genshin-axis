@@ -153,10 +153,8 @@ impl GoRand {
         }
     }
     pub fn intn(&mut self, n: i32) -> i32 {
-        if n <= 1 {
-            return 0;
-        }
-        // Int31n path (n <= 2^31-1)
+        assert!(n > 0, "invalid argument to intn");
+        // Int31n path (n <= 2^31-1): Go math/rand calls Int31() even when n == 1.
         let n = n as i64;
         if n & (n - 1) == 0 {
             return ((self.int63() >> 32) & (n - 1)) as i32;

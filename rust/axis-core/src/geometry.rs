@@ -8,6 +8,12 @@ pub struct Point {
     pub y: f64,
 }
 
+impl Default for Point {
+    fn default() -> Self {
+        Point::zero()
+    }
+}
+
 impl Point {
     pub fn new(x: f64, y: f64) -> Self {
         Point { x, y }
@@ -311,6 +317,14 @@ impl AttackPattern {
             skip_enemy: false,
             skip_gadget: false,
             ignored_keys: Vec::new(),
+        }
+    }
+    pub fn target_in_shape(&self, pos: Point, r: f64) -> bool {
+        let tc = Circle::new(pos, r, default_direction(), 360.0);
+        match &self.shape {
+            Shape::Circle(c) => c.intersect_circle(&tc),
+            Shape::Rectangle(rect) => rect.intersect_circle(&tc),
+            Shape::SingleTarget(_) => true,
         }
     }
 }

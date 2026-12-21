@@ -144,6 +144,9 @@ pub trait CharacterKit {
     fn action_stam(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
         None
     }
+    fn action_ready(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<(bool, Failure)> {
+        None
+    }
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any;
     fn as_any(&self) -> &dyn std::any::Any;
 }
@@ -409,6 +412,8 @@ pub struct Sim {
     pub queue: Vec<EvalAction>,
     pub collect_stats: bool,
     pub infusions: Vec<Option<Infusion>>,
+    pub pre_dmg_hooks: Vec<(String, PreDmgHook)>,
+    pub shields: HashMap<String, ShieldEntry>,
     pub star_resonance: bool,
     pub electro_res_next: i32,
     pub ended: bool,
@@ -422,7 +427,17 @@ pub struct Infusion {
     pub ele: Element,
     pub tags: Vec<i32>,
     pub expiry: f64,
+    pub ignore_override: bool,
 }
+
+#[derive(Clone)]
+pub struct ShieldEntry {
+    pub ele: Element,
+    pub hp: f64,
+    pub expiry: i32,
+}
+
+pub type PreDmgHook = Rc<RefCell<dyn FnMut(&mut Sim, &mut AttackEvent, usize)>>;
 
 impl Sim {
     pub fn new(cfg: Config, source: String, seed: i64, debug: bool) -> Result<Self, String> {
@@ -524,6 +539,8 @@ impl Sim {
             queue: Vec::new(),
             collect_stats,
             infusions: vec![None; n],
+            pre_dmg_hooks: Vec::new(),
+            shields: HashMap::new(),
             star_resonance: false,
             electro_res_next: 0,
             ended: false,
@@ -1166,18 +1183,20 @@ impl Sim {
             self.reset_action_cooldown(idx, action);
             return;
         }
-        let (delay, token) = {
+        let (delay, token, old_started) = {
             let cd = &mut self.chars[idx].cooldowns[a];
+            let old_started = cd.started;
             cd.queue[0] = remain - v;
             cd.started = self.f;
             cd.token += 1;
-            (cd.queue[0], cd.token)
+            (cd.queue[0], cd.token, old_started)
         };
         if self.debug {
             let cd = &self.chars[idx].cooldowns[a];
             let queue = cd.queue.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(",");
             let charges = cd.charges;
-            let expiry = self.cooldown(idx, action);
+            // Go logs Cooldown(a) before startCooldownQueueWorker resets cd.started.
+            let expiry = delay - (self.f - old_started);
             let eidx = self.log_new("cooldown", idx as i32, format!("{} cooldown forcefully reduced", action.name()));
             self.log_w(eidx, "type", action.name());
             self.log_w(eidx, "expiry", expiry);
@@ -1194,6 +1213,11 @@ impl Sim {
 
     // ---- action readiness ----
     pub fn action_ready(&self, idx: usize, action: Action, params: &HashMap<String, i32>) -> (bool, Failure) {
+        if let Some(k) = &self.chars[idx].kit {
+            if let Some(res) = k.action_ready(self, idx, action, params) {
+                return res;
+            }
+        }
         match action {
             Action::Burst => {
                 if !self.flags.ignore_burst_energy && self.chars[idx].energy != self.chars[idx].energy_max {
@@ -1292,7 +1316,14 @@ impl Sim {
         if paused {
             return true;
         }
-        !(a.time_passed >= a.info.frames.get(next) as f64)
+        let need = match &a.info.frames {
+            Frames::AbilStatus { active, inactive, char_idx, status } => {
+                let t = if self.mod_active(*char_idx, status) { active } else { inactive };
+                t[next.index()]
+            }
+            other => other.get(next),
+        };
+        !(a.time_passed >= need as f64)
     }
     pub(crate) fn animation_tick(&mut self) {
         let mut finished = false;
@@ -1695,7 +1726,104 @@ impl Sim {
         self.emit(Event::Heal { caller, target, message: message.to_string(), amount: heal });
     }
     pub fn add_core_status(&mut self, key: &str, dur: i32) {
-        self.statuses.insert(key.to_string(), StatusEntry { expiry: self.f + dur });
+        let expiry = if dur < 0 { -1 } else { self.f + dur };
+        self.statuses.insert(key.to_string(), StatusEntry { expiry });
+    }
+    pub fn core_status_active(&self, key: &str) -> bool {
+        self.statuses.get(key).map(|s| s.expiry == -1 || s.expiry > self.f).unwrap_or(false)
+    }
+    pub fn delete_core_status(&mut self, key: &str) {
+        self.statuses.remove(key);
+    }
+    pub fn add_pre_dmg_hook(&mut self, key: &str, hook: PreDmgHook) {
+        for slot in self.pre_dmg_hooks.iter_mut() {
+            if slot.0 == key {
+                slot.1 = hook;
+                return;
+            }
+        }
+        self.pre_dmg_hooks.push((key.to_string(), hook));
+    }
+    pub fn delete_pre_dmg_hook(&mut self, key: &str) {
+        self.pre_dmg_hooks.retain(|s| s.0 != key);
+    }
+    pub fn run_pre_dmg_hooks(&mut self, ae: &mut AttackEvent, enemy: usize) {
+        let hooks: Vec<PreDmgHook> = self.pre_dmg_hooks.iter().map(|s| s.1.clone()).collect();
+        for h in hooks {
+            (h.borrow_mut())(self, ae, enemy);
+        }
+    }
+    pub fn set_weapon_infusion(
+        &mut self,
+        idx: usize,
+        key: &str,
+        ele: Element,
+        tags: Vec<i32>,
+        dur: i32,
+        ignore_override: bool,
+    ) {
+        let expiry = if dur < 0 { -1.0 } else { (self.f + dur) as f64 };
+        if let Some(cur) = &self.infusions[idx] {
+            let active = cur.expiry == -1.0 || cur.expiry > self.f as f64;
+            if active && cur.ignore_override && !ignore_override {
+                return;
+            }
+        }
+        self.infusions[idx] = Some(Infusion { key: key.to_string(), ele, tags, expiry, ignore_override });
+    }
+    pub fn delete_weapon_infusion(&mut self, idx: usize, key: &str) {
+        if let Some(cur) = &self.infusions[idx] {
+            if cur.key == key {
+                self.infusions[idx] = None;
+            }
+        }
+    }
+    pub fn add_shield(&mut self, key: &str, ele: Element, hp: f64, dur: i32) {
+        let expiry = if dur < 0 { -1 } else { self.f + dur };
+        self.shields.insert(key.to_string(), ShieldEntry { ele, hp, expiry });
+    }
+    pub fn shield_active(&self, key: &str) -> bool {
+        self.shields.get(key).map(|s| s.hp > 0.0 && (s.expiry == -1 || s.expiry > self.f)).unwrap_or(false)
+    }
+    pub fn player_shielded(&self) -> bool {
+        self.shields.values().any(|s| s.hp > 0.0 && (s.expiry == -1 || s.expiry > self.f))
+    }
+    pub fn delete_shield(&mut self, key: &str) {
+        self.shields.remove(key);
+    }
+    pub fn add_enemy_def_mod(&mut self, e: usize, key: &str, value: f64, dur: i32, hitlag: bool) {
+        let expiry = if dur < 0 { -1 } else { self.f + dur };
+        self.enemies[e].mods.retain(|m| m.key != key);
+        self.enemies[e].mods.push(EnemyMod {
+            key: key.to_string(),
+            hitlag,
+            expiry,
+            extension: 0,
+            event_idx: crate::log::NO_LOG,
+            kind: EnemyModKind::Def { value },
+        });
+    }
+    pub fn add_enemy_status(&mut self, e: usize, key: &str, dur: i32, hitlag: bool) {
+        let expiry = if dur < 0 { -1 } else { self.f + dur };
+        self.enemies[e].mods.retain(|m| m.key != key);
+        self.enemies[e].mods.push(EnemyMod {
+            key: key.to_string(),
+            hitlag,
+            expiry,
+            extension: 0,
+            event_idx: crate::log::NO_LOG,
+            kind: EnemyModKind::Status,
+        });
+    }
+    pub fn enemy_status_active(&self, e: usize, key: &str) -> bool {
+        self.enemies[e].mods.iter().any(|m| m.key == key && (m.exp() == -1 || m.exp() > self.f))
+    }
+    pub fn set_hp_ratio(&mut self, idx: usize, ratio: f64) {
+        self.chars[idx].hp_ratio = ratio.clamp(0.0, 1.0);
+    }
+    pub fn drain_hp_ratio(&mut self, idx: usize, delta: f64, min_ratio: f64) {
+        let next = (self.chars[idx].hp_ratio - delta).max(min_ratio).clamp(0.0, 1.0);
+        self.chars[idx].hp_ratio = next;
     }
     pub fn heal_bonus(&self, idx: usize) -> f64 {
         let mut amt = 0.0;

@@ -114,6 +114,10 @@ pub mod icd_tag {
     pub const BLOOM_DAMAGE: u32 = 16;
     pub const BURGEON_DAMAGE: u32 = 17;
     pub const HYPERBLOOM_DAMAGE: u32 = 18;
+    pub const YELAN_BURST: u32 = 19;
+    pub const YELAN_BREAKTHROUGH: u32 = 20;
+    pub const YAOYAO_RADISH_SKILL: u32 = 21;
+    pub const YAOYAO_RADISH_BURST: u32 = 22;
 }
 
 pub mod icd_group {
@@ -122,7 +126,11 @@ pub mod icd_group {
     pub const REACTION_A: usize = 2;
     pub const REACTION_B: usize = 3;
     pub const BURNING: usize = 4;
-    pub const COUNT: usize = 5;
+    pub const YELAN_BURST: usize = 5;
+    pub const YELAN_BREAKTHROUGH: usize = 6;
+    pub const YAOYAO_RADISH_SKILL: usize = 7;
+    pub const YAOYAO_RADISH_BURST: usize = 8;
+    pub const COUNT: usize = 9;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -132,13 +140,17 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::REACTION_A => 30,
         icd_group::REACTION_B => 30,
         icd_group::BURNING => 120,
+        icd_group::YELAN_BURST => 120,
+        icd_group::YELAN_BREAKTHROUGH => 18,
+        icd_group::YAOYAO_RADISH_SKILL => 150,
+        icd_group::YAOYAO_RADISH_BURST => 90,
         _ => 150,
     }
 }
 
 pub fn ele_application_seq(group: usize, val: i32) -> f64 {
     match group {
-        icd_group::DEFAULT => {
+        icd_group::DEFAULT | icd_group::YELAN_BURST => {
             const SEQ: [f64; 24] = [
                 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0,
                 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0,
@@ -146,7 +158,10 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
             let i = if (val as usize) < SEQ.len() { val as usize } else { SEQ.len() - 1 };
             SEQ[i]
         }
-        icd_group::POLE_EXTRA_ATTACK => {
+        icd_group::POLE_EXTRA_ATTACK
+        | icd_group::YELAN_BREAKTHROUGH
+        | icd_group::YAOYAO_RADISH_SKILL
+        | icd_group::YAOYAO_RADISH_BURST => {
             if val == 0 { 1.0 } else { 0.0 }
         }
         _ => 1.0,
@@ -155,8 +170,8 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
 
 pub fn damage_seq(group: usize, val: i32) -> f64 {
     match group {
-        icd_group::DEFAULT | icd_group::BURNING => 1.0,
-        icd_group::POLE_EXTRA_ATTACK => {
+        icd_group::DEFAULT | icd_group::BURNING | icd_group::YELAN_BURST => 1.0,
+        icd_group::POLE_EXTRA_ATTACK | icd_group::YELAN_BREAKTHROUGH => {
             if val == 0 { 1.0 } else { 0.0 }
         }
         icd_group::REACTION_A => {

@@ -77,6 +77,12 @@ impl AnimState {
 pub enum Frames {
     Normal { table: &'static [[i32; FRAMES_LEN]], row: usize, atk_spd: f64 },
     Abil([i32; FRAMES_LEN]),
+    AbilStatus {
+        active: [i32; FRAMES_LEN],
+        inactive: [i32; FRAMES_LEN],
+        char_idx: usize,
+        status: &'static str,
+    },
     Constant(i32),
 }
 
@@ -87,6 +93,7 @@ impl Frames {
                 atk_spd_adjust(table[*row][next.index()], *atk_spd)
             }
             Frames::Abil(t) => t[next.index()],
+            Frames::AbilStatus { inactive, .. } => inactive[next.index()],
             Frames::Constant(v) => *v,
         }
     }

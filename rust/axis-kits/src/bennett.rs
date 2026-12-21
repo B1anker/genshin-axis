@@ -139,6 +139,7 @@ fn bennett_field_tick(sim: &mut Sim, idx: usize, stats: Stats, first_tick: bool,
                     ele: Element::Pyro,
                     tags: vec![tag::NORMAL, tag::EXTRA, tag::PLUNGE],
                     expiry: (sim.f + 126) as f64,
+                    ignore_override: false,
                 });
             }
         }

@@ -606,6 +606,7 @@ impl Sim {
                 k.on_enemy_hit(self, actor, &mut ae.info, e);
             }
             self.chars[actor].kit = kit;
+            self.run_pre_dmg_hooks(ae, e);
         }
         // TraceInitialFlat: capture attack-owned flat damage before mods/listeners.
         if ae.info.flat_dmg != 0.0 && ae.info.trace_flat.is_empty()
@@ -963,10 +964,18 @@ impl Sim {
         } else {
             stats_total_atk(&ae.snapshot.stats)
         };
-        let mut damage = info.mult * a * (1.0 + info.base_dmg_bonus);
+        let base_direct = info.mult * a * (1.0 + info.base_dmg_bonus);
+        let mut damage = base_direct;
+        let direct_mult = match info.attack_tag {
+            tag::DIRECT_LUNAR_CHARGED => 3.0,
+            tag::DIRECT_LUNAR_CRYSTALLIZE => 1.6,
+            _ => 1.0,
+        };
+        damage *= direct_mult;
         let em = ae.snapshot.stats[EM];
         let em_bonus = (6.0 * em) / (2000.0 + em);
         let react_bonus = self.react_bonus(ae.info.actor_index, &ae.info);
+        let preampdmg = damage;
         damage *= 1.0 + em_bonus + react_bonus;
         damage += ae.info.flat_dmg;
         let mut defadj = self.enemy_def_adj(e);
@@ -999,6 +1008,7 @@ impl Sim {
         if ae.snapshot.stats[CR] > 1.0 {
             ae.snapshot.stats[CR] = 1.0;
         }
+        let precritdmg = damage;
         let is_crit = if ae.info.hit_weak_point {
             true
         } else {
@@ -1014,7 +1024,7 @@ impl Sim {
             let target_lvl = self.enemies[e].level;
             let l = calc_idx;
             let w = |sim: &mut Sim, k: &str, v: serde_json::Value| sim.log_w(l, k, v);
-            w(self, "reaction_coefficient", serde_json::json!(1.0));
+            w(self, "reaction_coefficient", serde_json::json!(direct_mult));
             w(self, "src_frame", serde_json::json!(ae.source_frame));
             w(self, "damage_grp_mult", serde_json::json!(grp_mult));
             w(self, "damage", serde_json::json!(damage));
@@ -1036,7 +1046,7 @@ impl Sim {
             w(self, "total_scaling", serde_json::json!(a));
             w(self, "catalyzed", serde_json::json!(info.catalyzed));
             w(self, "flat_dmg", serde_json::json!(info.flat_dmg));
-            w(self, "base_dmg", serde_json::json!(damage));
+            w(self, "base_dmg", serde_json::json!(base_direct * direct_mult));
             w(self, "ele", serde_json::json!(info.element.dmg_stat()));
             w(self, "ele_per", serde_json::json!(0.0));
             w(self, "bonus_dmg", serde_json::json!(0.0));
@@ -1050,7 +1060,19 @@ impl Sim {
             w(self, "elevation_bonus", serde_json::json!(info.elevation));
             w(self, "cr", serde_json::json!(snap.stats[CR]));
             w(self, "cd", serde_json::json!(snap.stats[CD]));
+            w(self, "pre_crit_dmg", serde_json::json!(precritdmg));
+            w(self, "dmg_if_crit", serde_json::json!(precritdmg * (1.0 + snap.stats[CD])));
+            w(
+                self,
+                "avg_crit_dmg",
+                serde_json::json!(
+                    (1.0 - snap.stats[CR]) * precritdmg + snap.stats[CR] * precritdmg * (1.0 + snap.stats[CD])
+                ),
+            );
             w(self, "is_crit", serde_json::json!(is_crit));
+            w(self, "pre_amp_dmg", serde_json::json!(preampdmg));
+            w(self, "polestar_stacks", serde_json::Value::Null);
+            w(self, "reaction_mods", serde_json::json!({}));
             w(self, "reaction_type", serde_json::json!(info.amp_type));
             w(self, "melt_vape", serde_json::json!(false));
             w(self, "react_mult", serde_json::json!(0));
@@ -1058,6 +1080,31 @@ impl Sim {
             w(self, "react_bonus", serde_json::json!(react_bonus));
             w(self, "amp_mult_total", serde_json::json!(0));
             w(self, "target", serde_json::json!(target_key));
+            if info.base_dmg_bonus != 0.0 {
+                let ai = info.actor_index.min(3);
+                let mut mods = [0.0; 4];
+                mods[ai] = info.base_dmg_bonus;
+                w(self, "base_damage_mods", serde_json::json!(mods));
+                w(self, "react_base_dmg_bonus", serde_json::json!(info.base_dmg_bonus));
+                if info.attack_tag == tag::DIRECT_LUNAR_CRYSTALLIZE {
+                    let def_val = self.stat(info.actor_index, BASE_DEF) * (1.0 + self.stat(info.actor_index, DEFP))
+                        + self.stat(info.actor_index, DEF);
+                    let mut inputs = vec![
+                        serde_json::Value::Null,
+                        serde_json::Value::Null,
+                        serde_json::Value::Null,
+                        serde_json::Value::Null,
+                    ];
+                    inputs[ai] = serde_json::json!({
+                        "stat": "def",
+                        "value": def_val,
+                        "per": 100.0,
+                        "rate": 0.007,
+                        "cap": 0.14,
+                    });
+                    w(self, "base_damage_inputs", serde_json::json!(inputs));
+                }
+            }
         }
         (damage, is_crit)
     }
