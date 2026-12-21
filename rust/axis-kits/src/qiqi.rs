@@ -40,6 +40,74 @@ const SKILL_PARTICLE_ICD_KEY: &str = "qiqi-particle-icd";
 const TALISMAN_KEY: &str = "qiqi-talisman";
 const TALISMAN_ICD_KEY: &str = "qiqi-talisman-icd";
 const BURST_HITMARK: i32 = 82;
+const STELLAR_CONDUCT_TEXT: &str = " (Stellar-Conduct)";
+/// Matches `axis_core::stellar::POLESTAR_FIELD_KEY` / Go `reactable.PolestarFieldKey`.
+const POLESTAR_FIELD_KEY: &str = "polestar-field";
+/// Matches `axis_core::stellar::RADIANCE_SWIRL_KEY` / Go `reactable.RadianceSwirlKey`.
+const RADIANCE_SWIRL_KEY: &str = "stellar-swirl";
+const C1_KEY: &str = "qiqi-c1";
+const C1_ICD_KEY: &str = "qiqi-c1-icd";
+const C2_KEY: &str = "qiqi-c2";
+const C6_KEY: &str = "qiqi-c6";
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum RadianceState {
+    None,
+    StellarConduct,
+    StellarSwirl,
+}
+
+fn revelation_enabled(sim: &Sim, idx: usize) -> bool {
+    sim.chars[idx].params.get("revelation").map(|&v| v > 0).unwrap_or(true)
+}
+
+fn get_radiance(sim: &Sim, idx: usize) -> RadianceState {
+    if !revelation_enabled(sim, idx) {
+        return RadianceState::None;
+    }
+    if sim.mod_active(idx, POLESTAR_FIELD_KEY) {
+        return RadianceState::StellarConduct;
+    }
+    if sim.mod_active(idx, RADIANCE_SWIRL_KEY) {
+        return RadianceState::StellarSwirl;
+    }
+    RadianceState::None
+}
+
+fn revelation_a4(sim: &Sim, idx: usize) -> (f64, i32) {
+    if !revelation_enabled(sim, idx) || get_radiance(sim, idx) == RadianceState::None {
+        (0.5, 30 * 60)
+    } else {
+        (1.0, 15 * 60)
+    }
+}
+
+fn c1_cb(idx: usize) -> AttackCallback {
+    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+        if sim.chars[idx].cons < 1 || !cb.target_is_enemy {
+            return;
+        }
+        let e = (cb.target_key - 1).max(0) as usize;
+        if e < sim.enemies.len() && sim.enemy_status_active(e, TALISMAN_KEY) {
+            sim.add_energy(idx, C1_KEY, 2.0);
+        }
+    }))
+}
+
+fn c1_revelation_cb(idx: usize) -> AttackCallback {
+    Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
+        if sim.chars[idx].cons < 1
+            || !revelation_enabled(sim, idx)
+            || get_radiance(sim, idx) == RadianceState::None
+            || !cb.target_is_enemy
+            || sim.mod_active(idx, C1_ICD_KEY)
+        {
+            return;
+        }
+        sim.add_status(idx, C1_ICD_KEY, 6 * 60, true);
+        sim.add_energy(idx, C1_KEY, 6.0);
+    }))
+}
 
 thread_local! {
     static SKILL_HEAL_SNAP: RefCell<HashMap<usize, Snapshot>> = RefCell::new(HashMap::new());
@@ -75,7 +143,7 @@ fn skill_dmg_tick(sim: &mut Sim, idx: usize, src: i32, ai: AttackInfo, snap: Sna
         return;
     }
     let ap = sim.pat_circle_on_player(None, 2.5);
-    sim.queue_attack_with_snap(ai.clone(), snap.clone(), ap, 0, vec![particle_cb(idx)]);
+    sim.queue_attack_with_snap(ai.clone(), snap.clone(), ap, 0, vec![particle_cb(idx), c1_cb(idx), c1_revelation_cb(idx)]);
     let next_tick = if last_dur == 60 { 135 } else { 60 };
     sim.add_task(Box::new(move |sim| skill_dmg_tick(sim, idx, src, ai, snap, next_tick)), next_tick);
 }
@@ -100,11 +168,54 @@ fn skill_heal_cb(idx: usize) -> AttackCallback {
 impl CharacterKit for QiqiKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
         sim.set_var(idx, "skill_last_used", 0.0);
+        sim.set_var(idx, "c6_stacks", 0.0);
         SKILL_HEAL_SNAP.with(|m| {
             m.borrow_mut().remove(&idx);
         });
-        let rev = sim.chars[idx].params.get("revelation").map(|&v| v > 0).unwrap_or(true);
+        let rev = revelation_enabled(sim, idx);
         if rev {
+            let n = sim.chars.len();
+            for ch in 0..n {
+                sim.add_react_bonus_mod(
+                    ch,
+                    "qiqi-revelation-ssc",
+                    -1,
+                    false,
+                    Box::new(move |sim, _, ai| {
+                        if !sim.mod_active(idx, SKILL_BUFF_KEY)
+                            || get_radiance(sim, idx) != RadianceState::StellarConduct
+                        {
+                            return 0.0;
+                        }
+                        if matches!(ai.attack_tag, tag::DIRECT_STELLAR_CONDUCT | tag::SUPERCONDUCT_DAMAGE) {
+                            0.5
+                        } else {
+                            0.0
+                        }
+                    }),
+                );
+                sim.add_react_bonus_mod(
+                    ch,
+                    "qiqi-revelation-ssw",
+                    -1,
+                    false,
+                    Box::new(move |sim, _, ai| {
+                        if !sim.mod_active(idx, SKILL_BUFF_KEY)
+                            || get_radiance(sim, idx) != RadianceState::StellarSwirl
+                        {
+                            return 0.0;
+                        }
+                        if matches!(
+                            ai.attack_tag,
+                            tag::DIRECT_STELLAR_SWIRL | tag::REACTION_STELLAR_SWIRL | tag::SWIRL_CRYO
+                        ) {
+                            0.5
+                        } else {
+                            0.0
+                        }
+                    }),
+                );
+            }
             sim.subscribe(EV_ENEMY_HIT, &format!("qiqi-e-hook-{idx}"), move |sim, ev| {
                 let Event::EnemyHit { enemy, actor, attack_tag, .. } = ev else {
                     return;
@@ -135,8 +246,70 @@ impl CharacterKit for QiqiKit {
                 ai.can_be_defense_halted = true;
                 ai.is_deployable = true;
                 let ap = sim.pat_circle_on_enemy(*enemy, 2.0);
-                sim.queue_attack(ai, ap, 1, 1, vec![particle_cb(idx)]);
+                sim.queue_attack(ai, ap, 1, 1, vec![particle_cb(idx), c1_cb(idx), c1_revelation_cb(idx)]);
             });
+        }
+        if sim.chars[idx].cons >= 2 {
+            let mut m = [0.0; STAT_COUNT];
+            m[DMG_P] = 0.15;
+            sim.add_attack_mod(
+                idx,
+                C2_KEY,
+                -1,
+                false,
+                Box::new(move |sim, _, ai, target_key, is_enemy| {
+                    if !is_enemy || !matches!(ai.attack_tag, tag::NORMAL | tag::EXTRA) {
+                        return None;
+                    }
+                    let e = sim.enemies.iter().find(|e| e.key == target_key)?;
+                    if e.has_aura(Element::Cryo) || e.has_aura(Element::Frozen) {
+                        Some(m)
+                    } else {
+                        None
+                    }
+                }),
+            );
+            if rev {
+                let mut m_ssc = [0.0; STAT_COUNT];
+                m_ssc[ATKP] = 0.5;
+                sim.add_stat_mod(
+                    idx,
+                    &format!("{C2_KEY}-radiance"),
+                    -1,
+                    false,
+                    ATKP,
+                    false,
+                    Box::new(move |sim, _| {
+                        if get_radiance(sim, idx) == RadianceState::None {
+                            None
+                        } else {
+                            Some(m_ssc)
+                        }
+                    }),
+                    None,
+                );
+            }
+        }
+        if sim.chars[idx].cons >= 6 && rev {
+            sim.add_pre_dmg_hook(
+                &format!("{C6_KEY}-dmg-{idx}"),
+                Rc::new(RefCell::new(move |sim: &mut Sim, ae: &mut AttackEvent, _enemy: usize| {
+                    let stacks = sim.ivar(idx, "c6_stacks");
+                    if stacks <= 0
+                        || ae.info.actor_index == idx
+                        || ae.info.actor_index != sim.active
+                        || !sim.mod_active(idx, C6_KEY)
+                        || !matches!(
+                            ae.info.attack_tag,
+                            tag::DIRECT_STELLAR_CONDUCT | tag::DIRECT_STELLAR_SWIRL
+                        )
+                    {
+                        return;
+                    }
+                    sim.set_var(idx, "c6_stacks", (stacks - 1) as f64);
+                    ae.info.flat_dmg += 6.0 * total_atk(sim, idx);
+                })),
+            );
         }
         if sim.chars[idx].ascension >= 4 {
             sim.subscribe(EV_ENEMY_HIT, &format!("qiqi-a4-{idx}"), move |sim, ev| {
@@ -152,14 +325,15 @@ impl CharacterKit for QiqiKit {
                 if sim.mod_active(idx, "qiqi-a4-icd") {
                     return;
                 }
-                if sim.rng.float64() > 0.5 {
+                let (chance, cd) = revelation_a4(sim, idx);
+                if sim.rng.float64() > chance {
                     return;
                 }
                 let e = *enemy;
                 let exp = sim.enemies[e].mods.iter().find(|m| m.key == TALISMAN_KEY).map(|m| m.exp()).unwrap_or(-1);
                 if exp < sim.f + 360 {
                     sim.add_enemy_status(e, TALISMAN_KEY, 360, true);
-                    sim.add_status(idx, "qiqi-a4-icd", 1800, true);
+                    sim.add_status(idx, "qiqi-a4-icd", cd, true);
                 }
             });
         }
@@ -179,6 +353,18 @@ impl CharacterKit for QiqiKit {
             let bonus = sim.stat(idx, HEAL);
             sim.heal(idx, *actor, "Fortune-Preserving Talisman", heal_src, bonus);
             sim.enemies[e].tags.insert(TALISMAN_ICD_KEY.to_string(), sim.f + 60);
+            if sim.chars[idx].cons >= 4 && revelation_enabled(sim, idx) {
+                let mut lowest_idx = idx;
+                let mut lowest_hp = sim.chars[idx].hp_ratio;
+                for i in 0..sim.chars.len() {
+                    if sim.chars[i].hp_ratio < lowest_hp {
+                        lowest_idx = i;
+                        lowest_hp = sim.chars[i].hp_ratio;
+                    }
+                }
+                let c4_heal = 1.8 * total_atk(sim, idx);
+                sim.heal(idx, lowest_idx, "Fortune-Preserving Talisman (C4)", c4_heal, bonus);
+            }
         });
         Ok(())
     }
@@ -309,7 +495,20 @@ impl CharacterKit for QiqiKit {
                 ai.strike_type = StrikeType::Default;
                 ai.durability = 50.0;
                 ai.mult = T::BURSTDMG[talent];
-                sim.queue_attack(ai, ap, BURST_HITMARK, BURST_HITMARK, Vec::new());
+                sim.queue_attack(ai.clone(), ap.clone(), BURST_HITMARK, BURST_HITMARK, Vec::new());
+                if revelation_enabled(sim, idx) && get_radiance(sim, idx) == RadianceState::StellarConduct {
+                    ai.abil.push_str(STELLAR_CONDUCT_TEXT);
+                    ai.mult = T::BURSTSSC[talent];
+                    ai.attack_tag = tag::DIRECT_STELLAR_CONDUCT;
+                    ai.ignore_def_percent = 1.0;
+                    ai.durability = 0.0;
+                    ai.icd_tag = icd_tag::NONE;
+                    sim.queue_attack(ai, ap, BURST_HITMARK, BURST_HITMARK, Vec::new());
+                }
+                if sim.chars[idx].cons >= 6 && revelation_enabled(sim, idx) {
+                    sim.add_status(idx, C6_KEY, 12 * 60, true);
+                    sim.set_var(idx, "c6_stacks", 4.0);
+                }
                 sim.set_cd(idx, Action::Burst, 1200);
                 sim.consume_energy(idx, 8);
                 let mut fr = init_abil_slice(115);
