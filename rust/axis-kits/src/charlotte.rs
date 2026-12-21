@@ -87,8 +87,10 @@ fn charlotte_heal(
     message: &str,
     amount: f64,
     bonus: f64,
+    party: bool,
 ) {
-    sim.heal(idx, target, message, amount, bonus);
+    if party { sim.heal_party_member(idx, target, message, amount, bonus); }
+    else { sim.heal(idx, target, message, amount, bonus); }
     if sim.chars[idx].cons >= 1 && !sim.mod_active(target, "charlotte-c1") {
         sim.add_status(target, "charlotte-c1", 360, true);
         c1_tick(sim, idx, target);
@@ -198,6 +200,7 @@ impl CharacterKit for CharlotteKit {
                                 "charlotte-c6-heal",
                                 heal,
                                 sim.stat(idx, HEAL),
+                                false,
                             );
                         }
                     }),
@@ -516,6 +519,7 @@ impl CharacterKit for CharlotteKit {
                                 "Still Photo: Comprehensive Confirmation",
                                 heal,
                                 bonus,
+                                true,
                             )
                         }
                         for hm in [95, 119, 143, 166, 179, 203, 226, 249] {
@@ -532,6 +536,7 @@ impl CharacterKit for CharlotteKit {
                                             "Still Photo: Kamera",
                                             dotheal,
                                             bonus,
+                                            false,
                                         )
                                     }
                                 }),

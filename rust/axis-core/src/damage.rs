@@ -394,6 +394,10 @@ impl Sim {
         if !self.gadgets[g].alive {
             return;
         }
+        if let Some(handler) = self.gadgets[g].on_hit.clone() {
+            (handler.borrow_mut())(self, g, atk);
+            return;
+        }
         if self.gadgets[g].kind != 1 {
             return;
         }
@@ -1518,7 +1522,11 @@ impl Sim {
             }
         }
         self.char_queues[idx].extend(ext);
-        // note: infusion extension omitted (no infusions in the prototype team)
+        if let Some(infusion) = &mut self.infusions[idx] {
+            if infusion.expiry != -1.0 && infusion.expiry >= f as f64 {
+                infusion.expiry += dur * (1.0 - factor);
+            }
+        }
     }
     pub fn apply_hitlag_enemy(&mut self, e: usize, factor: f64, dur: f64) {
         let new_hitlag = (dur * (1.0 - factor)).ceil() as i32;

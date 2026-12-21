@@ -89,9 +89,7 @@ fn start_heal(sim: &mut Sim, idx: usize) {
             }
             let amount = 0.1 * sim.char_max_hp(idx);
             let bonus = sim.stat(idx, HEAL);
-            for target in 0..sim.chars.len() {
-                sim.heal(idx, target, "In Pursuit of Ending Evil (C6)", amount, bonus)
-            }
+            sim.heal_all(idx, "In Pursuit of Ending Evil (C6)", amount, bonus);
         }),
         720,
     )

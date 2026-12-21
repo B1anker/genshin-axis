@@ -27,9 +27,7 @@ fn heal_dot(sim: &mut Sim, idx: usize) {
     let lvl = char_talent(sim, idx, 2);
     let amount = t::HEALDOTP[lvl] * total_atk(sim, idx) + t::HEALDOTFLAT[lvl];
     let bonus = sim.stat(idx, HEAL);
-    for target in 0..sim.chars.len() {
-        sim.heal(idx, target, "Starwicker Heal", amount, bonus)
-    }
+    sim.heal_all(idx, "Starwicker Heal", amount, bonus);
 }
 impl CharacterKit for XianyunBurstKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String> {
@@ -135,15 +133,7 @@ impl CharacterKit for XianyunBurstKit {
                 sim.queue_attack(ai, pat, 0, 0, Vec::new());
                 let heal = t::HEALINSTANTP[lvl] * total_atk(sim, idx) + t::HEALINSTANTFLAT[lvl];
                 let bonus = sim.stat(idx, HEAL);
-                for target in 0..sim.chars.len() {
-                    sim.heal(
-                        idx,
-                        target,
-                        "Stars Gather at Dusk Heal (Initial)",
-                        heal,
-                        bonus,
-                    )
-                }
+                sim.heal_all(idx, "Stars Gather at Dusk Heal (Initial)", heal, bonus);
                 sim.add_status(idx, "xianyun-burst", 960, false);
                 for target in 0..sim.chars.len() {
                     sim.add_status(target, AIRBORNE, 960, false)

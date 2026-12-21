@@ -144,6 +144,7 @@ pub mod icd_tag {
     pub const ELEMENTAL_BURST_HYDRO: u32 = 36;
     pub const ELEMENTAL_BURST_ELECTRO: u32 = 37;
     pub const ELEMENTAL_BURST_CRYO: u32 = 38;
+    pub const ELEMENTAL_BURST_ANEMO: u32 = 39;
 }
 
 pub mod icd_group {

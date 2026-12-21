@@ -212,7 +212,7 @@ pub struct CharMeta {
     pub aliases: &'static [&'static str],
 }
 
-pub const KNOWN_CHARS: [CharMeta; 31] = [
+pub const KNOWN_CHARS: [CharMeta; 33] = [
     CharMeta { key: "raidenshogun", aliases: &["raiden", "raiden_shogun", "shogun"] },
     CharMeta { key: "xingqiu", aliases: &[] },
     CharMeta { key: "bennett", aliases: &[] },
@@ -224,6 +224,8 @@ pub const KNOWN_CHARS: [CharMeta; 31] = [
     CharMeta { key: "charlotte", aliases: &[] },
     CharMeta { key: "chevreuse", aliases: &[] },
     CharMeta { key: "freminet", aliases: &[] },
+    CharMeta { key: "lynette", aliases: &[] },
+    CharMeta { key: "gaming", aliases: &[] },
     CharMeta { key: "xianyun", aliases: &[] },
     CharMeta { key: "chasca", aliases: &[] },
     CharMeta { key: "citlali", aliases: &[] },

@@ -8,6 +8,7 @@ pub mod charlotte;
 pub mod chevreuse;
 pub mod common;
 pub mod freminet;
+pub mod gaming;
 pub mod columbina;
 pub mod flins;
 pub mod iansan;
@@ -19,6 +20,7 @@ pub mod kaeya;
 pub mod kinich;
 pub mod lauma;
 pub mod linnea;
+pub mod lynette;
 pub mod mavuika;
 pub mod mualani;
 pub mod ningguang;
@@ -128,6 +130,22 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(charlotte::CharlotteKit));
+            }
+            "gaming" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(gaming::GamingKit));
+            }
+            "lynette" => {
+                sim.chars[i].energy_max = 70.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(lynette::LynetteKit));
             }
             "xianyun" => {
                 sim.chars[i].energy_max = 70.0;

@@ -346,6 +346,8 @@ pub struct Gadget {
     pub ele: Element,
     pub earliest_pickup: i32,
     pub shield_hp: f64,
+    pub on_hit: Option<Rc<RefCell<dyn FnMut(&mut Sim, usize, &mut AttackEvent)>>>,
+    pub on_tick: Option<Rc<RefCell<dyn FnMut(&mut Sim, usize)>>>,
 }
 
 pub struct ActiveAction {
@@ -439,6 +441,8 @@ pub struct Sim {
     pub player_pos: Point,
     pub player_radius: f64,
     pub player_dir: Point,
+    pub player_aura: [f64; mod_key::END],
+    pub player_aura_decay: [f64; mod_key::END],
     pub stam: f64,
     pub last_stam_use: i32,
     pub swap_cd: i32,
@@ -479,6 +483,7 @@ pub struct Infusion {
     pub ele: Element,
     pub tags: Vec<i32>,
     pub expiry: f64,
+    pub can_be_overridden: bool,
 }
 
 impl Sim {
@@ -557,6 +562,8 @@ impl Sim {
             player_pos,
             player_radius,
             player_dir,
+            player_aura: [0.0; mod_key::END],
+            player_aura_decay: [0.0; mod_key::END],
             stam: 240.0,
             last_stam_use: 0,
             swap_cd: 0,
@@ -927,7 +934,7 @@ impl Sim {
     pub fn heal_all(&mut self, caller: usize, msg: &str, src: f64, bonus: f64) {
         let n = self.chars.len();
         for i in 0..n {
-            self.heal(caller, i, msg, src, bonus);
+            self.heal_impl(caller, i, None, msg, src, bonus);
         }
     }
 
@@ -954,10 +961,21 @@ impl Sim {
     }
 
     // ---- infusions & enemy status/def mods ----
-    pub fn add_char_infusion(&mut self, idx: usize, key: &str, ele: Element, tags: Vec<i32>, dur: i32, hitlag: bool) {
-        let _ = hitlag;
+    pub fn apply_self_infusion(&mut self, ele: Element, durability: f64, frames: i32) {
+        let Some(key) = mod_key::from_element(ele) else { return; };
+        if self.player_aura[key] > ZERO_DUR {
+            self.player_aura[key] = self.player_aura[key].max(durability);
+        } else {
+            self.player_aura[key] = durability;
+            self.player_aura_decay[key] = durability / frames as f64;
+        }
+    }
+    pub fn add_char_infusion(&mut self, idx: usize, key: &str, ele: Element, tags: Vec<i32>, dur: i32, can_be_overridden: bool) {
+        if let Some(current) = &self.infusions[idx] {
+            if !current.can_be_overridden && current.expiry > self.f as f64 { return; }
+        }
         let expiry = if dur < 0 { -1.0 } else { (self.f + dur) as f64 };
-        self.infusions[idx] = Some(Infusion { key: key.to_string(), ele, tags, expiry });
+        self.infusions[idx] = Some(Infusion { key: key.to_string(), ele, tags, expiry, can_be_overridden });
     }
     pub fn delete_char_infusion(&mut self, idx: usize, key: &str) {
         if let Some(inf) = &self.infusions[idx] {
@@ -1924,7 +1942,7 @@ impl Sim {
                 self.last_stam_use = self.f;
                 self.use_ability(action, params)?;
             }
-            Action::Jump if matches!(self.chars[idx].key.as_str(), "charlotte" | "freminet" | "xianyun") => {
+            Action::Jump if matches!(self.chars[idx].key.as_str(), "charlotte" | "freminet" | "lynette" | "gaming" | "xianyun") => {
                 let boosted = self.mod_active(idx, "xianyun-airborne-buff");
                 let (low, high) = match self.chars[idx].weapon_class {
                     WeaponClass::Sword | WeaponClass::Spear => (5, 9),
@@ -2170,6 +2188,7 @@ impl Sim {
             ("varesa", "xingqiu-n0") => if self.ns_has_blessing(idx) { 23 } else { 34 },
             ("charlotte", "xingqiu-n0") => 6,
             ("chevreuse", "xingqiu-n0") => 12,
+            ("gaming", "xingqiu-n0" | "yelan-n0") => 18,
             ("aino", "xingqiu-n0") => 24,
             ("aino", "yelan-n0") => 16,
             ("columbina" | "lauma", "xingqiu-n0" | "yelan-n0") => 10,
@@ -2272,6 +2291,12 @@ impl Sim {
         key
     }
     pub fn heal(&mut self, caller: usize, target: usize, message: &str, src: f64, bonus: f64) {
+        self.heal_impl(caller, target, Some(target), message, src, bonus);
+    }
+    pub fn heal_party_member(&mut self, caller: usize, target: usize, message: &str, src: f64, bonus: f64) {
+        self.heal_impl(caller, target, None, message, src, bonus);
+    }
+    fn heal_impl(&mut self, caller: usize, target: usize, requested_target: Option<usize>, message: &str, src: f64, bonus: f64) {
         let max_hp = self.char_max_hp(target);
         let heal_bonus = self.heal_bonus(target);
         let b = 1.0 + heal_bonus + bonus;
@@ -2285,14 +2310,19 @@ impl Sim {
             self.chars[target].hp_debt = (self.chars[target].hp_debt - heal_amt).clamp(0.0, max_hp * 2.0);
         }
         let new_hp = self.chars[target].hp_ratio.mul_add(max_hp, heal);
+        let overheal = (self.current_hp(target) + heal - max_hp).max(0.0);
         let ratio = (new_hp / max_hp).clamp(0.0, 1.0);
         self.chars[target].hp_ratio = ratio;
-        self.emit(Event::Heal { caller, target, message: message.to_string(), amount: heal });
+        self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: heal, overheal });
+    }
+    pub fn drain_hp(&mut self, target: usize, ability: &str, amount: f64) {
+        let max_hp = self.char_max_hp(target);
+        let new_hp = self.chars[target].hp_ratio.mul_add(max_hp, -amount);
+        self.chars[target].hp_ratio = (new_hp / max_hp).clamp(0.0, 1.0);
+        self.emit(Event::HpDrain { target, ability: ability.to_owned(), amount });
     }
     pub fn heal_party(&mut self, caller: usize, message: &str, src: f64, bonus: f64) {
-        for i in 0..self.chars.len() {
-            self.heal(caller, i, message, src, bonus);
-        }
+        self.heal_all(caller, message, src, bonus);
     }
     pub fn apply_dash_cd(&mut self, idx: usize) {
         if self.dash_cd_exp > self.f {

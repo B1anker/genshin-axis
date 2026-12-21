@@ -53,6 +53,7 @@ pub const EVENT_KINDS: &[&str] = &[
     "crystallize_electro",
     "shatter",
     "apply_attack",
+    "hp_drain",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -97,6 +98,7 @@ pub const EV_CRYSTALLIZE_CRYO: usize = 38;
 pub const EV_CRYSTALLIZE_ELECTRO: usize = 39;
 pub const EV_SHATTER: usize = 40;
 pub const EV_APPLY_ATTACK: usize = 41;
+pub const EV_HP_DRAIN: usize = 42;
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -140,7 +142,7 @@ pub enum Event {
     ActionExec { char_idx: usize, action: Action },
     Burst { char_idx: usize },
     TargetDied { enemy: usize },
-    Heal { caller: usize, target: usize, message: String, amount: f64 },
+    Heal { caller: usize, target: usize, requested_target: Option<usize>, message: String, amount: f64, overheal: f64 },
     Initialize,
     SimEnded,
     NightsoulBurst { enemy: usize },
@@ -160,6 +162,7 @@ pub enum Event {
     CrystallizeElectro { enemy: usize, actor: usize },
     Shatter { enemy: usize, actor: usize },
     ApplyAttack { actor: usize, attack_tag: i32, durability: f64 },
+    HpDrain { target: usize, ability: String, amount: f64 },
 }
 
 impl Event {
@@ -207,6 +210,7 @@ impl Event {
             Event::CrystallizeElectro { .. } => EV_CRYSTALLIZE_ELECTRO,
             Event::Shatter { .. } => EV_SHATTER,
             Event::ApplyAttack { .. } => EV_APPLY_ATTACK,
+            Event::HpDrain { .. } => EV_HP_DRAIN,
         }
     }
 }

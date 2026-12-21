@@ -1128,6 +1128,8 @@ impl Sim {
                 ele: Element::Dendro,
                 earliest_pickup: 0,
                 shield_hp: 0.0,
+                on_hit: None,
+                on_tick: None,
             };
             let expiry = sim.f + duration;
             sim.add_gadget(g);
@@ -1682,6 +1684,8 @@ impl Sim {
                 ele: ele_out,
                 earliest_pickup: earliest,
                 shield_hp: 0.0,
+                on_hit: None,
+                on_tick: None,
             };
             sim.add_gadget(g);
             if sim.debug {

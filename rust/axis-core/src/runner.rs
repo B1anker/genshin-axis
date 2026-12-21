@@ -23,6 +23,9 @@ impl Sim {
     pub fn core_tick(&mut self) {
         self.tick_constructs();
         self.tick_shields();
+        for key in 0..mod_key::END {
+            self.player_aura[key] = (self.player_aura[key] - self.player_aura_decay[key]).max(0.0);
+        }
         for e in 0..self.enemies.len() {
             self.enemy_tick(e);
         }
@@ -46,6 +49,10 @@ impl Sim {
     fn gadget_tick(&mut self, g: usize) {
         if !self.gadgets[g].alive {
             return;
+        }
+        if let Some(handler) = self.gadgets[g].on_tick.clone() {
+            (handler.borrow_mut())(self, g);
+            if !self.gadgets[g].alive { return; }
         }
         let kind = self.gadgets[g].kind;
         // Gadget.Tick(): duration decrement / expiry

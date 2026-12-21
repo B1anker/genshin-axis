@@ -112,6 +112,7 @@ fn bennett_field_tick(sim: &mut Sim, idx: usize, stats: Stats, first_tick: bool,
     if !sim.player_in_shape(&area) {
         return;
     }
+    sim.apply_self_infusion(Element::Pyro, 25.0, 126);
     let active = sim.active;
     let talent = char_talent(sim, idx, 2);
     let cons = sim.chars[idx].cons;
@@ -134,12 +135,8 @@ fn bennett_field_tick(sim: &mut Sim, idx: usize, stats: Stats, first_tick: bool,
         if cons >= 6 {
             let wc = sim.chars[active].weapon_class;
             if matches!(wc, WeaponClass::Claymore | WeaponClass::Spear | WeaponClass::Sword) {
-                sim.infusions[active] = Some(Infusion {
-                    key: "bennett-fire-weapon".into(),
-                    ele: Element::Pyro,
-                    tags: vec![tag::NORMAL, tag::EXTRA, tag::PLUNGE],
-                    expiry: (sim.f + 126) as f64,
-                });
+                sim.add_char_infusion(active, "bennett-fire-weapon", Element::Pyro,
+                    vec![tag::NORMAL, tag::EXTRA, tag::PLUNGE], 126, true);
             }
         }
         let amount: StatFn = Box::new(move |_, _| Some(m));
