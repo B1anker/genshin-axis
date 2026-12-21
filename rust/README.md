@@ -1,14 +1,15 @@
 # Axis Rust prototype (Phases 0-1)
 
 This directory contains the Rust prototype from `rust-migration-plan.md`: the
-core engine, gcsl subset, data tables, UI replay logs and a small set of kits.
+core engine, gcsl subset, data tables, UI replay logs and prototype kits.
 Phase 0 ported the Raiden National team (`raidenshogun`, `xingqiu`, `bennett`,
 `xiangling` with their weapons and `emblemofseveredfate` / `noblesseoblige`);
 phase 1 adds the traditional reaction core, the UI log streams and four
 element-trigger characters (`kaeya`, `sucrose`, `ningguang`, `collei`) for
-end-to-end differential coverage against Go. The Go engine remains the default
-production engine and the differential oracle; nothing in `lib/`, `ui/` or
-`server.ts` was switched.
+end-to-end differential coverage against Go. The Inazuma migration registers
+all 17 Inazuma characters with build and action smoke coverage. The Go engine
+remains the default production engine and the differential oracle; nothing in
+`lib/`, `ui/` or `server.ts` was switched.
 
 ## Workspace
 
@@ -81,17 +82,30 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits: 8 characters (`raidenshogun`, `xingqiu`, `bennett`,
-  `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`), 9 weapons (4 with
-  passives: `engulfinglightning`, `sacrificialsword`, `skywardblade`,
-  `thecatch`; 5 passive-less placeholders: `dullblade`, `apprenticesnotes`,
-  `huntersbow`, `magicguide`, `ravenbow`), and 2 sets (`emblemofseveredfate`,
-  `noblesseoblige`). Other inputs fail to parse or report an unknown kit.
+- Registered kits: 24 characters (the original 8 plus all 17 Inazuma
+  characters: `raidenshogun`, `aratakiitto`, `chiori`, `gorou`,
+  `kaedeharakazuha`, `kamisatoayaka`, `kamisatoayato`, `kirara`, `kujousara`,
+  `kukishinobu`, `sangonomiyakokomi`, `sayu`, `shikanoinheizou`, `thoma`,
+  `yaemiko`, `yoimiya`, `yumemizukimizuki`), 10 weapons (4 with passives:
+  `engulfinglightning`, `sacrificialsword`, `skywardblade`, `thecatch`; 6
+  passive-less placeholders: `dullblade`, `apprenticesnotes`, `huntersbow`,
+  `magicguide`, `ravenbow`, `wastergreatsword`), and 2 sets
+  (`emblemofseveredfate`, `noblesseoblige`). Other inputs fail to parse or
+  report an unknown kit.
+- All 17 Inazuma characters have smoke coverage for panel construction, replay,
+  positive damage, and execution of skill, burst and normal attacks. This is
+  not per-character numerical differential coverage against Go and does not
+  establish full Go parity.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),
   crystallize, bloom/hyperbloom/burgeon (including dendro cores and self-damage),
-  burning, and quicken/aggravate/spread. Lunar and stellar reactions are not
-  ported.
+  burning, and quicken/aggravate/spread. Lunar, stellar and revelation reaction
+  mechanics are not fully ported.
+- Shields currently expose status and `shield_hp` state but do not absorb
+  incoming damage; this particularly limits Kirara and Thoma. Yumemizuki
+  Mizuki's snacks use timed automatic triggers rather than full collision and
+  pickup mechanics. Some aimed shots, plunges, infusion timing and high-
+  constellation mechanics remain approximate or uncovered.
 - Replay emits the UI log streams used by `parseSample`/formula:
   `action`, `damage`, `calc`, `snapshot`, `character`, `status`, `energy`,
   `cooldown`, `element` and `weapon`. `damage`/`calc`/`snapshot`/`status`

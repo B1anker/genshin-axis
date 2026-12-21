@@ -19,6 +19,22 @@ SOURCES = {
     "sucrose": "engine/internal/characters/sucrose/zz_sucrose.dm.go",
     "ningguang": "engine/internal/characters/ningguang/zz_ningguang.dm.go",
     "collei": "engine/internal/characters/collei/zz_collei.dm.go",
+    "aratakiitto": "engine/internal/characters/itto/zz_aratakiitto.dm.go",
+    "chiori": "engine/internal/characters/chiori/zz_chiori.dm.go",
+    "gorou": "engine/internal/characters/gorou/zz_gorou.dm.go",
+    "kaedeharakazuha": "engine/internal/characters/kazuha/zz_kaedeharakazuha.dm.go",
+    "kamisatoayaka": "engine/internal/characters/ayaka/zz_kamisatoayaka.dm.go",
+    "kamisatoayato": "engine/internal/characters/ayato/zz_kamisatoayato.dm.go",
+    "kirara": "engine/internal/characters/kirara/zz_kirara.dm.go",
+    "kujousara": "engine/internal/characters/sara/zz_kujousara.dm.go",
+    "kukishinobu": "engine/internal/characters/kuki/zz_kukishinobu.dm.go",
+    "sangonomiyakokomi": "engine/internal/characters/kokomi/zz_sangonomiyakokomi.dm.go",
+    "sayu": "engine/internal/characters/sayu/zz_sayu.dm.go",
+    "shikanoinheizou": "engine/internal/characters/heizou/zz_shikanoinheizou.dm.go",
+    "thoma": "engine/internal/characters/thoma/zz_thoma.dm.go",
+    "yaemiko": "engine/internal/characters/yaemiko/zz_yaemiko.dm.go",
+    "yoimiya": "engine/internal/characters/yoimiya/zz_yoimiya.dm.go",
+    "yumemizukimizuki": "engine/internal/characters/mizuki/zz_yumemizukimizuki.dm.go",
 }
 
 
