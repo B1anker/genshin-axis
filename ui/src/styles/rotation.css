@@ -5,7 +5,7 @@
   --amber-ink: #ac6e13;
   --lane-height: clamp(58px, min(4.8vw, 6.8vh), 72px);
   --lane-height: round(nearest, clamp(58px, min(4.8vw, 6.8vh), 72px), 1px);
-  --tl-label-w: clamp(208px, 16vw, 244px);
+  --tl-label-w: clamp(224px, 17vw, 248px);
 }
 
 .lab-page .timeline-dock {
@@ -71,64 +71,162 @@
 }
 
 .lab-page .rotation-member-sealed {
-  --frost-fill-a: rgba(206, 246, 255, 0.24);
-  --frost-fill-b: rgba(110, 212, 244, 0.14);
-  --frost-fill-c: rgba(162, 232, 252, 0.22);
-  --frost-sheen: rgba(255, 255, 255, 0.28);
-  --frost-glow: #38b6dc;
-  --frost-rim: #2aa4ca;
-  --frost-core: #ffffff;
+  isolation: isolate;
 }
 
 .lab-page .rotation-frost-frame {
   position: absolute;
-  inset: 2px;
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
+  inset: 0 1px;
+  width: calc(100% - 2px);
+  height: 100%;
+  z-index: 1;
   pointer-events: none;
-  z-index: 15;
-  filter: drop-shadow(0 0 3px rgba(56, 182, 220, 0.38));
+  filter: drop-shadow(0 0 2px #65cbfb80);
 }
 
-.lab-page .rotation-face-sealed {
-  box-shadow:
-    0 0 0 1.5px #f0fdff,
-    0 0 0 3px #42bfe3,
-    0 0 8px rgba(66, 191, 227, 0.45);
-  filter: saturate(0.76) brightness(1.06) hue-rotate(-6deg);
+.lab-page .rotation-member-sealed .rotation-member-label {
+  height: 100%;
+  padding-inline: 7% 9%;
+  gap: 6px;
+  color: #214366;
+  text-shadow: 0 1px 1px #fff;
 }
 
-.lab-page .rotation-seal-pill {
-  padding: 1px 5px;
+.lab-page .rotation-member-sealed .rotation-member-info,
+.lab-page .rotation-snow {
+  z-index: 2;
+}
+
+.lab-page .rotation-member-sealed .rotation-share {
+  color: #335a7b;
+}
+
+.lab-page .rotation-member-sealed .rotation-face-sealed {
+  display: grid;
+  width: calc(var(--lane-height) * 0.88);
+  height: auto;
+  aspect-ratio: 1;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: polygon(27% 0, 100% 0, 100% 100%, 27% 100%, 0 73%, 0 27%);
+}
+
+.lab-page .rotation-face-sealed .face {
+  background: transparent;
+  filter: contrast(1.1);
+}
+
+/* With a clear portrait background, only show the initial if the image fails. */
+.lab-page .rotation-face-sealed > span:has(+ .face) {
+  visibility: hidden;
+}
+
+.lab-page .rotation-snow {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: #2879aa;
+  filter: drop-shadow(0 0 2px #fff);
+}
+
+.dark .lab-page .rotation-member-sealed .rotation-member-label {
+  color: #fff;
+  text-shadow: 0 1px 3px #153452;
+}
+
+.dark .lab-page .rotation-member-sealed .rotation-share,
+.dark .lab-page .rotation-snow {
+  color: #edffff;
+}
+
+.lab-page .rotation-member-sealed .rotation-member-label[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lab-page .timeline-seal-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  padding-inline: 5px;
+  background: color-mix(in srgb, var(--primary) 7%, var(--card));
+  color: var(--primary);
+  font-size: 11px;
+}
+
+.lab-page .timeline-seal-status button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
   border-radius: 4px;
-  background: rgba(42, 164, 202, 0.14);
-  color: #106680;
+  padding: 3px;
 }
 
-.dark .lab-page .rotation-member-sealed {
-  --frost-fill-a: rgba(130, 230, 255, 0.28);
-  --frost-fill-b: rgba(54, 154, 204, 0.22);
-  --frost-fill-c: rgba(100, 214, 248, 0.26);
-  --frost-sheen: rgba(255, 255, 255, 0.22);
-  --frost-glow: #6ee0ff;
-  --frost-rim: #9cf0ff;
-  --frost-core: #ffffff;
+.lab-page .timeline-seal-status button:hover {
+  background: var(--accent);
 }
 
-.dark .lab-page .rotation-frost-frame {
-  filter: drop-shadow(0 0 5px rgba(110, 224, 255, 0.55));
+.lab-page .timeline-track-scroll {
+  scrollbar-gutter: stable;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-anchor: none;
 }
 
-.dark .lab-page .rotation-face-sealed {
-  box-shadow:
-    0 0 0 1.5px #183b50,
-    0 0 0 3px #8be9ff,
-    0 0 10px rgba(139, 233, 255, 0.52);
+.lab-page .fx-stacked {
+  padding-bottom: 18px;
+  padding-left: 4px;
 }
 
-.dark .lab-page .rotation-seal-pill {
-  background: rgba(123, 220, 242, 0.2);
-  color: #b4f4ff;
+.lab-page .fx-stacked .fx-hit-value {
+  position: absolute;
+  left: 4px;
+  bottom: 3px;
+  max-width: calc(100% - 8px);
+  margin: 0;
+  text-align: left;
+  font-size: 10px;
+}
+
+.lab-page .fx-stacked .fx-name > span:first-child {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .lab-page .rotation-frost-reflection {
+    transform: translateX(2.5%);
+  }
+}
+
+@media (max-width: 760px) {
+  .lab-page .rotation-member-sealed .rotation-member-label {
+    gap: 2px;
+    padding-inline: 6px 7px;
+    font-size: 12px;
+  }
+  .lab-page .rotation-member-sealed .rotation-face-sealed {
+    width: 42px;
+    margin-top: 8px;
+  }
+  .lab-page .rotation-frost-reflection {
+    transform: translateX(6%);
+  }
+  .lab-page .rotation-member-sealed .rotation-filter-badge,
+  .lab-page .rotation-snow {
+    display: none;
+  }
+  .lab-page .timeline-seal-status {
+    flex-direction: column;
+    gap: 0;
+    line-height: 1.2;
+  }
+  .lab-page .timeline-seal-status button {
+    padding-block: 2px;
+  }
 }
 
 .lab-page .rotation-share {
@@ -189,7 +287,7 @@
 
 @media (max-width: 540px) {
   .lab-page .rotation-view {
-    --tl-label-w: 106px;
+    --tl-label-w: 120px;
   }
   .lab-page .rotation-face {
     display: none;
