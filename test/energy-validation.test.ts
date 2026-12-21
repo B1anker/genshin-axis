@@ -15,6 +15,25 @@ import { energyMarkdown } from '../scripts/validation/energy-report.ts'
 
 const runs = Object.fromEntries(data.runs.map((r) => [r.id, r]))
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, a + ' / ' + b)
+// Architecture-specific float noise differs in the last digits, so numbers are
+// compared with a tight relative tolerance while structure and other types stay exact.
+function nearEqual(actual, expected, path = '') {
+  if (typeof actual === 'number' && typeof expected === 'number') {
+    assert.ok(
+      Math.abs(actual - expected) <= 1e-9 * Math.max(1, Math.abs(actual), Math.abs(expected)),
+      path + ': ' + actual + ' / ' + expected,
+    )
+  } else if (Array.isArray(actual) || Array.isArray(expected)) {
+    assert.ok(Array.isArray(actual) && Array.isArray(expected), path + ' type')
+    assert.equal(actual.length, expected.length, path + ' length')
+    actual.forEach((v, i) => nearEqual(v, expected[i], path + '[' + i + ']'))
+  } else if (actual && expected && typeof actual === 'object' && typeof expected === 'object') {
+    assert.deepEqual(Object.keys(actual), Object.keys(expected), path + ' keys')
+    for (const k of Object.keys(actual)) nearEqual(actual[k], expected[k], path + '.' + k)
+  } else {
+    assert.equal(actual, expected, path)
+  }
+}
 const countQ = (r) => r.windows.filter((w) => w.cast).length
 const fav = (r) => r.ledger.events.filter((e) => e.favonius)
 const before = (r, until) => r.attempts.filter((a) => a.frame < until).map((a) => [a.id, a.frame, a.ability, a.crit])
@@ -55,7 +74,7 @@ test('unconditioned recordings reproduce identically in the historical observer'
   ]) {
     const trace = traceVideo({ ...cases[0], config }, historicalObserver())
     const ledger = energyLedger(trace, config, { seconds: data.duration })
-    assert.deepEqual(JSON.parse(JSON.stringify(ledger)), runs[key].ledger)
+    nearEqual(JSON.parse(JSON.stringify(ledger)), runs[key].ledger)
     assert.equal(runs[key].configSha256, createHash('sha256').update(config).digest('hex'))
   }
   const v = video.cases.find((c) => c.id === 'ice').video
