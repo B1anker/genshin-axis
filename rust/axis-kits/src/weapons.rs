@@ -142,6 +142,28 @@ pub fn init_weapon(sim: &mut Sim, idx: usize, key: &str, refine: i32) {
             });
             sim.add_attack_mod(idx, "the-catch", -1, false, amount);
         }
+        "magicguide" => {
+            let dmg = 0.09 + 0.03 * r;
+            let amount: AttackFn = Box::new(move |sim, _ci, _info, key, is_enemy| {
+                if !is_enemy {
+                    return None;
+                }
+                let enemy = (key - 1).max(0) as usize;
+                if enemy >= sim.enemies.len() {
+                    return None;
+                }
+                if ![mod_key::HYDRO, mod_key::ELECTRO, mod_key::CRYO]
+                    .iter()
+                    .any(|&m| sim.enemies[enemy].aura_dura(m) > ZERO_DUR)
+                {
+                    return None;
+                }
+                let mut st = new_stats();
+                st[DMG_P] = dmg;
+                Some(st)
+            });
+            sim.add_attack_mod(idx, "magic-guide", -1, false, amount);
+        }
         "favoniussword" => {
             let prob = 0.50 + r * 0.1;
             let cd = 810 - refine * 90;

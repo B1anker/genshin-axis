@@ -139,11 +139,16 @@ impl Sim {
                     }
                 }
                 Element::Electro => {
+                    // Overload, Superconduct (or Stellar Conduct), Electro-Charged,
+                    // Lunar-Charged, Quicken and Aggravate recover a particle every 5s.
                     for (ev, key) in [
                         (crate::events::EV_OVERLOAD, "electro-res-ol"),
                         (crate::events::EV_ELECTROCHARGED, "electro-res-ec"),
                         (crate::events::EV_SUPERCONDUCT, "electro-res-sc"),
                         (crate::events::EV_QUICKEN, "electro-res-qk"),
+                        (crate::events::EV_STELLAR_CONDUCT, "electro-res-ssc"),
+                        (crate::events::EV_LUNAR_CHARGED, "electro-res-lc"),
+                        (crate::events::EV_AGGRAVATE, "electro-res-ag"),
                     ] {
                         self.subscribe(ev, key, |sim, _ev| {
                             if sim.f < sim.electro_res_next {
@@ -154,6 +159,70 @@ impl Sim {
                             let delay = sim.chars[idx].particle_delay;
                             sim.queue_particle("electro-res", 1.0, Element::Electro, delay);
                         });
+                    }
+                }
+                Element::Cryo => {
+                    // +15% CR against enemies with a Cryo or Frozen aura. Shared stellar
+                    // and lunar hits apply the same bonus through the contributor hook.
+                    for idx in 0..self.chars.len() {
+                        let amount: AttackFn = Box::new(|sim, _ci, _info, target_key, is_enemy| {
+                            if !is_enemy {
+                                return None;
+                            }
+                            let e = sim.enemies.iter().position(|x| x.key == target_key && x.alive)?;
+                            if sim.enemies[e].has_aura(Element::Cryo) || sim.enemies[e].has_aura(Element::Frozen) {
+                                let mut m = new_stats();
+                                m[CR] = 0.15;
+                                Some(m)
+                            } else {
+                                None
+                            }
+                        });
+                        self.add_attack_mod(idx, "cryo-res", -1, false, amount);
+                    }
+                    self.subscribe_special_contrib("cryo-res-lunarcharge", |sim, enemy, ae| {
+                        if sim.enemies[enemy].has_aura(Element::Cryo) || sim.enemies[enemy].has_aura(Element::Frozen) {
+                            ae.snapshot.stats[CR] += 0.15;
+                        }
+                    });
+                }
+                Element::Anemo => {
+                    self.add_stam_percent_mod(Box::new(|_a| (-0.15, false)));
+                    for idx in 0..self.chars.len() {
+                        self.add_cooldown_mod(idx, "anemo-res-cd", -1, false, Box::new(|_a| -0.05));
+                    }
+                }
+                Element::Dendro => {
+                    for idx in 0..self.chars.len() {
+                        self.add_stat_mod(idx, "dendro-res-50", -1, false, EM, false, dendro_em_mod(50.0), None);
+                    }
+                    // Burning, Bloom, Lunar Bloom and Quicken: +30 EM; Aggravate and Spread: +20 EM.
+                    let two_el = move |sim: &mut Sim, ev: &crate::events::Event| {
+                        match ev {
+                            crate::events::Event::Burning { .. }
+                            | crate::events::Event::Bloom { .. }
+                            | crate::events::Event::LunarBloom { .. }
+                            | crate::events::Event::Quicken { .. } => {}
+                            _ => return,
+                        }
+                        for idx in 0..sim.chars.len() {
+                            sim.add_stat_mod(idx, "dendro-res-30", 6 * 60, true, EM, false, dendro_em_mod(30.0), None);
+                        }
+                    };
+                    for ev in [crate::events::EV_BURNING, crate::events::EV_BLOOM, crate::events::EV_LUNAR_BLOOM, crate::events::EV_QUICKEN] {
+                        self.subscribe(ev, "dendro-res", two_el);
+                    }
+                    let three_el = move |sim: &mut Sim, ev: &crate::events::Event| {
+                        match ev {
+                            crate::events::Event::Aggravate { .. } | crate::events::Event::Spread { .. } => {}
+                            _ => return,
+                        }
+                        for idx in 0..sim.chars.len() {
+                            sim.add_stat_mod(idx, "dendro-res-20", 6 * 60, true, EM, false, dendro_em_mod(20.0), None);
+                        }
+                    };
+                    for ev in [crate::events::EV_AGGRAVATE, crate::events::EV_SPREAD] {
+                        self.subscribe(ev, "dendro-res", three_el);
                     }
                 }
                 Element::Geo => {
@@ -421,4 +490,13 @@ impl Sim {
         self.emit(crate::events::Event::Initialize);
         Ok(())
     }
+}
+
+/// Dendro resonance elemental mastery buff.
+fn dendro_em_mod(em: f64) -> StatFn {
+    Box::new(move |_, _| {
+        let mut m = new_stats();
+        m[EM] = em;
+        Some(m)
+    })
 }

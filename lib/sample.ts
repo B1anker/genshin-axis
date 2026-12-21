@@ -41,6 +41,17 @@ const sharedFields = [
   'damage_grp_mult',
   'elevation_bonus',
 ]
+const sharedAmpFields = [
+  'pre_amp_dmg',
+  'melt_vape',
+  'reaction_type',
+  'em',
+  'em_bonus',
+  'react_bonus',
+  'react_mult',
+  'amp_mult_total',
+  'reaction_mods',
+]
 const calcFields = [
   ...sharedFields,
   'talent',
@@ -338,7 +349,11 @@ export function parseSample(sample: any, team?: any[]): Record<string, any> {
       if (!queue?.length) continue
       const { hit, position } = queue.shift()
       if (!queue.length) pending.delete(key)
-      const fields = hit.shared ? sharedFields : calcFields
+      const fields = hit.shared
+        ? data.melt_vape || data.amp_mult_total
+          ? [...sharedFields, ...sharedAmpFields]
+          : sharedFields
+        : calcFields
       hit.calc = Object.fromEntries(fields.filter((k) => k in data).map((k) => [k, data[k]]))
       if (team) {
         const initialEnemy = enemyInitialFromDetails(sample, hit.target)

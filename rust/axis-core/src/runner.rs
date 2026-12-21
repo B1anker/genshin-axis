@@ -48,7 +48,26 @@ impl Sim {
             return;
         }
         let kind = self.gadgets[g].kind;
-        // Gadget.Tick(): duration decrement / expiry
+        // Gadget.Tick(): think interval first, then duration decrement / expiry
+        if self.gadgets[g].think_interval > 0 && self.gadgets[g].on_think.is_some() {
+            let interval = self.gadgets[g].think_interval;
+            if self.gadgets[g].since_last_think < interval {
+                self.gadgets[g].since_last_think += 1;
+            }
+            if self.gadgets[g].since_last_think == interval {
+                self.gadgets[g].since_last_think = 0;
+                let mut cb = self.gadgets[g].on_think.take();
+                if let Some(f) = cb.as_mut() {
+                    f(self, self.gadgets[g].key);
+                }
+                if self.gadgets[g].alive {
+                    self.gadgets[g].on_think = cb;
+                }
+            }
+        }
+        if !self.gadgets[g].alive {
+            return;
+        }
         let mut expired = false;
         {
             let gd = &mut self.gadgets[g];
@@ -61,6 +80,10 @@ impl Sim {
         }
         if expired {
             self.gadgets[g].alive = false;
+            if let Some(cb) = self.gadgets[g].on_expiry.take() {
+                let key = self.gadgets[g].key;
+                cb(self, key);
+            }
             if kind == 1 {
                 let actor = self.gadgets[g].core_actor;
                 let pos = self.gadgets[g].pos;
@@ -93,7 +116,8 @@ impl Sim {
             }
         }
         self.gadgets[g].timer += 1;
-        if kind != 0 {
+        // Only Guoba-like gadgets flame on a timer; stellar gadgets just sit there.
+        if kind != 0 || self.gadgets[g].stellar.is_some() {
             return;
         }
         let timer = self.gadgets[g].timer;

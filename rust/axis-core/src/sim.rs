@@ -155,6 +155,19 @@ pub trait CharacterKit {
     fn next_queue_item_is_valid(&self, _sim: &Sim, _idx: usize, _action: Action) -> Option<Result<(), String>> {
         None
     }
+    // Go CharWrapper cooldown/charge overrides (templates dispatch back to the kit).
+    fn cooldown(&self, _sim: &Sim, _idx: usize, _action: Action) -> Option<i32> {
+        None
+    }
+    fn charges(&self, _sim: &Sim, _idx: usize, _action: Action) -> Option<i32> {
+        None
+    }
+    fn reset_action_cooldown(&mut self, _sim: &mut Sim, _idx: usize, _action: Action) -> bool {
+        false
+    }
+    fn reduce_action_cooldown(&mut self, _sim: &mut Sim, _idx: usize, _action: Action, _v: i32) -> bool {
+        false
+    }
     fn lunar_extra_hit_chance(&self, _sim: &Sim, _idx: usize, _reaction: &str) -> f64 {
         0.0
     }
@@ -344,6 +357,52 @@ pub struct Gadget {
     pub ele: Element,
     pub earliest_pickup: i32,
     pub shield_hp: f64,
+    /// Go `info.GadgetTyp`.
+    pub typ: i32,
+    /// Go `ThinkInterval` / `OnThinkInterval`: the think counter repeats this often.
+    pub think_interval: i32,
+    pub since_last_think: i32,
+    pub on_think: Option<Box<dyn FnMut(&mut Sim, i32)>>,
+    /// Only called when the gadget is explicitly killed.
+    pub on_kill: Option<Box<dyn FnOnce(&mut Sim, i32)>>,
+    /// Only called when the gadget dies from expiry.
+    pub on_expiry: Option<Box<dyn FnOnce(&mut Sim, i32)>>,
+    /// Stellar reaction gadgets (Polestar Field, Stellar Vortex); see `stellar.rs`.
+    pub stellar: Option<crate::stellar::StellarGadget>,
+}
+
+impl Gadget {
+    pub fn new(pos: Point, radius: f64, typ: i32) -> Self {
+        Gadget {
+            key: 0,
+            owner: 0,
+            pos,
+            radius,
+            direction: default_direction(),
+            alive: true,
+            duration: -1,
+            timer: 0,
+            src: 0,
+            info: AttackInfo::new(0, "", tag::NONE, Element::NoElement),
+            snapshot: Snapshot::empty(),
+            guoba_flame_range: 0.0,
+            callbacks: Vec::new(),
+            kind: 0,
+            core_actor: 0,
+            core_src: 0,
+            char_src: 0,
+            ele: Element::NoElement,
+            earliest_pickup: 0,
+            shield_hp: 0.0,
+            typ,
+            think_interval: 0,
+            since_last_think: 0,
+            on_think: None,
+            on_kill: None,
+            on_expiry: None,
+            stellar: None,
+        }
+    }
 }
 
 pub struct ActiveAction {
@@ -391,10 +450,52 @@ pub struct Construct {
     pub src: i32,
 }
 
+/// Go `shield.Type` (iota order).
+pub mod shield_type {
+    pub const CRYSTALLIZE: i32 = 0;
+    pub const NOELLE_SKILL: i32 = 1;
+    pub const NOELLE_A1: i32 = 2;
+    pub const ZHONGLI_JADE_SHIELD: i32 = 3;
+    pub const DIONA_SKILL: i32 = 4;
+    pub const BEIDOU_THUNDER_SHIELD: i32 = 5;
+    pub const BEIDOU_C1: i32 = 6;
+    pub const XINYAN_SKILL: i32 = 7;
+    pub const XINYAN_C2: i32 = 8;
+    pub const KAEYA_C4: i32 = 9;
+    pub const YANFEI_C4: i32 = 10;
+    pub const BELL: i32 = 11;
+    pub const YUNJIN_SKILL: i32 = 12;
+    pub const THOMA_SKILL: i32 = 13;
+    pub const CANDACE_SKILL: i32 = 14;
+    pub const LAYLA_SKILL: i32 = 15;
+    pub const BAIZHU_BURST: i32 = 16;
+    pub const KIRARA_SKILL: i32 = 17;
+    pub const TRAVELER_HYDRO_C4: i32 = 18;
+    pub const SIGEWINNE_C2: i32 = 19;
+    pub const LANYAN_SHIELD: i32 = 20;
+    pub const CITLALI_SKILL: i32 = 21;
+    pub const DAHLIA_BURST: i32 = 22;
+    pub const INEFFA_SKILL: i32 = 23;
+    pub const COLUMBINA_C1: i32 = 24;
+    pub const NICOLE_SKILL: i32 = 25;
+    pub const VALERIY_SKILL: i32 = 26;
+    pub const DANICA_SKILL: i32 = 27;
+}
+
+pub struct ShieldBonusMod {
+    pub key: String,
+    pub expiry: i32,
+    pub amount: Box<dyn Fn() -> (f64, bool)>,
+}
+
+/// Mirrors Go's `shield.Tmpl`: a shield with a type, an element and a HP pool.
 #[derive(Clone, Debug)]
 pub struct Shield {
     pub key: String,
+    /// -1 protects only the active character; otherwise a character index.
     pub target: i32,
+    pub owner: usize,
+    pub typ: i32,
     pub hp: f64,
     pub expiry: i32,
     pub ele: Element,
@@ -413,6 +514,7 @@ pub struct Sim {
     pub statuses: HashMap<String, StatusEntry>,
     pub constructs: Vec<Construct>,
     pub shields: Vec<Shield>,
+    pub shield_bonus_mods: Vec<ShieldBonusMod>,
     pub verdant_dew: i32,
     pub moonridge_dew: i32,
     pub partial_dew_count: i32,
@@ -456,6 +558,12 @@ pub struct Sim {
     pub queue: Vec<EvalAction>,
     pub collect_stats: bool,
     pub infusions: Vec<Option<Infusion>>,
+    /// Go `player.AirborneSource`: 0 = grounded; while airborne only plunges can follow.
+    pub airborne: i32,
+    /// Per character `JumpModified`: a jump upgraded mid-air by a Stellar Vortex.
+    pub jump_modified: Vec<i32>,
+    /// Go `Player.stamPercentMod`: (modifier, done flag).
+    pub stam_percent_mods: Vec<(Box<dyn Fn(Action) -> (f64, bool)>, Rc<std::cell::Cell<bool>>)>,
     pub star_resonance: bool,
     pub electro_res_next: i32,
     pub ended: bool,
@@ -516,6 +624,9 @@ impl Sim {
         };
         let collect_stats = true;
         let enemy_count = enemies.len();
+        // Go simulation/core.go: the Polestar Field pulse length is a core flag.
+        let mut custom_flags = HashMap::new();
+        custom_flags.insert("polestar-ms".to_string(), cfg.settings.polestar_ms as f64);
         Ok(Sim {
             rng: GoRand::new(seed),
             cfg,
@@ -524,11 +635,12 @@ impl Sim {
             seed,
             debug,
             flags,
-            custom_flags: HashMap::new(),
+            custom_flags,
             events: EventBus::new(),
             statuses: HashMap::new(),
             constructs: Vec::new(),
             shields: Vec::new(),
+            shield_bonus_mods: Vec::new(),
             verdant_dew: 0,
             moonridge_dew: 0,
             partial_dew_count: 0,
@@ -578,6 +690,9 @@ impl Sim {
             queue: Vec::new(),
             collect_stats,
             infusions: vec![None; n],
+            airborne: 0,
+            jump_modified: vec![0; n],
+            stam_percent_mods: Vec::new(),
             star_resonance: false,
             electro_res_next: 0,
             ended: false,
@@ -727,7 +842,7 @@ impl Sim {
             .filter_map(|(k, h)| h.as_ref().map(|cb| (k.clone(), cb.clone())))
             .collect();
         for (k, h) in hooks {
-            self.trace_hook_around(&k, "apply", ae, |sim, ae| {
+            self.trace_hook_around(&k, "event", ae, |sim, ae| {
                 let mut cb = h.borrow_mut();
                 cb(sim, enemy, ae);
             });
@@ -747,7 +862,7 @@ impl Sim {
             .filter_map(|(k, h)| h.as_ref().map(|cb| (k.clone(), cb.clone())))
             .collect();
         for (k, h) in hooks {
-            self.trace_hook_around(&k, "contrib", ae, |sim, ae| {
+            self.trace_hook_around(&k, "event", ae, |sim, ae| {
                 let mut cb = h.borrow_mut();
                 cb(sim, enemy, ae);
             });
@@ -767,7 +882,7 @@ impl Sim {
             .filter_map(|(k, h)| h.as_ref().map(|cb| (k.clone(), cb.clone())))
             .collect();
         for (k, h) in hooks {
-            self.trace_hook_around(&k, "hit", ae, |sim, ae| {
+            self.trace_hook_around(&k, "event", ae, |sim, ae| {
                 let mut cb = h.borrow_mut();
                 cb(sim, enemy, ae);
             });
@@ -890,6 +1005,7 @@ impl Sim {
     }
 
     // ---- shields ----
+    /// Keyed shield (Nod-Krai kits): an untyped shield refreshed under the same key.
     pub fn add_shield(&mut self, key: &str, target: i32, hp: f64, dur: i32, ele: Element) {
         let expiry = self.f + dur;
         if let Some(s) = self.shields.iter_mut().find(|s| s.key == key) {
@@ -898,17 +1014,61 @@ impl Sim {
             s.expiry = expiry;
             s.ele = ele;
         } else {
-            self.shields.push(Shield { key: key.to_string(), target, hp, expiry, ele });
+            self.shields.push(Shield { key: key.to_string(), target, owner: self.active, typ: -1, hp, expiry, ele });
         }
     }
-    pub fn player_is_shielded(&self) -> bool {
+    /// Go `Shields.Add`: a typed shield replaces the previous shield of the same type
+    /// and target, then every OnShielded listener runs.
+    pub fn add_typed_shield(&mut self, shd: Shield) {
+        let typ = shd.typ;
+        let target = shd.target;
+        match self.shields.iter().position(|s| s.typ == typ && s.target == target) {
+            Some(i) => self.shields[i] = shd,
+            None => self.shields.push(shd),
+        }
+        self.emit(Event::Shielded { typ, target });
+    }
+    pub fn shield_of_type(&self, typ: i32) -> Option<&Shield> {
+        self.shields.iter().find(|s| s.typ == typ)
+    }
+    pub fn character_is_shielded(&self, char: usize, active: usize) -> bool {
         let f = self.f;
-        let act = self.active as i32;
-        self.shields.iter().any(|s| s.expiry > f && s.hp > 0.0 && (s.target == -1 || s.target == act))
+        self.shields.iter().any(|s| {
+            s.expiry > f && s.hp > 0.0 && ((s.target == -1 && char == active) || s.target == char as i32)
+        })
+    }
+    pub fn player_is_shielded(&self) -> bool {
+        self.character_is_shielded(self.active, self.active)
     }
     pub fn tick_shields(&mut self) {
         let f = self.f;
+        let expired: Vec<i32> = self.shields.iter().filter(|s| s.expiry <= f || s.hp <= 0.0).map(|s| s.typ).collect();
         self.shields.retain(|s| s.expiry > f && s.hp > 0.0);
+        for typ in expired.into_iter().filter(|t| *t >= 0) {
+            self.emit(Event::ShieldBreak { typ });
+        }
+    }
+    /// Go `ShieldBonus`: active shield strength mods; a mod that reports done is dropped.
+    pub fn shield_bonus(&mut self) -> f64 {
+        let f = self.f;
+        let mut amt = 0.0;
+        self.shield_bonus_mods.retain_mut(|m| {
+            if m.expiry > f || m.expiry == -1 {
+                let (a, done) = (m.amount)();
+                amt += a;
+                return !done;
+            }
+            true
+        });
+        amt
+    }
+    pub fn add_shield_bonus_mod(&mut self, key: &str, dur: i32, f: Box<dyn Fn() -> (f64, bool)>) {
+        let expiry = if dur < 0 { -1 } else { self.f + dur };
+        let m = ShieldBonusMod { key: key.to_string(), expiry, amount: f };
+        match self.shield_bonus_mods.iter().position(|x| x.key == key) {
+            Some(i) => self.shield_bonus_mods[i] = m,
+            None => self.shield_bonus_mods.push(m),
+        }
     }
 
     // ---- heal ----
@@ -1563,6 +1723,11 @@ impl Sim {
         }
     }
     pub fn cooldown(&self, idx: usize, action: Action) -> i32 {
+        if let Some(k) = &self.chars[idx].kit {
+            if let Some(v) = k.cooldown(self, idx, action) {
+                return v;
+            }
+        }
         let cd = &self.chars[idx].cooldowns[action.index()];
         if cd.queue.is_empty() {
             return 0;
@@ -1570,6 +1735,11 @@ impl Sim {
         cd.started + cd.queue[0] - self.f
     }
     pub fn charges(&self, idx: usize, action: Action) -> i32 {
+        if let Some(k) = &self.chars[idx].kit {
+            if let Some(v) = k.charges(self, idx, action) {
+                return v;
+            }
+        }
         self.chars[idx].cooldowns[action.index()].charges
     }
     pub fn set_num_charges(&mut self, idx: usize, action: Action, n: i32) {
@@ -1579,6 +1749,12 @@ impl Sim {
         cd.additional = (n - 1).max(0);
     }
     pub fn reset_action_cooldown(&mut self, idx: usize, action: Action) {
+        let mut kit = self.chars[idx].kit.take();
+        let handled = kit.as_mut().map_or(false, |k| k.reset_action_cooldown(self, idx, action));
+        self.chars[idx].kit = kit;
+        if handled {
+            return;
+        }
         let a = action.index();
         let start = {
             let cd = &mut self.chars[idx].cooldowns[a];
@@ -1616,6 +1792,12 @@ impl Sim {
         }
     }
     pub fn reduce_action_cooldown(&mut self, idx: usize, action: Action, v: i32) {
+        let mut kit = self.chars[idx].kit.take();
+        let handled = kit.as_mut().map_or(false, |k| k.reduce_action_cooldown(self, idx, action, v));
+        self.chars[idx].kit = kit;
+        if handled {
+            return;
+        }
         let a = action.index();
         let cd = &self.chars[idx].cooldowns[a];
         if cd.charges == 1 + cd.additional {
@@ -1714,8 +1896,26 @@ impl Sim {
         }
     }
     pub fn abil_stam_cost(&self, idx: usize, action: Action, p: &HashMap<String, i32>) -> f64 {
-        let r = 1.0;
-        r * self.action_stam(idx, action, p)
+        // Go Player.AbilStamCost: the kit cost times the active stamina percent mods.
+        let mut pct = 0.0;
+        for (f, done) in self.stam_percent_mods.iter() {
+            if !done.get() {
+                let (amt, d) = f(action);
+                pct += amt;
+                if d {
+                    done.set(true);
+                }
+            }
+        }
+        (1.0 + pct) * self.action_stam(idx, action, p)
+    }
+    /// Go `Player.UseStam`: spend stamina for an action outside the default dash/charge path.
+    pub fn use_stam(&mut self, v: f64, _a: Action) {
+        self.stam = (self.stam - v).max(0.0);
+        self.last_stam_use = self.f;
+    }
+    pub fn add_stam_percent_mod(&mut self, f: Box<dyn Fn(Action) -> (f64, bool)>) {
+        self.stam_percent_mods.push((f, Rc::new(std::cell::Cell::new(false))));
     }
 
     // ---- animation / action execution ----
@@ -2126,6 +2326,26 @@ impl Sim {
             ("linnea", "yelan-n0") => 5,
             ("zibai", "xingqiu-n0") => 18,
             ("zibai", "yelan-n0") => 7,
+            ("kaeya", "xingqiu-n0") => 6,
+            ("collei", "xingqiu-n0") => 11,
+            // Go ningguang `xingqiuN0Delay`: depends on the previous jade attack type.
+            ("ningguang", "xingqiu-n0") => match self.ivar(idx, "prev_attack") {
+                0 => 15,
+                1 => 5,
+                2 => 13,
+                _ => 0,
+            },
+            ("sandrone", "xingqiu-n0") => 24,
+            ("sandrone", "yelan-n0") => 17,
+            ("odette", "xingqiu-n0") => 12,
+            ("vesna", "xingqiu-n0") => 9,
+            ("mitya", "xingqiu-n0") => 15,
+            ("mitya", "yelan-n0") => 14,
+            ("anastasya" | "valeriy", "xingqiu-n0") => 17,
+            ("danica", "xingqiu-n0") => 24,
+            ("danica", "yelan-n0") => 18,
+            ("alyosha", "xingqiu-n0") => 14,
+            ("vodyanitsa", "xingqiu-n0" | "yelan-n0") => 5,
             _ => 0,
         }
     }
@@ -2216,6 +2436,26 @@ impl Sim {
         self.gadgets.push(g);
         key
     }
+    /// Index of a freshly added gadget (Go gadgets are addressed by key).
+    pub fn add_gadget_indexed(&mut self, g: Gadget) -> usize {
+        let idx = self.gadgets.len();
+        self.add_gadget(g);
+        idx
+    }
+    /// Go `Gadget.Kill`: dead first, then the kill hook.
+    pub fn kill_gadget(&mut self, g: usize) {
+        if !self.gadgets[g].alive {
+            return;
+        }
+        self.gadgets[g].alive = false;
+        let key = self.gadgets[g].key;
+        if let Some(cb) = self.gadgets[g].on_kill.take() {
+            cb(self, key);
+        }
+    }
+    pub fn gadget_index_by_key(&self, key: i32) -> Option<usize> {
+        self.gadgets.iter().position(|g| g.key == key)
+    }
     pub fn heal(&mut self, caller: usize, target: usize, message: &str, src: f64, bonus: f64) {
         let max_hp = self.char_max_hp(target);
         let heal_bonus = self.heal_bonus(target);
@@ -2305,9 +2545,32 @@ impl Sim {
         fr[JUMP] = jlen;
         ActionInfo::abil(fr, jlen, AnimState::Dash)
     }
-    pub fn default_jump(&self, idx: usize) -> ActionInfo {
+    pub fn default_jump(&mut self, idx: usize) -> ActionInfo {
+        // 4/8 for claymore/bow/catalyst and 5/9 for sword/polearm
+        let sword_like = matches!(self.chars[idx].weapon_class, WeaponClass::Sword | WeaponClass::Spear);
+        let (low_plunge, high_plunge) = if sword_like { (5, 9) } else { (4, 8) };
+        let boosted = || {
+            let mut fr = init_abil_slice(60);
+            fr[LOW_PLUNGE] = low_plunge;
+            fr[HIGH_PLUNGE] = high_plunge;
+            ActionInfo::abil(fr, low_plunge, AnimState::Jump)
+        };
+        // A vortex that detonated in the last 5s upgrades this jump.
+        if self.core_status_duration(crate::stellar::STELLAR_SWIRL_AIRBORNE_BUFF) > 0 {
+            self.airborne = crate::stellar::airborne::STELLAR_SWIRL;
+            self.delete_core_status(crate::stellar::STELLAR_SWIRL_AIRBORNE_BUFF);
+            return boosted();
+        }
+        // A vortex that detonated while this jump was already under way boosts it too.
+        if self.jump_modified[idx] == crate::stellar::airborne::STELLAR_SWIRL
+            && self.airborne == crate::stellar::airborne::STELLAR_SWIRL
+        {
+            return boosted();
+        }
         let len = self.jump_length(idx);
-        ActionInfo::abil(init_abil_slice(len), len, AnimState::Jump)
+        let mut fr = init_abil_slice(len);
+        fr[INVALID] = 60;
+        ActionInfo::abil(fr, low_plunge, AnimState::Jump)
     }
     pub fn add_core_status(&mut self, key: &str, dur: i32) {
         self.statuses.insert(key.to_string(), StatusEntry { expiry: self.f + dur });
