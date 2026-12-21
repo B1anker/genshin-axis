@@ -20,6 +20,7 @@ import {
   MIN_SPAN_FRAMES,
   classifyWheelGesture,
   computeDamageStack,
+  frostLayout,
   panViewport,
   zoomViewport,
 } from '../ui/src/components/calculator/PixiTimeline.tsx'
@@ -324,6 +325,26 @@ test('matchHitEffects pairs active and snapshotted buffs and pickSpanJumpFrame p
   assert.equal(matchedHits?.has(h3), false)
 })
 
+test('frost stays anchored while the snowflake and release target adapt to the visible interval', () => {
+  const view = { start: 100, span: 200, width: 400, total: 600 }
+  const layout = (start: number, end: number) => frostLayout({ start, end }, view)
+  const left = layout(80, 120)
+  assert.equal(left.x0, -40)
+  assert.equal(left.snowflakeX, 20)
+  assert.equal(left.releaseX, 40)
+  assert.equal(layout(80, 108).releaseX, 16)
+  assert.equal(layout(80, 108).snowflakeX, null)
+  assert.equal(layout(80, 107).releaseX, null)
+  const right = layout(260, 330)
+  assert.equal(right.x1, 460)
+  assert.equal(right.snowflakeX, 360)
+  assert.equal(right.releaseX, null)
+  assert.equal(layout(80, 340).snowflakeX, 200)
+  const final = frostLayout({ start: 450, end: 600 }, { ...view, start: 400 })
+  assert.equal(final.openEnd, true)
+  assert.equal(final.releaseX, null)
+})
+
 test('timeline renders frost-seal state on sealed teammates and self-sealed archon at active frame', () => {
   const teamSealSample = {
     trace: { warning: 'no replay' },
@@ -338,6 +359,13 @@ test('timeline renders frost-seal state on sealed teammates and self-sealed arch
   assert.equal(teamHtml.match(/rotation-frost-frame/g)?.length, 2)
   assert.equal(teamHtml.match(/rotation-face-sealed/g)?.length, 2)
   assert.match(teamHtml, /冰封封存中/)
+  assert.equal(teamHtml.match(/跳至解封帧/g)?.length, 1)
+  assert.match(teamHtml, /解封 6\.00s/)
+  assert.match(teamHtml, /冰封 2人/)
+  const clipped = { ...teamSealSample, effects: teamSealSample.effects.map(e => ({ ...e, end: 3600 })) }
+  const endHtml = renderToStaticMarkup(createElement(TimelineView, { sample: clipped, chars: party, seconds: 60 }))
+  assert.match(endHtml, /持续至结束/)
+  assert.doesNotMatch(endHtml, /跳至解封帧/)
 
   const selfSealSample = {
     trace: { warning: 'no replay' },
@@ -351,6 +379,29 @@ test('timeline renders frost-seal state on sealed teammates and self-sealed arch
   assert.equal(selfHtml.match(/rotation-frost-frame/g)?.length, 1)
   assert.equal(selfHtml.match(/rotation-face-sealed/g)?.length, 1)
   assert.match(selfHtml, /慈爱自封中/)
+})
+
+test('the compact overview counts matches beyond its first seven rows and inside folded effects', () => {
+  const sample = {
+    trace: { warning: 'no replay' },
+    actions: [],
+    hits: [{
+      index: 2, element: 'electro', ability: 'skill', frame: 367, target: 1, damage: 9450,
+      applied: ['visible', 'hidden', 'constant'].map(key => ({
+        key, kind: 'skill', source: 2, label: key, detail: '元素精通 +120',
+      })),
+    }],
+    effects: ['visible', 'a', 'b', 'c', 'd', 'e', 'f', 'hidden', 'constant'].map((key, i) => ({
+      key, kind: 'skill', source: 2, recipient: 2,
+      label: key === 'visible' ? party[2].name + ' · 1阶突破天赋 · 基准承压测验' : key,
+      start: key === 'constant' ? 0 : 60 + i,
+      end: key === 'constant' ? 3600 : 400,
+    })),
+  }
+  const html = renderToStaticMarkup(createElement(TimelineView, { sample, chars: party, seconds: 60 }))
+  assert.match(html, /本击 3<span[^>]*> · 可见 1/)
+  assert.match(html, />基准承压测验<\/span>/)
+  assert.match(html, /常驻生效 \(1\)/)
 })
 
 test('editing another character after swapping teammates preserves valid unlocks (Venti hexerei=false & Cyno revelation=false)', () => {

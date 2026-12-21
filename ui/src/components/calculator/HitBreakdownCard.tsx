@@ -2,8 +2,8 @@ import React, { useMemo } from 'react'
 import { ChevronLeft, ChevronRight, Sparkle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ElementIcon } from './PartyArt'
-import { abilityName } from '@public/ability-names.ts'
-import { hitKind, hitLabel, hitSourceLabel, hitSourceName } from '@public/bonuses.ts'
+import { hitActionLabel } from './hitEffects'
+import { hitKind, hitLabel, hitSourceName } from '@public/bonuses.ts'
 import { damageFormula } from '@public/hit-formula.ts'
 import { elementNames, fmt, reactions } from '@public/ui.ts'
 
@@ -19,6 +19,14 @@ function formatStageValue(value: number, isBase: boolean, op?: string) {
     return abs >= 100 ? fmt(value) : numFmt.format(value)
   }
   return `×${multFmt.format(value)}`
+}
+
+function hitTitle(hit: any, char: any) {
+  const kind = hitKind(hit)
+  if (hit.shared || kind === 'transform') return hitLabel(hit)
+  const action = kind === 'ordinary' ? hitSourceName(hit, char) : hitActionLabel(hit, char)
+  const reaction = reactions[hit.reaction]
+  return reaction && reaction !== action ? action + ' · ' + reaction : action
 }
 
 function stageTooltip(stage: any, idx: number, hit: any) {
@@ -42,11 +50,57 @@ function stageTooltip(stage: any, idx: number, hit: any) {
   return lines.join('\n')
 }
 
+export function FrameHitPicker({ hits, selectedHit, chars, names, onSelectHit }: {
+  hits: any[]
+  selectedHit: number
+  chars: any[]
+  names: string[]
+  onSelectHit: (h: any) => void
+}) {
+  const hit = hits[selectedHit] ?? hits[0]
+  const mixedActors = hits.some(h => h.index !== hit.index)
+  const mixedTargets = hits.some(h => h.target !== hit.target)
+  const mixedReactions = hits.some(h => h.reaction !== hit.reaction)
+  return (
+    <div role="group" aria-label="同帧命中" className="flex min-w-0 max-w-full items-center gap-1 overflow-x-auto overflow-y-hidden rounded-lg bg-muted/75 p-0.5 thin-scrollbar">
+      <span className="shrink-0 px-1.5 text-[10.5px] text-muted-foreground">
+        同帧 {hits.length} 击
+      </span>
+      {hits.map((h, hi) => {
+        const active = hi === selectedHit
+        const actor = h.shared ? '多人共算' : names[h.index]
+        const title = hitTitle(h, chars[h.index])
+        return (
+          <button
+            key={hi}
+            type="button"
+            aria-pressed={active}
+            aria-label={`${actor} · ${title} · 目标 ${h.target} · ${fmt(h.damage)}`}
+            onClick={() => onSelectHit(h)}
+            className={cn(
+              'cursor-pointer whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors',
+              active
+                ? 'bg-primary text-primary-foreground shadow-xs'
+                : 'text-muted-foreground hover:bg-card hover:text-foreground'
+            )}
+          >
+            {hi + 1} · {mixedActors && actor + ' · '}
+            {mixedReactions ? title : hitActionLabel(h, chars[h.index])}
+            {mixedTargets && ' · 目标 ' + h.target} {fmt(h.damage)}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 export function HitBreakdownCard({
   hit,
   hits = [],
   selectedHit = 0,
   frame = hit.frame,
+  isPrevious = false,
+  showHitPicker = true,
   chars,
   names,
   hasPrev = false,
@@ -60,6 +114,8 @@ export function HitBreakdownCard({
   hits?: any[]
   selectedHit?: number
   frame?: number
+  isPrevious?: boolean
+  showHitPicker?: boolean
   chars: any[]
   names: string[]
   hasPrev?: boolean
@@ -74,13 +130,8 @@ export function HitBreakdownCard({
   const hitElement = hit.element || chars[hit.index]?.element
   const formula: any = useMemo(() => damageFormula(hit, names), [hit, names])
   const actorName = hit.shared ? '多人共算' : names[hit.index]
-  const sourceTitle = !hit.shared && kind === 'ordinary'
-    ? hitSourceName(hit, chars[hit.index]) +
-      (reactions[hit.reaction] ? ' · ' + reactions[hit.reaction] : '')
-    : reactions[hit.ability] ||
-      (kind === 'ordinary'
-        ? hitSourceName(hit, chars[hit.index])
-        : hitLabel(hit) || abilityName(chars[hit.index]?.id, hit.ability, hit.tag))
+  const sourceTitle = hitTitle(hit, chars[hit.index])
+
 
   return (
     <div className="text-xs">
@@ -113,11 +164,11 @@ export function HitBreakdownCard({
 
         <button
           type="button"
-          onClick={onDetail}
-          title="查看代入公式与复算差值"
+          onClick={isPrevious && onSelectHit ? () => onSelectHit(hit) : onDetail}
+          title={isPrevious && onSelectHit ? '定位到上一击' : '查看代入公式与复算差值'}
           className="shrink-0 cursor-pointer rounded-md bg-accent px-2 py-0.5 text-[11.5px] font-semibold tabular-nums text-accent-foreground transition-colors hover:brightness-95"
         >
-          {clock(frame)} · {frame} 帧
+          {isPrevious && (onSelectHit ? '回看上一击 · ' : '上一击 · ')}{clock(frame)} · {frame} 帧
         </button>
 
         <div className={cn('flex min-w-0 items-center gap-1.5', hitElement)}>
@@ -167,31 +218,9 @@ export function HitBreakdownCard({
         </div>
       </div>
 
-      {hits.length > 1 && onSelectHit && (
-        <div className="mt-1.5 flex min-w-0 max-w-full items-center gap-1 overflow-x-auto overflow-y-hidden rounded-lg bg-muted/75 p-0.5 thin-scrollbar">
-          <span className="shrink-0 px-1.5 text-[10.5px] text-muted-foreground">
-            同帧 {hits.length} 击
-          </span>
-          {hits.map((h, hi) => {
-            const active = hi === selectedHit
-            return (
-              <button
-                key={hi}
-                type="button"
-                aria-pressed={active}
-                aria-label={`${names[h.index]} · ${hitSourceLabel(h, chars[h.index])} · 目标 ${h.target} · ${fmt(h.damage)}`}
-                onClick={() => onSelectHit(h)}
-                className={cn(
-                  'cursor-pointer whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors',
-                  active
-                    ? 'bg-primary text-primary-foreground shadow-xs'
-                    : 'text-muted-foreground hover:bg-card hover:text-foreground'
-                )}
-              >
-                {hi + 1} · {hitSourceLabel(h, chars[h.index])} {fmt(h.damage)}
-              </button>
-            )
-          })}
+      {showHitPicker && hits.length > 1 && onSelectHit && (
+        <div className="mt-1.5">
+          <FrameHitPicker hits={hits} selectedHit={selectedHit} chars={chars} names={names} onSelectHit={onSelectHit} />
         </div>
       )}
 

@@ -279,7 +279,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 key={i}
                 type="button"
                 title={`定位坠日斩 · 第 ${h.frame} 帧`}
-                onClick={() => onJump(h.frame)}
+                onClick={() => onJump(h.frame, h)}
                 className="group grid w-full cursor-pointer grid-cols-[120px_1fr_auto] items-baseline gap-2 rounded-md px-1.5 py-1 text-left text-xs transition-colors hover:bg-white"
               >
                 <span className="text-primary group-hover:underline">
@@ -379,7 +379,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 key={`${h.frame}-${h.index}-${idx}`}
                 type="button"
                 title={`跳至第 ${h.frame} 帧 · ${ability}`}
-                onClick={() => onJump(h.frame)}
+                onClick={() => onJump(h.frame, h)}
                 className="grid w-full cursor-pointer grid-cols-[55px_minmax(0,1fr)_minmax(70px,30%)] md:grid-cols-[64px_minmax(0,1fr)_minmax(0,1.16fr)_minmax(0,.96fr)_82px] items-center gap-2.5 border-b border-[#e6edef] px-3 py-2.5 text-left text-[13px] transition-colors hover:bg-[#f4faf9]"
               >
                 <span className="font-medium text-primary">

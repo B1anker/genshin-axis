@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import type { FillGradient, Graphics } from 'pixi.js'
 import { hitKind, hitSourceLabel } from '@public/bonuses.ts'
 import { hitLevels, turnLabel } from '@public/timeline.ts'
 import { fmt } from '@public/ui.ts'
+import { frostGlint, frostIce } from './FrostSealFrame'
 
 export const MIN_SPAN_FRAMES = 120
 
@@ -351,137 +353,129 @@ function sameRotationHover(a: HoverTarget | null, b: HoverTarget | null) {
   return false
 }
 
-function drawFrostStar(
-  gfx: any,
-  cx: number,
-  cy: number,
-  r: number,
-  glowColor: number,
-  alpha: number
+const SEAL_STAR_MIN_WIDTH = 16
+const SEAL_STAR_RADIUS = 7
+
+// Keep the prism anchored to time. Only the snowflake moves to the middle
+// of the visible piece. A missing release star must have no click target.
+export function frostLayout(
+  seal: { start: number; end: number },
+  { start, span, total, width }: { start: number; span: number; total: number; width: number }
 ) {
-  const outerPts = starPoly(cx, cy, r + 1.6, (r + 1.6) * 0.26)
-  gfx.poly(outerPts).fill({ color: glowColor, alpha: alpha * 0.45 })
-  const pts = starPoly(cx, cy, r, r * 0.26)
-  gfx
-    .poly(pts)
-    .fill({ color: 0xffffff, alpha })
-    .stroke({ width: 0.8, color: glowColor, alpha: alpha * 0.85 })
+  const openEnd = seal.end >= total
+  const x0 = ((seal.start - start) * width) / span
+  const x1 = ((Math.min(seal.end, total) - start) * width) / span
+  const visibleLeft = Math.max(0, x0)
+  const visibleWidth = Math.max(0, Math.min(width, x1) - visibleLeft)
+  return {
+    x0, x1, openEnd, visibleWidth,
+    snowflakeX: visibleWidth >= 24 ? visibleLeft + visibleWidth / 2 : null,
+    releaseX: !openEnd && x1 <= width && visibleWidth >= SEAL_STAR_MIN_WIDTH ? x1 : null,
+  }
+}
+
+// A six-branched ice crystal in the action band leaves the lower hit markers clear.
+function drawSnowflake(gfx: Graphics, cx: number, cy: number, r: number, dark: boolean) {
+  for (const halo of [true, false]) {
+    for (let i = 0; i < 6; i++) {
+      const angle = (Math.PI * i) / 3
+      const dx = r * Math.sin(angle)
+      const dy = r * Math.cos(angle)
+      gfx.moveTo(cx, cy).lineTo(cx + dx, cy + dy)
+      for (const dir of [-1, 1]) {
+        gfx
+          .moveTo(cx + dx * 0.54, cy + dy * 0.54)
+          .lineTo(cx + dx * 0.78 + dir * dy * 0.26, cy + dy * 0.78 - dir * dx * 0.26)
+      }
+    }
+    gfx.stroke({
+      width: halo ? 3 : 1.4,
+      color: dark !== halo ? 0xf0ffff : 0x246da0,
+      alpha: halo ? 0.72 : 0.95,
+      cap: 'round',
+    })
+  }
 }
 
 function drawFrostPrism(
-  gfx: any,
-  x0: number,
-  x1: number,
+  gfx: Graphics,
+  layout: ReturnType<typeof frostLayout>,
   y0: number,
   y1: number,
-  clipLeft: boolean,
-  clipRight: boolean,
-  fillGrad: any,
-  opts: { dark: boolean; active: boolean; hovered: boolean }
+  opts: { ice: FillGradient; glint: FillGradient; width: number; dark: boolean; active: boolean; hovered: boolean }
 ) {
-  const w = Math.max(3, x1 - x0)
-  const h = Math.max(12, y1 - y0)
+  const { x0, x1, openEnd, visibleWidth, snowflakeX, releaseX } = layout
+  const w = x1 - x0
+  const h = y1 - y0
+  if (w <= 0 || h <= 0) return
   const cy = (y0 + y1) / 2
-  const tipL = clipLeft ? 0 : Math.min(9, w * 0.22, h * 0.34)
-  const tipR = clipRight ? 0 : Math.min(9, w * 0.22, h * 0.34)
-  const glowColor = opts.dark ? 0x6ce0ff : 0x38b6dc
-  const rimColor = opts.dark ? 0x9ef0ff : 0x269fc4
-  const boost = opts.hovered ? 1.2 : opts.active ? 1.05 : 0.82
+  const tip = Math.min(h * 0.45, w * 0.16)
+  const left = x0 + tip
+  const right = openEnd ? x1 : x1 - tip
+  const innerW = right - left
+  const rim = opts.dark ? 0x80e6ff : 0x52afe3
+  const strength = opts.hovered ? 1 : opts.active ? 0.94 : 0.68
+  const outline = [left, y0, right, y0, x1, cy, right, y1, left, y1, x0, cy]
+  const facet = (points: number[], color: number, alpha: number) =>
+    gfx.poly(points).fill({ color, alpha: alpha * strength })
+  const glint = (points: number[], alpha = 1) =>
+    gfx.poly(points).fill({ fill: opts.glint, alpha: alpha * strength })
 
-  const pts: number[] = []
-  if (tipL > 0) {
-    pts.push(x0, cy, x0 + tipL, y0)
-  } else {
-    pts.push(x0, y0)
-  }
-  if (tipR > 0) {
-    pts.push(x1 - tipR, y0, x1, cy, x1 - tipR, y1)
-  } else {
-    pts.push(x1, y0, x1, y1)
-  }
-  if (tipL > 0) {
-    pts.push(x0 + tipL, y1)
-  } else {
-    pts.push(x0, y1)
-  }
-
-  // 1. Translucent crystal glacier glass fill
-  gfx
-    .poly(pts)
-    .fill({ fill: fillGrad, alpha: (opts.dark ? 0.26 : 0.24) * boost })
-
-  // 2. Diagonal glass-facet refraction sheen (single crisp crystal light slash, no barber stripes)
-  const innerL = x0 + tipL + 2
-  const innerR = x1 - tipR - 2
-  const innerW = innerR - innerL
-  if (innerW > 14) {
-    const sx = innerL + innerW * 0.28
-    const shift = Math.min(innerW * 0.32, h * 0.42)
-    const bandW = Math.min(14, innerW * 0.22)
-    const a1 = clamp(sx, innerL, innerR)
-    const a2 = clamp(sx + bandW, innerL, innerR)
-    const b2 = clamp(sx + shift + bandW, innerL, innerR)
-    const b1 = clamp(sx + shift, innerL, innerR)
-    if (a2 > a1 && b2 > b1) {
-      gfx
-        .poly([a1, y0 + 1, a2, y0 + 1, b2, y1 - 1, b1, y1 - 1])
-        .fill({ color: 0xffffff, alpha: (opts.dark ? 0.14 : 0.26) * boost })
-      gfx
-        .moveTo(a1, y0 + 1)
-        .lineTo(b1, y1 - 1)
-        .stroke({ width: 1, color: 0xffffff, alpha: (opts.dark ? 0.36 : 0.55) * boost })
+  // The empty track needs a little of the reflected blue that the portrait supplies.
+  facet(outline, 0x60c5fb, opts.dark ? 0.17 : 0.22)
+  gfx.poly(outline).fill({ fill: opts.ice, alpha: strength })
+  if (w >= 32) {
+    // Narrow bevels at the ends leave the lower hit strip clear.
+    for (const sign of [1, -1]) {
+      if (sign < 0 && openEnd) continue
+      const x = sign > 0 ? left : right
+      const t = tip * sign
+      const apex = x - t
+      glint([apex, cy, x, y0, x + t * 0.78, y0, x - t * 0.16, y0 + h * 0.21, x - t * 0.28, cy])
+      facet([apex, cy, x - t * 0.23, cy - h * 0.13, x, y1], 0x59b8ef, 0.28)
+      glint([x - t * 0.62, cy + h * 0.2, x + t * 0.28, y1 - h * 0.16, x + t * 1.1, y1, x, y1])
+      facet([x, y0, x - t * 0.28, y0 + h * 0.26, x - t * 0.1, cy], 0xf5ffff, 0.85)
     }
   }
 
-  // 3. Double-layered luminous crystal border (outer cyan glow -> crisp rim -> white inner bevel)
-  gfx.poly(pts).stroke({
-    width: opts.hovered ? 4.4 : 3.2,
-    color: glowColor,
-    alpha: (opts.dark ? 0.36 : 0.26) * boost,
-  })
-  gfx.poly(pts).stroke({
-    width: opts.hovered ? 1.9 : 1.5,
-    color: rimColor,
-    alpha: Math.min(1, 0.85 * boost),
-  })
-  gfx.poly(pts).stroke({
-    width: 0.85,
-    color: 0xffffff,
-    alpha: Math.min(1, (opts.dark ? 0.92 : 0.82) * boost),
-  })
-
-  // 4. Faceted crystal corner notches (matching the sharp inner ice shards of the in-game frame)
-  const notch = Math.min(5, h * 0.14)
-  if (tipL > 3 && innerW > 8) {
-    gfx
-      .moveTo(x0 + tipL, y0)
-      .lineTo(x0 + tipL + notch * 0.8, y0 + notch)
-      .lineTo(x0 + tipL - notch * 0.3, y0 + notch * 0.6)
-      .stroke({ width: 1, color: 0xffffff, alpha: 0.72 * boost })
-    gfx
-      .moveTo(x0 + tipL, y1)
-      .lineTo(x0 + tipL + notch * 0.8, y1 - notch)
-      .lineTo(x0 + tipL - notch * 0.3, y1 - notch * 0.6)
-      .stroke({ width: 1, color: 0xffffff, alpha: 0.72 * boost })
-  }
-  if (tipR > 3 && innerW > 8) {
-    gfx
-      .moveTo(x1 - tipR, y0)
-      .lineTo(x1 - tipR - notch * 0.8, y0 + notch)
-      .stroke({ width: 1, color: 0xffffff, alpha: 0.72 * boost })
-    gfx
-      .moveTo(x1 - tipR, y1)
-      .lineTo(x1 - tipR - notch * 0.8, y1 - notch)
-      .stroke({ width: 1, color: 0xffffff, alpha: 0.72 * boost })
+  // Keep reflections at crystal scale even when a seal spans several screens.
+  if (innerW >= 48) {
+    const count = Math.max(1, Math.round(innerW / (h * 5.3)))
+    const step = innerW / count
+    for (let i = 0; i < count; i++) {
+      const x = left + step * i
+      if (x > opts.width || x + step < 0) continue
+      const a = x + step * (i % 2 ? 0.24 : 0.08)
+      const d = Math.min(h * (i % 2 ? 0.75 : 0.55), step * 0.3)
+      const b = x + step * (i % 2 ? 0.9 : 0.8)
+      facet([a, y0, a + d * 1.24, y0, a + d * 0.63, y0 + h * 0.19, a + d, y1], 0x54b5f2, 0.35)
+      glint([a, y0, a + d * 0.8, y0, a + d * 0.46, y0 + h * 0.18, a + d * 1.14, y1, a + d * 0.23, cy])
+      facet([a, y0, a + d * 0.16, y0, a + d * 0.34, cy, a + d * 1.14, y1, a + d * 0.23, cy], 0xffffff, 0.78)
+      facet([b - d * 0.7, y0, b + d * 0.6, y0, b + d * 0.19, y0 + h * 0.21, b + d * 0.57, y1], 0x58b0ec, 0.35)
+      glint([b - d * 0.65, y0, b + d * 0.16, y0, b - d * 0.17, y0 + h * 0.2, b + d * 0.49, y1, b - d * 0.43, cy], 0.72)
+      glint([b - d * 1.65, y1, b, y1 - h * 0.16, b - d * 0.46, y1])
+      gfx.circle(a + d * 0.81, y0 + h * 0.25, 1.25).fill({ color: 0xffffff, alpha: strength })
+      gfx.circle(b - d * 0.65, y0 + h * 0.39, 1).fill({ color: 0xffffff, alpha: strength })
+    }
   }
 
-  // 5. Sparkling 4-pointed ice stars at the freeze (left) & unseal (right) prism tips
-  const starR = opts.hovered ? 5.6 : 4.8
-  if (!clipLeft && w >= 10) {
-    drawFrostStar(gfx, x0, cy, starR, glowColor, Math.min(1, 0.96 * boost))
+  if (snowflakeX != null) {
+    const r = Math.min(10, h * 0.19, visibleWidth * 0.21)
+    drawSnowflake(gfx, snowflakeX, y0 + h * 0.34, r, opts.dark)
   }
-  if (!clipRight && w >= 10) {
-    drawFrostStar(gfx, x1, cy, starR, glowColor, Math.min(1, 0.96 * boost))
+
+  // Soft cyan rim with a bright white core. Reserve the large star for release.
+  gfx.poly(outline).stroke({ width: opts.hovered ? 6 : 5, color: rim, alpha: strength * 0.29, join: 'round' })
+  gfx.poly(outline).stroke({ width: 3.5, color: rim, alpha: strength * 0.6, join: 'round' })
+  gfx.poly(outline).stroke({ width: 1.7, color: 0xf4ffff, alpha: 0.98, join: 'round' })
+  if (w > 60) {
+    facet(starPoly(left, y0 + 2, 5, 1.4), 0xffffff, 1)
+    if (!openEnd) facet(starPoly(right, y1 - 2, 4, 1.3), 0xffffff, 0.98)
+  }
+  if (releaseX != null) {
+    const r = opts.hovered ? SEAL_STAR_RADIUS + 1 : SEAL_STAR_RADIUS
+    gfx.poly(starPoly(releaseX, cy, r + 2, 4)).fill({ color: rim, alpha: 0.4 })
+    gfx.poly(starPoly(releaseX, cy, r, 2.4)).fill(0xffffff).stroke({ width: 1.15, color: opts.dark ? rim : 0x3884b4 })
   }
 }
 
@@ -654,7 +648,7 @@ export function PixiRotationCanvas({
   hoverBus?: HoverBus | null
   onViewportChange: (nextStart: number, nextSpan?: number) => void
   onInspectFrame: (frame: number, focusKey?: string | null) => void
-  onSelectHit: (frame: number, hit: any) => void
+  onSelectHit: (frame: number, hit: any, viaHover?: boolean) => void
   onCenterFrame: () => void
 }) {
   const hostRef = useRef<HTMLDivElement | null>(null)
@@ -680,6 +674,12 @@ export function PixiRotationCanvas({
     totalHeightOverride && totalHeightOverride > 0 ? totalHeightOverride : fallbackHeight
   )
   const end = Math.min(total, start + span)
+  const visibleSeals = useMemo(
+    () => seals
+      .filter(s => s.end > start && s.start < end)
+      .map(seal => ({ seal, layout: frostLayout(seal, { start, span, total, width }) })),
+    [seals, start, end, span, total, width]
+  )
 
   const pixiStateRef = useRef<{
     app: any
@@ -691,7 +691,7 @@ export function PixiRotationCanvas({
     labelsLayer: any
     textPool: any[]
     badgeText: any
-    gradients: Map<string, any>
+    gradients: Map<string | typeof frostIce, FillGradient>
   } | null>(null)
 
   const drawRef = useRef<() => void>(() => {})
@@ -997,11 +997,17 @@ export function PixiRotationCanvas({
       const rowPitch = rowCount === 1 ? Math.min(13, stripH) : Math.min(13.5, stripH / 2)
       const bandTop = stripTop + Math.max(0, (stripH - rowPitch * rowCount) / 2)
       const baseH = clamp(rowPitch - 2, 5.5, 9.5)
+      const laneSeals = visibleSeals.filter(({ seal }) => seal.recipient === lane)
 
       for (const k of kept) {
         const y = bandTop + k.row * rowPitch + (rowPitch - baseH) / 2
         const dmgScale =
           0.78 + 0.28 * Math.sqrt(clamp((Number(k.entry.hit.damage) || 0) / peakDamage, 0, 1))
+        // Give small hits a contrasting edge where the pale ice would wash them out.
+        const sealed = laneSeals.some(({ seal }) => seal.start <= k.entry.frame && k.entry.frame < seal.end)
+        const style = sealed && k.style.edge != null
+          ? { ...k.style, edge: paletteOf(k.entry.hit.element || chars[lane]?.element, dark).tone }
+          : k.style
         items.push({
           lane,
           frame: k.entry.frame,
@@ -1018,7 +1024,7 @@ export function PixiRotationCanvas({
           clusterDamage: k.clusterDamage,
           folded: k.folded,
           hiddenCount: k.hiddenCount,
-          style: k.style,
+          style,
           crit: !!k.entry.hit.crit,
           active: k.active,
         })
@@ -1027,6 +1033,7 @@ export function PixiRotationCanvas({
     return items
   }, [
     hitFrames,
+    visibleSeals,
     width,
     damageHeight,
     span,
@@ -1401,19 +1408,18 @@ export function PixiRotationCanvas({
       }
     }
 
-    // 4. Hit / Damage markers inside each character lane (and shared lane when present)
-    const getGradient = (top: number, bottom: number) => {
-      const key = `${top.toString(16)}-${bottom.toString(16)}`
+    // Reuse the two frost gradients at every zoom level.
+    const getGradient = (top: number | typeof frostIce, bottom?: number) => {
+      const key = typeof top === 'number' ? top + '-' + bottom : top
       let g = ctx.gradients.get(key)
       if (!g) {
         g = new PIXI.FillGradient({
           type: 'linear',
           start: { x: 0, y: 0 },
           end: { x: 0, y: 1 },
-          colorStops: [
-            { offset: 0, color: top },
-            { offset: 1, color: bottom },
-          ],
+          colorStops: typeof top === 'number'
+            ? [{ offset: 0, color: top }, { offset: 1, color: bottom }]
+            : top,
           textureSpace: 'local',
         })
         ctx.gradients.set(key, g)
@@ -1421,33 +1427,32 @@ export function PixiRotationCanvas({
       return g
     }
 
-    // 3b. Cryo Archon crystalline ice-prism freeze overlay directly encasing sealed lanes (no fake action pill)
-    if (seals.length > 0) {
-      const frostGrad = getGradient(dark ? 0x6fe3ff : 0xd6f7ff, dark ? 0x246b8f : 0x74d4f2)
-      for (const s of seals) {
+    // Draw on the grid, below both the foreground actions and the off-field hits.
+    if (visibleSeals.length > 0) {
+      const ice = getGradient(frostIce)
+      const glint = getGradient(frostGlint)
+      for (const { seal: s, layout } of visibleSeals) {
         const lane = s.recipient
         if (lane == null || lane < 0 || lane >= chars.length) continue
-        if (s.end <= start || s.start >= end) continue
-        const laneTop = resolvedRowBottoms[lane]
-        const laneBottom = resolvedRowBottoms[lane + 1]
-        const x0 = clamp(((s.start - start) / span) * width, 0, width)
-        const x1 = clamp(((s.end - start) / span) * width, 0, width)
-        const isLit = s.start <= f && f < s.end
-        const isHov = hovered?.kind === 'seal' && hovered.seal === s
+        // Let the canvas clip the real prism so its facets stay fixed when panning.
         drawFrostPrism(
-          barsGfx,
-          x0,
-          x1,
-          laneTop + 3,
-          laneBottom - 3,
-          s.start < start,
-          s.end > end,
-          frostGrad,
-          { dark, active: isLit, hovered: isHov }
+          gridGfx,
+          layout,
+          resolvedRowBottoms[lane] + 3,
+          resolvedRowBottoms[lane + 1] - 3,
+          {
+            ice,
+            glint,
+            width,
+            dark,
+            active: s.start <= f && f < s.end,
+            hovered: hovered?.kind === 'seal' && hovered.seal === s,
+          }
         )
       }
     }
 
+    // 4. Hit / Damage markers inside each character lane (and shared lane when present)
     const hasHitHighlight = Boolean(highlightedHits && highlightedHits.size > 0)
     const projHaloColor = fxColorOf(projectedKind, projectedTone, dark)
 
@@ -1656,7 +1661,7 @@ export function PixiRotationCanvas({
     projectedTone,
     highlightedOwnerIndex,
     highlightedHits,
-    seals,
+    visibleSeals,
     dark,
   ])
 
@@ -1787,22 +1792,23 @@ export function PixiRotationCanvas({
         }
       }
 
-      // Check full-lane Cryo Archon ice-prism freeze overlay (only when not hovering a hit or turn bar)
-      if (seals.length > 0) {
+      // Hits and actions take precedence over ice in the same lane.
+      if (visibleSeals.length > 0) {
         const frameAtX = start + (localX / width) * span
-        const hitSeal = seals.find(
-          s =>
-            s.recipient === idx &&
-            s.end > start &&
-            s.start < end &&
-            frameAtX >= s.start &&
-            frameAtX <= s.end
-        )
+        const release = Math.abs(localY - (laneTop + thisLaneH / 2)) <= SEAL_STAR_RADIUS + 1
+          ? visibleSeals.find(({ seal, layout }) =>
+              seal.recipient === idx && layout.releaseX != null &&
+              Math.abs(layout.releaseX - localX) <= SEAL_STAR_RADIUS + 1
+            )
+          : undefined
+        const hitSeal = (release ?? visibleSeals.find(
+          ({ seal }) => seal.recipient === idx && frameAtX >= seal.start && frameAtX < seal.end
+        ))?.seal
         if (hitSeal) {
           const dur = ((hitSeal.end - hitSeal.start) / 60).toFixed(2)
           const selfSeal = hitSeal.source != null && hitSeal.recipient === hitSeal.source
           let meterText = ''
-          if (sealSeries?.length) {
+          if (!release && sealSeries?.length) {
             let l = 0
             let r = sealSeries.length
             const fProbe = Math.floor(frameAtX)
@@ -1819,11 +1825,13 @@ export function PixiRotationCanvas({
           return {
             kind: 'seal',
             seal: hitSeal,
-            jumpFrame: clamp(Math.floor(frameAtX), hitSeal.start, Math.max(hitSeal.start, hitSeal.end - 1)),
+            jumpFrame: release ? hitSeal.end : Math.floor(frameAtX),
             anchorY: laneTop + 3,
             barBottom: resolvedRowBottoms[idx + 1] - 3,
             title: `✦ ${selfSeal ? '慈爱自封' : '冰封封存'} · ${chars[idx]?.name ?? ''}（${clock(hitSeal.start)} – ${clock(hitSeal.end)}，${dur}s）`,
-            subtitle: `${meterText}无法切入站场，后台回能与冷却继续`,
+            subtitle: release
+              ? `点击跳至解封 · ${clock(hitSeal.end)} · ${hitSeal.end} 帧`
+              : `${meterText}无法切入站场，后台回能与冷却继续`,
           }
         }
       }
@@ -1898,7 +1906,9 @@ export function PixiRotationCanvas({
         const pointerFrame =
           target?.kind === 'hit'
             ? target.frame
-            : clamp(Math.floor(start + (x / width) * span), 0, Math.max(0, total - 1))
+            : target?.kind === 'seal'
+              ? target.jumpFrame
+              : clamp(Math.floor(start + (x / width) * span), 0, Math.max(0, total - 1))
         hoverBus?.emit(pointerFrame)
         setHovered(prev => (sameRotationHover(prev, target) ? prev : target))
         if (target && (target.kind === 'turn' || target.kind === 'hit' || target.kind === 'seal')) {
@@ -1920,10 +1930,9 @@ export function PixiRotationCanvas({
 
         if (hoverFollow && e.pointerType !== 'touch') {
           if (target?.kind === 'hit') {
-            onSelectHit(target.frame, target.hit)
+            onSelectHit(target.frame, target.hit, true)
           } else {
-            const frame = clamp(Math.floor(start + (x / width) * span), 0, Math.max(0, total - 1))
-            onInspectFrame(frame)
+            onInspectFrame(pointerFrame)
           }
         }
       }}
