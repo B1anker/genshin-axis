@@ -8,6 +8,7 @@ use crate::combat::StrikeType;
 use crate::sim::Sim;
 
 pub type Hook = Rc<RefCell<dyn FnMut(&mut Sim, &Event)>>;
+pub type AttackHook = Rc<RefCell<dyn FnMut(&mut Sim, usize, &mut crate::combat::AttackEvent)>>;
 
 pub const EVENT_KINDS: &[&str] = &[
     "enemy_hit",
@@ -35,6 +36,16 @@ pub const EVENT_KINDS: &[&str] = &[
     "heal",
     "initialize",
     "sim_ended",
+    "lunar_charged",
+    "lunar_bloom",
+    "lunar_crystallize",
+    "moondrift_harmony",
+    "construct_spawned",
+    "crystallize_hydro",
+    "crystallize_pyro",
+    "crystallize_cryo",
+    "crystallize_electro",
+    "skill",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -62,6 +73,16 @@ pub const EV_TARGET_DIED: usize = 21;
 pub const EV_HEAL: usize = 22;
 pub const EV_INITIALIZE: usize = 23;
 pub const EV_SIM_ENDED: usize = 24;
+pub const EV_LUNAR_CHARGED: usize = 25;
+pub const EV_LUNAR_BLOOM: usize = 26;
+pub const EV_LUNAR_CRYSTALLIZE: usize = 27;
+pub const EV_MOONDRIFT_HARMONY: usize = 28;
+pub const EV_CONSTRUCT_SPAWNED: usize = 29;
+pub const EV_CRYSTALLIZE_HYDRO: usize = 30;
+pub const EV_CRYSTALLIZE_PYRO: usize = 31;
+pub const EV_CRYSTALLIZE_CRYO: usize = 32;
+pub const EV_CRYSTALLIZE_ELECTRO: usize = 33;
+pub const EV_SKILL: usize = 34;
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -107,6 +128,16 @@ pub enum Event {
     Heal { caller: usize, target: usize, message: String, amount: f64 },
     Initialize,
     SimEnded,
+    LunarCharged { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    LunarBloom { enemy: usize, actor: usize },
+    LunarCrystallize { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    MoondriftHarmony { enemy: usize, actor: usize },
+    ConstructSpawned { kind: i32 },
+    CrystallizeHydro { enemy: usize, actor: usize },
+    CrystallizePyro { enemy: usize, actor: usize },
+    CrystallizeCryo { enemy: usize, actor: usize },
+    CrystallizeElectro { enemy: usize, actor: usize },
+    Skill { char_idx: usize },
 }
 
 impl Event {
@@ -137,17 +168,83 @@ impl Event {
             Event::Heal { .. } => EV_HEAL,
             Event::Initialize => EV_INITIALIZE,
             Event::SimEnded => EV_SIM_ENDED,
+            Event::LunarCharged { .. } => EV_LUNAR_CHARGED,
+            Event::LunarBloom { .. } => EV_LUNAR_BLOOM,
+            Event::LunarCrystallize { .. } => EV_LUNAR_CRYSTALLIZE,
+            Event::MoondriftHarmony { .. } => EV_MOONDRIFT_HARMONY,
+            Event::ConstructSpawned { .. } => EV_CONSTRUCT_SPAWNED,
+            Event::CrystallizeHydro { .. } => EV_CRYSTALLIZE_HYDRO,
+            Event::CrystallizePyro { .. } => EV_CRYSTALLIZE_PYRO,
+            Event::CrystallizeCryo { .. } => EV_CRYSTALLIZE_CRYO,
+            Event::CrystallizeElectro { .. } => EV_CRYSTALLIZE_ELECTRO,
+            Event::Skill { .. } => EV_SKILL,
         }
     }
 }
 
 pub struct EventBus {
     hooks: Vec<Vec<(String, Option<Hook>)>>,
+    pub apply_attack_hooks: Vec<(String, Option<AttackHook>)>,
+    pub special_contrib_hooks: Vec<(String, Option<AttackHook>)>,
+    pub enemy_hit_hooks: Vec<(String, Option<AttackHook>)>,
 }
 
 impl EventBus {
     pub fn new() -> Self {
-        EventBus { hooks: (0..EVENT_KINDS.len()).map(|_| Vec::new()).collect() }
+        EventBus {
+            hooks: (0..EVENT_KINDS.len()).map(|_| Vec::new()).collect(),
+            apply_attack_hooks: Vec::new(),
+            special_contrib_hooks: Vec::new(),
+            enemy_hit_hooks: Vec::new(),
+        }
+    }
+    pub fn subscribe_apply_attack(&mut self, key: &str, hook: AttackHook) {
+        for slot in self.apply_attack_hooks.iter_mut() {
+            if slot.0 == key {
+                slot.1 = Some(hook);
+                return;
+            }
+        }
+        self.apply_attack_hooks.push((key.to_string(), Some(hook)));
+    }
+    pub fn unsubscribe_apply_attack(&mut self, key: &str) {
+        for slot in self.apply_attack_hooks.iter_mut() {
+            if slot.0 == key {
+                slot.1 = None;
+            }
+        }
+    }
+    pub fn subscribe_special_contrib(&mut self, key: &str, hook: AttackHook) {
+        for slot in self.special_contrib_hooks.iter_mut() {
+            if slot.0 == key {
+                slot.1 = Some(hook);
+                return;
+            }
+        }
+        self.special_contrib_hooks.push((key.to_string(), Some(hook)));
+    }
+    pub fn unsubscribe_special_contrib(&mut self, key: &str) {
+        for slot in self.special_contrib_hooks.iter_mut() {
+            if slot.0 == key {
+                slot.1 = None;
+            }
+        }
+    }
+    pub fn subscribe_enemy_hit(&mut self, key: &str, hook: AttackHook) {
+        for slot in self.enemy_hit_hooks.iter_mut() {
+            if slot.0 == key {
+                slot.1 = Some(hook);
+                return;
+            }
+        }
+        self.enemy_hit_hooks.push((key.to_string(), Some(hook)));
+    }
+    pub fn unsubscribe_enemy_hit(&mut self, key: &str) {
+        for slot in self.enemy_hit_hooks.iter_mut() {
+            if slot.0 == key {
+                slot.1 = None;
+            }
+        }
     }
     pub fn subscribe(&mut self, ev: usize, key: &str, hook: Hook) {
         let list = &mut self.hooks[ev];
