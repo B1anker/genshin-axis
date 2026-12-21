@@ -1,0 +1,15 @@
+[package]
+name = "axis-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "axis-rust"
+path = "src/main.rs"
+
+[dependencies]
+axis-core = { path = "../axis-core" }
+axis-gcsl = { path = "../axis-gcsl" }
+axis-kits = { path = "../axis-kits" }
+serde_json = { workspace = true }

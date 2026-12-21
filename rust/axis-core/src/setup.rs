@@ -1,0 +1,280 @@
+use axis_gcsl::attr::*;
+
+use crate::combat::*;
+use crate::sim::*;
+
+pub fn prop_stat(prop: &str) -> Option<usize> {
+    Some(match prop {
+        "FIGHT_PROP_BASE_HP" => BASE_HP,
+        "FIGHT_PROP_HP" => HP,
+        "FIGHT_PROP_HP_PERCENT" => HPP,
+        "FIGHT_PROP_BASE_ATTACK" => BASE_ATK,
+        "FIGHT_PROP_ATTACK" => ATK,
+        "FIGHT_PROP_ATTACK_PERCENT" => ATKP,
+        "FIGHT_PROP_BASE_DEFENSE" => BASE_DEF,
+        "FIGHT_PROP_DEFENSE" => DEF,
+        "FIGHT_PROP_DEFENSE_PERCENT" => DEFP,
+        "FIGHT_PROP_CRITICAL" => CR,
+        "FIGHT_PROP_CRITICAL_HURT" => CD,
+        "FIGHT_PROP_CHARGE_EFFICIENCY" => ER,
+        "FIGHT_PROP_HEAL_ADD" => HEAL,
+        "FIGHT_PROP_ELEMENT_MASTERY" => EM,
+        "FIGHT_PROP_PHYSICAL_ADD_HURT" => PHY_P,
+        "FIGHT_PROP_FIRE_ADD_HURT" => PYRO_P,
+        "FIGHT_PROP_ELEC_ADD_HURT" => ELECTRO_P,
+        "FIGHT_PROP_WATER_ADD_HURT" => HYDRO_P,
+        "FIGHT_PROP_GRASS_ADD_HURT" => DENDRO_P,
+        "FIGHT_PROP_WIND_ADD_HURT" => ANEMO_P,
+        "FIGHT_PROP_ROCK_ADD_HURT" => GEO_P,
+        "FIGHT_PROP_ICE_ADD_HURT" => CRYO_P,
+        _ => return None,
+    })
+}
+
+impl Sim {
+    pub fn update_base_stats(&mut self, i: usize) -> Result<(), String> {
+        let key = self.chars[i].key.clone();
+        let data = axis_data::character(&key).ok_or_else(|| format!("unexpected nil char data for {key}"))?;
+        let level = (self.chars[i].level - 1).clamp(0, 99) as usize;
+        let mut base = new_stats();
+        base[BASE_HP] = data.base_hp * data.hp_curve[level];
+        base[BASE_ATK] = data.base_atk * data.atk_curve[level];
+        base[BASE_DEF] = data.base_def * data.def_curve[level];
+        base[EM] = data.em;
+        base[ER] += 1.0;
+        base[CD] += 0.5;
+        base[CR] += 0.05;
+        let mut ind = 0usize;
+        for (idx, p) in data.promo.iter().enumerate() {
+            if self.chars[i].max_level >= p.max_level {
+                ind = idx;
+            }
+        }
+        if !data.promo.is_empty() {
+            if let Some(p) = data.promo.get(ind) {
+                for a in p.props {
+                    if let Some(s) = prop_stat(a.prop) {
+                        base[s] += a.value;
+                    }
+                }
+            }
+        }
+        let asc = ind as i32;
+        if let Some(d) = axis_data::character(&key) {
+            self.chars[i].rarity = d.rarity;
+        }
+        for k in 0..STAT_COUNT {
+            self.chars[i].base_stats[k] += base[k];
+        }
+        self.chars[i].ascension = asc;
+        let wkey = self.chars[i].weapon_key.clone();
+        let wdata = axis_data::weapon(&wkey).ok_or_else(|| format!("unexpected nil weapon data for {wkey}"))?;
+        let wlvl = (self.chars[i].weapon_level - 1).clamp(0, 89) as usize;
+        let mut wbase = new_stats();
+        for p in wdata.props {
+            if let Some(s) = prop_stat(p.prop) {
+                wbase[s] = p.value * p.curve[wlvl];
+            }
+        }
+        let mut wind = 0usize;
+        for (idx, p) in wdata.promo.iter().enumerate() {
+            if self.chars[i].weapon_max_level >= p.max_level {
+                wind = idx;
+            }
+        }
+        if !wdata.promo.is_empty() {
+            if let Some(p) = wdata.promo.get(wind) {
+                for a in p.props {
+                    if let Some(s) = prop_stat(a.prop) {
+                        wbase[s] += a.value;
+                    }
+                }
+            }
+        }
+        for k in 0..STAT_COUNT {
+            self.chars[i].base_stats[k] += wbase[k];
+        }
+        self.chars[i].element = Element::from_data_name(data.element).ok_or_else(|| format!("bad element {}", data.element))?;
+        self.chars[i].weapon_class = weapon_class_from_data(data.weapon_class);
+        self.chars[i].body = data.body.to_string();
+        self.chars[i].zone = data.region.to_string();
+        Ok(())
+    }
+
+    pub fn setup_resonance(&mut self) {
+        if self.chars.len() < 4 {
+            return;
+        }
+        let mut counts: Vec<(Element, i32)> = Vec::new();
+        for c in self.chars.iter() {
+            if let Some(slot) = counts.iter_mut().find(|(e, _)| *e == c.element) {
+                slot.1 += 1;
+            } else {
+                counts.push((c.element, 1));
+            }
+        }
+        for (ele, count) in counts {
+            if count < 2 {
+                continue;
+            }
+            match ele {
+                Element::Pyro => {
+                    for idx in 0..self.chars.len() {
+                        let amount: StatFn = Box::new(|_, _| {
+                            let mut m = new_stats();
+                            m[ATKP] = 0.25;
+                            Some(m)
+                        });
+                        self.add_stat_mod(idx, "pyro-res", -1, false, NO_STAT, false, amount, None);
+                    }
+                }
+                Element::Hydro => {
+                    for idx in 0..self.chars.len() {
+                        let amount: StatFn = Box::new(|_, _| {
+                            let mut m = new_stats();
+                            m[HPP] = 0.25;
+                            Some(m)
+                        });
+                        self.add_stat_mod(idx, "hydro-res-hpp", -1, false, HPP, false, amount, None);
+                    }
+                }
+                Element::Electro => {
+                    // Electro resonance: Overload/Electro-Charged/Superconduct/Hyperbloom/Bloom
+                    // particle every 5s. No elemental-reaction listener uses RNG in the team.
+                    self.subscribe(crate::events::EV_OVERLOAD, "electro-res", |sim, _ev| {
+                        if sim.f < sim.electro_res_next {
+                            return;
+                        }
+                        sim.electro_res_next = sim.f + 300;
+                        let idx = sim.active;
+                        let delay = sim.chars[idx].particle_delay;
+                        sim.queue_particle("electro-res", 1.0, Element::Electro, delay);
+                    });
+                }
+                _ => {}
+            }
+        }
+    }
+
+    pub fn setup_on_normal_hit_energy(&mut self) {
+        let inc = [0.05, 0.10, 0.04, 0.05, 0.10];
+        self.subscribe(crate::events::EV_ENEMY_DAMAGE, "random-energy-restore-on-hit", move |sim, ev| {
+            let (actor, attack_tag) = match ev {
+                crate::events::Event::EnemyDamage { actor, attack_tag, .. } => (*actor, *attack_tag),
+                _ => return,
+            };
+            if attack_tag != tag::NORMAL && attack_tag != tag::EXTRA {
+                return;
+            }
+            if sim.na_energy_icd > sim.f || actor != sim.active {
+                return;
+            }
+            let class = sim.chars[actor].weapon_class as usize;
+            let chance = sim.na_energy[actor][class];
+            if sim.rng.float64() > chance {
+                sim.na_energy[actor][class] += inc[class];
+                return;
+            }
+            sim.add_energy(actor, "na-ca-on-hit", 1.0);
+            sim.na_energy_icd = sim.f + 12;
+            sim.na_energy[actor][class] = if sim.chars[actor].weapon_class == WeaponClass::Sword { 0.10 } else { 0.0 };
+        });
+        self.subscribe(crate::events::EV_CHARACTER_SWAP, "random-energy-restore-on-hit-swap", |sim, _ev| {
+            for a in sim.na_energy.iter_mut() {
+                for (j, v) in a.iter_mut().enumerate() {
+                    *v = if j == WeaponClass::Sword as usize { 0.10 } else { 0.0 };
+                }
+            }
+        });
+    }
+
+    pub fn setup_misc(&mut self) {
+        use crate::combat::tag;
+        use crate::events::{Event, EV_ENEMY_DAMAGE};
+        use axis_gcsl::attr::Element;
+        self.subscribe(EV_ENEMY_DAMAGE, "superconduct-phys-shred", |sim, ev| {
+            if let Event::EnemyDamage { enemy, attack_tag, .. } = ev {
+                if *attack_tag == tag::SUPERCONDUCT_DAMAGE {
+                    sim.add_enemy_resist_mod(*enemy, "superconduct-phys-shred", Element::Physical, -0.4, 12 * 60, true);
+                }
+            }
+        });
+    }
+
+    pub fn initialize_team(&mut self) -> Result<(), String> {
+        for i in 0..self.chars.len() {
+            self.update_base_stats(i)?;
+            if self.debug {
+                let (key, rarity, element, level, max_level, ascension, cons, weapon_key, refine, wlevel, wmax, base_stats) = {
+                    let c = &self.chars[i];
+                    (c.key.clone(), c.rarity, c.element.name().to_string(), c.level, c.max_level, c.ascension, c.cons, c.weapon_key.clone(), c.weapon_refine, c.weapon_level, c.weapon_max_level, c.base_stats)
+                };
+                let eidx = self.log_new("character", i as i32, format!("stat calc done for {key}"));
+                self.log_w(eidx, "char_base", serde_json::json!({
+                    "key": key, "rarity": rarity, "element": element, "level": level,
+                    "max_level": max_level, "ascension": ascension, "cons": cons
+                }));
+                self.log_w(eidx, "weap_base", serde_json::json!({
+                    "name": weapon_key, "key": weapon_key, "refine": refine,
+                    "level": wlevel, "max_level": wmax
+                }));
+                self.log_w(eidx, "final_stats", serde_json::json!(base_stats));
+            }
+        }
+        // Go calls SetupOnNormalHitEnergy in Core.Init before Player.InitializeTeam.
+        self.setup_on_normal_hit_energy();
+        self.setup_misc();
+        for i in 0..self.chars.len() {
+            if let Some(mut kit) = self.chars[i].kit.take() {
+                let r = kit.init(self, i);
+                self.chars[i].kit = Some(kit);
+                r?;
+            }
+        }
+        for i in 0..self.chars.len() {
+            let start_hp = self.chars[i].start_hp;
+            let start_ratio = self.chars[i].start_hp_ratio;
+            if start_hp > 0 && start_ratio > 0 {
+                self.chars[i].hp_ratio = (start_ratio as f64 / 100.0).clamp(0.0, 1.0);
+                let max_hp = self.char_max_hp(i);
+                let new_hp = self.chars[i].hp_ratio.mul_add(max_hp, start_hp as f64);
+                self.chars[i].hp_ratio = (new_hp / max_hp).clamp(0.0, 1.0);
+            } else if start_hp > 0 {
+                let max_hp = self.char_max_hp(i);
+                self.chars[i].hp_ratio = (start_hp as f64 / max_hp).clamp(0.0, 1.0);
+            } else if start_ratio > 0 {
+                self.chars[i].hp_ratio = (start_ratio as f64 / 100.0).clamp(0.0, 1.0);
+            } else {
+                self.chars[i].hp_ratio = 1.0;
+            }
+            if self.debug {
+                let eidx = self.log_new("character", i as i32, "starting hp set");
+                self.log_w(eidx, "starting_hp_ratio", self.chars[i].hp_ratio);
+                self.log_w(eidx, "starting_hp", self.current_hp(i));
+            }
+        }
+        let mut snaps = Vec::new();
+        for i in 0..self.chars.len() {
+            let (s, _) = self.trace_stats_collect(i);
+            snaps.push(s);
+        }
+        self.initial_snapshot = snaps;
+        // CharacterDetails runs at frame 0 and emits stats-check snapshots.
+        for i in 0..self.chars.len() {
+            let mut ai = AttackInfo::new(i, "stats-check", tag::NONE, Element::NoElement);
+            let _snap = self.make_snapshot(i, &mut ai);
+            if self.debug {
+                let (st, _) = self.trace_stats_collect(i);
+                let key = self.chars[i].key.clone();
+                let eidx = self.log_new("character", i as i32, format!("{key} final stats"));
+                for (k, v) in st.iter().enumerate() {
+                    if *v != 0.0 {
+                        self.log_w(eidx, STAT_NAMES[k], format!("{:.3}", v));
+                    }
+                }
+            }
+        }
+        self.emit(crate::events::Event::Initialize);
+        Ok(())
+    }
+}

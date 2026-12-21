@@ -5,3 +5,4 @@ node_modules/
 public/*.mjs
 public/shadcn.css
 public/ui-asset-*
+rust/target/

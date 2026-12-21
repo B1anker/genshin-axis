@@ -70,6 +70,10 @@ bun start
 
 [默认配装核查](examples/default-builds.md)记录了奥黛塔攻击杯、冰神双冰双雷的套装分工和其他模板的同轴对照。新模板只影响新建角色和重新载入的示例队伍，已保存配装与原片复现配置保持原样。
 
+### Rust 引擎原型（阶段 0-1）
+
+`rust/` 按迁移方案完成了阶段 0-1 原型：核心帧循环、gcsl 子集、雷神国家队（雷电将军、行秋、班尼特、香菱及对应武器与绝缘之旗印/昔日宗室之仪）、传统反应核心与 UI 回放日志已移植到 Rust，并加入凯亚、砂糖、凝光、柯莱做 Go 端到端差分；Go 引擎仍是默认引擎和差分基准。运行 `bun run build:rust` 构建 `.engine/axis-rust` 和 WASM，`bun run compare:rust` 对固定种子/批量统计做差分校验（反应fixtures 用 `--input rust/fixtures/reactions-<name>.txt --seeds 1 --skip-batch`），`bun run bench:rust` 复测体积与速度。原型实测 Brotli 11 约 176 KB（Go 整包约 6.0 MB）、Node WASM Batch 约 439 ms（Go 约 906 ms，较阶段 0 回落，待优化）；范围、限制和后续阶段见 [rust/README.md](rust/README.md)。
+
 ## 新角色与引擎
 
 点「换人」再选「新角色」，或搜索「冰神」。自动排轴优先保留达妮卡的护盾职责，想固定一位角色站场时在「战斗设置」中指定。
