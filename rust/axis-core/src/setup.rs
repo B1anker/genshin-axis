@@ -139,17 +139,22 @@ impl Sim {
                     }
                 }
                 Element::Electro => {
-                    // Electro resonance: Overload/Electro-Charged/Superconduct/Hyperbloom/Bloom
-                    // particle every 5s. No elemental-reaction listener uses RNG in the team.
-                    self.subscribe(crate::events::EV_OVERLOAD, "electro-res", |sim, _ev| {
-                        if sim.f < sim.electro_res_next {
-                            return;
-                        }
-                        sim.electro_res_next = sim.f + 300;
-                        let idx = sim.active;
-                        let delay = sim.chars[idx].particle_delay;
-                        sim.queue_particle("electro-res", 1.0, Element::Electro, delay);
-                    });
+                    for (ev, key) in [
+                        (crate::events::EV_OVERLOAD, "electro-res-ol"),
+                        (crate::events::EV_ELECTROCHARGED, "electro-res-ec"),
+                        (crate::events::EV_SUPERCONDUCT, "electro-res-sc"),
+                        (crate::events::EV_QUICKEN, "electro-res-qk"),
+                    ] {
+                        self.subscribe(ev, key, |sim, _ev| {
+                            if sim.f < sim.electro_res_next {
+                                return;
+                            }
+                            sim.electro_res_next = sim.f + 300;
+                            let idx = sim.active;
+                            let delay = sim.chars[idx].particle_delay;
+                            sim.queue_particle("electro-res", 1.0, Element::Electro, delay);
+                        });
+                    }
                 }
                 Element::Geo => {
                     let geo_active = |sim: &Sim| -> bool {
@@ -312,6 +317,32 @@ impl Sim {
                 }
             }
         });
+        let ns_count = self.natlan_char_count();
+        if ns_count > 0 {
+            const NS_BURST_ICD: [i32; 5] = [0, 18 * 60, 12 * 60, 9 * 60, 9 * 60];
+            let trigger_cd = NS_BURST_ICD[ns_count.min(4)];
+            self.subscribe(EV_ENEMY_DAMAGE, "nightsoul-burst", move |sim, ev| {
+                if sim.core_status_active("nightsoul-burst-icd") {
+                    return;
+                }
+                let Event::EnemyDamage { enemy, element, .. } = ev else {
+                    return;
+                };
+                match element {
+                    Element::Electro
+                    | Element::Pyro
+                    | Element::Cryo
+                    | Element::Hydro
+                    | Element::Dendro
+                    | Element::Anemo
+                    | Element::Geo => {}
+                    _ => return,
+                }
+                let e = *enemy;
+                sim.emit(Event::NightsoulBurst { enemy: e });
+                sim.add_core_status("nightsoul-burst-icd", trigger_cd);
+            });
+        }
     }
 
     pub fn initialize_team(&mut self) -> Result<(), String> {

@@ -82,6 +82,28 @@ for (const name of reactionFixtures) {
   )
 }
 
+test.skipIf(!existsSync(rust))(
+  'Rust Natlan team 04 (mavuika/xilonen/bennett/citlali) matches Go Axis',
+  () => {
+    const out = compare(['--input', 'docs/engine/inputs/04.txt', '--seeds', '1,160'])
+    if (!out.includes('sample/formula/energy OK')) throw Error(out)
+  },
+  120_000,
+)
+
+const natlanFixtures = ['ororon-iansan', 'mualani', 'kinich', 'ifa', 'chasca', 'varesa']
+
+for (const name of natlanFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Natlan fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/natlan-${name}.txt`, '--seeds', '1', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}
+
 const nodKraiFixtures = ['batch1', 'batch2', 'batch3']
 
 for (const name of nodKraiFixtures) {

@@ -109,14 +109,17 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits: 19 prototype character kits (`raidenshogun`, `xingqiu`, `bennett`,
+- Registered kits: 29 prototype character kits (`raidenshogun`, `xingqiu`, `bennett`,
   `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`, `charlotte`, `freminet`,
-  `aino`, `columbina`, `flins`, `illuga`, `ineffa`, `jahoda`, `lauma`, `linnea`, `zibai`),
-  plus Xianyun's C0 burst-only support, and 11 weapons (4 with
+  `aino`, `columbina`, `flins`, `illuga`, `ineffa`, `jahoda`, `lauma`, `linnea`, `zibai`,
+  `chasca`, `citlali`, `iansan`, `ifa`, `kinich`, `mavuika`, `mualani`, `ororon`, `varesa`, `xilonen`),
+  plus Xianyun's C0 burst-only support, and 14 weapons (7 with
   passives: `engulfinglightning`, `sacrificialsword`, `skywardblade`,
-  `thecatch`; 7 passive-less placeholders: `dullblade`, `apprenticesnotes`,
-  `huntersbow`, `magicguide`, `ravenbow`, `wastergreatsword`, `beginnersprotector`), and 2 sets (`emblemofseveredfate`,
-  `noblesseoblige`). Other inputs fail to parse or report an unknown kit.
+  `thecatch`, `athousandblazingsuns`, `favoniussword`, `sacrificialfragments`;
+  7 passive-less placeholders: `dullblade`, `apprenticesnotes`, `huntersbow`,
+  `magicguide`, `ravenbow`, `wastergreatsword`, `beginnersprotector`), and 4 sets
+  (`emblemofseveredfate`, `noblesseoblige`, `obsidiancodex`, `scrolloftheheroofcindercity`).
+  Other inputs fail to parse or report an unknown kit.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),
   crystallize, bloom/hyperbloom/burgeon (including dendro cores and self-damage),
@@ -136,7 +139,7 @@ the 3x gate needs an optimization pass before switching engines.
   ICD map, and A1/A4 rely on events/tags because some reaction-specific Go
   events are absent. Cons > 0 paths for the prototype teams are mostly written
   but only cons 0 is covered.
-- Plunges for characters other than Charlotte and Freminet, some movement and
+- Some characters' plunges, movement and
   aimed actions, random substats, energy/hurt settings and
   target `type=` are unsupported. Batch runs seeds sequentially (no worker pool
   or sharding); the WASM artifact is loaded through the raw ABI in `axis-wasm`
@@ -144,8 +147,7 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Next steps (plan phases 2-4)
 
-1. Port remaining core mechanics (constructs, shields, remaining gadgets) and
-   lunar/stellar reactions, and close the remaining UI log gaps where the
+1. Complete remaining core mechanics and stellar reactions, and close the remaining UI log gaps where the
    timeline needs them.
 2. Optimize the Rust batch/replay hot path so the browser batch gate returns to
    >= 3x Go.

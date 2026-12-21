@@ -334,6 +334,11 @@ impl Sim {
                 reaction: reaction.to_string(),
             });
         }
+        self.emit(crate::events::Event::Reaction {
+            actor,
+            reaction: reaction.to_string(),
+            target_key,
+        });
     }
 
     pub fn finish_iter_stats(&mut self) {

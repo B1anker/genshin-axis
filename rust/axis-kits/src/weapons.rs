@@ -37,7 +37,7 @@ pub fn init_weapon(sim: &mut Sim, idx: usize, key: &str, refine: i32) {
                 sim.add_stat_mod(idx, "engulfing-er", 720, true, ER, false, amount, None);
             });
         }
-        "sacrificialsword" => {
+        "sacrificialsword" | "sacrificialfragments" => {
             let prob = 0.3 + r * 0.1;
             let cd = if refine >= 4 {
                 (19 - (refine - 4) * 3) * 60
@@ -141,6 +141,113 @@ pub fn init_weapon(sim: &mut Sim, idx: usize, key: &str, refine: i32) {
                 }
             });
             sim.add_attack_mod(idx, "the-catch", -1, false, amount);
+        }
+        "favoniussword" => {
+            let prob = 0.50 + r * 0.1;
+            let cd = 810 - refine * 90;
+            let sub_key = format!("favo-{}", sim.chars[idx].key);
+            sim.subscribe(EV_ENEMY_DAMAGE, &sub_key, move |sim, ev| {
+                let Event::EnemyDamage { actor, dmg, crit, .. } = ev else {
+                    return;
+                };
+                if *dmg == 0.0 || !*crit || *actor != idx || sim.active != idx {
+                    return;
+                }
+                if sim.mod_active(idx, "favonius-cd") {
+                    return;
+                }
+                if sim.rng.float64() > prob {
+                    return;
+                }
+                let src = format!("favonius-{}", sim.chars[idx].key);
+                let delay = sim.chars[idx].particle_delay;
+                sim.queue_particle(&src, 3.0, Element::NoElement, delay);
+                sim.add_status(idx, "favonius-cd", cd, true);
+            });
+        }
+        "athousandblazingsuns" => {
+            use std::cell::Cell;
+            use std::rc::Rc;
+            let key_base = sim.chars[idx].key.clone();
+            let atkp = 0.21 + 0.07 * r;
+            let cdp = 0.15 + 0.05 * r;
+            let extended = Rc::new(Cell::new(0i32));
+            let tick_src = Rc::new(Cell::new(-1i32));
+
+            let ext_c1 = extended.clone();
+            let trigger_fn = move |sim: &mut Sim, ext: &Rc<Cell<i32>>| {
+                if sim.active != idx || sim.mod_active(idx, "athousandblazingsuns-buff-icd") {
+                    return;
+                }
+                sim.add_status(idx, "athousandblazingsuns-buff-icd", 10 * 60, true);
+                ext.set(0);
+                let amt: StatFn = Box::new(move |s, ci| {
+                    let mut st = new_stats();
+                    let mult = if s.ns_has_blessing(ci) { 1.75 } else { 1.0 };
+                    st[ATKP] = atkp * mult;
+                    st[CD] = cdp * mult;
+                    Some(st)
+                });
+                sim.add_stat_mod(idx, "athousandblazingsuns-buff", 6 * 60, true, NO_STAT, false, amt, None);
+            };
+            let ext_c2 = extended.clone();
+            sim.subscribe(EV_SKILL, &format!("{key_base}-athousandblazingsuns-skill"), move |sim, _ev| {
+                trigger_fn(sim, &ext_c1);
+            });
+            sim.subscribe(EV_BURST, &format!("{key_base}-athousandblazingsuns-burst"), move |sim, _ev| {
+                trigger_fn(sim, &ext_c2);
+            });
+
+            let ext_d = extended.clone();
+            sim.subscribe(EV_ENEMY_DAMAGE, &format!("{key_base}-athousandblazingsuns-damage"), move |sim, ev| {
+                let Event::EnemyDamage { actor, attack_tag, element, .. } = ev else {
+                    return;
+                };
+                if sim.active != idx || *actor != idx {
+                    return;
+                }
+                if *attack_tag != tag::NORMAL && *attack_tag != tag::EXTRA {
+                    return;
+                }
+                if matches!(element, Element::Physical | Element::NoElement) {
+                    return;
+                }
+                if ext_d.get() >= 3 || !sim.mod_active(idx, "athousandblazingsuns-buff") {
+                    return;
+                }
+                if sim.mod_active(idx, "athousandblazingsuns-extend-icd") {
+                    return;
+                }
+                ext_d.set(ext_d.get() + 1);
+                sim.add_status(idx, "athousandblazingsuns-extend-icd", 60, true);
+                sim.extend_mod(idx, "athousandblazingsuns-buff", 2 * 60);
+            });
+
+            let ts = tick_src.clone();
+            fn schedule_ext(sim: &mut Sim, idx: usize, src: i32, ts: Rc<Cell<i32>>) {
+                if ts.get() != src {
+                    return;
+                }
+                if sim.ns_has_blessing(idx) {
+                    if !sim.extend_mod(idx, "athousandblazingsuns-buff", 18) {
+                        return;
+                    }
+                }
+                let ts2 = ts.clone();
+                sim.add_task(Box::new(move |s| schedule_ext(s, idx, src, ts2)), 18);
+            }
+            sim.subscribe(EV_CHARACTER_SWAP, &format!("thousand-blazing-suns-{key_base}-swap"), move |sim, ev| {
+                let Event::CharacterSwap { prev, next } = ev else {
+                    return;
+                };
+                if *prev == idx && sim.mod_active(idx, "athousandblazingsuns-buff") {
+                    let src = sim.f;
+                    ts.set(src);
+                    schedule_ext(sim, idx, src, ts.clone());
+                } else if *next == idx {
+                    ts.set(-1);
+                }
+            });
         }
         _ => {}
     }
