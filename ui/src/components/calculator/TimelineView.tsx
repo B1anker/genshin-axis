@@ -21,6 +21,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar, compactName } from '@/components/common/GenshinMedia'
+import { isCritical, reactionPaths, type HitShape } from './timelineHits'
 import { FrostSealFrame } from './FrostSealFrame'
 import { resolveHitEffects, hitsMatchingEffect, hitActionLabel } from './hitEffects'
 export { matchHitEffects, hitsMatchingEffect, type HitEffectMatch } from './hitEffects'
@@ -493,6 +494,57 @@ function buildRowMeta(
       inViewport,
     }
   })
+}
+
+const hitLegend: [HitShape, string, string][] = [
+  ['bar', '直伤', 'text-emerald-500'],
+  ['physical', '物理', 'text-slate-500 dark:text-slate-300'],
+  ['star', '星反应', 'text-cyan-600 dark:text-cyan-300'],
+  ['moon', '月反应', 'text-violet-500 dark:text-violet-300'],
+  ['dot', '剧变', 'text-red-400'],
+  ['swirl', '扩散', 'text-emerald-500'],
+]
+
+function HitMark({ shape, critical = false }: { shape: HitShape; critical?: boolean }) {
+  return (
+    <svg viewBox="-9 -14 18 24" width="16" height="20" aria-hidden="true" fill="currentColor">
+      {critical && (
+        <rect x="-5" y="-13" width="10" height="3" rx="1.5" className="fill-[#d68b08] dark:fill-[#ffcf63]" />
+      )}
+      {shape === 'bar' ? (
+        <rect x="-3" y="-7" width="6" height="14" rx="2.5" />
+      ) : shape === 'physical' ? (
+        <rect x="-2.5" y="-7" width="5" height="14" rx="2" transform="rotate(24)" />
+      ) : shape === 'dot' ? (
+        <circle r="5" />
+      ) : (
+        <path d={reactionPaths[shape]} />
+      )}
+    </svg>
+  )
+}
+
+function TimelineLegend() {
+  return (
+    <div
+      aria-label="伤害类型与暴击标记"
+      role="group"
+      className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t border-border/65 px-2 py-1.5 text-[11px] font-medium min-[540px]:gap-x-4 sm:text-xs lg:gap-x-6 xl:gap-x-8 xl:text-[13px]"
+    >
+      {hitLegend.map(([shape, label, color]) => (
+        <span key={shape} className="inline-flex items-center gap-1 whitespace-nowrap">
+          <span className={color}>
+            <HitMark shape={shape} />
+          </span>
+          {label}
+        </span>
+      ))}
+      <span className="inline-flex items-center gap-1 whitespace-nowrap sm:border-l sm:border-border sm:pl-4 xl:pl-8">
+        <HitMark shape="bar" critical />
+        金线为暴击
+      </span>
+    </div>
+  )
 }
 
 export function TimelineView({
@@ -1385,7 +1437,7 @@ export function TimelineView({
           >
             {/* Unified Single-Row Control Toolbar */}
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-border bg-muted/55 px-2.5 py-1.5 text-xs">
-              <div className="w-24 shrink-0">
+              <div className="w-28 shrink-0">
                 <Select
                   value={matchedZoomStep != null ? String(matchedZoomStep) : '__custom__'}
                   onValueChange={(v) => {
@@ -1546,29 +1598,20 @@ export function TimelineView({
                   <PopoverContent align="end" className="w-80 space-y-2.5 p-3.5 text-xs">
                     <div className="font-semibold text-foreground">命中标记图例</div>
                     <div className="space-y-1.5 text-[11.5px] text-muted-foreground">
-                      <div className="flex items-center gap-2">
-                        <i className="inline-block h-3 w-1.5 rounded-[1px] bg-[#b8fcfe] ring-1 ring-[#5ec6d8]" />
-                        <span>竖条：常规直伤（元素原色，大小反映伤害量）</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="inline-flex gap-0.5">
-                          <b className="text-[#7bdcf2]">✦</b>
-                          <b className="text-[#908dd3]">✦</b>
-                          <b className="text-[#6ee6ca]">✦</b>
+                      <p>上排为元素直伤和物理伤害，下排为反应伤害。颜色表示伤害元素，同类标记越大，单次伤害越高。</p>
+                      <div className="flex items-center gap-1">
+                        <span className="text-cyan-600 dark:text-cyan-300">
+                          <HitMark shape="star" critical />
                         </span>
-                        <span>星反应（冰超导 / 雷超导 / 星扩散）</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="inline-flex gap-0.5">
-                          <b className="text-[#b886f8]">◆</b>
-                          <b className="text-[#4de8a2]">◆</b>
-                          <b className="text-[#ffd768]">◆</b>
+                        星反应暴击
+                        <span className="ml-3 text-violet-500 dark:text-violet-300">
+                          <HitMark shape="moon" critical />
                         </span>
-                        <span>月反应（月感电 / 月绽放 / 月结晶）</span>
+                        月反应暴击
                       </div>
-                      <div className="flex items-center gap-2">
-                        <span>● 剧变反应 · 实心 = 暴击 · 半透 = 未暴击</span>
-                      </div>
+                      <p>顶部短金线表示该次命中暴击。共算反应按各参与角色分别判定，不显示整体暴击。</p>
+                      <p>旋涡表示普通扩散，星扩散使用四芒星。直伤白点表示融化、蒸发、超激化或蔓激化。</p>
+                      <p>标记旁的浅色短线表示多次命中重叠。悬停查看合计，放大时间轴或点击查看同帧各击。</p>
                       {seals.length > 0 && (
                         <div className="flex items-center gap-2">
                           <svg viewBox="0 0 36 16" className="h-4 w-9 shrink-0" aria-hidden="true">
@@ -1600,7 +1643,7 @@ export function TimelineView({
             </div>
 
             {/* Single Shared Time Ruler (100% X-aligned with Master + Pinned + Sub-tracks) */}
-            <div className="timeline-axis-grid timeline-axis-sync bg-background/70">
+            <div className="timeline-axis-grid timeline-axis-sync bg-card">
               <div
                 style={{ height: `${FX_RULER_H}px` }}
                 className="relative flex items-end justify-between border-r border-border/60 px-2.5 pb-1.5 text-[11px] text-muted-foreground shadow-[inset_0_-1px_0_var(--track-rule)]"
@@ -1625,9 +1668,11 @@ export function TimelineView({
                     )}
                   </div>
                 ) : (
-                  <span className="truncate font-medium">角色动作与命中</span>
+                  <span className="truncate font-[family-name:var(--lab-font)] text-sm font-bold text-foreground xl:text-base">
+                    角色动作与命中
+                  </span>
                 )}
-                {!activeSeal && <span className="hidden text-[10.5px] opacity-75 sm:inline">点击角色筛选</span>}
+                {!activeSeal && <span className="hidden text-[10.5px] opacity-75 lg:inline">点击角色筛选</span>}
               </div>
               <PixiEffectsRuler
                 total={total}
@@ -1662,6 +1707,7 @@ export function TimelineView({
                       c.element,
                       i % 2 === 1 && 'bg-foreground/[0.02]',
                       activeSeal && 'rotation-member-sealed',
+                      !isSelectedChar && !activeSeal && !isOwnerHl && activeIndex === i && 'rotation-member-active',
                       isSelectedChar && 'bg-accent/70',
                       !isSelectedChar && !activeSeal && isOwnerHl && 'bg-primary/[0.07]',
                     )}
@@ -1694,7 +1740,7 @@ export function TimelineView({
                           setSelectedCharFilter(next)
                           if (next != null && cabinMode === 'collapsed') setCabinMode('compact')
                         }}
-                        className="rotation-member-label relative z-10 cursor-pointer"
+                        className="rotation-member-label relative cursor-pointer"
                       >
                         <Avatar char={c} className={cn('rotation-face', activeSeal && 'rotation-face-sealed')} />
                         <div className="rotation-member-info min-w-0 flex-1">
@@ -1735,6 +1781,7 @@ export function TimelineView({
                 chars={chars}
                 names={names}
                 groups={groups}
+                activeIndex={activeSealByChar.has(activeIndex) ? null : activeIndex}
                 hitFrames={hitFrames}
                 total={total}
                 start={start}
@@ -1788,13 +1835,15 @@ export function TimelineView({
                       key={`${frame}-${hi}`}
                       type="button"
                       aria-pressed={isCurrent && selectedHit === hi ? 'true' : undefined}
-                      aria-label={`${clock(frame)} ${names[h.index]} ${hitSourceLabel(h, chars[h.index])} ${fmt(h.damage)}`}
+                      aria-label={`${clock(frame)} ${h.shared ? '多人共算' : names[h.index]} ${hitSourceLabel(h, chars[h.index])} ${fmt(h.damage)}${isCritical(h) ? ' 暴击' : ''}`}
                       onClick={() => selectHit(h)}
                     />
                   ))
                 })}
               </div>
             </div>
+
+            {hitFrames.length > 0 && <TimelineLegend />}
 
             {/* Optional Pinned Tracks Strip (stays visible even when sub-track cabin is collapsed or lens changes) */}
             {pinnedRowsMeta.length > 0 && (
