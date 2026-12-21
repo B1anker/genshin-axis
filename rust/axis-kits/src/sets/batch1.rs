@@ -1,0 +1,8 @@
+//! Artifact set passives, batch 1.
+//!
+//! `init` returns whether `key` belongs to this batch.
+
+pub fn init(sim: &mut axis_core::sim::Sim, idx: usize, key: &str, count: i32) -> bool {
+    let _ = (sim, idx, key, count);
+    false
+}

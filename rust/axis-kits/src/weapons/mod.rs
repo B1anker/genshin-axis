@@ -1,3 +1,11 @@
+mod batch1;
+mod batch2;
+mod batch3;
+mod batch4;
+mod batch5;
+mod batch6;
+mod batch7;
+mod batch8;
 use axis_core::combat::*;
 use axis_core::events::*;
 use axis_core::geometry::*;
@@ -249,6 +257,17 @@ pub fn init_weapon(sim: &mut Sim, idx: usize, key: &str, refine: i32) {
                 }
             });
         }
-        _ => {}
+        // every other passive lives in one of the batch modules
+        key => {
+            let owned = batch1::init(sim, idx, key, refine)
+                || batch2::init(sim, idx, key, refine)
+                || batch3::init(sim, idx, key, refine)
+                || batch4::init(sim, idx, key, refine)
+                || batch5::init(sim, idx, key, refine)
+                || batch6::init(sim, idx, key, refine)
+                || batch7::init(sim, idx, key, refine)
+                || batch8::init(sim, idx, key, refine);
+            let _ = owned;
+        }
     }
 }

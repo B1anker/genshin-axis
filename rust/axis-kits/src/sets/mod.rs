@@ -1,3 +1,6 @@
+mod batch1;
+mod batch2;
+
 use axis_core::combat::*;
 use axis_core::events::*;
 use axis_core::sim::*;
@@ -171,6 +174,10 @@ pub fn init_set(sim: &mut Sim, idx: usize, key: &str, count: i32) {
                 });
             }
         }
-        _ => {}
+        key => {
+            if !batch1::init(sim, idx, key, count) {
+                batch2::init(sim, idx, key, count);
+            }
+        }
     }
 }
