@@ -24,6 +24,7 @@ CHAR_KEYS = [
     "freminet",
     "lynette",
     "gaming",
+    "navia",
     "xianyun",
     "chasca",
     "citlali",

@@ -557,4 +557,15 @@ impl Host for Sim {
         self.rng.float64()
     }
     fn print(&mut self, _s: &str) {}
+    fn pick_up_crystallize(&mut self, element: &str) -> Result<bool, String> {
+        if !matches!(element, "any" | "none" | "pyro" | "hydro" | "electro" | "cryo" | "dendro" | "anemo" | "geo" | "physical") {
+            return Err(format!("invalid crystallize element {element}"));
+        }
+        for g in 0..self.gadgets.len() {
+            if self.gadgets[g].alive && self.gadgets[g].kind == 2
+                && (element == "any" || self.gadgets[g].ele.name() == element)
+                && self.pick_up_shard(g) { return Ok(true); }
+        }
+        Ok(false)
+    }
 }

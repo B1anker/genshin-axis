@@ -54,6 +54,7 @@ pub const EVENT_KINDS: &[&str] = &[
     "shatter",
     "apply_attack",
     "hp_drain",
+    "crystallize_pickup",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -99,6 +100,7 @@ pub const EV_CRYSTALLIZE_ELECTRO: usize = 39;
 pub const EV_SHATTER: usize = 40;
 pub const EV_APPLY_ATTACK: usize = 41;
 pub const EV_HP_DRAIN: usize = 42;
+pub const EV_CRYSTALLIZE_PICKUP: usize = 43;
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -163,6 +165,7 @@ pub enum Event {
     Shatter { enemy: usize, actor: usize },
     ApplyAttack { actor: usize, attack_tag: i32, durability: f64 },
     HpDrain { target: usize, ability: String, amount: f64 },
+    CrystallizePickup { actor: usize, element: Element },
 }
 
 impl Event {
@@ -211,6 +214,7 @@ impl Event {
             Event::Shatter { .. } => EV_SHATTER,
             Event::ApplyAttack { .. } => EV_APPLY_ATTACK,
             Event::HpDrain { .. } => EV_HP_DRAIN,
+            Event::CrystallizePickup { .. } => EV_CRYSTALLIZE_PICKUP,
         }
     }
 }

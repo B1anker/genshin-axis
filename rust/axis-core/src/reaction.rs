@@ -1683,7 +1683,7 @@ impl Sim {
                 char_src: src_frame,
                 ele: ele_out,
                 earliest_pickup: earliest,
-                shield_hp: 0.0,
+                shield_hp: SHIELD_BASE_HP[(sim.chars[actor].level - 1).clamp(0, 99) as usize],
                 on_hit: None,
                 on_tick: None,
             };

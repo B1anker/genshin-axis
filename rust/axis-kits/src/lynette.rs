@@ -129,9 +129,17 @@ fn absorb(sim: &mut Sim, g: usize, ele: Element, travel: i32) {
         sim.add_task(
             Box::new(move |s| {
                 let pat = AttackPattern::new_circle(pos, 15.0, default_direction(), 360.0);
-                let Some(e) = s.random_enemy_within_area(&pat) else {
+                let enemies: Vec<usize> = s
+                    .enemies
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, e)| e.alive && pat.shape.point_in_shape(e.pos))
+                    .map(|(i, _)| i)
+                    .collect();
+                if enemies.is_empty() {
                     return;
-                };
+                }
+                let e = enemies[s.rng.intn(enemies.len() as i32) as usize];
                 let center = s.enemies[e].pos;
                 for _ in 0..if s.chars[idx].cons >= 2 { 2 } else { 1 } {
                     let mut ai = AttackInfo::new(idx, "Vivid Shot", tag::ELEMENTAL_BURST, ele);

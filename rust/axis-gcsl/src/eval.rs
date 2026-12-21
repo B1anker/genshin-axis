@@ -52,6 +52,7 @@ pub trait Host {
     fn now(&self) -> i64;
     fn rand(&mut self) -> f64;
     fn print(&mut self, s: &str);
+    fn pick_up_crystallize(&mut self, element: &str) -> Result<bool, String>;
 }
 
 #[derive(Debug)]
@@ -285,6 +286,11 @@ impl<'a, H: Host> Evaluator<'a, H> {
                         }
                     }
                     "rand" => Ok(Value::Num(self.host.rand())),
+                    "pick_up_crystallize" => {
+                        if args.len() != 1 { return Err("pick_up_crystallize requires one element".into()); }
+                        let Value::Str(element) = self.eval_expr(&args[0])? else { return Err("pick_up_crystallize requires a string".into()); };
+                        Ok(Value::Num(if self.host.pick_up_crystallize(&element)? { 1.0 } else { 0.0 }))
+                    }
                     "f" => Ok(Value::Num(self.host.now() as f64)),
                     "print" => {
                         let mut s = String::new();

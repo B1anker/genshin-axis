@@ -24,6 +24,7 @@ pub mod lynette;
 pub mod mavuika;
 pub mod mualani;
 pub mod ningguang;
+pub mod navia;
 pub mod ororon;
 pub mod raiden;
 pub mod sets;
@@ -138,6 +139,14 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(gaming::GamingKit));
+            }
+            "navia" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(navia::NaviaKit));
             }
             "lynette" => {
                 sim.chars[i].energy_max = 70.0;

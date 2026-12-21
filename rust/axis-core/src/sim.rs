@@ -925,6 +925,18 @@ impl Sim {
         let act = self.active as i32;
         self.shields.iter().any(|s| s.expiry > f && s.hp > 0.0 && (s.target == -1 || s.target == act))
     }
+    pub fn pick_up_shard(&mut self, g: usize) -> bool {
+        if !self.gadgets[g].alive || self.gadgets[g].kind != 2 || self.f < self.gadgets[g].earliest_pickup {
+            return false;
+        }
+        let ele = self.gadgets[g].ele;
+        let hp = self.gadgets[g].shield_hp;
+        let actor = self.gadgets[g].owner;
+        self.gadgets[g].alive = false;
+        self.add_shield("crystallize", -1, hp, 906, ele);
+        self.emit(Event::CrystallizePickup { actor, element: ele });
+        true
+    }
     pub fn tick_shields(&mut self) {
         let f = self.f;
         self.shields.retain(|s| s.expiry > f && s.hp > 0.0);
@@ -1942,7 +1954,7 @@ impl Sim {
                 self.last_stam_use = self.f;
                 self.use_ability(action, params)?;
             }
-            Action::Jump if matches!(self.chars[idx].key.as_str(), "charlotte" | "freminet" | "lynette" | "gaming" | "xianyun") => {
+            Action::Jump if matches!(self.chars[idx].key.as_str(), "charlotte" | "freminet" | "lynette" | "gaming" | "navia" | "xianyun") => {
                 let boosted = self.mod_active(idx, "xianyun-airborne-buff");
                 let (low, high) = match self.chars[idx].weapon_class {
                     WeaponClass::Sword | WeaponClass::Spear => (5, 9),
@@ -2189,6 +2201,7 @@ impl Sim {
             ("charlotte", "xingqiu-n0") => 6,
             ("chevreuse", "xingqiu-n0") => 12,
             ("gaming", "xingqiu-n0" | "yelan-n0") => 18,
+            ("navia", "xingqiu-n0" | "yelan-n0") => 19,
             ("aino", "xingqiu-n0") => 24,
             ("aino", "yelan-n0") => 16,
             ("columbina" | "lauma", "xingqiu-n0" | "yelan-n0") => 10,
@@ -2283,6 +2296,16 @@ impl Sim {
         self.default_target_key
     }
     pub fn add_gadget(&mut self, mut g: Gadget) -> i32 {
+        if g.kind == 2 {
+            let shards: Vec<usize> = self.gadgets.iter().enumerate()
+                .filter(|(_, existing)| existing.alive && existing.kind == 2)
+                .map(|(i, _)| i).collect();
+            if shards.len() >= 3 {
+                if let Some(oldest) = shards.into_iter().min_by_key(|&i| self.gadgets[i].src) {
+                    self.gadgets[oldest].alive = false;
+                }
+            }
+        }
         let key = self.next_target_key;
         self.next_target_key += 1;
         g.key = key;

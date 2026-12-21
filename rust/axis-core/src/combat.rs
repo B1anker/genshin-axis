@@ -169,7 +169,8 @@ pub mod icd_group {
     pub const CHARLOTTE_KAMERA: usize = 18;
     pub const CHARLOTTE_MARK: usize = 19;
     pub const CHEVREUSE_BURST_MINES: usize = 20;
-    pub const COUNT: usize = 21;
+    pub const NAVIA_BURST: usize = 21;
+    pub const COUNT: usize = 22;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -182,6 +183,7 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::CHARLOTTE_KAMERA => 240,
         icd_group::CHARLOTTE_MARK => 720,
         icd_group::CHEVREUSE_BURST_MINES => 180,
+        icd_group::NAVIA_BURST => 720,
         icd_group::CHASCA_BURST => 90,
         icd_group::CHASCA_SHADOWHUNT => 90,
         icd_group::CHASCA_SHINING => 90,
@@ -201,7 +203,7 @@ pub fn icd_reset_timer(group: usize) -> i32 {
 
 pub fn ele_application_seq(group: usize, val: i32) -> f64 {
     match group {
-        icd_group::DEFAULT => {
+        icd_group::DEFAULT | icd_group::NAVIA_BURST => {
             const SEQ: [f64; 24] = [
                 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0,
                 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0,

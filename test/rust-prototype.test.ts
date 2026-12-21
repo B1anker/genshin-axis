@@ -82,6 +82,23 @@ for (const name of [
   'gaming-charlotte-c6',
   'gaming-xianyun-c6',
   'gaming-vape-c6',
+  'navia-solo-c0',
+  'navia-solo-c1',
+  'navia-solo-c2',
+  'navia-solo-c3',
+  'navia-solo-c4',
+  'navia-solo-c5',
+  'navia-solo-c6',
+  'navia-crystallize-c0',
+  'navia-crystallize-c1',
+  'navia-crystallize-c2',
+  'navia-crystallize-c3',
+  'navia-crystallize-c4',
+  'navia-crystallize-c5',
+  'navia-crystallize-c6',
+  'navia-excess-c6',
+  'navia-multi-c6',
+  'navia-xianyun-c6',
   'freminet-c0',
   'freminet-c1',
   'freminet-c2',
@@ -115,6 +132,10 @@ test.skipIf(!existsSync(rust))(
 )
 
 const reactionFixtures = ['kaeya', 'sucrose', 'ningguang', 'collei']
+
+test.skipIf(!existsSync(rust))('Rust crystallize pickup matches Go', () => {
+  compare(['--input', 'rust/fixtures/crystallize-pickup.txt', '--seeds', '1,160', '--skip-batch'])
+}, 120_000)
 
 for (const name of reactionFixtures) {
   test.skipIf(!existsSync(rust))(
