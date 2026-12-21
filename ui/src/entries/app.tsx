@@ -823,30 +823,6 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               </button>
             )}
           </div>
-          {toast && (
-            <div
-              role="status"
-              className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/25 bg-accent/60 px-3.5 py-2 text-xs text-foreground"
-            >
-              <span>{toast.text}</span>
-              <div className="flex items-center gap-2">
-                {toast.canUndo && undoStack.length > 0 && (
-                  <Button size="xs" variant="outline" onClick={handleUndo}>
-                    <RotateCcw className="size-3" />
-                    撤销
-                  </Button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setToast(null)}
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  关闭
-                </button>
-              </div>
-            </div>
-          )}
-
           {isRecording && (
             <p className="mb-3 text-xs text-muted-foreground">
               本页按整秒自动排轴。
@@ -889,19 +865,6 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                   每套模拟 {state.iterations} 次 · 时长 {state.duration} 秒 · 随时可点「取消模拟」中断。
                 </div>
               </Card>
-            )}
-
-            {simStatus === 'dirty' && (
-              <Alert variant="warning" className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <span>
-                  配置已更改{result ? '，下方仍保留上次模拟结果供参考' : ''}。
-                  {baseline ? ` 对照组为 ${fmt(baseline.dps)} DPS。` : ''}
-                </span>
-                <Button size="xs" onClick={() => runSimulation(state)}>
-                  <Play className="size-3 fill-current" />
-                  立即重新模拟
-                </Button>
-              </Alert>
             )}
 
             {simStatus === 'error' && (

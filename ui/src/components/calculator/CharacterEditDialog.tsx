@@ -646,53 +646,59 @@ export function CharacterEditDialog({
           </div>
 
           <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-            <DialogBody className="space-y-4 pt-4">
+            <DialogBody className="space-y-3.5 pt-3.5">
               {/* Character level, HP, Constellation Slider */}
-              <div className="grid grid-cols-2 items-start gap-3 lg:grid-cols-[135px_135px_1fr]">
-                <div className="space-y-1">
-                  <Label htmlFor="ed-level">角色等级</Label>
-                  <Input
-                    id="ed-level"
-                    type="number"
-                    min={1}
-                    max={100}
-                    aria-invalid={Boolean(liveValidation.fields.level) || undefined}
-                    value={draft.level}
-                    onChange={e => updateDraft(d => ({ ...d, level: e.target.value }))}
-                  />
-                  {liveValidation.fields.level ? (
-                    <p className="text-[11px] leading-tight text-destructive">
-                      {liveValidation.fields.level}
-                    </p>
-                  ) : (
-                    <p className="text-[11px] leading-tight text-muted-foreground">
-                      1–90、95 或 100
-                    </p>
-                  )}
-                </div>
-                <div className="space-y-1">
-                  <Label htmlFor="ed-hp">初始生命 %</Label>
-                  <Input
-                    id="ed-hp"
-                    type="number"
-                    min={1}
-                    max={100}
-                    aria-invalid={Boolean(liveValidation.fields.hp) || undefined}
-                    value={draft.hp}
-                    onChange={e => updateDraft(d => ({ ...d, hp: e.target.value }))}
-                  />
-                  {liveValidation.fields.hp ? (
-                    <p className="text-[11px] leading-tight text-destructive">
-                      {liveValidation.fields.hp}
-                    </p>
-                  ) : (
-                    <p className="text-[11px] leading-tight text-muted-foreground">
-                      1–100%
-                    </p>
-                  )}
+              <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[248px_1fr]">
+                <div className="grid grid-cols-2 items-center gap-3 rounded-xl border border-border/80 bg-card/85 px-3.5 py-3 shadow-2xs">
+                  <div className="space-y-1.5">
+                    <div className="flex items-baseline justify-between gap-1">
+                      <Label htmlFor="ed-level" className="text-xs font-medium text-muted-foreground">
+                        角色等级
+                      </Label>
+                      <span className="text-[10px] text-muted-foreground/80">1–90/95/100</span>
+                    </div>
+                    <Input
+                      id="ed-level"
+                      type="number"
+                      min={1}
+                      max={100}
+                      className="h-9 tabular-nums"
+                      aria-invalid={Boolean(liveValidation.fields.level) || undefined}
+                      value={draft.level}
+                      onChange={e => updateDraft(d => ({ ...d, level: e.target.value }))}
+                    />
+                    {liveValidation.fields.level && (
+                      <p className="text-[11px] leading-tight text-destructive">
+                        {liveValidation.fields.level}
+                      </p>
+                    )}
+                  </div>
+                  <div className="space-y-1.5">
+                    <div className="flex items-baseline justify-between gap-1">
+                      <Label htmlFor="ed-hp" className="text-xs font-medium text-muted-foreground">
+                        初始生命 %
+                      </Label>
+                      <span className="text-[10px] text-muted-foreground/80">1–100%</span>
+                    </div>
+                    <Input
+                      id="ed-hp"
+                      type="number"
+                      min={1}
+                      max={100}
+                      className="h-9 tabular-nums"
+                      aria-invalid={Boolean(liveValidation.fields.hp) || undefined}
+                      value={draft.hp}
+                      onChange={e => updateDraft(d => ({ ...d, hp: e.target.value }))}
+                    />
+                    {liveValidation.fields.hp && (
+                      <p className="text-[11px] leading-tight text-destructive">
+                        {liveValidation.fields.hp}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
-                <div className="col-span-2 lg:col-span-1">
+                <div>
                   {charDetail.status}
                   <ConstellationSlider
                     key={char.id}
@@ -782,94 +788,102 @@ export function CharacterEditDialog({
               </div>
 
               {/* Talents */}
-              <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
-                {skills.map((s, i) => {
-                  const bonuses = talentBonusesList[i]
-                  const { extra, level, corrected } = effectiveInput(
-                    Number(draft.talents[i]),
-                    bonuses
-                  )
-                  return (
-                    <div key={s.kind} className="rounded-xl bg-muted/75 p-3 text-[13px]">
-                      <label
-                        htmlFor={`ed-talent-${i}`}
-                        className="flex items-center gap-2 font-semibold whitespace-nowrap"
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                  <strong className="text-[13px] font-semibold text-foreground">天赋等级</strong>
+                  <span className="text-[11px] text-muted-foreground">
+                    基础 1–10，命座与队友加成自动计入；突破按已突破处理
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
+                  {skills.map((s, i) => {
+                    const bonuses = talentBonusesList[i]
+                    const { extra, level, corrected } = effectiveInput(
+                      Number(draft.talents[i]),
+                      bonuses
+                    )
+                    return (
+                      <div
+                        key={s.kind}
+                        className="rounded-xl border border-border/60 bg-muted/55 px-3 py-2.5 text-[13px]"
                       >
-                        <img
-                          src={s.image}
-                          alt=""
-                          className="size-7 rounded-full bg-[var(--tone)] p-0.5 object-contain"
-                        />
-                        {skillLabels[i]}
-                        <span className="truncate text-xs font-normal text-muted-foreground">
-                          {s.name}
-                        </span>
-                      </label>
-                      <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                        <span>基础</span>
-                        <InputNumber
-                          id={`ed-talent-${i}`}
-                          aria-label={skillLabels[i]}
-                          aria-invalid={Boolean(liveValidation.fields.talents[i]) || undefined}
-                          min={1}
-                          max={10}
-                          value={draft.talents[i]}
-                          onValueChange={nextVal =>
-                            updateDraft(d => {
-                              const next = [...d.talents]
-                              next[i] = nextVal
-                              return { ...d, talents: next }
-                            })
-                          }
-                          className="w-[104px]"
-                        />
-                        <div
-                          className={cn(
-                            'ml-auto flex flex-wrap items-center justify-end gap-1.5',
-                            extra > 0 && 'text-primary'
-                          )}
+                        <label
+                          htmlFor={`ed-talent-${i}`}
+                          className="flex items-center gap-2 font-semibold whitespace-nowrap"
                         >
-                          {extra > 0 && (
-                            <span className="rounded bg-accent px-1.5 py-0.5 text-[11px] font-medium">
-                              {bonusText(bonuses, teamForTalents)}
-                            </span>
-                          )}
-                          <b className="text-[13px] text-foreground">生效 Lv.{level ?? '—'}</b>
+                          <img
+                            src={s.image}
+                            alt=""
+                            className="size-6 rounded-full bg-[var(--tone)] p-0.5 object-contain shrink-0"
+                          />
+                          <span>{skillLabels[i]}</span>
+                          <span className="truncate text-xs font-normal text-muted-foreground">
+                            {s.name}
+                          </span>
+                        </label>
+                        <div className="mt-2 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                          <InputNumber
+                            id={`ed-talent-${i}`}
+                            aria-label={skillLabels[i]}
+                            aria-invalid={Boolean(liveValidation.fields.talents[i]) || undefined}
+                            min={1}
+                            max={10}
+                            value={draft.talents[i]}
+                            onValueChange={nextVal =>
+                              updateDraft(d => {
+                                const next = [...d.talents]
+                                next[i] = nextVal
+                                return { ...d, talents: next }
+                              })
+                            }
+                            className="h-8 w-[96px]"
+                          />
+                          <div
+                            className={cn(
+                              'flex min-w-0 flex-wrap items-center justify-end gap-1.5',
+                              extra > 0 && 'text-primary'
+                            )}
+                          >
+                            {extra > 0 && (
+                              <span className="rounded bg-accent px-1.5 py-0.5 text-[10px] font-medium">
+                                {bonusText(bonuses, teamForTalents)}
+                              </span>
+                            )}
+                            <b className="text-xs font-semibold tabular-nums text-foreground whitespace-nowrap">
+                              生效 Lv.{level ?? '—'}
+                            </b>
+                          </div>
                         </div>
+                        {liveValidation.fields.talents[i] && (
+                          <div className="mt-1.5 text-xs text-[#96461a]">
+                            {corrected !== null ? (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateDraft(d => {
+                                    const next = [...d.talents]
+                                    next[i] = String(corrected)
+                                    return { ...d, talents: next }
+                                  })
+                                }
+                                className="cursor-pointer rounded bg-[#ffebd6] px-2 py-0.5 text-left text-xs underline underline-offset-2"
+                              >
+                                生效 {draft.talents[i]} 级？改填基础 {corrected} 级
+                              </button>
+                            ) : (
+                              <span className="text-destructive">{liveValidation.fields.talents[i]}</span>
+                            )}
+                          </div>
+                        )}
                       </div>
-                      {liveValidation.fields.talents[i] && (
-                        <div className="mt-2 text-xs text-[#96461a]">
-                          {corrected !== null ? (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                updateDraft(d => {
-                                  const next = [...d.talents]
-                                  next[i] = String(corrected)
-                                  return { ...d, talents: next }
-                                })
-                              }
-                              className="cursor-pointer rounded bg-[#ffebd6] px-2 py-0.5 text-left text-xs underline underline-offset-2"
-                            >
-                              生效 {draft.talents[i]} 级？改填基础 {corrected} 级
-                            </button>
-                          ) : (
-                            <span className="text-destructive">{liveValidation.fields.talents[i]}</span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  )
-                })}
+                    )
+                  })}
+                </div>
               </div>
-
-              <p className="text-xs text-muted-foreground">
-                天赋填基础等级（1–10），命座和队友加成自动计入。突破节点按已突破处理。
-              </p>
 
               {/* Character-specific unlocks */}
               {unlocks.length > 0 && (
-                <div className="flex flex-wrap gap-x-4 gap-y-2 rounded-xl bg-muted px-3.5 py-2.5">
+                <div className="flex flex-wrap gap-x-4 gap-y-2 rounded-xl border border-border/60 bg-muted/55 px-3.5 py-2.5">
                   {unlocks.map(([k, label]) => (
                     <label
                       key={k}
@@ -892,97 +906,100 @@ export function CharacterEditDialog({
               )}
 
               {/* Weapon selector + level + refinement */}
-              <div className="grid grid-cols-2 items-start gap-3 border-t border-border pt-4 md:grid-cols-[2fr_1fr_116px]">
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  aria-label={`选择武器 ${equipped.name}`}
-                  onClick={() =>
-                    setGearPicker({
-                      kind: 'weapon',
-                      items: charWeapons,
-                      selected: equipped.id,
-                      refine: Number(draft.refine) || 1,
-                    })
-                  }
-                  className="col-span-2 flex w-full cursor-pointer items-center gap-3 rounded-xl border border-input bg-card p-2 pr-3 text-left transition-all duration-150 hover:border-primary/60 hover:bg-accent/30 active:scale-[0.99] md:col-span-1"
-                >
-                  <GearImage item={equipped} />
-                  <span className="grid min-w-0 gap-0.5">
-                    <strong className="truncate text-sm font-semibold text-foreground">
-                      {equipped.name}
-                    </strong>
-                    <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      <RarityStars item={equipped} />
-                      <span>
-                        {[equipped.weaponTypeName, wInfo.stat].filter(Boolean).join(' · ')}
+              <div className="space-y-2 border-t border-border/70 pt-3.5">
+                <div className="grid grid-cols-2 items-end gap-3 md:grid-cols-[minmax(0,1fr)_104px_116px]">
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-label={`选择武器 ${equipped.name}`}
+                    onClick={() =>
+                      setGearPicker({
+                        kind: 'weapon',
+                        items: charWeapons,
+                        selected: equipped.id,
+                        refine: Number(draft.refine) || 1,
+                      })
+                    }
+                    className="col-span-2 flex w-full cursor-pointer items-center gap-3 rounded-xl border border-input bg-card p-2 pr-3 text-left transition-all duration-150 hover:border-primary/60 hover:bg-accent/30 active:scale-[0.99] md:col-span-1"
+                  >
+                    <GearImage item={equipped} />
+                    <span className="grid min-w-0 gap-0.5">
+                      <strong className="truncate text-sm font-semibold text-foreground">
+                        {equipped.name}
+                      </strong>
+                      <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                        <RarityStars item={equipped} />
+                        <span>
+                          {[equipped.weaponTypeName, wInfo.stat].filter(Boolean).join(' · ')}
+                        </span>
                       </span>
                     </span>
-                  </span>
-                  <ChevronRight className="ml-auto size-4 text-muted-foreground" />
-                </button>
+                    <ChevronRight className="ml-auto size-4 text-muted-foreground" />
+                  </button>
 
-                <div className="space-y-1">
-                  <Label htmlFor="ed-wl">武器等级</Label>
-                  <Input
-                    id="ed-wl"
-                    type="number"
-                    min={1}
-                    max={wInfo.level}
-                    aria-invalid={Boolean(liveValidation.fields.weaponLevel) || undefined}
-                    value={draft.weaponLevel}
-                    onChange={e => updateDraft(d => ({ ...d, weaponLevel: e.target.value }))}
-                  />
-                  {liveValidation.fields.weaponLevel ? (
-                    <p className="text-[11px] leading-tight text-destructive">
-                      {liveValidation.fields.weaponLevel}
-                    </p>
-                  ) : (
-                    <p className="text-[11px] leading-tight text-muted-foreground">
-                      1–{wInfo.level}
-                    </p>
-                  )}
-                </div>
-                <div className="space-y-1">
-                  <Label htmlFor="ed-refine">精炼</Label>
-                  <InputNumber
-                    id="ed-refine"
-                    aria-label="精炼"
-                    aria-invalid={Boolean(liveValidation.fields.refine) || undefined}
-                    min={1}
-                    max={rLimit}
-                    disabled={rLimit === 1}
-                    value={rLimit === 1 ? '1' : draft.refine}
-                    onValueChange={nextVal => updateDraft(d => ({ ...d, refine: nextVal }))}
-                    className="h-9"
-                  />
-                  {liveValidation.fields.refine && (
-                    <p className="text-[11px] leading-tight text-destructive">
-                      {liveValidation.fields.refine}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              {weaponDetail.status}
-              {equipped.passive && (
-                <Collapsible open={passiveOpen} onOpenChange={setPassiveOpen}>
-                  <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-primary hover:underline">
-                    <ChevronDown
-                      className={cn('size-3.5 transition-transform', passiveOpen && 'rotate-180')}
+                  <div className="space-y-1">
+                    <div className="flex items-baseline justify-between gap-1">
+                      <Label htmlFor="ed-wl" className="text-xs font-medium text-muted-foreground">
+                        武器等级
+                      </Label>
+                      <span className="text-[10px] text-muted-foreground/80">1–{wInfo.level}</span>
+                    </div>
+                    <Input
+                      id="ed-wl"
+                      type="number"
+                      min={1}
+                      max={wInfo.level}
+                      className="h-9 tabular-nums"
+                      aria-invalid={Boolean(liveValidation.fields.weaponLevel) || undefined}
+                      value={draft.weaponLevel}
+                      onChange={e => updateDraft(d => ({ ...d, weaponLevel: e.target.value }))}
                     />
-                    {equipped.passive} · 精炼 {wRank} 阶
-                  </CollapsibleTrigger>
-                  <CollapsibleContent className="pt-1.5 whitespace-pre-line text-xs leading-7 text-muted-foreground">
-                    {equipped.effects[wRank - 1] ?? ''}
-                  </CollapsibleContent>
-                </Collapsible>
-              )}
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="ed-refine" className="text-xs font-medium text-muted-foreground">
+                      精炼
+                    </Label>
+                    <InputNumber
+                      id="ed-refine"
+                      aria-label="精炼"
+                      aria-invalid={Boolean(liveValidation.fields.refine) || undefined}
+                      min={1}
+                      max={rLimit}
+                      disabled={rLimit === 1}
+                      value={rLimit === 1 ? '1' : draft.refine}
+                      onValueChange={nextVal => updateDraft(d => ({ ...d, refine: nextVal }))}
+                      className="h-9"
+                    />
+                  </div>
+                </div>
+
+                {(liveValidation.fields.weaponLevel || liveValidation.fields.refine) && (
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-destructive">
+                    {liveValidation.fields.weaponLevel && <span>武器等级：{liveValidation.fields.weaponLevel}</span>}
+                    {liveValidation.fields.refine && <span>精炼：{liveValidation.fields.refine}</span>}
+                  </div>
+                )}
+
+                {weaponDetail.status}
+                {equipped.passive && (
+                  <Collapsible open={passiveOpen} onOpenChange={setPassiveOpen}>
+                    <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 pl-1 text-xs font-medium text-primary hover:underline">
+                      <ChevronDown
+                        className={cn('size-3.5 transition-transform', passiveOpen && 'rotate-180')}
+                      />
+                      {equipped.passive} · 精炼 {wRank} 阶
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="pl-1 pt-1.5 whitespace-pre-line text-xs leading-relaxed text-muted-foreground">
+                      {equipped.effects[wRank - 1] ?? ''}
+                    </CollapsibleContent>
+                  </Collapsible>
+                )}
+              </div>
 
               {/* Artifact Set Mode & Chooser */}
               <section
                 aria-label="圣遗物套装"
-                className="space-y-3 rounded-xl bg-muted/75 p-3.5"
+                className="space-y-3 rounded-xl border border-border/60 bg-muted/50 p-3.5"
               >
                 <div className="flex flex-wrap items-center gap-3">
                   <strong className="text-sm font-semibold">圣遗物套装</strong>
@@ -1083,12 +1100,12 @@ export function CharacterEditDialog({
                                         ? 'secondary'
                                         : 'default'
                                   return (
-                                    <div key={count} className="flex items-start gap-2">
-                                      <Badge variant={variant} className="mt-0.5 shrink-0">
-                                        {count}件{stage ? ` · ${stage}` : ''}
-                                      </Badge>
-                                      <span>{description}</span>
-                                    </div>
+                                      <div key={count} className="flex items-start gap-2.5">
+                                        <Badge variant={variant} className="mt-0.5 min-w-[92px] shrink-0 justify-center">
+                                          {count}件{stage ? ` · ${stage}` : ''}
+                                        </Badge>
+                                        <span>{description}</span>
+                                      </div>
                                   )
                                 })}
                                 {maxRarity < 5 && (
