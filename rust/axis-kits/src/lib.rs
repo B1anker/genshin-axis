@@ -12,6 +12,7 @@ pub mod sucrose;
 pub mod weapons;
 pub mod xiangling;
 pub mod xingqiu;
+pub mod xianyun;
 
 use axis_core::sim::Sim;
 use axis_core::trace::TraceRecorder;
@@ -93,6 +94,15 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(charlotte::CharlotteKit));
+            }
+            "xianyun" => {
+                sim.chars[i].energy_max = 70.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(xianyun::XianyunBurstKit));
             }
             "freminet" => {
                 sim.chars[i].energy_max = 60.0;

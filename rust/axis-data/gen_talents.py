@@ -19,6 +19,7 @@ SOURCES = {
     "sucrose": "engine/internal/characters/sucrose/zz_sucrose.dm.go",
     "ningguang": "engine/internal/characters/ningguang/zz_ningguang.dm.go",
     "collei": "engine/internal/characters/collei/zz_collei.dm.go",
+    "xianyun": "engine/internal/characters/xianyun/zz_xianyun.dm.go",
     # Fontaine and the other playable characters released during the 4.x cycle.
     **{
         name: f"engine/internal/characters/{name}/zz_{name}.dm.go"

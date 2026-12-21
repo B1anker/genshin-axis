@@ -222,7 +222,7 @@ impl CharacterKit for FreminetKit {
         sim: &mut Sim,
         idx: usize,
         action: Action,
-        _: &HashMap<String, i32>,
+        params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String> {
         match action {
             Action::Attack => {
@@ -325,6 +325,47 @@ impl CharacterKit for FreminetKit {
                 f[DASH] = 32;
                 f[JUMP] = 31;
                 Ok(ActionInfo::abil(f, 31, AnimState::Skill))
+            }
+            Action::LowPlunge | Action::HighPlunge => {
+                if sim.airborne != AirborneSource::Xianyun {
+                    return Err(format!("{} can only be used while airborne", action.name()));
+                }
+                let high = action == Action::HighPlunge;
+                let talent = char_talent(sim, idx, 0);
+                let offset = Some(Point::new(0.0, 1.0));
+                if *params.get("collision").unwrap_or(&0) > 0 {
+                    let mut ai =
+                        AttackInfo::new(idx, "Plunge Collision", tag::PLUNGE, Element::Physical);
+                    ai.strike_type = StrikeType::Slash;
+                    ai.mult = t::COLLISION[talent];
+                    let pat = sim.pat_circle_on_player(offset, 1.0);
+                    sim.queue_attack(ai, pat, 37, 37, Vec::new());
+                }
+                let hitmark = if high { 45 } else { 43 };
+                let mut ai = AttackInfo::new(
+                    idx,
+                    if high { "High Plunge" } else { "Low Plunge" },
+                    tag::PLUNGE,
+                    Element::Physical,
+                );
+                ai.strike_type = StrikeType::Blunt;
+                ai.poise_dmg = if high { 200.0 } else { 150.0 };
+                ai.durability = 25.0;
+                ai.mult = if high {
+                    t::HIGHPLUNGE[talent]
+                } else {
+                    t::LOWPLUNGE[talent]
+                };
+                let pat = sim.pat_circle_on_player(offset, if high { 5.0 } else { 3.0 });
+                sim.queue_attack(ai, pat, hitmark, hitmark, Vec::new());
+                let mut frames = init_abil_slice(if high { 87 } else { 85 });
+                frames[ATTACK] = if high { 58 } else { 56 };
+                frames[SKILL] = if high { 58 } else { 55 };
+                frames[BURST] = if high { 59 } else { 57 };
+                frames[DASH] = hitmark;
+                frames[JUMP] = if high { 86 } else { 84 };
+                frames[SWAP] = if high { 68 } else { 67 };
+                Ok(ActionInfo::abil(frames, hitmark, AnimState::PlungeAttack))
             }
             Action::Burst => {
                 sim.add_status(idx, BURST_KEY, 600, true);

@@ -78,6 +78,7 @@ impl TaskQueue {
 
 pub type StatFn = Box<dyn Fn(&Sim, usize) -> Option<Stats>>;
 pub type AttackFn = Box<dyn Fn(&Sim, usize, &AttackInfo, i32, bool) -> Option<Stats>>;
+pub type EnemyHitHook = Rc<RefCell<dyn FnMut(&mut Sim, &mut AttackEvent, usize)>>;
 pub type ReactFn = Box<dyn Fn(&Sim, usize, &AttackInfo) -> f64>;
 pub type CdFn = Box<dyn Fn(Action) -> f64>;
 
@@ -364,6 +365,12 @@ pub struct StatusEntry {
     pub expiry: i32,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AirborneSource {
+    Grounded,
+    Xianyun,
+}
+
 pub struct Sim {
     pub cfg: Config,
     pub source: String,
@@ -373,10 +380,12 @@ pub struct Sim {
     pub debug: bool,
     pub flags: Flags,
     pub events: EventBus,
+    pub enemy_hit_hooks: Vec<EnemyHitHook>,
     pub statuses: HashMap<String, StatusEntry>,
     pub tasks: TaskQueue,
     pub chars: Vec<Char>,
     pub active: usize,
+    pub airborne: AirborneSource,
     pub char_queues: Vec<TaskQueue>,
     pub enemies: Vec<Enemy>,
     pub enemy_queues: Vec<TaskQueue>,
@@ -482,11 +491,13 @@ impl Sim {
             debug,
             flags,
             events: EventBus::new(),
+            enemy_hit_hooks: Vec::new(),
             statuses: HashMap::new(),
             tasks: TaskQueue::new(),
             char_queues: (0..n).map(|_| TaskQueue::new()).collect(),
             chars,
             active,
+            airborne: AirborneSource::Grounded,
             enemies,
             enemy_queues,
             gadgets: Vec::new(),
@@ -1424,6 +1435,9 @@ impl Sim {
 
     pub fn exec_action(&mut self, action: Action, char_key: &str, params: &HashMap<String, i32>) -> Result<(), String> {
         let idx = self.active;
+        if self.airborne != AirborneSource::Grounded && !matches!(action, Action::HighPlunge | Action::LowPlunge) {
+            return Err("player must use low_plunge or high_plunge while airborne".into());
+        }
         match action {
             Action::Attack | Action::Skill | Action::Burst => {
                 self.use_ability(action, params)?;
@@ -1433,6 +1447,38 @@ impl Sim {
                 self.stam = (self.stam - req).max(0.0);
                 self.last_stam_use = self.f;
                 self.use_ability(action, params)?;
+            }
+            Action::Jump => {
+                let boosted = self.mod_active(idx, "xianyun-airborne-buff");
+                let (low, high) = match self.chars[idx].weapon_class {
+                    WeaponClass::Sword | WeaponClass::Spear => (5, 9),
+                    _ => (4, 8),
+                };
+                let mut frames = if boosted {
+                    self.airborne = AirborneSource::Xianyun;
+                    init_abil_slice(60)
+                } else {
+                    let duration = if self.last_action.kind == Action::Dash {
+                        match self.chars[idx].body.as_str() { "BODY_GIRL" | "BODY_BOY" => 34, _ => 37 }
+                    } else {
+                        match self.chars[idx].body.as_str() {
+                            "BODY_BOY" | "BODY_GIRL" => 31, "BODY_MALE" => 28,
+                            "BODY_LADY" => 32, "BODY_LOLI" => 29, _ => 30,
+                        }
+                    };
+                    let mut f = init_abil_slice(duration);
+                    f[INVALID] = 60;
+                    f
+                };
+                if boosted { frames[LOW_PLUNGE] = low; frames[HIGH_PLUNGE] = high; }
+                let info = ActionInfo::abil(frames, low, AnimState::Jump);
+                self.set_action_used(idx, action, info);
+                self.last_action = LastAction { used_at: self.f, kind: action, char_idx: idx };
+            }
+            Action::HighPlunge | Action::LowPlunge => {
+                let result = self.use_ability(action, params);
+                self.airborne = AirborneSource::Grounded;
+                result?;
             }
             Action::Swap => {
                 let to = self

@@ -13,9 +13,11 @@ production engine and the differential oracle; nothing in `lib/`, `ui/` or
 The talent table generator also extracts data for the 16 playable characters
 introduced during the 4.x cycle. Charlotte and Freminet have C0-C6 differential
 fixtures, including mixed freeze teams and a multi-target Charlotte scenario.
-These fixtures do not establish parity for every possible team or rotation;
-in particular, the prototype does not support plunges or stellar reactions.
-The other 4.x characters cannot yet be simulated in Rust.
+Charlotte and Freminet also support high and low plunges, including optional
+collision hits, following Xianyun's boosted jump. Xianyun's C0 burst is included
+to provide the boost; her other actions and constellations are not implemented
+and return an error. The fixtures do not establish parity for every possible
+team or rotation. Other 4.x characters and stellar reactions are not supported.
 
 The 16-iteration `charlotte-team-c6-batch.txt` and
 `freminet-freeze-c6-batch.txt` fixtures currently fail the strict batch gate:
@@ -63,6 +65,19 @@ bun scripts/compare-rust.ts --input rust/fixtures/reactions-<name>.txt --seeds 1
 `options iteration=1` reaction fixtures; the batch gate is covered by
 `docs/engine/inputs/01.txt`.
 
+The Xianyun team fixtures exercise the real C0 burst and boosted-jump path.
+For isolated plunge checks, build the Go and Rust test-only oracles, then run
+the parity tests. Both oracles seed the status granted by Xianyun; this setup
+does not add a fixture-only option to the production simulator.
+
+```sh
+(cd engine && go test -c -o /tmp/axis-plunge-oracle ./cmd/axis)
+cargo build --manifest-path rust/Cargo.toml -p axis-kits --example plunge_oracle
+AXIS_PLUNGE_GO_ORACLE=/tmp/axis-plunge-oracle \
+AXIS_PLUNGE_RUST_ORACLE="$PWD/rust/target/debug/examples/plunge_oracle" \
+  bun test test/plunge-parity.test.ts
+```
+
 ## Parity and measurements
 
 Measured on the local M1 Pro with Node 24 (Bun 1.4.5), `bun run compare:rust`
@@ -94,8 +109,9 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits: 10 characters (`raidenshogun`, `xingqiu`, `bennett`,
-  `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`, `charlotte`, `freminet`), 10 weapons (4 with
+- Registered kits: 10 prototype character kits (`raidenshogun`, `xingqiu`, `bennett`,
+  `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`, `charlotte`, `freminet`),
+  plus Xianyun's C0 burst-only support, and 10 weapons (4 with
   passives: `engulfinglightning`, `sacrificialsword`, `skywardblade`,
   `thecatch`; 6 passive-less placeholders: `dullblade`, `apprenticesnotes`,
   `huntersbow`, `magicguide`, `ravenbow`, `wastergreatsword`), and 2 sets (`emblemofseveredfate`,
@@ -119,7 +135,8 @@ the 3x gate needs an optimization pass before switching engines.
   ICD map, and A1/A4 rely on events/tags because some reaction-specific Go
   events are absent. Cons > 0 paths for the prototype teams are mostly written
   but only cons 0 is covered.
-- Plunge/dash/aim/walk actions, random substats, energy/hurt settings and
+- Plunges for characters other than Charlotte and Freminet, dash/aim/walk
+  actions, random substats, energy/hurt settings and
   target `type=` are unsupported. Batch runs seeds sequentially (no worker pool
   or sharding); the WASM artifact is loaded through the raw ABI in `axis-wasm`
   and has no JS loader/worker replacement in `ui/` yet.

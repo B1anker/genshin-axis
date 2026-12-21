@@ -33,6 +33,10 @@ for (const name of [
   'charlotte-team-c6',
   'charlotte-multi-c6',
   'charlotte-xingqiu-c0',
+  'charlotte-xianyun-c0',
+  'charlotte-xianyun-c6',
+  'charlotte-xianyun-eight',
+  'charlotte-xianyun-multi',
   'freminet-c0',
   'freminet-c1',
   'freminet-c2',
@@ -41,6 +45,10 @@ for (const name of [
   'freminet-c5',
   'freminet-c6',
   'freminet-freeze-c6',
+  'freminet-xianyun-c0',
+  'freminet-xianyun-c6',
+  'freminet-xianyun-eight',
+  'freminet-xianyun-multi',
 ]) {
   test.skipIf(!existsSync(rust))(
     `Rust ${name} matches Go on the fixed rotation`,

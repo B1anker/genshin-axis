@@ -36,6 +36,7 @@ pub const EVENT_KINDS: &[&str] = &[
     "initialize",
     "sim_ended",
     "shatter",
+    "apply_attack",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -64,6 +65,7 @@ pub const EV_HEAL: usize = 22;
 pub const EV_INITIALIZE: usize = 23;
 pub const EV_SIM_ENDED: usize = 24;
 pub const EV_SHATTER: usize = 25;
+pub const EV_APPLY_ATTACK: usize = 26;
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -110,6 +112,7 @@ pub enum Event {
     Initialize,
     SimEnded,
     Shatter { enemy: usize, actor: usize },
+    ApplyAttack { actor: usize, attack_tag: i32, durability: f64 },
 }
 
 impl Event {
@@ -141,6 +144,7 @@ impl Event {
             Event::Initialize => EV_INITIALIZE,
             Event::SimEnded => EV_SIM_ENDED,
             Event::Shatter { .. } => EV_SHATTER,
+            Event::ApplyAttack { .. } => EV_APPLY_ATTACK,
         }
     }
 }

@@ -445,6 +445,44 @@ impl CharacterKit for CharlotteKit {
                 fr[SWAP] = 60 - windup;
                 Ok(ActionInfo::abil(fr, fr[DASH], AnimState::ChargeAttack))
             }
+            Action::LowPlunge | Action::HighPlunge => {
+                if sim.airborne != AirborneSource::Xianyun {
+                    return Err(format!("{} can only be used while airborne", action.name()));
+                }
+                let high = action == Action::HighPlunge;
+                let talent = char_talent(sim, idx, 0);
+                if *params.get("collision").unwrap_or(&0) > 0 {
+                    let mut ai =
+                        AttackInfo::new(idx, "Plunge Collision", tag::PLUNGE, Element::Cryo);
+                    ai.mult = t::COLLISION[talent];
+                    let pat = sim.pat_circle_on_player(None, 1.5);
+                    sim.queue_attack(ai, pat, 38, 38, Vec::new());
+                }
+                let hitmark = if high { 46 } else { 44 };
+                let mut ai = AttackInfo::new(
+                    idx,
+                    if high { "High Plunge" } else { "Low Plunge" },
+                    tag::PLUNGE,
+                    Element::Cryo,
+                );
+                ai.durability = 25.0;
+                ai.mult = if high {
+                    t::HIGHPLUNGE[talent]
+                } else {
+                    t::LOWPLUNGE[talent]
+                };
+                let pat = sim.pat_circle_on_player(None, if high { 3.5 } else { 3.0 });
+                sim.queue_attack(ai, pat, hitmark, hitmark, Vec::new());
+                let mut frames = init_abil_slice(if high { 67 } else { 65 });
+                frames[ATTACK] = if high { 59 } else { 57 };
+                frames[CHARGE] = if high { 50 } else { 47 };
+                frames[SKILL] = if high { 58 } else { 57 };
+                frames[BURST] = if high { 59 } else { 56 };
+                frames[DASH] = hitmark;
+                frames[WALK] = if high { 66 } else { 64 };
+                frames[SWAP] = if high { 50 } else { 48 };
+                Ok(ActionInfo::abil(frames, hitmark, AnimState::PlungeAttack))
+            }
             Action::Burst => {
                 let talent = char_talent(sim, idx, 2);
                 let mut ai = AttackInfo::new(

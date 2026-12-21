@@ -330,6 +330,11 @@ impl Sim {
     }
 
     pub fn apply_attack(&mut self, mut ae: AttackEvent) {
+        self.emit(Event::ApplyAttack {
+            actor: ae.info.actor_index,
+            attack_tag: ae.info.attack_tag,
+            durability: ae.info.durability,
+        });
         ae.attack_sequence = self.next_attack_sequence();
         let pattern = ae.pattern.clone();
         let mut total = 0.0;
@@ -607,6 +612,10 @@ impl Sim {
                 k.on_enemy_hit_event(self, actor, ae, e);
             }
             self.chars[actor].kit = kit;
+            let hooks = self.enemy_hit_hooks.clone();
+            for hook in hooks {
+                (hook.borrow_mut())(self, ae, e);
+            }
         }
         // TraceInitialFlat: capture attack-owned flat damage before mods/listeners.
         if ae.info.flat_dmg != 0.0 && ae.info.trace_flat.is_empty()

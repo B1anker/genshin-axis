@@ -212,7 +212,7 @@ pub struct CharMeta {
     pub aliases: &'static [&'static str],
 }
 
-pub const KNOWN_CHARS: [CharMeta; 10] = [
+pub const KNOWN_CHARS: [CharMeta; 11] = [
     CharMeta { key: "raidenshogun", aliases: &["raiden", "raiden_shogun", "shogun"] },
     CharMeta { key: "xingqiu", aliases: &[] },
     CharMeta { key: "bennett", aliases: &[] },
@@ -223,6 +223,7 @@ pub const KNOWN_CHARS: [CharMeta; 10] = [
     CharMeta { key: "collei", aliases: &[] },
     CharMeta { key: "charlotte", aliases: &[] },
     CharMeta { key: "freminet", aliases: &[] },
+    CharMeta { key: "xianyun", aliases: &[] },
 ];
 
 pub fn canonical_char(name: &str) -> Option<&'static str> {
