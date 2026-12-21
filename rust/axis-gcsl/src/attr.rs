@@ -207,70 +207,28 @@ pub fn is_action_key(s: &str) -> bool {
     ACTION_KEYS.contains(&s)
 }
 
-pub struct CharMeta {
-    pub key: &'static str,
-    pub aliases: &'static [&'static str],
-}
-
-pub const KNOWN_CHARS: [CharMeta; 27] = [
-    CharMeta { key: "raidenshogun", aliases: &["raiden", "raiden_shogun", "shogun"] },
-    CharMeta { key: "xingqiu", aliases: &[] },
-    CharMeta { key: "bennett", aliases: &[] },
-    CharMeta { key: "xiangling", aliases: &["xl"] },
-    CharMeta { key: "kaeya", aliases: &[] },
-    CharMeta { key: "sucrose", aliases: &[] },
-    CharMeta { key: "ningguang", aliases: &[] },
-    CharMeta { key: "collei", aliases: &[] },
-    CharMeta { key: "chasca", aliases: &[] },
-    CharMeta { key: "citlali", aliases: &[] },
-    CharMeta { key: "iansan", aliases: &[] },
-    CharMeta { key: "ifa", aliases: &[] },
-    CharMeta { key: "kinich", aliases: &[] },
-    CharMeta { key: "mavuika", aliases: &[] },
-    CharMeta { key: "mualani", aliases: &[] },
-    CharMeta { key: "ororon", aliases: &[] },
-    CharMeta { key: "varesa", aliases: &[] },
-    CharMeta { key: "xilonen", aliases: &[] },
-    CharMeta { key: "aino", aliases: &[] },
-    CharMeta { key: "columbina", aliases: &[] },
-    CharMeta { key: "flins", aliases: &[] },
-    CharMeta { key: "illuga", aliases: &[] },
-    CharMeta { key: "ineffa", aliases: &[] },
-    CharMeta { key: "jahoda", aliases: &[] },
-    CharMeta { key: "lauma", aliases: &[] },
-    CharMeta { key: "linnea", aliases: &[] },
-    CharMeta { key: "zibai", aliases: &[] },
-];
-
+/// Canonical character key for a config name or alias; names come from the
+/// dumped Go `shortcut` tables in `axis-data`.
 pub fn canonical_char(name: &str) -> Option<&'static str> {
-    for c in KNOWN_CHARS.iter() {
-        if c.key == name || c.aliases.contains(&name) {
-            return Some(c.key);
-        }
-    }
-    None
+    axis_data::canonical_char(name)
 }
 
-pub const KNOWN_WEAPONS: [&str; 14] = [
-    "engulfinglightning",
-    "sacrificialsword",
-    "skywardblade",
-    "thecatch",
-    "dullblade",
-    "huntersbow",
-    "magicguide",
-    "ravenbow",
-    "apprenticesnotes",
-    "athousandblazingsuns",
-    "favoniussword",
-    "sacrificialfragments",
-    "wastergreatsword",
-    "beginnersprotector",
-];
+pub fn canonical_weapon(name: &str) -> Option<&'static str> {
+    axis_data::canonical_weapon(name)
+}
 
-pub const KNOWN_SETS: [&str; 4] = [
-    "emblemofseveredfate",
-    "noblesseoblige",
-    "obsidiancodex",
-    "scrolloftheheroofcindercity",
-];
+pub fn canonical_set(name: &str) -> Option<&'static str> {
+    axis_data::canonical_set(name)
+}
+
+pub fn char_keys() -> impl Iterator<Item = &'static str> {
+    axis_data::char_keys()
+}
+
+pub fn weapon_keys() -> impl Iterator<Item = &'static str> {
+    axis_data::weapon_keys()
+}
+
+pub fn set_keys() -> &'static [&'static str] {
+    axis_data::set_keys()
+}

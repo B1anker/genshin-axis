@@ -6,6 +6,7 @@ use std::rc::Rc;
 use axis_gcsl::attr::*;
 use axis_gcsl::{CharConfig, Config, TargetConfig};
 use crate::action::*;
+use crate::mechanics::{self, Construct, Shield, StamPercentFn, TimedMod};
 
 use crate::combat::*;
 use crate::events::*;
@@ -87,6 +88,7 @@ pub enum ModKind {
     Attack(AttackFn),
     ReactBonus(ReactFn),
     Cooldown(CdFn),
+    HealBonus(Box<dyn Fn(&Sim, usize) -> f64>),
 }
 
 pub struct Mod {
@@ -131,6 +133,7 @@ impl CooldownState {
 
 pub trait CharacterKit {
     fn init(&mut self, sim: &mut Sim, idx: usize) -> Result<(), String>;
+    /// Attack, Charge, Aim, Skill, Burst and plunge actions.
     fn action(
         &mut self,
         sim: &mut Sim,
@@ -138,22 +141,35 @@ pub trait CharacterKit {
         action: Action,
         params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String>;
+    /// Character-specific readiness checks; `None` keeps the default `Sim::action_ready`.
+    fn action_ready(&self, _sim: &Sim, _idx: usize, _action: Action, _params: &HashMap<String, i32>) -> Option<(bool, Failure)> {
+        None
+    }
+    /// Validates the queued action before the readiness check; `None` keeps the default.
+    fn next_queue_item_valid(&self, _sim: &Sim, _idx: usize, _action: Action, _params: &HashMap<String, i32>) -> Option<Result<(), String>> {
+        None
+    }
+    fn dash(&mut self, sim: &mut Sim, idx: usize, params: &HashMap<String, i32>) -> Result<ActionInfo, String> {
+        mechanics::default_dash(sim, idx, params)
+    }
+    fn jump(&mut self, sim: &mut Sim, idx: usize) -> Result<ActionInfo, String> {
+        mechanics::default_jump(sim, idx)
+    }
+    fn walk(&mut self, _sim: &mut Sim, _idx: usize, params: &HashMap<String, i32>) -> Result<ActionInfo, String> {
+        mechanics::default_walk(params)
+    }
     fn condition(&mut self, _sim: &Sim, _idx: usize, _fields: &[String]) -> Option<Result<f64, String>> {
         None
     }
     fn on_enemy_hit(&mut self, _sim: &Sim, _idx: usize, _atk: &mut AttackInfo, _enemy: usize) {}
     fn on_team_enemy_hit(&mut self, _sim: &mut Sim, _owner: usize, _actor: usize, _atk: &mut AttackInfo, _enemy: usize) {}
-    fn action_ready(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<(bool, Failure)> {
-        None
-    }
     fn action_stam(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
         None
     }
+    /// Go kits that override `NextQueueItemIsValid` to allow a sword/spear charge
+    /// without a normal attack first.
     fn allow_charge_without_normal(&self, _sim: &Sim, _idx: usize) -> bool {
         false
-    }
-    fn next_queue_item_is_valid(&self, _sim: &Sim, _idx: usize, _action: Action) -> Option<Result<(), String>> {
-        None
     }
     fn lunar_extra_hit_chance(&self, _sim: &Sim, _idx: usize, _reaction: &str) -> f64 {
         0.0
@@ -338,12 +354,52 @@ pub struct Gadget {
     pub guoba_flame_range: f64,
     pub callbacks: Vec<AttackCallback>,
     pub kind: i32, // 0 guoba, 1 dendro core, 2 crystallize shard
+    /// Go `info.GadgetTyp`; enemy-side gadgets (cores) are selectable targets.
+    pub typ: i32,
+    pub think_interval: i32,
+    pub on_think: Option<Box<dyn FnMut(&mut Sim, i32)>>,
+    pub on_kill: Option<Box<dyn FnOnce(&mut Sim, i32)>>,
+    pub on_expiry: Option<Box<dyn FnOnce(&mut Sim, i32)>>,
+    pub since_last_think: i32,
     pub core_actor: usize,
     pub core_src: i32,
     pub char_src: i32,
     pub ele: Element,
     pub earliest_pickup: i32,
     pub shield_hp: f64,
+}
+
+impl Gadget {
+    pub fn new(pos: Point, radius: f64, typ: i32) -> Self {
+        Gadget {
+            key: 0,
+            owner: 0,
+            pos,
+            radius,
+            direction: default_direction(),
+            alive: true,
+            duration: -1,
+            timer: 0,
+            src: 0,
+            info: AttackInfo::new(0, "", tag::NONE, Element::NoElement),
+            snapshot: Snapshot::empty(),
+            guoba_flame_range: 0.0,
+            callbacks: Vec::new(),
+            kind: 0,
+            typ,
+            think_interval: 0,
+            on_think: None,
+            on_kill: None,
+            on_expiry: None,
+            since_last_think: 0,
+            core_actor: 0,
+            core_src: 0,
+            char_src: 0,
+            ele: Element::NoElement,
+            earliest_pickup: 0,
+            shield_hp: 0.0,
+        }
+    }
 }
 
 pub struct ActiveAction {
@@ -360,6 +416,7 @@ pub struct LastAction {
     pub used_at: i32,
     pub kind: Action,
     pub char_idx: usize,
+    pub param: HashMap<String, i32>,
 }
 
 pub struct Flags {
@@ -380,25 +437,7 @@ pub struct StatusEntry {
     pub expiry: i32,
 }
 
-pub const CONSTRUCT_LUNAR_CRYSTALLIZE: i32 = 100;
-
-#[derive(Clone, Debug)]
-pub struct Construct {
-    pub kind: i32,
-    pub pos: Point,
-    pub dir: Point,
-    pub expiry: i32,
-    pub src: i32,
-}
-
-#[derive(Clone, Debug)]
-pub struct Shield {
-    pub key: String,
-    pub target: i32,
-    pub hp: f64,
-    pub expiry: i32,
-    pub ele: Element,
-}
+pub const CONSTRUCT_LUNAR_CRYSTALLIZE: i32 = mechanics::construct_type::LUNAR_CRYSTALLIZE;
 
 pub struct Sim {
     pub cfg: Config,
@@ -461,6 +500,11 @@ pub struct Sim {
     pub ended: bool,
     pub initial_snapshot: Vec<Stats>,
     pub logs: Vec<crate::log::LogEvent>,
+    pub stam_percent_mods: Vec<TimedMod<StamPercentFn>>,
+    pub shield_bonus_mods: Vec<TimedMod<mechanics::BonusFn>>,
+    /// Go `consNoLimit`: constructs added with `NewNoLimitCons`.
+    pub cons_no_limit: Vec<Construct>,
+    pub airborne: i32,
 }
 
 #[derive(Clone)]
@@ -469,6 +513,7 @@ pub struct Infusion {
     pub ele: Element,
     pub tags: Vec<i32>,
     pub expiry: f64,
+    pub can_be_overridden: bool,
 }
 
 impl Sim {
@@ -557,7 +602,7 @@ impl Sim {
             anim_state_started: 0,
             anim_state_char: -1,
             anim_last_act: Action::Invalid,
-            last_action: LastAction { used_at: 0, kind: Action::Invalid, char_idx: 0 },
+            last_action: LastAction { used_at: 0, kind: Action::Invalid, char_idx: 0, param: HashMap::new() },
             total_damage: 0.0,
             attack_sequence: 0,
             next_attack_id: 1,
@@ -583,6 +628,10 @@ impl Sim {
             ended: false,
             initial_snapshot: Vec::new(),
             logs: Vec::new(),
+            stam_percent_mods: Vec::new(),
+            shield_bonus_mods: Vec::new(),
+            cons_no_limit: Vec::new(),
+            airborne: mechanics::airborne::GROUNDED,
         })
     }
 
@@ -870,133 +919,20 @@ impl Sim {
         self.statuses.remove(key);
     }
 
-    // ---- constructs ----
-    pub fn new_no_limit_cons(&mut self, c: Construct) {
-        let kind = c.kind;
-        self.constructs.push(c);
-        self.emit(Event::ConstructSpawned { kind });
-    }
-    pub fn constructs_by_type(&self, kind: i32) -> Vec<Construct> {
-        let f = self.f;
-        self.constructs.iter().filter(|c| c.kind == kind && c.expiry > f).cloned().collect()
-    }
-    pub fn count_by_type(&self, kind: i32) -> i32 {
-        let f = self.f;
-        self.constructs.iter().filter(|c| c.kind == kind && c.expiry > f).count() as i32
-    }
-    pub fn tick_constructs(&mut self) {
-        let f = self.f;
-        self.constructs.retain(|c| c.expiry > f);
-    }
-
-    // ---- shields ----
-    pub fn add_shield(&mut self, key: &str, target: i32, hp: f64, dur: i32, ele: Element) {
-        let expiry = self.f + dur;
-        if let Some(s) = self.shields.iter_mut().find(|s| s.key == key) {
-            s.target = target;
-            s.hp = hp;
-            s.expiry = expiry;
-            s.ele = ele;
-        } else {
-            self.shields.push(Shield { key: key.to_string(), target, hp, expiry, ele });
-        }
-    }
-    pub fn player_is_shielded(&self) -> bool {
-        let f = self.f;
-        let act = self.active as i32;
-        self.shields.iter().any(|s| s.expiry > f && s.hp > 0.0 && (s.target == -1 || s.target == act))
-    }
-    pub fn tick_shields(&mut self) {
-        let f = self.f;
-        self.shields.retain(|s| s.expiry > f && s.hp > 0.0);
-    }
-
-    // ---- heal ----
-    pub fn heal_all(&mut self, caller: usize, msg: &str, src: f64, bonus: f64) {
-        let n = self.chars.len();
-        for i in 0..n {
-            self.heal(caller, i, msg, src, bonus);
-        }
-    }
-
     // ---- target queries ----
     pub fn primary_target(&self) -> usize {
         self.enemies.iter().position(|e| e.key == self.default_target_key && e.alive).unwrap_or(0)
     }
-    pub fn enemies_within_area(&self, p: &AttackPattern) -> Vec<usize> {
-        let mut out = Vec::new();
-        for e in 0..self.enemies.len() {
-            if self.attack_will_land_enemy(e, p) {
-                out.push(e);
-            }
-        }
-        out
+    // ---- enemy status/def mods (aliases of the mechanics.rs API) ----
+    pub fn add_enemy_status(&mut self, e: usize, key: &str, dur: i32, hitlag: bool) {
+        self.enemy_add_status(e, key, dur, hitlag);
     }
-    pub fn random_enemy_within_area(&mut self, p: &AttackPattern) -> Option<usize> {
-        let list = self.enemies_within_area(p);
-        if list.is_empty() {
-            return None;
-        }
-        let idx = self.rng.intn(list.len() as i32) as usize;
-        Some(list[idx])
-    }
-
-    // ---- infusions & enemy status/def mods ----
-    pub fn add_char_infusion(&mut self, idx: usize, key: &str, ele: Element, tags: Vec<i32>, dur: i32, hitlag: bool) {
-        let _ = hitlag;
-        let expiry = if dur < 0 { -1.0 } else { (self.f + dur) as f64 };
-        self.infusions[idx] = Some(Infusion { key: key.to_string(), ele, tags, expiry });
-    }
-    pub fn delete_char_infusion(&mut self, idx: usize, key: &str) {
-        if let Some(inf) = &self.infusions[idx] {
-            if inf.key == key {
-                self.infusions[idx] = None;
-            }
-        }
+    pub fn enemy_status_active(&self, e: usize, key: &str) -> bool {
+        self.enemy_status_is_active(e, key)
     }
     pub fn add_cooldown_mod(&mut self, idx: usize, key: &str, dur: i32, hitlag: bool, amount: CdFn) {
         let expiry = if dur == -1 { -1 } else { self.f + dur };
         self.upsert_mod(idx, key, dur, hitlag, expiry, ModKind::Cooldown(amount), "cd");
-    }
-    pub fn add_enemy_status(&mut self, e: usize, key: &str, dur: i32, hitlag: bool) {
-        let expiry = if dur < 0 { -1 } else { self.f + dur };
-        if let Some(m) = self.enemies[e].mods.iter_mut().find(|m| m.key == key) {
-            m.expiry = expiry;
-            m.extension = 0;
-            m.hitlag = hitlag;
-            m.kind = EnemyModKind::Status;
-        } else {
-            self.enemies[e].mods.push(EnemyMod {
-                key: key.to_string(),
-                hitlag,
-                expiry,
-                extension: 0,
-                event_idx: crate::log::NO_LOG,
-                kind: EnemyModKind::Status,
-            });
-        }
-    }
-    pub fn enemy_status_active(&self, e: usize, key: &str) -> bool {
-        let f = self.f;
-        self.enemies[e].mods.iter().any(|m| m.key == key && (m.exp() > f || m.exp() == -1))
-    }
-    pub fn add_enemy_def_mod(&mut self, e: usize, key: &str, value: f64, dur: i32, hitlag: bool) {
-        let expiry = if dur < 0 { -1 } else { self.f + dur };
-        if let Some(m) = self.enemies[e].mods.iter_mut().find(|m| m.key == key) {
-            m.expiry = expiry;
-            m.extension = 0;
-            m.hitlag = hitlag;
-            m.kind = EnemyModKind::Def { value };
-        } else {
-            self.enemies[e].mods.push(EnemyMod {
-                key: key.to_string(),
-                hitlag,
-                expiry,
-                extension: 0,
-                event_idx: crate::log::NO_LOG,
-                kind: EnemyModKind::Def { value },
-            });
-        }
     }
     pub fn emit(&mut self, ev: Event) {
         let ev_idx = ev.kind();
@@ -1176,6 +1112,10 @@ impl Sim {
         let expiry = if dur == -1 { -1 } else { self.f + dur };
         self.upsert_mod_owned(idx, Some(owner), key, dur, hitlag, expiry, ModKind::Attack(amount), "attack");
     }
+    pub fn add_heal_bonus_mod(&mut self, idx: usize, key: &str, dur: i32, hitlag: bool, amount: Box<dyn Fn(&Sim, usize) -> f64>) {
+        let expiry = if dur == -1 { -1 } else { self.f + dur };
+        self.upsert_mod(idx, key, dur, hitlag, expiry, ModKind::HealBonus(amount), "heal bonus");
+    }
     pub fn add_react_bonus_mod(&mut self, idx: usize, key: &str, dur: i32, hitlag: bool, amount: ReactFn) {
         let expiry = if dur == -1 { -1 } else { self.f + dur };
         self.upsert_mod(idx, key, dur, hitlag, expiry, ModKind::ReactBonus(amount), "react bonus");
@@ -1262,17 +1202,29 @@ impl Sim {
         self.log_set_ended(old_event, new_exp);
         true
     }
+    /// Go `ExtendStatus`: extends the active mod `key` by `ext` (min 0 extension);
+    /// returns whether an active mod with that key existed.
     pub fn extend_status(&mut self, idx: usize, key: &str, ext: i32) -> bool {
         let f = self.f;
-        for m in self.chars[idx].mods.iter_mut() {
-            if m.key == key && m.active(f) {
-                if m.expiry != -1 {
-                    m.extension += ext;
-                }
-                return true;
+        let mut found = None;
+        if let Some(m) = self.chars[idx].mods.iter_mut().find(|m| m.key == key && m.active(f)) {
+            m.extension += ext;
+            if m.extension < 0 {
+                m.extension = 0;
             }
+            found = Some((m.event_idx, m.exp(), m.extension));
         }
-        false
+        if let Some((event_idx, exp, total_ext)) = found {
+            self.log_set_ended(event_idx, exp);
+            let eidx = self.log_new("status", idx as i32, "mod extended");
+            self.log_w(eidx, "key", key);
+            self.log_w(eidx, "amt", ext);
+            self.log_w(eidx, "expiry", exp);
+            self.log_w(eidx, "ext", total_ext);
+            true
+        } else {
+            false
+        }
     }
 
     pub fn add_enemy_resist_mod(&mut self, e: usize, key: &str, ele: Element, value: f64, dur: i32, hitlag: bool) {
@@ -1615,6 +1567,48 @@ impl Sim {
             );
         }
     }
+    /// Go `DiscardActionCooldown`: replace the in-progress cooldown with a fresh one
+    /// without changing the charge count.
+    pub fn discard_action_cooldown(&mut self, idx: usize, action: Action, dur: i32) {
+        let a = action.index();
+        let cd = &self.chars[idx].cooldowns[a];
+        if cd.charges == 1 + cd.additional || cd.queue.is_empty() {
+            return;
+        }
+        // Replacing the active cooldown should not change the current charge count.
+        // The token bump retires the old queue worker (Go nils its src pointer).
+        let modified = {
+            let cd = &mut self.chars[idx].cooldowns[a];
+            cd.queue.remove(0);
+            cd.started = self.f;
+            cd.token += 1;
+            self.cd_reduction(idx, action, dur)
+        };
+        let (delay, token) = {
+            let cd = &mut self.chars[idx].cooldowns[a];
+            cd.queue.push(modified);
+            (cd.queue[0], cd.token)
+        };
+        let fnow = self.f;
+        self.tasks.add(
+            Box::new(move |sim: &mut Sim| sim.cd_worker_fire(idx, a, token)),
+            delay,
+            fnow,
+        );
+        if self.debug {
+            let cd = &self.chars[idx].cooldowns[a];
+            let queue = cd.queue.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(",");
+            let expiry = self.cooldown(idx, action);
+            let charges_remain = cd.charges;
+            let eidx = self.log_new("cooldown", idx as i32, format!("{} cooldown forcefully discarded", action.name()));
+            self.log_w(eidx, "type", action.name());
+            self.log_w(eidx, "expiry", expiry);
+            self.log_w(eidx, "original_cd", dur);
+            self.log_w(eidx, "modified_cd_by_cdr", modified);
+            self.log_w(eidx, "charges_remain", charges_remain);
+            self.log_w(eidx, "cooldown_queue", queue);
+        }
+    }
     pub fn reduce_action_cooldown(&mut self, idx: usize, action: Action, v: i32) {
         let a = action.index();
         let cd = &self.chars[idx].cooldowns[a];
@@ -1626,18 +1620,20 @@ impl Sim {
             self.reset_action_cooldown(idx, action);
             return;
         }
-        let (delay, token) = {
+        // Go logs `expiry: Cooldown(a)` before the queue worker restarts, so the old
+        // `started` is still in effect for the logged value.
+        let (delay, token, expiry) = {
             let cd = &mut self.chars[idx].cooldowns[a];
             cd.queue[0] = remain - v;
+            let expiry = cd.started + cd.queue[0] - self.f;
             cd.started = self.f;
             cd.token += 1;
-            (cd.queue[0], cd.token)
+            (cd.queue[0], cd.token, expiry)
         };
         if self.debug {
             let cd = &self.chars[idx].cooldowns[a];
             let queue = cd.queue.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(",");
             let charges = cd.charges;
-            let expiry = self.cooldown(idx, action);
             let eidx = self.log_new("cooldown", idx as i32, format!("{} cooldown forcefully reduced", action.name()));
             self.log_w(eidx, "type", action.name());
             self.log_w(eidx, "expiry", expiry);
@@ -1654,11 +1650,16 @@ impl Sim {
 
     // ---- action readiness ----
     pub fn action_ready(&self, idx: usize, action: Action, params: &HashMap<String, i32>) -> (bool, Failure) {
-        if let Some(k) = &self.chars[idx].kit {
-            if let Some(res) = k.action_ready(self, idx, action, params) {
-                return res;
-            }
+        if let Some((ok, reason)) = self.chars[idx].kit.as_ref().and_then(|k| k.action_ready(self, idx, action, params)) {
+            return (ok, reason);
         }
+        let cost = |sim: &Sim, a: Action| {
+            let mut r = 1.0 + sim.stam_percent_mod_sum(a);
+            if r < 0.0 {
+                r = 0.0;
+            }
+            r * sim.action_stam(idx, a, params)
+        };
         match action {
             Action::Burst => {
                 if !self.flags.ignore_burst_energy && self.chars[idx].energy != self.chars[idx].energy_max {
@@ -1674,13 +1675,13 @@ impl Sim {
                 }
             }
             Action::Charge => {
-                let req = self.abil_stam_cost(idx, action, params);
+                let req = cost(self, action);
                 if self.stam < req {
                     return (false, Failure::InsufficientStamina);
                 }
             }
             Action::Dash => {
-                let req = self.abil_stam_cost(idx, action, params);
+                let req = cost(self, action);
                 if self.stam < req {
                     return (false, Failure::InsufficientStamina);
                 }
@@ -1713,16 +1714,37 @@ impl Sim {
             _ => 0.0,
         }
     }
-    pub fn abil_stam_cost(&self, idx: usize, action: Action, p: &HashMap<String, i32>) -> f64 {
-        let r = 1.0;
+    pub fn abil_stam_cost(&mut self, idx: usize, action: Action, p: &HashMap<String, i32>) -> f64 {
+        let mut r = 1.0 + self.stam_percent_mod(action);
+        if r < 0.0 {
+            r = 0.0;
+        }
         r * self.action_stam(idx, action, p)
+    }
+    pub fn kit_next_queue_item_valid(&self, idx: usize, action: Action, params: &HashMap<String, i32>) -> Result<(), String> {
+        match self.chars[idx].kit.as_ref().and_then(|k| k.next_queue_item_valid(self, idx, action, params)) {
+            Some(r) => r,
+            None => self.default_next_queue_item_valid(action),
+        }
+    }
+    fn default_next_queue_item_valid(&self, action: Action) -> Result<(), String> {
+        if action == Action::Charge {
+            let c = self.active_char();
+            let allow = c.kit.as_ref().map(|k| k.allow_charge_without_normal(self, self.active)).unwrap_or(false);
+            if !allow && matches!(c.weapon_class, WeaponClass::Sword | WeaponClass::Spear) && c.normal_counter == 0 {
+                return Err("need to use attack right before charge".into());
+            }
+        }
+        Ok(())
     }
 
     // ---- animation / action execution ----
     pub fn set_action_used(&mut self, char_idx: usize, act: Action, info: ActionInfo) {
         let prev = self.anim_state;
+        let next = info.state;
+        // Go SetActionUsed calls the previous animation's OnRemoved with the new state.
         if let Some(old) = self.ani.take() {
-            let _ = old;
+            self.fire_removed(old, next);
         }
         self.emit(Event::StateChange { prev, next: info.state });
         self.anim_state_char = char_idx as i32;
@@ -1759,6 +1781,12 @@ impl Sim {
         }
         !(a.time_passed >= a.info.frames.get(self, next) as f64)
     }
+    fn fire_removed(&mut self, ani: ActiveAction, next: AnimState) {
+        if let Some(f) = ani.info.on_removed {
+            let mut f = f.borrow_mut();
+            f(self, next);
+        }
+    }
     pub(crate) fn animation_tick(&mut self) {
         let mut finished = false;
         let mut queued_actions: Vec<ActionQueued> = Vec::new();
@@ -1785,14 +1813,20 @@ impl Sim {
         for q in queued_actions {
             match q {
                 ActionQueued::SwapTo(to) => self.swap(to),
+                ActionQueued::Call(f) => {
+                    let mut f = f.borrow_mut();
+                    f(self);
+                }
             }
         }
         if finished {
+            if let Some(a) = self.ani.take() {
+                self.fire_removed(a, AnimState::Idle);
+            }
             let prev = self.anim_state;
             self.emit(Event::StateChange { prev, next: AnimState::Idle });
             self.anim_state = AnimState::Idle;
             self.anim_state_started = self.f;
-            self.ani = None;
         }
     }
     pub fn swap(&mut self, to: usize) {
@@ -1865,43 +1899,26 @@ impl Sim {
         ReadyResult::Ready
     }
 
-    pub fn next_queue_item_valid(&self, _char_key: &str, action: Action) -> Result<(), String> {
-        let idx = self.active;
-        if let Some(k) = &self.chars[idx].kit {
-            if let Some(res) = k.next_queue_item_is_valid(self, idx, action) {
-                return res;
-            }
-        }
-        if action == Action::Charge {
-            let c = self.active_char();
-            match c.weapon_class {
-                WeaponClass::Sword | WeaponClass::Spear => {
-                    if self.active_char().normal_counter == 0 {
-                        return Err("need to use attack right before charge".into());
-                    }
-                }
-                _ => {}
-            }
-        }
-        Ok(())
-    }
 
     pub fn exec_action(&mut self, action: Action, char_key: &str, params: &HashMap<String, i32>) -> Result<(), String> {
         let idx = self.active;
+        if self.airborne != mechanics::airborne::GROUNDED && action != Action::LowPlunge && action != Action::HighPlunge {
+            return Err("player must use low_plunge or high_plunge while airborne".into());
+        }
         match action {
-            Action::Attack | Action::Skill | Action::Burst | Action::Jump | Action::LowPlunge | Action::HighPlunge | Action::Aim | Action::Dash => {
+            Action::Attack | Action::Skill | Action::Burst | Action::Aim => {
                 self.use_ability(action, params)?;
             }
-            Action::Walk => {
-                let f = *params.get("f").unwrap_or(&1);
-                let info = ActionInfo::abil(init_abil_slice(f), f, AnimState::Walk);
-                self.set_action_used(idx, action, info);
-                self.last_action = LastAction { used_at: self.f, kind: action, char_idx: idx };
+            Action::Dash | Action::Jump | Action::Walk => {
+                self.use_ability(action, params)?;
+            }
+            Action::HighPlunge | Action::LowPlunge => {
+                self.use_ability(action, params)?;
+                self.airborne = mechanics::airborne::GROUNDED;
             }
             Action::Charge => {
                 let req = self.abil_stam_cost(idx, action, params);
-                self.stam = (self.stam - req).max(0.0);
-                self.last_stam_use = self.f;
+                self.use_stam(req, action);
                 self.use_ability(action, params)?;
             }
             Action::Swap => {
@@ -1922,7 +1939,7 @@ impl Sim {
                 let mut info = ActionInfo::abil(init_abil_slice(delay), delay, AnimState::Swap);
                 info.queued.push((delay as f64, ActionQueued::SwapTo(to)));
                 self.set_action_used(idx, action, info);
-                self.last_action = LastAction { used_at: self.f, kind: action, char_idx: idx };
+                self.last_action = LastAction { used_at: self.f, kind: action, char_idx: idx, param: params.clone() };
             }
             _ => return Err(format!("unsupported action {}", action.name())),
         }
@@ -1938,22 +1955,16 @@ impl Sim {
             }
         }
         if action != Action::Swap && self.debug {
-            let mut msg = format!("executed {}", action.name());
-            if !params.is_empty() {
-                let mut keys: Vec<&String> = params.keys().collect();
-                keys.sort();
-                msg.push('[');
-                for (i, k) in keys.iter().enumerate() {
-                    if i > 0 {
-                        msg.push(',');
-                    }
-                    msg.push_str(k);
-                    msg.push('=');
-                    msg.push_str(&params[*k].to_string());
-                }
-                msg.push(']');
-            }
-            let eidx = self.log_new("action", idx as i32, msg);
+            // Go useAbility appends the sorted params: "executed skill[hold=1,travel=10]".
+            let mut keys: Vec<&String> = params.keys().collect();
+            keys.sort();
+            let suffix = if keys.is_empty() {
+                String::new()
+            } else {
+                let items: Vec<String> = keys.iter().map(|k| format!("{}={}", k, params[*k])).collect();
+                format!("[{}]", items.join(","))
+            };
+            let eidx = self.log_new("action", idx as i32, format!("executed {}{}", action.name(), suffix));
             self.log_w(eidx, "action", action.name());
             self.log_w(eidx, "stam_post", self.stam);
             self.log_w(eidx, "swap_cd_post", self.swap_cd);
@@ -1973,14 +1984,19 @@ impl Sim {
             .kit
             .take()
             .ok_or_else(|| format!("no kit for {}", self.chars[idx].key))?;
-        let res = kit.action(self, idx, action, params);
+        let res = match action {
+            Action::Dash => kit.dash(self, idx, params),
+            Action::Jump => kit.jump(self, idx),
+            Action::Walk => kit.walk(self, idx, params),
+            _ => kit.action(self, idx, action, params),
+        };
         self.chars[idx].kit = Some(kit);
         let mut info = res?;
         if info.paused_char.is_none() {
             info.paused_char = Some(idx);
         }
         self.set_action_used(idx, action, info);
-        self.last_action = LastAction { used_at: self.f, kind: action, char_idx: idx };
+        self.last_action = LastAction { used_at: self.f, kind: action, char_idx: idx, param: params.clone() };
         Ok(())
     }
 }
@@ -2102,6 +2118,8 @@ fn enemy_from_config(t: &TargetConfig, key: i32) -> Enemy {
 
 
 impl Sim {
+    /// Go `AnimationStartDelay(key)` override of the character's kit (table generated
+    /// from the Go sources); 0 for characters without an override.
     pub fn animation_start_delay(&self, idx: usize, key: &str) -> i32 {
         let k = self.chars[idx].key.as_str();
         match (k, key) {
@@ -2126,7 +2144,12 @@ impl Sim {
             ("linnea", "yelan-n0") => 5,
             ("zibai", "xingqiu-n0") => 18,
             ("zibai", "yelan-n0") => 7,
-            _ => 0,
+            // every other kit: table generated from the Go overrides
+            _ =>         crate::animation_delays::ANIMATION_START_DELAYS
+                            .iter()
+                            .find(|(c, d, _)| *c == k && *d == key)
+                            .map(|(_, _, v)| *v)
+                            .unwrap_or(0),
         }
     }
     pub fn player_in_shape(&self, p: &AttackPattern) -> bool {
@@ -2425,16 +2448,22 @@ impl Sim {
             other => Err(format!("invalid nightsoul condition: {other}")),
         })
     }
+    pub fn extend_core_status(&mut self, key: &str, amt: i32) {
+        if let Some(s) = self.statuses.get_mut(key) {
+            if s.expiry > self.f {
+                s.expiry += amt;
+            }
+        }
+    }
     pub fn heal_bonus(&self, idx: usize) -> f64 {
         let mut amt = 0.0;
         for m in &self.chars[idx].mods {
-            if let ModKind::Stat { affected, amount, .. } = &m.kind {
-                let _ = affected;
-                // HealBonusMod is not used in the prototype team; keep 0.
-                let _ = amount;
+            if let ModKind::HealBonus(f) = &m.kind {
+                if m.exp() > self.f || m.exp() == -1 {
+                    amt += f(self, idx);
+                }
             }
         }
-        amt += 0.0;
         amt
     }
 }

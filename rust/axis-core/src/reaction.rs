@@ -3,6 +3,7 @@ use axis_gcsl::attr::*;
 use crate::combat::*;
 use crate::events::*;
 use crate::geometry::*;
+use crate::mechanics::Construct;
 use crate::sim::*;
 
 pub const LUNAR_CHARGE_ENABLE_KEY: &str = "lunarcharge-enabled";
@@ -328,7 +329,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, reaction_type::VAPORIZE, &abil, key, sf);
-        self.emit(Event::Vaporize { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+        self.emit(Event::Vaporize { enemy: e, enemy_key: key, actor, abil, attack_tag: ae.info.attack_tag, source_frame: sf });
         true
     }
 
@@ -378,7 +379,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, reaction_type::MELT, &abil, key, sf);
-        self.emit(Event::Melt { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+        self.emit(Event::Melt { enemy: e, enemy_key: key, actor, abil, attack_tag: ae.info.attack_tag, source_frame: sf });
         true
     }
 
@@ -461,7 +462,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, reaction_type::OVERLOAD, &abil, key, sf);
-        self.emit(Event::Overload { enemy: e, enemy_key: key, actor, abil: abil.clone(), source_frame: sf });
+        self.emit(Event::Overload { enemy: e, enemy_key: key, actor, abil: abil.clone(), attack_tag: ae.info.attack_tag, source_frame: sf });
         if self.enemies[e].overload_gcd == -1 || self.f >= self.enemies[e].overload_gcd {
             self.enemies[e].overload_gcd = self.f + 6;
             let mut atk = AttackInfo::new(actor, "overload", tag::OVERLOAD_DAMAGE, Element::Pyro);
@@ -521,7 +522,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, reaction_type::ELECTROCHARGED, &abil, key, sf);
-        self.emit(Event::ElectroCharged { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+        self.emit(Event::ElectroCharged { enemy: e, enemy_key: key, actor, abil, attack_tag: ae.info.attack_tag, source_frame: sf });
 
         let mut atk = AttackInfo::new(actor, "electrocharged", tag::EC_DAMAGE, Element::Electro);
         atk.damage_src = key;
@@ -669,7 +670,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, reaction_type::SUPERCONDUCT, &abil, key, sf);
-        self.emit(Event::Superconduct { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+        self.emit(Event::Superconduct { enemy: e, enemy_key: key, actor, abil, attack_tag: ae.info.attack_tag, source_frame: sf });
         self.queue_superconduct(e, actor);
         true
     }
@@ -695,7 +696,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, reaction_type::SUPERCONDUCT, &abil, key, sf);
-        self.emit(Event::Superconduct { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+        self.emit(Event::Superconduct { enemy: e, enemy_key: key, actor, abil, attack_tag: ae.info.attack_tag, source_frame: sf });
         self.queue_superconduct(e, actor);
         false
     }
@@ -768,7 +769,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, reaction_type::FREEZE, &abil, key, sf);
-        self.emit(Event::Frozen { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
+        self.emit(Event::Frozen { enemy: e, enemy_key: key, actor, abil, attack_tag: ae.info.attack_tag, source_frame: sf });
         true
     }
 
@@ -810,6 +811,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, "shatter", &abil, key, sf);
+        self.emit(Event::Shatter { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         if self.enemies[e].shatter_gcd == -1 || self.f >= self.enemies[e].shatter_gcd {
             self.enemies[e].shatter_gcd = self.f + 12;
             let (mut atk, flat, snap, mut terms) = self.reaction_attack(actor, "shatter", tag::SHATTER, icd_tag::SHATTER, icd_group::REACTION_A, Element::Physical, key);
@@ -866,6 +868,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, "swirl-electro", &abil, key, sf);
+        self.emit(Event::Swirl { ele: Element::Electro, enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         if self.enemies[e].swirl_electro_gcd == -1 || self.f >= self.enemies[e].swirl_electro_gcd {
             self.enemies[e].swirl_electro_gcd = self.f + 6;
             self.queue_swirl(e, "swirl-electro", Element::Electro, tag::SWIRL_ELECTRO, icd_tag::SWIRL_ELECTRO, atk_dur, actor);
@@ -891,6 +894,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, "swirl-hydro", &abil, key, sf);
+        self.emit(Event::Swirl { ele: Element::Hydro, enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         if self.enemies[e].swirl_hydro_gcd == -1 || self.f >= self.enemies[e].swirl_hydro_gcd {
             self.enemies[e].swirl_hydro_gcd = self.f + 6;
             self.queue_swirl(e, "swirl-hydro", Element::Hydro, tag::SWIRL_HYDRO, icd_tag::SWIRL_HYDRO, atk_dur, actor);
@@ -912,6 +916,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, "swirl-cryo", &abil, key, sf);
+        self.emit(Event::Swirl { ele: Element::Cryo, enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         if self.enemies[e].swirl_cryo_gcd == -1 || self.f >= self.enemies[e].swirl_cryo_gcd {
             self.enemies[e].swirl_cryo_gcd = self.f + 6;
             self.queue_swirl(e, "swirl-cryo", Element::Cryo, tag::SWIRL_CRYO, icd_tag::SWIRL_CRYO, atk_dur, actor);
@@ -934,6 +939,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, "swirl-pyro", &abil, key, sf);
+        self.emit(Event::Swirl { ele: Element::Pyro, enemy: e, enemy_key: key, actor, abil: abil.clone(), source_frame: sf });
         if self.enemies[e].swirl_pyro_gcd == -1 || self.f >= self.enemies[e].swirl_pyro_gcd {
             self.enemies[e].swirl_pyro_gcd = self.f + 6;
             self.queue_swirl(e, "swirl-pyro", Element::Pyro, tag::SWIRL_PYRO, icd_tag::SWIRL_PYRO, atk_dur, actor);
@@ -955,6 +961,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, "swirl-cryo", &abil, key, sf);
+        self.emit(Event::Swirl { ele: Element::Cryo, enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         if self.enemies[e].swirl_cryo_gcd == -1 || self.f >= self.enemies[e].swirl_cryo_gcd {
             self.enemies[e].swirl_cryo_gcd = self.f + 6;
             self.queue_swirl(e, "swirl-cryo", Element::Cryo, tag::SWIRL_CRYO, icd_tag::SWIRL_CRYO, atk_dur, actor);
@@ -988,6 +995,7 @@ impl Sim {
             return false;
         }
         let actor = ae.info.actor_index;
+        self.emit(Event::Catalyze { spread: false, enemy: e, actor, abil: ae.info.abil.clone() });
         let em = self.stat(actor, EM);
         ae.info.catalyzed = true;
         ae.info.catalyzed_type = "aggravate";
@@ -1010,6 +1018,7 @@ impl Sim {
             return false;
         }
         let actor = ae.info.actor_index;
+        self.emit(Event::Catalyze { spread: true, enemy: e, actor, abil: ae.info.abil.clone() });
         let em = self.stat(actor, EM);
         ae.info.catalyzed = true;
         ae.info.catalyzed_type = "spread";
@@ -1056,11 +1065,17 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, reaction_type::QUICKEN, &abil, key, sf);
-        self.emit(Event::Quicken { enemy: e });
+        self.emit(Event::Quicken { enemy: e, actor, abil: abil.clone(), attack_tag: ae.info.attack_tag, source_frame: sf });
         self.attach_quicken(e, consumed, actor);
         if self.enemies[e].aura_dura(mod_key::HYDRO) >= ZERO_DUR {
+            // the follow-up bloom keeps the triggering attack's identity for its event
             let fnow = self.f;
-            self.tasks.add(Box::new(move |sim: &mut Sim| sim.try_quicken_bloom(e, actor)), 0, fnow);
+            let atag = ae.info.attack_tag;
+            self.tasks.add(
+                Box::new(move |sim: &mut Sim| sim.try_quicken_bloom(e, actor, abil.clone(), atag, sf)),
+                0,
+                fnow,
+            );
         }
         true
     }
@@ -1069,7 +1084,7 @@ impl Sim {
         self.attach_overlap_refresh_duration(e, mod_key::QUICKEN, dur, 12.0 * dur + 360.0, src);
     }
 
-    fn try_quicken_bloom(&mut self, e: usize, actor: usize) {
+    fn try_quicken_bloom(&mut self, e: usize, actor: usize, abil: String, attack_tag: i32, sf: i32) {
         if self.enemies[e].aura_dura(mod_key::QUICKEN) < ZERO_DUR {
             return;
         }
@@ -1090,7 +1105,7 @@ impl Sim {
             self.emit(Event::LunarBloom { enemy: e, actor });
         } else {
             self.record_reaction(actor, "bloom", "", key, self.f);
-            self.emit(Event::Bloom { enemy: e });
+            self.emit(Event::Bloom { enemy: e, actor, abil, attack_tag, source_frame: sf });
         }
     }
 
@@ -1106,28 +1121,16 @@ impl Sim {
             let pos = sim.calc_random_point_from_center(center, r, r);
             let src = sim.f;
             let duration = 300;
-            let g = Gadget {
-                key: 0,
-                owner: actor,
-                pos,
-                radius: 2.0,
-                direction: default_direction(),
-                alive: true,
-                duration,
-                timer: 0,
-                src,
-                info: AttackInfo::new(actor, "dendro core", tag::NONE, Element::NoElement),
-                snapshot: Snapshot::empty(),
-                guoba_flame_range: 0.0,
-                callbacks: Vec::new(),
-                kind: 1,
-                core_actor: actor,
-                core_src: src,
-                char_src: src,
-                ele: Element::Dendro,
-                earliest_pickup: 0,
-                shield_hp: 0.0,
-            };
+            let mut g = Gadget::new(pos, 2.0, crate::mechanics::gadget_typ::DENDRO_CORE);
+            g.owner = actor;
+            g.duration = duration;
+            g.src = src;
+            g.info = AttackInfo::new(actor, "dendro core", tag::NONE, Element::NoElement);
+            g.kind = 1;
+            g.core_actor = actor;
+            g.core_src = src;
+            g.char_src = src;
+            g.ele = Element::Dendro;
             let expiry = sim.f + duration;
             sim.add_gadget(g);
             if sim.debug {
@@ -1197,7 +1200,7 @@ impl Sim {
         if lunar {
             self.emit(Event::LunarBloom { enemy: e, actor });
         } else {
-            self.emit(Event::Bloom { enemy: e });
+            self.emit(Event::Bloom { enemy: e, actor, abil, attack_tag: ae.info.attack_tag, source_frame: sf });
         }
         true
     }
@@ -1297,6 +1300,7 @@ impl Sim {
             let abil = ae.info.abil.clone();
             let sf = ae.source_frame;
             self.record_reaction(actor, "burning", &abil, key, sf);
+            self.emit(Event::Burning { enemy: e, enemy_key: key, actor, abil, source_frame: sf });
             self.calc_burning_dmg(e, ae);
             if self.enemies[e].burning_tick_src == -1 {
                 let src = self.f;
@@ -1344,13 +1348,7 @@ impl Sim {
         let abil = ae.info.abil.clone();
         let sf = ae.source_frame;
         self.record_reaction(actor, rt, &abil, key, sf);
-        match ele {
-            Element::Hydro => self.emit(Event::CrystallizeHydro { enemy: e, actor }),
-            Element::Pyro => self.emit(Event::CrystallizePyro { enemy: e, actor }),
-            Element::Cryo | Element::Frozen => self.emit(Event::CrystallizeCryo { enemy: e, actor }),
-            Element::Electro => self.emit(Event::CrystallizeElectro { enemy: e, actor }),
-            _ => {}
-        }
+        self.emit(Event::Crystallize { ele, enemy: e, enemy_key: key, actor, abil, source_frame: sf });
         if ele == Element::Electro && self.enemies[e].aura_dura(mod_key::HYDRO) > ZERO_DUR {
             self.check_ec(e);
         } else if ele == Element::Frozen {
@@ -1551,7 +1549,6 @@ impl Sim {
         let player_pos = self.player_pos;
         let moondrifts_nearby = self
             .constructs_by_type(CONSTRUCT_LUNAR_CRYSTALLIZE)
-            .iter()
             .filter(|c| player_pos.distance(c.pos) < 20.0)
             .count();
         let offsets = [
@@ -1563,13 +1560,15 @@ impl Sim {
             let epos = self.enemies[e].pos;
             for i in 0..(3 - moondrifts_nearby) {
                 let c = Construct {
-                    kind: CONSTRUCT_LUNAR_CRYSTALLIZE,
+                    key: self.f,
+                    typ: CONSTRUCT_LUNAR_CRYSTALLIZE,
                     pos: epos.add(offsets[i]),
-                    dir: default_direction(),
-                    expiry: self.f + LCR_DUR,
+                    direction: default_direction(),
+                    expires: self.f + LCR_DUR,
                     src: self.f,
+                    on_destruct: None,
                 };
-                self.new_no_limit_cons(c);
+                self.new_no_limit_cons(c, false);
             }
         } else if cnt >= 3.0 && self.status_duration(MOONDRIFT_HARMONY_ICD_KEY) == 0 {
             self.custom_flags.insert(LCR_COUNT_KEY.to_string(), cnt - 3.0);
@@ -1580,9 +1579,9 @@ impl Sim {
             self.status_add(MOONDRIFT_HARMONY_ICD_KEY, 13 + 12 + 12);
             self.do_lcr_attack(e, actor);
             let fnow = self.f;
-            for c in self.constructs.iter_mut() {
-                if c.kind == CONSTRUCT_LUNAR_CRYSTALLIZE && player_pos.distance(c.pos) <= 20.0 {
-                    c.expiry = fnow + LCR_DUR;
+            for c in self.all_constructs_mut() {
+                if c.typ == CONSTRUCT_LUNAR_CRYSTALLIZE && player_pos.distance(c.pos) <= 20.0 {
+                    c.expires = fnow + LCR_DUR;
                 }
             }
         }
@@ -1660,28 +1659,18 @@ impl Sim {
             };
             let r = radius + 0.5;
             let pos = sim.calc_random_point_from_center(center, r, r);
-            let g = Gadget {
-                key: 0,
-                owner: actor,
-                pos,
-                radius: 2.0,
-                direction: default_direction(),
-                alive: true,
-                duration: 15 * 60,
-                timer: 0,
-                src: spawn,
-                info: ai,
-                snapshot: snap,
-                guoba_flame_range: 0.0,
-                callbacks: Vec::new(),
-                kind: 2,
-                core_actor: actor,
-                core_src: src_frame,
-                char_src: src_frame,
-                ele: ele_out,
-                earliest_pickup: earliest,
-                shield_hp: 0.0,
-            };
+            let mut g = Gadget::new(pos, 2.0, crate::mechanics::gadget_typ::CRYSTALLIZE_SHARD);
+            g.owner = actor;
+            g.duration = 15 * 60;
+            g.src = spawn;
+            g.info = ai;
+            g.snapshot = snap;
+            g.kind = 2;
+            g.core_actor = actor;
+            g.core_src = src_frame;
+            g.char_src = src_frame;
+            g.ele = ele_out;
+            g.earliest_pickup = earliest;
             sim.add_gadget(g);
             if sim.debug {
                 let eidx = sim.log_new("element", actor as i32, format!("{} crystallize shard spawned", ele_out.name()));

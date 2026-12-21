@@ -1,4 +1,9 @@
+use std::cell::RefCell;
+use std::rc::Rc;
+
 use axis_gcsl::attr::Action;
+
+use crate::sim::Sim;
 
 pub const INVALID: usize = 0;
 pub const SKILL: usize = 1;
@@ -78,6 +83,8 @@ pub enum Frames {
     Normal { table: &'static [[i32; FRAMES_LEN]], row: usize, atk_spd: f64 },
     NormalWindup { table: &'static [[i32; FRAMES_LEN]], row: usize, atk_spd: f64, windup: i32 },
     Abil([i32; FRAMES_LEN]),
+    AbilOffset([i32; FRAMES_LEN], i32),
+    NormalOffset { table: &'static [[i32; FRAMES_LEN]], row: usize, atk_spd: f64, offset: i32 },
     Constant(i32),
     Dynamic(std::rc::Rc<dyn Fn(&crate::sim::Sim, Action) -> i32>),
 }
@@ -92,16 +99,34 @@ impl Frames {
                 atk_spd_adjust(table[*row][next.index()], *atk_spd) + *windup
             }
             Frames::Abil(t) => t[next.index()],
+            Frames::AbilOffset(t, off) => t[next.index()] + off,
+            Frames::NormalOffset { table, row, atk_spd, offset } => {
+                atk_spd_adjust(table[*row][next.index()], *atk_spd) + offset
+            }
             Frames::Constant(v) => *v,
             Frames::Dynamic(f) => f(sim, next),
         }
     }
 }
 
+impl ActionInfo {
+    /// `frames.NewAbilFuncWithOffset`: every cancel window shifted by `offset`.
+    pub fn abil_offset(frames: [i32; FRAMES_LEN], offset: i32, can_queue_after: i32, state: AnimState) -> Self {
+        let mut info = ActionInfo::abil(frames, can_queue_after, state);
+        info.frames = Frames::AbilOffset(frames, offset);
+        info.animation_length = frames[INVALID] + offset;
+        info
+    }
+}
+
 #[derive(Clone)]
 pub enum ActionQueued {
     SwapTo(usize),
+    /// Go `Info.QueueAction`: runs once the animation's (hitlag-paused) time passes the delay.
+    Call(Rc<RefCell<Box<dyn FnMut(&mut Sim)>>>),
 }
+
+pub type RemovedFn = Rc<RefCell<Box<dyn FnMut(&mut Sim, AnimState)>>>;
 
 #[derive(Clone)]
 pub struct ActionInfo {
@@ -110,6 +135,8 @@ pub struct ActionInfo {
     pub can_queue_after: i32,
     pub state: AnimState,
     pub queued: Vec<(f64, ActionQueued)>,
+    /// Go `Info.OnRemoved`: called with the next state when the animation ends or is replaced.
+    pub on_removed: Option<RemovedFn>,
     pub paused_char: Option<usize>,
 }
 
@@ -121,8 +148,36 @@ impl ActionInfo {
             can_queue_after,
             state,
             queued: Vec::new(),
+            on_removed: None,
             paused_char: None,
         }
+    }
+    /// `frames.NewAttackFuncWithOffset`: attack-speed adjusted normal frames shifted by `offset`.
+    pub fn normal_offset(
+        table: &'static [[i32; FRAMES_LEN]],
+        row: usize,
+        atk_spd: f64,
+        offset: i32,
+        can_queue_after: i32,
+        state: AnimState,
+    ) -> Self {
+        ActionInfo {
+            frames: Frames::NormalOffset { table, row, atk_spd, offset },
+            animation_length: table[row][INVALID] + offset,
+            can_queue_after,
+            state,
+            queued: Vec::new(),
+            on_removed: None,
+            paused_char: None,
+        }
+    }
+    /// Go `Info.QueueAction(f, delay)`.
+    pub fn queue_action(&mut self, delay: i32, f: impl FnMut(&mut Sim) + 'static) {
+        self.queued.push((delay as f64, ActionQueued::Call(Rc::new(RefCell::new(Box::new(f))))));
+    }
+    /// Go `Info.OnRemoved`.
+    pub fn on_removed(&mut self, f: impl FnMut(&mut Sim, AnimState) + 'static) {
+        self.on_removed = Some(Rc::new(RefCell::new(Box::new(f))));
     }
 }
 

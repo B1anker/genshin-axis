@@ -133,6 +133,28 @@ fn main() {
     }
     out.push_str("];\n}\n");
 
+    // artifact sets and name aliases (dumped by tools/rustcatalog from pkg/shortcut)
+    out.push_str("pub const SET_KEYS: &[&str] = &[");
+    for k in catalog["sets"].as_array().unwrap() {
+        let _ = write!(out, "{:?},", k.as_str().unwrap());
+    }
+    out.push_str("];\n");
+    for (field, const_name) in [
+        ("char_aliases", "CHAR_ALIASES"),
+        ("weapon_aliases", "WEAPON_ALIASES"),
+        ("set_aliases", "SET_ALIASES"),
+    ] {
+        let aliases = catalog[field].as_object().unwrap();
+        let _ = write!(out, "pub const {const_name}: &[(&str, &str)] = &[\n");
+        // binary_search requires a sorted table; json objects iterate in key order
+        let mut names: Vec<&str> = aliases.keys().map(|k| k.as_str()).collect();
+        names.sort_unstable();
+        for name in names {
+            let _ = writeln!(out, "  ({name:?}, {:?}),", aliases[name].as_str().unwrap());
+        }
+        out.push_str("];\n");
+    }
+
     // talents
     out.push_str("pub mod talents {\n");
     for (char, vars) in talents.as_object().unwrap() {

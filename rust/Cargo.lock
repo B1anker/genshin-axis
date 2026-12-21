@@ -31,6 +31,9 @@ dependencies = [
 [[package]]
 name = "axis-gcsl"
 version = "0.1.0"
+dependencies = [
+ "axis-data",
+]
 
 [[package]]
 name = "axis-kits"

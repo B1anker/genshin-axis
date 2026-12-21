@@ -531,6 +531,7 @@ impl CharacterKit for LaumaKit {
                     state: AnimState::ChargeAttack,
                     queued: Vec::new(),
                     paused_char: None,
+                    on_removed: None,
                 })
             }
             Action::Dash => {
@@ -651,6 +652,7 @@ impl CharacterKit for LaumaKit {
                     state: AnimState::Burst,
                     queued: Vec::new(),
                     paused_char: None,
+                    on_removed: None,
                 })
             }
             _ => make_ability(action),

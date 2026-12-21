@@ -108,26 +108,6 @@ fn burst_a4_cb(idx: usize) -> AttackCallback {
     }))
 }
 
-fn absorb_check_at(sim: &Sim, pat: &AttackPattern) -> Element {
-    for ele in [Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo] {
-        for e in 0..sim.enemies.len() {
-            if !sim.attack_will_land_enemy(e, pat) {
-                continue;
-            }
-            let en = &sim.enemies[e];
-            // Go AuraContains counts Burning as Pyro and Frozen as Cryo.
-            // shortcut: gadgets/player auras are not checked because the core exposes neither.
-            let hit = en.has_aura(ele)
-                || (ele == Element::Pyro && en.aura_dura(mod_key::BURNING) > ZERO_DUR)
-                || (ele == Element::Cryo && en.aura_dura(mod_key::FROZEN) > ZERO_DUR);
-            if hit {
-                return ele;
-            }
-        }
-    }
-    Element::NoElement
-}
-
 fn c4_cb(idx: usize) -> AttackCallback {
     let done = Rc::new(Cell::new(false));
     Rc::new(RefCell::new(move |sim: &mut Sim, cb: &AttackCB| {
@@ -176,7 +156,7 @@ fn schedule_absorb_check(
             if count == maxcount {
                 return;
             }
-            let ele = absorb_check_at(sim, &pat);
+            let ele = sim.absorb_check(idx, &pat, &[Element::Pyro, Element::Hydro, Element::Electro, Element::Cryo]);
             if ele != Element::NoElement {
                 absorb.set(ele);
                 if sim.chars[idx].cons >= 6 {
@@ -190,69 +170,49 @@ fn schedule_absorb_check(
     );
 }
 
-// A1: triggering Swirl grants +50 EM for 8s to party members matching the swirled element.
-// The core has no swirl event, so read the reaction entries appended for Sucrose during the
-// Anemo application (deferred to the same frame so reactions have run).
-// shortcut: no OnStellarSwirl and deferred by one task; upgrade when core emits swirl events.
+// A1: triggering Swirl grants +50 EM for 8s to party members matching the swirled
+// element. Go keeps one "do not overwrite in the same frame" icd per subscription.
+fn a1_swirl_handler(idx: usize, ele: Element) -> impl Fn(&mut Sim, &Event) + 'static {
+    let icd_key = format!("sucrose-a1-{}-icd", ele.name());
+    move |sim: &mut Sim, ev: &Event| {
+        let actor = match ev {
+            Event::Swirl { actor, .. } => *actor,
+            _ => return,
+        };
+        if actor != idx || sim.chars[idx].ascension < 1 {
+            return;
+        }
+        let f = sim.f;
+        if f < sim.ivar(idx, &icd_key) {
+            return;
+        }
+        sim.set_var(idx, &icd_key, (f + 1) as f64);
+        for ci in 0..sim.chars.len() {
+            if sim.chars[ci].element != ele {
+                continue;
+            }
+            let amount: StatFn = Box::new(|_, _| {
+                let mut st = new_stats();
+                st[EM] = 50.0;
+                Some(st)
+            });
+            sim.add_stat_mod(ci, "sucrose-a1", 480, true, EM, false, amount, None);
+        }
+    }
+}
+
 fn setup_a1(sim: &mut Sim, idx: usize) {
     if sim.chars[idx].ascension < 1 {
         return;
     }
-    let seen = Rc::new(Cell::new(0usize));
-    sim.subscribe(EV_ELEMENT_APPLIED, "sucrose-a1", move |sim, ev| {
-        let Event::ElementApplied { actor, element, .. } = ev else {
-            return;
-        };
-        if *actor != idx || *element != Element::Anemo {
-            return;
-        }
-        let seen = seen.clone();
-        sim.add_task(
-            Box::new(move |sim| {
-                let reactions: Vec<String> = match sim.stats.as_ref() {
-                    Some(st) => {
-                        let list = &st.chars[idx].reaction_events;
-                        if list.len() <= seen.get() {
-                            return;
-                        }
-                        let out = list[seen.get()..].iter().map(|e| e.reaction.clone()).collect();
-                        seen.set(list.len());
-                        out
-                    }
-                    None => return,
-                };
-                if sim.chars[idx].ascension < 1 {
-                    return;
-                }
-                let f = sim.f;
-                for rt in reactions {
-                    let (ele, icd_key) = match rt.as_str() {
-                        "swirl-pyro" => (Element::Pyro, "sucrose-a1-pyro-icd"),
-                        "swirl-hydro" => (Element::Hydro, "sucrose-a1-hydro-icd"),
-                        "swirl-electro" => (Element::Electro, "sucrose-a1-electro-icd"),
-                        "swirl-cryo" => (Element::Cryo, "sucrose-a1-cryo-icd"),
-                        _ => continue,
-                    };
-                    if f < sim.ivar(idx, icd_key) {
-                        continue;
-                    }
-                    sim.set_var(idx, icd_key, (f + 1) as f64);
-                    for ci in 0..sim.chars.len() {
-                        if sim.chars[ci].element != ele {
-                            continue;
-                        }
-                        let amount: StatFn = Box::new(|_, _| {
-                            let mut st = new_stats();
-                            st[EM] = 50.0;
-                            Some(st)
-                        });
-                        sim.add_stat_mod(ci, "sucrose-a1", 480, true, EM, false, amount, None);
-                    }
-                }
-            }),
-            0,
-        );
-    });
+    for (ev, ele, key) in [
+        (EV_SWIRL_CRYO, Element::Cryo, "sucrose-a1-cryo"),
+        (EV_SWIRL_ELECTRO, Element::Electro, "sucrose-a1-electro"),
+        (EV_SWIRL_HYDRO, Element::Hydro, "sucrose-a1-hydro"),
+        (EV_SWIRL_PYRO, Element::Pyro, "sucrose-a1-pyro"),
+    ] {
+        sim.subscribe(ev, key, a1_swirl_handler(idx, ele));
+    }
 }
 
 impl CharacterKit for SucroseKit {

@@ -51,6 +51,18 @@ pub const EVENT_KINDS: &[&str] = &[
     "crystallize_pyro",
     "crystallize_cryo",
     "crystallize_electro",
+    "swirl_electro",
+    "swirl_pyro",
+    "swirl_hydro",
+    "swirl_cryo",
+    "aggravate",
+    "spread",
+    "shatter",
+    "burning",
+    "stam_use",
+    "player_hp_drain",
+    "shielded",
+    "shield_break",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -93,6 +105,18 @@ pub const EV_CRYSTALLIZE_HYDRO: usize = 36;
 pub const EV_CRYSTALLIZE_PYRO: usize = 37;
 pub const EV_CRYSTALLIZE_CRYO: usize = 38;
 pub const EV_CRYSTALLIZE_ELECTRO: usize = 39;
+pub const EV_SWIRL_ELECTRO: usize = 40;
+pub const EV_SWIRL_PYRO: usize = 41;
+pub const EV_SWIRL_HYDRO: usize = 42;
+pub const EV_SWIRL_CRYO: usize = 43;
+pub const EV_AGGRAVATE: usize = 44;
+pub const EV_SPREAD: usize = 45;
+pub const EV_SHATTER: usize = 46;
+pub const EV_BURNING: usize = 47;
+pub const EV_STAM_USE: usize = 48;
+pub const EV_PLAYER_HP_DRAIN: usize = 49;
+pub const EV_SHIELDED: usize = 50;
+pub const EV_SHIELD_BREAK: usize = 51;
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -115,18 +139,23 @@ pub enum Event {
         catalyzed: bool,
         catalyzed_type: &'static str,
         nightsoul: bool,
+        /// Go `AttackInfo.NoImpulse`: the target was frozen before the hit landed.
+        no_impulse: bool,
     },
     ElementApplied { enemy: usize, actor: usize, attack_tag: i32, element: Element, durability: f64 },
     AuraAdded { enemy: usize, key: usize },
     AuraDepleted { enemy: usize, key: usize },
-    Overload { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
-    Superconduct { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
-    Melt { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
-    Vaporize { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
-    Frozen { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
-    ElectroCharged { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
-    Quicken { enemy: usize },
-    Bloom { enemy: usize },
+    /// Reaction events carry the triggering attack's actor, abil, tag and source frame (Go
+    /// emits `(enemy, *AttackEvent)`); `Quicken`/`Bloom` are emitted before the aura changes
+    /// from follow-up reactions are visible, like Go.
+    Overload { enemy: usize, enemy_key: i32, actor: usize, abil: String, attack_tag: i32, source_frame: i32 },
+    Superconduct { enemy: usize, enemy_key: i32, actor: usize, abil: String, attack_tag: i32, source_frame: i32 },
+    Melt { enemy: usize, enemy_key: i32, actor: usize, abil: String, attack_tag: i32, source_frame: i32 },
+    Vaporize { enemy: usize, enemy_key: i32, actor: usize, abil: String, attack_tag: i32, source_frame: i32 },
+    Frozen { enemy: usize, enemy_key: i32, actor: usize, abil: String, attack_tag: i32, source_frame: i32 },
+    ElectroCharged { enemy: usize, enemy_key: i32, actor: usize, abil: String, attack_tag: i32, source_frame: i32 },
+    Quicken { enemy: usize, actor: usize, abil: String, attack_tag: i32, source_frame: i32 },
+    Bloom { enemy: usize, actor: usize, abil: String, attack_tag: i32, source_frame: i32 },
     CharacterSwap { prev: usize, next: usize },
     ParticleReceived { element: Element, num: f64 },
     EnergyChange { char_idx: usize, pre: f64, amount: f64, src: String, is_particle: bool },
@@ -149,11 +178,18 @@ pub enum Event {
     LunarBloom { enemy: usize, actor: usize },
     LunarCrystallize { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
     MoondriftHarmony { enemy: usize, actor: usize },
-    ConstructSpawned { kind: i32 },
-    CrystallizeHydro { enemy: usize, actor: usize },
-    CrystallizePyro { enemy: usize, actor: usize },
-    CrystallizeCryo { enemy: usize, actor: usize },
-    CrystallizeElectro { enemy: usize, actor: usize },
+    /// Swirl of an existing aura; `ele` is the swirled element (frozen reports Cryo).
+    Swirl { ele: Element, enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    Catalyze { spread: bool, enemy: usize, actor: usize, abil: String },
+    /// Crystallize of `ele` (frozen reports Cryo); emitted when the shard is queued.
+    Crystallize { ele: Element, enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    Shatter { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    Burning { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    StamUse { action: Action },
+    PlayerHpDrain { actor: usize, abil: String, amount: f64 },
+    Shielded { typ: i32, target: i32 },
+    ShieldBreak { typ: i32 },
+    ConstructSpawned { typ: i32 },
 }
 
 impl Event {
@@ -194,11 +230,32 @@ impl Event {
             Event::LunarBloom { .. } => EV_LUNAR_BLOOM,
             Event::LunarCrystallize { .. } => EV_LUNAR_CRYSTALLIZE,
             Event::MoondriftHarmony { .. } => EV_MOONDRIFT_HARMONY,
+            Event::Swirl { ele, .. } => match ele {
+                Element::Electro => EV_SWIRL_ELECTRO,
+                Element::Pyro => EV_SWIRL_PYRO,
+                Element::Hydro => EV_SWIRL_HYDRO,
+                _ => EV_SWIRL_CRYO,
+            },
+            Event::Catalyze { spread, .. } => {
+                if *spread {
+                    EV_SPREAD
+                } else {
+                    EV_AGGRAVATE
+                }
+            }
+            Event::Crystallize { ele, .. } => match ele {
+                Element::Electro => EV_CRYSTALLIZE_ELECTRO,
+                Element::Hydro => EV_CRYSTALLIZE_HYDRO,
+                Element::Pyro => EV_CRYSTALLIZE_PYRO,
+                _ => EV_CRYSTALLIZE_CRYO,
+            },
+            Event::Shatter { .. } => EV_SHATTER,
+            Event::Burning { .. } => EV_BURNING,
+            Event::StamUse { .. } => EV_STAM_USE,
+            Event::PlayerHpDrain { .. } => EV_PLAYER_HP_DRAIN,
+            Event::Shielded { .. } => EV_SHIELDED,
+            Event::ShieldBreak { .. } => EV_SHIELD_BREAK,
             Event::ConstructSpawned { .. } => EV_CONSTRUCT_SPAWNED,
-            Event::CrystallizeHydro { .. } => EV_CRYSTALLIZE_HYDRO,
-            Event::CrystallizePyro { .. } => EV_CRYSTALLIZE_PYRO,
-            Event::CrystallizeCryo { .. } => EV_CRYSTALLIZE_CRYO,
-            Event::CrystallizeElectro { .. } => EV_CRYSTALLIZE_ELECTRO,
         }
     }
 }

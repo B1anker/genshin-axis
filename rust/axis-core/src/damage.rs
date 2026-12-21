@@ -764,6 +764,7 @@ impl Sim {
                     catalyzed,
                     catalyzed_type,
                     nightsoul,
+                    no_impulse: ae_for_task.info.no_impulse,
                 });
                 let cb = AttackCB {
                     target_key: enemy_key,
@@ -787,7 +788,12 @@ impl Sim {
     }
 
     pub fn enemy_attack_calc(&mut self, e: usize, ae: &mut AttackEvent, grp_mult: f64, calc_idx: usize, log_idx: usize) -> (f64, bool) {
-        // Enemy.attack: poise / shatter checks run before ICD and reactions.
+        // Enemy.attack: a target frozen before the attack lands gets NoImpulse, so the
+        // freeze-breaking hit is the one that counts as an impulse (shatter, Mona bubble).
+        if self.enemies[e].aura_dura(mod_key::FROZEN) > ZERO_DUR {
+            ae.info.no_impulse = true;
+        }
+        // poise / shatter checks run before ICD and reactions.
         self.poise_dmg_check(e, ae);
         self.shatter_check(e, ae);
         // Enemy.attack: aura application & reactions happen before damage calculation.
@@ -1508,7 +1514,11 @@ impl Sim {
             }
         }
         self.char_queues[idx].extend(ext);
-        // note: infusion extension omitted (no infusions in the prototype team)
+        // Player.ApplyHitlag also extends the active infusion and the dash cooldown.
+        self.extend_infusion(idx, factor, dur);
+        if self.dash_cd_exp > self.f {
+            self.dash_cd_exp += new_hitlag;
+        }
     }
     pub fn apply_hitlag_enemy(&mut self, e: usize, factor: f64, dur: f64) {
         let new_hitlag = (dur * (1.0 - factor)).ceil() as i32;

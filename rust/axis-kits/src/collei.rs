@@ -14,41 +14,9 @@ use crate::common::*;
 
 pub struct ColleiKit;
 
-// Custom ICD tag ("ColleiSprout") not present in the shared core tag list.
-const ICD_TAG_COLLEI_SPROUT: u32 = 100;
-// Go's custom ICDGroupColleiBurst is a 180-frame timer whose element application
-// sequence is {1, 0, ...} (first hit in each window applies, the rest don't). The core
-// has no custom groups, so use DEFAULT (same damage sequence: every hit deals damage)
-// and seed its ICD state before each burst hit to emulate the ColleiBurst window.
-const BURST_ICD_WINDOW: i32 = 180;
-
-fn seed_burst_icd(sim: &mut Sim, idx: usize, pat: &AttackPattern) {
-    let key = (idx, icd_tag::ELEMENTAL_BURST, icd_group::DEFAULT);
-    let f = sim.f;
-    for e in 0..sim.enemies.len() {
-        if !sim.attack_will_land_enemy(e, pat) {
-            continue;
-        }
-        let apply = match sim.enemies[e].tags.get("collei-burst-apply") {
-            None => true,
-            Some(last) => f >= *last + BURST_ICD_WINDOW,
-        };
-        let en = &mut sim.enemies[e];
-        if apply {
-            en.tags.insert("collei-burst-apply".to_string(), f);
-            en.icd_tag_until.remove(&key);
-            en.icd_tag_counter.insert(key, 0);
-        } else {
-            // Keep the group timer active and pick DEFAULT sequence index 1 (=> 0).
-            en.icd_tag_until.insert(key, f + 1);
-            en.icd_tag_counter.insert(key, 1);
-        }
-    }
-}
-
 fn a1_attack_info(idx: usize) -> AttackInfo {
     let mut ai = AttackInfo::new(idx, "Floral Sidewinder (A1)", tag::ELEMENTAL_ART, Element::Dendro);
-    ai.icd_tag = ICD_TAG_COLLEI_SPROUT;
+    ai.icd_tag = icd_tag::COLLEI_SPROUT;
     ai.icd_group = icd_group::DEFAULT;
     ai.strike_type = StrikeType::Default;
     ai.durability = 25.0;
@@ -95,29 +63,6 @@ fn c6_cb(idx: usize) -> AttackCallback {
     }))
 }
 
-fn extend_status(sim: &mut Sim, idx: usize, key: &str, ext: i32) -> bool {
-    let f = sim.f;
-    let mut found = None;
-    if let Some(m) = sim.chars[idx].mods.iter_mut().find(|m| m.key == key && m.active(f)) {
-        m.extension += ext;
-        if m.extension < 0 {
-            m.extension = 0;
-        }
-        found = Some((m.event_idx, m.exp(), m.extension));
-    }
-    if let Some((event_idx, exp, total_ext)) = found {
-        sim.log_set_ended(event_idx, exp);
-        let eidx = sim.log_new("status", idx as i32, "mod extended");
-        sim.log_w(eidx, "key", key);
-        sim.log_w(eidx, "amt", ext);
-        sim.log_w(eidx, "expiry", exp);
-        sim.log_w(eidx, "ext", total_ext);
-        true
-    } else {
-        false
-    }
-}
-
 fn a1_tick(sim: &mut Sim, idx: usize, start_frame: i32, snap: Snapshot) {
     if !sim.mod_active(idx, "collei-a1") {
         return;
@@ -145,7 +90,7 @@ fn collei_on_reaction(sim: &mut Sim, idx: usize, actor: Option<usize>) {
         {
             sim.set_var(idx, "collei_sprout_extend", 1.0);
             if sim.mod_active(idx, "collei-a1") {
-                extend_status(sim, idx, "collei-a1", 180);
+                sim.extend_status(idx, "collei-a1", 180);
             }
         }
     }
@@ -157,20 +102,10 @@ fn collei_on_reaction(sim: &mut Sim, idx: usize, actor: Option<usize>) {
                 && sim.ivar(idx, "collei_burst_extend") < 3
             {
                 let count = sim.ivar(idx, "collei_burst_extend");
-                extend_status(sim, idx, "collei-burst", 60);
+                sim.extend_status(idx, "collei-burst", 60);
                 sim.set_var(idx, "collei_burst_extend", (count + 1) as f64);
             }
         }
-    }
-}
-
-fn last_applier(sim: &Sim, idx: usize, enemy: usize) -> Option<usize> {
-    let key = format!("collei_react_actor_{enemy}");
-    let v = sim.var(idx, &key);
-    if v > 0.0 {
-        Some(v as usize - 1)
-    } else {
-        None
     }
 }
 
@@ -181,12 +116,11 @@ fn burst_leap_ticks(sim: &mut Sim, idx: usize, burst_pos: Point, snap: Snapshot)
     let talent = char_talent(sim, idx, 2);
     let mut ai = AttackInfo::new(idx, "Trump-Card Kitty (Leap)", tag::ELEMENTAL_BURST, Element::Dendro);
     ai.icd_tag = icd_tag::ELEMENTAL_BURST;
-    ai.icd_group = icd_group::DEFAULT;
+    ai.icd_group = icd_group::COLLEI_BURST;
     ai.strike_type = StrikeType::Default;
     ai.durability = 25.0;
     ai.mult = T::BURSTLEAP[talent];
     let ap = AttackPattern::new_circle(burst_pos, 4.0, default_direction(), 360.0);
-    seed_burst_icd(sim, idx, &ap);
     sim.queue_attack_with_snap(ai, snap.clone(), ap, 0, Vec::new());
     sim.add_task(Box::new(move |sim| burst_leap_ticks(sim, idx, burst_pos, snap)), 30);
 }
@@ -223,47 +157,19 @@ fn subscribe_passives(sim: &mut Sim, idx: usize) {
     if asc < 1 {
         return;
     }
-    if asc >= 4 {
-        // Track the most recent elemental applier per enemy so Quicken/Bloom/Burning
-        // events (which carry no actor in the shared core) can attribute A4.
-        sim.subscribe(EV_ELEMENT_APPLIED, &format!("collei-applier-{idx}"), move |sim, ev| {
-            if let Event::ElementApplied { enemy, actor, .. } = ev {
-                let key = format!("collei_react_actor_{enemy}");
-                sim.set_var(idx, &key, (*actor + 1) as f64);
-            }
-        });
-    }
     sim.subscribe(EV_QUICKEN, &format!("collei-quicken-{idx}"), move |sim, ev| {
-        if let Event::Quicken { enemy } = ev {
-            let actor = if sim.chars[idx].ascension >= 4 {
-                last_applier(sim, idx, *enemy)
-            } else {
-                None
-            };
-            collei_on_reaction(sim, idx, actor);
+        if let Event::Quicken { actor, .. } = ev {
+            collei_on_reaction(sim, idx, Some(*actor));
         }
     });
     sim.subscribe(EV_BLOOM, &format!("collei-bloom-{idx}"), move |sim, ev| {
-        if let Event::Bloom { enemy } = ev {
-            let actor = if sim.chars[idx].ascension >= 4 {
-                last_applier(sim, idx, *enemy)
-            } else {
-                None
-            };
-            collei_on_reaction(sim, idx, actor);
+        if let Event::Bloom { actor, .. } = ev {
+            collei_on_reaction(sim, idx, Some(*actor));
         }
     });
-    // Burning start corresponds to Go's OnBurning (attach_burning sets the aura).
-    sim.subscribe(EV_AURA_ADDED, &format!("collei-burning-{idx}"), move |sim, ev| {
-        if let Event::AuraAdded { enemy, key } = ev {
-            if *key == mod_key::BURNING {
-                let actor = if sim.chars[idx].ascension >= 4 {
-                    last_applier(sim, idx, *enemy)
-                } else {
-                    None
-                };
-                collei_on_reaction(sim, idx, actor);
-            }
+    sim.subscribe(EV_BURNING, &format!("collei-burning-{idx}"), move |sim, ev| {
+        if let Event::Burning { actor, .. } = ev {
+            collei_on_reaction(sim, idx, Some(*actor));
         }
     });
     sim.subscribe(EV_ENEMY_DAMAGE, &format!("collei-reaction-dmg-{idx}"), move |sim, ev| {
@@ -393,7 +299,7 @@ impl CharacterKit for ColleiKit {
                     Element::Dendro,
                 );
                 ai.icd_tag = icd_tag::ELEMENTAL_BURST;
-                ai.icd_group = icd_group::DEFAULT;
+                ai.icd_group = icd_group::COLLEI_BURST;
                 ai.strike_type = StrikeType::Default;
                 ai.durability = 25.0;
                 ai.mult = T::BURSTEXPLOSION[talent];
@@ -402,11 +308,9 @@ impl CharacterKit for ColleiKit {
                 ae.info = ai.clone();
                 ae.pattern = ap;
                 ae.source_frame = sim.f;
-                let check_pat = ae.pattern.clone();
                 sim.add_task(
                     Box::new(move |sim| {
                         sim.generate_snapshot(&mut ae);
-                        seed_burst_icd(sim, idx, &check_pat);
                         sim.apply_attack(ae);
                     }),
                     25,

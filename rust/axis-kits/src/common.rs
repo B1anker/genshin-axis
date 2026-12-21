@@ -80,6 +80,7 @@ pub fn normal_attack_info(
         can_queue_after: hitmark,
         state: AnimState::NormalAttack,
         queued: Vec::new(),
+        on_removed: None,
         paused_char: None,
     }
 }

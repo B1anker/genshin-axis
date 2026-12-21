@@ -248,6 +248,7 @@ impl CharacterKit for IfaKit {
                         state: AnimState::NormalAttack,
                         queued: Vec::new(),
                         paused_char: None,
+                        on_removed: None,
                     });
                 }
                 let nc = sim.chars[idx].normal_counter as usize;
@@ -324,6 +325,7 @@ impl CharacterKit for IfaKit {
                         state: AnimState::NormalAttack,
                         queued: Vec::new(),
                         paused_char: None,
+                        on_removed: None,
                     });
                 }
                 let t = char_talent(sim, idx, 0);
@@ -477,6 +479,7 @@ impl CharacterKit for IfaKit {
                     state: AnimState::Burst,
                     queued: Vec::new(),
                     paused_char: None,
+                    on_removed: None,
                 })
             }
             Action::LowPlunge => {

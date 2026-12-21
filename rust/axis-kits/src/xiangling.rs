@@ -101,28 +101,18 @@ fn spawn_guoba(sim: &mut Sim, idx: usize, mut ai: AttackInfo, a4_delay: i32) {
     if sim.chars[idx].cons >= 1 {
         cbs.insert(0, c1_cb(idx));
     }
-    let g = Gadget {
-        key: 0,
-        owner: idx,
-        pos,
-        radius: 0.2,
-        direction: default_direction(),
-        alive: true,
-        duration,
-        timer: 0,
-        src: sim.f,
-        info: ai,
-        snapshot: snap,
-        guoba_flame_range: if range == 0.0 { 5.0 } else { range },
-        callbacks: cbs,
-        kind: 0,
-        core_actor: idx,
-        core_src: sim.f,
-        char_src: sim.f,
-        ele: Element::NoElement,
-        earliest_pickup: 0,
-        shield_hp: 0.0,
-    };
+    let mut g = Gadget::new(pos, 0.2, axis_core::mechanics::gadget_typ::GUOBA);
+    g.owner = idx;
+    g.duration = duration;
+    g.src = sim.f;
+    g.info = ai;
+    g.snapshot = snap;
+    g.guoba_flame_range = if range == 0.0 { 5.0 } else { range };
+    g.callbacks = cbs;
+    g.kind = 0;
+    g.core_actor = idx;
+    g.core_src = sim.f;
+    g.char_src = sim.f;
     sim.add_gadget(g);
     sim.add_status(idx, "xianglingguoba", duration, false);
     if a4_delay >= 0 {

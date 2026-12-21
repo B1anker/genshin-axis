@@ -1,8 +1,8 @@
 #![allow(non_upper_case_globals, dead_code, unused_imports)]
-//! Static tables for the Phase 0 prototype team.
+//! Static tables for characters, weapons and kits.
 //!
-//! `data/catalog.json` is dumped from the Go engine's `pkg/catalog` tables and
-//! `data/talents.json` by `gen_talents.py`; `build.rs` turns both into statics.
+//! `data/catalog.json` is dumped from the Go engine by `go run ./tools/rustcatalog`
+//! and `data/talents.json` by `gen_talents.py`; `build.rs` turns both into statics.
 
 include!(concat!(env!("OUT_DIR"), "/data.rs"));
 
@@ -57,4 +57,44 @@ pub fn weapon(key: &str) -> Option<&'static WeaponData> {
 
 pub fn curve(name: &str) -> Option<&'static [f64]> {
     curves::curve(name)
+}
+
+/// Character base data indexed by team slot order; faster than `character` in loops.
+pub fn character_index(key: &str) -> Option<usize> {
+    chars_data::ALL.iter().position(|c| c.key == key)
+}
+
+pub fn character_at(i: usize) -> &'static CharData {
+    chars_data::ALL[i]
+}
+
+fn lookup_alias(table: &[(&'static str, &'static str)], name: &str) -> Option<&'static str> {
+    let lower = name.to_ascii_lowercase();
+    let name = lower.as_str();
+    table.binary_search_by(|e| e.0.cmp(name)).ok().map(|i| table[i].1)
+}
+
+/// Canonical character key for a config name or alias (case-insensitive, like Go's shortcut map).
+pub fn canonical_char(name: &str) -> Option<&'static str> {
+    lookup_alias(CHAR_ALIASES, name)
+}
+
+pub fn canonical_weapon(name: &str) -> Option<&'static str> {
+    lookup_alias(WEAPON_ALIASES, name)
+}
+
+pub fn canonical_set(name: &str) -> Option<&'static str> {
+    lookup_alias(SET_ALIASES, name)
+}
+
+pub fn set_keys() -> &'static [&'static str] {
+    SET_KEYS
+}
+
+pub fn char_keys() -> impl Iterator<Item = &'static str> {
+    chars_data::ALL.iter().map(|c| c.key)
+}
+
+pub fn weapon_keys() -> impl Iterator<Item = &'static str> {
+    weapons_data::ALL.iter().map(|w| w.key)
 }

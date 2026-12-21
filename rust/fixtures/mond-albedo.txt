@@ -1,0 +1,26 @@
+options iteration=1 duration=15 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,0 radius=0.75;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,5 radius=0.75;
+
+albedo char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+albedo add weapon="silversword" refine=1 lvl=90/90;
+albedo add set="emblemofseveredfate" count=4;
+albedo add stats hp=4780 cd=0.854 cr=0.641 er=0.33 def%=0.48 atk%=0.2 atk=100 def=200 em=61 geo%=0.466;
+
+kaeya char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+kaeya add weapon="dullblade" refine=1 lvl=90/90;
+kaeya add set="emblemofseveredfate" count=4;
+kaeya add stats hp=4780 cd=0.854 cr=0.641 er=0.33 atk%=0.763 atk=344 def=19 em=61 cryo%=0.466;
+
+active kaeya;
+kaeya skill;
+albedo skill;
+albedo attack;
+albedo attack;
+albedo charge;
+albedo burst;
+kaeya burst;
+albedo skill;
+albedo attack;
+albedo attack;
+albedo attack;

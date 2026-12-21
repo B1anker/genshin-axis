@@ -21,14 +21,13 @@ enum Phase {
 
 impl Sim {
     pub fn core_tick(&mut self) {
-        self.tick_constructs();
-        self.tick_shields();
         for e in 0..self.enemies.len() {
             self.enemy_tick(e);
         }
         for g in 0..self.gadgets.len() {
             self.gadget_tick(g);
         }
+        self.constructs_tick();
         self.player_tick();
         self.run_core_tasks();
     }
@@ -48,6 +47,26 @@ impl Sim {
             return;
         }
         let kind = self.gadgets[g].kind;
+        // Gadget.Tick(): think interval first, then duration decrement / expiry
+        if self.gadgets[g].think_interval > 0 && self.gadgets[g].on_think.is_some() {
+            let interval = self.gadgets[g].think_interval;
+            if self.gadgets[g].since_last_think < interval {
+                self.gadgets[g].since_last_think += 1;
+            }
+            if self.gadgets[g].since_last_think == interval {
+                self.gadgets[g].since_last_think = 0;
+                let mut cb = self.gadgets[g].on_think.take();
+                if let Some(f) = cb.as_mut() {
+                    f(self, self.gadgets[g].key);
+                }
+                if self.gadgets[g].alive {
+                    self.gadgets[g].on_think = cb;
+                }
+            }
+        }
+        if !self.gadgets.get(g).map(|x| x.alive).unwrap_or(false) {
+            return;
+        }
         // Gadget.Tick(): duration decrement / expiry
         let mut expired = false;
         {
@@ -61,6 +80,10 @@ impl Sim {
         }
         if expired {
             self.gadgets[g].alive = false;
+            if let Some(cb) = self.gadgets[g].on_expiry.take() {
+                let key = self.gadgets[g].key;
+                cb(self, key);
+            }
             if kind == 1 {
                 let actor = self.gadgets[g].core_actor;
                 let pos = self.gadgets[g].pos;
@@ -140,6 +163,7 @@ impl Sim {
         if self.swap_cd > 0 {
             self.swap_cd -= 1;
         }
+        self.shields_tick();
         self.animation_tick();
         self.verdant_dew_tick();
         for i in 0..self.chars.len() {
@@ -255,13 +279,8 @@ impl Sim {
                     }
                     let q = self.queue[0].clone();
                     let active = self.active;
-                    let next_normal = self.chars[active].normal_counter;
-                    if q.action == Action::Charge {
-                        let c = &self.chars[active];
-                        let allow = c.kit.as_ref().map(|k| k.allow_charge_without_normal(self, active)).unwrap_or(false);
-                        if !allow && matches!(c.weapon_class, WeaponClass::Sword | WeaponClass::Spear) && next_normal == 0 {
-                            return Err(format!("{}: need to use attack right before charge", c.key));
-                        }
+                    if let Err(e) = self.kit_next_queue_item_valid(active, q.action, &q.params) {
+                        return Err(format!("{}: {e}", self.chars[active].key));
                     }
                     match self.ready_check(q.action, &q.char_key, &q.params) {
                         ReadyResult::Ready | ReadyResult::NoOp => {

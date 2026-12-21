@@ -2,8 +2,8 @@ use std::collections::HashMap;
 
 use crate::ast::{BinOp, Expr, Stmt, UnOp};
 use crate::attr::{
-    canonical_char, is_action_key, stat_from_key, Action, Element, ACTION_KEYS, KNOWN_CHARS,
-    KNOWN_SETS, KNOWN_WEAPONS, STAT_COUNT,
+    canonical_char, canonical_set, canonical_weapon, is_action_key, stat_from_key, Action, Element,
+    ACTION_KEYS, STAT_COUNT,
 };
 use crate::lexer::{lex, Tok};
 
@@ -374,19 +374,9 @@ impl Parser {
             return i;
         }
         let mut c = default_char(key);
-        if let Some(meta) = crate::attr::KNOWN_CHARS.iter().find(|c| c.key == key) {
-            let _ = meta;
-        }
-        c.element = match key {
-            "raidenshogun" | "flins" | "ineffa" => Element::Electro,
-            "xingqiu" | "aino" | "columbina" => Element::Hydro,
-            "bennett" | "xiangling" => Element::Pyro,
-            "kaeya" => Element::Cryo,
-            "sucrose" | "jahoda" => Element::Anemo,
-            "ningguang" | "illuga" | "linnea" | "zibai" => Element::Geo,
-            "collei" | "lauma" => Element::Dendro,
-            _ => Element::NoElement,
-        };
+        c.element = axis_data::character(key)
+            .and_then(|d| Element::from_data_name(d.element))
+            .unwrap_or(Element::NoElement);
         self.cfg.characters.push(c);
         self.cfg.characters.len() - 1
     }
@@ -481,11 +471,9 @@ impl Parser {
     fn parse_char_weapon(&mut self, idx: usize) -> PResult<()> {
         self.expect(&Tok::Assign)?;
         let name = self.take_string()?;
-        if !KNOWN_WEAPONS.contains(&name.as_str()) {
-            return Err(format!("invalid weapon {name}"));
-        }
+        let key = canonical_weapon(&name).ok_or_else(|| format!("invalid weapon {name}"))?;
         let mut w = WeaponConfig {
-            key: name,
+            key: key.to_string(),
             refine: 1,
             level: 1,
             max_level: 1,
@@ -532,9 +520,7 @@ impl Parser {
     fn parse_char_set(&mut self, idx: usize) -> PResult<()> {
         self.expect(&Tok::Assign)?;
         let name = self.take_string()?;
-        if !KNOWN_SETS.contains(&name.as_str()) {
-            return Err(format!("invalid set {name}"));
-        }
+        let name = canonical_set(&name).ok_or_else(|| format!("invalid set {name}"))?.to_string();
         let mut count = 0;
         loop {
             match self.next() {
@@ -917,7 +903,6 @@ pub fn parse(input: &str) -> PResult<Config> {
         current: None,
     };
     let _ = ACTION_KEYS;
-    let _ = KNOWN_CHARS;
     loop {
         match p.peek().clone() {
             Tok::Eof => break,

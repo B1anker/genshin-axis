@@ -496,6 +496,7 @@ impl CharacterKit for JahodaKit {
                     state: AnimState::Skill,
                     queued: Vec::new(),
                     paused_char: None,
+                    on_removed: None,
                 })
             }
             Action::Burst => {

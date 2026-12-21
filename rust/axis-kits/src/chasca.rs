@@ -431,6 +431,7 @@ impl CharacterKit for ChascaKit {
                         state: AnimState::NormalAttack,
                         queued: Vec::new(),
                         paused_char: None,
+                        on_removed: None,
                     });
                 }
                 let windup = match sim.anim_state {
@@ -466,6 +467,7 @@ impl CharacterKit for ChascaKit {
                     state: AnimState::NormalAttack,
                     queued: Vec::new(),
                     paused_char: None,
+                    on_removed: None,
                 };
                 advance_normal(sim, idx);
                 Ok(info)
@@ -541,6 +543,7 @@ impl CharacterKit for ChascaKit {
                         state: AnimState::Aim,
                         queued: Vec::new(),
                         paused_char: None,
+                        on_removed: None,
                     });
                 }
                 let hold = *params.get("hold").unwrap_or(&1);

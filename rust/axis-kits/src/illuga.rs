@@ -233,7 +233,7 @@ impl CharacterKit for IllugaKit {
             if extra <= 0 || !sim.mod_active(idx, BURST_KEY) {
                 return;
             }
-            if let Some(c) = sim.constructs.last() {
+            if let Some(c) = sim.last_construct() {
                 if sim.player_pos.distance(c.pos) <= 30.0 {
                     sim.set_var(idx, "song_extra", (extra - 5) as f64);
                     sim.add_var(idx, "song", 5.0);
@@ -269,10 +269,7 @@ impl CharacterKit for IllugaKit {
                         return;
                     }
                     let actor = match ev {
-                        Event::CrystallizeCryo { actor, .. }
-                        | Event::CrystallizeElectro { actor, .. }
-                        | Event::CrystallizeHydro { actor, .. }
-                        | Event::CrystallizePyro { actor, .. }
+                        Event::Crystallize { actor, .. }
                         | Event::LunarCrystallize { actor, .. } => *actor,
                         _ => return,
                     };
@@ -399,11 +396,11 @@ impl CharacterKit for IllugaKit {
                         let mut extra = 15;
                         let ppos = sim.player_pos;
                         let f = sim.f;
-                        for c in &sim.constructs {
+                        for c in sim.all_constructs() {
                             if extra <= 0 {
                                 break;
                             }
-                            if c.expiry <= f || ppos.distance(c.pos) > 30.0 {
+                            if c.expires <= f || ppos.distance(c.pos) > 30.0 {
                                 continue;
                             }
                             extra -= 5;

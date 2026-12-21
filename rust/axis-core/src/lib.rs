@@ -1,9 +1,12 @@
 pub mod action;
+pub mod animation_delays;
+pub mod attacks_tables;
 pub mod combat;
 pub mod damage;
 pub mod events;
 pub mod geometry;
 pub mod log;
+pub mod mechanics;
 pub mod output;
 pub mod reaction;
 pub mod rng;

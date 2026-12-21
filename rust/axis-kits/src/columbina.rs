@@ -6,6 +6,7 @@ use axis_core::action::*;
 use axis_core::combat::*;
 use axis_core::events::*;
 use axis_core::geometry::*;
+use axis_core::mechanics::{shield_type, Shield};
 use axis_core::reaction::{LUNAR_BLOOM_ENABLE_KEY, LUNAR_CHARGE_ENABLE_KEY, LUNAR_CRYSTALLIZE_ENABLE_KEY};
 use axis_core::sim::*;
 use axis_data::talents::columbina as T;
@@ -213,7 +214,16 @@ fn gravity_tick(sim: &mut Sim, idx: usize, do_clear: bool) {
             }
             2 => {
                 let hp = 0.12 * sim.char_max_hp(idx);
-                sim.add_shield("Rainsea Shield", idx as i32, hp, 480, Element::Hydro);
+                sim.add_shield(Shield {
+                    owner: idx,
+                    target: idx as i32,
+                    name: "Rainsea Shield".to_string(),
+                    src: sim.f,
+                    typ: shield_type::COLUMBINA_C1,
+                    ele: Element::Hydro,
+                    hp,
+                    expires: sim.f + 8 * 60,
+                });
             }
             _ => {}
         }
@@ -583,6 +593,7 @@ impl CharacterKit for ColumbinaKit {
                     state: AnimState::NormalAttack,
                     queued: Vec::new(),
                     paused_char: None,
+                    on_removed: None,
                 };
                 advance_normal(sim, idx);
                 Ok(info)
@@ -618,6 +629,7 @@ impl CharacterKit for ColumbinaKit {
                         state: AnimState::ChargeAttack,
                         queued: Vec::new(),
                         paused_char: None,
+                        on_removed: None,
                     });
                 }
                 let windup = match sim.anim_state {
@@ -643,6 +655,7 @@ impl CharacterKit for ColumbinaKit {
                     state: AnimState::Jump,
                     queued: Vec::new(),
                     paused_char: None,
+                    on_removed: None,
                 })
             }
             Action::Skill => {

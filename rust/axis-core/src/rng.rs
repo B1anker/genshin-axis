@@ -152,6 +152,7 @@ impl GoRand {
             }
         }
     }
+    /// Go `rand.Intn`: n == 1 is a power of two and still draws `Int31`, so the stream advances.
     pub fn intn(&mut self, n: i32) -> i32 {
         if n <= 0 {
             return 0;
@@ -196,6 +197,16 @@ impl GoRand {
             slice.swap(i, j);
         }
     }
+    /// Go `rand.Perm`: a random permutation of `0..n` built by Intn(i + 1) draws.
+    pub fn perm(&mut self, n: usize) -> Vec<usize> {
+        let mut m = vec![0usize; n];
+        for i in 0..n {
+            let j = self.intn(i as i32 + 1) as usize;
+            m[i] = m[j];
+            m[j] = i;
+        }
+        m
+    }
 }
 
 #[cfg(test)]
@@ -220,5 +231,19 @@ mod tests {
         }
         let mut r = GoRand::new(1);
         assert_eq!([r.intn(100), r.intn(100), r.intn(100)], [81, 87, 47]);
+        // Intn(1) and Perm(1) each consume one draw (Go: Int31n masks a fresh Int31)
+        let mut r = GoRand::new(1);
+        assert_eq!(r.intn(1), 0);
+        assert_eq!(r.float64(), 0.94050908804501243);
+        let mut r = GoRand::new(1);
+        assert_eq!(r.perm(1), vec![0]);
+        assert_eq!(r.float64(), 0.94050908804501243);
+        // expected values generated with Go's math/rand (rand.New(rand.NewSource(seed)))
+        let mut r = GoRand::new(1);
+        assert_eq!(r.perm(3), vec![0, 1, 2]);
+        assert_eq!(r.float64(), 0.43771418718698019);
+        let mut r = GoRand::new(7);
+        assert_eq!([r.intn(1), r.intn(2), r.intn(1)], [0, 0, 0]);
+        assert_eq!(r.float64(), 0.9115621743718174);
     }
 }

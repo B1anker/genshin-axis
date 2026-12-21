@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract talent multiplier tables from the Go kits for the Phase 0 prototype team.
+"""Extract talent multiplier tables from the Go kits that have a Rust port.
 
 Run from the repo root: python3 rust/axis-data/gen_talents.py
 The output is checked in as data/talents.json; build.rs turns it into Rust statics.
@@ -15,8 +15,6 @@ SOURCES = {
     "xingqiu": "engine/internal/characters/xingqiu/zz_xingqiu.dm.go",
     "bennett": "engine/internal/characters/bennett/zz_bennett.dm.go",
     "xiangling": "engine/internal/characters/xiangling/zz_xiangling.dm.go",
-    "kaeya": "engine/internal/characters/kaeya/zz_kaeya.dm.go",
-    "sucrose": "engine/internal/characters/sucrose/zz_sucrose.dm.go",
     "ningguang": "engine/internal/characters/ningguang/zz_ningguang.dm.go",
     "collei": "engine/internal/characters/collei/zz_collei.dm.go",
     "chasca": "engine/internal/characters/chasca/zz_chasca.dm.go",
@@ -38,6 +36,30 @@ SOURCES = {
     "lauma": "engine/internal/characters/lauma/zz_lauma.dm.go",
     "linnea": "engine/internal/characters/linnea/zz_linnea.dm.go",
     "zibai": "engine/internal/characters/zibai/zz_zibai.dm.go",
+    # Mondstadt
+    "albedo": "engine/internal/characters/albedo/zz_albedo.dm.go",
+    "amber": "engine/internal/characters/amber/zz_amber.dm.go",
+    "barbara": "engine/internal/characters/barbara/zz_barbara.dm.go",
+    "dahlia": "engine/internal/characters/dahlia/zz_dahlia.dm.go",
+    "diluc": "engine/internal/characters/diluc/zz_diluc.dm.go",
+    "diona": "engine/internal/characters/diona/zz_diona.dm.go",
+    "durin": "engine/internal/characters/durin/zz_durin.dm.go",
+    "eula": "engine/internal/characters/eula/zz_eula.dm.go",
+    "fischl": "engine/internal/characters/fischl/zz_fischl.dm.go",
+    "jean": "engine/internal/characters/jean/zz_jean.dm.go",
+    "kaeya": "engine/internal/characters/kaeya/zz_kaeya.dm.go",
+    "klee": "engine/internal/characters/klee/zz_klee.dm.go",
+    "lisa": "engine/internal/characters/lisa/zz_lisa.dm.go",
+    "lohen": "engine/internal/characters/lohen/zz_lohen.dm.go",
+    "mika": "engine/internal/characters/mika/zz_mika.dm.go",
+    "mona": "engine/internal/characters/mona/zz_mona.dm.go",
+    "noelle": "engine/internal/characters/noelle/zz_noelle.dm.go",
+    "prune": "engine/internal/characters/prune/zz_prune.dm.go",
+    "razor": "engine/internal/characters/razor/zz_razor.dm.go",
+    "rosaria": "engine/internal/characters/rosaria/zz_rosaria.dm.go",
+    "sucrose": "engine/internal/characters/sucrose/zz_sucrose.dm.go",
+    "varka": "engine/internal/characters/varka/zz_varka.dm.go",
+    "venti": "engine/internal/characters/venti/zz_venti.dm.go",
 }
 
 

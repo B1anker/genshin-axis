@@ -6,6 +6,7 @@ use axis_core::action::*;
 use axis_core::combat::*;
 use axis_core::events::*;
 use axis_core::geometry::*;
+use axis_core::mechanics::{shield_type, Shield};
 use axis_core::reaction::{LC_KEY, LUNAR_CHARGE_ENABLE_KEY};
 use axis_core::sim::*;
 use axis_data::talents::ineffa as T;
@@ -81,7 +82,16 @@ fn add_shield(sim: &mut Sim, idx: usize) {
     let talent = char_talent(sim, idx, 1);
     let atk = total_atk(sim, idx);
     let hp = T::SHIELDATK[talent] * atk + T::SHIELDFLAT[talent];
-    sim.add_shield("Optical Flow Shield Barrier", -1, hp, 1200, Element::Electro);
+    sim.add_shield(Shield {
+        owner: idx,
+        target: -1,
+        name: "Optical Flow Shield Barrier".to_string(),
+        src: sim.f,
+        typ: shield_type::INEFFA_SKILL,
+        ele: Element::Electro,
+        hp,
+        expires: sim.f + 20 * 60,
+    });
     if sim.chars[idx].cons >= 1 {
         sim.add_status(idx, C1_KEY, 1200, true);
     }

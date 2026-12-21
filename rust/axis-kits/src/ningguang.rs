@@ -390,28 +390,18 @@ impl CharacterKit for NingguangKit {
                     }
                 }
                 sim.set_var(idx, "screen_src", screen_src as f64);
-                let g = Gadget {
-                    key: 0,
-                    owner: idx,
-                    pos: screen_pos,
-                    radius: 5.0,
-                    direction: screen_dir,
-                    alive: true,
-                    duration: 1800,
-                    timer: 0,
-                    src: screen_src,
-                    info: ai,
-                    snapshot: prev_snap,
-                    guoba_flame_range: 0.0,
-                    callbacks: Vec::new(),
-                    kind: SCREEN_KIND,
-                    core_actor: idx,
-                    core_src: screen_src,
-                    char_src: screen_src,
-                    ele: Element::Geo,
-                    earliest_pickup: 0,
-                    shield_hp: 0.0,
-                };
+                let mut g = Gadget::new(screen_pos, 5.0, 0);
+                g.owner = idx;
+                g.direction = screen_dir;
+                g.duration = 1800;
+                g.src = screen_src;
+                g.info = ai;
+                g.snapshot = prev_snap;
+                g.kind = SCREEN_KIND;
+                g.core_actor = idx;
+                g.core_src = screen_src;
+                g.char_src = screen_src;
+                g.ele = Element::Geo;
                 sim.add_gadget(g);
                 sim.add_task(
                     Box::new(move |sim| {

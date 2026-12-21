@@ -27,6 +27,31 @@ test.skipIf(!existsSync(rust))(
 
 const reactionFixtures = ['kaeya', 'sucrose', 'ningguang', 'collei']
 
+// One Mondstadt kit per fixture (rust/fixtures/mond-<name>.txt), each matched against Go.
+const mondstadtFixtures = [
+  'albedo',
+  'amber',
+  'barbara',
+  'dahlia',
+  'diluc',
+  'diona',
+  'durin',
+  'eula',
+  'fischl',
+  'jean',
+  'klee',
+  'lisa',
+  'lohen',
+  'mika',
+  'mona',
+  'noelle',
+  'prune',
+  'razor',
+  'rosaria',
+  'varka',
+  'venti',
+]
+
 for (const name of reactionFixtures) {
   test.skipIf(!existsSync(rust))(
     `Rust reaction fixture ${name} matches Go replay logs, sample, formula and energy`,
@@ -67,6 +92,17 @@ for (const name of nodKraiFixtures) {
     `Rust Nod-Krai fixture ${name} matches Go replay logs, sample, formula and energy`,
     () => {
       const out = compare(['--input', `rust/fixtures/nodkrai-${name}.txt`, '--seeds', '1', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}
+
+for (const name of mondstadtFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Mondstadt fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/mond-${name}.txt`, '--seeds', '1', '--skip-batch'])
       if (!out.includes('sample/formula/energy OK')) throw Error(out)
     },
     120_000,

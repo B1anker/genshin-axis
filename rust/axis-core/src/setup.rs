@@ -163,7 +163,6 @@ impl Sim {
                         }
                         let ppos = sim.player_pos;
                         sim.constructs_by_type(CONSTRUCT_LUNAR_CRYSTALLIZE)
-                            .iter()
                             .any(|c| ppos.distance(c.pos) < 20.0)
                     };
                     self.subscribe(crate::events::EV_ENEMY_DAMAGE, "geo res", move |sim, ev| {
