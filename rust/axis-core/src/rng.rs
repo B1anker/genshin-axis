@@ -303,6 +303,15 @@ impl GoRand {
             slice.swap(i, j);
         }
     }
+    pub fn perm(&mut self, n: usize) -> Vec<usize> {
+        let mut out = vec![0; n];
+        for i in 0..n {
+            let j = self.intn((i + 1) as i32) as usize;
+            out[i] = out[j];
+            out[j] = i;
+        }
+        out
+    }
 }
 
 #[cfg(test)]

@@ -149,6 +149,7 @@ pub mod icd_tag {
     pub const LYNEY_END_BOOM_ENHANCED: u32 = 41;
     pub const FURINA_CHEVALMARIN: u32 = 42;
     pub const FURINA_USHER: u32 = 43;
+    pub const NEUVILLETTE_C6: u32 = 44;
 }
 
 pub mod icd_group {

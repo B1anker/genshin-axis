@@ -12,7 +12,7 @@ production engine and the differential oracle; nothing in `lib/`, `ui/` or
 
 The talent table generator also extracts data for the 16 playable characters
 introduced during the 4.x cycle. Charlotte, Freminet, Chevreuse, Lynette, Gaming,
-Navia, Lyney and Furina have C0-C6 differential fixtures, including reactions, elemental
+Navia, Lyney, Furina and Neuvillette have C0-C6 differential fixtures, including reactions, elemental
 absorption, healing and multi-target scenarios.
 Charlotte, Freminet, Lynette, Gaming, Navia and Furina also support high and low plunges, including optional
 collision hits, following Xianyun's boosted jump. Xianyun's C0 burst is included
@@ -110,8 +110,8 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits: 35 prototype character kits (`raidenshogun`, `xingqiu`, `bennett`,
-  `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`, `charlotte`, `freminet`, `chevreuse`, `lynette`, `gaming`, `navia`, `lyney`, `furina`,
+- Registered kits: 36 prototype character kits (`raidenshogun`, `xingqiu`, `bennett`,
+  `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`, `charlotte`, `freminet`, `chevreuse`, `lynette`, `gaming`, `navia`, `lyney`, `furina`, `neuvillette`,
   `aino`, `columbina`, `flins`, `illuga`, `ineffa`, `jahoda`, `lauma`, `linnea`, `zibai`,
   `chasca`, `citlali`, `iansan`, `ifa`, `kinich`, `mavuika`, `mualani`, `ororon`, `varesa`, `xilonen`),
   plus Xianyun's C0 burst-only support, and 14 weapons (7 with

@@ -1940,6 +1940,9 @@ impl Sim {
 
     pub fn exec_action(&mut self, action: Action, char_key: &str, params: &HashMap<String, i32>) -> Result<(), String> {
         let idx = self.active;
+        if let Some(kit) = &self.chars[idx].kit {
+            if let Some(result) = kit.next_queue_item_is_valid(self, idx, action) { result?; }
+        }
         if self.airborne != AirborneSource::Grounded && !matches!(action, Action::HighPlunge | Action::LowPlunge) {
             return Err("player must use low_plunge or high_plunge while airborne".into());
         }
@@ -2304,11 +2307,12 @@ impl Sim {
         self.default_target_key
     }
     pub fn add_gadget(&mut self, mut g: Gadget) -> i32 {
-        if g.kind == 2 {
+        if g.kind == 2 || g.kind == 5 {
+            let limit = if g.kind == 2 { 3 } else { 12 };
             let shards: Vec<usize> = self.gadgets.iter().enumerate()
-                .filter(|(_, existing)| existing.alive && existing.kind == 2)
+                .filter(|(_, existing)| existing.alive && existing.kind == g.kind)
                 .map(|(i, _)| i).collect();
-            if shards.len() >= 3 {
+            if shards.len() >= limit {
                 if let Some(oldest) = shards.into_iter().min_by_key(|&i| self.gadgets[i].src) {
                     self.gadgets[oldest].alive = false;
                 }

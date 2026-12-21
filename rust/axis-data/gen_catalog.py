@@ -25,6 +25,7 @@ CHAR_KEYS = [
     "lynette",
     "lyney",
     "furina",
+    "neuvillette",
     "gaming",
     "navia",
     "xianyun",
