@@ -158,6 +158,9 @@ impl Sim {
         }
         self.f += 1;
         self.core_tick();
+        if self.events.has_hooks(EV_TICK) {
+            self.emit(Event::Tick);
+        }
         let done = self.stop_check();
         if done {
             self.ended = true;
@@ -252,7 +255,8 @@ impl Sim {
                     let next_normal = self.chars[active].normal_counter;
                     if q.action == Action::Charge {
                         let c = &self.chars[active];
-                        if matches!(c.weapon_class, WeaponClass::Sword | WeaponClass::Spear) && next_normal == 0 {
+                        let allow = c.kit.as_ref().map(|k| k.allow_charge_without_normal(self, active)).unwrap_or(false);
+                        if !allow && matches!(c.weapon_class, WeaponClass::Sword | WeaponClass::Spear) && next_normal == 0 {
                             return Err(format!("{}: need to use attack right before charge", c.key));
                         }
                     }

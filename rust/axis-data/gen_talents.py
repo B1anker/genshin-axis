@@ -19,6 +19,16 @@ SOURCES = {
     "sucrose": "engine/internal/characters/sucrose/zz_sucrose.dm.go",
     "ningguang": "engine/internal/characters/ningguang/zz_ningguang.dm.go",
     "collei": "engine/internal/characters/collei/zz_collei.dm.go",
+    "chasca": "engine/internal/characters/chasca/zz_chasca.dm.go",
+    "citlali": "engine/internal/characters/citlali/zz_citlali.dm.go",
+    "iansan": "engine/internal/characters/iansan/zz_iansan.dm.go",
+    "ifa": "engine/internal/characters/ifa/zz_ifa.dm.go",
+    "kinich": "engine/internal/characters/kinich/zz_kinich.dm.go",
+    "mavuika": "engine/internal/characters/mavuika/zz_mavuika.dm.go",
+    "mualani": "engine/internal/characters/mualani/zz_mualani.dm.go",
+    "ororon": "engine/internal/characters/ororon/zz_ororon.dm.go",
+    "varesa": "engine/internal/characters/varesa/zz_varesa.dm.go",
+    "xilonen": "engine/internal/characters/xilonen/zz_xilonen.dm.go",
 }
 
 

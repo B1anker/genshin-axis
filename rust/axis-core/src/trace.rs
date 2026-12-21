@@ -10,6 +10,8 @@ pub struct PanelData {
     pub stats: [f64; STAT_COUNT],
     pub hp: f64,
     pub energy: f64,
+    pub stellar_swirl: f64,
+    pub lunarcharged: f64,
 }
 
 #[derive(Clone, PartialEq)]
@@ -118,11 +120,17 @@ impl TraceRecorder {
                 });
                 self.last_mods[i].insert(key, idx);
             }
-            let panel = PanelData { stats, hp: sim.current_hp(i), energy: ch.energy };
+            let sw_ai = AttackInfo::new(i, "", tag::REACTION_STELLAR_SWIRL, Element::Anemo);
+            let lc_ai = AttackInfo::new(i, "", tag::REACTION_LUNAR_CHARGE, Element::Electro);
+            let panel = PanelData {
+                stats,
+                hp: sim.current_hp(i),
+                energy: ch.energy,
+                stellar_swirl: sim.react_bonus(i, &sw_ai),
+                lunarcharged: sim.react_bonus(i, &lc_ai),
+            };
             let changed = match &self.last_player[i] {
-                Some(prev) => {
-                    prev.stats != panel.stats || prev.hp != panel.hp || prev.energy != panel.energy
-                }
+                Some(prev) => prev != &panel,
                 None => true,
             };
             if changed {
@@ -170,6 +178,21 @@ pub fn burst_at(sim: &Sim, idx: usize, frame: i32, ok: bool) -> BurstState {
     let left = sim.cooldown(idx, q);
     if left > 0 {
         b.until = frame + left;
+    }
+    match ch.key.as_str() {
+        "mavuika" => {
+            b.value = sim.var(idx, "mav_fs");
+            b.max = 200.0;
+            b.need = 100.0;
+            b.mode = "spirit";
+        }
+        "varesa" => {
+            if sim.mod_active(idx, "apex-drive") {
+                b.mode = "apex";
+                b.need = 30.0;
+            }
+        }
+        _ => {}
     }
     b
 }

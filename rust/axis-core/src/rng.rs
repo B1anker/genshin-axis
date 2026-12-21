@@ -153,10 +153,10 @@ impl GoRand {
         }
     }
     pub fn intn(&mut self, n: i32) -> i32 {
-        if n <= 1 {
+        if n <= 0 {
             return 0;
         }
-        // Int31n path (n <= 2^31-1)
+        // Go's Int31n: n==1 is a power of two (1 & 0 == 0), so it still consumes one Int31().
         let n = n as i64;
         if n & (n - 1) == 0 {
             return ((self.int63() >> 32) & (n - 1)) as i32;
@@ -167,6 +167,33 @@ impl GoRand {
             if v <= max {
                 return (v % n) as i32;
             }
+        }
+    }
+    pub fn uint32(&mut self) -> u32 {
+        (self.int63() >> 31) as u32
+    }
+    fn int31n_fast(&mut self, n: u32) -> u32 {
+        let mut v = self.uint32();
+        let mut prod = (v as u64) * (n as u64);
+        let mut low = prod as u32;
+        if low < n {
+            let thresh = n.wrapping_neg() % n;
+            while low < thresh {
+                v = self.uint32();
+                prod = (v as u64) * (n as u64);
+                low = prod as u32;
+            }
+        }
+        (prod >> 32) as u32
+    }
+    pub fn shuffle<T>(&mut self, slice: &mut [T]) {
+        let n = slice.len();
+        if n <= 1 {
+            return;
+        }
+        for i in (1..n).rev() {
+            let j = self.int31n_fast((i + 1) as u32) as usize;
+            slice.swap(i, j);
         }
     }
 }

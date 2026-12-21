@@ -96,6 +96,7 @@ pub struct Mod {
     pub expiry: i32,
     pub extension: i32,
     pub event_idx: usize,
+    pub trace_owner: Option<usize>,
     pub kind: ModKind,
 }
 
@@ -141,8 +142,15 @@ pub trait CharacterKit {
         None
     }
     fn on_enemy_hit(&mut self, _sim: &Sim, _idx: usize, _atk: &mut AttackInfo, _enemy: usize) {}
+    fn on_team_enemy_hit(&mut self, _sim: &mut Sim, _owner: usize, _actor: usize, _atk: &mut AttackInfo, _enemy: usize) {}
+    fn action_ready(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<(bool, Failure)> {
+        None
+    }
     fn action_stam(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
         None
+    }
+    fn allow_charge_without_normal(&self, _sim: &Sim, _idx: usize) -> bool {
+        false
     }
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any;
     fn as_any(&self) -> &dyn std::any::Any;
@@ -189,6 +197,10 @@ pub struct Char {
     pub kit: Option<Box<dyn CharacterKit>>,
     pub kit_vars: HashMap<String, f64>,
     pub params: HashMap<String, i32>,
+    pub nightsoul_points: f64,
+    pub nightsoul_max: f64,
+    pub nightsoul_exit_f: i32,
+    pub nightsoul_extend_states: Vec<AnimState>,
 }
 
 impl Char {
@@ -767,15 +779,37 @@ impl Sim {
         let expiry = if dur == -1 { -1 } else { self.f + dur };
         self.upsert_mod(idx, key, dur, hitlag, expiry, ModKind::Stat { affected, extra, amount, preview }, "stat");
     }
+    pub fn add_stat_mod_owned(
+        &mut self,
+        idx: usize,
+        owner: usize,
+        key: &str,
+        dur: i32,
+        hitlag: bool,
+        affected: usize,
+        extra: bool,
+        amount: StatFn,
+        preview: Option<StatFn>,
+    ) {
+        let expiry = if dur == -1 { -1 } else { self.f + dur };
+        self.upsert_mod_owned(idx, Some(owner), key, dur, hitlag, expiry, ModKind::Stat { affected, extra, amount, preview }, "stat");
+    }
     pub fn add_attack_mod(&mut self, idx: usize, key: &str, dur: i32, hitlag: bool, amount: AttackFn) {
         let expiry = if dur == -1 { -1 } else { self.f + dur };
         self.upsert_mod(idx, key, dur, hitlag, expiry, ModKind::Attack(amount), "attack");
+    }
+    pub fn add_attack_mod_owned(&mut self, idx: usize, owner: usize, key: &str, dur: i32, hitlag: bool, amount: AttackFn) {
+        let expiry = if dur == -1 { -1 } else { self.f + dur };
+        self.upsert_mod_owned(idx, Some(owner), key, dur, hitlag, expiry, ModKind::Attack(amount), "attack");
     }
     pub fn add_react_bonus_mod(&mut self, idx: usize, key: &str, dur: i32, hitlag: bool, amount: ReactFn) {
         let expiry = if dur == -1 { -1 } else { self.f + dur };
         self.upsert_mod(idx, key, dur, hitlag, expiry, ModKind::ReactBonus(amount), "react bonus");
     }
     fn upsert_mod(&mut self, idx: usize, key: &str, dur: i32, hitlag: bool, expiry: i32, kind: ModKind, prefix: &str) {
+        self.upsert_mod_owned(idx, None, key, dur, hitlag, expiry, kind, prefix);
+    }
+    fn upsert_mod_owned(&mut self, idx: usize, trace_owner: Option<usize>, key: &str, dur: i32, hitlag: bool, expiry: i32, kind: ModKind, prefix: &str) {
         let existing = self.chars[idx].mods.iter().position(|x| x.key == key);
         let event_idx;
         match existing {
@@ -793,6 +827,8 @@ impl Sim {
                     self.log_set_ended(eidx, expiry);
                     self.log_set_ended(old_event, expiry);
                     event_idx = old_event;
+                    let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind };
+                    self.chars[idx].mods[pos] = m;
                 } else {
                     let eidx = self.log_new("status", idx as i32, format!("{prefix} mod added"));
                     self.log_w(eidx, "overwrite", false);
@@ -800,9 +836,9 @@ impl Sim {
                     self.log_w(eidx, "expiry", expiry);
                     self.log_set_ended(eidx, expiry);
                     event_idx = eidx;
+                    let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind };
+                    self.chars[idx].mods[pos] = m;
                 }
-                let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, kind };
-                self.chars[idx].mods[pos] = m;
             }
             None => {
                 let eidx = self.log_new("status", idx as i32, format!("{prefix} mod added"));
@@ -811,7 +847,7 @@ impl Sim {
                 self.log_w(eidx, "expiry", expiry);
                 self.log_set_ended(eidx, expiry);
                 event_idx = eidx;
-                let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, kind };
+                let m = Mod { key: key.to_string(), dur, hitlag, expiry, extension: 0, event_idx, trace_owner, kind };
                 self.chars[idx].mods.push(m);
             }
         }
@@ -835,6 +871,22 @@ impl Sim {
     }
     pub fn mod_duration(&self, idx: usize, key: &str) -> i32 {
         self.chars[idx].status_duration(key, self.f)
+    }
+    pub fn extend_mod(&mut self, idx: usize, key: &str, dur: i32) -> bool {
+        let f = self.f;
+        let Some(pos) = self.chars[idx].mods.iter().position(|m| m.key == key && m.active(f)) else {
+            return false;
+        };
+        let (old_event, new_exp) = {
+            let m = &mut self.chars[idx].mods[pos];
+            if m.expiry == -1 {
+                return true;
+            }
+            m.expiry += dur;
+            (m.event_idx, m.exp())
+        };
+        self.log_set_ended(old_event, new_exp);
+        true
     }
 
     pub fn add_enemy_resist_mod(&mut self, e: usize, key: &str, ele: Element, value: f64, dur: i32, hitlag: bool) {
@@ -879,6 +931,84 @@ impl Sim {
                 extension: 0,
                 event_idx,
                 kind: EnemyModKind::Resist { ele, value },
+            });
+        }
+    }
+    pub fn add_enemy_def_mod(&mut self, e: usize, key: &str, value: f64, dur: i32, hitlag: bool) {
+        let expiry = if dur < 0 { -1 } else { self.f + dur };
+        let target = self.enemies[e].key;
+        let existed = self.enemies[e].mods.iter().any(|m| m.key == key && (m.exp() > self.f || m.exp() == -1));
+        let old_event = self.enemies[e].mods.iter().find(|m| m.key == key).map(|m| m.event_idx);
+        let event_idx = if self.debug {
+            let msg = if existed { "enemy mod refreshed" } else { "enemy mod added" };
+            let idx = self.log_new("status", -1, msg);
+            self.log_w(idx, "overwrite", existed);
+            self.log_w(idx, "key", key);
+            self.log_w(idx, "expiry", expiry);
+            self.log_w(idx, "target", target);
+            self.log_w(idx, "value", value);
+            self.log_set_ended(idx, expiry);
+            idx
+        } else {
+            crate::log::NO_LOG
+        };
+        if existed {
+            if let Some(old) = old_event {
+                if old != crate::log::NO_LOG { self.log_set_ended(old, expiry); }
+            }
+        }
+        if let Some(m) = self.enemies[e].mods.iter_mut().find(|m| m.key == key) {
+            m.expiry = expiry;
+            m.extension = 0;
+            m.hitlag = hitlag;
+            m.kind = EnemyModKind::Def { value };
+            if existed && event_idx != crate::log::NO_LOG {
+                m.event_idx = old_event.unwrap_or(event_idx);
+            } else {
+                m.event_idx = event_idx;
+            }
+        } else {
+            self.enemies[e].mods.push(EnemyMod {
+                key: key.to_string(),
+                hitlag,
+                expiry,
+                extension: 0,
+                event_idx,
+                kind: EnemyModKind::Def { value },
+            });
+        }
+    }
+    pub fn delete_enemy_mod(&mut self, e: usize, key: &str) {
+        let f = self.f;
+        let mut ended = Vec::new();
+        for m in &self.enemies[e].mods {
+            if m.key == key && (m.exp() > f || m.exp() == -1) {
+                ended.push(m.event_idx);
+            }
+        }
+        for ev in ended {
+            self.log_set_ended(ev, f);
+        }
+        self.enemies[e].mods.retain(|m| m.key != key);
+    }
+    pub fn enemy_has_mod(&self, e: usize, key: &str) -> bool {
+        self.enemies[e].mods.iter().any(|m| m.key == key && (m.exp() > self.f || m.exp() == -1))
+    }
+    pub fn add_enemy_status(&mut self, e: usize, key: &str, dur: i32, hitlag: bool) {
+        let expiry = if dur < 0 { -1 } else { self.f + dur };
+        if let Some(m) = self.enemies[e].mods.iter_mut().find(|m| m.key == key) {
+            m.expiry = expiry;
+            m.extension = 0;
+            m.hitlag = hitlag;
+            m.kind = EnemyModKind::Status;
+        } else {
+            self.enemies[e].mods.push(EnemyMod {
+                key: key.to_string(),
+                hitlag,
+                expiry,
+                extension: 0,
+                event_idx: crate::log::NO_LOG,
+                kind: EnemyModKind::Status,
             });
         }
     }
@@ -1118,6 +1248,12 @@ impl Sim {
     pub fn charges(&self, idx: usize, action: Action) -> i32 {
         self.chars[idx].cooldowns[action.index()].charges
     }
+    pub fn set_num_charges(&mut self, idx: usize, action: Action, n: i32) {
+        let cd = &mut self.chars[idx].cooldowns[action.index()];
+        cd.charges = n;
+        cd.max_charges = n;
+        cd.additional = (n - 1).max(0);
+    }
     pub fn reset_action_cooldown(&mut self, idx: usize, action: Action) {
         let a = action.index();
         let start = {
@@ -1194,6 +1330,11 @@ impl Sim {
 
     // ---- action readiness ----
     pub fn action_ready(&self, idx: usize, action: Action, params: &HashMap<String, i32>) -> (bool, Failure) {
+        if let Some(k) = &self.chars[idx].kit {
+            if let Some(res) = k.action_ready(self, idx, action, params) {
+                return res;
+            }
+        }
         match action {
             Action::Burst => {
                 if !self.flags.ignore_burst_energy && self.chars[idx].energy != self.chars[idx].energy_max {
@@ -1418,8 +1559,14 @@ impl Sim {
     pub fn exec_action(&mut self, action: Action, char_key: &str, params: &HashMap<String, i32>) -> Result<(), String> {
         let idx = self.active;
         match action {
-            Action::Attack | Action::Skill | Action::Burst => {
+            Action::Attack | Action::Skill | Action::Burst | Action::Jump | Action::LowPlunge | Action::HighPlunge | Action::Aim | Action::Dash => {
                 self.use_ability(action, params)?;
+            }
+            Action::Walk => {
+                let f = *params.get("f").unwrap_or(&1);
+                let info = ActionInfo::abil(init_abil_slice(f), f, AnimState::Walk);
+                self.set_action_used(idx, action, info);
+                self.last_action = LastAction { used_at: self.f, kind: action, char_idx: idx };
             }
             Action::Charge => {
                 let req = self.abil_stam_cost(idx, action, params);
@@ -1455,7 +1602,22 @@ impl Sim {
             }
         }
         if action != Action::Swap && self.debug {
-            let eidx = self.log_new("action", idx as i32, format!("executed {}", action.name()));
+            let mut msg = format!("executed {}", action.name());
+            if !params.is_empty() {
+                let mut keys: Vec<&String> = params.keys().collect();
+                keys.sort();
+                msg.push('[');
+                for (i, k) in keys.iter().enumerate() {
+                    if i > 0 {
+                        msg.push(',');
+                    }
+                    msg.push_str(k);
+                    msg.push('=');
+                    msg.push_str(&params[*k].to_string());
+                }
+                msg.push(']');
+            }
+            let eidx = self.log_new("action", idx as i32, msg);
             self.log_w(eidx, "action", action.name());
             self.log_w(eidx, "stam_post", self.stam);
             self.log_w(eidx, "swap_cd_post", self.swap_cd);
@@ -1466,7 +1628,9 @@ impl Sim {
 
     fn use_ability(&mut self, action: Action, params: &HashMap<String, i32>) -> Result<(), String> {
         let idx = self.active;
-        if action == Action::Burst {
+        if action == Action::Skill {
+            self.emit(Event::Skill { char_idx: idx });
+        } else if action == Action::Burst {
             self.emit(Event::Burst { char_idx: idx });
         }
         let mut kit = self.chars[idx]
@@ -1539,6 +1703,10 @@ fn char_from_config(cc: &CharConfig) -> Char {
         kit: None,
         kit_vars: HashMap::new(),
         params: cc.params.clone(),
+        nightsoul_points: 0.0,
+        nightsoul_max: -1.0,
+        nightsoul_exit_f: -1,
+        nightsoul_extend_states: Vec::new(),
     }
 }
 
@@ -1598,9 +1766,20 @@ fn enemy_from_config(t: &TargetConfig, key: i32) -> Enemy {
 impl Sim {
     pub fn animation_start_delay(&self, idx: usize, key: &str) -> i32 {
         let k = self.chars[idx].key.as_str();
+        if key != "xingqiu-n0" {
+            return 0;
+        }
         match k {
-            "xingqiu" | "bennett" | "xiangling" if key == "xingqiu-n0" => 7,
-            "raidenshogun" if key == "xingqiu-n0" => 13,
+            "xingqiu" | "bennett" | "xiangling" | "ifa" => 7,
+            "raidenshogun" | "citlali" => 13,
+            "ororon" => 14,
+            "iansan" => 10,
+            "xilonen" => 12,
+            "mavuika" => if self.ivar(idx, "mav_state") == 1 && self.ns_has_blessing(idx) { 0 } else { 22 },
+            "mualani" => if self.ns_has_blessing(idx) && self.ivar(idx, "mualani_momentum") >= 3 { 44 } else { 11 },
+            "kinich" => if self.ns_has_blessing(idx) { 26 } else { 17 },
+            "chasca" => if self.ns_has_blessing(idx) { 5 } else { 12 },
+            "varesa" => if self.ns_has_blessing(idx) { 23 } else { 34 },
             _ => 0,
         }
     }
@@ -1665,6 +1844,21 @@ impl Sim {
         let dir = calc_direction(self.player_pos, e.pos);
         AttackPattern::new_circle(e.pos, r, dir, 360.0)
     }
+    pub fn char_total_atk(&self, idx: usize) -> f64 {
+        let base = self.stat(idx, BASE_ATK);
+        let atkp = self.stat(idx, ATKP);
+        let atk = self.stat(idx, ATK);
+        base * (1.0 + atkp) + atk
+    }
+    pub fn char_total_def(&self, idx: usize) -> f64 {
+        let base = self.stat(idx, BASE_DEF);
+        let defp = self.stat(idx, DEFP);
+        let def = self.stat(idx, DEF);
+        base * (1.0 + defp) + def
+    }
+    pub fn pat_circle_on_primary(&self, r: f64) -> AttackPattern {
+        self.pat_circle_on_enemy(self.primary_enemy_idx(), r)
+    }
     pub fn primary_target_key(&self) -> i32 {
         self.default_target_key
     }
@@ -1694,8 +1888,196 @@ impl Sim {
         self.chars[target].hp_ratio = ratio;
         self.emit(Event::Heal { caller, target, message: message.to_string(), amount: heal });
     }
+    pub fn heal_party(&mut self, caller: usize, message: &str, src: f64, bonus: f64) {
+        for i in 0..self.chars.len() {
+            self.heal(caller, i, message, src, bonus);
+        }
+    }
+    pub fn apply_dash_cd(&mut self, idx: usize) {
+        if self.dash_cd_exp > self.f {
+            self.dash_lockout = true;
+            self.dash_cd_exp = self.f + 90;
+        } else {
+            self.dash_lockout = false;
+            self.dash_cd_exp = self.f + 48;
+        }
+        if self.debug {
+            let lockout = self.dash_lockout;
+            let exp_f = self.dash_cd_exp;
+            let expiry = exp_f - self.f;
+            let msg = if lockout { "dash cooldown triggered" } else { "dash lockout evaluation started" };
+            let eidx = self.log_new("cooldown", idx as i32, msg);
+            self.log_w(eidx, "lockout", lockout);
+            self.log_w(eidx, "expiry", expiry);
+            self.log_w(eidx, "expiry_frame", exp_f);
+        }
+    }
+    pub fn dash_length(&self, idx: usize) -> i32 {
+        match self.chars[idx].body.as_str() {
+            "BODY_BOY" | "BODY_LOLI" => 21,
+            "BODY_MALE" => 19,
+            "BODY_LADY" => 22,
+            _ => 20,
+        }
+    }
+    pub fn dash_to_jump_length(&self, idx: usize) -> i32 {
+        match self.chars[idx].body.as_str() {
+            "BODY_GIRL" | "BODY_LOLI" => 4,
+            "BODY_BOY" => 2,
+            _ => 3,
+        }
+    }
+    pub fn jump_length(&self, idx: usize) -> i32 {
+        if self.last_action.kind == Action::Dash {
+            return match self.chars[idx].body.as_str() {
+                "BODY_GIRL" | "BODY_BOY" => 34,
+                _ => 37,
+            };
+        }
+        match self.chars[idx].body.as_str() {
+            "BODY_BOY" | "BODY_GIRL" => 31,
+            "BODY_MALE" => 28,
+            "BODY_LADY" => 32,
+            "BODY_LOLI" => 29,
+            _ => 30,
+        }
+    }
+    pub fn default_dash(&mut self, idx: usize, params: &HashMap<String, i32>) -> ActionInfo {
+        self.apply_dash_cd(idx);
+        let len = self.dash_length(idx);
+        let jlen = self.dash_to_jump_length(idx);
+        let p = params.clone();
+        self.add_task(
+            Box::new(move |s| {
+                let req = s.abil_stam_cost(idx, Action::Dash, &p);
+                s.stam = (s.stam - req).max(0.0);
+                s.last_stam_use = s.f;
+            }),
+            len - 1,
+        );
+        let mut fr = init_abil_slice(len);
+        fr[JUMP] = jlen;
+        ActionInfo::abil(fr, jlen, AnimState::Dash)
+    }
+    pub fn default_jump(&self, idx: usize) -> ActionInfo {
+        let len = self.jump_length(idx);
+        ActionInfo::abil(init_abil_slice(len), len, AnimState::Jump)
+    }
     pub fn add_core_status(&mut self, key: &str, dur: i32) {
         self.statuses.insert(key.to_string(), StatusEntry { expiry: self.f + dur });
+    }
+    pub fn core_status_active(&self, key: &str) -> bool {
+        self.statuses.get(key).map(|s| s.expiry > self.f || s.expiry == -1).unwrap_or(false)
+    }
+    pub fn core_status_duration(&self, key: &str) -> i32 {
+        match self.statuses.get(key) {
+            Some(s) if s.expiry > self.f => s.expiry - self.f,
+            _ => 0,
+        }
+    }
+    pub fn delete_core_status(&mut self, key: &str) {
+        self.statuses.remove(key);
+    }
+    pub fn natlan_char_count(&self) -> usize {
+        self.chars.iter().filter(|c| c.zone == "ASSOC_TYPE_NATLAN").count()
+    }
+    pub fn ns_has_blessing(&self, idx: usize) -> bool {
+        self.mod_active(idx, "nightsoul-blessing")
+    }
+    pub fn ns_points(&self, idx: usize) -> f64 {
+        self.chars[idx].nightsoul_points
+    }
+    pub fn ns_duration(&self, idx: usize) -> i32 {
+        self.mod_duration(idx, "nightsoul-blessing")
+    }
+    fn ns_clamp(&mut self, idx: usize) {
+        let max = self.chars[idx].nightsoul_max;
+        if max > 0.0 && self.chars[idx].nightsoul_points > max {
+            self.chars[idx].nightsoul_points = max;
+        } else if self.chars[idx].nightsoul_points < 0.0 {
+            self.chars[idx].nightsoul_points = 0.0;
+        }
+    }
+    pub fn ns_generate(&mut self, idx: usize, amount: f64) {
+        let prev = self.chars[idx].nightsoul_points;
+        self.chars[idx].nightsoul_points += amount;
+        self.ns_clamp(idx);
+        let added = self.chars[idx].nightsoul_points - prev;
+        self.emit(Event::NightsoulGenerate { char_idx: idx, amount: added });
+    }
+    pub fn ns_consume(&mut self, idx: usize, amount: f64) {
+        let prev = self.chars[idx].nightsoul_points;
+        self.chars[idx].nightsoul_points -= amount;
+        self.ns_clamp(idx);
+        let used = prev - self.chars[idx].nightsoul_points;
+        self.emit(Event::NightsoulConsume { char_idx: idx, amount: used });
+    }
+    pub fn ns_clear(&mut self, idx: usize) {
+        self.chars[idx].nightsoul_points = 0.0;
+    }
+    pub fn ns_enter_blessing(&mut self, idx: usize, amount: f64) {
+        self.chars[idx].nightsoul_points = amount;
+        self.add_status(idx, "nightsoul-blessing", -1, true);
+    }
+    pub fn ns_exit_blessing(&mut self, idx: usize) {
+        self.chars[idx].nightsoul_exit_f = -1;
+        self.delete_mod(idx, "nightsoul-blessing");
+    }
+    pub fn ns_set_exit_timer(&mut self, idx: usize, duration: i32, cb: Box<dyn FnOnce(&mut Sim)>) {
+        if !self.ns_has_blessing(idx) {
+            return;
+        }
+        if self.ns_duration(idx) != duration {
+            self.add_status(idx, "nightsoul-blessing", duration, true);
+        }
+        let src = self.f + duration;
+        self.chars[idx].nightsoul_exit_f = src;
+        self.queue_char_task(
+            idx,
+            Box::new(move |sim: &mut Sim| {
+                if sim.chars[idx].nightsoul_exit_f != src {
+                    return;
+                }
+                let extend = sim.active == idx
+                    && sim.chars[idx].nightsoul_extend_states.contains(&sim.anim_state);
+                if !extend {
+                    cb(sim);
+                    return;
+                }
+                let key = format!("ns-extend-state-{}", sim.chars[idx].key);
+                let cb_cell = std::rc::Rc::new(std::cell::RefCell::new(Some(cb)));
+                let key_c = key.clone();
+                sim.subscribe(EV_STATE_CHANGE, &key, move |s, _ev| {
+                    if s.chars[idx].nightsoul_exit_f == src {
+                        if let Some(f) = cb_cell.borrow_mut().take() {
+                            f(s);
+                        }
+                    }
+                    s.events.unsubscribe(EV_STATE_CHANGE, &key_c);
+                });
+                sim.add_status(idx, "nightsoul-blessing", -1, false);
+            }),
+            duration,
+        );
+    }
+    pub fn ns_enter_timed(&mut self, idx: usize, amount: f64, duration: i32, cb: Option<Box<dyn FnOnce(&mut Sim)>>) {
+        self.chars[idx].nightsoul_points = amount;
+        self.add_status(idx, "nightsoul-blessing", duration, true);
+        if duration > 0 {
+            let exit_cb = cb.unwrap_or_else(|| Box::new(move |s: &mut Sim| s.ns_exit_blessing(idx)));
+            self.ns_set_exit_timer(idx, duration, exit_cb);
+        }
+    }
+    pub fn ns_condition(&self, idx: usize, fields: &[String]) -> Option<Result<f64, String>> {
+        if fields.len() < 2 || fields[0] != "nightsoul" {
+            return None;
+        }
+        Some(match fields[1].as_str() {
+            "state" => Ok(if self.ns_has_blessing(idx) { 1.0 } else { 0.0 }),
+            "points" => Ok(self.ns_points(idx)),
+            "duration" => Ok(self.ns_duration(idx) as f64),
+            other => Err(format!("invalid nightsoul condition: {other}")),
+        })
     }
     pub fn heal_bonus(&self, idx: usize) -> f64 {
         let mut amt = 0.0;

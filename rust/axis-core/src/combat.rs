@@ -54,6 +54,7 @@ pub mod tag {
     pub const WEAPON_SKILL: i32 = 8;
     pub const MONA_BUBBLE_BREAK: i32 = 9;
     pub const NIGHTSOUL: i32 = 10;
+    pub const KINICH_CANNON: i32 = 11;
     pub const NONE_STAT: i32 = 16;
     pub const OVERLOAD_DAMAGE: i32 = 17;
     pub const SUPERCONDUCT_DAMAGE: i32 = 18;
@@ -114,6 +115,20 @@ pub mod icd_tag {
     pub const BLOOM_DAMAGE: u32 = 16;
     pub const BURGEON_DAMAGE: u32 = 17;
     pub const HYPERBLOOM_DAMAGE: u32 = 18;
+    pub const CHASCA_BURST: u32 = 19;
+    pub const CHASCA_SHADOWHUNT: u32 = 20;
+    pub const CHASCA_SHINING: u32 = 21;
+    pub const CHASCA_TAP: u32 = 22;
+    pub const CITLALI_FROSTFALL_STORM: u32 = 23;
+    pub const CITLALI_SPIRIT_VESSEL: u32 = 24;
+    pub const IFA_SEDATION_MARK: u32 = 25;
+    pub const IFA_SKILL: u32 = 26;
+    pub const KINICH_LOOP_SHOT: u32 = 27;
+    pub const KINICH_SCALESPIKER_CANNON: u32 = 28;
+    pub const MAVUIKA_FLAMESTRIDER: u32 = 29;
+    pub const ORORON_BURST: u32 = 30;
+    pub const VARESA_COMBAT_CYCLE: u32 = 31;
+    pub const XILONEN_SKATE: u32 = 32;
 }
 
 pub mod icd_group {
@@ -122,7 +137,17 @@ pub mod icd_group {
     pub const REACTION_A: usize = 2;
     pub const REACTION_B: usize = 3;
     pub const BURNING: usize = 4;
-    pub const COUNT: usize = 5;
+    pub const CHASCA_BURST: usize = 5;
+    pub const CHASCA_SHADOWHUNT: usize = 6;
+    pub const CHASCA_SHINING: usize = 7;
+    pub const CHASCA_TAP: usize = 8;
+    pub const CITLALI_FROSTFALL_STORM: usize = 9;
+    pub const IFA_SEDATION_MARK: usize = 10;
+    pub const IFA_SKILL_HIT: usize = 11;
+    pub const KINICH_LOOP_SHOT: usize = 12;
+    pub const KINICH_SCALESPIKER_CANNON: usize = 13;
+    pub const ORORON_BURST: usize = 14;
+    pub const COUNT: usize = 15;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -132,6 +157,16 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::REACTION_A => 30,
         icd_group::REACTION_B => 30,
         icd_group::BURNING => 120,
+        icd_group::CHASCA_BURST => 90,
+        icd_group::CHASCA_SHADOWHUNT => 90,
+        icd_group::CHASCA_SHINING => 90,
+        icd_group::CHASCA_TAP => 90,
+        icd_group::CITLALI_FROSTFALL_STORM => 90,
+        icd_group::IFA_SEDATION_MARK => 120,
+        icd_group::IFA_SKILL_HIT => 720,
+        icd_group::KINICH_LOOP_SHOT => 120,
+        icd_group::KINICH_SCALESPIKER_CANNON => 72,
+        icd_group::ORORON_BURST => 180,
         _ => 150,
     }
 }
@@ -146,7 +181,32 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
             let i = if (val as usize) < SEQ.len() { val as usize } else { SEQ.len() - 1 };
             SEQ[i]
         }
-        icd_group::POLE_EXTRA_ATTACK => {
+        icd_group::POLE_EXTRA_ATTACK | icd_group::BURNING => {
+            if val == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::CHASCA_BURST | icd_group::CHASCA_SHINING => {
+            const SEQ: [f64; 6] = [1.0, 0.0, 1.0, 0.0, 1.0, 0.0];
+            let i = (val as usize).min(SEQ.len() - 1);
+            SEQ[i]
+        }
+        icd_group::CHASCA_SHADOWHUNT
+        | icd_group::CHASCA_TAP
+        | icd_group::CITLALI_FROSTFALL_STORM
+        | icd_group::IFA_SEDATION_MARK => {
+            if val == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::IFA_SKILL_HIT => {
+            const SEQ: [f64; 18] = [
+                1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0,
+                1.0, 0.0,
+            ];
+            let i = (val as usize).min(SEQ.len() - 1);
+            SEQ[i]
+        }
+        icd_group::KINICH_LOOP_SHOT | icd_group::KINICH_SCALESPIKER_CANNON => {
+            if val == 0 { 1.0 } else { 0.0 }
+        }
+        icd_group::ORORON_BURST => {
             if val == 0 { 1.0 } else { 0.0 }
         }
         _ => 1.0,
@@ -283,6 +343,7 @@ pub struct AttackInfo {
     pub hitlag_on_headshot_only: bool,
     pub hit_weak_point: bool,
     pub no_impulse: bool,
+    pub additional_tags: Vec<i32>,
 }
 
 impl AttackInfo {
@@ -324,7 +385,48 @@ impl AttackInfo {
             hitlag_on_headshot_only: false,
             hit_weak_point: false,
             no_impulse: false,
+            additional_tags: Vec::new(),
         }
+    }
+    pub fn has_tag(&self, t: i32) -> bool {
+        self.attack_tag == t || self.additional_tags.contains(&t)
+    }
+    pub fn is_nightsoul(&self) -> bool {
+        self.has_tag(tag::NIGHTSOUL)
+    }
+    pub fn with_nightsoul(mut self) -> Self {
+        if !self.additional_tags.contains(&tag::NIGHTSOUL) {
+            self.additional_tags.push(tag::NIGHTSOUL);
+        }
+        self
+    }
+    pub fn trace_scale(
+        &mut self,
+        tracing: bool,
+        key: &str,
+        stage: &'static str,
+        source: usize,
+        stat: &str,
+        value: f64,
+        rate: f64,
+        stacks: Option<f64>,
+    ) -> f64 {
+        let amt = match stacks {
+            Some(st) => value * rate * st,
+            None => value * rate,
+        };
+        if tracing && amt.abs() > 1e-12 {
+            let mut src = TraceSource::base(key, stage, amt);
+            src.source = Some(source);
+            src.stat = Some(stat.to_string());
+            src.value = value;
+            src.rate = rate;
+            if let Some(st) = stacks {
+                src.stacks = st;
+            }
+            self.trace_flat.push(src);
+        }
+        amt
     }
 }
 
@@ -350,6 +452,9 @@ impl Snapshot {
         }
     }
     pub fn trace_stats(&mut self, key: &str, stage: &'static str, values: &Stats) {
+        self.trace_stats_owned(key, stage, None, values);
+    }
+    pub fn trace_stats_owned(&mut self, key: &str, stage: &'static str, owner: Option<usize>, values: &Stats) {
         if !self.tracing {
             return;
         }
@@ -362,6 +467,7 @@ impl Snapshot {
             {
                 let mut src = TraceSource::base(key, stage, *amount);
                 src.column = k;
+                src.source = owner;
                 self.trace_bonuses.push(src);
             }
         }

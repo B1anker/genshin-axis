@@ -35,6 +35,12 @@ pub const EVENT_KINDS: &[&str] = &[
     "heal",
     "initialize",
     "sim_ended",
+    "nightsoul_burst",
+    "nightsoul_generate",
+    "nightsoul_consume",
+    "skill",
+    "reaction",
+    "tick",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -62,10 +68,16 @@ pub const EV_TARGET_DIED: usize = 21;
 pub const EV_HEAL: usize = 22;
 pub const EV_INITIALIZE: usize = 23;
 pub const EV_SIM_ENDED: usize = 24;
+pub const EV_NIGHTSOUL_BURST: usize = 25;
+pub const EV_NIGHTSOUL_GENERATE: usize = 26;
+pub const EV_NIGHTSOUL_CONSUME: usize = 27;
+pub const EV_SKILL: usize = 28;
+pub const EV_REACTION: usize = 29;
+pub const EV_TICK: usize = 30;
 
 #[derive(Clone, Debug)]
 pub enum Event {
-    EnemyHit { enemy: usize, actor: usize, attack_tag: i32, element: Element, strike_type: StrikeType, source_frame: i32 },
+    EnemyHit { enemy: usize, actor: usize, attack_tag: i32, element: Element, strike_type: StrikeType, source_frame: i32, nightsoul: bool },
     EnemyDamage {
         enemy: usize,
         enemy_key: i32,
@@ -83,6 +95,7 @@ pub enum Event {
         amp_type: &'static str,
         catalyzed: bool,
         catalyzed_type: &'static str,
+        nightsoul: bool,
     },
     ElementApplied { enemy: usize, actor: usize, attack_tag: i32, element: Element, durability: f64 },
     AuraAdded { enemy: usize, key: usize },
@@ -107,6 +120,12 @@ pub enum Event {
     Heal { caller: usize, target: usize, message: String, amount: f64 },
     Initialize,
     SimEnded,
+    NightsoulBurst { enemy: usize },
+    NightsoulGenerate { char_idx: usize, amount: f64 },
+    NightsoulConsume { char_idx: usize, amount: f64 },
+    Skill { char_idx: usize },
+    Reaction { actor: usize, reaction: String, target_key: i32 },
+    Tick,
 }
 
 impl Event {
@@ -137,6 +156,12 @@ impl Event {
             Event::Heal { .. } => EV_HEAL,
             Event::Initialize => EV_INITIALIZE,
             Event::SimEnded => EV_SIM_ENDED,
+            Event::NightsoulBurst { .. } => EV_NIGHTSOUL_BURST,
+            Event::NightsoulGenerate { .. } => EV_NIGHTSOUL_GENERATE,
+            Event::NightsoulConsume { .. } => EV_NIGHTSOUL_CONSUME,
+            Event::Skill { .. } => EV_SKILL,
+            Event::Reaction { .. } => EV_REACTION,
+            Event::Tick => EV_TICK,
         }
     }
 }
@@ -168,5 +193,8 @@ impl EventBus {
     }
     pub fn emit_hooks(&self, ev: usize) -> Vec<Hook> {
         self.hooks[ev].iter().filter_map(|s| s.1.clone()).collect()
+    }
+    pub fn has_hooks(&self, ev: usize) -> bool {
+        self.hooks[ev].iter().any(|s| s.1.is_some())
     }
 }
