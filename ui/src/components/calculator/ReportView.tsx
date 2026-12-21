@@ -579,7 +579,6 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <div id="timeline-zoom" />
         </div>
         <div className="lab-tab-body">
           <TabsContent value="overview" className="space-y-4">

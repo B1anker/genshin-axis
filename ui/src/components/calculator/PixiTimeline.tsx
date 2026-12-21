@@ -80,6 +80,105 @@ export function normalizeWheelDelta(e: { deltaY: number; deltaX: number; deltaMo
   }
 }
 
+export type WheelGesture =
+  | { kind: 'zoom'; delta: number }
+  | { kind: 'pan'; delta: number }
+  | { kind: 'scroll' }
+
+// Plain vertical wheel scrolls the list/page; Ctrl/Cmd+wheel (or trackpad pinch) or ruler wheel zooms;
+// horizontal swipe or Shift+wheel pans.
+export function classifyWheelGesture(
+  e: {
+    deltaX: number
+    deltaY: number
+    deltaMode: number
+    ctrlKey?: boolean
+    metaKey?: boolean
+    shiftKey?: boolean
+  },
+  mode: 'ruler' | 'canvas'
+): WheelGesture {
+  const { dy, dx } = normalizeWheelDelta(e)
+  if (mode === 'ruler') {
+    if (dy !== 0) return { kind: 'zoom', delta: dy }
+    if (dx !== 0) return { kind: 'pan', delta: dx }
+    return { kind: 'scroll' }
+  }
+  if ((e.ctrlKey || e.metaKey) && dy !== 0) {
+    return { kind: 'zoom', delta: dy }
+  }
+  if (e.shiftKey && dy !== 0) {
+    return { kind: 'pan', delta: dy }
+  }
+  if (Math.abs(dx) > 0 && Math.abs(dx) >= Math.abs(dy)) {
+    return { kind: 'pan', delta: dx }
+  }
+  return { kind: 'scroll' }
+}
+
+export interface HoverBus {
+  getFrame: () => number | null
+  emit: (frame: number | null) => void
+  subscribe: (fn: (frame: number | null) => void) => () => void
+}
+
+export function createHoverBus(): HoverBus {
+  let frame: number | null = null
+  const listeners = new Set<(f: number | null) => void>()
+  return {
+    getFrame: () => frame,
+    emit(next) {
+      if (next === frame) return
+      frame = next
+      for (const fn of listeners) fn(next)
+    },
+    subscribe(fn) {
+      listeners.add(fn)
+      return () => {
+        listeners.delete(fn)
+      }
+    },
+  }
+}
+
+function useTimelineWheel(
+  ref: React.RefObject<HTMLDivElement | null>,
+  state: {
+    start: number
+    span: number
+    total: number
+    width: number
+    onViewportChange: (nextStart: number, nextSpan?: number) => void
+  },
+  mode: 'ruler' | 'canvas'
+) {
+  const stateRef = useRef(state)
+  stateRef.current = state
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const onWheel = (e: WheelEvent) => {
+      const st = stateRef.current
+      if (st.width <= 0) return
+      const gesture = classifyWheelGesture(e, mode)
+      if (gesture.kind === 'scroll') return
+      e.preventDefault()
+      if (gesture.kind === 'zoom') {
+        const rect = el.getBoundingClientRect()
+        const ratio = clamp((e.clientX - rect.left) / st.width, 0, 1)
+        const next = zoomViewport(st.start, st.span, st.total, gesture.delta, ratio)
+        st.onViewportChange(next.start, next.span)
+      } else {
+        const nextStart = panViewport(st.start, st.span, st.total, -gesture.delta, st.width)
+        st.onViewportChange(nextStart)
+      }
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [ref, mode])
+}
+
 export function tickStepSeconds(spanFrames: number, widthPx: number) {
   const pxPerSec = Math.max(1, widthPx) / Math.max(0.1, spanFrames / 60)
   const candidates = [0.2, 0.5, 1, 2, 5, 10, 15, 20, 30]
@@ -137,7 +236,6 @@ function paletteOf(element: string, dark: boolean): ElementPalette {
 
 function fxColorOf(kind: string, tone: string, dark: boolean): number {
   if (tone && LIGHT_ELEMENTS[tone]) {
-    if (kind === 'energy' || kind === 'aura') return paletteOf(tone, dark).bar
     return dark ? paletteOf(tone, dark).bar : paletteOf(tone, dark).tone
   }
   if (!tone && kind === 'team') return dark ? 0x7ca6cc : 0x4d7396
@@ -195,6 +293,15 @@ type HoverTarget =
       subtitle?: string
     }
   | {
+      kind: 'seal'
+      seal: any
+      jumpFrame: number
+      anchorY: number
+      barBottom: number
+      title: string
+      subtitle: string
+    }
+  | {
       kind: 'fx'
       jumpFrame: number
       rowKey: string
@@ -240,7 +347,142 @@ function sameRotationHover(a: HoverTarget | null, b: HoverTarget | null) {
   if (a.kind === 'needle' && b.kind === 'needle') return a.offscreen === b.offscreen
   if (a.kind === 'turn' && b.kind === 'turn') return a.turn === b.turn && a.action === b.action
   if (a.kind === 'hit' && b.kind === 'hit') return a.frame === b.frame && a.seg === b.seg
+  if (a.kind === 'seal' && b.kind === 'seal') return a.seal === b.seal && a.subtitle === b.subtitle
   return false
+}
+
+function drawFrostStar(
+  gfx: any,
+  cx: number,
+  cy: number,
+  r: number,
+  glowColor: number,
+  alpha: number
+) {
+  const outerPts = starPoly(cx, cy, r + 1.6, (r + 1.6) * 0.26)
+  gfx.poly(outerPts).fill({ color: glowColor, alpha: alpha * 0.45 })
+  const pts = starPoly(cx, cy, r, r * 0.26)
+  gfx
+    .poly(pts)
+    .fill({ color: 0xffffff, alpha })
+    .stroke({ width: 0.8, color: glowColor, alpha: alpha * 0.85 })
+}
+
+function drawFrostPrism(
+  gfx: any,
+  x0: number,
+  x1: number,
+  y0: number,
+  y1: number,
+  clipLeft: boolean,
+  clipRight: boolean,
+  fillGrad: any,
+  opts: { dark: boolean; active: boolean; hovered: boolean }
+) {
+  const w = Math.max(3, x1 - x0)
+  const h = Math.max(12, y1 - y0)
+  const cy = (y0 + y1) / 2
+  const tipL = clipLeft ? 0 : Math.min(9, w * 0.22, h * 0.34)
+  const tipR = clipRight ? 0 : Math.min(9, w * 0.22, h * 0.34)
+  const glowColor = opts.dark ? 0x6ce0ff : 0x38b6dc
+  const rimColor = opts.dark ? 0x9ef0ff : 0x269fc4
+  const boost = opts.hovered ? 1.2 : opts.active ? 1.05 : 0.82
+
+  const pts: number[] = []
+  if (tipL > 0) {
+    pts.push(x0, cy, x0 + tipL, y0)
+  } else {
+    pts.push(x0, y0)
+  }
+  if (tipR > 0) {
+    pts.push(x1 - tipR, y0, x1, cy, x1 - tipR, y1)
+  } else {
+    pts.push(x1, y0, x1, y1)
+  }
+  if (tipL > 0) {
+    pts.push(x0 + tipL, y1)
+  } else {
+    pts.push(x0, y1)
+  }
+
+  // 1. Translucent crystal glacier glass fill
+  gfx
+    .poly(pts)
+    .fill({ fill: fillGrad, alpha: (opts.dark ? 0.26 : 0.24) * boost })
+
+  // 2. Diagonal glass-facet refraction sheen (single crisp crystal light slash, no barber stripes)
+  const innerL = x0 + tipL + 2
+  const innerR = x1 - tipR - 2
+  const innerW = innerR - innerL
+  if (innerW > 14) {
+    const sx = innerL + innerW * 0.28
+    const shift = Math.min(innerW * 0.32, h * 0.42)
+    const bandW = Math.min(14, innerW * 0.22)
+    const a1 = clamp(sx, innerL, innerR)
+    const a2 = clamp(sx + bandW, innerL, innerR)
+    const b2 = clamp(sx + shift + bandW, innerL, innerR)
+    const b1 = clamp(sx + shift, innerL, innerR)
+    if (a2 > a1 && b2 > b1) {
+      gfx
+        .poly([a1, y0 + 1, a2, y0 + 1, b2, y1 - 1, b1, y1 - 1])
+        .fill({ color: 0xffffff, alpha: (opts.dark ? 0.14 : 0.26) * boost })
+      gfx
+        .moveTo(a1, y0 + 1)
+        .lineTo(b1, y1 - 1)
+        .stroke({ width: 1, color: 0xffffff, alpha: (opts.dark ? 0.36 : 0.55) * boost })
+    }
+  }
+
+  // 3. Double-layered luminous crystal border (outer cyan glow -> crisp rim -> white inner bevel)
+  gfx.poly(pts).stroke({
+    width: opts.hovered ? 4.4 : 3.2,
+    color: glowColor,
+    alpha: (opts.dark ? 0.36 : 0.26) * boost,
+  })
+  gfx.poly(pts).stroke({
+    width: opts.hovered ? 1.9 : 1.5,
+    color: rimColor,
+    alpha: Math.min(1, 0.85 * boost),
+  })
+  gfx.poly(pts).stroke({
+    width: 0.85,
+    color: 0xffffff,
+    alpha: Math.min(1, (opts.dark ? 0.92 : 0.82) * boost),
+  })
+
+  // 4. Faceted crystal corner notches (matching the sharp inner ice shards of the in-game frame)
+  const notch = Math.min(5, h * 0.14)
+  if (tipL > 3 && innerW > 8) {
+    gfx
+      .moveTo(x0 + tipL, y0)
+      .lineTo(x0 + tipL + notch * 0.8, y0 + notch)
+      .lineTo(x0 + tipL - notch * 0.3, y0 + notch * 0.6)
+      .stroke({ width: 1, color: 0xffffff, alpha: 0.72 * boost })
+    gfx
+      .moveTo(x0 + tipL, y1)
+      .lineTo(x0 + tipL + notch * 0.8, y1 - notch)
+      .lineTo(x0 + tipL - notch * 0.3, y1 - notch * 0.6)
+      .stroke({ width: 1, color: 0xffffff, alpha: 0.72 * boost })
+  }
+  if (tipR > 3 && innerW > 8) {
+    gfx
+      .moveTo(x1 - tipR, y0)
+      .lineTo(x1 - tipR - notch * 0.8, y0 + notch)
+      .stroke({ width: 1, color: 0xffffff, alpha: 0.72 * boost })
+    gfx
+      .moveTo(x1 - tipR, y1)
+      .lineTo(x1 - tipR - notch * 0.8, y1 - notch)
+      .stroke({ width: 1, color: 0xffffff, alpha: 0.72 * boost })
+  }
+
+  // 5. Sparkling 4-pointed ice stars at the freeze (left) & unseal (right) prism tips
+  const starR = opts.hovered ? 5.6 : 4.8
+  if (!clipLeft && w >= 10) {
+    drawFrostStar(gfx, x0, cy, starR, glowColor, Math.min(1, 0.96 * boost))
+  }
+  if (!clipRight && w >= 10) {
+    drawFrostStar(gfx, x1, cy, starR, glowColor, Math.min(1, 0.96 * boost))
+  }
 }
 
 function sameFxHover(
@@ -370,6 +612,14 @@ export function PixiRotationCanvas({
   stackDepth,
   stackLevels,
   rowSpan,
+  projectedSpans = null,
+  projectedKind = 'team',
+  projectedTone = '',
+  highlightedOwnerIndex = null,
+  highlightedHits = null,
+  seals = [],
+  sealSeries = null,
+  hoverBus = null,
   onViewportChange,
   onInspectFrame,
   onSelectHit,
@@ -394,6 +644,14 @@ export function PixiRotationCanvas({
   stackDepth: number
   stackLevels: number[]
   rowSpan: number
+  projectedSpans?: { start: number; end: number; instant: boolean }[] | null
+  projectedKind?: string
+  projectedTone?: string
+  highlightedOwnerIndex?: number | null
+  highlightedHits?: Set<any> | null
+  seals?: { start: number; end: number; source?: number | null; recipient?: number | null; label?: string }[]
+  sealSeries?: { frame: number; data: { progress: number; total: number } }[] | null
+  hoverBus?: HoverBus | null
   onViewportChange: (nextStart: number, nextSpan?: number) => void
   onInspectFrame: (frame: number, focusKey?: string | null) => void
   onSelectHit: (frame: number, hit: any) => void
@@ -414,6 +672,7 @@ export function PixiRotationCanvas({
     [rowBottoms, chars.length, rulerHeight, laneHeight]
   )
   const resolvedRulerH = resolvedRowBottoms[0] ?? rulerHeight
+  const hasInternalRuler = resolvedRulerH > 0
   const charBottom = resolvedRowBottoms[chars.length] ?? rulerHeight + chars.length * laneHeight
   const fallbackHeight = charBottom + (hitFrames.length ? damageHeight : 0)
   const totalHeight = Math.max(
@@ -436,8 +695,6 @@ export function PixiRotationCanvas({
   } | null>(null)
 
   const drawRef = useRef<() => void>(() => {})
-  const wheelStateRef = useRef({ start, span, total, width, onViewportChange })
-  wheelStateRef.current = { start, span, total, width, onViewportChange }
 
   const dragRef = useRef<{
     pointerId: number
@@ -457,28 +714,7 @@ export function PixiRotationCanvas({
     return () => ro.disconnect()
   }, [])
 
-  // Non-passive wheel listener so mouse wheel zooms timeline without scrolling page
-  useEffect(() => {
-    const el = hostRef.current
-    if (!el) return
-    const onWheel = (e: WheelEvent) => {
-      const st = wheelStateRef.current
-      if (st.width <= 0) return
-      e.preventDefault()
-      const rect = el.getBoundingClientRect()
-      const ratio = clamp((e.clientX - rect.left) / st.width, 0, 1)
-      const { dy, dx } = normalizeWheelDelta(e)
-      if (dy !== 0) {
-        const next = zoomViewport(st.start, st.span, st.total, dy, ratio)
-        st.onViewportChange(next.start, next.span)
-      } else if (dx !== 0) {
-        const nextStart = panViewport(st.start, st.span, st.total, -dx, st.width)
-        st.onViewportChange(nextStart)
-      }
-    }
-    el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
-  }, [])
+  useTimelineWheel(hostRef, { start, span, total, width, onViewportChange }, 'canvas')
 
   // Initialize PixiJS Application once on client mount
   useEffect(() => {
@@ -874,8 +1110,58 @@ export function PixiRotationCanvas({
     hitsGfx.clear()
     needleGfx.clear()
 
-    // 1. Horizontal dividers & right border (one line per row bottom matching CSS inset 0 -1px)
+    // 1. Projected effect window bands + highlighted owner lane background
+    if (highlightedOwnerIndex != null && highlightedOwnerIndex >= 0 && highlightedOwnerIndex < chars.length) {
+      const hlTop = resolvedRowBottoms[highlightedOwnerIndex]
+      const hlBottom = resolvedRowBottoms[highlightedOwnerIndex + 1]
+      const hlPal = paletteOf(chars[highlightedOwnerIndex].element, dark)
+      gridGfx
+        .rect(0, hlTop, width, Math.max(0, hlBottom - hlTop))
+        .fill({ color: hlPal.bar, alpha: dark ? 0.09 : 0.075 })
+    }
+
+    if (projectedSpans && projectedSpans.length > 0) {
+      const projColor = fxColorOf(projectedKind, projectedTone, dark)
+      const bandTop = resolvedRulerH
+      const bandH = Math.max(0, totalHeight - bandTop)
+      for (let i = 0; i < projectedSpans.length; i++) {
+        const s = projectedSpans[i]
+        if (s.instant) {
+          if (s.start < start || s.start >= end) continue
+          const sx = ((s.start - start) / span) * width
+          gridGfx
+            .moveTo(sx, bandTop)
+            .lineTo(sx, totalHeight)
+            .stroke({ width: 1.5, color: projColor, alpha: dark ? 0.55 : 0.45 })
+        } else {
+          if (s.end <= start || s.start >= end) continue
+          const x0 = clamp(((s.start - start) / span) * width, 0, width)
+          const x1 = clamp(((s.end - start) / span) * width, 0, width)
+          const bw = Math.max(2, x1 - x0)
+          gridGfx.rect(x0, bandTop, bw, bandH).fill({ color: projColor, alpha: dark ? 0.14 : 0.1 })
+          gridGfx
+            .moveTo(x0, bandTop)
+            .lineTo(x0 + bw, bandTop)
+            .stroke({ width: 2, color: projColor, alpha: dark ? 0.65 : 0.5 })
+          if (s.start >= start && s.start <= end) {
+            gridGfx
+              .moveTo(x0, bandTop)
+              .lineTo(x0, totalHeight)
+              .stroke({ width: 1, color: projColor, alpha: dark ? 0.35 : 0.28 })
+          }
+          if (s.end >= start && s.end <= end) {
+            gridGfx
+              .moveTo(x1, bandTop)
+              .lineTo(x1, totalHeight)
+              .stroke({ width: 1, color: projColor, alpha: dark ? 0.35 : 0.28 })
+          }
+        }
+      }
+    }
+
+    // 1b. Horizontal dividers & right border (one line per row bottom matching CSS inset 0 -1px)
     for (const bottom of resolvedRowBottoms) {
+      if (bottom <= 0) continue
       const y = bottom - 0.5
       gridGfx.moveTo(0, y).lineTo(width, y).stroke({ width: 1, color: ruleColor, alpha: ruleAlpha })
     }
@@ -926,11 +1212,13 @@ export function PixiRotationCanvas({
       const x = ((sec * 60 - start) / span) * width
       if (x < -0.5 || x > width + 0.5) continue
       const isMajor = idx % majorEvery === 0
-      const tickH = resolvedRulerH * (isMajor ? 0.25 : 0.14)
-      gridGfx
-        .moveTo(x, resolvedRulerH - tickH)
-        .lineTo(x, resolvedRulerH)
-        .stroke({ width: 1, color: inkColor, alpha: isMajor ? 0.44 : 0.24 })
+      if (hasInternalRuler) {
+        const tickH = resolvedRulerH * (isMajor ? 0.25 : 0.14)
+        gridGfx
+          .moveTo(x, resolvedRulerH - tickH)
+          .lineTo(x, resolvedRulerH)
+          .stroke({ width: 1, color: inkColor, alpha: isMajor ? 0.44 : 0.24 })
+      }
 
       if (isMajor) {
         gridGfx
@@ -938,22 +1226,25 @@ export function PixiRotationCanvas({
           .lineTo(x, totalHeight)
           .stroke({ width: 1, color: ruleColor, alpha: ruleAlpha * 0.85 })
 
-        const labelText = `${Number(sec.toFixed(2))}s`
-        const lbl = acquireText(labelText, {
-          size: rulerFontSize,
-          color: inkColor,
-          weight: '500',
-        })
-        const lw = lbl.width
-        const lx = clamp(x - lw / 2, 2, Math.max(2, width - lw - 2))
-        const ly = resolvedRulerH - tickH - lbl.height - 2
-        // Fade if directly overlapping the amber playhead badge vertically and horizontally
-        const overlapsBadge =
-          ly < badgeY + badgeH + 2 &&
-          lx + lw > badgeCenterX - badgeW / 2 - 4 &&
-          lx < badgeCenterX + badgeW / 2 + 4
-        lbl.position.set(lx, ly)
-        lbl.alpha = overlapsBadge ? 0.2 : 0.9
+        if (hasInternalRuler) {
+          const tickH = resolvedRulerH * 0.25
+          const labelText = `${Number(sec.toFixed(2))}s`
+          const lbl = acquireText(labelText, {
+            size: rulerFontSize,
+            color: inkColor,
+            weight: '500',
+          })
+          const lw = lbl.width
+          const lx = clamp(x - lw / 2, 2, Math.max(2, width - lw - 2))
+          const ly = resolvedRulerH - tickH - lbl.height - 2
+          // Fade if directly overlapping the amber playhead badge vertically and horizontally
+          const overlapsBadge =
+            ly < badgeY + badgeH + 2 &&
+            lx + lw > badgeCenterX - badgeW / 2 - 4 &&
+            lx < badgeCenterX + badgeW / 2 + 4
+          lbl.position.set(lx, ly)
+          lbl.alpha = overlapsBadge ? 0.2 : 0.9
+        }
       }
     }
 
@@ -1130,17 +1421,49 @@ export function PixiRotationCanvas({
       return g
     }
 
+    // 3b. Cryo Archon crystalline ice-prism freeze overlay directly encasing sealed lanes (no fake action pill)
+    if (seals.length > 0) {
+      const frostGrad = getGradient(dark ? 0x6fe3ff : 0xd6f7ff, dark ? 0x246b8f : 0x74d4f2)
+      for (const s of seals) {
+        const lane = s.recipient
+        if (lane == null || lane < 0 || lane >= chars.length) continue
+        if (s.end <= start || s.start >= end) continue
+        const laneTop = resolvedRowBottoms[lane]
+        const laneBottom = resolvedRowBottoms[lane + 1]
+        const x0 = clamp(((s.start - start) / span) * width, 0, width)
+        const x1 = clamp(((s.end - start) / span) * width, 0, width)
+        const isLit = s.start <= f && f < s.end
+        const isHov = hovered?.kind === 'seal' && hovered.seal === s
+        drawFrostPrism(
+          barsGfx,
+          x0,
+          x1,
+          laneTop + 3,
+          laneBottom - 3,
+          s.start < start,
+          s.end > end,
+          frostGrad,
+          { dark, active: isLit, hovered: isHov }
+        )
+      }
+    }
+
+    const hasHitHighlight = Boolean(highlightedHits && highlightedHits.size > 0)
+    const projHaloColor = fxColorOf(projectedKind, projectedTone, dark)
+
     const lastBadgeRight: Record<number, number> = {}
     for (const item of visibleHits) {
       const isHov = hovered?.kind === 'hit' && hovered.frame === item.frame && hovered.seg === item.seg
       const { style, crit, active, dmgScale, folded, hiddenCount } = item
+      const isEffectHit = Boolean(highlightedHits?.has(item.hit))
+      const effectDim = hasHitHighlight && !isEffectHit && !active && !isHov ? 0.34 : 1
       const cy = item.y + item.h / 2
       const maxHalfH = Math.max(
         2,
         Math.min(cy - item.stripTop, item.stripBottom - cy, (item.rowPitch - 1) / 2)
       )
       const relDmg = clamp((Number(item.hit.damage) || 0) / peakDamage, 0, 1)
-      const lowAlphaBoost = active || isHov ? 1 : 0.72 + 0.28 * Math.sqrt(relDmg)
+      const lowAlphaBoost = active || isHov || isEffectHit ? 1 : 0.72 + 0.28 * Math.sqrt(relDmg)
       const laneTone =
         item.lane < chars.length
           ? paletteOf(chars[item.lane].element, dark).tone
@@ -1154,13 +1477,13 @@ export function PixiRotationCanvas({
           style.shape === 'star'
             ? (cx: number, y: number, rad: number) => starPoly(cx, y, rad, rad * 0.42)
             : (cx: number, y: number, rad: number) => diamondPoly(cx, y, rad)
-        const alpha = active || isHov ? 1 : (crit ? 1 : 0.48) * lowAlphaBoost
+        const alpha = (active || isHov ? 1 : (crit ? 1 : 0.48) * lowAlphaBoost) * effectDim
         if (isFolded) {
           const dy = Math.min(1.5, Math.max(0, item.stripBottom - (cy + r)))
           hitsGfx
             .poly(poly(item.cx + 2.5, cy + dy, r))
-            .fill({ color: bgColor, alpha: 0.95 })
-            .stroke({ width: 1.25, color: laneTone, alpha: 0.85 })
+            .fill({ color: bgColor, alpha: 0.95 * effectDim })
+            .stroke({ width: 1.25, color: laneTone, alpha: 0.85 * effectDim })
         }
         if (style.gradTop != null && style.gradBottom != null) {
           hitsGfx
@@ -1173,8 +1496,12 @@ export function PixiRotationCanvas({
           hitsGfx.poly(poly(item.cx, cy, r)).stroke({
             width: crit ? 0.9 : 0.8,
             color: style.edge,
-            alpha: dark ? 0.5 : 0.75,
+            alpha: (dark ? 0.5 : 0.75) * effectDim,
           })
+        }
+        if (isEffectHit && !active && !isHov) {
+          const hr = Math.min(r + 1.8, maxHalfH + 1)
+          hitsGfx.poly(poly(item.cx, cy, hr)).stroke({ width: 1.35, color: projHaloColor, alpha: 0.92 })
         }
         if (active || isHov) {
           const hr = Math.min(r + 2.2, maxHalfH + 1)
@@ -1182,15 +1509,20 @@ export function PixiRotationCanvas({
         }
       } else if (style.shape === 'dot') {
         const r = Math.min(clamp(item.h * 0.36, 2.6, 3.6) * dmgScale, maxHalfH)
-        const alpha = active || isHov ? 1 : 0.78 * lowAlphaBoost
+        const alpha = (active || isHov ? 1 : 0.78 * lowAlphaBoost) * effectDim
         if (isFolded) {
           const dy = Math.min(1.5, Math.max(0, item.stripBottom - (cy + r)))
           hitsGfx
             .circle(item.cx + 2.5, cy + dy, r)
-            .fill({ color: bgColor, alpha: 0.95 })
-            .stroke({ width: 1.25, color: laneTone, alpha: 0.85 })
+            .fill({ color: bgColor, alpha: 0.95 * effectDim })
+            .stroke({ width: 1.25, color: laneTone, alpha: 0.85 * effectDim })
         }
         hitsGfx.circle(item.cx, cy, r).fill({ color: style.fill, alpha })
+        if (isEffectHit && !active && !isHov) {
+          hitsGfx
+            .circle(item.cx, cy, Math.min(r + 1.8, maxHalfH + 1))
+            .stroke({ width: 1.35, color: projHaloColor, alpha: 0.92 })
+        }
         if (active || isHov) {
           hitsGfx
             .circle(item.cx, cy, Math.min(r + 2, maxHalfH + 1))
@@ -1202,13 +1534,13 @@ export function PixiRotationCanvas({
         const h = Math.min(rawH, maxHalfH * 2)
         const py = cy - h / 2
         const rad = Math.min(2, h / 2)
-        const alpha = active || isHov ? 1 : (crit ? 0.96 : 0.36) * lowAlphaBoost
+        const alpha = (active || isHov ? 1 : (crit ? 0.96 : 0.36) * lowAlphaBoost) * effectDim
         if (isFolded) {
           const dy = Math.min(1.5, Math.max(0, item.stripBottom - (cy + h / 2)))
           hitsGfx
             .roundRect(item.cx - w / 2 + 2.5, py + dy, w, h, rad)
-            .fill({ color: bgColor, alpha: 0.95 })
-            .stroke({ width: 1.25, color: laneTone, alpha: 0.85 })
+            .fill({ color: bgColor, alpha: 0.95 * effectDim })
+            .stroke({ width: 1.25, color: laneTone, alpha: 0.85 * effectDim })
         }
         hitsGfx
           .roundRect(item.cx - w / 2, py, w, h, rad)
@@ -1218,10 +1550,16 @@ export function PixiRotationCanvas({
           .stroke({
             width: 0.85,
             color: style.edge ?? style.fill,
-            alpha: crit ? (dark ? 0.45 : 0.72) : 0.62,
+            alpha: (crit ? (dark ? 0.45 : 0.72) : 0.62) * effectDim,
           })
         if (style.core != null && h >= 4) {
-          hitsGfx.circle(item.cx, cy, 1.1).fill({ color: style.core, alpha: 0.9 })
+          hitsGfx.circle(item.cx, cy, 1.1).fill({ color: style.core, alpha: 0.9 * effectDim })
+        }
+        if (isEffectHit && !active && !isHov) {
+          const pad = Math.min(1.3, Math.max(0.5, maxHalfH - h / 2 + 0.8))
+          hitsGfx
+            .roundRect(item.cx - w / 2 - 1.2, py - pad, w + 2.4, h + pad * 2, Math.min(2.5, rad + 1))
+            .stroke({ width: 1.35, color: projHaloColor, alpha: 0.92 })
         }
         if (active || isHov) {
           const pad = Math.min(1.5, Math.max(0.5, maxHalfH - h / 2 + 1))
@@ -1260,26 +1598,33 @@ export function PixiRotationCanvas({
       }
     }
 
-    // 5. Playhead needle + diamond + ruler time badge
+    // 5. Playhead needle + optional internal ruler diamond & badge
     if (inView) {
-      const diamondY = resolvedRulerH * 0.76
+      const topY = hasInternalRuler ? resolvedRulerH * 0.76 : 0
       needleGfx
-        .moveTo(needleX, diamondY)
+        .moveTo(needleX, topY)
         .lineTo(needleX, totalHeight)
         .stroke({ width: 2, color: pointerColor, alpha: 0.95 })
 
-      const d = 5.5
-      needleGfx
-        .poly([needleX, diamondY - d, needleX + d, diamondY, needleX, diamondY + d, needleX - d, diamondY])
-        .fill({ color: pointerColor })
-        .stroke({ width: 1.5, color: bgColor })
+      if (hasInternalRuler) {
+        const d = 5.5
+        needleGfx
+          .poly([needleX, topY - d, needleX + d, topY, needleX, topY + d, needleX - d, topY])
+          .fill({ color: pointerColor })
+          .stroke({ width: 1.5, color: bgColor })
+      }
     }
 
-    needleGfx
-      .roundRect(badgeCenterX - badgeW / 2, badgeY, badgeW, badgeH, 5)
-      .fill({ color: 0xb4751a, alpha: inView ? 1 : 0.85 })
-      .stroke({ width: 1, color: 0xd9a457 })
-    badgeText.position.set(badgeCenterX, badgeY + badgeH / 2)
+    if (hasInternalRuler) {
+      badgeText.visible = true
+      needleGfx
+        .roundRect(badgeCenterX - badgeW / 2, badgeY, badgeW, badgeH, 5)
+        .fill({ color: 0xb4751a, alpha: inView ? 1 : 0.85 })
+        .stroke({ width: 1, color: 0xd9a457 })
+      badgeText.position.set(badgeCenterX, badgeY + badgeH / 2)
+    } else {
+      badgeText.visible = false
+    }
 
     for (let i = poolIdx; i < textPool.length; i++) {
       textPool[i].visible = false
@@ -1306,13 +1651,19 @@ export function PixiRotationCanvas({
     resolvedRowBottoms,
     resolvedRulerH,
     damageHeight,
+    projectedSpans,
+    projectedKind,
+    projectedTone,
+    highlightedOwnerIndex,
+    highlightedHits,
+    seals,
     dark,
   ])
 
   function hitTest(localX: number, localY: number): HoverTarget | null {
     if (width <= 0) return null
-    // Check ruler playhead badge / diamond
-    if (localY <= resolvedRulerH) {
+    // Check internal ruler playhead badge / diamond (only when ruler is rendered inside this canvas)
+    if (hasInternalRuler && localY <= resolvedRulerH) {
       const inView = f >= start && f <= end
       const needleX = ((f - start) / span) * width
       const badgeW = 68
@@ -1435,6 +1786,47 @@ export function PixiRotationCanvas({
           }
         }
       }
+
+      // Check full-lane Cryo Archon ice-prism freeze overlay (only when not hovering a hit or turn bar)
+      if (seals.length > 0) {
+        const frameAtX = start + (localX / width) * span
+        const hitSeal = seals.find(
+          s =>
+            s.recipient === idx &&
+            s.end > start &&
+            s.start < end &&
+            frameAtX >= s.start &&
+            frameAtX <= s.end
+        )
+        if (hitSeal) {
+          const dur = ((hitSeal.end - hitSeal.start) / 60).toFixed(2)
+          const selfSeal = hitSeal.source != null && hitSeal.recipient === hitSeal.source
+          let meterText = ''
+          if (sealSeries?.length) {
+            let l = 0
+            let r = sealSeries.length
+            const fProbe = Math.floor(frameAtX)
+            while (l < r) {
+              const mid = (l + r) >>> 1
+              if (sealSeries[mid].frame <= fProbe) l = mid + 1
+              else r = mid
+            }
+            const meter = sealSeries[l - 1]?.data
+            if (meter && Number.isFinite(meter.total)) {
+              meterText = `解封进度 ${meter.progress}/${meter.total} · `
+            }
+          }
+          return {
+            kind: 'seal',
+            seal: hitSeal,
+            jumpFrame: clamp(Math.floor(frameAtX), hitSeal.start, Math.max(hitSeal.start, hitSeal.end - 1)),
+            anchorY: laneTop + 3,
+            barBottom: resolvedRowBottoms[idx + 1] - 3,
+            title: `✦ ${selfSeal ? '慈爱自封' : '冰封封存'} · ${chars[idx]?.name ?? ''}（${clock(hitSeal.start)} – ${clock(hitSeal.end)}，${dur}s）`,
+            subtitle: `${meterText}无法切入站场，后台回能与冷却继续`,
+          }
+        }
+      }
     }
     return null
   }
@@ -1490,6 +1882,7 @@ export function PixiRotationCanvas({
             drag.moved = true
             setDragging(true)
             setTooltip(null)
+            hoverBus?.emit(null)
           }
           if (drag.mode === 'scrub') {
             const frame = clamp(Math.round(start + (x / width) * span), 0, Math.max(0, total - 1))
@@ -1502,13 +1895,18 @@ export function PixiRotationCanvas({
         }
 
         const target = hitTest(x, y)
+        const pointerFrame =
+          target?.kind === 'hit'
+            ? target.frame
+            : clamp(Math.floor(start + (x / width) * span), 0, Math.max(0, total - 1))
+        hoverBus?.emit(pointerFrame)
         setHovered(prev => (sameRotationHover(prev, target) ? prev : target))
-        if (target && (target.kind === 'turn' || target.kind === 'hit')) {
+        if (target && (target.kind === 'turn' || target.kind === 'hit' || target.kind === 'seal')) {
           const rect = hostRef.current?.getBoundingClientRect()
           if (rect) {
             const anchorTop = rect.top + target.anchorY
             const anchorBottom =
-              rect.top + (target.kind === 'turn' ? target.barBottom : target.itemBottom)
+              rect.top + (target.kind === 'hit' ? target.itemBottom : target.barBottom)
             const below = anchorTop < 64
             const ty = below ? anchorBottom + 6 : anchorTop - 6
             const vw = typeof window !== 'undefined' ? window.innerWidth : 1200
@@ -1547,6 +1945,10 @@ export function PixiRotationCanvas({
           onSelectHit(target.frame, target.hit)
         } else if (target?.kind === 'turn') {
           onInspectFrame(target.jumpFrame)
+        } else if (target?.kind === 'seal') {
+          const sealRowKey =
+            target.seal.source != null ? `skill/${target.seal.source}/封存` : null
+          onInspectFrame(target.jumpFrame, sealRowKey)
         } else {
           // If clicking in damage track near any visible hit, snap to closest visible hit frame
           if (y >= charBottom && visibleHits.length) {
@@ -1571,22 +1973,70 @@ export function PixiRotationCanvas({
         if (!dragRef.current) {
           setHovered(null)
           setTooltip(null)
+          hoverBus?.emit(null)
         }
       }}
     >
+      <CrosshairLine hoverBus={hoverBus} start={start} span={span} />
       <TimelineTooltip tooltip={dragging ? null : tooltip} />
     </div>
   )
 }
 
+function hexColor(num: number): string {
+  return '#' + num.toString(16).padStart(6, '0')
+}
+
+function CrosshairLine({
+  hoverBus,
+  start,
+  span,
+}: {
+  hoverBus: HoverBus | null | undefined
+  start: number
+  span: number
+}) {
+  const lineRef = useRef<HTMLDivElement | null>(null)
+  const viewRef = useRef({ start, span })
+  viewRef.current = { start, span }
+
+  useEffect(() => {
+    const el = lineRef.current
+    if (!el || !hoverBus) return
+    const sync = (hf: number | null) => {
+      const { start: s, span: sp } = viewRef.current
+      if (hf == null || sp <= 0 || hf < s || hf > s + sp) {
+        el.style.opacity = '0'
+        return
+      }
+      const pct = ((hf - s) / sp) * 100
+      el.style.left = `${pct}%`
+      el.style.opacity = '1'
+    }
+    sync(hoverBus.getFrame())
+    return hoverBus.subscribe(sync)
+  }, [hoverBus, start, span])
+
+  if (!hoverBus) return null
+  return (
+    <div
+      ref={lineRef}
+      aria-hidden="true"
+      style={{ opacity: 0 }}
+      className="pointer-events-none absolute inset-y-0 z-10 w-0 border-l border-dashed border-foreground/45"
+    />
+  )
+}
+
 export const FX_ROW_H = 26
-export const FX_RULER_H = 44
+export const FX_RULER_H = 40
 
 export function PixiEffectsRuler({
   total,
   start,
   span,
   f,
+  hoverBus = null,
   onViewportChange,
   onInspectFrame,
   onCenterFrame,
@@ -1595,20 +2045,20 @@ export function PixiEffectsRuler({
   start: number
   span: number
   f: number
+  hoverBus?: HoverBus | null
   onViewportChange: (nextStart: number, nextSpan?: number) => void
   onInspectFrame: (frame: number) => void
   onCenterFrame?: () => void
 }) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const hoverChipRef = useRef<HTMLDivElement | null>(null)
   const [width, setWidth] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [hovered, setHovered] = useState<{ offscreen: boolean } | null>(null)
   const dark = useDarkClass()
 
   const end = Math.min(total, start + span)
-  const wheelStateRef = useRef({ start, span, total, width, onViewportChange })
-  wheelStateRef.current = { start, span, total, width, onViewportChange }
 
   const dragRef = useRef<{
     pointerId: number
@@ -1628,27 +2078,28 @@ export function PixiEffectsRuler({
     return () => ro.disconnect()
   }, [])
 
+  useTimelineWheel(hostRef, { start, span, total, width, onViewportChange }, 'ruler')
+
+  // Update floating hover timestamp chip without React re-renders
+  const rulerViewRef = useRef({ start, span, f })
+  rulerViewRef.current = { start, span, f }
   useEffect(() => {
-    const el = hostRef.current
-    if (!el) return
-    const onWheel = (e: WheelEvent) => {
-      const st = wheelStateRef.current
-      if (st.width <= 0) return
-      e.preventDefault()
-      const rect = el.getBoundingClientRect()
-      const ratio = clamp((e.clientX - rect.left) / st.width, 0, 1)
-      const { dy, dx } = normalizeWheelDelta(e)
-      if (dy !== 0) {
-        const next = zoomViewport(st.start, st.span, st.total, dy, ratio)
-        st.onViewportChange(next.start, next.span)
-      } else if (dx !== 0) {
-        const nextStart = panViewport(st.start, st.span, st.total, -dx, st.width)
-        st.onViewportChange(nextStart)
+    const chip = hoverChipRef.current
+    if (!chip || !hoverBus) return
+    const sync = (hf: number | null) => {
+      const { start: s, span: sp, f: curF } = rulerViewRef.current
+      if (hf == null || sp <= 0 || hf < s || hf > s + sp || Math.abs(hf - curF) <= 1) {
+        chip.style.opacity = '0'
+        return
       }
+      const pct = clamp(((hf - s) / sp) * 100, 3, 97)
+      chip.style.left = `${pct}%`
+      chip.textContent = (hf / 60).toFixed(2) + 's'
+      chip.style.opacity = '1'
     }
-    el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
-  }, [])
+    sync(hoverBus.getFrame())
+    return hoverBus.subscribe(sync)
+  }, [hoverBus, start, span, f])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -1696,7 +2147,7 @@ export function PixiEffectsRuler({
       : f < start
         ? badgeW / 2 + 4
         : Math.max(badgeW / 2 + 4, width - badgeW / 2 - 4)
-    const badgeY = 3
+    const badgeY = 2
 
     // World-time major and minor ticks & labels
     const startSec = start / 60
@@ -1714,7 +2165,7 @@ export function PixiEffectsRuler({
       const x = ((sec * 60 - start) / span) * width
       if (x < -0.5 || x > width + 0.5) continue
       const isMajor = idx % majorEvery === 0
-      const tickH = isMajor ? 10 : 5
+      const tickH = isMajor ? 9 : 4.5
       ctx.beginPath()
       ctx.moveTo(x, FX_RULER_H - tickH)
       ctx.lineTo(x, FX_RULER_H)
@@ -1726,26 +2177,26 @@ export function PixiEffectsRuler({
         const label = `${Number(sec.toFixed(2))}s`
         const lw = ctx.measureText(label).width
         const lx = clamp(x - lw / 2, 2, Math.max(2, width - lw - 2))
-        const lyBottom = FX_RULER_H - tickH - 3
+        const lyBottom = FX_RULER_H - tickH - 2
         const lyTop = lyBottom - 12
         const overlapsBadge =
           lyTop < badgeY + badgeH + 2 &&
           lx + lw > badgeCenterX - badgeW / 2 - 4 &&
           lx < badgeCenterX + badgeW / 2 + 4
-        ctx.fillStyle = `rgba(${inkHex}, ${overlapsBadge ? 0.2 : 0.88})`
+        ctx.fillStyle = `rgba(${inkHex}, ${overlapsBadge ? 0.18 : 0.88})`
         ctx.fillText(label, lx, lyBottom)
       }
     }
 
-    // Playhead needle stub & diamond connecting cleanly to PixiEffectsCanvas
+    // Playhead needle stub & diamond connecting seamlessly to master & effects tracks
     if (inView) {
-      const diamondY = FX_RULER_H * 0.82
+      const diamondY = FX_RULER_H * 0.8
       ctx.beginPath()
       ctx.moveTo(needleX, diamondY)
       ctx.lineTo(needleX, FX_RULER_H)
       ctx.strokeStyle = pointerColor
-      ctx.globalAlpha = 0.92
-      ctx.lineWidth = 1.5
+      ctx.globalAlpha = 0.95
+      ctx.lineWidth = 2
       ctx.stroke()
       ctx.globalAlpha = 1
 
@@ -1818,6 +2269,7 @@ export function PixiEffectsRuler({
       ref={hostRef}
       style={{ height: FX_RULER_H + 'px', cursor: cursorStyle }}
       className="relative min-w-0 select-none touch-pan-y"
+      title="标尺滚轮缩放 · 拖拽平移或拖动播放头"
       onPointerDown={e => {
         if (e.button !== 0 || width <= 0) return
         const x = localXOf(e)
@@ -1841,6 +2293,7 @@ export function PixiEffectsRuler({
           if (!drag.moved && Math.abs(dx) > 4) {
             drag.moved = true
             setDragging(true)
+            hoverBus?.emit(null)
           }
           if (drag.mode === 'scrub') {
             const frame = clamp(Math.round(start + (x / width) * span), 0, Math.max(0, total - 1))
@@ -1850,6 +2303,8 @@ export function PixiEffectsRuler({
           }
           return
         }
+        const frame = clamp(Math.floor(start + (x / width) * span), 0, Math.max(0, total - 1))
+        hoverBus?.emit(frame)
         const next = hitNeedle(x)
         setHovered(prev =>
           prev?.offscreen === next?.offscreen && Boolean(prev) === Boolean(next) ? prev : next
@@ -1878,10 +2333,21 @@ export function PixiEffectsRuler({
         setDragging(false)
       }}
       onPointerLeave={() => {
-        if (!dragRef.current) setHovered(null)
+        if (!dragRef.current) {
+          setHovered(null)
+          hoverBus?.emit(null)
+        }
       }}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
+      {hoverBus && (
+        <div
+          ref={hoverChipRef}
+          aria-hidden="true"
+          style={{ opacity: 0, transform: 'translateX(-50%)' }}
+          className="pointer-events-none absolute bottom-0.5 z-20 rounded bg-foreground/85 px-1.5 py-0.5 font-sans text-[10px] font-medium leading-none tabular-nums text-background shadow-xs"
+        />
+      )}
     </div>
   )
 }
@@ -1893,8 +2359,11 @@ export function PixiEffectsCanvas({
   span,
   f,
   hoverFollow,
+  rowHeight = FX_ROW_H,
   focusedRowKey = null,
   hoveredRowKey = null,
+  matchedRowKeys = null,
+  hoverBus = null,
   onHoverRowChange,
   onWidthChange,
   onViewportChange,
@@ -1914,8 +2383,11 @@ export function PixiEffectsCanvas({
   span: number
   f: number
   hoverFollow: boolean
+  rowHeight?: number
   focusedRowKey?: string | null
   hoveredRowKey?: string | null
+  matchedRowKeys?: Set<string> | null
+  hoverBus?: HoverBus | null
   onHoverRowChange?: (rowKey: string | null) => void
   onWidthChange?: (w: number) => void
   onViewportChange: (nextStart: number, nextSpan?: number) => void
@@ -1923,19 +2395,15 @@ export function PixiEffectsCanvas({
   onCenterFrame?: () => void
 }) {
   const hostRef = useRef<HTMLDivElement | null>(null)
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const [width, setWidth] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [hovered, setHovered] = useState<Extract<HoverTarget, { kind: 'fx' }> | null>(null)
   const [tooltip, setTooltip] = useState<TooltipState | null>(null)
   const dark = useDarkClass()
 
-  const height = Math.max(FX_ROW_H, rowsMeta.length * FX_ROW_H)
+  const height = Math.max(rowHeight, rowsMeta.length * rowHeight)
   const end = Math.min(total, start + span)
-
-  const pixiRef = useRef<{ app: any; gridGfx: any; spansGfx: any; needleGfx: any } | null>(null)
-  const drawRef = useRef<() => void>(() => {})
-  const wheelStateRef = useRef({ start, span, total, width, onViewportChange })
-  wheelStateRef.current = { start, span, total, width, onViewportChange }
 
   const dragRef = useRef<{
     pointerId: number
@@ -1958,148 +2426,85 @@ export function PixiEffectsCanvas({
     return () => ro.disconnect()
   }, [onWidthChange])
 
-  useEffect(() => {
-    const el = hostRef.current
-    if (!el) return
-    const onWheel = (e: WheelEvent) => {
-      const st = wheelStateRef.current
-      if (st.width <= 0) return
-      e.preventDefault()
-      const rect = el.getBoundingClientRect()
-      const ratio = clamp((e.clientX - rect.left) / st.width, 0, 1)
-      const { dy, dx } = normalizeWheelDelta(e)
-      if (dy !== 0) {
-        const next = zoomViewport(st.start, st.span, st.total, dy, ratio)
-        st.onViewportChange(next.start, next.span)
-      } else if (dx !== 0) {
-        const nextStart = panViewport(st.start, st.span, st.total, -dx, st.width)
-        st.onViewportChange(nextStart)
-      }
-    }
-    el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
-  }, [])
+  useTimelineWheel(hostRef, { start, span, total, width, onViewportChange }, 'canvas')
 
   useEffect(() => {
-    const host = hostRef.current
-    if (!host) return
-    let disposed = false
-    let initialized = false
-    let appInstance: any = null
-
-    loadPixi().then(async PIXI => {
-      if (disposed) return
-      const app = new PIXI.Application()
-      appInstance = app
-      await app.init({
-        width: Math.max(10, host.clientWidth || 400),
-        height,
-        backgroundAlpha: 0,
-        antialias: true,
-        autoDensity: true,
-        resolution: Math.min(window.devicePixelRatio || 1, 2),
-        autoStart: false,
-        preference: 'webgl',
-      })
-      initialized = true
-      if (disposed) {
-        app.destroy(true, { children: true })
-        return
-      }
-      app.ticker.stop()
-      const canvas = app.canvas as HTMLCanvasElement
-      canvas.style.display = 'block'
-      canvas.style.width = '100%'
-      canvas.style.height = '100%'
-      host.appendChild(canvas)
-
-      const gridGfx = new PIXI.Graphics()
-      const spansGfx = new PIXI.Graphics()
-      const needleGfx = new PIXI.Graphics()
-      app.stage.addChild(gridGfx, spansGfx, needleGfx)
-      pixiRef.current = { app, gridGfx, spansGfx, needleGfx }
-      drawRef.current()
-    })
-
-    return () => {
-      disposed = true
-      pixiRef.current = null
-      if (initialized && appInstance) {
-        appInstance.destroy(true, { children: true })
-      }
+    const canvas = canvasRef.current
+    if (!canvas || width <= 0 || height <= 0) return
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const targetW = Math.round(width * dpr)
+    const targetH = Math.round(height * dpr)
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW
+      canvas.height = targetH
     }
-  }, [])
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.clearRect(0, 0, width, height)
 
-  drawRef.current = () => {
-    const ctx = pixiRef.current
-    if (!ctx || width <= 0 || height <= 0) return
-    const { app, gridGfx, spansGfx, needleGfx } = ctx
+    const ruleRgba = dark ? 'rgba(230, 239, 245, 0.13)' : 'rgba(27, 46, 64, 0.13)'
+    const edgeRgba = dark ? 'rgba(230, 239, 245, 0.15)' : 'rgba(27, 46, 64, 0.15)'
+    const pointerColor = dark ? '#eeb661' : '#d18a24'
+    const bandRgba = dark ? 'rgba(255, 255, 255, 0.028)' : 'rgba(48, 57, 84, 0.025)'
+    const hlRgba = dark ? 'rgba(145, 213, 244, 0.14)' : 'rgba(54, 103, 142, 0.09)'
+    const matchRgba = dark ? 'rgba(238, 182, 97, 0.1)' : 'rgba(209, 138, 36, 0.075)'
 
-    const res = Math.min(window.devicePixelRatio || 1, 2)
-    if (
-      app.renderer.width !== Math.round(width * res) ||
-      app.renderer.height !== Math.round(height * res)
-    ) {
-      app.renderer.resolution = res
-      app.renderer.resize(width, height)
-      const canvas = app.canvas as HTMLCanvasElement
-      canvas.style.width = '100%'
-      canvas.style.height = '100%'
-    }
-
-    gridGfx.clear()
-    spansGfx.clear()
-    needleGfx.clear()
-
-    const ruleColor = dark ? 0xe6eff5 : 0x1b2e40
-    const ruleAlpha = 0.15
-    const pointerColor = dark ? 0xeeb661 : 0xd18a24
-
-    // Vertical major grid lines & right edge matching PixiEffectsRuler
+    // Vertical major grid lines & right edge matching shared ruler
     const { major } = tickStepSeconds(span, width)
     const firstMajor = Math.ceil((start / 60 - 1e-6) / major)
     const lastMajor = Math.floor((end / 60 + 1e-6) / major)
+    ctx.strokeStyle = ruleRgba
+    ctx.lineWidth = 1
+    ctx.beginPath()
     for (let idx = firstMajor; idx <= lastMajor; idx++) {
       const x = ((idx * major * 60 - start) / span) * width
       if (x >= 0 && x <= width) {
-        gridGfx
-          .moveTo(x, 0)
-          .lineTo(x, height)
-          .stroke({ width: 1, color: ruleColor, alpha: ruleAlpha * 0.85 })
+        ctx.moveTo(x, 0)
+        ctx.lineTo(x, height)
       }
     }
-    gridGfx.moveTo(width - 0.5, 0).lineTo(width - 0.5, height).stroke({
-      width: 1,
-      color: ruleColor,
-      alpha: ruleAlpha,
-    })
+    ctx.stroke()
 
-    const bandColor = dark ? 0xffffff : 0x0f172a
-    const hlColor = dark ? 0x4fd1c5 : 0x087b73
+    ctx.strokeStyle = edgeRgba
+    ctx.beginPath()
+    ctx.moveTo(width - 0.5, 0)
+    ctx.lineTo(width - 0.5, height)
+    ctx.stroke()
+
+    const hasMatchFocus = Boolean(matchedRowKeys && matchedRowKeys.size > 0)
 
     for (let ri = 0; ri < rowsMeta.length; ri++) {
       const row = rowsMeta[ri]
-      const y0 = ri * FX_ROW_H
-      const cy = y0 + FX_ROW_H / 2
+      const y0 = ri * rowHeight
+      const cy = y0 + rowHeight / 2
       const isRowActive =
         hovered?.rowIdx === ri ||
         (hoveredRowKey != null && row.rowKey === hoveredRowKey) ||
         (focusedRowKey != null && row.rowKey === focusedRowKey)
+      const isMatched = Boolean(matchedRowKeys?.has(row.rowKey))
 
       if (isRowActive) {
-        gridGfx.rect(0, y0, width, FX_ROW_H).fill({ color: hlColor, alpha: dark ? 0.14 : 0.09 })
+        ctx.fillStyle = hlRgba
+        ctx.fillRect(0, y0, width, rowHeight)
+      } else if (isMatched) {
+        ctx.fillStyle = matchRgba
+        ctx.fillRect(0, y0, width, rowHeight)
       } else if (ri % 2 === 1) {
-        gridGfx.rect(0, y0, width, FX_ROW_H).fill({ color: bandColor, alpha: dark ? 0.025 : 0.022 })
+        ctx.fillStyle = bandRgba
+        ctx.fillRect(0, y0, width, rowHeight)
       }
 
-      const color = fxColorOf(row.kind, row.tone, dark)
+      const colorHex = hexColor(fxColorOf(row.kind, row.tone, dark))
       const hasBar = row.spans.some(s => !s.instant)
       const hasInstants = row.spans.some(s => s.instant)
       const isMixed = hasBar && hasInstants
+      const dimFactor = hasMatchFocus && !isMatched && !isRowActive ? 0.58 : 1
 
       // 1. Continuous duration bars (thin lower ribbon when row also has trigger instants)
-      const barH = isMixed ? 4 : 5
-      const barY = isMixed ? cy + 2.5 : y0 + (FX_ROW_H - barH) / 2
+      const barH = isMixed ? 4 : rowHeight <= 22 ? 4.5 : 5.5
+      const barY = isMixed ? cy + 2.5 : y0 + (rowHeight - barH) / 2
+      ctx.fillStyle = colorHex
       for (let gi = 0; gi < row.spans.length; gi++) {
         const g = row.spans[gi]
         if (g.instant) continue
@@ -2108,24 +2513,23 @@ export function PixiEffectsCanvas({
         const x0 = clamp(((g.start - start) / span) * width, 0, width)
         const x1 = clamp(((g.end - start) / span) * width, 0, width)
         const w = Math.max(2, x1 - x0)
-        spansGfx
-          .roundRect(x0, barY, w, barH, barH / 2)
-          .fill({
-            color,
-            alpha: isMixed
-              ? isHov
-                ? 0.85
-                : isRowActive
-                  ? 0.55
-                  : row.isLit
-                    ? 0.42
-                    : 0.25
-              : isHov || isRowActive
-                ? 1
-                : row.isLit
-                  ? 0.88
-                  : 0.45,
-          })
+        const baseAlpha = isMixed
+          ? isHov
+            ? 0.88
+            : isRowActive || isMatched
+              ? 0.58
+              : row.isLit
+                ? 0.42
+                : 0.25
+          : isHov || isRowActive || isMatched
+            ? 0.96
+            : row.isLit
+              ? 0.86
+              : 0.46
+        ctx.globalAlpha = baseAlpha * dimFactor
+        ctx.beginPath()
+        ctx.roundRect(x0, barY, w, barH, barH / 2)
+        ctx.fill()
       }
 
       // 2. Instant trigger markers (ALL visible triggers rendered — never suppressed on mixed rows)
@@ -2145,80 +2549,94 @@ export function PixiEffectsCanvas({
         const dense = minGap < 10
         for (const { gi, cx } of visibleInstants) {
           const isHov = hovered?.rowIdx === ri && hovered.spanIdx === gi
-          const markColor = isHov ? pointerColor : color
+          const markHex = isHov ? pointerColor : colorHex
+          ctx.fillStyle = markHex
+          ctx.strokeStyle = markHex
           if (isMixed) {
             if (dense) {
-              spansGfx
-                .moveTo(cx, cy + 2.5)
-                .lineTo(cx, cy - 5.5)
-                .stroke({
-                  width: isHov ? 2.2 : 1.5,
-                  color: markColor,
-                  alpha: isHov ? 1 : isRowActive ? 0.96 : 0.86,
-                })
+              ctx.globalAlpha = (isHov ? 1 : isRowActive || isMatched ? 0.96 : 0.86) * dimFactor
+              ctx.lineWidth = isHov ? 2.2 : 1.5
+              ctx.beginPath()
+              ctx.moveTo(cx, cy + 2.5)
+              ctx.lineTo(cx, cy - 5.5)
+              ctx.stroke()
               if (isHov) {
-                spansGfx.circle(cx, cy - 5.5, 1.6).fill({ color: markColor, alpha: 1 })
+                ctx.beginPath()
+                ctx.arc(cx, cy - 5.5, 1.6, 0, Math.PI * 2)
+                ctx.fill()
               }
             } else {
               const dy = cy - 2.5
-              const r = isHov ? 4.6 : 3.5
-              spansGfx
-                .moveTo(cx, cy + 2.5)
-                .lineTo(cx, cy - 2)
-                .stroke({ width: 1.2, color: markColor, alpha: isHov ? 1 : 0.72 })
-              spansGfx
-                .poly([cx, dy - r, cx + r, dy, cx, dy + r, cx - r, dy])
-                .fill({ color: markColor, alpha: isHov || isRowActive ? 1 : 0.94 })
+              const r = isHov ? 4.4 : 3.4
+              ctx.globalAlpha = (isHov ? 1 : 0.72) * dimFactor
+              ctx.lineWidth = 1.2
+              ctx.beginPath()
+              ctx.moveTo(cx, cy + 2.5)
+              ctx.lineTo(cx, cy - 2)
+              ctx.stroke()
+              ctx.globalAlpha = (isHov || isRowActive || isMatched ? 1 : 0.94) * dimFactor
+              ctx.beginPath()
+              ctx.moveTo(cx, dy - r)
+              ctx.lineTo(cx + r, dy)
+              ctx.lineTo(cx, dy + r)
+              ctx.lineTo(cx - r, dy)
+              ctx.closePath()
+              ctx.fill()
             }
           } else if (dense) {
-            spansGfx
-              .moveTo(cx, cy - 5.5)
-              .lineTo(cx, cy + 5.5)
-              .stroke({
-                width: isHov ? 2.2 : 1.6,
-                color: markColor,
-                alpha: isHov || isRowActive ? 1 : row.isLit ? 0.9 : 0.82,
-              })
+            ctx.globalAlpha = (isHov || isRowActive || isMatched ? 1 : row.isLit ? 0.9 : 0.82) * dimFactor
+            ctx.lineWidth = isHov ? 2.2 : 1.6
+            ctx.beginPath()
+            ctx.moveTo(cx, cy - 5.5)
+            ctx.lineTo(cx, cy + 5.5)
+            ctx.stroke()
           } else {
-            const r = isHov ? 5.2 : 4.2
-            spansGfx
-              .poly([cx, cy - r, cx + r, cy, cx, cy + r, cx - r, cy])
-              .fill({ color: markColor, alpha: isHov || isRowActive ? 1 : row.isLit ? 0.94 : 0.82 })
+            const r = isHov ? 5 : 4
+            ctx.globalAlpha = (isHov || isRowActive || isMatched ? 1 : row.isLit ? 0.94 : 0.82) * dimFactor
+            ctx.beginPath()
+            ctx.moveTo(cx, cy - r)
+            ctx.lineTo(cx + r, cy)
+            ctx.lineTo(cx, cy + r)
+            ctx.lineTo(cx - r, cy)
+            ctx.closePath()
+            ctx.fill()
           }
         }
       }
     }
 
+    ctx.globalAlpha = 1
     if (f >= start && f <= end) {
       const nx = ((f - start) / span) * width
-      needleGfx
-        .moveTo(nx, 0)
-        .lineTo(nx, height)
-        .stroke({ width: 1.5, color: pointerColor, alpha: 0.92 })
+      ctx.strokeStyle = pointerColor
+      ctx.globalAlpha = 0.95
+      ctx.lineWidth = 2
+      ctx.beginPath()
+      ctx.moveTo(nx, 0)
+      ctx.lineTo(nx, height)
+      ctx.stroke()
+      ctx.globalAlpha = 1
     }
-
-    app.renderer.render(app.stage)
-  }
-
-  useEffect(() => {
-    drawRef.current()
   }, [
     width,
     height,
+    rowHeight,
     rowsMeta,
     total,
     start,
+    end,
     span,
     f,
     hovered,
     hoveredRowKey,
     focusedRowKey,
+    matchedRowKeys,
     dark,
   ])
 
   function hitTestFx(localX: number, localY: number): Extract<HoverTarget, { kind: 'fx' }> | null {
     if (width <= 0 || !rowsMeta.length) return null
-    const ri = clamp(Math.floor(localY / FX_ROW_H), 0, rowsMeta.length - 1)
+    const ri = clamp(Math.floor(localY / rowHeight), 0, rowsMeta.length - 1)
     const row = rowsMeta[ri]
     const hasBar = row.spans.some(s => !s.instant)
     // Pick nearest instant trigger within 6px (all triggers remain hoverable/clickable)
@@ -2293,6 +2711,7 @@ export function PixiEffectsCanvas({
             drag.moved = true
             setDragging(true)
             setTooltip(null)
+            hoverBus?.emit(null)
           }
           if (drag.moved) {
             const nextStart = panViewport(drag.initialStart, span, total, dx, width)
@@ -2300,8 +2719,10 @@ export function PixiEffectsCanvas({
           }
           return
         }
+        const pointerFrame = clamp(Math.floor(start + (x / width) * span), 0, Math.max(0, total - 1))
+        hoverBus?.emit(pointerFrame)
         const ri = rowsMeta.length
-          ? clamp(Math.floor(y / FX_ROW_H), 0, rowsMeta.length - 1)
+          ? clamp(Math.floor(y / rowHeight), 0, rowsMeta.length - 1)
           : -1
         const nextRowKey = ri >= 0 ? rowsMeta[ri].rowKey : null
         if (nextRowKey !== lastHoverRowKeyRef.current) {
@@ -2313,9 +2734,9 @@ export function PixiEffectsCanvas({
         if (target) {
           const rect = hostRef.current?.getBoundingClientRect()
           if (rect) {
-            const rowTop = rect.top + target.rowIdx * FX_ROW_H
-            const rowBottom = rowTop + FX_ROW_H
-            const below = rowTop < 64
+            const rowTop = rect.top + target.rowIdx * rowHeight
+            const rowBottom = rowTop + rowHeight
+            const below = rowTop < 64 || target.rowIdx === 0
             const ty = below ? rowBottom + 6 : rowTop - 6
             const vw = typeof window !== 'undefined' ? window.innerWidth : 1200
             const pad = Math.min(200, vw / 2)
@@ -2332,8 +2753,7 @@ export function PixiEffectsCanvas({
           setTooltip(null)
         }
         if (hoverFollow && e.pointerType !== 'touch') {
-          const frame = clamp(Math.floor(start + (x / width) * span), 0, Math.max(0, total - 1))
-          onInspectFrame(frame, ri >= 0 ? rowsMeta[ri].rowKey : null)
+          onInspectFrame(pointerFrame, ri >= 0 ? rowsMeta[ri].rowKey : null)
         }
       }}
       onPointerUp={e => {
@@ -2350,7 +2770,7 @@ export function PixiEffectsCanvas({
         if (target) {
           onInspectFrame(target.jumpFrame, target.rowKey)
         } else {
-          const ri = clamp(Math.floor(y / FX_ROW_H), 0, Math.max(0, rowsMeta.length - 1))
+          const ri = clamp(Math.floor(y / rowHeight), 0, Math.max(0, rowsMeta.length - 1))
           const frame = clamp(Math.floor(start + (x / width) * span), 0, Math.max(0, total - 1))
           onInspectFrame(frame, rowsMeta[ri]?.rowKey ?? null)
         }
@@ -2363,6 +2783,7 @@ export function PixiEffectsCanvas({
         if (!dragRef.current) {
           setHovered(null)
           setTooltip(null)
+          hoverBus?.emit(null)
           if (lastHoverRowKeyRef.current !== null) {
             lastHoverRowKeyRef.current = null
             onHoverRowChange?.(null)
@@ -2370,6 +2791,8 @@ export function PixiEffectsCanvas({
         }
       }}
     >
+      <canvas ref={canvasRef} className="block h-full w-full" />
+      <CrosshairLine hoverBus={hoverBus} start={start} span={span} />
       <TimelineTooltip tooltip={dragging ? null : tooltip} />
     </div>
   )

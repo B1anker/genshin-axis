@@ -1,7 +1,9 @@
 import React, { useMemo } from 'react'
+import { ChevronLeft, ChevronRight, Sparkle } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { ElementIcon } from './PartyArt'
 import { abilityName } from '@public/ability-names.ts'
-import { hitKind, hitSourceLabel, hitSourceName } from '@public/bonuses.ts'
+import { hitKind, hitLabel, hitSourceLabel, hitSourceName } from '@public/bonuses.ts'
 import { damageFormula } from '@public/hit-formula.ts'
 import { elementNames, fmt, reactions } from '@public/ui.ts'
 
@@ -47,6 +49,10 @@ export function HitBreakdownCard({
   frame = hit.frame,
   chars,
   names,
+  hasPrev = false,
+  hasNext = false,
+  onPrevHit,
+  onNextHit,
   onSelectHit,
   onDetail,
 }: {
@@ -56,41 +62,71 @@ export function HitBreakdownCard({
   frame?: number
   chars: any[]
   names: string[]
+  hasPrev?: boolean
+  hasNext?: boolean
+  onPrevHit?: () => void
+  onNextHit?: () => void
   onSelectHit?: (h: any) => void
   onDetail: () => void
 }) {
   const kind = hitKind(hit)
+  const stellar = kind === 'stellar'
+  const hitElement = hit.element || chars[hit.index]?.element
   const formula: any = useMemo(() => damageFormula(hit, names), [hit, names])
   const actorName = hit.shared ? '多人共算' : names[hit.index]
-  const sourceTitle =
-    reactions[hit.ability] ||
-    (kind === 'ordinary'
-      ? hitSourceName(hit, chars[hit.index])
-      : abilityName(chars[hit.index]?.id, hit.ability, hit.tag))
+  const sourceTitle = !hit.shared && kind === 'ordinary'
+    ? hitSourceName(hit, chars[hit.index]) +
+      (reactions[hit.reaction] ? ' · ' + reactions[hit.reaction] : '')
+    : reactions[hit.ability] ||
+      (kind === 'ordinary'
+        ? hitSourceName(hit, chars[hit.index])
+        : hitLabel(hit) || abilityName(chars[hit.index]?.id, hit.ability, hit.tag))
 
   return (
     <div className="text-xs">
-      {/* Merged compact top bar */}
+      {/* Merged hit readout + navigation + multi-hit switcher */}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+        {(onPrevHit || onNextHit) && (
+          <div className="inline-flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              aria-label="上一命中帧"
+              title="上一命中帧 (快捷键 [)"
+              disabled={!hasPrev}
+              onClick={onPrevHit}
+              className="inline-grid size-7 place-items-center rounded-md border border-border bg-background text-foreground transition-colors hover:border-primary/50 hover:bg-accent hover:text-primary disabled:opacity-35"
+            >
+              <ChevronLeft className="size-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="下一命中帧"
+              title="下一命中帧 (快捷键 ])"
+              disabled={!hasNext}
+              onClick={onNextHit}
+              className="inline-grid size-7 place-items-center rounded-md border border-border bg-background text-foreground transition-colors hover:border-primary/50 hover:bg-accent hover:text-primary disabled:opacity-35"
+            >
+              <ChevronRight className="size-4" />
+            </button>
+          </div>
+        )}
+
         <button
           type="button"
           onClick={onDetail}
           title="查看代入公式与复算差值"
-          className="shrink-0 cursor-pointer rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-primary transition-colors hover:bg-primary/15"
+          className="shrink-0 cursor-pointer rounded-md bg-accent px-2 py-0.5 text-[11.5px] font-semibold tabular-nums text-accent-foreground transition-colors hover:brightness-95"
         >
           {clock(frame)} · {frame} 帧
         </button>
 
-        <div className="flex min-w-0 items-center gap-1.5">
-          {!hit.shared && chars[hit.index]?.element && (
-            <i
-              className={cn(
-                chars[hit.index].element,
-                'size-2 shrink-0 rounded-full bg-[var(--tone,#087e79)]'
-              )}
-            />
-          )}
-          <span className="truncate text-[13px] font-semibold text-foreground">
+        <div className={cn('flex min-w-0 items-center gap-1.5', hitElement)}>
+          {stellar ? (
+            <Sparkle aria-hidden="true" className="size-3.5 shrink-0 text-[var(--tone,var(--primary))]" fill="currentColor" />
+          ) : hitElement ? (
+            <ElementIcon element={hitElement} className="size-3.5 shrink-0" />
+          ) : null}
+          <span className="truncate text-[13.5px] font-semibold text-foreground">
             {actorName} · {sourceTitle}
           </span>
         </div>
@@ -99,7 +135,7 @@ export function HitBreakdownCard({
           目标 {hit.target}
         </span>
         {hit.crit && (
-          <span className="shrink-0 rounded-md border border-amber-300/70 bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-300">
+          <span className="shrink-0 rounded-md border border-amber-400/50 bg-amber-500/12 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
             暴击
           </span>
         )}
@@ -109,42 +145,58 @@ export function HitBreakdownCard({
           </span>
         )}
 
-        {hits.length > 1 && onSelectHit && (
-          <div className="flex min-w-0 max-w-full items-center gap-1 overflow-x-auto overflow-y-hidden rounded-lg bg-muted/80 p-0.5 thin-scrollbar">
-            {hits.map((h, hi) => {
-              const active = hi === selectedHit
-              return (
-                <button
-                  key={hi}
-                  type="button"
-                  aria-pressed={active}
-                  aria-label={`${names[h.index]} · ${hitSourceLabel(h, chars[h.index])} · 目标 ${h.target} · ${fmt(h.damage)}`}
-                  onClick={() => onSelectHit(h)}
-                  className={cn(
-                    'cursor-pointer whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors',
-                    active
-                      ? 'bg-primary text-primary-foreground shadow-xs'
-                      : 'text-muted-foreground hover:bg-card hover:text-foreground'
-                  )}
-                >
-                  {hi + 1} · {hitSourceLabel(h, chars[h.index])} {fmt(h.damage)}
-                </button>
-              )
-            })}
-          </div>
-        )}
-
-        <button
-          type="button"
-          onClick={onDetail}
-          className="ml-auto shrink-0 cursor-pointer rounded-lg bg-primary/8 px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/15"
-        >
-          完整公式 ›
-        </button>
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={onDetail}
+            title="点击查看完整代入公式与复算差值"
+            className={cn(
+              hitElement,
+              'cursor-pointer font-serif text-lg font-bold italic leading-none tabular-nums text-[var(--tone,var(--primary))] hover:underline'
+            )}
+          >
+            {fmt(hit.damage)}
+          </button>
+          <button
+            type="button"
+            onClick={onDetail}
+            className="cursor-pointer rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/18"
+          >
+            完整公式 ›
+          </button>
+        </div>
       </div>
 
-      {/* Centered, upscaled formula tray */}
-      <div className="mt-2.5">
+      {hits.length > 1 && onSelectHit && (
+        <div className="mt-1.5 flex min-w-0 max-w-full items-center gap-1 overflow-x-auto overflow-y-hidden rounded-lg bg-muted/75 p-0.5 thin-scrollbar">
+          <span className="shrink-0 px-1.5 text-[10.5px] text-muted-foreground">
+            同帧 {hits.length} 击
+          </span>
+          {hits.map((h, hi) => {
+            const active = hi === selectedHit
+            return (
+              <button
+                key={hi}
+                type="button"
+                aria-pressed={active}
+                aria-label={`${names[h.index]} · ${hitSourceLabel(h, chars[h.index])} · 目标 ${h.target} · ${fmt(h.damage)}`}
+                onClick={() => onSelectHit(h)}
+                className={cn(
+                  'cursor-pointer whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors',
+                  active
+                    ? 'bg-primary text-primary-foreground shadow-xs'
+                    : 'text-muted-foreground hover:bg-card hover:text-foreground'
+                )}
+              >
+                {hi + 1} · {hitSourceLabel(h, chars[h.index])} {fmt(h.damage)}
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      {/* Centered formula tray */}
+      <div className="mt-2">
         {formula.stages?.length > 0 ? (
           <div
             role="button"
@@ -157,7 +209,7 @@ export function HitBreakdownCard({
               }
             }}
             title="点击查看完整代入公式与复算差值"
-            className="group cursor-pointer overflow-x-auto overflow-y-hidden rounded-xl border border-border/60 bg-muted/45 px-3 py-2.5 transition-colors hover:border-primary/35 hover:bg-muted/65 thin-scrollbar"
+            className="group cursor-pointer overflow-x-auto overflow-y-hidden rounded-xl border border-border/70 bg-muted/45 px-3 py-2 transition-colors hover:border-primary/40 hover:bg-muted/70 thin-scrollbar"
           >
             <div className="mx-auto flex w-fit items-center gap-1.5 sm:gap-2">
               {formula.stages.map((stage: any, idx: number) => (
@@ -169,26 +221,26 @@ export function HitBreakdownCard({
                   )}
                   <div
                     title={stageTooltip(stage, idx, hit)}
-                    className="min-w-[68px] shrink-0 rounded-lg border border-border/80 bg-card px-3 py-1.5 text-center shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors group-hover:border-border"
+                    className="min-w-[64px] shrink-0 rounded-lg border border-border/80 bg-card px-2.5 py-1 text-center shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors group-hover:border-border"
                   >
-                    <div className="text-[11px] leading-tight text-muted-foreground">{stage.label}</div>
-                    <div className="mt-0.5 text-sm font-semibold leading-tight tabular-nums text-foreground">
+                    <div className="text-[10.5px] leading-tight text-muted-foreground">{stage.label}</div>
+                    <div className="mt-0.5 text-[13px] font-semibold leading-tight tabular-nums text-foreground">
                       {formatStageValue(stage.operand?.value, idx === 0, stage.op)}
                     </div>
                   </div>
                 </React.Fragment>
               ))}
               <span className="shrink-0 select-none px-0.5 text-sm font-semibold text-muted-foreground">=</span>
-              <div className="min-w-[88px] shrink-0 rounded-lg border border-primary/25 bg-accent px-3.5 py-1.5 text-center shadow-[0_1px_2px_rgba(8,126,121,0.06)]">
+              <div className="min-w-[84px] shrink-0 rounded-lg border border-primary/25 bg-accent px-3 py-1 text-center shadow-[0_1px_2px_rgba(8,126,121,0.06)]">
                 <div className="text-[10px] font-medium leading-tight text-accent-foreground/80">最终伤害</div>
-                <div className="mt-0.5 text-[15px] font-bold leading-tight tabular-nums text-accent-foreground">
+                <div className="mt-0.5 text-sm font-bold leading-tight tabular-nums text-accent-foreground">
                   {fmt(hit.damage)}
                 </div>
               </div>
             </div>
           </div>
         ) : (
-          <div className="flex min-h-[64px] items-center justify-center rounded-xl border border-border/60 bg-muted/45 px-3 text-xs text-muted-foreground">
+          <div className="flex min-h-[54px] items-center justify-center rounded-xl border border-border/60 bg-muted/45 px-3 text-xs text-muted-foreground">
             {formula.limits?.length ? formula.limits.join(' ') : '缺少本击计算记录'}
           </div>
         )}
