@@ -1686,6 +1686,7 @@ export function TimelineView({
                   className={cn(
                     'col-start-1 rotation-member relative border-r border-border/60',
                     c.element,
+                    i % 2 === 1 && 'bg-foreground/[0.02]',
                     activeSeal && 'rotation-member-sealed',
                     isSelectedChar && 'bg-accent/70',
                     !isSelectedChar && !activeSeal && isOwnerHl && 'bg-primary/[0.07]'
@@ -1754,7 +1755,10 @@ export function TimelineView({
             {hasSharedHits && (
               <div
                 ref={sharedRowRef}
-                className="col-start-1 flex items-center justify-end border-r border-border/60 pr-2.5 text-xs font-medium text-muted-foreground shadow-[inset_0_-1px_0_var(--track-rule)]"
+                className={cn(
+                  'col-start-1 flex items-center justify-end border-r border-border/60 pr-2.5 text-xs font-medium text-muted-foreground',
+                  chars.length % 2 === 1 && 'bg-foreground/[0.02]'
+                )}
                 style={{ height: sharedLaneHeight + 'px' }}
               >
                 共算反应
