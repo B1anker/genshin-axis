@@ -147,6 +147,8 @@ pub mod icd_tag {
     pub const ELEMENTAL_BURST_ANEMO: u32 = 39;
     pub const LYNEY_END_BOOM: u32 = 40;
     pub const LYNEY_END_BOOM_ENHANCED: u32 = 41;
+    pub const FURINA_CHEVALMARIN: u32 = 42;
+    pub const FURINA_USHER: u32 = 43;
 }
 
 pub mod icd_group {
@@ -173,7 +175,8 @@ pub mod icd_group {
     pub const CHEVREUSE_BURST_MINES: usize = 20;
     pub const NAVIA_BURST: usize = 21;
     pub const LYNEY_EXTRA: usize = 22;
-    pub const COUNT: usize = 23;
+    pub const FURINA_SALON: usize = 23;
+    pub const COUNT: usize = 24;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -188,6 +191,7 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::CHEVREUSE_BURST_MINES => 180,
         icd_group::NAVIA_BURST => 720,
         icd_group::LYNEY_EXTRA => 60,
+        icd_group::FURINA_SALON => 1800,
         icd_group::CHASCA_BURST => 90,
         icd_group::CHASCA_SHADOWHUNT => 90,
         icd_group::CHASCA_SHINING => 90,
@@ -255,7 +259,8 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
         icd_group::JAHODA_BURST => {
             if val < 20 && val % 4 == 0 { 1.0 } else { 0.0 }
         }
-        icd_group::CHARLOTTE_MARK | icd_group::JAHODA_CONS => {
+        icd_group::CHARLOTTE_MARK | icd_group::JAHODA_CONS | icd_group::FURINA_SALON => {
+            if group == icd_group::FURINA_SALON { return if val < 24 && val % 2 == 0 { 1.0 } else { 0.0 }; }
             if val < 10 && val % 2 == 0 { 1.0 } else { 0.0 }
         }
         _ => 1.0,

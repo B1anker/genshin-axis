@@ -8,6 +8,7 @@ pub mod charlotte;
 pub mod chevreuse;
 pub mod common;
 pub mod freminet;
+pub mod furina;
 pub mod gaming;
 pub mod columbina;
 pub mod flins;
@@ -157,6 +158,14 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(lyney::LyneyKit));
+            }
+            "furina" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(furina::FurinaKit));
             }
             "lynette" => {
                 sim.chars[i].energy_max = 70.0;

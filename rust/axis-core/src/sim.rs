@@ -81,6 +81,7 @@ pub type AttackFn = Box<dyn Fn(&Sim, usize, &AttackInfo, i32, bool) -> Option<St
 pub type EnemyHitHook = Rc<RefCell<dyn FnMut(&mut Sim, &mut AttackEvent, usize)>>;
 pub type ReactFn = Box<dyn Fn(&Sim, usize, &AttackInfo) -> f64>;
 pub type CdFn = Box<dyn Fn(Action) -> f64>;
+pub type HealFn = Box<dyn Fn(&Sim, usize) -> f64>;
 
 pub enum ModKind {
     Status,
@@ -88,6 +89,7 @@ pub enum ModKind {
     Attack(AttackFn),
     ReactBonus(ReactFn),
     Cooldown(CdFn),
+    HealBonus(HealFn),
 }
 
 pub struct Mod {
@@ -1214,6 +1216,9 @@ impl Sim {
         let expiry = if dur == -1 { -1 } else { self.f + dur };
         self.upsert_mod(idx, key, dur, hitlag, expiry, ModKind::Attack(amount), "attack");
     }
+    pub fn add_heal_bonus_mod(&mut self, idx: usize, key: &str, amount: HealFn) {
+        self.upsert_mod(idx, key, -1, false, -1, ModKind::HealBonus(amount), "heal-bonus");
+    }
     pub fn add_attack_mod_owned(&mut self, idx: usize, owner: usize, key: &str, dur: i32, hitlag: bool, amount: AttackFn) {
         let expiry = if dur == -1 { -1 } else { self.f + dur };
         self.upsert_mod_owned(idx, Some(owner), key, dur, hitlag, expiry, ModKind::Attack(amount), "attack");
@@ -1954,7 +1959,7 @@ impl Sim {
                 self.last_stam_use = self.f;
                 self.use_ability(action, params)?;
             }
-            Action::Jump if matches!(self.chars[idx].key.as_str(), "charlotte" | "freminet" | "lynette" | "gaming" | "navia" | "xianyun") => {
+            Action::Jump if matches!(self.chars[idx].key.as_str(), "charlotte" | "freminet" | "lynette" | "gaming" | "navia" | "furina" | "xianyun") => {
                 let boosted = self.mod_active(idx, "xianyun-airborne-buff");
                 let (low, high) = match self.chars[idx].weapon_class {
                     WeaponClass::Sword | WeaponClass::Spear => (5, 9),
@@ -2202,6 +2207,7 @@ impl Sim {
             ("chevreuse", "xingqiu-n0") => 12,
             ("gaming", "xingqiu-n0" | "yelan-n0") => 18,
             ("navia", "xingqiu-n0" | "yelan-n0") => 19,
+            ("furina", "xingqiu-n0") => 13,
             ("lyney", "xingqiu-n0") => 12,
             ("lyney", "yelan-n0") => 5,
             ("aino", "xingqiu-n0") => 24,
@@ -2538,13 +2544,10 @@ impl Sim {
     pub fn heal_bonus(&self, idx: usize) -> f64 {
         let mut amt = 0.0;
         for m in &self.chars[idx].mods {
-            if let ModKind::Stat { affected, amount, .. } = &m.kind {
-                let _ = affected;
-                // HealBonusMod is not used in the prototype team; keep 0.
-                let _ = amount;
+            if let ModKind::HealBonus(amount) = &m.kind {
+                if m.active(self.f) { amt += amount(self, idx); }
             }
         }
-        amt += 0.0;
         amt
     }
 }

@@ -298,8 +298,9 @@ impl Sim {
             self.log_w(calc, "avg_crit_dmg_react", avg * amp_total);
             self.log_w(calc, "target", 0);
         }
-        let max_hp = self.char_max_hp(active).max(1.0);
-        self.chars[active].hp_ratio = (self.chars[active].hp_ratio - damage_after / max_hp).max(0.0);
+        if damage_after > 0.0 {
+            self.drain_hp(active, &info.abil, damage_after);
+        }
     }
 
     pub fn attack_will_land_enemy(&self, e: usize, p: &AttackPattern) -> bool {
