@@ -5,17 +5,8 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
-import {
-  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem,
-} from '@/components/ui/dropdown-menu'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { HitListView } from '@/components/common/HitListView'
 import { TimelineView } from './TimelineView'
@@ -35,7 +26,6 @@ const warningNames = {
 const sortDesc = (a, b) => b[1] - a[1]
 const percentage = (n, total) => (total ? ((100 * n) / total).toFixed(1) + '%' : '0%')
 
-
 function aggregateSeconds(damageArr, duration, bucketFrames) {
   if (!Array.isArray(damageArr) || !duration) return null
   const arr = Array(duration).fill(0)
@@ -47,24 +37,25 @@ function aggregateSeconds(damageArr, duration, bucketFrames) {
 
 export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compact = false }) {
   const [hoverIdx, setHoverIdx] = useState(null)
-  const damage = useMemo(
-    () => aggregateSeconds(best.damage, best.duration, best.bucketFrames) ?? [],
-    [best]
-  )
+  const damage = useMemo(() => aggregateSeconds(best.damage, best.duration, best.bucketFrames) ?? [], [best])
   const baseDamage = useMemo(
     () =>
       baseline?.damage && baseline.duration === best.duration
         ? aggregateSeconds(baseline.damage, baseline.duration, baseline.bucketFrames)
         : null,
-    [baseline, best.duration]
+    [baseline, best.duration],
   )
 
   const max = Math.max(...damage, ...(baseDamage ?? []), 1)
-  const toPoints = arr =>
-    arr.map((v, i) => [(i * 600) / Math.max(1, arr.length - 1), 104 - (100 * v) / max])
+  const toPoints = (arr) => arr.map((v, i) => [(i * 600) / Math.max(1, arr.length - 1), 104 - (100 * v) / max])
   const points = toPoints(damage)
-  const path = 'M' + points.map(p => p.join(',')).join(' L')
-  const basePath = baseDamage ? 'M' + toPoints(baseDamage).map(p => p.join(',')).join(' L') : ''
+  const path = 'M' + points.map((p) => p.join(',')).join(' L')
+  const basePath = baseDamage
+    ? 'M' +
+      toPoints(baseDamage)
+        .map((p) => p.join(','))
+        .join(' L')
+    : ''
 
   const gradientId = React.useId()
   const chart = (
@@ -73,17 +64,18 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
       preserveAspectRatio="none"
       role="img"
       aria-label={`逐秒平均伤害，峰值 ${fmt(max)}`}
-      className={compact ? "lab-spark" : "block h-[87px] w-full overflow-visible"}
+      className={compact ? 'lab-spark' : 'block h-[87px] w-full overflow-visible'}
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor={compact ? "#23c1df" : "#0caa94"} stopOpacity=".29" />
-          <stop offset="1" stopColor={compact ? "#23c1df" : "#0caa94"} stopOpacity=".02" />
+          <stop stopColor={compact ? '#23c1df' : '#0caa94'} stopOpacity=".29" />
+          <stop offset="1" stopColor={compact ? '#23c1df' : '#0caa94'} stopOpacity=".02" />
         </linearGradient>
       </defs>
-      {!compact && [4, 54, 104].map(y => (
-        <path key={y} d={`M0 ${y}h600`} stroke="#d7e1e3" strokeOpacity="0.6" strokeDasharray="4 4" />
-      ))}
+      {!compact &&
+        [4, 54, 104].map((y) => (
+          <path key={y} d={`M0 ${y}h600`} stroke="#d7e1e3" strokeOpacity="0.6" strokeDasharray="4 4" />
+        ))}
       <path d={`${path}L600 104H0Z`} fill={`url(#${gradientId})`} />
       {basePath && (
         <path
@@ -99,7 +91,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
       <path
         d={path}
         fill="none"
-        stroke={compact ? "#15a7bf" : "#0b9789"}
+        stroke={compact ? '#15a7bf' : '#0b9789'}
         strokeWidth={compact ? 1.4 : 2}
         vectorEffect="non-scaling-stroke"
         strokeLinejoin="round"
@@ -118,7 +110,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
       </div>
       <div
         className={cn('relative mt-1 h-[106px] select-none', onJumpSecond && 'cursor-pointer')}
-        onPointerMove={e => {
+        onPointerMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect()
           const x = (e.clientX - rect.left) / rect.width
           const idx = Math.max(0, Math.min(points.length - 1, Math.round(x * (points.length - 1))))
@@ -131,7 +123,7 @@ export function DpsAreaChart({ best, baseline = null, onJumpSecond = null, compa
       >
         {chart}
         <div className="flex justify-between text-[11px] text-muted-foreground">
-          {[0, 0.25, 0.5, 0.75, 1].map(n => (
+          {[0, 0.25, 0.5, 0.75, 1].map((n) => (
             <span key={n}>{dec(n * best.duration)}s</span>
           ))}
         </div>
@@ -162,9 +154,7 @@ function SearchNoteBanner({ data }) {
   const gain = b.dps - firstPass
   const close = gain < (2 * Math.hypot(o.initial.sd, b.sd)) / Math.sqrt(b.iterations)
   const score =
-    gain > 0
-      ? `首轮最佳 ${fmt(firstPass)} → ${fmt(b.dps)} DPS${close ? '，差距较小' : ''}`
-      : '保留首轮最佳手法'
+    gain > 0 ? `首轮最佳 ${fmt(firstPass)} → ${fmt(b.dps)} DPS${close ? '，差距较小' : ''}` : '保留首轮最佳手法'
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-[#eef8f6] px-3.5 py-2 text-[13px] font-medium text-primary">
       <span>配装不变 · {data.ranking.length} 套手法</span>
@@ -203,7 +193,7 @@ function StatsTab({ best, chars }) {
             <TableHeader>
               <TableRow>
                 <TableHead>反应 / 合计</TableHead>
-                {chars.map(c => (
+                {chars.map((c) => (
                   <TableHead key={c.id}>{c.name}</TableHead>
                 ))}
               </TableRow>
@@ -216,10 +206,8 @@ function StatsTab({ best, chars }) {
                     <TableCell>
                       {reactions[key] ?? '其他反应'} · {dec(v)}
                     </TableCell>
-                    {best.characters.map(c => (
-                      <TableCell key={c.id}>
-                        {c.reactions[key] ? dec(c.reactions[key]) : '—'}
-                      </TableCell>
+                    {best.characters.map((c) => (
+                      <TableCell key={c.id}>{c.reactions[key] ? dec(c.reactions[key]) : '—'}</TableCell>
                     ))}
                   </TableRow>
                 ))}
@@ -236,7 +224,7 @@ function StatsTab({ best, chars }) {
           <TableHeader>
             <TableRow>
               <TableHead>统计项</TableHead>
-              {chars.map(c => (
+              {chars.map((c) => (
                 <TableHead key={c.id}>{c.name}</TableHead>
               ))}
             </TableRow>
@@ -244,35 +232,29 @@ function StatsTab({ best, chars }) {
           <TableBody>
             <TableRow>
               <TableCell>战技次数</TableCell>
-              {best.characters.map(c => (
+              {best.characters.map((c) => (
                 <TableCell key={c.id}>{dec(c.actions.skill)}</TableCell>
               ))}
             </TableRow>
             <TableRow>
               <TableCell>爆发次数</TableCell>
-              {best.characters.map(c => (
+              {best.characters.map((c) => (
                 <TableCell key={c.id}>{dec(c.actions.burst)}</TableCell>
               ))}
             </TableRow>
             <TableRow>
               <TableCell>平均结束能量</TableCell>
-              {best.characters.map(c => (
+              {best.characters.map((c) => (
                 <TableCell key={c.id}>
-                  {c.id === 'mavuika'
-                    ? '使用战意'
-                    : c.id === 'skirk'
-                      ? '使用蛇之狡谋'
-                      : dec(c.energy)}
+                  {c.id === 'mavuika' ? '使用战意' : c.id === 'skirk' ? '使用蛇之狡谋' : dec(c.energy)}
                 </TableCell>
               ))}
             </TableRow>
             {fields.map(([label, idx, isPct]) => (
               <TableRow key={label}>
                 <TableCell>{label}</TableCell>
-                {best.characters.map(c => (
-                  <TableCell key={c.id}>
-                    {isPct ? dec(c.snapshot[idx] * 100) + '%' : fmt(c.snapshot[idx])}
-                  </TableCell>
+                {best.characters.map((c) => (
+                  <TableCell key={c.id}>{isPct ? dec(c.snapshot[idx] * 100) + '%' : fmt(c.snapshot[idx])}</TableCell>
                 ))}
               </TableRow>
             ))}
@@ -287,11 +269,7 @@ function StatsTab({ best, chars }) {
         <h3 className="text-[15px] font-semibold">伤害来源 · DPS</h3>
         <div className="divide-y divide-border rounded-xl border border-border bg-white">
           {best.characters.map((c, i) => (
-            <CharacterSourceBreakdown
-              key={c.id}
-              char={chars[i]}
-              charStats={c}
-            />
+            <CharacterSourceBreakdown key={c.id} char={chars[i]} charStats={c} />
           ))}
         </div>
       </div>
@@ -307,9 +285,7 @@ function CharacterSourceBreakdown({ char, charStats }) {
         <span>
           {char.name}　<b className="font-semibold text-primary">{fmt(charStats.dps)}</b>
         </span>
-        <ChevronDown
-          className={cn('size-4 text-muted-foreground transition-transform', open && 'rotate-180')}
-        />
+        <ChevronDown className={cn('size-4 text-muted-foreground transition-transform', open && 'rotate-180')} />
       </CollapsibleTrigger>
       <CollapsibleContent className="bg-muted/30 px-4 pb-3 space-y-1.5">
         {Object.entries(charStats.sources)
@@ -317,7 +293,10 @@ function CharacterSourceBreakdown({ char, charStats }) {
           .map(([k, v]) => {
             const pct = charStats.dps > 0 ? (100 * Number(v)) / charStats.dps : 0
             return (
-              <div key={k} className="grid grid-cols-[minmax(0,1fr)_80px_48px_64px] items-center gap-2 text-[13px] py-0.5">
+              <div
+                key={k}
+                className="grid grid-cols-[minmax(0,1fr)_80px_48px_64px] items-center gap-2 text-[13px] py-0.5"
+              >
                 <span className="truncate">{reactions[k] ?? abilityName(charStats.id, k, undefined)}</span>
                 <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                   <div className="h-full rounded-full bg-primary/70" style={{ width: `${Math.min(100, pct)}%` }} />
@@ -335,16 +314,13 @@ function CharacterSourceBreakdown({ char, charStats }) {
 function RankingTab({ data, chars }) {
   const [copied, setCopied] = useState(false)
   const { ranking: rows, best: b, optimization: o } = data
-  const nameOf = id => chars.find(c => c.id === id)?.name ?? id
-  const missing =
-    o.traced < o.leaders
-      ? `其中 ${o.leaders - o.traced} 套领先手法缺少逐帧记录，只用了常规统计。`
-      : ''
+  const nameOf = (id) => chars.find((c) => c.id === id)?.name ?? id
+  const missing = o.traced < o.leaders ? `其中 ${o.leaders - o.traced} 套领先手法缺少逐帧记录，只用了常规统计。` : ''
   const refined = data.refined - o.timed
   const strategy = refined ? `，调整连段与技能后增加 ${refined} 套` : ''
-  const recovery = rows.find(r => r.kind === 'adaptive')
-  const original = rows.find(r => r.kind !== 'adaptive' && r.kind !== 'policy')
-  const prior = rows.find(r => r.kind !== 'policy')
+  const recovery = rows.find((r) => r.kind === 'adaptive')
+  const original = rows.find((r) => r.kind !== 'adaptive' && r.kind !== 'policy')
+  const prior = rows.find((r) => r.kind !== 'policy')
 
   const pair = (a, c) =>
     dec(a) === dec(c) ? (
@@ -383,16 +359,14 @@ function RankingTab({ data, chars }) {
       </p>
       {recovery && (
         <p className="text-sm">
-          其中 {o.adaptive} 套会根据实时能量、西风冷却和在途球调整动作。动态补能最高{' '}
-          {fmt(recovery.dps)} DPS，原手法最高 {fmt(original.dps)} DPS。
+          其中 {o.adaptive} 套会根据实时能量、西风冷却和在途球调整动作。动态补能最高 {fmt(recovery.dps)} DPS，原手法最高{' '}
+          {fmt(original.dps)} DPS。
         </p>
       )}
       {o.policy > 0 && prior && (
         <p className="text-sm">
           排轴器 V2 另比较了 {o.policy} 套起手、增益、站场和收尾策略。
-          {b.dps > prior.dps
-            ? `最高平均 DPS 从 ${fmt(prior.dps)} 提高到 ${fmt(b.dps)}。`
-            : '保留前一阶段的最佳手法。'}
+          {b.dps > prior.dps ? `最高平均 DPS 从 ${fmt(prior.dps)} 提高到 ${fmt(b.dps)}。` : '保留前一阶段的最佳手法。'}
         </p>
       )}
 
@@ -417,7 +391,7 @@ function RankingTab({ data, chars }) {
                   <TableCell>{pair(prev.actions.burst, c.actions.burst)}</TableCell>
                   <TableCell className="text-left whitespace-normal">
                     {keys.length
-                      ? keys.map(k => (
+                      ? keys.map((k) => (
                           <span key={k} className="mr-3.5 inline-block whitespace-nowrap">
                             {reactions[k] ?? k} {pair(prev.reactions[k], c.reactions[k])}
                           </span>
@@ -436,7 +410,7 @@ function RankingTab({ data, chars }) {
         <p className="text-xs text-muted-foreground">
           {data.close ? '前两名差距在约两倍合并标准误内，排名可能随抽样改变。' : ''}
           结果只代表本轮候选。表中列出循环中的队友顺序，开局动作和实际回切以时间轴为准。
-          {chars.some(c => c.id === 'danica') && '达妮卡的战技次数包含切入时自动触发的护持之志。'}
+          {chars.some((c) => c.id === 'danica') && '达妮卡的战技次数包含切入时自动触发的护持之志。'}
         </p>
         <Table>
           <TableHeader>
@@ -488,19 +462,19 @@ function RankingTab({ data, chars }) {
           <details className="text-xs text-muted-foreground">
             <summary className="cursor-pointer">排轴诊断种子与单场结果</summary>
             <ul className="mt-1 space-y-1">
-              {data.optimization.diagnostics.map(d => (
+              {data.optimization.diagnostics.map((d) => (
                 <li key={d.driver}>
-                  {chars.find(c => c.id === d.driver)?.name ?? d.driver} · {d.seed}
+                  {chars.find((c) => c.id === d.driver)?.name ?? d.driver} · {d.seed}
                   {d.failed ? '（诊断失败）' : !d.traced ? '（无完整记录）' : ''}
                 </li>
               ))}
-              <li>时间轴单场 DPS {fmt(data.sample.dps)} · 总伤害 {fmt(data.sample.totalDamage)}</li>
+              <li>
+                时间轴单场 DPS {fmt(data.sample.dps)} · 总伤害 {fmt(data.sample.totalDamage)}
+              </li>
             </ul>
           </details>
         )}
-        <pre className="overflow-auto rounded-xl bg-[#f3f6f7] p-4 text-xs leading-relaxed">
-          {data.config}
-        </pre>
+        <pre className="overflow-auto rounded-xl bg-[#f3f6f7] p-4 text-xs leading-relaxed">{data.config}</pre>
       </div>
     </div>
   )
@@ -514,30 +488,27 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
 
   const ranked = useMemo(
     () => b.characters.map((c, i) => ({ ...c, meta: chars[i] })).sort((x, y) => y.dps - x.dps),
-    [b.characters, chars]
+    [b.characters, chars],
   )
   const baselineCharMap = useMemo(
-    () => new Map<string, any>((baseline?.characters ?? []).map(c => [c.id, c])),
-    [baseline]
+    () => new Map<string, any>((baseline?.characters ?? []).map((c) => [c.id, c])),
+    [baseline],
   )
-  const driver = ranked.find(c => c.id === b.driver)
+  const driver = ranked.find((c) => c.id === b.driver)
   const diff = baseline?.dps ? b.dps / baseline.dps - 1 : null
 
-  const rival = data.ranking.find(r => r.driver !== b.driver)
+  const rival = data.ranking.find((r) => r.driver !== b.driver)
   const carry = ranked[0]
   const high = carry.meta
   const rivalDiff = rival ? b.dps - rival.dps : 0
   const similar = rival && rivalDiff < (2 * Math.hypot(rival.sd, b.sd)) / Math.sqrt(b.iterations)
   const comparison = rival
-    ? `与${chars.find(c => c.id === rival.driver).name}站场的最佳候选相比，队伍平均 DPS 高 ${fmt(rivalDiff)}。${similar ? '两者很接近，排名可能随抽样变化。' : ''}`
+    ? `与${chars.find((c) => c.id === rival.driver).name}站场的最佳候选相比，队伍平均 DPS 高 ${fmt(rivalDiff)}。${similar ? '两者很接近，排名可能随抽样变化。' : ''}`
     : ''
-  const focus =
-    high.id !== driver.id
-      ? `${high.name}贡献了全队 ${percentage(carry.dps, b.dps)} 的伤害。`
-      : ''
+  const focus = high.id !== driver.id ? `${high.name}贡献了全队 ${percentage(carry.dps, b.dps)} 的伤害。` : ''
   const warns = Object.keys(b.warnings)
-    .filter(k => b.warnings[k] === true)
-    .map(k => warningNames[k] ?? k)
+    .filter((k) => b.warnings[k] === true)
+    .map((k) => warningNames[k] ?? k)
 
   const tabLabels = {
     overview: '伤害总览',
@@ -572,7 +543,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
       <Tabs value={activeTab} onValueChange={setTab} className="gap-0">
         <div className="lab-reports-bar">
           <TabsList aria-label="模拟结果" className="lab-tabs">
-            {['timeline', ...(traceAvailable ? ['energy'] : []), 'hits'].map(key => (
+            {['timeline', ...(traceAvailable ? ['energy'] : []), 'hits'].map((key) => (
               <TabsTrigger key={key} value={key}>
                 {activeTab === key && <img src="/lab-star.webp" alt="" />}
                 {tabLabels[key]}
@@ -587,7 +558,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              {otherTabs.map(key => (
+              {otherTabs.map((key) => (
                 <DropdownMenuItem key={key} onSelect={() => setTab(key)}>
                   {tabLabels[key]}
                 </DropdownMenuItem>
@@ -620,7 +591,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                       <span
                         className={cn(
                           'ml-1.5 align-super text-xs font-semibold',
-                          diff < 0 ? 'text-[#b64429]' : 'text-primary'
+                          diff < 0 ? 'text-[#b64429]' : 'text-primary',
                         )}
                       >
                         {diff > 0 ? '+' : ''}
@@ -640,7 +611,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                 <DpsAreaChart
                   best={b}
                   baseline={baseline}
-                  onJumpSecond={sec => jumpToTimeline(sec * 60, 'all', null)}
+                  onJumpSecond={(sec) => jumpToTimeline(sec * 60, 'all', null)}
                 />
               </Card>
 
@@ -659,7 +630,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                       <span>伤害占比</span>
                       <span className="text-right">DPS</span>
                     </div>
-                    {ranked.map(c => {
+                    {ranked.map((c) => {
                       const share = percentage(c.dps, b.dps)
                       const baseChar = baselineCharMap.get(c.id)
                       const charDiff = baseChar?.dps > 0 ? c.dps / baseChar.dps - 1 : null
@@ -668,7 +639,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                           key={c.id}
                           className={cn(
                             c.meta.element,
-                            'grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 min-h-11 py-1 text-[13px]'
+                            'grid grid-cols-[1.35fr_.75fr_1.4fr_.85fr] items-center gap-2.5 min-h-11 py-1 text-[13px]',
                           )}
                         >
                           <div className="flex min-w-0 items-center gap-2">
@@ -696,7 +667,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                               <small
                                 className={cn(
                                   'block text-[10px] font-medium',
-                                  charDiff < 0 ? 'text-[#b64429]' : 'text-primary'
+                                  charDiff < 0 ? 'text-[#b64429]' : 'text-primary',
                                 )}
                               >
                                 {charDiff > 0 ? '+' : ''}
@@ -720,12 +691,12 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
           >
             <TimelineView
               sample={data.sample}
-              shares={Object.fromEntries(ranked.map(c => [c.id, b.dps ? 100 * c.dps / b.dps : 0]))}
+              shares={Object.fromEntries(ranked.map((c) => [c.id, b.dps ? (100 * c.dps) / b.dps : 0]))}
               chars={chars}
               seconds={b.duration}
               embedLedgers={false}
               jumpRequest={jumpReq}
-              onOpenLedgerTab={targetTab => setTab(targetTab)}
+              onOpenLedgerTab={(targetTab) => setTab(targetTab)}
             />
             <div className="mx-auto max-w-7xl p-4 space-y-3">
               <div className="flex flex-wrap items-start gap-2">
@@ -773,7 +744,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                 sample={data.sample}
                 chars={chars}
                 standalone
-                onJump={frame => jumpToTimeline(frame, 'energy', 'energy')}
+                onJump={(frame) => jumpToTimeline(frame, 'energy', 'energy')}
               />
             </TabsContent>
           )}
@@ -802,7 +773,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
           <TabsContent value="hits">
             <HitListView
               sample={data.sample}
-              names={chars.map(c => c.name)}
+              names={chars.map((c) => c.name)}
               chars={chars}
               onJumpToFrame={(frame, hit) => jumpToTimeline(frame, 'all', 'hits', hit)}
             />

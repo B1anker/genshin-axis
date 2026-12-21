@@ -12,17 +12,19 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   worker: {
     format: 'es',
-    plugins: () => [{
-      name: 'axis-formula-data',
-      load(id) {
-        if (id === normalizePath(resolve(root, 'lib/active-formulas.ts'))) {
-          return 'export default { characters: {}, weapons: {} }'
-        }
-        if (id === normalizePath(resolve(root, 'lib/formula-data.ts'))) {
-          return 'export default ' + JSON.stringify(formulaData)
-        }
+    plugins: () => [
+      {
+        name: 'axis-formula-data',
+        load(id) {
+          if (id === normalizePath(resolve(root, 'lib/active-formulas.ts'))) {
+            return 'export default { characters: {}, weapons: {} }'
+          }
+          if (id === normalizePath(resolve(root, 'lib/formula-data.ts'))) {
+            return 'export default ' + JSON.stringify(formulaData)
+          }
+        },
       },
-    }],
+    ],
     rollupOptions: {
       output: {
         entryFileNames: 'ui-asset-[name]-[hash].mjs',
@@ -54,9 +56,7 @@ export default defineConfig({
         entryFileNames: '[name].mjs',
         chunkFileNames(chunkInfo) {
           const safe = chunkInfo.name.replace(/[^a-z0-9_-]/gi, '-').toLowerCase()
-          return safe.startsWith('ui-') || safe === 'rolldown-runtime'
-            ? `${safe}.mjs`
-            : `ui-chunk-${safe}.mjs`
+          return safe.startsWith('ui-') || safe === 'rolldown-runtime' ? `${safe}.mjs` : `ui-chunk-${safe}.mjs`
         },
         manualChunks(id) {
           if (id.includes('node_modules/pixi.js')) return 'ui-pixi'
@@ -66,7 +66,7 @@ export default defineConfig({
         },
         assetFileNames(assetInfo) {
           const names = assetInfo.names ?? (assetInfo.name ? [assetInfo.name] : [])
-          if (names.some(n => n.endsWith('.css'))) return 'shadcn.css'
+          if (names.some((n) => n.endsWith('.css'))) return 'shadcn.css'
           return 'ui-asset-[name][extname]'
         },
       },

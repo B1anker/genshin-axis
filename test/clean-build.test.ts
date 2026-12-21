@@ -32,7 +32,7 @@ test('isolated build creates one native program and serves saved builds', async 
   assert.equal(verified.version, stamp.version)
 
   const server = createAppServer({ engineRoot: isolatedEngineDir })
-  await new Promise<void>(r => server.listen(0, '127.0.0.1', r))
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r))
   const port = (server.address() as any).port
   const baseUrl = `http://127.0.0.1:${port}`
   try {
@@ -65,6 +65,6 @@ test('isolated build creates one native program and serves saved builds', async 
     assert.equal(sim.sample.trace.warning, undefined)
     assert.ok(sim.best.dps > 10000)
   } finally {
-    await new Promise<void>(r => server.close(() => r()))
+    await new Promise<void>((r) => server.close(() => r()))
   }
 }, 120000)

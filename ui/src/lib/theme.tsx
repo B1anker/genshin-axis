@@ -9,7 +9,9 @@ function getInitialDark() {
     const saved = localStorage.getItem(THEME_KEY)
     if (saved === 'dark') return true
     if (saved === 'light') return false
-  } catch { /* ignore */ }
+  } catch {
+    /* ignore */
+  }
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches
 }
 
@@ -28,10 +30,12 @@ export function useTheme() {
     applyTheme(dark)
     try {
       localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light')
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
   }, [dark])
 
-  return [dark, () => setDark(d => !d)] as const
+  return [dark, () => setDark((d) => !d)] as const
 }
 
 export function ThemeToggleButton({ className = '' }: { className?: string }) {

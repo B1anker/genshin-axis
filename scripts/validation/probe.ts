@@ -50,7 +50,7 @@ export type Probe = {
   mavuikaWheel?: boolean
   mavuikaDash?: boolean
 }
-export type Observer = string | { executable: string, probe: Probe }
+export type Observer = string | { executable: string; probe: Probe }
 
 const source = fileURLToPath(new URL('../../engine/', import.meta.url))
 const programs = new Map<string, string>()
@@ -64,7 +64,9 @@ export function buildOffline(name: 'axis' | 'measure') {
   folder ??= mkdtempSync(join(tmpdir(), 'axis-audit-'))
   const path = join(folder, name + (process.platform === 'win32' ? '.exe' : ''))
   execFileSync('go', ['build', '-trimpath', '-mod=readonly', '-tags', 'axis_audit', '-o', path, './cmd/' + name], {
-    cwd: source, stdio: 'inherit', env: { ...process.env, GOWORK: 'off', GOFLAGS: '' }
+    cwd: source,
+    stdio: 'inherit',
+    env: { ...process.env, GOWORK: 'off', GOFLAGS: '' },
   })
   programs.set(name, path)
   return path
@@ -79,30 +81,44 @@ export function replayTrace(binary: Observer, config: string, seed: string | num
   try {
     writeFileSync(join(cwd, 'team.txt'), config)
     if (typeof binary !== 'string') {
-      const probe = marks ? {...binary.probe, marks} : binary.probe
+      const probe = marks ? { ...binary.probe, marks } : binary.probe
       writeFileSync(join(cwd, 'probe.json'), JSON.stringify(probe))
     } else if (marks) throw Error('录像判暴仅允许在离线验证程序中使用')
     const program = typeof binary === 'string' ? binary : binary.executable
-    execFileSync(program, ['replay', String(seed)], {cwd, timeout:180000})
+    execFileSync(program, ['replay', String(seed)], { cwd, timeout: 180000 })
     return JSON.parse(readFileSync(join(cwd, 'trace.json'), 'utf8'))
   } finally {
-    rmSync(cwd, {recursive: true, force: true})
+    rmSync(cwd, { recursive: true, force: true })
   }
 }
 
 export function ablation(options: Record<string, boolean>): Probe {
   const off = (name: string) => options[name] === false
   return {
-    oldGuard: off('guard'), oldContacts: off('contacts'), oldAnchor: off('coord'),
-    oldDance: off('dance'), oldLink: off('linked'), oldSnapshot: off('snapshot'),
-    oldHonor: off('honorTiming'), oldICD: off('applicationTimer'), oldHandoff: off('handoff'),
+    oldGuard: off('guard'),
+    oldContacts: off('contacts'),
+    oldAnchor: off('coord'),
+    oldDance: off('dance'),
+    oldLink: off('linked'),
+    oldSnapshot: off('snapshot'),
+    oldHonor: off('honorTiming'),
+    oldICD: off('applicationTimer'),
+    oldHandoff: off('handoff'),
   }
 }
 
 // Archived video/energy studies predate the hit-level corrections.
 export const videoProfile: Probe = {
-  oldVideo: true, oldICD: true, oldGuard: true, oldContacts: true, oldAnchor: true, oldDance: true,
-  oldLink: true, oldSnapshot: true, oldHonor: true, oldHandoff: true
+  oldVideo: true,
+  oldICD: true,
+  oldGuard: true,
+  oldContacts: true,
+  oldAnchor: true,
+  oldDance: true,
+  oldLink: true,
+  oldSnapshot: true,
+  oldHonor: true,
+  oldHandoff: true,
 }
 
 const run = promisify(execFile)
@@ -115,16 +131,43 @@ interface TrialOptions {
 
 // Re-use one parsed file, with an independent simulation for every seed.
 // Marks belong to a single observed replay and are never accepted in a batch.
-export async function measureTrials(config: string, n: number, {firstSeed, startFrame=0, seconds=0, probe={}}: TrialOptions) {
-  if (!Number.isSafeInteger(n) || n<1 || !Number.isSafeInteger(firstSeed) || firstSeed<0 ||
-      !Number.isInteger(startFrame) || startFrame<0 || !Number.isFinite(seconds) || seconds<0 ||
-      probe.marks || probe.isolated || probe.opening) throw Error('统计区间或实验条件无效')
-  const task = run(buildOffline('measure'), [], {maxBuffer:16000000,timeout:180000})
-  task.child.stdin.end(JSON.stringify({config,seed:firstSeed,n,startFrame,seconds,probe}))
-  const {stdout} = await task
-  const rows = stdout.trim().split('\n').map(s=>JSON.parse(s))
-  const frames = Number(config.match(/\bduration\s*=\s*(\d+)/)?.[1])*60
-  if (rows.length!==n || rows.some((r,i)=>r.seed!==firstSeed+i || r.frames!==frames || !Number.isFinite(r.dps) || (!seconds&&!startFrame&&!r.last)))
+export async function measureTrials(
+  config: string,
+  n: number,
+  { firstSeed, startFrame = 0, seconds = 0, probe = {} }: TrialOptions,
+) {
+  if (
+    !Number.isSafeInteger(n) ||
+    n < 1 ||
+    !Number.isSafeInteger(firstSeed) ||
+    firstSeed < 0 ||
+    !Number.isInteger(startFrame) ||
+    startFrame < 0 ||
+    !Number.isFinite(seconds) ||
+    seconds < 0 ||
+    probe.marks ||
+    probe.isolated ||
+    probe.opening
+  )
+    throw Error('统计区间或实验条件无效')
+  const task = run(buildOffline('measure'), [], { maxBuffer: 16000000, timeout: 180000 })
+  task.child.stdin.end(JSON.stringify({ config, seed: firstSeed, n, startFrame, seconds, probe }))
+  const { stdout } = await task
+  const rows = stdout
+    .trim()
+    .split('\n')
+    .map((s) => JSON.parse(s))
+  const frames = Number(config.match(/\bduration\s*=\s*(\d+)/)?.[1]) * 60
+  if (
+    rows.length !== n ||
+    rows.some(
+      (r, i) =>
+        r.seed !== firstSeed + i ||
+        r.frames !== frames ||
+        !Number.isFinite(r.dps) ||
+        (!seconds && !startFrame && !r.last),
+    )
+  )
     throw Error('未完成指定种子和时长')
   return rows
 }

@@ -19,6 +19,7 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "biome format --write .",
+    "format:check": "biome check .",
     "test": "bun test",
     "catalog": "bun scripts/catalog.ts",
     "impact": "bun scripts/impact.ts",

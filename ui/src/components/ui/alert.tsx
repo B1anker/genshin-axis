@@ -16,14 +16,10 @@ const alertVariants = cva(
     defaultVariants: {
       variant: 'default',
     },
-  }
+  },
 )
 
-function Alert({
-  className,
-  variant,
-  ...props
-}: React.ComponentProps<'div'> & VariantProps<typeof alertVariants>) {
+function Alert({ className, variant, ...props }: React.ComponentProps<'div'> & VariantProps<typeof alertVariants>) {
   return <div role="alert" data-slot="alert" className={cn(alertVariants({ variant }), className)} {...props} />
 }
 
@@ -34,20 +30,15 @@ const Separator = React.forwardRef<
     decorative?: boolean
   }
 >(({ className, orientation = 'horizontal', decorative = true, ...props }, ref) => (
-    <div
-      ref={ref}
-      role={decorative ? 'none' : 'separator'}
-      aria-orientation={orientation}
-      data-slot="separator"
-      className={cn(
-        'shrink-0 bg-border',
-        orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',
-        className
-      )}
-      {...props}
-    />
-  )
-)
+  <div
+    ref={ref}
+    role={decorative ? 'none' : 'separator'}
+    aria-orientation={orientation}
+    data-slot="separator"
+    className={cn('shrink-0 bg-border', orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px', className)}
+    {...props}
+  />
+))
 Separator.displayName = 'Separator'
 
 export { Alert, Separator }

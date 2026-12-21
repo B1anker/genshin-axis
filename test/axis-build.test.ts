@@ -6,22 +6,22 @@ import { tmpdir } from 'node:os'
 import { axisExecutable, engineDir, getPublicRuntimeInfo, verifyRuntime } from '../lib/axis.ts'
 
 test('native executable and build stamp must agree even for a relative custom root', () => {
-  const dir = mkdtempSync(join(tmpdir(),'axis-build-'))
+  const dir = mkdtempSync(join(tmpdir(), 'axis-build-'))
   try {
-    const opts = {engineRoot:relative(process.cwd(),dir)}
-    const stamp = JSON.parse(readFileSync(join(engineDir(),'build.json'),'utf8'))
-    const write = data => writeFileSync(join(dir,'build.json'),JSON.stringify(data))
+    const opts = { engineRoot: relative(process.cwd(), dir) }
+    const stamp = JSON.parse(readFileSync(join(engineDir(), 'build.json'), 'utf8'))
+    const write = (data) => writeFileSync(join(dir, 'build.json'), JSON.stringify(data))
     write(stamp)
-    assert.throws(() => verifyRuntime(opts),/build:engine/)
-    symlinkSync(axisExecutable(),axisExecutable(dir))
-    assert.equal(verifyRuntime(opts).runner,axisExecutable(dir))
-    assert.equal(getPublicRuntimeInfo(opts).engines.axis.buildId,stamp.binary)
+    assert.throws(() => verifyRuntime(opts), /build:engine/)
+    symlinkSync(axisExecutable(), axisExecutable(dir))
+    assert.equal(verifyRuntime(opts).runner, axisExecutable(dir))
+    assert.equal(getPublicRuntimeInfo(opts).engines.axis.buildId, stamp.binary)
     assert.ok(!JSON.stringify(getPublicRuntimeInfo(opts)).includes(dir))
-    for (const key of ['platform','arch','source','goVersion','binary','version']) {
-      write({...stamp,[key]:'obsolete'})
-      assert.throws(() => verifyRuntime(opts),/build:engine/)
+    for (const key of ['platform', 'arch', 'source', 'goVersion', 'binary', 'version']) {
+      write({ ...stamp, [key]: 'obsolete' })
+      assert.throws(() => verifyRuntime(opts), /build:engine/)
     }
   } finally {
-    rmSync(dir,{recursive:true,force:true})
+    rmSync(dir, { recursive: true, force: true })
   }
 })

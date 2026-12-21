@@ -3,11 +3,11 @@ import { teamParts } from './wasm-parts.ts'
 
 type Job = 'panel' | 'simulate'
 type Pending = {
-  request: { id: number, job: Job, input: unknown, runtime: WasmRuntime }
+  request: { id: number; job: Job; input: unknown; runtime: WasmRuntime }
   progress?: (data: any) => void
   finish: (error?: Error, result?: any) => void
 }
-type Session = { key: string, worker?: Worker, pending: Map<number, Pending> }
+type Session = { key: string; worker?: Worker; pending: Map<number, Pending> }
 
 const spawnWorker = () => new Worker(new URL('./axis-worker.ts', import.meta.url), { type: 'module' })
 
@@ -54,7 +54,7 @@ export function createWasmClient(runtime: WasmRuntime, spawn = spawnWorker) {
     w.onmessageerror = () => {
       if (w === session.worker) stop(session, Error('无法读取 WASM 结果，请重试'))
     }
-    w.onerror = event => {
+    w.onerror = (event) => {
       if (w === session.worker) stop(session, Error(event.message || '无法启动 WASM 引擎，请刷新页面重试'))
     }
     return w

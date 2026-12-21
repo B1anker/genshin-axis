@@ -29,8 +29,5 @@
     "ui/src/**/*.ts",
     "ui/src/**/*.tsx"
   ],
-  "exclude": [
-    "node_modules",
-    ".engine"
-  ]
+  "exclude": ["node_modules", ".engine"]
 }

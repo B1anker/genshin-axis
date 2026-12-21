@@ -28,7 +28,7 @@ function Select({
     <SelectPrimitive.Root
       value={toInternal(value)}
       defaultValue={toInternal(defaultValue)}
-      onValueChange={onValueChange ? v => onValueChange(toExternal(v)) : undefined}
+      onValueChange={onValueChange ? (v) => onValueChange(toExternal(v)) : undefined}
       {...props}
     />
   )
@@ -54,7 +54,7 @@ const SelectTrigger = React.forwardRef<
       '[&>span]:min-w-0 [&>span]:truncate',
       '*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2',
       size === 'sm' ? 'h-8 px-2.5 text-xs' : 'h-9 px-3 text-sm',
-      className
+      className,
     )}
     {...props}
   >
@@ -98,39 +98,34 @@ const SelectContent = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
 >(({ className, children, position = 'popper', ...props }, ref) => (
-    <SelectPrimitive.Portal>
-      <SelectPrimitive.Content
-        ref={ref}
-        data-slot="select-content"
-        position={position}
-        sideOffset={4}
-        className={cn(
-          'pointer-events-auto relative z-[90] max-h-64 min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-xl border border-border bg-popover text-popover-foreground shadow-lg',
-          'data-[state=open]:animate-in data-[state=closed]:animate-out',
-          'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
-          'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
-          'data-[side=bottom]:slide-in-from-top-1.5 data-[side=left]:slide-in-from-right-1.5 data-[side=right]:slide-in-from-left-1.5 data-[side=top]:slide-in-from-bottom-1.5',
-          'duration-150',
-          position === 'popper' &&
-            'w-full min-w-[var(--radix-select-trigger-width)]',
-          className
-        )}
-        {...props}
+  <SelectPrimitive.Portal>
+    <SelectPrimitive.Content
+      ref={ref}
+      data-slot="select-content"
+      position={position}
+      sideOffset={4}
+      className={cn(
+        'pointer-events-auto relative z-[90] max-h-64 min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-xl border border-border bg-popover text-popover-foreground shadow-lg',
+        'data-[state=open]:animate-in data-[state=closed]:animate-out',
+        'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
+        'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
+        'data-[side=bottom]:slide-in-from-top-1.5 data-[side=left]:slide-in-from-right-1.5 data-[side=right]:slide-in-from-left-1.5 data-[side=top]:slide-in-from-bottom-1.5',
+        'duration-150',
+        position === 'popper' && 'w-full min-w-[var(--radix-select-trigger-width)]',
+        className,
+      )}
+      {...props}
+    >
+      <SelectScrollUpButton />
+      <SelectPrimitive.Viewport
+        className={cn('p-1', position === 'popper' && 'w-full min-w-[var(--radix-select-trigger-width)]')}
       >
-        <SelectScrollUpButton />
-        <SelectPrimitive.Viewport
-          className={cn(
-            'p-1',
-            position === 'popper' && 'w-full min-w-[var(--radix-select-trigger-width)]'
-          )}
-        >
-          {children}
-        </SelectPrimitive.Viewport>
-        <SelectScrollDownButton />
-      </SelectPrimitive.Content>
-    </SelectPrimitive.Portal>
-  )
-)
+        {children}
+      </SelectPrimitive.Viewport>
+      <SelectScrollDownButton />
+    </SelectPrimitive.Content>
+  </SelectPrimitive.Portal>
+))
 SelectContent.displayName = 'SelectContent'
 
 const SelectLabel = React.forwardRef<
@@ -157,7 +152,7 @@ const SelectItem = React.forwardRef<
       'hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
       'data-[state=checked]:font-medium data-[state=checked]:text-primary',
       'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-45',
-      className
+      className,
     )}
     {...props}
   >
@@ -175,11 +170,7 @@ const SelectSeparator = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>
 >(({ className, ...props }, ref) => (
-  <SelectPrimitive.Separator
-    ref={ref}
-    className={cn('-mx-1 my-1 h-px bg-border', className)}
-    {...props}
-  />
+  <SelectPrimitive.Separator ref={ref} className={cn('-mx-1 my-1 h-px bg-border', className)} {...props} />
 ))
 SelectSeparator.displayName = 'SelectSeparator'
 

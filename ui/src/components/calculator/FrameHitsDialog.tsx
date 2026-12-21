@@ -1,23 +1,8 @@
 import React from 'react'
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { HitDetailRow } from '@/components/common/HitListView'
 
-export function FrameHitsDialog({
-  open,
-  onOpenChange,
-  frame,
-  hits,
-  selectedHit = 0,
-  names,
-  chars,
-  note,
-}) {
+export function FrameHitsDialog({ open, onOpenChange, frame, hits, selectedHit = 0, names, chars, note }) {
   if (!hits?.length) return null
   const clock = (frame / 60).toFixed(2) + 's'
 
@@ -30,9 +15,7 @@ export function FrameHitsDialog({
           </DialogTitle>
         </DialogHeader>
         <DialogBody className="space-y-3">
-          {note && (
-            <p className="rounded-lg bg-[#fff6e9] px-3 py-2 text-xs text-[#9d5316]">{note}</p>
-          )}
+          {note && <p className="rounded-lg bg-[#fff6e9] px-3 py-2 text-xs text-[#9d5316]">{note}</p>}
           <div className="rounded-xl border border-border bg-white overflow-hidden">
             {hits.map((hit, i) => (
               <HitDetailRow

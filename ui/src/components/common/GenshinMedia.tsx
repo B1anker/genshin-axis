@@ -2,9 +2,9 @@ import React, { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { dec, elementNames, fmt } from '@public/ui.ts'
 
-export const compactName = name => (name ?? '').replace(' (', '（').replace('元素)', '）')
+export const compactName = (name) => (name ?? '').replace(' (', '（').replace('元素)', '）')
 
-export const rarityOf = item => item?.rarity ?? (item?.rarities ? Math.max(...item.rarities) : 5)
+export const rarityOf = (item) => item?.rarity ?? (item?.rarities ? Math.max(...item.rarities) : 5)
 
 const slotPaths = [
   'M12 8C7 2 4 10 8 12C1 14 7 21 11 16C12 23 20 19 16 14C23 15 22 6 16 9C19 3 10 1 12 8Z M12 10a2 2 0 1 1 0 4a2 2 0 1 1 0-4',
@@ -33,15 +33,7 @@ export function SlotIcon({ index, className }: { index: number; className?: stri
   )
 }
 
-export function Avatar({
-  char,
-  className,
-  lazy = false,
-}: {
-  char: any
-  className?: string
-  lazy?: boolean
-}) {
+export function Avatar({ char, className, lazy = false }: { char: any; className?: string; lazy?: boolean }) {
   const [hidden, setHidden] = useState(false)
   if (!char) return null
   const src = char.image || `/icons/characters/${char.icon}.png`
@@ -49,13 +41,7 @@ export function Avatar({
     <span className={cn('avatar', char.element, className)}>
       <span>{char.name?.[0] ?? '?'}</span>
       {!hidden && (
-        <img
-          className="face"
-          alt=""
-          loading={lazy ? 'lazy' : undefined}
-          src={src}
-          onError={() => setHidden(true)}
-        />
+        <img className="face" alt="" loading={lazy ? 'lazy' : undefined} src={src} onError={() => setHidden(true)} />
       )}
     </span>
   )
@@ -67,9 +53,7 @@ export function GearImage({ item, className }: { item: any; className?: string }
   const r = rarityOf(item)
   return (
     <span className={cn('gear-image', `rarity-${r}`, className)}>
-      {!hidden && item.image && (
-        <img src={item.image} alt="" decoding="async" onError={() => setHidden(true)} />
-      )}
+      {!hidden && item.image && <img src={item.image} alt="" decoding="async" onError={() => setHidden(true)} />}
     </span>
   )
 }
@@ -84,7 +68,7 @@ export function RarityStars({ item, className }: { item: any; className?: string
   )
 }
 
-const statRate = k => k.endsWith('%') || ['er', 'cr', 'cd', 'heal'].includes(k)
+const statRate = (k) => k.endsWith('%') || ['er', 'cr', 'cd', 'heal'].includes(k)
 export const formatPanelValue = (k, v) => (statRate(k) ? (v * 100).toFixed(1) + '%' : fmt(v))
 
 const statNames = {
@@ -125,7 +109,7 @@ export function StatGrid({
       className={cn(
         'grid gap-x-4 gap-y-1',
         columns === 4 ? 'grid-cols-2 sm:grid-cols-4 gap-x-6' : 'grid-cols-2',
-        className
+        className,
       )}
     >
       {rows.map(([k, label]) => {

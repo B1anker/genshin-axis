@@ -4,14 +4,20 @@ import { copyFileSync, cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { verifyRuntime } from '../lib/axis.ts'
-import { compareAll, findFirstDivergence, loadCases, runBatchEngine, runObserverSeed } from '../scripts/compare-engines.ts'
+import {
+  compareAll,
+  findFirstDivergence,
+  loadCases,
+  runBatchEngine,
+  runObserverSeed,
+} from '../scripts/compare-engines.ts'
 
 test('read 22 frozen teams and only the 17 available standard baselines', () => {
   const cases = loadCases()
   assert.equal(cases.length, 22)
-  assert.equal(new Set(cases.map(c => c.sha256)).size, 22)
-  assert.equal(cases.filter(c => c.originalRoute === 'kqm' && !c.standard).length, 5)
-  assert.equal(cases.filter(c => c.originalRoute === 'standard' && c.standard).length, 17)
+  assert.equal(new Set(cases.map((c) => c.sha256)).size, 22)
+  assert.equal(cases.filter((c) => c.originalRoute === 'kqm' && !c.standard).length, 5)
+  assert.equal(cases.filter((c) => c.originalRoute === 'standard' && c.standard).length, 17)
   for (const c of cases) {
     assert.match(c.config, /^options iteration=160 duration=60 workers=2 /)
     assert.equal(c.team.length, 4)
@@ -29,16 +35,16 @@ test('reject any change to a frozen input before simulation', () => {
     const source = new URL('../docs/engine/', import.meta.url)
     for (const file of ['teams.tsv', 'standard.tsv', 'results.tsv'])
       copyFileSync(new URL(file, source), join(dir, file))
-    cpSync(new URL('inputs/', source), join(dir, 'inputs'), {recursive: true})
+    cpSync(new URL('inputs/', source), join(dir, 'inputs'), { recursive: true })
     writeFileSync(join(dir, 'inputs/19.txt'), '')
     assert.throws(() => loadCases(dir), /输入哈希不匹配 19/)
   } finally {
-    rmSync(dir, {recursive: true, force: true})
+    rmSync(dir, { recursive: true, force: true })
   }
 })
 
 test('a single verified Axis compares both original paths without any old binary', async () => {
-  const report = await compareAll({onlyCases: ['01', '05', '19']})
+  const report = await compareAll({ onlyCases: ['01', '05', '19'] })
   assert.equal(report.artifacts.axis, verifyRuntime().buildId)
   assert.equal(report.artifacts.standardObserver, null)
   assert.equal(report.artifacts.kqmObserver, null)
@@ -53,12 +59,12 @@ test('a single verified Axis compares both original paths without any old binary
   assert.equal(national.replay.hits, national.kqm.hits)
   assert.ok(Math.abs(national.axis.mean - national.kqm.mean) < 1e-8)
   assert.ok(Math.abs(national.axis.sd - national.kqm.sd) < 1e-8)
-  assert.ok(Math.abs(national.standardToAxis.percent) < .05)
+  assert.ok(Math.abs(national.standardToAxis.percent) < 0.05)
   assert.ok(national.axis.chars[0].burst > 0)
   assert.ok(Object.keys(national.axis.chars[0].sources).length > 0)
   assert.equal(extended.standardToAxis, null)
   assert.ok(Math.abs(extended.kqmToAxis.dps) < 1e-8)
-  assert.ok(Math.abs(crystal.standardToKqm.percent - 3.3527) < .0001)
+  assert.ok(Math.abs(crystal.standardToKqm.percent - 3.3527) < 0.0001)
   assert.equal(crystal.kqmToAxis.dps, crystal.axis.mean - crystal.kqm.mean)
   const failure = await runBatchEngine(verifyRuntime().runner, 'invalid {}')
   assert.equal(failure.ok, false)
@@ -72,10 +78,10 @@ test('identical replays stay aligned and record the first changed CRIT DMG event
   const equal = findFirstDivergence(trace, copy, case01.team)
   assert.equal(equal.matched, true)
   assert.equal(equal.referenceHitCount, case01.kqm.hits)
-  const calc = copy.logs.find(e => e.frame === 513 && e.char_index === 0 && e.event === 'calc' && e.logs.is_crit)
+  const calc = copy.logs.find((e) => e.frame === 513 && e.char_index === 0 && e.event === 'calc' && e.logs.is_crit)
   assert.ok(calc)
   // Disturb the copied observation only, leaving all inputs and damage unchanged.
-  calc.logs.cd += .01
+  calc.logs.cd += 0.01
   const diff = findFirstDivergence(trace, copy, case01.team)
   assert.equal(diff.firstDivergence?.stage, 'crit_dmg')
   assert.equal(diff.firstDivergence?.actor, 'raidenshogun')
@@ -113,18 +119,17 @@ test('detect final damage drift and same-frame event reorder even at identical p
       },
     ],
   })
-  const fallbackDiff = findFirstDivergence(
-    makeSingleHitTrace(16184.61),
-    makeSingleHitTrace(20626.09),
-    national.team
-  )
+  const fallbackDiff = findFirstDivergence(makeSingleHitTrace(16184.61), makeSingleHitTrace(20626.09), national.team)
   assert.equal(fallbackDiff.matched, false)
   assert.equal(fallbackDiff.firstDivergence?.stage, 'final_dmg')
   const first = makeSingleHitTrace(100)
   const second = structuredClone(first)
   for (const e of second.logs) e.logs.target = 2
   const reorder = findFirstDivergence(
-    {logs: [...first.logs, ...second.logs]}, {logs: [...second.logs, ...first.logs]}, national.team)
+    { logs: [...first.logs, ...second.logs] },
+    { logs: [...second.logs, ...first.logs] },
+    national.team,
+  )
   assert.equal(reorder.firstDivergence?.stage, 'hit_order')
 })
 
@@ -184,20 +189,12 @@ test('distinguish an action lock from energy, cooldown, and charge differences',
   const stdReadyAt250 = makeActionTrace({ qFrame: 250, energyBefore250: 60 })
 
   // 1. Same resources (60/60, 0 CD, 1 charge) but Q cast at F255 -> action_lock (NOT resource_cd)
-  const lockDiff = findFirstDivergence(
-    stdReadyAt250,
-    makeActionTrace({ qFrame: 255, energyBefore250: 60 }),
-    team
-  )
+  const lockDiff = findFirstDivergence(stdReadyAt250, makeActionTrace({ qFrame: 255, energyBefore250: 60 }), team)
   assert.equal(lockDiff.firstDivergence?.stage, 'action_lock')
   assert.equal(lockDiff.firstDivergence?.checks.cause, 'action_lock')
 
   // 2. Energy deficit at F250 (52/60 vs 60/60) -> resource_cd (energy)
-  const energyDiff = findFirstDivergence(
-    stdReadyAt250,
-    makeActionTrace({ qFrame: 255, energyBefore250: 52 }),
-    team
-  )
+  const energyDiff = findFirstDivergence(stdReadyAt250, makeActionTrace({ qFrame: 255, energyBefore250: 52 }), team)
   assert.equal(energyDiff.firstDivergence?.stage, 'resource_cd')
   assert.equal(energyDiff.firstDivergence?.checks.cause, 'energy')
 
@@ -205,7 +202,7 @@ test('distinguish an action lock from energy, cooldown, and charge differences',
   const cdDiff = findFirstDivergence(
     stdReadyAt250,
     makeActionTrace({ qFrame: 255, energyBefore250: 60, untilBefore250: 255, chargesBefore250: 0 }),
-    team
+    team,
   )
   assert.equal(cdDiff.firstDivergence?.stage, 'resource_cd')
   assert.equal(cdDiff.firstDivergence?.checks.cause, 'cooldown')
@@ -214,7 +211,7 @@ test('distinguish an action lock from energy, cooldown, and charge differences',
   const chargesDiff = findFirstDivergence(
     stdReadyAt250,
     makeActionTrace({ qFrame: 255, energyBefore250: 60, untilBefore250: 0, chargesBefore250: 0 }),
-    team
+    team,
   )
   assert.equal(chargesDiff.firstDivergence?.stage, 'resource_cd')
   assert.equal(chargesDiff.firstDivergence?.checks.cause, 'charges')

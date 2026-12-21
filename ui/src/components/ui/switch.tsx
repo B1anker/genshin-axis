@@ -15,7 +15,7 @@ const Switch = React.forwardRef<
       'hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
       'disabled:cursor-not-allowed disabled:opacity-50',
       'data-[state=checked]:bg-primary data-[indeterminate=true]:bg-primary/80',
-      className
+      className,
     )}
     {...props}
   >
@@ -23,9 +23,7 @@ const Switch = React.forwardRef<
       data-slot="switch-thumb"
       className={cn(
         'pointer-events-none block size-4 rounded-full bg-white shadow-sm ring-0 transition-transform duration-150',
-        indeterminate
-          ? 'translate-x-2'
-          : 'data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0'
+        indeterminate ? 'translate-x-2' : 'data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0',
       )}
     />
   </SwitchPrimitive.Root>

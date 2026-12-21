@@ -13,12 +13,12 @@ test('WASM-only server needs no native program, serves verified assets lazily an
   const root = mkdtempSync(join(tmpdir(), 'axis-browser-'))
   const server = createAppServer({ engineRoot: root, wasmOnly: true })
   try {
-    await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
     const base = 'http://127.0.0.1:' + (server.address() as any).port
-    const copy = file => copyFileSync(join(engineDir(), file), join(root, file))
+    const copy = (file) => copyFileSync(join(engineDir(), file), join(root, file))
     assert.equal((await fetch(base + '/runtime.json')).status, 503)
     copy('wasm.json')
-    const info = await (await fetch(base + '/runtime.json')).json() as any
+    const info = (await (await fetch(base + '/runtime.json')).json()) as any
     assert.equal(info.mode, 'wasm')
     assert.equal(info.buildId, wasmRuntime({}).buildId)
     assert.equal(JSON.stringify(info).includes(root), false)
@@ -27,7 +27,7 @@ test('WASM-only server needs no native program, serves verified assets lazily an
     }
     const glue = base + '/wasm_exec-' + info.wasm.glueId + '.mjs'
     const binary = base + '/axis-' + info.buildId + '.wasm'
-    const get = encoding => fetch(binary, { headers: { 'Accept-Encoding': encoding } })
+    const get = (encoding) => fetch(binary, { headers: { 'Accept-Encoding': encoding } })
     assert.equal((await get('br')).status, 404)
     copy('wasm_exec.js')
     assert.equal((await fetch(glue)).status, 200)
@@ -38,13 +38,18 @@ test('WASM-only server needs no native program, serves verified assets lazily an
     assert.equal(compressed.headers.get('content-type'), 'application/wasm')
     assert.equal(compressed.headers.get('content-encoding'), 'br')
     assert.match(compressed.headers.get('cache-control'), /immutable/)
-    assert.equal(createHash('sha256').update(await compressed.bytes()).digest('hex'), info.buildId)
+    assert.equal(
+      createHash('sha256')
+        .update(await compressed.bytes())
+        .digest('hex'),
+      info.buildId,
+    )
     assert.equal((await get('gzip, br;q=0')).status, 404)
     assert.equal((await fetch(binary.replace(info.buildId, '0'.repeat(64)))).status, 404)
     writeFileSync(join(root, 'axis.wasm.br'), 'corrupt')
     assert.equal((await get('br')).status, 404)
   } finally {
-    await new Promise<void>(resolve => server.close(() => resolve()))
+    await new Promise<void>((resolve) => server.close(() => resolve()))
     rmSync(root, { recursive: true, force: true })
   }
 })
@@ -53,9 +58,14 @@ function fakeClient(split = false) {
   const workers = []
   const client = createWasmClient({ ...wasmRuntime({}), split }, () => {
     const worker = {
-      requests: [], stopped: false,
-      postMessage(request) { this.requests.push(request) },
-      terminate() { this.stopped = true },
+      requests: [],
+      stopped: false,
+      postMessage(request) {
+        this.requests.push(request)
+      },
+      terminate() {
+        this.stopped = true
+      },
     }
     workers.push(worker)
     return worker as unknown as Worker
@@ -91,7 +101,11 @@ test('WASM client starts on demand, shares one worker and recovers from cancella
 test('split WASM reuses matching parts and retires superseded workers only after their last job', async () => {
   const { workers, client } = fakeClient(true)
   const signal = new AbortController().signal
-  const raiden = { id: 'raidenshogun', weapon: 'engulfinglightning', sets: ['emblemofseveredfate', 'emblemofseveredfate'] }
+  const raiden = {
+    id: 'raidenshogun',
+    weapon: 'engulfinglightning',
+    sets: ['emblemofseveredfate', 'emblemofseveredfate'],
+  }
   const support = { id: 'xingqiu', weapon: 'favoniussword', sets: ['', ''] }
   const cancel = new AbortController()
   const search = client.simulate({ team: [raiden, support] }, cancel.signal, undefined)

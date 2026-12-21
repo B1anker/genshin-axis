@@ -1,7 +1,21 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  AlertTriangle, BookOpen, ChevronDown, ChevronRight, CircleHelp, Flower2,
-  Loader2, Minus, Play, Plus, RotateCcw, SlidersHorizontal, Sparkles, Swords, UserRound, X,
+  AlertTriangle,
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  CircleHelp,
+  Flower2,
+  Loader2,
+  Minus,
+  Play,
+  Plus,
+  RotateCcw,
+  SlidersHorizontal,
+  Sparkles,
+  Swords,
+  UserRound,
+  X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -23,21 +37,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import {
-  Avatar,
-  GearImage,
-  RarityStars,
-  SlotIcon,
-  StatGrid,
-  compactName,
-} from '@/components/common/GenshinMedia'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Avatar, GearImage, RarityStars, SlotIcon, StatGrid, compactName } from '@/components/common/GenshinMedia'
 import { GearPickerDialog } from './GearPickerDialog'
 import { aggregate, build, mainOptions, recommendedSets, subOptions } from '@public/builds.ts'
 import { allowedSwitches, switches } from '@public/mechanics.ts'
@@ -61,7 +62,8 @@ import {
 } from '@public/quick-build.ts'
 
 const gearRow = 'grid items-start gap-3 sm:grid-cols-[minmax(255px,32%)_minmax(0,1fr)] sm:gap-5'
-const talentRow = 'grid grid-cols-[minmax(0,1fr)_100px_68px] items-center gap-2 max-[350px]:grid-cols-[minmax(0,1fr)_96px_56px] sm:grid-cols-[minmax(0,1fr)_112px_90px]'
+const talentRow =
+  'grid grid-cols-[minmax(0,1fr)_100px_68px] items-center gap-2 max-[350px]:grid-cols-[minmax(0,1fr)_96px_56px] sm:grid-cols-[minmax(0,1fr)_112px_90px]'
 const modeTab = 'px-3 py-1 text-xs hover:bg-card data-[state=active]:bg-card max-[360px]:px-2'
 
 const slotNames = ['生之花', '死之羽', '时之沙', '空之杯', '理之冠']
@@ -94,7 +96,7 @@ export function makeSlotDraft(memberBuild, charId) {
       hp: String(memberBuild.hp ?? 100),
       cons: String(memberBuild.cons),
       talents: memberBuild.talents.map(String),
-      unlocks: Object.fromEntries(legal.map(k => [k, memberBuild.unlocks?.[k] !== false])),
+      unlocks: Object.fromEntries(legal.map((k) => [k, memberBuild.unlocks?.[k] !== false])),
       weapon: memberBuild.weapon,
       weaponLevel: String(memberBuild.weaponLevel),
       refine: String(memberBuild.refine),
@@ -106,9 +108,9 @@ export function makeSlotDraft(memberBuild, charId) {
 
 export function toMemberBuild(slotEntry, baseMember, db) {
   const { draft, setState } = slotEntry
-  const char = db.characters.find(c => c.id === baseMember.id)
-  const charWeapons = db.weapons.filter(w => w.weaponType === char.weaponType)
-  const equipped = charWeapons.find(w => w.id === draft.weapon) ?? charWeapons[0]
+  const char = db.characters.find((c) => c.id === baseMember.id)
+  const charWeapons = db.weapons.filter((w) => w.weaponType === char.weaponType)
+  const equipped = charWeapons.find((w) => w.id === draft.weapon) ?? charWeapons[0]
   return {
     id: char.id,
     level: Number(draft.level),
@@ -120,7 +122,7 @@ export function toMemberBuild(slotEntry, baseMember, db) {
     weaponLevel: Number(draft.weaponLevel),
     refine: Number(draft.refine),
     sets: readSets(setState),
-    pieces: draft.pieces.map(p => ({
+    pieces: draft.pieces.map((p) => ({
       main: p.main,
       value: Number(p.value) || 0,
       subs: p.subs.map(([k, v]) => [k, Number(v) || 0]),
@@ -244,7 +246,7 @@ export function validateSlotDraft(slotEntry, char, equipped) {
   }
 
   const hasRefineMeta = equipped?.maxRefine != null || (equipped?.effects?.length ?? 0) > 0
-  const rLimit = hasRefineMeta ? maxRefine(equipped) : ((equipped?.rarity ?? 5) >= 3 ? 5 : 1)
+  const rLimit = hasRefineMeta ? maxRefine(equipped) : (equipped?.rarity ?? 5) >= 3 ? 5 : 1
   if (rLimit > 1) {
     const ref = parseStrictInt(draft.refine)
     if (ref === null || ref < 1 || ref > rLimit) {
@@ -281,7 +283,7 @@ function GearButton({ item, caption, label, invalid = false, onClick }) {
       onClick={onClick}
       className={cn(
         'flex w-full min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-3 text-left transition-colors hover:border-primary/60 hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring',
-        invalid ? 'border-destructive' : 'border-input'
+        invalid ? 'border-destructive' : 'border-input',
       )}
     >
       <GearImage key={item?.id} item={item} />
@@ -306,15 +308,7 @@ function SectionTitle({ icon: Icon, children }) {
   )
 }
 
-export function CharacterEditDialog({
-  open,
-  onOpenChange,
-  initialSlot = 0,
-  loadPanel,
-  state,
-  db,
-  onApplyTeam,
-}) {
+export function CharacterEditDialog({ open, onOpenChange, initialSlot = 0, loadPanel, state, db, onApplyTeam }) {
   const [slotIndex, setSlotIndex] = useState(initialSlot ?? 0)
   const [slots, setSlots] = useState([])
   const [artifactMode, setArtifactMode] = useState('pieces') // 'pieces' | 'quick'
@@ -328,7 +322,7 @@ export function CharacterEditDialog({
   useEffect(() => {
     if (open && state?.team?.length === 4) {
       setSlotIndex(initialSlot ?? 0)
-      setSlots(state.team.map(m => makeSlotDraft(m, m.id)))
+      setSlots(state.team.map((m) => makeSlotDraft(m, m.id)))
       setPassiveOpen(false)
       setDiscardConfirm(false)
       setPreviewState({ status: 'loading', panels: null, error: '' })
@@ -336,8 +330,8 @@ export function CharacterEditDialog({
   }, [open, initialSlot, state?.team])
 
   const teamMembers = useMemo(
-    () => (state?.team ?? []).map(b => db.characters.find(c => c.id === b.id)),
-    [state?.team, db.characters]
+    () => (state?.team ?? []).map((b) => db.characters.find((c) => c.id === b.id)),
+    [state?.team, db.characters],
   )
 
   const activeSlot = slots[slotIndex]
@@ -345,17 +339,17 @@ export function CharacterEditDialog({
   const char = teamMembers[slotIndex]
 
   const charWeapons = useMemo(
-    () => (char ? db.weapons.filter(w => w.weaponType === char.weaponType) : []),
-    [db.weapons, char]
+    () => (char ? db.weapons.filter((w) => w.weaponType === char.weaponType) : []),
+    [db.weapons, char],
   )
   const unlocks = useMemo(() => (char ? Object.entries(switches(char.id)) : []), [char])
 
   const weapon = useMemo(
-    () => charWeapons.find(w => w.id === activeSlot?.draft?.weapon) ?? charWeapons[0],
-    [charWeapons, activeSlot?.draft?.weapon]
+    () => charWeapons.find((w) => w.id === activeSlot?.draft?.weapon) ?? charWeapons[0],
+    [charWeapons, activeSlot?.draft?.weapon],
   )
   const active = open && activeSlot
-  const currentSelectedSets = activeSlot ? activeSlot.setState.drafts[activeSlot.setState.mode] ?? [] : []
+  const currentSelectedSets = activeSlot ? (activeSlot.setState.drafts[activeSlot.setState.mode] ?? []) : []
   const charDetail = useCatalogPart(db.partsPath, active && char ? 'char-' + char.id : '')
   const weaponDetail = useCatalogPart(db.partsPath, active && weapon ? 'weapon-' + weapon.id : '')
   const setDetails = [
@@ -384,12 +378,19 @@ export function CharacterEditDialog({
     if (!slots.length || !teamMembers.length) return []
     return slots.map((s, i) => {
       const m = teamMembers[i]
-      if (!m) return { fields: { talents: [undefined, undefined, undefined], setIdx: -1 }, pieceMainErrors: new Map<number, string>(), pieceSubErrors: new Map<string, string>(), firstError: '' }
-      const mWeapons = db.weapons.filter(w => w.weaponType === m.weaponType)
-      const mWeapon = mWeapons.find(w => w.id === s.draft.weapon) ?? mWeapons[0]
-      const resolvedWeapon = i === slotIndex && weaponDetail.data && mWeapon?.id === weapon?.id
-        ? { ...mWeapon, ...weaponDetail.data }
-        : mWeapon
+      if (!m)
+        return {
+          fields: { talents: [undefined, undefined, undefined], setIdx: -1 },
+          pieceMainErrors: new Map<number, string>(),
+          pieceSubErrors: new Map<string, string>(),
+          firstError: '',
+        }
+      const mWeapons = db.weapons.filter((w) => w.weaponType === m.weaponType)
+      const mWeapon = mWeapons.find((w) => w.id === s.draft.weapon) ?? mWeapons[0]
+      const resolvedWeapon =
+        i === slotIndex && weaponDetail.data && mWeapon?.id === weapon?.id
+          ? { ...mWeapon, ...weaponDetail.data }
+          : mWeapon
       return validateSlotDraft(s, m, resolvedWeapon)
     })
   }, [slots, teamMembers, db.weapons, slotIndex, weaponDetail.data, weapon?.id])
@@ -399,12 +400,12 @@ export function CharacterEditDialog({
   // A preview contains the entire team. Switching members should never show
   // the previous member's stats or start another calculation for the same draft.
   const previewPanel = previewState.panels?.[slotIndex]
-  const invalidIndex = slotValidations.findIndex(v => v.firstError)
+  const invalidIndex = slotValidations.findIndex((v) => v.firstError)
   const previewPayloadKey = useMemo(() => (parsedTeam ? JSON.stringify(parsedTeam) : ''), [parsedTeam])
 
   useEffect(() => {
     if (!open || !parsedTeam || invalidIndex !== -1) return
-    setPreviewState(prev => ({ ...prev, status: 'loading', error: '' }))
+    setPreviewState((prev) => ({ ...prev, status: 'loading', error: '' }))
     const ctrl = new AbortController()
     const timer = setTimeout(async () => {
       try {
@@ -414,7 +415,7 @@ export function CharacterEditDialog({
         }
       } catch (e) {
         if (!ctrl.signal.aborted) {
-          setPreviewState(prev => ({ ...prev, status: 'error', error: e.message }))
+          setPreviewState((prev) => ({ ...prev, status: 'error', error: e.message }))
         }
       }
     }, 280)
@@ -430,16 +431,12 @@ export function CharacterEditDialog({
 
   function updateDraft(updater) {
     setDiscardConfirm(false)
-    setSlots(prev =>
-      prev.map((s, idx) => (idx === slotIndex ? { ...s, draft: updater(s.draft) } : s))
-    )
+    setSlots((prev) => prev.map((s, idx) => (idx === slotIndex ? { ...s, draft: updater(s.draft) } : s)))
   }
 
   function updateSetState(updater) {
     setDiscardConfirm(false)
-    setSlots(prev =>
-      prev.map((s, idx) => (idx === slotIndex ? { ...s, setState: updater(s.setState) } : s))
-    )
+    setSlots((prev) => prev.map((s, idx) => (idx === slotIndex ? { ...s, setState: updater(s.setState) } : s)))
   }
 
   function requestClose() {
@@ -467,9 +464,9 @@ export function CharacterEditDialog({
   const wInfo = equipped.statsByLevel ? weaponInfo(equipped) : { level: maxLevel(equipped), stat: equipped.summary }
   const rLimit = maxRefine(equipped)
   const wRank = Math.min(Number(draft.refine) || 1, rLimit)
-  const subOptionEntries = subOptions.map(k => [k, attr[k]])
+  const subOptionEntries = subOptions.map((k) => [k, attr[k]])
 
-  const numericPieces = draft.pieces.map(p => ({
+  const numericPieces = draft.pieces.map((p) => ({
     main: p.main,
     value: Number(p.value) || 0,
     subs: p.subs.map(([k, v]) => [k, Number(v) || 0]),
@@ -482,14 +479,13 @@ export function CharacterEditDialog({
     pieceSubErrors: new Map<string, string>(),
     firstError: '',
   }
-  const activeConsInfo = validCons > 0 ? consList?.find(r => r.level === validCons) : null
+  const activeConsInfo = validCons > 0 ? consList?.find((r) => r.level === validCons) : null
   const quickRolls = extractSubstatRolls(numericPieces)
 
   function switchSetMode(next) {
-    updateSetState(prev => {
+    updateSetState((prev) => {
       const { mode, drafts } = prev
-      const primary =
-        drafts[mode]?.[0] || drafts.four?.[0] || drafts.mixed?.[0] || drafts.two?.[0] || ''
+      const primary = drafts[mode]?.[0] || drafts.four?.[0] || drafts.mixed?.[0] || drafts.two?.[0] || ''
       const nextDrafts = { ...drafts }
       nextDrafts[next] ??= next === 'none' ? [] : next === 'mixed' ? [primary, ''] : [primary]
       return { mode: next, drafts: nextDrafts }
@@ -498,7 +494,7 @@ export function CharacterEditDialog({
 
   function handleChooseWeapon(item, rank) {
     const nextLimit = maxRefine(item)
-    updateDraft(d => ({
+    updateDraft((d) => ({
       ...d,
       weapon: item.id,
       weaponLevel: String(Math.min(Number(d.weaponLevel) || 90, maxLevel(item))),
@@ -507,7 +503,7 @@ export function CharacterEditDialog({
   }
 
   function handleChooseSet(sIdx, item) {
-    updateSetState(prev => {
+    updateSetState((prev) => {
       const arr = [...(prev.drafts[prev.mode] ?? [])]
       if (item.id && arr[1 - sIdx] === item.id) return prev
       arr[sIdx] = item.id
@@ -516,7 +512,7 @@ export function CharacterEditDialog({
   }
 
   function handleMainChange(pieceIdx, key) {
-    updateDraft(d => ({
+    updateDraft((d) => ({
       ...d,
       pieces: d.pieces.map((p, i) =>
         i !== pieceIdx
@@ -525,41 +521,37 @@ export function CharacterEditDialog({
               main: key,
               value: mainOptions[pieceIdx][key],
               subs: p.subs.map(([sk, sv]) => (sk === key ? [sk, 0] : [sk, sv])),
-            }
+            },
       ),
     }))
   }
 
   function handleSubKeyChange(pieceIdx, subIdx, key) {
-    updateDraft(d => ({
+    updateDraft((d) => ({
       ...d,
       pieces: d.pieces.map((p, i) =>
-        i !== pieceIdx
-          ? p
-          : { ...p, subs: p.subs.map((pair, j) => (j === subIdx ? [key, pair[1]] : pair)) }
+        i !== pieceIdx ? p : { ...p, subs: p.subs.map((pair, j) => (j === subIdx ? [key, pair[1]] : pair)) },
       ),
     }))
   }
 
   function handleSubValChange(pieceIdx, subIdx, valStr) {
-    updateDraft(d => ({
+    updateDraft((d) => ({
       ...d,
       pieces: d.pieces.map((p, i) =>
-        i !== pieceIdx
-          ? p
-          : { ...p, subs: p.subs.map((pair, j) => (j === subIdx ? [pair[0], valStr] : pair)) }
+        i !== pieceIdx ? p : { ...p, subs: p.subs.map((pair, j) => (j === subIdx ? [pair[0], valStr] : pair)) },
       ),
     }))
   }
 
   function applyQuickRolls(nextMains, nextRollCounts) {
     const { pieces } = packSubstatRolls(nextMains, nextRollCounts)
-    updateDraft(d => ({ ...d, pieces }))
+    updateDraft((d) => ({ ...d, pieces }))
   }
 
   function handleQuickRollChange(statKey, deltaOrVal, absolute = false) {
-    const mains = draft.pieces.map(p => p.main)
-    const eligibleCount = mains.filter(m => m !== statKey).length
+    const mains = draft.pieces.map((p) => p.main)
+    const eligibleCount = mains.filter((m) => m !== statKey).length
     const maxRolls = Math.floor((eligibleCount * subCap(statKey)) / rollValues[statKey])
     const cur = quickRolls[statKey] ?? 0
     const nextVal = Math.max(0, Math.min(maxRolls, absolute ? Number(deltaOrVal) || 0 : cur + deltaOrVal))
@@ -593,9 +585,10 @@ export function CharacterEditDialog({
     commitAll(true)
   }
 
-  const previewError = invalidIndex === -1
-    ? previewState.error
-    : liveValidation.firstError || `${teamMembers[invalidIndex].name}：${slotValidations[invalidIndex].firstError}`
+  const previewError =
+    invalidIndex === -1
+      ? previewState.error
+      : liveValidation.firstError || `${teamMembers[invalidIndex].name}：${slotValidations[invalidIndex].firstError}`
   const previewSources = !previewError && previewState.status === 'ready' ? previewPanel?.sources : undefined
   const totalEffectiveRolls = quickSubKeys.reduce((sum, k) => sum + (quickRolls[k] ?? 0), 0)
 
@@ -603,19 +596,19 @@ export function CharacterEditDialog({
     <>
       <Dialog
         open={open}
-        onOpenChange={nextOpen => {
+        onOpenChange={(nextOpen) => {
           if (!nextOpen) requestClose()
           else onOpenChange(true)
         }}
       >
         <DialogContent
-          onEscapeKeyDown={e => {
+          onEscapeKeyDown={(e) => {
             if (hasUnsaved && !discardConfirm) {
               e.preventDefault()
               setDiscardConfirm(true)
             }
           }}
-          onPointerDownOutside={e => {
+          onPointerDownOutside={(e) => {
             if (hasUnsaved) {
               e.preventDefault()
               setDiscardConfirm(true)
@@ -624,7 +617,7 @@ export function CharacterEditDialog({
           showCloseButton={false}
           className={cn(
             char.element,
-            'w-full max-sm:h-dvh max-sm:max-h-dvh max-sm:rounded-none max-sm:border-0 sm:w-[min(96vw,1000px)]'
+            'w-full max-sm:h-dvh max-sm:max-h-dvh max-sm:rounded-none max-sm:border-0 sm:w-[min(96vw,1000px)]',
           )}
         >
           <DialogHeader className="h-16 gap-2 overflow-hidden bg-linear-to-r from-[var(--pastel)] via-card to-card p-0 pr-2 sm:h-19 sm:gap-4 sm:pr-4">
@@ -634,13 +627,25 @@ export function CharacterEditDialog({
               className="!size-18 self-start !rounded-none !bg-transparent max-[370px]:hidden! sm:ml-3 sm:!size-22 [&_.face]:!bg-transparent"
             />
             <DialogTitle className="min-w-0 max-[370px]:pl-3">
-              <span className="block font-sans text-[11px] font-medium tracking-widest text-muted-foreground sm:text-xs">角色配装</span>
+              <span className="block font-sans text-[11px] font-medium tracking-widest text-muted-foreground sm:text-xs">
+                角色配装
+              </span>
               <span className="mt-0.5 flex items-center gap-1.5">
-                <span className="truncate text-base sm:text-2xl" title={char.name}>{compactName(char.name)}</span>
-                <img alt="" className="hidden size-6 drop-shadow-[0_1px_1px_var(--tone)] sm:block" src={`/lab-${char.element}.png`} />
+                <span className="truncate text-base sm:text-2xl" title={char.name}>
+                  {compactName(char.name)}
+                </span>
+                <img
+                  alt=""
+                  className="hidden size-6 drop-shadow-[0_1px_1px_var(--tone)] sm:block"
+                  src={`/lab-${char.element}.png`}
+                />
               </span>
             </DialogTitle>
-            <div role="group" aria-label="切换配装角色" className="ml-auto flex h-full shrink-0 items-center gap-0.5 sm:gap-1">
+            <div
+              role="group"
+              aria-label="切换配装角色"
+              className="ml-auto flex h-full shrink-0 items-center gap-0.5 sm:gap-1"
+            >
               {teamMembers.map((m, idx) => {
                 const active = idx === slotIndex
                 const error = slotValidations[idx]?.firstError
@@ -659,22 +664,25 @@ export function CharacterEditDialog({
                       'relative flex h-full items-center gap-2 px-1 text-[13px] transition-colors hover:bg-muted/60 focus-visible:outline-offset-[-3px] sm:px-2 lg:px-3',
                       active
                         ? 'font-semibold text-[var(--tone)] shadow-[inset_0_-3px_var(--tone)]'
-                        : 'text-muted-foreground hover:text-foreground'
+                        : 'text-muted-foreground hover:text-foreground',
                     )}
                   >
                     <Avatar
                       char={m}
                       className={cn(
                         '!size-7 max-[370px]:!size-6 sm:!size-8',
-                        active && 'ring-1 ring-[var(--tone)] ring-offset-2 ring-offset-card'
+                        active && 'ring-1 ring-[var(--tone)] ring-offset-2 ring-offset-card',
                       )}
                     />
                     <span className="hidden max-w-15 truncate md:inline lg:max-w-20">{compactName(m.name)}</span>
                     {status && (
-                      <span title={status} className={cn(
-                        'absolute top-2.5 right-0 size-2 rounded-full ring-2 ring-card sm:right-1',
-                        error ? 'bg-destructive' : 'bg-primary'
-                      )} />
+                      <span
+                        title={status}
+                        className={cn(
+                          'absolute top-2.5 right-0 size-2 rounded-full ring-2 ring-card sm:right-1',
+                          error ? 'bg-destructive' : 'bg-primary',
+                        )}
+                      />
                     )}
                   </button>
                 )
@@ -700,7 +708,7 @@ export function CharacterEditDialog({
                 <AlertTriangle className="size-4 shrink-0" />
                 <span className="wrap-anywhere">{previewError}</span>
                 {invalidIndex === -1 && (
-                  <Button variant="outline" size="xs" onClick={() => setPreviewAttempt(n => n + 1)}>
+                  <Button variant="outline" size="xs" onClick={() => setPreviewAttempt((n) => n + 1)}>
                     重试
                   </Button>
                 )}
@@ -736,8 +744,8 @@ export function CharacterEditDialog({
                               className="bg-card"
                               aria-label={label}
                               checked={draft.unlocks[k] !== false}
-                              onCheckedChange={v =>
-                                updateDraft(d => ({
+                              onCheckedChange={(v) =>
+                                updateDraft((d) => ({
                                   ...d,
                                   unlocks: { ...d.unlocks, [k]: Boolean(v) },
                                 }))
@@ -752,8 +760,13 @@ export function CharacterEditDialog({
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
                       <div className="flex items-baseline gap-2">
-                        <Label htmlFor="ed-level" className="whitespace-nowrap">角色等级</Label>
-                        <span id="ed-level-range" className="text-[11px] whitespace-nowrap text-muted-foreground max-[360px]:sr-only">
+                        <Label htmlFor="ed-level" className="whitespace-nowrap">
+                          角色等级
+                        </Label>
+                        <span
+                          id="ed-level-range"
+                          className="text-[11px] whitespace-nowrap text-muted-foreground max-[360px]:sr-only"
+                        >
                           1–90、95、100
                         </span>
                       </div>
@@ -765,13 +778,17 @@ export function CharacterEditDialog({
                         aria-describedby="ed-level-range"
                         aria-invalid={Boolean(liveValidation.fields.level) || undefined}
                         value={draft.level}
-                        onChange={e => updateDraft(d => ({ ...d, level: e.target.value }))}
+                        onChange={(e) => updateDraft((d) => ({ ...d, level: e.target.value }))}
                       />
                     </div>
                     <div className="space-y-1.5">
                       <div className="flex items-baseline gap-2">
-                        <Label htmlFor="ed-hp">初始生命<span className="sr-only"> %</span></Label>
-                        <span id="ed-hp-range" className="text-[11px] text-muted-foreground max-[360px]:sr-only">1–100%</span>
+                        <Label htmlFor="ed-hp">
+                          初始生命<span className="sr-only"> %</span>
+                        </Label>
+                        <span id="ed-hp-range" className="text-[11px] text-muted-foreground max-[360px]:sr-only">
+                          1–100%
+                        </span>
                       </div>
                       <div className="relative">
                         <Input
@@ -783,9 +800,14 @@ export function CharacterEditDialog({
                           aria-describedby="ed-hp-range"
                           aria-invalid={Boolean(liveValidation.fields.hp) || undefined}
                           value={draft.hp}
-                          onChange={e => updateDraft(d => ({ ...d, hp: e.target.value }))}
+                          onChange={(e) => updateDraft((d) => ({ ...d, hp: e.target.value }))}
                         />
-                        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">%</span>
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground"
+                        >
+                          %
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -808,12 +830,8 @@ export function CharacterEditDialog({
                       }
                       headerExtra={
                         consList?.length > 0 ? (
-                          <div
-                            role="group"
-                            aria-label="选择命座"
-                            className="flex items-center gap-0.5"
-                          >
-                            {consList.map(r => {
+                          <div role="group" aria-label="选择命座" className="flex items-center gap-0.5">
+                            {consList.map((r) => {
                               const active = r.level <= validCons
                               const pressed = r.level === validCons
                               return (
@@ -824,11 +842,9 @@ export function CharacterEditDialog({
                                       aria-label={`${r.level} 命 ${r.name}`}
                                       aria-pressed={pressed}
                                       onClick={() =>
-                                        updateDraft(d => ({
+                                        updateDraft((d) => ({
                                           ...d,
-                                          cons: String(
-                                            Number(d.cons) === r.level ? r.level - 1 : r.level
-                                          ),
+                                          cons: String(Number(d.cons) === r.level ? r.level - 1 : r.level),
                                         }))
                                       }
                                       className="group relative flex cursor-pointer justify-center rounded-full p-0.5 transition-transform active:scale-95"
@@ -838,8 +854,10 @@ export function CharacterEditDialog({
                                         alt=""
                                         className={cn(
                                           'size-6 rounded-full object-contain p-0.5 transition-colors',
-                                          active ? 'bg-[var(--tone)]' : 'bg-muted-foreground/40 group-hover:bg-muted-foreground',
-                                          pressed && 'ring-1 ring-[var(--tone)] ring-offset-1 ring-offset-card'
+                                          active
+                                            ? 'bg-[var(--tone)]'
+                                            : 'bg-muted-foreground/40 group-hover:bg-muted-foreground',
+                                          pressed && 'ring-1 ring-[var(--tone)] ring-offset-1 ring-offset-card',
                                         )}
                                       />
                                     </button>
@@ -848,9 +866,7 @@ export function CharacterEditDialog({
                                     <div className="font-semibold">
                                       {r.level} 命 · {r.name}
                                     </div>
-                                    <p className="text-[11px] opacity-90 whitespace-pre-line">
-                                      {r.description}
-                                    </p>
+                                    <p className="text-[11px] opacity-90 whitespace-pre-line">{r.description}</p>
                                   </TooltipContent>
                                 </Tooltip>
                               )
@@ -858,12 +874,10 @@ export function CharacterEditDialog({
                           </div>
                         ) : null
                       }
-                      onValueChange={v => updateDraft(d => ({ ...d, cons: String(v) }))}
+                      onValueChange={(v) => updateDraft((d) => ({ ...d, cons: String(v) }))}
                     />
                     {liveValidation.fields.cons && (
-                      <p className="mt-1 text-[11px] leading-tight text-destructive">
-                        {liveValidation.fields.cons}
-                      </p>
+                      <p className="mt-1 text-[11px] leading-tight text-destructive">{liveValidation.fields.cons}</p>
                     )}
                   </div>
                 </section>
@@ -874,7 +888,11 @@ export function CharacterEditDialog({
                       <SectionTitle icon={BookOpen}>天赋等级</SectionTitle>
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <button type="button" aria-label="天赋等级说明" className="rounded-full p-1 hover:text-primary max-[350px]:p-0.5">
+                          <button
+                            type="button"
+                            aria-label="天赋等级说明"
+                            className="rounded-full p-1 hover:text-primary max-[350px]:p-0.5"
+                          >
                             <CircleHelp className="size-3.5" />
                           </button>
                         </TooltipTrigger>
@@ -888,10 +906,7 @@ export function CharacterEditDialog({
                   </div>
                   {skills.map((s, i) => {
                     const bonuses = talentBonusesList[i]
-                    const { extra, level, corrected } = effectiveInput(
-                      Number(draft.talents[i]),
-                      bonuses
-                    )
+                    const { extra, level, corrected } = effectiveInput(Number(draft.talents[i]), bonuses)
                     return (
                       <div key={s.kind} className="border-b border-border/60 py-2 last:border-0 last:pb-0">
                         <div className={talentRow}>
@@ -915,8 +930,8 @@ export function CharacterEditDialog({
                             min={1}
                             max={10}
                             value={draft.talents[i]}
-                            onValueChange={nextVal =>
-                              updateDraft(d => {
+                            onValueChange={(nextVal) =>
+                              updateDraft((d) => {
                                 const next = [...d.talents]
                                 next[i] = nextVal
                                 return { ...d, talents: next }
@@ -939,7 +954,7 @@ export function CharacterEditDialog({
                               <button
                                 type="button"
                                 onClick={() =>
-                                  updateDraft(d => {
+                                  updateDraft((d) => {
                                     const next = [...d.talents]
                                     next[i] = String(corrected)
                                     return { ...d, talents: next }
@@ -992,7 +1007,7 @@ export function CharacterEditDialog({
                         className="h-9 tabular-nums"
                         aria-invalid={Boolean(liveValidation.fields.weaponLevel) || undefined}
                         value={draft.weaponLevel}
-                        onChange={e => updateDraft(d => ({ ...d, weaponLevel: e.target.value }))}
+                        onChange={(e) => updateDraft((d) => ({ ...d, weaponLevel: e.target.value }))}
                       />
                     </div>
                     <div className="grid gap-1">
@@ -1007,7 +1022,7 @@ export function CharacterEditDialog({
                         max={rLimit}
                         disabled={rLimit === 1}
                         value={rLimit === 1 ? '1' : draft.refine}
-                        onValueChange={nextVal => updateDraft(d => ({ ...d, refine: nextVal }))}
+                        onValueChange={(nextVal) => updateDraft((d) => ({ ...d, refine: nextVal }))}
                         className="h-9"
                       />
                     </div>
@@ -1021,11 +1036,11 @@ export function CharacterEditDialog({
                           >
                             <span className="flex items-center gap-1 text-[13px] font-medium text-primary group-hover:underline">
                               {equipped.passive} · 精炼 {wRank} 阶
-                              <ChevronDown className={cn('size-3.5 shrink-0 transition-transform', passiveOpen && 'rotate-180')} />
+                              <ChevronDown
+                                className={cn('size-3.5 shrink-0 transition-transform', passiveOpen && 'rotate-180')}
+                              />
                             </span>
-                            {!passiveOpen && (
-                              <span className="mt-1 block truncate">{equipped.effects[wRank - 1]}</span>
-                            )}
+                            {!passiveOpen && <span className="mt-1 block truncate">{equipped.effects[wRank - 1]}</span>}
                           </CollapsibleTrigger>
                           <CollapsibleContent className="pt-1 text-xs leading-relaxed whitespace-pre-line text-muted-foreground">
                             {equipped.effects[wRank - 1]}
@@ -1055,15 +1070,13 @@ export function CharacterEditDialog({
                   <div className="space-y-2.5">
                     {currentSelectedSets.map((id, i) => {
                       const label =
-                        setState.mode === 'mixed'
-                          ? `两件套 ${i + 1}`
-                          : setModes.find(([k]) => k === setState.mode)?.[1]
-                      const item = db.sets.find(s => s.id === id)
+                        setState.mode === 'mixed' ? `两件套 ${i + 1}` : setModes.find(([k]) => k === setState.mode)?.[1]
+                      const item = db.sets.find((s) => s.id === id)
                       const info = setDetails[i].data ? { ...item, ...setDetails[i].data } : item
                       const count = setState.mode === 'four' ? 4 : 2
                       const invalid = liveValidation.fields.setIdx === i
                       const bonuses = info?.bonuses?.filter(
-                        b => b.count === 2 || (b.count === 4 && setState.mode === 'four')
+                        (b) => b.count === 2 || (b.count === 4 && setState.mode === 'four'),
                       )
                       const maxRarity = info ? Math.max(...(info.rarities ?? [5])) : 5
 
@@ -1090,7 +1103,7 @@ export function CharacterEditDialog({
                           <div
                             className={cn(
                               'space-y-1.5 self-center text-xs leading-relaxed',
-                              invalid ? 'text-destructive' : 'text-muted-foreground'
+                              invalid ? 'text-destructive' : 'text-muted-foreground',
                             )}
                           >
                             {!id ? (
@@ -1108,11 +1121,7 @@ export function CharacterEditDialog({
                                 {bonuses.map(({ count, description }) => {
                                   const stage = effectStage(info, count, previewSources)
                                   const variant =
-                                    stage === '暂未模拟'
-                                      ? 'warning'
-                                      : stage === '战斗结算'
-                                        ? 'secondary'
-                                        : 'default'
+                                    stage === '暂未模拟' ? 'warning' : stage === '战斗结算' ? 'secondary' : 'default'
                                   return (
                                     <div key={count} className="flex items-start gap-2.5">
                                       <Badge
@@ -1166,7 +1175,7 @@ export function CharacterEditDialog({
                   <div className="space-y-3 rounded-xl bg-muted/50 p-3">
                     {/* Main stats selector for Sands / Goblet / Circlet */}
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                      {[2, 3, 4].map(slotIdx => {
+                      {[2, 3, 4].map((slotIdx) => {
                         const p = draft.pieces[slotIdx]
                         const mains = Object.entries(mainOptions[slotIdx]).map(([k]) => [k, attr[k]])
                         return (
@@ -1177,14 +1186,16 @@ export function CharacterEditDialog({
                             </Label>
                             <Select
                               value={p.main}
-                              onValueChange={v => {
-                                const nextMains = draft.pieces.map((pc, idx) =>
-                                  idx === slotIdx ? v : pc.main
-                                )
+                              onValueChange={(v) => {
+                                const nextMains = draft.pieces.map((pc, idx) => (idx === slotIdx ? v : pc.main))
                                 applyQuickRolls(nextMains, quickRolls)
                               }}
                             >
-                              <SelectTrigger size="sm" aria-label={`${slotNames[slotIdx]}主词条`} className="h-8 text-xs font-medium">
+                              <SelectTrigger
+                                size="sm"
+                                aria-label={`${slotNames[slotIdx]}主词条`}
+                                className="h-8 text-xs font-medium"
+                              >
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
@@ -1203,14 +1214,14 @@ export function CharacterEditDialog({
                     {/* Quick Tier Presets */}
                     <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
                       <span className="text-xs font-medium text-foreground">一键档位：</span>
-                      {artifactRollTiers.map(tier => (
+                      {artifactRollTiers.map((tier) => (
                         <Button
                           key={tier.id}
                           size="xs"
                           variant="outline"
                           title={tier.desc}
                           onClick={() => {
-                            const mains = draft.pieces.map(p => p.main)
+                            const mains = draft.pieces.map((p) => p.main)
                             const rolls = suggestedRollsForChar(char, mains, tier.rolls, db)
                             applyQuickRolls(mains, rolls)
                           }}
@@ -1225,7 +1236,7 @@ export function CharacterEditDialog({
 
                     {/* Per-stat Roll Steppers */}
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      {quickSubKeys.map(statKey => {
+                      {quickSubKeys.map((statKey) => {
                         const count = quickRolls[statKey] ?? 0
                         const totalVal = count * rollValues[statKey]
                         const isPct = attr[statKey].endsWith('%')
@@ -1253,7 +1264,7 @@ export function CharacterEditDialog({
                                 max={40}
                                 aria-label={`${attr[statKey]}词条数`}
                                 value={count}
-                                onChange={e => handleQuickRollChange(statKey, e.target.value, true)}
+                                onChange={(e) => handleQuickRollChange(statKey, e.target.value, true)}
                                 className="h-7 w-12 px-1 text-center text-xs font-semibold"
                               />
                               <Button
@@ -1280,9 +1291,7 @@ export function CharacterEditDialog({
                     {draft.pieces.map((p, i) => {
                       const mains = Object.entries(mainOptions[i]).map(([k]) => [k, attr[k]])
                       const pm = pieceMetrics(p)
-                      const usedNonzero = new Set(
-                        p.subs.filter(([, sv]) => Number(sv) > 0).map(([sk]) => sk)
-                      )
+                      const usedNonzero = new Set(p.subs.filter(([, sv]) => Number(sv) > 0).map(([sk]) => sk))
                       return (
                         <div key={i} className="min-w-0 space-y-1.5 rounded-xl bg-muted/70 p-2.5">
                           <div className="flex items-center justify-between px-0.5">
@@ -1290,11 +1299,7 @@ export function CharacterEditDialog({
                               <SlotIcon index={i} />
                               {slotNames[i]}
                             </strong>
-                            {pm.cv > 0 && (
-                              <span className="text-[11px] font-medium text-primary">
-                                {pm.cv}分
-                              </span>
-                            )}
+                            {pm.cv > 0 && <span className="text-[11px] font-medium text-primary">{pm.cv}分</span>}
                           </div>
 
                           <div className="space-y-0.5 pb-1">
@@ -1302,7 +1307,7 @@ export function CharacterEditDialog({
                               <Select
                                 value={p.main}
                                 disabled={mains.length <= 1}
-                                onValueChange={v => handleMainChange(i, v)}
+                                onValueChange={(v) => handleMainChange(i, v)}
                               >
                                 <SelectTrigger
                                   size="sm"
@@ -1327,17 +1332,17 @@ export function CharacterEditDialog({
                                 max={mainOptions[i][p.main]}
                                 step="any"
                                 value={p.value}
-                                onChange={e =>
-                                  updateDraft(d => ({
+                                onChange={(e) =>
+                                  updateDraft((d) => ({
                                     ...d,
                                     pieces: d.pieces.map((pc, idx) =>
-                                      idx === i ? { ...pc, value: e.target.value } : pc
+                                      idx === i ? { ...pc, value: e.target.value } : pc,
                                     ),
                                   }))
                                 }
                                 className={cn(
                                   'h-8 border-primary/30 bg-accent/60 px-1 text-center text-xs font-semibold text-primary',
-                                  liveValidation.pieceMainErrors.get(i) && 'border-destructive text-destructive'
+                                  liveValidation.pieceMainErrors.get(i) && 'border-destructive text-destructive',
                                 )}
                               />
                             </div>
@@ -1353,25 +1358,21 @@ export function CharacterEditDialog({
                             return (
                               <div key={j} className="space-y-0.5">
                                 <div className="grid grid-cols-[minmax(0,1fr)_48px] gap-1">
-                                  <Select
-                                    value={sk}
-                                    onValueChange={v => handleSubKeyChange(i, j, v)}
-                                  >
+                                  <Select value={sk} onValueChange={(v) => handleSubKeyChange(i, j, v)}>
                                     <SelectTrigger
                                       size="sm"
                                       aria-label={`${slotNames[i]}副词条${j + 1}类型`}
                                       aria-invalid={Boolean(rowErr) || undefined}
                                       className={cn(
                                         'h-8 gap-0.5 px-1.5 text-[11.5px] [&_svg]:size-3.5',
-                                        rowErr && 'border-destructive'
+                                        rowErr && 'border-destructive',
                                       )}
                                     >
                                       <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
                                       {subOptionEntries.map(([k, label]) => {
-                                        const conflict =
-                                          k !== sk && (k === p.main || usedNonzero.has(k))
+                                        const conflict = k !== sk && (k === p.main || usedNonzero.has(k))
                                         return (
                                           <SelectItem key={k} value={k} disabled={conflict}>
                                             {label.replace(' %', '%')}
@@ -1390,17 +1391,15 @@ export function CharacterEditDialog({
                                     step="any"
                                     required
                                     value={sv}
-                                    onChange={e => handleSubValChange(i, j, e.target.value)}
+                                    onChange={(e) => handleSubValChange(i, j, e.target.value)}
                                     className={cn(
                                       'h-8 px-1 text-center text-xs',
-                                      rowErr && 'border-destructive text-destructive'
+                                      rowErr && 'border-destructive text-destructive',
                                     )}
                                   />
                                 </div>
                                 {rowErr && (
-                                  <div className="px-0.5 text-[10px] leading-tight text-destructive">
-                                    {rowErr}
-                                  </div>
+                                  <div className="px-0.5 text-[10px] leading-tight text-destructive">{rowErr}</div>
                                 )}
                               </div>
                             )
@@ -1431,7 +1430,10 @@ export function CharacterEditDialog({
             </DialogBody>
 
             {discardConfirm && (
-              <div role="alert" className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-[#fff6e9] px-5 py-2.5 text-xs text-[#96461a]">
+              <div
+                role="alert"
+                className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-[#fff6e9] px-5 py-2.5 text-xs text-[#96461a]"
+              >
                 <span>当前有未保存的配装修改，确定放弃并关闭吗？</span>
                 <div className="flex items-center gap-2">
                   <Button size="xs" variant="outline" onClick={() => setDiscardConfirm(false)}>
@@ -1458,9 +1460,7 @@ export function CharacterEditDialog({
                 onClick={() => {
                   setDiscardConfirm(false)
                   const def = build(char, db)
-                  setSlots(prev =>
-                    prev.map((s, idx) => (idx === slotIndex ? makeSlotDraft(def, char.id) : s))
-                  )
+                  setSlots((prev) => prev.map((s, idx) => (idx === slotIndex ? makeSlotDraft(def, char.id) : s)))
                 }}
               >
                 <RotateCcw className="hidden size-3.5 sm:block" />
@@ -1486,7 +1486,7 @@ export function CharacterEditDialog({
       <GearPickerDialog
         partsPath={db.partsPath}
         open={Boolean(gearPicker)}
-        onOpenChange={isOpen => !isOpen && setGearPicker(null)}
+        onOpenChange={(isOpen) => !isOpen && setGearPicker(null)}
         items={gearPicker?.items ?? charWeapons}
         selected={gearPicker?.selected ?? ''}
         excluded={gearPicker?.excluded ?? ''}

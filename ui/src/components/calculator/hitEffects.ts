@@ -42,7 +42,7 @@ export function hitActionLabel(hit: any, char?: Character) {
 function appliedForHit(hit: any): Applied[] {
   const mods = Array.isArray(hit?.applied) ? hit.applied : []
   if (!hit?.shared || !Array.isArray(hit.contributors)) return mods
-  return mods.concat(hit.contributors.flatMap(c => Array.isArray(c?.applied) ? c.applied : []))
+  return mods.concat(hit.contributors.flatMap((c) => (Array.isArray(c?.applied) ? c.applied : [])))
 }
 
 // Index once per lookup, including the inverse lookup across a whole viewport.
@@ -115,7 +115,7 @@ export function resolveHitEffects(hit: any, rows: EffectRow[], chars: Character[
     }
     let match = matched.get(meta.rowKey)
     if (!match) {
-      const active = meta.row.items?.some(item => item.start <= hit.frame && hit.frame < item.end)
+      const active = meta.row.items?.some((item) => item.start <= hit.frame && hit.frame < item.end)
       match = { detail: '', details: [], isSnapshot: !active }
       matched.set(meta.rowKey, match)
     }
@@ -137,7 +137,7 @@ export function hitsMatchingEffect(
   end: number,
   rowMeta: EffectRow | null,
   chars: Character[],
-  rows?: EffectRow[]
+  rows?: EffectRow[],
 ): Set<any> | null {
   if (!rowMeta || rowMeta.kind === 'energy' || rowMeta.kind === 'aura') return null
   const lookup = effectLookup(rows ?? [rowMeta], chars)
@@ -145,7 +145,7 @@ export function hitsMatchingEffect(
   for (const entry of hitFrames) {
     if (entry.frame < start || entry.frame >= end) continue
     for (const hit of entry.data) {
-      if (appliedForHit(hit).some(mod => mod && lookup(mod)?.rowKey === rowMeta.rowKey)) {
+      if (appliedForHit(hit).some((mod) => mod && lookup(mod)?.rowKey === rowMeta.rowKey)) {
         matched.add(hit)
       }
     }

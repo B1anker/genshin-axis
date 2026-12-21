@@ -4,20 +4,14 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { abilityName } from '@public/ability-names.ts'
 import { auraChanged, auraText } from '@public/aura-log.ts'
 import { elementNames, fmt, reactions } from '@public/ui.ts'
 
-const reactionLabel = k => reactions[k] ?? '其他反应'
-const units = value => (value > 0 && value < 0.025 ? '<0.001U' : +(value / 25).toFixed(3) + 'U')
-const factor = n => '×' + Number(n.toFixed(3))
+const reactionLabel = (k) => reactions[k] ?? '其他反应'
+const units = (value) => (value > 0 && value < 0.025 ? '<0.001U' : +(value / 25).toFixed(3) + 'U')
+const factor = (n) => '×' + Number(n.toFixed(3))
 const bike = new Map([
   ['Flamestrider Charged Attack (Cyclic)', '循环重击'],
   ['Flamestrider Charged Attack (Final)', '终结重击'],
@@ -37,8 +31,8 @@ function applicationText(hit) {
 function classifyHits(hits: any[], chars: any[], actions: any[]) {
   const previous = new Map()
   const combos = new Map()
-  const dashes = actions.filter(a => a.action === 'dash' && chars[a.index]?.id === 'mavuika')
-  return hits.map(hit => {
+  const dashes = actions.filter((a) => a.action === 'dash' && chars[a.index]?.id === 'mavuika')
+  return hits.map((hit) => {
     const kind = chars[hit.index]?.id === 'mavuika' ? bike.get(hit.ability) : null
     const combo = hit.aura?.combo
     const chain = hit.aura?.triggers ?? []
@@ -55,12 +49,8 @@ function classifyHits(hits: any[], chars: any[], actions: any[]) {
       if (prev) {
         info.gap = hit.frame - prev.frame
         info.scope =
-          info.series == null || prev.aura?.combo == null
-            ? '相隔'
-            : prev.aura.combo === combo
-              ? '同段'
-              : '跨段'
-        info.dash = dashes.some(a => a.frame >= prev.frame && a.frame < hit.frame)
+          info.series == null || prev.aura?.combo == null ? '相隔' : prev.aura.combo === combo ? '同段' : '跨段'
+        info.dash = dashes.some((a) => a.frame >= prev.frame && a.frame < hit.frame)
       }
       previous.set(hit.target, hit)
     } else if (kind === '终结重击' && prev && Number.isInteger(combo) && prev.aura?.combo === combo) {
@@ -80,16 +70,18 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
   const [limit, setLimit] = useState(36)
 
   const rows = useMemo(
-    () => classifyHits(hits.filter(h => h.frame >= 0 && h.frame < totalFrames), chars, actions),
-    [hits, chars, totalFrames, actions]
+    () =>
+      classifyHits(
+        hits.filter((h) => h.frame >= 0 && h.frame < totalFrames),
+        chars,
+        actions,
+      ),
+    [hits, chars, totalFrames, actions],
   )
 
-  const targets = useMemo(
-    () => [...new Set(rows.map(r => r.hit.target))].sort((a, b) => a - b),
-    [rows]
-  )
-  const reactionNames = useMemo(() => [...new Set(rows.flatMap(r => [...r.keys]))], [rows])
-  const hasBike = useMemo(() => rows.some(r => r.kind), [rows])
+  const targets = useMemo(() => [...new Set(rows.map((r) => r.hit.target))].sort((a, b) => a - b), [rows])
+  const reactionNames = useMemo(() => [...new Set(rows.flatMap((r) => [...r.keys]))], [rows])
+  const hasBike = useMemo(() => rows.some((r) => r.kind), [rows])
 
   const filtered = useMemo(
     () =>
@@ -97,23 +89,17 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
         ({ hit, kind, keys }) =>
           (!target || hit.target === Number(target)) &&
           (!actor ||
-            (hit.shared
-              ? hit.contributors?.some(c => c.index === Number(actor))
-              : hit.index === Number(actor))) &&
-          (!reaction ||
-            (reaction === 'none' ? !keys.size && !hit.aura?.reacted : keys.has(reaction))) &&
+            (hit.shared ? hit.contributors?.some((c) => c.index === Number(actor)) : hit.index === Number(actor))) &&
+          (!reaction || (reaction === 'none' ? !keys.size && !hit.aura?.reacted : keys.has(reaction))) &&
           (!onlyChanged || auraChanged(hit)) &&
-          (!onlyBike || kind)
+          (!onlyBike || kind),
       ),
-    [rows, target, actor, reaction, onlyChanged, onlyBike]
+    [rows, target, actor, reaction, onlyChanged, onlyBike],
   )
 
   const sunfellHits = useMemo(
-    () =>
-      filtered
-        .map(r => r.hit)
-        .filter(h => chars[h.index]?.id === 'mavuika' && h.ability === 'Sunfell Slice'),
-    [filtered, chars]
+    () => filtered.map((r) => r.hit).filter((h) => chars[h.index]?.id === 'mavuika' && h.ability === 'Sunfell Slice'),
+    [filtered, chars],
   )
 
   const meltSummary = useMemo(() => {
@@ -149,14 +135,14 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
       byTarget.get(id).push(r)
     }
     return [...byTarget.entries()].map(([id, items]) => {
-      const count = kind => items.filter(r => r.kind === kind)
+      const count = (kind) => items.filter((r) => r.kind === kind)
       const spins = count('循环重击')
       const gaps = new Map()
       for (const r of spins) if (r.scope === '同段') gaps.set(r.gap, (gaps.get(r.gap) ?? 0) + 1)
       return {
         id,
         spins: spins.length,
-        melts: spins.filter(r => r.hit.reaction === 'melt').length,
+        melts: spins.filter((r) => r.hit.reaction === 'melt').length,
         finals: count('终结重击').length,
         sprints: count('摩托冲刺').length,
         gaps: [...gaps],
@@ -186,13 +172,19 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
       <div className="flex flex-wrap items-end gap-2.5">
         <div className="min-w-[115px] max-w-[184px] flex-1 space-y-1">
           <Label>目标</Label>
-          <Select value={target} onValueChange={v => { setTarget(v); setLimit(36) }}>
+          <Select
+            value={target}
+            onValueChange={(v) => {
+              setTarget(v)
+              setLimit(36)
+            }}
+          >
             <SelectTrigger size="sm" aria-label="目标">
               <SelectValue placeholder="全部目标" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="">全部目标</SelectItem>
-              {targets.map(i => (
+              {targets.map((i) => (
                 <SelectItem key={i} value={String(i)}>
                   目标 {i}
                 </SelectItem>
@@ -203,7 +195,13 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
 
         <div className="min-w-[115px] max-w-[184px] flex-1 space-y-1">
           <Label>命中角色</Label>
-          <Select value={actor} onValueChange={v => { setActor(v); setLimit(36) }}>
+          <Select
+            value={actor}
+            onValueChange={(v) => {
+              setActor(v)
+              setLimit(36)
+            }}
+          >
             <SelectTrigger size="sm" aria-label="命中角色">
               <SelectValue placeholder="全部角色" />
             </SelectTrigger>
@@ -220,13 +218,19 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
 
         <div className="min-w-[115px] max-w-[184px] flex-1 space-y-1">
           <Label>反应类型</Label>
-          <Select value={reaction} onValueChange={v => { setReaction(v); setLimit(36) }}>
+          <Select
+            value={reaction}
+            onValueChange={(v) => {
+              setReaction(v)
+              setLimit(36)
+            }}
+          >
             <SelectTrigger size="sm" aria-label="反应类型">
               <SelectValue placeholder="全部反应" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="">全部反应</SelectItem>
-              {reactionNames.map(k => (
+              {reactionNames.map((k) => (
                 <SelectItem key={k} value={k}>
                   {reactionLabel(k)}
                 </SelectItem>
@@ -243,7 +247,10 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
           <Checkbox
             aria-label="仅看换底"
             checked={onlyChanged}
-            onCheckedChange={v => { setOnlyChanged(Boolean(v)); setLimit(36) }}
+            onCheckedChange={(v) => {
+              setOnlyChanged(Boolean(v))
+              setLimit(36)
+            }}
           />
           仅看换底
         </label>
@@ -253,7 +260,10 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
             <Checkbox
               aria-label="只看摩托"
               checked={onlyBike}
-              onCheckedChange={v => { setOnlyBike(Boolean(v)); setLimit(36) }}
+              onCheckedChange={(v) => {
+                setOnlyBike(Boolean(v))
+                setLimit(36)
+              }}
             />
             只看摩托
           </label>
@@ -268,8 +278,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
       {sunfellHits.length > 0 && (
         <div className="rounded-xl bg-muted px-3.5 py-2.5 space-y-1">
           <strong className="block text-[13px]">
-            玛薇卡 · 爆发首击融化 {sunfellHits.filter(h => h.reaction === 'melt').length} /{' '}
-            {sunfellHits.length}
+            玛薇卡 · 爆发首击融化 {sunfellHits.filter((h) => h.reaction === 'melt').length} / {sunfellHits.length}
           </strong>
           {sunfellHits.map((h, i) => {
             const melted = h.reaction === 'melt'
@@ -314,9 +323,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 <b>
                   {g.actor} · {elementNames[g.element] ?? '其他元素'}触发 {g.hits} 次
                 </b>
-                <span className="text-muted-foreground">
-                  {factors.join('　') || '倍率未记录'}
-                </span>
+                <span className="text-muted-foreground">{factors.join('　') || '倍率未记录'}</span>
                 <b className="text-right text-primary">{fmt(g.damage)} 伤害</b>
               </div>
             )
@@ -328,7 +335,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
       {bikeSummary.length > 0 && (
         <div className="rounded-xl bg-muted px-3.5 py-2.5 space-y-1 text-xs">
           <strong className="block text-[13px]">玛薇卡 · 摩托命中</strong>
-          {bikeSummary.map(b => (
+          {bikeSummary.map((b) => (
             <div key={b.id} className="flex flex-wrap gap-x-3 gap-y-0.5 py-0.5">
               <b>目标 {b.id}</b>
               <span>
@@ -363,10 +370,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
           </div>
           {filtered.slice(0, limit).map(({ hit: h, kind, series, gap, scope, dash, chain }, idx) => {
             const name = h.shared ? '多人共算' : chars[h.index].name
-            const ability =
-              kind ??
-              reactions[h.ability] ??
-              abilityName(chars[h.index].id, h.ability, h.tag)
+            const ability = kind ?? reactions[h.ability] ?? abilityName(chars[h.index].id, h.ability, h.tag)
             const stateText = applicationText(h)
             const amp = ['melt', 'vaporize', 'aggravate', 'spread'].includes(h.reaction)
             const chainNames = chain.map(reactionLabel)
@@ -403,7 +407,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                   <small
                     className={cn(
                       'block text-xs',
-                      stateText.startsWith('附着冷却') ? 'text-[#9b501d]' : 'text-[#536c7b]'
+                      stateText.startsWith('附着冷却') ? 'text-[#9b501d]' : 'text-[#536c7b]',
                     )}
                   >
                     {elementNames[h.element] ?? '其他元素'} · {stateText}
@@ -411,9 +415,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
                 </span>
                 <span className={text ? 'font-semibold text-primary' : 'text-[#536c7b]'}>
                   {text || damageTag || '—'}
-                  {text && damageTag && (
-                    <small className="block text-xs font-normal text-[#536c7b]">{damageTag}</small>
-                  )}
+                  {text && damageTag && <small className="block text-xs font-normal text-[#536c7b]">{damageTag}</small>}
                   {h.calc?.react_mult > 0 && h.calc?.amp_mult_total > 0 && (
                     <small className="block text-xs font-normal text-[#536c7b]">
                       基础 {factor(h.calc.react_mult)} · 实际 {factor(h.calc.amp_mult_total)}
@@ -431,11 +433,7 @@ export function AuraLogView({ hits, chars, totalFrames, onJump, actions = [] }) 
       )}
 
       {filtered.length > limit && (
-        <Button
-          variant="outline"
-          className="w-full text-primary"
-          onClick={() => setLimit(n => n + 36)}
-        >
+        <Button variant="outline" className="w-full text-primary" onClick={() => setLimit((n) => n + 36)}>
           查看更多 · 还剩 {filtered.length - limit} 条
         </Button>
       )}

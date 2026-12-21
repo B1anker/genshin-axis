@@ -7,15 +7,15 @@ const variants: Record<string, Probe> = {
   slower: { frameScale: 110 },
   sameFrame: { noGap: true },
   video: videoProfile,
-  preEnergy: { ...videoProfile, oldEnergy: true }
+  preEnergy: { ...videoProfile, oldEnergy: true },
 }
 function profile(name: string) {
   if (!Object.hasOwn(variants, name)) throw Error('unknown audit profile ' + name)
   return variants[name]
 }
 
-export const observerBinary = (name: string) => name === 'axis' ? axisExecutable() : offline(profile(name))
+export const observerBinary = (name: string) => (name === 'axis' ? axisExecutable() : offline(profile(name)))
 export const seed = 730001
-export function measureConfig(name, config, n, {startFrame=0,seconds=0,firstSeed=seed}={}) {
-  return measureTrials(config,n,{firstSeed,startFrame,seconds,probe:profile(name)})
+export function measureConfig(name, config, n, { startFrame = 0, seconds = 0, firstSeed = seed } = {}) {
+  return measureTrials(config, n, { firstSeed, startFrame, seconds, probe: profile(name) })
 }

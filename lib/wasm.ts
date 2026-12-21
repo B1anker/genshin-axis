@@ -8,8 +8,11 @@ import { engineDir, fingerprint, sourceHash, type RuntimeOptions } from './axis.
 // before allowing the browser to cache a versioned URL.
 function readStamp(opts: RuntimeOptions) {
   const stamp = JSON.parse(readFileSync(join(engineDir(opts.engineRoot), 'wasm.json'), 'utf8'))
-  if (![stamp.binary, stamp.glue, stamp.compressed].every(id => /^[a-f0-9]{64}$/.test(id)) ||
-      stamp.source !== sourceHash() || stamp.version !== fingerprint(stamp.goVersion, 'js', 'wasm')) {
+  if (
+    ![stamp.binary, stamp.glue, stamp.compressed].every((id) => /^[a-f0-9]{64}$/.test(id)) ||
+    stamp.source !== sourceHash() ||
+    stamp.version !== fingerprint(stamp.goVersion, 'js', 'wasm')
+  ) {
     throw Error('请重新运行 bun run build:wasm')
   }
   return stamp
@@ -18,9 +21,13 @@ function readStamp(opts: RuntimeOptions) {
 export function wasmRuntime(opts: RuntimeOptions) {
   const stamp = readStamp(opts)
   return {
-    engine: 'Genshin Axis · WASM', engineId: 'axis', mode: 'wasm',
-    version: stamp.version as string, sourceVersion: stamp.source as string,
-    buildId: stamp.binary as string, glueId: stamp.glue as string,
+    engine: 'Genshin Axis · WASM',
+    engineId: 'axis',
+    mode: 'wasm',
+    version: stamp.version as string,
+    sourceVersion: stamp.source as string,
+    buildId: stamp.binary as string,
+    glueId: stamp.glue as string,
   } as const
 }
 
@@ -28,11 +35,11 @@ export type WasmRuntime = ReturnType<typeof wasmRuntime> & { split?: boolean }
 export interface WasmParts {
   buildId: string
   version: string
-  parts: Map<string, { raw: Buffer, br: Buffer }>
+  parts: Map<string, { raw: Buffer; br: Buffer }>
 }
 
 export function acceptsBrotli(encoding: string) {
-  return encoding.split(',').some(token => {
+  return encoding.split(',').some((token) => {
     const [name, quality = '1'] = token.trim().split(/\s*;\s*q=/i)
     return name.toLowerCase() === 'br' && Number(quality) > 0
   })

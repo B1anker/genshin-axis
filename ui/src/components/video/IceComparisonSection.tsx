@@ -4,22 +4,15 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { sameTrials } from '@public/video-comparison.ts'
 import { fmt } from '@public/ui.ts'
 
 const diff = (v, base) => (v / base - 1) * 100
-const pct = v => (v > 0 ? '+' : '') + v.toFixed(2) + '%'
-const signed = v => (Math.round(v) === 0 ? '0' : (v > 0 ? '+' : '') + fmt(v))
-const six = s => s.counts?.[6] ?? 0
-const range = s => fmt(s.p10) + ' – ' + fmt(s.p90)
+const pct = (v) => (v > 0 ? '+' : '') + v.toFixed(2) + '%'
+const signed = (v) => (Math.round(v) === 0 ? '0' : (v > 0 ? '+' : '') + fmt(v))
+const six = (s) => s.counts?.[6] ?? 0
+const range = (s) => fmt(s.p10) + ' – ' + fmt(s.p90)
 
 function DeviationSpan({ dps, actual }) {
   const d = diff(dps, actual)
@@ -44,29 +37,27 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
   const paired = sameTrials(team, batch, policy) ? policy.paired : null
   const dynamic = paired && policy.adaptive
   const primary = dynamic || fixed
-  const fixedSix = fixed.characters.anastasya.bursts.find(g => g.n === 6)?.count ?? 0
+  const fixedSix = fixed.characters.anastasya.bursts.find((g) => g.n === 6)?.count ?? 0
   const max = Math.max(actual, primary.meanDps, fixed.meanDps)
 
   const groups = fixed.characters.anastasya.bursts
-  const sixQ = groups.find(g => g.n === 6)
-  const missed = groups.filter(g => g.n < 6)
+  const sixQ = groups.find((g) => g.n === 6)
+  const missed = groups.filter((g) => g.n < 6)
   const n = missed.reduce((sum, g) => sum + g.count, 0)
   const missedDps = n && missed.reduce((sum, g) => sum + g.count * g.meanDps, 0) / n
   const gap = sixQ && sixQ.meanDps - fixed.meanDps
   const film = energy?.runs?.find(
-    r => r.id === 'film' && r.configSha256 === team.configSha256 && Array.isArray(r.condition)
+    (r) => r.id === 'film' && r.configSha256 === team.configSha256 && Array.isArray(r.condition),
   )
 
   const renderCompareRow = (label, dps, nText, kind) => (
     <div className="grid min-h-8 grid-cols-[64px_1fr_65px_67px_76px] items-center gap-2.5 text-right text-[13px]">
-      <span className={cn('text-left', kind === 'now' && 'font-semibold text-primary')}>
-        {label}
-      </span>
+      <span className={cn('text-left', kind === 'now' && 'font-semibold text-primary')}>{label}</span>
       <div className="h-2 overflow-hidden rounded-full bg-[#f0f3f5]">
         <i
           className={cn(
             'block h-full rounded-full',
-            kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-primary'
+            kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-primary',
           )}
           style={{ width: `${(dps / max) * 100}%` }}
         />
@@ -98,9 +89,7 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
     : ''
 
   const validated =
-    paired &&
-    Number.isFinite(policy.holdout?.baseline?.meanDps) &&
-    Number.isFinite(policy.holdout?.adaptive?.meanDps)
+    paired && Number.isFinite(policy.holdout?.baseline?.meanDps) && Number.isFinite(policy.holdout?.adaptive?.meanDps)
 
   return (
     <Card className="p-5 space-y-4">
@@ -142,9 +131,8 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
             <>
               <p className="pt-1 leading-relaxed text-muted-foreground">
                 动态轴较固定轴 <b className="text-foreground">{signed(paired.gainedDps)} DPS</b>
-                。原来少开 Q 的 {count - six(policy.baseline)} 场中有 {paired.recovered}{' '}
-                场补到 6 次，原来开满的 {six(policy.baseline)} 场
-                {paired.lost ? `中有 ${paired.lost} 场没再开满` : '全部保住'}。
+                。原来少开 Q 的 {count - six(policy.baseline)} 场中有 {paired.recovered} 场补到 6 次，原来开满的{' '}
+                {six(policy.baseline)} 场{paired.lost ? `中有 ${paired.lost} 场没再开满` : '全部保住'}。
                 {remainingText ? `其余 ${remainingText}。` : ''}
               </p>
               <p className="text-xs text-muted-foreground">
@@ -152,9 +140,7 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
               </p>
             </>
           ) : (
-            <p className="text-xs text-muted-foreground">
-              动态对照尚未生成或与这批固定轴模拟不匹配。
-            </p>
+            <p className="text-xs text-muted-foreground">动态对照尚未生成或与这批固定轴模拟不匹配。</p>
           )}
         </div>
 
@@ -172,8 +158,8 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
             录像里冰神放了 6 次 Q。西风触发和接球时机有波动。
             {n && sixQ && (
               <>
-                计入少开 Q 的 <b className="text-foreground">{n} 场</b>后，均值比 6 Q 组
-                {gap >= 0 ? '低' : '高'} {fmt(Math.abs(gap))} DPS。
+                计入少开 Q 的 <b className="text-foreground">{n} 场</b>后，均值比 6 Q 组{gap >= 0 ? '低' : '高'}{' '}
+                {fmt(Math.abs(gap))} DPS。
               </>
             )}
           </p>
@@ -188,8 +174,7 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
             <div className="rounded-xl bg-[#edf7f5] px-3 py-2">
               {renderSplitRow('按录像判暴 · 1 场', film.dps)}
               <p className="mt-1 text-xs text-muted-foreground">
-                仅此场按录像对齐 {film.condition.filter(m => m.matched).length}{' '}
-                次命中的暴击结果，未计入自然模拟均值。
+                仅此场按录像对齐 {film.condition.filter((m) => m.matched).length} 次命中的暴击结果，未计入自然模拟均值。
               </p>
             </div>
           ) : (
@@ -202,10 +187,7 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
         <div className="relative border-t border-border pt-3 text-[13px] space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             {policy.example && (
-              <a
-                href="#ice-adaptive"
-                className="inline-flex items-center gap-0.5 text-primary hover:underline"
-              >
+              <a href="#ice-adaptive" className="inline-flex items-center gap-0.5 text-primary hover:underline">
                 逐帧比较固定轴和动态轴 · 同一种子 {policy.example.seed}
                 <ChevronRight className="size-3.5" />
               </a>
@@ -220,42 +202,36 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
 
           <Collapsible open={detailOpen} onOpenChange={setDetailOpen}>
             <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 py-1 text-xs font-medium text-primary hover:underline">
-              <ChevronDown
-                className={cn('size-3.5 transition-transform', detailOpen && 'rotate-180')}
-              />
+              <ChevronDown className={cn('size-3.5 transition-transform', detailOpen && 'rotate-180')} />
               查看动态手法和复测结果
             </CollapsibleTrigger>
             <CollapsibleContent className="pt-1.5 space-y-1.5 text-xs leading-relaxed text-muted-foreground">
               {policy.training && (
                 <p>
-                  先用另外 {policy.training.count} 个种子，按全队平均 DPS 从{' '}
-                  {policy.training.candidates.length} 套手法中选出一套。每场都用这套规则，按实际触发情况出招。
+                  先用另外 {policy.training.count} 个种子，按全队平均 DPS 从 {policy.training.candidates.length}{' '}
+                  套手法中选出一套。每场都用这套规则，按实际触发情况出招。
                 </p>
               )}
               <p className="font-semibold text-foreground">{policy.adaptive.title}</p>
               <p>{policy.adaptive.note}</p>
-              {Number.isFinite(policy.adaptive.meanQ) &&
-                Number.isFinite(policy.baseline.meanQ) && (
-                  <p>
-                    冰神每场平均施放 Q　固定轴 {policy.baseline.meanQ.toFixed(2)} 次，动态轴{' '}
-                    {policy.adaptive.meanQ.toFixed(2)} 次。
-                  </p>
-                )}
+              {Number.isFinite(policy.adaptive.meanQ) && Number.isFinite(policy.baseline.meanQ) && (
+                <p>
+                  冰神每场平均施放 Q　固定轴 {policy.baseline.meanQ.toFixed(2)} 次，动态轴{' '}
+                  {policy.adaptive.meanQ.toFixed(2)} 次。
+                </p>
+              )}
               <p>
-                自然暴击 P10–P90 范围　固定轴 {range(policy.baseline)} DPS，动态轴{' '}
-                {range(policy.adaptive)} DPS。
+                自然暴击 P10–P90 范围　固定轴 {range(policy.baseline)} DPS，动态轴 {range(policy.adaptive)} DPS。
               </p>
               <p>
                 同种子配对，动态轴与固定轴的平均 DPS 差为 {signed(paired.gainedDps)}，95% 置信区间为{' '}
-                {signed(paired.gainedDps - paired.ci95)} 至{' '}
-                {signed(paired.gainedDps + paired.ci95)}。
+                {signed(paired.gainedDps - paired.ci95)} 至 {signed(paired.gainedDps + paired.ci95)}。
                 {Math.abs(paired.gainedDps) <= paired.ci95 && '区间含 0，尚无法确定哪种手法更高。'}
               </p>
               {validated && (
                 <p>
-                  另用 {policy.holdout.count} 组新种子复测，固定轴平均{' '}
-                  {fmt(policy.holdout.baseline.meanDps)} DPS，动态轴平均{' '}
-                  {fmt(policy.holdout.adaptive.meanDps)} DPS，差值{' '}
+                  另用 {policy.holdout.count} 组新种子复测，固定轴平均 {fmt(policy.holdout.baseline.meanDps)}{' '}
+                  DPS，动态轴平均 {fmt(policy.holdout.adaptive.meanDps)} DPS，差值{' '}
                   {signed(policy.holdout.adaptive.meanDps - policy.holdout.baseline.meanDps)}。
                   {policy.holdout.adaptive.counts &&
                     policy.holdout.baseline.counts &&
@@ -271,15 +247,12 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
           {policy.misses?.length > 0 && (
             <Collapsible open={missOpen} onOpenChange={setMissOpen}>
               <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 py-1 text-xs font-medium text-primary hover:underline">
-                <ChevronDown
-                  className={cn('size-3.5 transition-transform', missOpen && 'rotate-180')}
-                />
+                <ChevronDown className={cn('size-3.5 transition-transform', missOpen && 'rotate-180')} />
                 查看动态轴仍漏掉的 {policy.misses.length} 次 Q
               </CollapsibleTrigger>
               <CollapsibleContent className="pt-2 space-y-2">
                 <p className="text-xs text-muted-foreground">
-                  下表取该轮最后一次尝试开 Q
-                  的模拟帧。西风次数统计本轮开始至该帧，后续满能时间只追踪到本轮结束。
+                  下表取该轮最后一次尝试开 Q 的模拟帧。西风次数统计本轮开始至该帧，后续满能时间只追踪到本轮结束。
                 </p>
                 <Table>
                   <TableHeader>
@@ -307,9 +280,7 @@ export function IceComparisonSection({ team, batch, energy, policy }) {
                         <TableCell>{w.cd} 帧</TableCell>
                         <TableCell>{w.favonius.length} 次</TableCell>
                         <TableCell>
-                          {w.fullFrame
-                            ? `再过 ${w.fullFrame - w.frame} 帧 · ${w.fullSource}`
-                            : '本轮未满'}
+                          {w.fullFrame ? `再过 ${w.fullFrame - w.frame} 帧 · ${w.fullSource}` : '本轮未满'}
                         </TableCell>
                       </TableRow>
                     ))}

@@ -15,17 +15,33 @@ const binary = temp('axis.wasm')
 const glue = temp('wasm_exec.js')
 const compressed = temp('axis.wasm.br')
 
-execFileSync('go', ['build', '-buildvcs=false', '-mod=readonly', '-trimpath',
-  '-ldflags', '-s -w -X main.version=' + version, '-o', binary, './cmd/axis'],
-  { cwd: moduleDir, env, stdio: 'inherit' })
+execFileSync(
+  'go',
+  [
+    'build',
+    '-buildvcs=false',
+    '-mod=readonly',
+    '-trimpath',
+    '-ldflags',
+    '-s -w -X main.version=' + version,
+    '-o',
+    binary,
+    './cmd/axis',
+  ],
+  { cwd: moduleDir, env, stdio: 'inherit' },
+)
 // Always ship the JS runtime of the compiler that built this module.
 copyFileSync(join(go('env', 'GOROOT'), 'lib', 'wasm', 'wasm_exec.js'), glue)
 const bytes = readFileSync(binary)
 const br = brotliCompressSync(bytes, { params: { [constants.BROTLI_PARAM_QUALITY]: 6 } })
 writeFileSync(compressed, br)
 const stamp = {
-  goVersion, version, source: sourceHash(), binary: hashFile(binary),
-  glue: hashFile(glue), compressed: hashFile(compressed),
+  goVersion,
+  version,
+  source: sourceHash(),
+  binary: hashFile(binary),
+  glue: hashFile(glue),
+  compressed: hashFile(compressed),
 }
 writeFileSync(temp('wasm.json'), JSON.stringify(stamp) + '\n')
 for (const name of ['axis.wasm', 'axis.wasm.br', 'wasm_exec.js', 'wasm.json']) {

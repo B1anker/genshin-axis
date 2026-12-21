@@ -1,15 +1,15 @@
-import {abilityName} from './ability-names.ts'
-import {auraText} from './aura-log.ts'
-import {bonusHtml} from './bonuses.ts'
-import {formulaPanel,formulaPreview} from './formula-view.ts'
-import {elementNames,reactions} from './ui.ts'
+import { abilityName } from './ability-names.ts'
+import { auraText } from './aura-log.ts'
+import { bonusHtml } from './bonuses.ts'
+import { formulaPanel, formulaPreview } from './formula-view.ts'
+import { elementNames, reactions } from './ui.ts'
 
 const numeric = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
 const attackTypes = ['', '普攻', '重击', '下落攻击', '战技', '长按战技', '爆发', '圣遗物', '武器']
-const secondsAt = hit => Number((hit.frame / 60).toFixed(2))
-const percent = n => numeric.format(n * 100) + '%'
-const factor = n => '×' + Number(n.toFixed(4))
-const reactionName = r => reactions[r] || (r?'其他反应':'—')
+const secondsAt = (hit) => Number((hit.frame / 60).toFixed(2))
+const percent = (n) => numeric.format(n * 100) + '%'
+const factor = (n) => '×' + Number(n.toFixed(4))
+const reactionName = (r) => reactions[r] || (r ? '其他反应' : '—')
 
 function el(tag: any, cls?: string, text?: any): any {
   const node = document.createElement(tag)
@@ -27,11 +27,14 @@ function sharedDetails(hit, names) {
   group.append(el('p', '', '伤害记在' + names[hit.index] + '名下。各自判定暴击，按下列权重合计后再计算抗性。'))
   for (const p of hit.contributors) {
     const row = el('div')
-    row.dataset.operand=names[p.index]
+    row.dataset.operand = names[p.index]
     const title = names[p.index] + (p.level ? ' ' + p.level + ' 级' : '')
     const stats = ['精通 ' + numeric.format(p.em), '暴击率 ' + percent(p.cr), '暴伤 ' + percent(p.cd)]
-    row.append(el('strong', '', title), el('span', '', stats.join(' · ')),
-      el('b', '', (p.crit ? '暴击 ' : '') + numeric.format(p.damage) + ' × ' + percent(p.mult)))
+    row.append(
+      el('strong', '', title),
+      el('span', '', stats.join(' · ')),
+      el('b', '', (p.crit ? '暴击 ' : '') + numeric.format(p.damage) + ' × ' + percent(p.mult)),
+    )
     group.append(row)
   }
   return group
@@ -39,9 +42,9 @@ function sharedDetails(hit, names) {
 
 function detailsFor(hit, names) {
   const panel = el('div')
-  const evidence=el('details','hit-evidence')
-  evidence.innerHTML=bonusHtml(hit,names)
-  evidence.prepend(el('summary','','命中时的增益、属性与元素附着'))
+  const evidence = el('details', 'hit-evidence')
+  evidence.innerHTML = bonusHtml(hit, names)
+  evidence.prepend(el('summary', '', '命中时的增益、属性与元素附着'))
   panel.append(evidence)
   if (hit.shared) evidence.append(sharedDetails(hit, names))
   const d = el('dl', 'hit-math')
@@ -49,7 +52,7 @@ function detailsFor(hit, names) {
   function row(label, value, format = numeric.format) {
     if (value == null) return
     const pair = el('div')
-    pair.dataset.operand=label
+    pair.dataset.operand = label
     pair.append(el('dt', '', label), el('dd', '', format(value)))
     d.append(pair)
   }
@@ -57,15 +60,15 @@ function detailsFor(hit, names) {
   row('来源帧', hit.sourceFrame)
   row('目标编号', hit.target)
   if (hit.aura) {
-    const {before,after,applied,attempted,triggers}=hit.aura
-    row('处理前元素底',auraText(before),String)
-    if(hit.element!=='physical'&&attempted>0)
-      row('本击附着量',applied?numeric.format(applied/25)+'U':'未通过附着冷却',String)
-    row('处理后元素底',auraText(after),String)
-    if(triggers.length)row('本击触发',names[hit.index]+' · '+triggers.map(reactionName).join('、'),String)
+    const { before, after, applied, attempted, triggers } = hit.aura
+    row('处理前元素底', auraText(before), String)
+    if (hit.element !== 'physical' && attempted > 0)
+      row('本击附着量', applied ? numeric.format(applied / 25) + 'U' : '未通过附着冷却', String)
+    row('处理后元素底', auraText(after), String)
+    if (triggers.length) row('本击触发', names[hit.index] + ' · ' + triggers.map(reactionName).join('、'), String)
   }
   const c = hit.calc
-  panel.prepend(formulaPanel(hit,names,evidence))
+  panel.prepend(formulaPanel(hit, names, evidence))
   if (!c) return panel
   row('角色等级', c.char_lvl)
   row('目标等级', c.target_lvl)
@@ -79,7 +82,7 @@ function detailsFor(hit, names) {
   row('暴击率', c.cr, percent)
   row('暴击伤害', c.cd, percent)
   row('无视防御', c.ignore_def, percent)
-  if(!(c.ignore_def>=1))row('防御修正', c.def_adj, percent)
+  if (!(c.ignore_def >= 1)) row('防御修正', c.def_adj, percent)
   row('防御区系数', c.def_mod, factor)
   row('实际抗性', c.res, percent)
   row('抗性区系数', c.res_mod, factor)
@@ -97,31 +100,37 @@ function detailsFor(hit, names) {
 
 // Keep the preview attached to its row so filtering, closing the dialog or
 // replacing a simulation also removes the popover. Touch uses native details.
-function preview(item,summary,hit,names){
+function preview(item, summary, hit, names) {
   let tip
-  function show(e){
-    if(item.open||e.pointerType==='touch'||!summary.showPopover)return
-    if(!tip){
-      tip=el('div','hit-tip')
-      tip.popover='manual'
-      tip.innerHTML=formulaPreview(hit,names)+bonusHtml(hit,names)
+  function show(e) {
+    if (item.open || e.pointerType === 'touch' || !summary.showPopover) return
+    if (!tip) {
+      tip = el('div', 'hit-tip')
+      tip.popover = 'manual'
+      tip.innerHTML = formulaPreview(hit, names) + bonusHtml(hit, names)
       summary.append(tip)
     }
-    if(!tip.matches(':popover-open'))tip.showPopover()
-    const row=summary.getBoundingClientRect()
-    const x=e.clientX??row.left
-    const above=row.top>innerHeight-row.bottom
-    tip.classList.toggle('truncated',tip.scrollHeight>tip.clientHeight)
-    tip.style.left=Math.max(6,Math.min(x-24,innerWidth-tip.offsetWidth-6))+'px'
-    tip.style.top=Math.max(6,above?row.top-tip.offsetHeight-6:row.bottom+6)+'px'
+    if (!tip.matches(':popover-open')) tip.showPopover()
+    const row = summary.getBoundingClientRect()
+    const x = e.clientX ?? row.left
+    const above = row.top > innerHeight - row.bottom
+    tip.classList.toggle('truncated', tip.scrollHeight > tip.clientHeight)
+    tip.style.left = Math.max(6, Math.min(x - 24, innerWidth - tip.offsetWidth - 6)) + 'px'
+    tip.style.top = Math.max(6, above ? row.top - tip.offsetHeight - 6 : row.bottom + 6) + 'px'
   }
-  function hide(){if(tip?.matches(':popover-open'))tip.hidePopover()}
-  summary.addEventListener('pointerenter',show)
-  summary.addEventListener('focus',e=>{if(summary.matches(':focus-visible'))show(e)})
-  summary.addEventListener('pointerleave',hide)
-  summary.addEventListener('blur',hide)
-  summary.addEventListener('click',hide)
-  summary.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})
+  function hide() {
+    if (tip?.matches(':popover-open')) tip.hidePopover()
+  }
+  summary.addEventListener('pointerenter', show)
+  summary.addEventListener('focus', (e) => {
+    if (summary.matches(':focus-visible')) show(e)
+  })
+  summary.addEventListener('pointerleave', hide)
+  summary.addEventListener('blur', hide)
+  summary.addEventListener('click', hide)
+  summary.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hide()
+  })
 }
 
 export function hitRow(hit, names, id) {
@@ -132,14 +141,19 @@ export function hitRow(hit, names, id) {
   const dmg = el('strong', '', Math.round(hit.damage).toLocaleString('zh-CN'))
   if (hit.crit) dmg.prepend(el('span', 'hit-crit', '暴击'))
   if (hit.shared) dmg.prepend(el('span', 'hit-shared', '共算'))
-  const type=attackTypes[hit.tag]
-  const title=reactions[hit.ability] || abilityName(id,hit.ability,hit.tag)
-  const ability=type && !title.startsWith(type) && title!=='元素'+type ? type+' · '+title : title
-  summary.append(el('time', '', time), el('span', '', names[hit.index]),
-    el('span', 'hit-ability', ability), el('span', '', element),
-    el('span', 'hit-reaction', reactionName(hit.reaction)), dmg)
+  const type = attackTypes[hit.tag]
+  const title = reactions[hit.ability] || abilityName(id, hit.ability, hit.tag)
+  const ability = type && !title.startsWith(type) && title !== '元素' + type ? type + ' · ' + title : title
+  summary.append(
+    el('time', '', time),
+    el('span', '', names[hit.index]),
+    el('span', 'hit-ability', ability),
+    el('span', '', element),
+    el('span', 'hit-reaction', reactionName(hit.reaction)),
+    dmg,
+  )
   item.append(summary)
-  preview(item,summary,hit,names)
+  preview(item, summary, hit, names)
   item.addEventListener('toggle', () => {
     if (item.open && item.childElementCount === 1) item.append(detailsFor(hit, names))
   })
@@ -153,8 +167,14 @@ export function showHits(container, sample, names, chars) {
     root.append(el('p', '', '本轮没有命中记录。'))
     return
   }
-  const {hits} = sample
-  root.append(el('p', 'hit-note', '单轮样本 · 悬停预览本击算式与增益，点击查看代入过程和复算差值。反应列标记本段伤害的反应，同帧各段独立结算。'))
+  const { hits } = sample
+  root.append(
+    el(
+      'p',
+      'hit-note',
+      '单轮样本 · 悬停预览本击算式与增益，点击查看代入过程和复算差值。反应列标记本段伤害的反应，同帧各段独立结算。',
+    ),
+  )
   const filters = el('form', 'hit-filters')
   const label = (title, child) => {
     const node = el('label', '', title)
@@ -168,12 +188,12 @@ export function showHits(container, sample, names, chars) {
   const react = label('伤害反应', el('select'))
   react.add(new Option('全部反应', ''))
   react.add(new Option('无标记', 'none'))
-  for (const id of new Set<string>(hits.map(h => h.reaction).filter(Boolean))) {
+  for (const id of new Set<string>(hits.map((h) => h.reaction).filter(Boolean))) {
     react.add(new Option(reactionName(id), id))
   }
   const seconds = (title, placeholder) => {
     const field = label(title, el('input'))
-    Object.assign(field, {type: 'number', step: 'any', min: '0', placeholder})
+    Object.assign(field, { type: 'number', step: 'any', min: '0', placeholder })
     return field
   }
   const from = seconds('起始秒数', '0')
@@ -194,7 +214,7 @@ export function showHits(container, sample, names, chars) {
   let results, offset
   function appendRows() {
     const batch = results.slice(offset, offset + 60)
-    list.append(...batch.map(hit => hitRow(hit, names, chars?.[hit.index]?.id)))
+    list.append(...batch.map((hit) => hitRow(hit, names, chars?.[hit.index]?.id)))
     offset += batch.length
     more.hidden = offset >= results.length
     more.textContent = '展开更多 · 还剩 ' + (results.length - offset) + ' 条'
@@ -202,20 +222,28 @@ export function showHits(container, sample, names, chars) {
   function refresh() {
     const lo = from.valueAsNumber || 0
     const hi = to.value === '' ? Infinity : to.valueAsNumber
-    results = hits.filter(h => (zero.checked || h.damage > 0)
-      && (!actor.value || h.index === Number(actor.value))
-      && (!react.value || (h.reaction || 'none') === react.value)
-      && secondsAt(h) >= lo && secondsAt(h) <= hi)
+    results = hits.filter(
+      (h) =>
+        (zero.checked || h.damage > 0) &&
+        (!actor.value || h.index === Number(actor.value)) &&
+        (!react.value || (h.reaction || 'none') === react.value) &&
+        secondsAt(h) >= lo &&
+        secondsAt(h) <= hi,
+    )
     const damage = results.reduce((sum, h) => sum + h.damage, 0)
-    total.textContent = lo > hi ? '结束秒数需大于或等于起始秒数' :
-      results.length ? results.length + ' 条记录  ·  合计 ' + Math.round(damage).toLocaleString('zh-CN') + ' 伤害' : '没有符合条件的记录'
+    total.textContent =
+      lo > hi
+        ? '结束秒数需大于或等于起始秒数'
+        : results.length
+          ? results.length + ' 条记录  ·  合计 ' + Math.round(damage).toLocaleString('zh-CN') + ' 伤害'
+          : '没有符合条件的记录'
     offset = 0
     list.replaceChildren()
     appendRows()
   }
   filters.addEventListener('input', refresh)
   filters.addEventListener('reset', () => queueMicrotask(refresh))
-  filters.addEventListener('submit', e => e.preventDefault())
+  filters.addEventListener('submit', (e) => e.preventDefault())
   more.addEventListener('click', appendRows)
   refresh()
 }

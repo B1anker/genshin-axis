@@ -12,7 +12,7 @@ const Slider = React.forwardRef<
     className={cn(
       'relative flex w-full cursor-pointer touch-none select-none items-center py-1.5',
       'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
-      className
+      className,
     )}
     {...props}
   >

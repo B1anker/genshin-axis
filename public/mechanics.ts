@@ -1,16 +1,29 @@
 import supported from '../engine/cmd/axis/capabilities.json' with { type: 'json' }
 
 // Keep persistent keys independent of which controls this build exposes.
-const savedHexerei = new Set(['fischl','sucrose','razor','mona','durin','varka','nicole','prune','lohen','venti','klee','albedo'])
-const savedRevelation = new Set(['beidou','cyno','diona','qiqi','wriothesley','yaemiko','yumemizukimizuki'])
-const cap = {hexerei:new Set(supported.hexerei), revelation:new Set(supported.revelation)}
+const savedHexerei = new Set([
+  'fischl',
+  'sucrose',
+  'razor',
+  'mona',
+  'durin',
+  'varka',
+  'nicole',
+  'prune',
+  'lohen',
+  'venti',
+  'klee',
+  'albedo',
+])
+const savedRevelation = new Set(['beidou', 'cyno', 'diona', 'qiqi', 'wriothesley', 'yaemiko', 'yumemizukimizuki'])
+const cap = { hexerei: new Set(supported.hexerei), revelation: new Set(supported.revelation) }
 
 const moonsign = new Set(['flins', 'ineffa', 'aino', 'lauma', 'columbina', 'jahoda', 'illuga', 'zibai', 'linnea'])
 const stellar = ['odette', 'sandrone', 'aethercryo', 'luminecryo', 'anastasya']
 const conduct = [...stellar, 'mitya', 'danica']
 const swirl = [...stellar, 'vesna']
-export const enablesStellarConduct = (team: any[]) => team.some(c => conduct.includes(c.id))
-export const enablesStellarSwirl = (team: any[]) => team.some(c => swirl.includes(c.id))
+export const enablesStellarConduct = (team: any[]) => team.some((c) => conduct.includes(c.id))
+export const enablesStellarSwirl = (team: any[]) => team.some((c) => swirl.includes(c.id))
 
 const conversions: [string, string[], string, string][] = [
   ['lunarcharged', ['flins', 'ineffa', 'columbina'], 'hydro', 'electro'],
@@ -53,26 +66,26 @@ export function allowedSwitches(id: string): Record<string, string> {
 // Enabling reaction conversion is separate from Moonsign, and neither
 // guarantees a reaction. Observations come from the winning plan's means.
 export function coverage(team: any[], best?: any) {
-  const ids = new Set(team.map(c => c.id))
+  const ids = new Set(team.map((c) => c.id))
   const counts = Object.create(null)
   for (const { element } of team) counts[element] = (counts[element] ?? 0) + 1
   const labels = Object.keys(resonance)
-    .filter(k => counts[k] >= 2)
-    .map(k => resonance[k])
+    .filter((k) => counts[k] >= 2)
+    .map((k) => resonance[k])
   const warnings: string[] = []
-  const moons = team.filter(c => moonsign.has(c.id)).length
+  const moons = team.filter((c) => moonsign.has(c.id)).length
   if (moons) labels.push(moons >= 2 ? '月兆 · 满辉' : '月兆 · 初辉')
-  const unlocked = conversions.filter(([, owners]) => owners.some(id => ids.has(id)))
+  const unlocked = conversions.filter(([, owners]) => owners.some((id) => ids.has(id)))
   if (moons && !unlocked.some(([key]) => key.startsWith('lunar'))) labels.push('未开启月反应转换')
   const reactions = []
   for (const [key, , a, b] of unlocked) {
     const mean = best?.characters.reduce((sum: number, c: any) => sum + (c.reactions[key] ?? 0), 0)
     if ((counts[a] && counts[b]) || mean > 0) reactions.push({ key, mean })
   }
-  if (unlocked.some(([key]) => key.startsWith('stellar')) && !reactions.some(r => r.key.startsWith('stellar')))
+  if (unlocked.some(([key]) => key.startsWith('stellar')) && !reactions.some((r) => r.key.startsWith('stellar')))
     labels.push(counts.cryo ? '星反应缺少雷或风' : '星反应缺少冰')
-  const magic = team.filter(c => cap.hexerei.has(c.id))
-  const learned = magic.filter(c => c.unlocks?.hexerei !== false).length
+  const magic = team.filter((c) => cap.hexerei.has(c.id))
+  const learned = magic.filter((c) => c.unlocks?.hexerei !== false).length
   if (magic.length) labels.push('魔导 ' + learned + ' 人 · ' + (learned >= 2 ? '满足双魔导' : '未达双魔导'))
   return { labels, reactions, warnings }
 }

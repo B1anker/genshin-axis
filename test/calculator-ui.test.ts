@@ -9,7 +9,11 @@ import { build } from '../public/builds.ts'
 import { coverage } from '../public/mechanics.ts'
 import { initial, presets, startFlags } from '../public/settings.ts'
 import { isValidCharacterLevel, prepare } from '../lib/config.ts'
-import { makeSlotDraft, toMemberBuild, validateSlotDraft } from '../ui/src/components/calculator/CharacterEditDialog.tsx'
+import {
+  makeSlotDraft,
+  toMemberBuild,
+  validateSlotDraft,
+} from '../ui/src/components/calculator/CharacterEditDialog.tsx'
 import { validateBattleSettings } from '../ui/src/components/calculator/TeamDialogs.tsx'
 import { InputNumber } from '../ui/src/components/ui/input-number.tsx'
 import {
@@ -41,30 +45,52 @@ import {
   zoomViewport,
 } from '../ui/src/components/calculator/PixiTimeline.tsx'
 
-const character = (id: string) => catalog.characters.find(c => c.id === id)
+const character = (id: string) => catalog.characters.find((c) => c.id === id)
 const party = presets['冰神双冰双雷'].map(character)
 
 function attributes(html: string, selector: string, name: string) {
   const values: string[] = []
-  new HTMLRewriter().on(selector, {
-    element(el) { values.push(el.getAttribute(name)) },
-  }).transform(html)
+  new HTMLRewriter()
+    .on(selector, {
+      element(el) {
+        values.push(el.getAttribute(name))
+      },
+    })
+    .transform(html)
   return values
 }
 
 function teamCards(state: ReturnType<typeof initial>) {
-  return renderToStaticMarkup(createElement(TeamCards, {
-    db: catalog, state, members: state.team.map(c => character(c.id)), starts: startFlags(state),
-    panelsState: { status: 'ready', panels: state.team.map(() => ({ stats: {} })) },
-    onMove() {}, onEdit() {}, onSwap() {}, onPanel() {}, onRetry() {},
-  }))
+  return renderToStaticMarkup(
+    createElement(TeamCards, {
+      db: catalog,
+      state,
+      members: state.team.map((c) => character(c.id)),
+      starts: startFlags(state),
+      panelsState: { status: 'ready', panels: state.team.map(() => ({ stats: {} })) },
+      onMove() {},
+      onEdit() {},
+      onSwap() {},
+      onPanel() {},
+      onRetry() {},
+    }),
+  )
 }
 
 test('the lineup shows equipment, initial panels and swap controls directly on the four cards', () => {
   const html = teamCards(initial(catalog, '冰神双冰双雷'))
-  assert.deepEqual(attributes(html, 'button[aria-label^="编辑"]', 'aria-label'), party.map(c => '编辑' + c.name + '配装'))
-  assert.deepEqual(attributes(html, 'button[aria-label^="查看"]', 'aria-label'), party.map(c => '查看' + c.name + '初始面板'))
-  assert.deepEqual(attributes(html, 'button[aria-label^="替换"]', 'aria-label'), party.map(c => '替换' + c.name))
+  assert.deepEqual(
+    attributes(html, 'button[aria-label^="编辑"]', 'aria-label'),
+    party.map((c) => '编辑' + c.name + '配装'),
+  )
+  assert.deepEqual(
+    attributes(html, 'button[aria-label^="查看"]', 'aria-label'),
+    party.map((c) => '查看' + c.name + '初始面板'),
+  )
+  assert.deepEqual(
+    attributes(html, 'button[aria-label^="替换"]', 'aria-label'),
+    party.map((c) => '替换' + c.name),
+  )
   assert.ok(!html.includes('/lab-party.webp'))
 })
 
@@ -73,17 +99,23 @@ test('the cards follow team order when reordering or switching lineups', () => {
     const state = initial(catalog, preset)
     state.team.reverse()
     const html = teamCards(state)
-    assert.deepEqual(attributes(html, 'img.face', 'src'),
-      state.team.map(c => `/icons/characters/${character(c.id).icon}.png`))
-    assert.deepEqual(attributes(html, 'button[aria-label^="将"][disabled]', 'aria-label'),
-      ['将' + character(state.team[0].id).name + '左移', '将' + character(state.team[3].id).name + '右移'])
+    assert.deepEqual(
+      attributes(html, 'img.face', 'src'),
+      state.team.map((c) => `/icons/characters/${character(c.id).icon}.png`),
+    )
+    assert.deepEqual(attributes(html, 'button[aria-label^="将"][disabled]', 'aria-label'), [
+      '将' + character(state.team[0].id).name + '左移',
+      '将' + character(state.team[3].id).name + '右移',
+    ])
   }
 })
 
 test('the timeline selects the reaction hit even when another hit shares its frame', () => {
   const hit = { index: 1, element: 'cryo', ability: 'skill', frame: 390, target: 1 }
   const sample = {
-    trace: { warning: 'no replay' }, effects: [], actions: [],
+    trace: { warning: 'no replay' },
+    effects: [],
+    actions: [],
     hits: [
       { ...hit, frame: 24, damage: 300 },
       { ...hit, damage: 1010 },
@@ -92,13 +124,15 @@ test('the timeline selects the reaction hit even when another hit shares its fra
   }
   const html = renderToStaticMarkup(createElement(TimelineView, { sample, chars: party, seconds: 60 }))
   const selected = attributes(html, 'button[aria-pressed="true"][aria-label]', 'aria-label')
-  assert.ok(selected.some(label => label.includes('6.50s') && label.includes('星超导') && label.includes('321,045')))
+  assert.ok(selected.some((label) => label.includes('6.50s') && label.includes('星超导') && label.includes('321,045')))
 })
 
 test('the timeline shows Danica’s automatic shield separately from her next E', () => {
-  const index = party.findIndex(c => c.id === 'danica')
+  const index = party.findIndex((c) => c.id === 'danica')
   const sample = {
-    trace: { warning: 'no replay' }, effects: [], hits: [],
+    trace: { warning: 'no replay' },
+    effects: [],
+    hits: [],
     actions: [
       { index, frame: 0, action: 'swap' },
       { index, frame: 0, action: 'skill', variant: 'danica_entry' },
@@ -106,7 +140,7 @@ test('the timeline shows Danica’s automatic shield separately from her next E'
     ],
   }
   const html = renderToStaticMarkup(createElement(TimelineView, { sample, chars: party, seconds: 60 }))
-  assert.ok(attributes(html, 'button.tl-action', 'aria-label').some(label => label.includes('自动盾 E')))
+  assert.ok(attributes(html, 'button.tl-action', 'aria-label').some((label) => label.includes('自动盾 E')))
   assert.match(html, /护持之志（切入自动开盾）/)
   assert.doesNotMatch(html, /E×2|战技 ×2/)
 })
@@ -116,7 +150,7 @@ test('the timeline left column uses real character avatars instead of party pano
   const html = renderToStaticMarkup(createElement(TimelineView, { sample, chars: party, seconds: 60 }))
   assert.deepEqual(
     attributes(html, '.rotation-member-label img.face', 'src'),
-    party.map(c => `/icons/characters/${c.icon}.png`)
+    party.map((c) => `/icons/characters/${c.icon}.png`),
   )
   assert.ok(!html.includes('/lab-party.webp') && !html.includes('lab-portrait'))
 })
@@ -133,7 +167,7 @@ test('computeRowCoverage distinguishes always-on, gapped, low-uptime, and trigge
       { start: 600, end: 1200, instant: false },
     ],
     0,
-    1200
+    1200,
   )
   assert.equal(gapped.isAlwaysOn, false)
   assert.equal(gapped.hasGap, true)
@@ -145,10 +179,7 @@ test('computeRowCoverage distinguishes always-on, gapped, low-uptime, and trigge
 
   const sampleRows = [{ rowKey: 'a' }, { rowKey: 'b' }, { rowKey: 'c' }]
   assert.equal(filterUnpinnedRows(sampleRows, new Set()), sampleRows)
-  assert.deepEqual(filterUnpinnedRows(sampleRows, new Set(['b'])), [
-    { rowKey: 'a' },
-    { rowKey: 'c' },
-  ])
+  assert.deepEqual(filterUnpinnedRows(sampleRows, new Set(['b'])), [{ rowKey: 'a' }, { rowKey: 'c' }])
 
   const triggerOnly = computeRowCoverage(
     [
@@ -156,7 +187,7 @@ test('computeRowCoverage distinguishes always-on, gapped, low-uptime, and trigge
       { start: 120, end: 121, instant: true },
     ],
     0,
-    1200
+    1200,
   )
   assert.equal(triggerOnly.isAlwaysOn, false)
   assert.equal(triggerOnly.instantCount, 2)
@@ -176,12 +207,12 @@ test('describeRowScope classifies full-team, on-field, off-field, teammates, sel
       {
         kind: 'set',
         source: 2,
-        items: [0, 1, 2, 3].map(r => ({ recipient: r, start: 100, end: 820 })),
+        items: [0, 1, 2, 3].map((r) => ({ recipient: r, start: 100, end: 820 })),
       },
       party,
-      active
+      active,
     ),
-    '全队'
+    '全队',
   )
   // On-field rotating buff with brief swap residual (Bennett field)
   assert.equal(
@@ -196,9 +227,9 @@ test('describeRowScope classifies full-team, on-field, off-field, teammates, sel
         ],
       },
       party,
-      active
+      active,
     ),
-    '前台角色'
+    '前台角色',
   )
   // Off-field multi-character buff
   assert.equal(
@@ -214,9 +245,9 @@ test('describeRowScope classifies full-team, on-field, off-field, teammates, sel
         ],
       },
       party,
-      active
+      active,
     ),
-    '后台角色'
+    '后台角色',
   )
   // Teammates-only buff (all 3 except source)
   assert.equal(
@@ -224,53 +255,73 @@ test('describeRowScope classifies full-team, on-field, off-field, teammates, sel
       {
         kind: 'skill',
         source: 0,
-        items: [1, 2, 3].map(r => ({ recipient: r, start: 0, end: 600 })),
+        items: [1, 2, 3].map((r) => ({ recipient: r, start: 0, end: 600 })),
       },
       party,
-      active
+      active,
     ),
-    '其余队友'
+    '其余队友',
   )
   assert.equal(
     describeRowScope(
       {
         kind: 'skill',
         source: 0,
-        items: [1, 2, 3].map(r => ({ recipient: r, start: 0, end: 300 })),
+        items: [1, 2, 3].map((r) => ({ recipient: r, start: 0, end: 300 })),
       },
       party,
-      active
+      active,
     ),
-    '后台队友'
+    '后台队友',
   )
   // Self buffs: on-field, off-field, mixed
   assert.equal(
     describeRowScope({ kind: 'set', source: 0, items: [{ recipient: 0, start: 50, end: 250 }] }, party, active),
-    '自身（前台）'
+    '自身（前台）',
   )
   assert.equal(
     describeRowScope({ kind: 'set', source: 0, items: [{ recipient: 0, start: 400, end: 800 }] }, party, active),
-    '自身（后台）'
+    '自身（后台）',
   )
   assert.equal(
     describeRowScope({ kind: 'weapon', source: 0, items: [{ recipient: 0, start: 100, end: 500 }] }, party, active),
-    '自身'
+    '自身',
   )
   // Specific teammate buff
   const recName = party[1].name
   assert.equal(
     describeRowScope({ kind: 'weapon', source: 0, items: [{ recipient: 1, start: 320, end: 500 }] }, party, active),
-    `前台 · ${recName}`
+    `前台 · ${recName}`,
   )
   assert.equal(
     describeRowScope({ kind: 'weapon', source: 0, items: [{ recipient: 1, start: 100, end: 500 }] }, party, active),
-    recName
+    recName,
   )
   // Non-applicable: enemy debuff, shield, instant weapon proc, ledger rows
-  assert.equal(describeRowScope({ kind: 'skill', source: 1, items: [{ recipient: null, target: 1, start: 0, end: 600 }] }, party, active), '')
-  assert.equal(describeRowScope({ kind: 'skill', source: 1, shield: true, items: [{ recipient: 0, start: 0, end: 600 }] }, party, active), '')
-  assert.equal(describeRowScope({ kind: 'weapon', source: 1, items: [{ recipient: 1, start: 40, end: 41 }] }, party, active), '')
-  assert.equal(describeRowScope({ kind: 'energy', source: 1, items: [{ recipient: 1, start: 0, end: 600 }] }, party, active), '')
+  assert.equal(
+    describeRowScope(
+      { kind: 'skill', source: 1, items: [{ recipient: null, target: 1, start: 0, end: 600 }] },
+      party,
+      active,
+    ),
+    '',
+  )
+  assert.equal(
+    describeRowScope(
+      { kind: 'skill', source: 1, shield: true, items: [{ recipient: 0, start: 0, end: 600 }] },
+      party,
+      active,
+    ),
+    '',
+  )
+  assert.equal(
+    describeRowScope({ kind: 'weapon', source: 1, items: [{ recipient: 1, start: 40, end: 41 }] }, party, active),
+    '',
+  )
+  assert.equal(
+    describeRowScope({ kind: 'energy', source: 1, items: [{ recipient: 1, start: 0, end: 600 }] }, party, active),
+    '',
+  )
 })
 
 test('timeline renders full-width Scheme C layout with always-on bar, counts, and open active effects', () => {
@@ -308,7 +359,7 @@ test('timeline renders full-width Scheme C layout with always-on bar, counts, an
   assert.match(html, /实时面板/)
   assert.match(html, /全部<span[^>]*>2<\/span>/)
   assert.match(html, /雪鹄之梦/)
-  assert.ok(attributes(html, 'button.fx-name', 'title').every(v => v == null))
+  assert.ok(attributes(html, 'button.fx-name', 'title').every((v) => v == null))
 })
 
 test('timeline drag pan and wheel zoom preserve cursor anchor and clamp within simulation bounds', () => {
@@ -344,33 +395,27 @@ test('timeline drag pan and wheel zoom preserve cursor anchor and clamp within s
 
 test('classifyWheelGesture keeps vertical scroll on canvas while supporting ruler/pinch zoom and horizontal pan', () => {
   // Plain vertical wheel on canvas must scroll the list/page, not hijack into zoom
-  assert.deepEqual(
-    classifyWheelGesture({ deltaX: 0, deltaY: 120, deltaMode: 0 }, 'canvas'),
-    { kind: 'scroll' }
-  )
+  assert.deepEqual(classifyWheelGesture({ deltaX: 0, deltaY: 120, deltaMode: 0 }, 'canvas'), { kind: 'scroll' })
   // Ctrl/Cmd + wheel (and trackpad pinch) zooms on canvas
-  assert.deepEqual(
-    classifyWheelGesture({ deltaX: 0, deltaY: -80, deltaMode: 0, ctrlKey: true }, 'canvas'),
-    { kind: 'zoom', delta: -80 }
-  )
-  assert.deepEqual(
-    classifyWheelGesture({ deltaX: 0, deltaY: 60, deltaMode: 0, metaKey: true }, 'canvas'),
-    { kind: 'zoom', delta: 60 }
-  )
+  assert.deepEqual(classifyWheelGesture({ deltaX: 0, deltaY: -80, deltaMode: 0, ctrlKey: true }, 'canvas'), {
+    kind: 'zoom',
+    delta: -80,
+  })
+  assert.deepEqual(classifyWheelGesture({ deltaX: 0, deltaY: 60, deltaMode: 0, metaKey: true }, 'canvas'), {
+    kind: 'zoom',
+    delta: 60,
+  })
   // Horizontal swipe or Shift+wheel pans on canvas
-  assert.deepEqual(
-    classifyWheelGesture({ deltaX: 90, deltaY: 10, deltaMode: 0 }, 'canvas'),
-    { kind: 'pan', delta: 90 }
-  )
-  assert.deepEqual(
-    classifyWheelGesture({ deltaX: 0, deltaY: 100, deltaMode: 0, shiftKey: true }, 'canvas'),
-    { kind: 'pan', delta: 100 }
-  )
+  assert.deepEqual(classifyWheelGesture({ deltaX: 90, deltaY: 10, deltaMode: 0 }, 'canvas'), { kind: 'pan', delta: 90 })
+  assert.deepEqual(classifyWheelGesture({ deltaX: 0, deltaY: 100, deltaMode: 0, shiftKey: true }, 'canvas'), {
+    kind: 'pan',
+    delta: 100,
+  })
   // Ruler wheel zooms directly on vertical deltaY
-  assert.deepEqual(
-    classifyWheelGesture({ deltaX: 0, deltaY: -100, deltaMode: 0 }, 'ruler'),
-    { kind: 'zoom', delta: -100 }
-  )
+  assert.deepEqual(classifyWheelGesture({ deltaX: 0, deltaY: -100, deltaMode: 0 }, 'ruler'), {
+    kind: 'zoom',
+    delta: -100,
+  })
 })
 
 test('matchHitEffects pairs active and snapshotted buffs and pickSpanJumpFrame prefers viewport span', () => {
@@ -443,15 +488,31 @@ test('matchHitEffects pairs active and snapshotted buffs and pickSpanJumpFrame p
   assert.ok(dupHtml.includes(`${party[1].name} · 爆发`))
 
   // Inverse attribution: hitsMatchingEffect returns only visible hits consuming the focused buff
-  const h1 = { frame: 200, damage: 50000, applied: [{ key: 'odette-snow-swans-dream', kind: 'skill', source: 1, label: '雪鹄之梦' }] }
-  const h2 = { frame: 240, damage: 10000, applied: [{ key: 'other-buff', kind: 'skill', source: 2, label: '无关效果' }] }
-  const h3 = { frame: 900, damage: 40000, applied: [{ key: 'odette-snow-swans-dream', kind: 'skill', source: 1, label: '雪鹄之梦' }] }
+  const h1 = {
+    frame: 200,
+    damage: 50000,
+    applied: [{ key: 'odette-snow-swans-dream', kind: 'skill', source: 1, label: '雪鹄之梦' }],
+  }
+  const h2 = {
+    frame: 240,
+    damage: 10000,
+    applied: [{ key: 'other-buff', kind: 'skill', source: 2, label: '无关效果' }],
+  }
+  const h3 = {
+    frame: 900,
+    damage: 40000,
+    applied: [{ key: 'odette-snow-swans-dream', kind: 'skill', source: 1, label: '雪鹄之梦' }],
+  }
   const matchedHits = hitsMatchingEffect(
-    [{ frame: 200, data: [h1] }, { frame: 240, data: [h2] }, { frame: 900, data: [h3] }],
+    [
+      { frame: 200, data: [h1] },
+      { frame: 240, data: [h2] },
+      { frame: 900, data: [h3] },
+    ],
     0,
     600,
     rowsMeta[0],
-    party
+    party,
   )
   assert.equal(matchedHits?.size, 1)
   assert.equal(matchedHits?.has(h1), true)
@@ -485,18 +546,38 @@ test('timeline renders frost-seal state on sealed teammates and self-sealed arch
     actions: [],
     hits: [{ index: 0, element: 'cryo', ability: 'attack', frame: 200, target: 1, damage: 80000 }],
     effects: [
-      { kind: 'skill', key: 'anastasya-sealed', source: 0, recipient: 1, label: '封存', detail: '暂时无法切入', start: 150, end: 360 },
-      { kind: 'skill', key: 'anastasya-sealed', source: 0, recipient: 2, label: '封存', detail: '暂时无法切入', start: 150, end: 360 },
+      {
+        kind: 'skill',
+        key: 'anastasya-sealed',
+        source: 0,
+        recipient: 1,
+        label: '封存',
+        detail: '暂时无法切入',
+        start: 150,
+        end: 360,
+      },
+      {
+        kind: 'skill',
+        key: 'anastasya-sealed',
+        source: 0,
+        recipient: 2,
+        label: '封存',
+        detail: '暂时无法切入',
+        start: 150,
+        end: 360,
+      },
     ],
   }
-  const teamHtml = renderToStaticMarkup(createElement(TimelineView, { sample: teamSealSample, chars: party, seconds: 60 }))
+  const teamHtml = renderToStaticMarkup(
+    createElement(TimelineView, { sample: teamSealSample, chars: party, seconds: 60 }),
+  )
   assert.equal(teamHtml.match(/rotation-frost-frame/g)?.length, 2)
   assert.equal(teamHtml.match(/rotation-face-sealed/g)?.length, 2)
   assert.match(teamHtml, /冰封封存中/)
   assert.equal(teamHtml.match(/跳至解封帧/g)?.length, 1)
   assert.match(teamHtml, /解封 6\.00s/)
   assert.match(teamHtml, /冰封 2人/)
-  const clipped = { ...teamSealSample, effects: teamSealSample.effects.map(e => ({ ...e, end: 3600 })) }
+  const clipped = { ...teamSealSample, effects: teamSealSample.effects.map((e) => ({ ...e, end: 3600 })) }
   const endHtml = renderToStaticMarkup(createElement(TimelineView, { sample: clipped, chars: party, seconds: 60 }))
   assert.match(endHtml, /持续至结束/)
   assert.doesNotMatch(endHtml, /跳至解封帧/)
@@ -506,10 +587,21 @@ test('timeline renders frost-seal state on sealed teammates and self-sealed arch
     actions: [],
     hits: [{ index: 1, element: 'cryo', ability: 'skill', frame: 200, target: 1, damage: 60000 }],
     effects: [
-      { kind: 'skill', key: 'anastasya-sealed', source: 0, recipient: 0, label: '封存', detail: '暂时无法切入', start: 150, end: 360 },
+      {
+        kind: 'skill',
+        key: 'anastasya-sealed',
+        source: 0,
+        recipient: 0,
+        label: '封存',
+        detail: '暂时无法切入',
+        start: 150,
+        end: 360,
+      },
     ],
   }
-  const selfHtml = renderToStaticMarkup(createElement(TimelineView, { sample: selfSealSample, chars: party, seconds: 60 }))
+  const selfHtml = renderToStaticMarkup(
+    createElement(TimelineView, { sample: selfSealSample, chars: party, seconds: 60 }),
+  )
   assert.equal(selfHtml.match(/rotation-frost-frame/g)?.length, 1)
   assert.equal(selfHtml.match(/rotation-face-sealed/g)?.length, 1)
   assert.match(selfHtml, /慈爱自封中/)
@@ -519,14 +611,28 @@ test('the compact overview counts matches beyond its first seven rows and inside
   const sample = {
     trace: { warning: 'no replay' },
     actions: [],
-    hits: [{
-      index: 2, element: 'electro', ability: 'skill', frame: 367, target: 1, damage: 9450,
-      applied: ['visible', 'hidden', 'constant'].map(key => ({
-        key, kind: 'skill', source: 2, label: key, detail: '元素精通 +120',
-      })),
-    }],
+    hits: [
+      {
+        index: 2,
+        element: 'electro',
+        ability: 'skill',
+        frame: 367,
+        target: 1,
+        damage: 9450,
+        applied: ['visible', 'hidden', 'constant'].map((key) => ({
+          key,
+          kind: 'skill',
+          source: 2,
+          label: key,
+          detail: '元素精通 +120',
+        })),
+      },
+    ],
     effects: ['visible', 'a', 'b', 'c', 'd', 'e', 'f', 'hidden', 'constant'].map((key, i) => ({
-      key, kind: 'skill', source: 2, recipient: 2,
+      key,
+      kind: 'skill',
+      source: 2,
+      recipient: 2,
       label: key === 'visible' ? party[2].name + ' · 1阶突破天赋 · 基准承压测验' : key,
       start: key === 'constant' ? 0 : 60 + i,
       end: key === 'constant' ? 3600 : 400,
@@ -544,7 +650,7 @@ test('editing another character after swapping teammates preserves valid unlocks
   const state = initial(catalog, '雷神国家队')
   state.team = ['venti', 'fischl', 'odette', 'bennett'].map(makeMember)
 
-  let slots = state.team.map(m => makeSlotDraft(m, m.id))
+  let slots = state.team.map((m) => makeSlotDraft(m, m.id))
   slots[0].draft.unlocks = { ...slots[0].draft.unlocks, hexerei: false }
   state.team = state.team.map((m, i) => toMemberBuild(slots[i], m, catalog))
   assert.deepEqual(state.team[0].unlocks, { hexerei: false })
@@ -555,7 +661,7 @@ test('editing another character after swapping teammates preserves valid unlocks
   assert.match(afterSwap.base, /venti char [^\n]*hexerei=0/)
 
   const beforeVentiJson = JSON.stringify(state.team[0])
-  slots = state.team.map(m => makeSlotDraft(m, m.id))
+  slots = state.team.map((m) => makeSlotDraft(m, m.id))
   slots[2].draft.cons = '4'
   slots[3].draft.cons = '5'
   const nextTeam = state.team.map((m, i) => toMemberBuild(slots[i], m, catalog))
@@ -567,19 +673,19 @@ test('editing another character after swapping teammates preserves valid unlocks
   state.team[2] = savedOdette
   assert.deepEqual(state.team[0].unlocks, { hexerei: false })
   const cov = coverage(
-    state.team.map(c => ({ ...character(c.id), unlocks: c.unlocks, cons: c.cons })),
-    null
+    state.team.map((c) => ({ ...character(c.id), unlocks: c.unlocks, cons: c.cons })),
+    null,
   )
   assert.ok(cov.labels.includes('魔导 1 人 · 未达双魔导'))
   const restored = prepare(state)
   assert.match(restored.base, /venti char [^\n]*hexerei=0/)
 
   const cynoTeam = ['cyno', 'fischl', 'xingqiu', 'nahida'].map(makeMember)
-  let cynoSlots = cynoTeam.map(m => makeSlotDraft(m, m.id))
+  let cynoSlots = cynoTeam.map((m) => makeSlotDraft(m, m.id))
   cynoSlots[0].draft.unlocks = { ...cynoSlots[0].draft.unlocks, revelation: false }
   let savedCynoTeam: any[] = cynoTeam.map((m, i) => toMemberBuild(cynoSlots[i], m, catalog))
   savedCynoTeam[2] = makeMember('odette')
-  cynoSlots = savedCynoTeam.map(m => makeSlotDraft(m, m.id))
+  cynoSlots = savedCynoTeam.map((m) => makeSlotDraft(m, m.id))
   cynoSlots[1].draft.cons = '6'
   savedCynoTeam = savedCynoTeam.map((m, i) => toMemberBuild(cynoSlots[i], m, catalog))
   assert.deepEqual(savedCynoTeam[0].unlocks, { revelation: false })
@@ -625,7 +731,7 @@ test('summarizeRowDetail combines multi-element shred details without duplicatin
     summarizeRowDetail(favRow, 43, false, [
       { type: 'particle', key: 'favonius-xilonen', source: 1, produced: 43, count: 3, element: 'none' },
     ]),
-    '瞬时触发 · 产生 3 颗无色微粒'
+    '瞬时触发 · 产生 3 颗无色微粒',
   )
   assert.equal(summarizeRowDetail(favRow, 43, false), '瞬时触发 · 产生 3 颗无色微粒')
 
@@ -653,8 +759,8 @@ test('isValidCharacterLevel and prepare enforce 1-90, 95, 100', () => {
 
 test('validateSlotDraft checks level, hp, cons, talents, weapon, refine and artifacts', () => {
   const bennett = character('bennett')!
-  const skyward = catalog.weapons.find(w => w.id === 'skywardblade')!
-  const dull = catalog.weapons.find(w => w.id === 'dullblade')!
+  const skyward = catalog.weapons.find((w) => w.id === 'skywardblade')!
+  const dull = catalog.weapons.find((w) => w.id === 'dullblade')!
   const baseBuild = build(bennett, catalog)
   const validSlot = makeSlotDraft(baseBuild, bennett.id)
   assert.equal(validateSlotDraft(validSlot, bennett, skyward).firstError, '')
@@ -678,7 +784,13 @@ test('validateSlotDraft checks level, hp, cons, talents, weapon, refine and arti
   assert.ok(validateSlotDraft(withDraft({ cons: '7' }), bennett, skyward).fields.cons)
   const aloy = character('aloy')!
   const aloySlot = makeSlotDraft(build(aloy, catalog), aloy.id)
-  assert.ok(validateSlotDraft({ ...aloySlot, draft: { ...aloySlot.draft, cons: '1' } }, aloy, catalog.weapons.find(w => w.id === aloySlot.draft.weapon)!).fields.cons)
+  assert.ok(
+    validateSlotDraft(
+      { ...aloySlot, draft: { ...aloySlot.draft, cons: '1' } },
+      aloy,
+      catalog.weapons.find((w) => w.id === aloySlot.draft.weapon)!,
+    ).fields.cons,
+  )
 
   // Talents 1-10
   assert.ok(validateSlotDraft(withDraft({ talents: ['0', '9', '9'] }), bennett, skyward).fields.talents[0])
@@ -737,7 +849,7 @@ test('InputNumber and ConstellationSlider render expected controls and starry tr
       max: 10,
       value: '10',
       onValueChange: () => {},
-    })
+    }),
   )
   assert.match(numHtml, /减少元素战技/)
   assert.match(numHtml, /增加元素战技/)
@@ -756,8 +868,8 @@ test('InputNumber and ConstellationSlider render expected controls and starry tr
   assert.equal(shouldBurstIntoMax(6, 6, 6), false)
   assert.equal(shouldBurstIntoMax(6, 5, 6), false)
   assert.equal(CS_BURST_SPARKS.length, 16)
-  assert.ok(Math.min(...CS_BURST_SPARKS.map(s => s.x)) < 0 && Math.max(...CS_BURST_SPARKS.map(s => s.x)) > 0)
-  assert.ok(Math.min(...CS_BURST_SPARKS.map(s => s.y)) < 0 && Math.max(...CS_BURST_SPARKS.map(s => s.y)) > 0)
+  assert.ok(Math.min(...CS_BURST_SPARKS.map((s) => s.x)) < 0 && Math.max(...CS_BURST_SPARKS.map((s) => s.x)) > 0)
+  assert.ok(Math.min(...CS_BURST_SPARKS.map((s) => s.y)) < 0 && Math.max(...CS_BURST_SPARKS.map((s) => s.y)) > 0)
 
   const midHtml = renderToStaticMarkup(
     createElement(ConstellationSlider, {
@@ -765,7 +877,7 @@ test('InputNumber and ConstellationSlider render expected controls and starry tr
       value: 3,
       max: 6,
       onValueChange: () => {},
-    })
+    }),
   )
   assert.match(midHtml, /type="range"/)
   assert.match(midHtml, /cs-slider-fill/)
@@ -784,7 +896,7 @@ test('InputNumber and ConstellationSlider render expected controls and starry tr
       value: 6,
       max: 6,
       onValueChange: () => {},
-    })
+    }),
   )
   assert.match(maxHtml, /data-max-tier="true"/)
   assert.match(maxHtml, /--cs-slider-energy:1\.9/)

@@ -3,8 +3,7 @@ import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState 
 import { cn } from '@/lib/utils'
 
 /** Only the highest tier (C6) gets the multicolour blue → violet fill. */
-export const CS_MAX_GRADIENT =
-  'linear-gradient(90deg, #1b3fd9 0%, #2f5bf2 38%, #7550ff 72%, #a855f7 100%)'
+export const CS_MAX_GRADIENT = 'linear-gradient(90deg, #1b3fd9 0%, #2f5bf2 38%, #7550ff 72%, #a855f7 100%)'
 
 export function constellationFillGradient(index: number, maxIndex: number): string {
   if (maxIndex > 0 && index >= maxIndex) {
@@ -55,11 +54,7 @@ export const CS_BURST_SPARKS: ReadonlyArray<{
 
 export const CS_BURST_DELAY_MS = 100
 
-export function shouldBurstIntoMax(
-  previousIndex: number,
-  activeIndex: number,
-  maxIndex: number
-): boolean {
+export function shouldBurstIntoMax(previousIndex: number, activeIndex: number, maxIndex: number): boolean {
   return maxIndex > 0 && activeIndex >= maxIndex && previousIndex < maxIndex
 }
 
@@ -86,8 +81,7 @@ export function ConstellationSlider({
 }: ConstellationSliderProps) {
   const rangeId = useId()
   const maxIndex = Math.max(0, max)
-  const safeVal =
-    maxIndex === 0 ? 0 : Math.max(0, Math.min(maxIndex, Number.isFinite(value) ? value : 0))
+  const safeVal = maxIndex === 0 ? 0 : Math.max(0, Math.min(maxIndex, Number.isFinite(value) ? value : 0))
   const isDisabled = disabled || maxIndex === 0
 
   const prevRef = useRef(safeVal)
@@ -98,7 +92,7 @@ export function ConstellationSlider({
   useEffect(() => {
     const prev = prevRef.current
     if (shouldBurstIntoMax(prev, safeVal, maxIndex)) {
-      setBurstToken(token => (token ?? 0) + 1)
+      setBurstToken((token) => (token ?? 0) + 1)
     } else if (safeVal < maxIndex) {
       setBurstToken(null)
     }
@@ -108,9 +102,7 @@ export function ConstellationSlider({
   const progress = maxIndex === 0 ? 0 : safeVal / maxIndex
   const atMaxTier = maxIndex > 0 && safeVal >= maxIndex
   const baseAccent = constellationAccentColor(safeVal, maxIndex)
-  const accent = atMaxTier
-    ? `color-mix(in srgb, ${baseAccent} 70%, var(--foreground))`
-    : 'var(--primary)'
+  const accent = atMaxTier ? `color-mix(in srgb, ${baseAccent} 70%, var(--foreground))` : 'var(--primary)'
   const fillGradient = constellationFillGradient(safeVal, maxIndex)
   const energy = constellationMotionEnergy(progress)
   const displayTitle = activeLabel ?? (maxIndex === 0 ? '暂无命座' : `${safeVal} 命`)
@@ -128,7 +120,9 @@ export function ConstellationSlider({
     >
       <div className="flex min-h-7 flex-wrap items-center gap-x-2 gap-y-1">
         <div className="flex min-w-0 flex-[1_1_6rem] items-center gap-2">
-          <label htmlFor={rangeId} className="shrink-0 text-[13px] font-medium">命座</label>
+          <label htmlFor={rangeId} className="shrink-0 text-[13px] font-medium">
+            命座
+          </label>
           <span
             key={`cs-title-${safeVal}`}
             title={displayTitle}
@@ -184,13 +178,13 @@ export function ConstellationSlider({
               style={{ opacity: atMaxTier ? 0.7 : 0.36 }}
             />
           </div>
-          {stops.map(level => (
+          {stops.map((level) => (
             <span
               key={level}
               aria-hidden="true"
               className={cn(
                 'absolute top-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full',
-                level <= safeVal ? 'bg-card/80' : 'bg-muted-foreground/45'
+                level <= safeVal ? 'bg-card/80' : 'bg-muted-foreground/45',
               )}
               style={{ left: `${(level * 100) / (maxIndex || 1)}%` }}
             />
@@ -221,7 +215,7 @@ export function ConstellationSlider({
         >
           {atMaxTier && burstToken !== null && (
             <div key={`cs-burst-${burstToken}`} className="cs-slider-burst">
-              {CS_BURST_SPARKS.map(spark => (
+              {CS_BURST_SPARKS.map((spark) => (
                 <span
                   key={`${spark.x}:${spark.y}`}
                   className="cs-slider-burst-spark"
@@ -249,7 +243,7 @@ export function ConstellationSlider({
           disabled={isDisabled}
           aria-label={ariaLabel}
           aria-valuetext={displayTitle}
-          onChange={e => {
+          onChange={(e) => {
             const next = Number(e.target.value)
             if (Number.isInteger(next) && next >= 0 && next <= maxIndex) {
               onValueChange(next)
@@ -271,7 +265,7 @@ export function ConstellationSlider({
               background: 'color-mix(in srgb, var(--cs-slider-accent) 12%, transparent)',
             }}
           />
-          {stops.map(level => {
+          {stops.map((level) => {
             const active = level === safeVal
             return (
               <button
@@ -282,9 +276,7 @@ export function ConstellationSlider({
                 onClick={() => onValueChange(level)}
                 className={cn(
                   'relative h-6 min-w-0 flex-1 cursor-pointer truncate rounded-md text-center text-xs transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
-                  active
-                    ? 'font-semibold'
-                    : 'text-muted-foreground hover:bg-muted/80 hover:text-foreground'
+                  active ? 'font-semibold' : 'text-muted-foreground hover:bg-muted/80 hover:text-foreground',
                 )}
                 style={active ? { color: accent } : undefined}
               >

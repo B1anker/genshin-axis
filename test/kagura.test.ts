@@ -1,6 +1,6 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import {axisExecutable} from '../lib/axis.ts'
+import { axisExecutable } from '../lib/axis.ts'
 import { loadCases, runBatchEngine, runObserverSeed } from '../scripts/compare-engines.ts'
 import { parseSample } from '../lib/sample.ts'
 
@@ -14,7 +14,7 @@ energy every interval=30,60 amount=60;
 
 function kaguraModLines(logs: any[], frame: number, charIndex = 0): string[] {
   const evt = logs.find(
-    e => e.event === 'damage' && e.frame === frame && e.char_index === charIndex && e.logs?.pre_damage_mods
+    (e) => e.event === 'damage' && e.frame === frame && e.char_index === charIndex && e.logs?.pre_damage_mods,
   )
   const mods: any[] = evt?.logs?.pre_damage_mods ?? []
   const idx = mods.indexOf('kaguras-verity')
@@ -24,13 +24,11 @@ function kaguraModLines(logs: any[], frame: number, charIndex = 0): string[] {
 test('Case 17 seed 1 frame 533 and 160-seed batch apply Kagura Stellar-Conduct bonus without double counting', async () => {
   const binary = axisExecutable()
   assert.ok(binary)
-  const case17 = loadCases().find(c => c.id === '17')!
+  const case17 = loadCases().find((c) => c.id === '17')!
 
   const trace = await runObserverSeed(binary, case17.config, 1)
   const sample = parseSample(trace, case17.team)
-  const hit533 = sample.hits.find(
-    (h: any) => h.frame === 533 && h.ability === 'Sesshou Sakura (Stellar-Conduct)'
-  )
+  const hit533 = sample.hits.find((h: any) => h.frame === 533 && h.ability === 'Sesshou Sakura (Stellar-Conduct)')
   assert.ok(hit533, 'Expected frame 533 Sesshou Sakura (Stellar-Conduct)')
   assert.equal(hit533.crit, false)
   near(hit533.calc.reaction_mods?.['kaguras-verity-stellar'] ?? 0, 0.36)
@@ -43,7 +41,10 @@ test('Case 17 seed 1 frame 533 and 160-seed batch apply Kagura Stellar-Conduct b
   assert.equal(batch.ok, true)
   if (batch.ok) {
     const relDiff = Math.abs((batch.mean / 34673.16378 - 1) * 100)
-    assert.ok(relDiff < 0.05, `Expected Case 17 KQM mean within 0.05% of 34673.16, got ${batch.mean} (${relDiff.toFixed(4)}%)`)
+    assert.ok(
+      relDiff < 0.05,
+      `Expected Case 17 KQM mean within 0.05% of 34673.16, got ${batch.mean} (${relDiff.toFixed(4)}%)`,
+    )
   }
 })
 
@@ -51,7 +52,10 @@ test('Kagura covers 0-3 stacks, 24s (1440f) refresh/expiry, R1 vs R5, off-field 
   const binary = axisExecutable()
   assert.ok(binary)
 
-  for (const [refine, step] of [[1, 0.12], [5, 0.24]] as const) {
+  for (const [refine, step] of [
+    [1, 0.12],
+    [5, 0.24],
+  ] as const) {
     const cfg = `${baseHeader}
 yaemiko char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
 yaemiko add weapon="kagurasverity" refine=${refine} lvl=90/90;
@@ -102,13 +106,13 @@ wait(100);
     const trace = await runObserverSeed(binary, cfg, 1)
     const sample = parseSample(trace)
     const yaeSkillActions = trace.logs.filter(
-      (e: any) => e.event === 'action' && e.char_index === 0 && e.logs?.action === 'skill'
+      (e: any) => e.event === 'action' && e.char_index === 0 && e.logs?.action === 'skill',
     )
     assert.ok(yaeSkillActions.length >= 4, `Expected >=4 Yae skill casts, got ${yaeSkillActions.length}`)
     const thirdSkillFrame = yaeSkillActions[2].frame
     const fourthSkillFrame = yaeSkillActions[3].frame
     const polestarTriggerFrame = trace.logs.find(
-      (e: any) => e.event === 'action' && e.char_index === 1 && e.logs?.action === 'skill'
+      (e: any) => e.event === 'action' && e.char_index === 1 && e.logs?.action === 'skill',
     )!.frame
 
     const yaeHits = sample.hits.filter((h: any) => h.index === 0)
@@ -126,11 +130,20 @@ wait(100);
 
     // Skill ticks between 1 stack, 2 stacks, 3 stacks:
     const ticks = yaeHits.filter((h: any) => h.ability === 'Sesshou Sakura Tick')
-    assert.ok(ticks.some((h: any) => Math.abs(h.calc.bonus_dmg - step) < 1e-4), `Missing 1-stack tick (${step})`)
-    assert.ok(ticks.some((h: any) => Math.abs(h.calc.bonus_dmg - 2 * step) < 1e-4), `Missing 2-stack tick (${2 * step})`)
+    assert.ok(
+      ticks.some((h: any) => Math.abs(h.calc.bonus_dmg - step) < 1e-4),
+      `Missing 1-stack tick (${step})`,
+    )
+    assert.ok(
+      ticks.some((h: any) => Math.abs(h.calc.bonus_dmg - 2 * step) < 1e-4),
+      `Missing 2-stack tick (${2 * step})`,
+    )
     // At 3 stacks, Sakura Tick gets 3*step Skill DMG + 1*step Electro DMG = 4*step total, including after >960f off-field (before Polestar Field)!
     const lateTicks = ticks.filter((h: any) => h.frame > thirdSkillFrame + 960 && h.frame < polestarTriggerFrame)
-    assert.ok(lateTicks.length > 0, `Expected Sakura ticks between ${thirdSkillFrame + 960} and ${polestarTriggerFrame}`)
+    assert.ok(
+      lateTicks.length > 0,
+      `Expected Sakura ticks between ${thirdSkillFrame + 960} and ${polestarTriggerFrame}`,
+    )
     near(lateTicks[0].calc.ele_per, step)
     near(lateTicks[0].calc.bonus_dmg, 4 * step)
 
@@ -139,7 +152,7 @@ wait(100);
       (h: any) =>
         h.ability === 'Sesshou Sakura (Stellar-Conduct)' &&
         h.frame > thirdSkillFrame + 960 &&
-        h.frame < thirdSkillFrame + 1440
+        h.frame < thirdSkillFrame + 1440,
     )
     assert.ok(stellar.length > 0, 'Expected off-field Stellar-Conduct hit between 16s and 24s')
     near(stellar[0].calc.react_bonus, 3 * step)
@@ -151,14 +164,16 @@ wait(100);
     near(travelerStellar[0].calc.react_bonus, 0)
 
     // After >1440f expiry: kaguras-verity mod is absent before 4th E, and next single E grants 1 stack (1*step on Skill, 0 on Normal)
-    const afterExpiryBeforeReset = normals.filter((h: any) => h.frame > thirdSkillFrame + 1440 && h.frame < fourthSkillFrame)
+    const afterExpiryBeforeReset = normals.filter(
+      (h: any) => h.frame > thirdSkillFrame + 1440 && h.frame < fourthSkillFrame,
+    )
     assert.ok(afterExpiryBeforeReset.length >= 1)
     assert.equal(kaguraModLines(trace.logs, afterExpiryBeforeReset[0].frame, 0).length, 0)
 
     const afterResetNormals = normals.filter((h: any) => h.frame > fourthSkillFrame)
     assert.ok(afterResetNormals.length >= 1)
     const resetModLines = kaguraModLines(trace.logs, afterResetNormals[0].frame, 0)
-    assert.ok(!resetModLines.some(s => s.startsWith('electro%:') && !s.endsWith('0')))
+    assert.ok(!resetModLines.some((s) => s.startsWith('electro%:') && !s.endsWith('0')))
 
     const resetTick = ticks.filter((h: any) => h.frame > fourthSkillFrame)
     assert.ok(resetTick.length > 0)
@@ -218,8 +233,14 @@ wait(60);
   assert.ok(lisaThreeStackNormal)
   near(lisaThreeStackNormal.calc.ele_per, 0.12)
   const modLines = kaguraModLines(trace.logs, lisaThreeStackNormal.frame, 0)
-  assert.ok(modLines.some(s => s.startsWith('electro%:')), 'Expected electro% in 3-stack Kagura mod')
-  assert.ok(!modLines.some(s => s.startsWith('phys%:')), `3-stack Kagura must NOT grant phys%: ${modLines.join(', ')}`)
+  assert.ok(
+    modLines.some((s) => s.startsWith('electro%:')),
+    'Expected electro% in 3-stack Kagura mod',
+  )
+  assert.ok(
+    !modLines.some((s) => s.startsWith('phys%:')),
+    `3-stack Kagura must NOT grant phys%: ${modLines.join(', ')}`,
+  )
 
   // Non-stellar reaction (Electro-Charged triggered by Lisa at 3 stacks) gets 0 Kagura reaction bonus
   const ecHit = sample.hits.find((h: any) => h.index === 0 && h.ability === 'electrocharged')
@@ -228,12 +249,14 @@ wait(60);
 
   // Mona at 3 stacks: Hydro attack gets +0.12 Hydro% from Kagura (on top of Mona A4 = 2.82 * 0.20 = 0.564 -> 0.684),
   // while Mona's Physical bubble-apply hit gets 0 ele_per (no PhyP!)
-  const monaHydroNormal = sample.hits.find((h: any) => h.index === 1 && h.ability.startsWith('Normal') && h.frame > 1300)
+  const monaHydroNormal = sample.hits.find(
+    (h: any) => h.index === 1 && h.ability.startsWith('Normal') && h.frame > 1300,
+  )
   assert.ok(monaHydroNormal, 'Expected Mona Hydro normal at 3 stacks')
   near(monaHydroNormal.calc.ele_per, 0.564 + 0.12)
   const monaModLines = kaguraModLines(trace.logs, monaHydroNormal.frame, 1)
-  assert.ok(monaModLines.some(s => s.startsWith('hydro%: 0.12')))
-  assert.ok(!monaModLines.some(s => s.startsWith('phys%:')))
+  assert.ok(monaModLines.some((s) => s.startsWith('hydro%: 0.12')))
+  assert.ok(!monaModLines.some((s) => s.startsWith('phys%:')))
 
   const monaPhysHit = sample.hits.find((h: any) => h.index === 1 && h.element === 'physical' && h.frame > 1300)
   assert.ok(monaPhysHit, 'Expected Mona Physical hit during 3-stack Burst')
