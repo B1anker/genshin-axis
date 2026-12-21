@@ -35,7 +35,9 @@ jobs:
         run: bun run setup
       - name: Typecheck
         run: bun run typecheck
+      - name: Lint
+        run: bun run lint
       - name: Format
-        run: bunx biome format .
+        run: bun run format:check
       - name: Test
         run: bun test
