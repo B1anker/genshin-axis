@@ -1,0 +1,247 @@
+//! Shared vocabulary: stats, elements, actions and character keys used by the
+//! config language and the simulation core.
+
+pub const STAT_COUNT: usize = 26;
+pub const NO_STAT: usize = 0;
+pub const DEFP: usize = 1;
+pub const DEF: usize = 2;
+pub const HP: usize = 3;
+pub const HPP: usize = 4;
+pub const ATK: usize = 5;
+pub const ATKP: usize = 6;
+pub const ER: usize = 7;
+pub const EM: usize = 8;
+pub const CR: usize = 9;
+pub const CD: usize = 10;
+pub const HEAL: usize = 11;
+pub const PYRO_P: usize = 12;
+pub const HYDRO_P: usize = 13;
+pub const CRYO_P: usize = 14;
+pub const ELECTRO_P: usize = 15;
+pub const ANEMO_P: usize = 16;
+pub const GEO_P: usize = 17;
+pub const DENDRO_P: usize = 18;
+pub const PHY_P: usize = 19;
+pub const ATK_SPD: usize = 20;
+pub const DMG_P: usize = 21;
+pub const BASE_HP: usize = 23;
+pub const BASE_ATK: usize = 24;
+pub const BASE_DEF: usize = 25;
+
+pub const STAT_NAMES: [&str; STAT_COUNT] = [
+    "n/a", "def%", "def", "hp", "hp%", "atk", "atk%", "er", "em", "cr", "cd", "heal", "pyro%",
+    "hydro%", "cryo%", "electro%", "anemo%", "geo%", "dendro%", "phys%", "atkspd%", "dmg%", "",
+    "base_hp", "base_atk", "base_def",
+];
+
+pub fn stat_from_key(key: &str) -> Option<usize> {
+    STAT_NAMES.iter().position(|s| *s == key).filter(|i| *i != 0)
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Element {
+    NoElement = 0,
+    Pyro,
+    Hydro,
+    Dendro,
+    Electro,
+    Cryo,
+    Anemo,
+    Geo,
+    Physical,
+    Frozen,
+    Quicken,
+}
+
+impl Element {
+    pub fn name(self) -> &'static str {
+        match self {
+            Element::NoElement => "none",
+            Element::Pyro => "pyro",
+            Element::Hydro => "hydro",
+            Element::Dendro => "dendro",
+            Element::Electro => "electro",
+            Element::Cryo => "cryo",
+            Element::Anemo => "anemo",
+            Element::Geo => "geo",
+            Element::Physical => "physical",
+            Element::Frozen => "frozen",
+            Element::Quicken => "quicken",
+        }
+    }
+    pub fn from_data_name(s: &str) -> Option<Self> {
+        match s {
+            "Fire" => Some(Element::Pyro),
+            "Water" => Some(Element::Hydro),
+            "Grass" => Some(Element::Dendro),
+            "Electric" => Some(Element::Electro),
+            "Ice" => Some(Element::Cryo),
+            "Wind" => Some(Element::Anemo),
+            "Rock" => Some(Element::Geo),
+            _ => None,
+        }
+    }
+    pub fn dmg_stat(self) -> usize {
+        match self {
+            Element::Anemo => ANEMO_P,
+            Element::Cryo => CRYO_P,
+            Element::Electro => ELECTRO_P,
+            Element::Geo => GEO_P,
+            Element::Hydro => HYDRO_P,
+            Element::Pyro => PYRO_P,
+            Element::Dendro => DENDRO_P,
+            Element::Physical => PHY_P,
+            _ => NO_STAT,
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
+pub enum WeaponClass {
+    Sword = 0,
+    Claymore,
+    Spear,
+    Bow,
+    Catalyst,
+}
+
+pub fn weapon_class_from_data(s: &str) -> WeaponClass {
+    match s {
+        "WEAPON_CLAYMORE" => WeaponClass::Claymore,
+        "WEAPON_POLE" => WeaponClass::Spear,
+        "WEAPON_BOW" => WeaponClass::Bow,
+        "WEAPON_CATALYST" => WeaponClass::Catalyst,
+        _ => WeaponClass::Sword,
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Hash, PartialOrd, Ord)]
+pub enum Action {
+    Invalid = 0,
+    Skill,
+    Burst,
+    Attack,
+    Charge,
+    HighPlunge,
+    LowPlunge,
+    Aim,
+    Dash,
+    Jump,
+    Swap,
+    Walk,
+    Wait,
+    Delay,
+    SpecialSkill,
+}
+
+impl Action {
+    pub fn name(self) -> &'static str {
+        match self {
+            Action::Invalid => "invalid",
+            Action::Skill => "skill",
+            Action::Burst => "burst",
+            Action::Attack => "attack",
+            Action::Charge => "charge",
+            Action::HighPlunge => "high_plunge",
+            Action::LowPlunge => "low_plunge",
+            Action::Aim => "aim",
+            Action::Dash => "dash",
+            Action::Jump => "jump",
+            Action::Swap => "swap",
+            Action::Walk => "walk",
+            Action::Wait => "wait",
+            Action::Delay => "delay",
+            Action::SpecialSkill => "special_skill",
+        }
+    }
+    pub fn from_name(s: &str) -> Option<Action> {
+        Some(match s {
+            "skill" => Action::Skill,
+            "burst" => Action::Burst,
+            "attack" => Action::Attack,
+            "charge" => Action::Charge,
+            "high_plunge" => Action::HighPlunge,
+            "low_plunge" => Action::LowPlunge,
+            "aim" => Action::Aim,
+            "dash" => Action::Dash,
+            "jump" => Action::Jump,
+            "swap" => Action::Swap,
+            "walk" => Action::Walk,
+            "wait" => Action::Wait,
+            "delay" => Action::Delay,
+            "special_skill" => Action::SpecialSkill,
+            _ => return None,
+        })
+    }
+    pub fn index(self) -> usize {
+        self as usize
+    }
+    pub fn from_index(i: usize) -> Action {
+        match i {
+            1 => Action::Skill,
+            2 => Action::Burst,
+            3 => Action::Attack,
+            4 => Action::Charge,
+            5 => Action::HighPlunge,
+            6 => Action::LowPlunge,
+            7 => Action::Aim,
+            8 => Action::Dash,
+            9 => Action::Jump,
+            10 => Action::Swap,
+            11 => Action::Walk,
+            12 => Action::Wait,
+            13 => Action::Delay,
+            14 => Action::SpecialSkill,
+            _ => Action::Invalid,
+        }
+    }
+}
+
+/// Actions that can appear in scripts; index mirrors the Go `action.Action` order.
+pub const ACTION_KEYS: [&str; 11] = [
+    "skill", "burst", "attack", "charge", "high_plunge", "low_plunge", "aim", "dash", "jump",
+    "walk", "swap",
+];
+
+pub fn is_action_key(s: &str) -> bool {
+    ACTION_KEYS.contains(&s)
+}
+
+pub struct CharMeta {
+    pub key: &'static str,
+    pub aliases: &'static [&'static str],
+}
+
+pub const KNOWN_CHARS: [CharMeta; 8] = [
+    CharMeta { key: "raidenshogun", aliases: &["raiden", "raiden_shogun", "shogun"] },
+    CharMeta { key: "xingqiu", aliases: &[] },
+    CharMeta { key: "bennett", aliases: &[] },
+    CharMeta { key: "xiangling", aliases: &["xl"] },
+    CharMeta { key: "kaeya", aliases: &[] },
+    CharMeta { key: "sucrose", aliases: &[] },
+    CharMeta { key: "ningguang", aliases: &[] },
+    CharMeta { key: "collei", aliases: &[] },
+];
+
+pub fn canonical_char(name: &str) -> Option<&'static str> {
+    for c in KNOWN_CHARS.iter() {
+        if c.key == name || c.aliases.contains(&name) {
+            return Some(c.key);
+        }
+    }
+    None
+}
+
+pub const KNOWN_WEAPONS: [&str; 9] = [
+    "engulfinglightning",
+    "sacrificialsword",
+    "skywardblade",
+    "thecatch",
+    "dullblade",
+    "huntersbow",
+    "magicguide",
+    "ravenbow",
+    "apprenticesnotes",
+];
+
+pub const KNOWN_SETS: [&str; 2] = ["emblemofseveredfate", "noblesseoblige"];

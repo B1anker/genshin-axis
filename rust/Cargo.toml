@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["axis-data", "axis-gcsl", "axis-core", "axis-kits", "axis-cli", "axis-wasm"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+[workspace.dependencies]
+serde_json = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

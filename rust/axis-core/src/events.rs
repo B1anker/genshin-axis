@@ -1,0 +1,172 @@
+use std::cell::RefCell;
+use std::rc::Rc;
+
+use axis_gcsl::attr::{Action, Element};
+
+use crate::action::{AnimState, Failure};
+use crate::combat::StrikeType;
+use crate::sim::Sim;
+
+pub type Hook = Rc<RefCell<dyn FnMut(&mut Sim, &Event)>>;
+
+pub const EVENT_KINDS: &[&str] = &[
+    "enemy_hit",
+    "enemy_damage",
+    "element_applied",
+    "aura_added",
+    "aura_depleted",
+    "overload",
+    "superconduct",
+    "melt",
+    "vaporize",
+    "frozen",
+    "electrocharged",
+    "quicken",
+    "bloom",
+    "character_swap",
+    "particle_received",
+    "energy_change",
+    "energy_burst",
+    "state_change",
+    "action_failed",
+    "action_exec",
+    "burst",
+    "target_died",
+    "heal",
+    "initialize",
+    "sim_ended",
+];
+
+pub const EV_ENEMY_HIT: usize = 0;
+pub const EV_ENEMY_DAMAGE: usize = 1;
+pub const EV_ELEMENT_APPLIED: usize = 2;
+pub const EV_AURA_ADDED: usize = 3;
+pub const EV_AURA_DEPLETED: usize = 4;
+pub const EV_OVERLOAD: usize = 5;
+pub const EV_SUPERCONDUCT: usize = 6;
+pub const EV_MELT: usize = 7;
+pub const EV_VAPORIZE: usize = 8;
+pub const EV_FROZEN: usize = 9;
+pub const EV_ELECTROCHARGED: usize = 10;
+pub const EV_QUICKEN: usize = 11;
+pub const EV_BLOOM: usize = 12;
+pub const EV_CHARACTER_SWAP: usize = 13;
+pub const EV_PARTICLE_RECEIVED: usize = 14;
+pub const EV_ENERGY_CHANGE: usize = 15;
+pub const EV_ENERGY_BURST: usize = 16;
+pub const EV_STATE_CHANGE: usize = 17;
+pub const EV_ACTION_FAILED: usize = 18;
+pub const EV_ACTION_EXEC: usize = 19;
+pub const EV_BURST: usize = 20;
+pub const EV_TARGET_DIED: usize = 21;
+pub const EV_HEAL: usize = 22;
+pub const EV_INITIALIZE: usize = 23;
+pub const EV_SIM_ENDED: usize = 24;
+
+#[derive(Clone, Debug)]
+pub enum Event {
+    EnemyHit { enemy: usize, actor: usize, attack_tag: i32, element: Element, strike_type: StrikeType, source_frame: i32 },
+    EnemyDamage {
+        enemy: usize,
+        enemy_key: i32,
+        actor: usize,
+        abil: String,
+        attack_tag: i32,
+        element: Element,
+        strike_type: StrikeType,
+        source_frame: i32,
+        dmg: f64,
+        crit: bool,
+        durability: f64,
+        reacted: bool,
+        amped: bool,
+        amp_type: &'static str,
+        catalyzed: bool,
+        catalyzed_type: &'static str,
+    },
+    ElementApplied { enemy: usize, actor: usize, attack_tag: i32, element: Element, durability: f64 },
+    AuraAdded { enemy: usize, key: usize },
+    AuraDepleted { enemy: usize, key: usize },
+    Overload { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    Superconduct { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    Melt { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    Vaporize { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    Frozen { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    ElectroCharged { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
+    Quicken { enemy: usize },
+    Bloom { enemy: usize },
+    CharacterSwap { prev: usize, next: usize },
+    ParticleReceived { element: Element, num: f64 },
+    EnergyChange { char_idx: usize, pre: f64, amount: f64, src: String, is_particle: bool },
+    EnergyBurst { char_idx: usize, pre: f64, amount: f64 },
+    StateChange { prev: AnimState, next: AnimState },
+    ActionFailed { char_idx: usize, action: Action, reason: Failure },
+    ActionExec { char_idx: usize, action: Action },
+    Burst { char_idx: usize },
+    TargetDied { enemy: usize },
+    Heal { caller: usize, target: usize, message: String, amount: f64 },
+    Initialize,
+    SimEnded,
+}
+
+impl Event {
+    pub fn kind(&self) -> usize {
+        match self {
+            Event::EnemyHit { .. } => EV_ENEMY_HIT,
+            Event::EnemyDamage { .. } => EV_ENEMY_DAMAGE,
+            Event::ElementApplied { .. } => EV_ELEMENT_APPLIED,
+            Event::AuraAdded { .. } => EV_AURA_ADDED,
+            Event::AuraDepleted { .. } => EV_AURA_DEPLETED,
+            Event::Overload { .. } => EV_OVERLOAD,
+            Event::Superconduct { .. } => EV_SUPERCONDUCT,
+            Event::Melt { .. } => EV_MELT,
+            Event::Vaporize { .. } => EV_VAPORIZE,
+            Event::Frozen { .. } => EV_FROZEN,
+            Event::ElectroCharged { .. } => EV_ELECTROCHARGED,
+            Event::Quicken { .. } => EV_QUICKEN,
+            Event::Bloom { .. } => EV_BLOOM,
+            Event::CharacterSwap { .. } => EV_CHARACTER_SWAP,
+            Event::ParticleReceived { .. } => EV_PARTICLE_RECEIVED,
+            Event::EnergyChange { .. } => EV_ENERGY_CHANGE,
+            Event::EnergyBurst { .. } => EV_ENERGY_BURST,
+            Event::StateChange { .. } => EV_STATE_CHANGE,
+            Event::ActionFailed { .. } => EV_ACTION_FAILED,
+            Event::ActionExec { .. } => EV_ACTION_EXEC,
+            Event::Burst { .. } => EV_BURST,
+            Event::TargetDied { .. } => EV_TARGET_DIED,
+            Event::Heal { .. } => EV_HEAL,
+            Event::Initialize => EV_INITIALIZE,
+            Event::SimEnded => EV_SIM_ENDED,
+        }
+    }
+}
+
+pub struct EventBus {
+    hooks: Vec<Vec<(String, Option<Hook>)>>,
+}
+
+impl EventBus {
+    pub fn new() -> Self {
+        EventBus { hooks: (0..EVENT_KINDS.len()).map(|_| Vec::new()).collect() }
+    }
+    pub fn subscribe(&mut self, ev: usize, key: &str, hook: Hook) {
+        let list = &mut self.hooks[ev];
+        for slot in list.iter_mut() {
+            if slot.0 == key {
+                slot.1 = Some(hook);
+                return;
+            }
+        }
+        list.push((key.to_string(), Some(hook)));
+    }
+    pub fn unsubscribe(&mut self, ev: usize, key: &str) {
+        for slot in self.hooks[ev].iter_mut() {
+            if slot.0 == key {
+                slot.1 = None;
+            }
+        }
+    }
+    pub fn emit_hooks(&self, ev: usize) -> Vec<Hook> {
+        self.hooks[ev].iter().filter_map(|s| s.1.clone()).collect()
+    }
+}

@@ -1,0 +1,10 @@
+[package]
+name = "axis-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+axis-gcsl = { path = "../axis-gcsl" }
+axis-data = { path = "../axis-data" }
+serde_json = { workspace = true }

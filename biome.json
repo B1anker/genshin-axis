@@ -19,6 +19,7 @@
       "!public/ui-asset-*",
       "!public/shadcn.css",
       "!data/**",
+      "!rust/axis-data/data/**",
       "!docs/**",
       "!engine/**",
       "!examples/**",

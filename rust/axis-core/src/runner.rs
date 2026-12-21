@@ -1,0 +1,543 @@
+use std::collections::HashMap;
+
+use axis_gcsl::ast::Stmt;
+use axis_gcsl::attr::*;
+use axis_gcsl::eval::{Evaluator, Host};
+
+use crate::combat::*;
+use crate::events::*;
+use crate::geometry::*;
+use crate::sim::*;
+use crate::trace::*;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Phase {
+    Queue,
+    ActionReadyCheck,
+    ExecuteAction,
+    ExecuteActionDelay,
+    SkipUntilCanQueue,
+}
+
+impl Sim {
+    pub fn core_tick(&mut self) {
+        for e in 0..self.enemies.len() {
+            self.enemy_tick(e);
+        }
+        for g in 0..self.gadgets.len() {
+            self.gadget_tick(g);
+        }
+        self.player_tick();
+        self.run_core_tasks();
+    }
+
+    fn enemy_tick(&mut self, e: usize) {
+        if self.enemies[e].frozen_frames > 0 {
+            self.enemies[e].frozen_frames -= 1;
+            self.run_enemy_queue(e);
+            return;
+        }
+        self.run_enemy_queue(e);
+        self.enemy_react_tick(e);
+    }
+
+    fn gadget_tick(&mut self, g: usize) {
+        if !self.gadgets[g].alive {
+            return;
+        }
+        let kind = self.gadgets[g].kind;
+        // Gadget.Tick(): duration decrement / expiry
+        let mut expired = false;
+        {
+            let gd = &mut self.gadgets[g];
+            if gd.duration != -1 && gd.duration > 0 {
+                gd.duration -= 1;
+                if gd.duration == 0 {
+                    expired = true;
+                }
+            }
+        }
+        if expired {
+            self.gadgets[g].alive = false;
+            if kind == 1 {
+                let actor = self.gadgets[g].core_actor;
+                let pos = self.gadgets[g].pos;
+                let src = self.gadgets[g].core_src;
+                let fnow = self.f;
+                self.tasks.add(Box::new(move |sim: &mut Sim| {
+                    let mut ai = AttackInfo::new(actor, "bloom", tag::BLOOM, Element::Dendro);
+                    ai.icd_tag = icd_tag::BLOOM_DAMAGE;
+                    ai.icd_group = icd_group::REACTION_A;
+                    ai.ignore_def_percent = 1.0;
+                    let lvl = sim.chars[actor].level;
+                    let em = sim.stat(actor, EM);
+                    let (flat, snap, mut terms) = sim.reaction_dmg(lvl, actor, &ai, em);
+                    ai.flat_dmg = 2.0 * flat;
+                    terms.insert("reaction_coefficient".into(), serde_json::json!(2.0));
+                    terms.insert("reaction_flat".into(), serde_json::json!(ai.flat_dmg));
+                    ai.trace_transform = Some(terms);
+                    if sim.debug {
+                        let eidx = sim.log_new("element", actor as i32, "dendro core expired");
+                        sim.log_w(eidx, "src", src);
+                    }
+                    let pat = AttackPattern::new_circle(pos, 5.0, default_direction(), 360.0);
+                    sim.queue_attack_with_snap(ai.clone(), snap.clone(), pat.clone(), 0, Vec::new());
+                    let mut self_ai = ai;
+                    self_ai.abil.push_str(" (self damage)");
+                    self_ai.flat_dmg *= 0.02;
+                    let sp = AttackPattern { skip_player: false, skip_enemy: true, skip_gadget: true, ..pat };
+                    sim.queue_attack_with_snap(self_ai, snap, sp, 0, Vec::new());
+                }), 1, fnow);
+            }
+        }
+        self.gadgets[g].timer += 1;
+        if kind != 0 {
+            return;
+        }
+        let timer = self.gadgets[g].timer;
+        if matches!(timer, 103 | 203 | 303 | 403) {
+            if self.debug {
+                let owner = self.gadgets[g].owner;
+                let eidx = self.log_new("element", owner as i32, "guoba self infusion applied");
+                let infuse_window = 10;
+                self.log_set_ended(eidx, self.f + infuse_window + 1);
+                let _ = infuse_window;
+            }
+            // SetDirectionToClosestEnemy()
+            let pos = self.gadgets[g].pos;
+            let mut dir = default_direction();
+            let mut best_dist = f64::INFINITY;
+            for en in self.enemies.iter() {
+                if !en.alive {
+                    continue;
+                }
+                let d = pos.sub(en.pos).mag_sq();
+                if d < best_dist {
+                    best_dist = d;
+                    dir = calc_direction(pos, en.pos);
+                }
+            }
+            self.gadgets[g].direction = dir;
+            // breath()
+            let info = self.gadgets[g].info.clone();
+            let snap = self.gadgets[g].snapshot.clone();
+            let range = self.gadgets[g].guoba_flame_range;
+            let pat = AttackPattern::new_circle(pos, range, dir, 60.0);
+            let cbs = self.gadgets[g].callbacks.clone();
+            self.queue_attack_with_snap(info, snap, pat, 10, cbs);
+        }
+    }
+
+    fn player_tick(&mut self) {
+        if self.stam < 240.0 && self.f - self.last_stam_use > 90 {
+            self.stam += 25.0 / 60.0;
+            if self.stam > 240.0 {
+                self.stam = 240.0;
+            }
+        }
+        if self.swap_cd > 0 {
+            self.swap_cd -= 1;
+        }
+        self.animation_tick();
+        for i in 0..self.chars.len() {
+            if self.chars[i].frozen_frames > 0 {
+                self.chars[i].frozen_frames -= 1;
+            } else {
+                self.chars[i].time_passed += 1;
+            }
+            self.run_char_queue(i);
+        }
+    }
+
+    fn next_frame(&mut self) -> Result<bool, String> {
+        if self.tracing {
+            if let Some(mut tr) = self.trace.take() {
+                tr.record(self);
+                self.trace = Some(tr);
+            }
+        }
+        self.f += 1;
+        self.core_tick();
+        let done = self.stop_check();
+        if done {
+            self.ended = true;
+        }
+        Ok(done)
+    }
+
+    fn stop_check(&self) -> bool {
+        if self.flags.damage_mode {
+            if self.no_more_actions {
+                return true;
+            }
+            let mut limit = self.cfg.settings.damage_mode_duration;
+            if limit <= 0.0 {
+                limit = 600.0;
+            }
+            if self.f >= (limit * 60.0) as i32 {
+                return true;
+            }
+            self.enemies.iter().all(|e| !e.alive)
+        } else {
+            self.f == (self.cfg.settings.duration * 60.0) as i32
+        }
+    }
+
+    fn advance_frames(&mut self, n: i32, next: Phase) -> Result<Option<Phase>, String> {
+        for _ in 0..n {
+            let done = self.next_frame()?;
+            if done {
+                return Ok(None);
+            }
+        }
+        Ok(Some(next))
+    }
+
+    fn pop_queue(&mut self) -> usize {
+        if !self.queue.is_empty() {
+            self.queue.remove(0);
+        }
+        self.queue.len()
+    }
+
+    fn queue_action_phase(&mut self, next: Option<EvalAction>) -> Result<Option<Phase>, String> {
+        let next = match next {
+            None => {
+                self.no_more_actions = true;
+                return self.advance_frames(1, Phase::Queue);
+            }
+            Some(n) => n,
+        };
+        if next.action == Action::Wait {
+            let skip = *next.params.get("f").unwrap_or(&0);
+            if self.pop_queue() > 0 {
+                return self.advance_frames(skip, Phase::ActionReadyCheck);
+            }
+            return self.advance_frames(skip, Phase::Queue);
+        }
+        if next.action == Action::Delay {
+            let f = *next.params.get("f").unwrap_or(&0);
+            self.pre_action_delay += f;
+            return Ok(Some(Phase::Queue));
+        }
+        let active_key = self.chars[self.active].key.clone();
+        if next.char_key != active_key && next.action != Action::Swap {
+            return Err("internal error: requested next char is not active and next action is not swap".into());
+        }
+        self.queue.push(next);
+        Ok(Some(Phase::ActionReadyCheck))
+    }
+
+    fn run_phase(&mut self, mut phase: Option<Phase>) -> Result<(), String> {
+        while let Some(p) = phase {
+            match p {
+                Phase::Queue => {
+                    if self.no_more_actions {
+                        let done = self.next_frame()?;
+                        if done {
+                            return Ok(());
+                        }
+                        continue;
+                    } else {
+                        self.awaiting_action = true;
+                        return Ok(());
+                    }
+                }
+                Phase::ActionReadyCheck => {
+                    if self.queue.is_empty() {
+                        return Err("unexpected queue length is 0".into());
+                    }
+                    let q = self.queue[0].clone();
+                    let active = self.active;
+                    let next_normal = self.chars[active].normal_counter;
+                    if q.action == Action::Charge {
+                        let c = &self.chars[active];
+                        if matches!(c.weapon_class, WeaponClass::Sword | WeaponClass::Spear) && next_normal == 0 {
+                            return Err(format!("{}: need to use attack right before charge", c.key));
+                        }
+                    }
+                    match self.ready_check(q.action, &q.char_key, &q.params) {
+                        ReadyResult::Ready | ReadyResult::NoOp => {
+                            phase = Some(Phase::ExecuteAction);
+                        }
+                        ReadyResult::NotReady | ReadyResult::PlayerNotReady => {
+                            let done = self.next_frame()?;
+                            if done {
+                                return Ok(());
+                            }
+                        }
+                        ReadyResult::Error(e) => return Err(e),
+                    }
+                }
+                Phase::ExecuteAction => {
+                    if self.queue.is_empty() {
+                        return Err("unexpected queue length is 0".into());
+                    }
+                    if self.pre_action_delay > 0 {
+                        phase = Some(Phase::ExecuteActionDelay);
+                        continue;
+                    }
+                    let q = self.queue[0].clone();
+                    if q.action == Action::Burst {
+                        self.trace_burst_event(true, true);
+                    }
+                    let res = self.exec_action(q.action, &q.char_key, &q.params);
+                    match res {
+                        Err(e) if e == "noop" => {
+                            let l = self.pop_queue();
+                            phase = Some(if l > 0 { Phase::ActionReadyCheck } else { Phase::Queue });
+                        }
+                        Err(e) => return Err(format!("encountered error executing {}: {e}", q.action.name())),
+                        Ok(()) => {
+                            let l = self.pop_queue();
+                            phase = Some(if l > 0 { Phase::ActionReadyCheck } else { Phase::SkipUntilCanQueue });
+                        }
+                    }
+                }
+                Phase::ExecuteActionDelay => {
+                    while self.pre_action_delay > 0 {
+                        let pc = self.ani.as_ref().map(|a| a.char_idx);
+                        let paused = pc.map(|ci| self.chars[ci].frozen_frames > 0).unwrap_or(false);
+                        if !paused {
+                            self.pre_action_delay -= 1;
+                        }
+                        let done = self.next_frame()?;
+                        if done {
+                            return Ok(());
+                        }
+                    }
+                    phase = Some(Phase::ActionReadyCheck);
+                }
+                Phase::SkipUntilCanQueue => {
+                    while !self.can_queue_next_action() {
+                        let done = self.next_frame()?;
+                        if done {
+                            return Ok(());
+                        }
+                    }
+                    phase = Some(Phase::Queue);
+                }
+            }
+        }
+        Ok(())
+    }
+
+    pub fn exec_eval_action(&mut self, next: EvalAction) -> Result<bool, String> {
+        self.awaiting_action = false;
+        let phase = self.queue_action_phase(Some(next))?;
+        self.run_phase(phase)?;
+        Ok(self.awaiting_action && !self.ended)
+    }
+
+    pub fn trace_burst_event(&mut self, cast: bool, ready: bool) {
+        let idx = self.active;
+        self.trace_burst_event_at(idx, cast, ready);
+    }
+    pub fn trace_burst_event_at(&mut self, idx: usize, cast: bool, ready: bool) {
+        if !self.tracing {
+            return;
+        }
+        let f = self.f;
+        let b = burst_at(self, idx, f, ready);
+        if let Some(tr) = self.trace.as_mut() {
+            tr.decisions.push(Decision { frame: f, index: idx, cast, burst: b });
+        }
+    }
+
+    pub fn run_script(&mut self, program: &Stmt) -> Result<(), String> {
+        if self.cfg.settings.duration == 0.0 {
+            self.cfg.settings.duration = 90.0;
+        }
+        self.flags.damage_mode = self.cfg.settings.damage_mode;
+        let done = self.next_frame()?;
+        if !done {
+            self.awaiting_action = true;
+            let res = {
+                let mut ev = Evaluator::new(self);
+                ev.run(program)
+            };
+            res?;
+        }
+        if !self.ended {
+            // evaluator finished on its own; run remaining frames without actions
+            self.no_more_actions = true;
+            while !self.ended {
+                if self.next_frame()? {
+                    break;
+                }
+            }
+        }
+        self.emit(Event::SimEnded);
+        self.finish_iter_stats();
+        Ok(())
+    }
+
+    // ---- conditional field evaluation ----
+    pub fn eval_condition(&mut self, path: &[String]) -> Result<f64, String> {
+        if path.is_empty() {
+            return Err("empty condition".into());
+        }
+        if let Some(key) = canonical_char(&path[0]) {
+            let idx = self
+                .char_index_by_key(key)
+                .ok_or_else(|| format!("character {key} not in team when evaluating condition"))?;
+            if path.len() < 2 {
+                return Err("bad character condition".into());
+            }
+            let typ = path[1].as_str();
+            if let Some(act) = Action::from_name(typ) {
+                if path.len() < 3 {
+                    return Err("bad character ability condition".into());
+                }
+                let cond = path[2].as_str();
+                return match cond {
+                    "cd" => {
+                        if act == Action::Swap {
+                            Ok(self.swap_cd as f64)
+                        } else {
+                            Ok(self.cooldown(idx, act) as f64)
+                        }
+                    }
+                    "charge" => Ok(self.charges(idx, act) as f64),
+                    "ready" => {
+                        if act == Action::Swap {
+                            return Ok(if self.swap_cd == 0 || self.active == idx { 1.0 } else { 0.0 });
+                        }
+                        let ok = self.action_ready(idx, act, &HashMap::new()).0;
+                        if act == Action::Burst {
+                            self.trace_burst_event_at(idx, false, ok);
+                        }
+                        Ok(if ok { 1.0 } else { 0.0 })
+                    }
+                    _ => Err(format!("bad character ability condition: invalid type {cond}")),
+                };
+            }
+            let ch = &self.chars[idx];
+            return match typ {
+                "cons" => Ok(ch.cons as f64),
+                "energy" => Ok(ch.energy),
+                "energymax" => Ok(ch.energy_max),
+                "hp" => Ok(self.current_hp(idx)),
+                "hpmax" => Ok(self.char_max_hp(idx)),
+                "hpratio" => Ok(ch.hp_ratio),
+                "normal" => Ok((ch.normal_counter + 1) as f64),
+                "onfield" => Ok(if self.active == idx { 1.0 } else { 0.0 }),
+                "status" | "mods" => {
+                    if path.len() < 3 {
+                        return Err(format!("bad character {typ} condition"));
+                    }
+                    Ok(self.mod_duration(idx, &path[2]) as f64)
+                }
+                "tags" => {
+                    if path.len() < 3 {
+                        return Err("bad character tags condition".into());
+                    }
+                    Ok(*self.chars[idx].tags.get(&path[2]).unwrap_or(&0) as f64)
+                }
+                "stats" => {
+                    if path.len() < 3 {
+                        return Err("bad character stats condition".into());
+                    }
+                    let st = stat_from_key(&path[2]).ok_or_else(|| format!("invalid stat key {}", path[2]))?;
+                    Ok(self.stat(idx, st))
+                }
+                _ => {
+                    // character-specific condition
+                    let mut kit = self.chars[idx].kit.take();
+                    let r = kit.as_mut().and_then(|k| k.condition(self, idx, &path[1..]));
+                    self.chars[idx].kit = kit;
+                    match r {
+                        Some(res) => res,
+                        None => Err(format!("invalid character condition: .{key}.{}", path[1..].join("."))),
+                    }
+                }
+            };
+        }
+        match path[0].as_str() {
+            "stam" => Ok(self.stam),
+            "state" => Ok(self.anim_state as i32 as f64),
+            "previous-action" => Ok(self.last_action.kind.index() as f64),
+            "status" => {
+                if path.len() < 2 {
+                    return Err("bad status condition".into());
+                }
+                let dur = match self.statuses.get(&path[1]) {
+                    Some(s) if s.expiry > self.f => s.expiry - self.f,
+                    _ => 0,
+                };
+                Ok(dur as f64)
+            }
+            "element" => {
+                if path.len() < 3 {
+                    return Err("bad element condition".into());
+                }
+                let trg = path[1].trim_start_matches('t');
+                let tid: usize = trg.parse::<usize>().map_err(|_| format!("invalid target {trg}"))?;
+                if tid == 0 || tid > self.enemies.len() {
+                    return Err(format!("invalid target {tid}"));
+                }
+                let en = &self.enemies[tid - 1];
+                let key = match path[2].as_str() {
+                    "electro" => mod_key::ELECTRO,
+                    "pyro" => mod_key::PYRO,
+                    "cryo" => mod_key::CRYO,
+                    "hydro" => mod_key::HYDRO,
+                    "dendro" => mod_key::DENDRO,
+                    "quicken" => mod_key::QUICKEN,
+                    "frozen" => mod_key::FROZEN,
+                    "geo" => mod_key::GEO,
+                    other => return Err(format!("bad element condition: invalid element {other}")),
+                };
+                let dur = en.aura_dura(key);
+                Ok(if dur < ZERO_DUR { 0.0 } else { dur })
+            }
+            other => Err(format!("invalid character {other} in character condition")),
+        }
+    }
+}
+
+impl Host for Sim {
+    fn field(&mut self, path: &[String]) -> Result<f64, String> {
+        self.eval_condition(path)
+    }
+    fn exec_action(&mut self, char_key: &str, action: Action, params: &HashMap<String, f64>) -> Result<bool, String> {
+        let idx = self
+            .char_index_by_key(char_key)
+            .ok_or_else(|| format!("can't execute action: {char_key} is not on this team"))?;
+        let p: HashMap<String, i32> = params.iter().map(|(k, v)| (k.clone(), *v as i32)).collect();
+        let target_key = self.chars[idx].key.clone();
+        if idx != self.active {
+            let swap = EvalAction { char_key: target_key.clone(), action: Action::Swap, params: HashMap::new() };
+            if !self.exec_eval_action(swap)? {
+                return Ok(false);
+            }
+        }
+        let act = EvalAction { char_key: target_key, action, params: p };
+        self.exec_eval_action(act)
+    }
+    fn wait(&mut self, frames: i64) -> Result<bool, String> {
+        if frames < 0 {
+            return Ok(true);
+        }
+        let mut p = HashMap::new();
+        p.insert("f".to_string(), frames as i32);
+        let a = EvalAction { char_key: String::new(), action: Action::Wait, params: p };
+        self.exec_eval_action(a)
+    }
+    fn delay(&mut self, frames: i64) -> Result<bool, String> {
+        if frames < 0 {
+            return Ok(true);
+        }
+        let mut p = HashMap::new();
+        p.insert("f".to_string(), frames as i32);
+        let a = EvalAction { char_key: String::new(), action: Action::Delay, params: p };
+        self.exec_eval_action(a)
+    }
+    fn now(&self) -> i64 {
+        self.f as i64
+    }
+    fn rand(&mut self) -> f64 {
+        self.rng.float64()
+    }
+    fn print(&mut self, _s: &str) {}
+}
