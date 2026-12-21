@@ -503,7 +503,7 @@ function RankingTab({ data, chars }) {
 }
 
 export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTab }) {
-  const [jumpReq, setJumpReq] = useState(null) // { frame, filter, fromTab, nonce }
+  const [jumpReq, setJumpReq] = useState(null)
   const b = data.best
   const totalFrames = b.duration * 60
   const traceAvailable = !data.sample?.trace?.warning && data.sample?.trace?.frames === totalFrames
@@ -547,8 +547,19 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
 
   const activeTab = !traceAvailable && (tab === 'aura' || tab === 'energy') ? 'timeline' : tab
   const otherTabs = ['overview', 'ranking', 'stats', ...(traceAvailable ? ['aura'] : [])]
-  function jumpToTimeline(frame, filter = 'all', fromTab = tab) {
-    setJumpReq({ frame, filter, fromTab: fromTab !== 'timeline' ? fromTab : null, nonce: Date.now() })
+  const showTimeline = activeTab === 'timeline'
+  // Keep the timeline's state and scroll position after its first visit. A fresh
+  // simulation can reuse the previous seed, so reset by sample identity.
+  const [replay, setReplay] = useState({ sample: data.sample, key: 0, visited: showTimeline })
+  if (replay.sample !== data.sample) {
+    setReplay({ sample: data.sample, key: replay.key + 1, visited: showTimeline })
+    setJumpReq(null)
+  } else if (showTimeline && !replay.visited) {
+    setReplay({ ...replay, visited: true })
+  }
+
+  function jumpToTimeline(frame, filter = 'all', fromTab = tab, hit = null) {
+    setJumpReq({ frame, filter, hit, fromTab: fromTab !== 'timeline' ? fromTab : null, nonce: Date.now() })
     setTab('timeline')
   }
 
@@ -580,7 +591,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <div className="lab-tab-body">
+        <div className="lab-tab-body" key={replay.key}>
           <TabsContent value="overview" className="space-y-4">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-[43fr_57fr]">
               <Card className="px-5 py-4.5">
@@ -697,7 +708,12 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
               </Card>
             </div>
           </TabsContent>
-          <TabsContent value="timeline" className="lab-timeline">
+          <TabsContent
+            value="timeline"
+            className="lab-timeline"
+            forceMount={replay.visited || undefined}
+            hidden={!showTimeline}
+          >
             <TimelineView
               sample={data.sample}
               shares={Object.fromEntries(ranked.map(c => [c.id, b.dps ? 100 * c.dps / b.dps : 0]))}
@@ -765,7 +781,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
                 hits={data.sample.hits}
                 chars={chars}
                 totalFrames={totalFrames}
-                onJump={frame => jumpToTimeline(frame, 'aura', 'aura')}
+                onJump={(frame, hit) => jumpToTimeline(frame, 'aura', 'aura', hit)}
                 actions={data.sample.actions}
               />
             </TabsContent>
@@ -784,7 +800,7 @@ export function ReportView({ data, chars, baseline, onToggleBaseline, tab, setTa
               sample={data.sample}
               names={chars.map(c => c.name)}
               chars={chars}
-              onJumpToFrame={frame => jumpToTimeline(frame, 'all', 'hits')}
+              onJumpToFrame={(frame, hit) => jumpToTimeline(frame, 'all', 'hits', hit)}
             />
           </TabsContent>
         </div>

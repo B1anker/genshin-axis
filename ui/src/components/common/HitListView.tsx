@@ -38,7 +38,7 @@ export function HitDetailRow({
   names: any
   charId?: any
   defaultOpen?: boolean
-  onJumpToFrame?: (frame: number) => void
+  onJumpToFrame?: (frame: number, hit: any) => void
 }) {
   const [open, setOpen] = useState(defaultOpen)
   const [hovered, setHovered] = useState(false)
@@ -172,11 +172,11 @@ export function HitDetailRow({
             <Button
               variant="outline"
               size="xs"
-              onClick={() => onJumpToFrame(hit.frame)}
+              onClick={() => onJumpToFrame(hit.frame, hit)}
               className="text-primary"
             >
               <Crosshair className="size-3.5" />
-              在输出时间轴定位 ({secondsAt(hit).toFixed(2)}s · 第 {hit.frame} 帧)
+              {hit.damage > 0 ? '在输出时间轴定位' : '零伤害，仅定位帧'} ({secondsAt(hit).toFixed(2)}s · 第 {hit.frame} 帧)
             </Button>
           </div>
         )}
