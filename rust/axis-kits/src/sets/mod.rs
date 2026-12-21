@@ -1,6 +1,9 @@
 mod batch1;
 mod batch2;
 mod batch3;
+mod batch4;
+mod batch5;
+mod batch6;
 use std::collections::HashMap;
 
 use axis_core::combat::*;
@@ -75,7 +78,16 @@ pub fn init_set(sim: &mut Sim, idx: usize, key: &str, count: i32, params: &HashM
                     st[DMG_P] = 0.15;
                     Some(st)
                 });
-                sim.add_stat_mod(idx, "obsidiancodex-2pc", -1, false, NO_STAT, false, amount, None);
+                sim.add_stat_mod(
+                    idx,
+                    "obsidiancodex-2pc",
+                    -1,
+                    false,
+                    NO_STAT,
+                    false,
+                    amount,
+                    None,
+                );
             }
             if count >= 4 {
                 let sub_key = format!("obsidiancodex-4pc-{}", sim.chars[idx].key);
@@ -99,7 +111,16 @@ pub fn init_set(sim: &mut Sim, idx: usize, key: &str, count: i32, params: &HashM
                             st[CR] = 0.4;
                             Some(st)
                         });
-                        sim.add_stat_mod(idx, "obsidiancodex-4pc", 6 * 60, true, NO_STAT, false, amt, None);
+                        sim.add_stat_mod(
+                            idx,
+                            "obsidiancodex-4pc",
+                            6 * 60,
+                            true,
+                            NO_STAT,
+                            false,
+                            amt,
+                            None,
+                        );
                     } else {
                         consume.set(total);
                     }
@@ -117,7 +138,10 @@ pub fn init_set(sim: &mut Sim, idx: usize, key: &str, count: i32, params: &HashM
                 let char_ele = sim.chars[idx].element;
                 let sub_key = format!("scroll-4pc-{}", sim.chars[idx].key);
                 sim.subscribe(EV_REACTION, &sub_key, move |sim, ev| {
-                    let Event::Reaction { actor, reaction, .. } = ev else {
+                    let Event::Reaction {
+                        actor, reaction, ..
+                    } = ev
+                    else {
                         return;
                     };
                     if *actor != idx {
@@ -161,7 +185,17 @@ pub fn init_set(sim: &mut Sim, idx: usize, key: &str, count: i32, params: &HashM
                                 st[stat] = 0.12;
                                 Some(st)
                             });
-                            sim.add_stat_mod_owned(other, idx, &key1, 15 * 60, true, stat, false, amt1, None);
+                            sim.add_stat_mod_owned(
+                                other,
+                                idx,
+                                &key1,
+                                15 * 60,
+                                true,
+                                stat,
+                                false,
+                                amt1,
+                                None,
+                            );
                             if has_ns {
                                 let key2 = format!("scroll-4pc-nightsoul-{}", ele.name());
                                 let amt2: StatFn = Box::new(move |_, _| {
@@ -169,7 +203,17 @@ pub fn init_set(sim: &mut Sim, idx: usize, key: &str, count: i32, params: &HashM
                                     st[stat] = 0.28;
                                     Some(st)
                                 });
-                                sim.add_stat_mod_owned(other, idx, &key2, 20 * 60, true, stat, false, amt2, None);
+                                sim.add_stat_mod_owned(
+                                    other,
+                                    idx,
+                                    &key2,
+                                    20 * 60,
+                                    true,
+                                    stat,
+                                    false,
+                                    amt2,
+                                    None,
+                                );
                             }
                         }
                     }
@@ -179,7 +223,10 @@ pub fn init_set(sim: &mut Sim, idx: usize, key: &str, count: i32, params: &HashM
         key => {
             if !(batch1::init(sim, idx, key, count, params)
                 || batch2::init(sim, idx, key, count, params)
-                || batch3::init(sim, idx, key, count, params))
+                || batch3::init(sim, idx, key, count, params)
+                || batch4::init(sim, idx, key, count, params)
+                || batch5::init(sim, idx, key, count, params)
+                || batch6::init(sim, idx, key, count, params))
             {
                 // the catalog covers every set; an unported passive is a stat stick
             }

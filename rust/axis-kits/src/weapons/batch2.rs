@@ -1,9 +1,9 @@
 //! Weapon passives, batch 2.
 //!
-//! Weapons: akuoumaru aquilafavonia beaconofthereedsea bladeofatonement cashflowsupervision cinnabarspindle etherlightspindlelute favoniuscodex favoniusgreatsword favoniuslance favoniuswarbow finaleofthedeep flowerwreathedfeathers fluteofezpitzal harangeppakufutsu harbingerofdawn kagotsurubeisshin lumidouceelegy mailedflower mouunsmoon pocketgrimoire prospectorsdrill prototypearchaic ravenbow ringofyaxche sacrificialbow sacrificialgreatsword skywardharp slingshot solarpearl songofstillness talkingstick thebell theflute wavebreakersfin
+//! Weapons: balladoftheboundlessblue cashflowsupervision debateclub endoftheline filletblade freedomsworn hamayumi kagotsurubeisshin primordialjadecutter prospectorsshovel snarehook songofthevigil starcallerswatch
 //!
 //! `init` returns whether `key` belongs to this batch; stat-stick weapons without a
-//! passive (Go `common.NewNoEffect()`) are simply not listed here.
+//! passive (Go `common.NewNoEffect()`) have no entry.
 pub fn init(
     sim: &mut axis_core::sim::Sim,
     idx: usize,

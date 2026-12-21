@@ -1,7 +1,9 @@
 //! Artifact set passives, batch 3.
 //!
-//! `init` returns whether `key` belongs to this batch.
-
+//! Sets: bloodstainedchivalry retracingbolide deepwoodmemories epochaladvent martialartist nighttimewhispersintheechoingwoods nymphsdream paleflame tenacityofthemillelith
+//!
+//! `init` returns whether `key` belongs to this batch (`count` is the number of pieces,
+//! `params` the set's `+params=[...]` from the character line).
 pub fn init(
     sim: &mut axis_core::sim::Sim,
     idx: usize,

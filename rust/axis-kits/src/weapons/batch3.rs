@@ -1,9 +1,11 @@
 //! Weapon passives, batch 3.
 //!
-//! Weapons: aquasimulacra blackmarrowlantern bloodtaintedgreatsword chainbreaker cranesechoingcall crescentpike dialoguesofthedesertsages emeraldorb endoftheline exaiphanesblade flameforgedinsight fleuvecendreferryman fracturedhalo kagurasverity nightweaverslookingglass otherworldlystory polarstar primordialjadecutter sacrificersstaff seasonedhuntersbow silvershowerheartstrings songofthevigil sunnymorningsleepin swordofdescension thedaybreakchronicles thefirstgreatmagic theunforged urakumisugiri whiteblind
+//! Weapons: amosbow balladofthefjords deathmatch dodocotales earthshaker etherlightspindlelute exaiphanesblade flowingpurity frostbearer ironsting lithicblade lithicspear silvershowerheartstrings songofbrokenpines thunderingpulse
+//!
+//! Shared family code (Go `engine/internal/weapons/common/<name>.go`): Lithic.
 //!
 //! `init` returns whether `key` belongs to this batch; stat-stick weapons without a
-//! passive (Go `common.NewNoEffect()`) are simply not listed here.
+//! passive (Go `common.NewNoEffect()`) have no entry.
 pub fn init(
     sim: &mut axis_core::sim::Sim,
     idx: usize,

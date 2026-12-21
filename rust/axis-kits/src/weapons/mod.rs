@@ -1,4 +1,11 @@
 mod batch1;
+mod batch10;
+mod batch11;
+mod batch12;
+mod batch13;
+mod batch14;
+mod batch15;
+mod batch16;
 mod batch2;
 mod batch3;
 mod batch4;
@@ -6,6 +13,7 @@ mod batch5;
 mod batch6;
 mod batch7;
 mod batch8;
+mod batch9;
 use std::collections::HashMap;
 
 use axis_core::combat::*;
@@ -38,7 +46,16 @@ pub fn init_weapon(
                 st[ATKP] = (atk * er).min(max_bonus);
                 Some(st)
             });
-            sim.add_stat_mod(idx, "engulfing-lightning", -1, false, ATKP, false, amount, Some(preview));
+            sim.add_stat_mod(
+                idx,
+                "engulfing-lightning",
+                -1,
+                false,
+                ATKP,
+                false,
+                amount,
+                Some(preview),
+            );
             let er_val = 0.25 + 0.05 * r;
             let sub_key = format!("engulfing-{}", sim.chars[idx].key);
             sim.subscribe(EV_BURST, &sub_key, move |sim, _ev| {
@@ -63,7 +80,12 @@ pub fn init_weapon(
             let sub_key = format!("sac-{}", sim.chars[idx].key);
             sim.subscribe(EV_ENEMY_DAMAGE, &sub_key, move |sim, ev| {
                 let (actor, attack_tag, dmg) = match ev {
-                    Event::EnemyDamage { actor, attack_tag, dmg, .. } => (*actor, *attack_tag, *dmg),
+                    Event::EnemyDamage {
+                        actor,
+                        attack_tag,
+                        dmg,
+                        ..
+                    } => (*actor, *attack_tag, *dmg),
                     _ => return,
                 };
                 if actor != idx {
@@ -100,7 +122,16 @@ pub fn init_weapon(
                 st[CR] = crit;
                 Some(st)
             });
-            sim.add_stat_mod(idx, "skyward-blade-crit", -1, false, NO_STAT, false, amount, None);
+            sim.add_stat_mod(
+                idx,
+                "skyward-blade-crit",
+                -1,
+                false,
+                NO_STAT,
+                false,
+                amount,
+                None,
+            );
             let sub_key = format!("skyward-blade-{}", sim.chars[idx].key);
             sim.subscribe(EV_BURST, &sub_key, move |sim, _ev| {
                 if sim.active != idx {
@@ -111,14 +142,27 @@ pub fn init_weapon(
                     st[ATK_SPD] = 0.1;
                     Some(st)
                 });
-                sim.add_stat_mod(idx, "skyward-blade", 720, true, NO_STAT, false, amount, None);
+                sim.add_stat_mod(
+                    idx,
+                    "skyward-blade",
+                    720,
+                    true,
+                    NO_STAT,
+                    false,
+                    amount,
+                    None,
+                );
             });
             let dmgper = 0.15 + 0.05 * r;
             sim.subscribe(EV_ENEMY_DAMAGE, &sub_key, move |sim, ev| {
                 let (enemy_key, actor, attack_tag, dmg) = match ev {
-                    Event::EnemyDamage { enemy_key, actor, attack_tag, dmg, .. } => {
-                        (*enemy_key, *actor, *attack_tag, *dmg)
-                    }
+                    Event::EnemyDamage {
+                        enemy_key,
+                        actor,
+                        attack_tag,
+                        dmg,
+                        ..
+                    } => (*enemy_key, *actor, *attack_tag, *dmg),
                     _ => return,
                 };
                 if actor != idx {
@@ -133,7 +177,12 @@ pub fn init_weapon(
                 if dmg == 0.0 {
                     return;
                 }
-                let mut ai = AttackInfo::new(idx, "Skyward Blade Proc", tag::WEAPON_SKILL, Element::Physical);
+                let mut ai = AttackInfo::new(
+                    idx,
+                    "Skyward Blade Proc",
+                    tag::WEAPON_SKILL,
+                    Element::Physical,
+                );
                 ai.icd_tag = icd_tag::NONE;
                 ai.icd_group = icd_group::DEFAULT;
                 ai.strike_type = StrikeType::Default;
@@ -163,7 +212,10 @@ pub fn init_weapon(
             let cd = 810 - refine * 90;
             let sub_key = format!("favo-{}", sim.chars[idx].key);
             sim.subscribe(EV_ENEMY_DAMAGE, &sub_key, move |sim, ev| {
-                let Event::EnemyDamage { actor, dmg, crit, .. } = ev else {
+                let Event::EnemyDamage {
+                    actor, dmg, crit, ..
+                } = ev
+                else {
                     return;
                 };
                 if *dmg == 0.0 || !*crit || *actor != idx || sim.active != idx {
@@ -204,40 +256,67 @@ pub fn init_weapon(
                     st[CD] = cdp * mult;
                     Some(st)
                 });
-                sim.add_stat_mod(idx, "athousandblazingsuns-buff", 6 * 60, true, NO_STAT, false, amt, None);
+                sim.add_stat_mod(
+                    idx,
+                    "athousandblazingsuns-buff",
+                    6 * 60,
+                    true,
+                    NO_STAT,
+                    false,
+                    amt,
+                    None,
+                );
             };
             let ext_c2 = extended.clone();
-            sim.subscribe(EV_SKILL, &format!("{key_base}-athousandblazingsuns-skill"), move |sim, _ev| {
-                trigger_fn(sim, &ext_c1);
-            });
-            sim.subscribe(EV_BURST, &format!("{key_base}-athousandblazingsuns-burst"), move |sim, _ev| {
-                trigger_fn(sim, &ext_c2);
-            });
+            sim.subscribe(
+                EV_SKILL,
+                &format!("{key_base}-athousandblazingsuns-skill"),
+                move |sim, _ev| {
+                    trigger_fn(sim, &ext_c1);
+                },
+            );
+            sim.subscribe(
+                EV_BURST,
+                &format!("{key_base}-athousandblazingsuns-burst"),
+                move |sim, _ev| {
+                    trigger_fn(sim, &ext_c2);
+                },
+            );
 
             let ext_d = extended.clone();
-            sim.subscribe(EV_ENEMY_DAMAGE, &format!("{key_base}-athousandblazingsuns-damage"), move |sim, ev| {
-                let Event::EnemyDamage { actor, attack_tag, element, .. } = ev else {
-                    return;
-                };
-                if sim.active != idx || *actor != idx {
-                    return;
-                }
-                if *attack_tag != tag::NORMAL && *attack_tag != tag::EXTRA {
-                    return;
-                }
-                if matches!(element, Element::Physical | Element::NoElement) {
-                    return;
-                }
-                if ext_d.get() >= 3 || !sim.mod_active(idx, "athousandblazingsuns-buff") {
-                    return;
-                }
-                if sim.mod_active(idx, "athousandblazingsuns-extend-icd") {
-                    return;
-                }
-                ext_d.set(ext_d.get() + 1);
-                sim.add_status(idx, "athousandblazingsuns-extend-icd", 60, true);
-                sim.extend_mod(idx, "athousandblazingsuns-buff", 2 * 60);
-            });
+            sim.subscribe(
+                EV_ENEMY_DAMAGE,
+                &format!("{key_base}-athousandblazingsuns-damage"),
+                move |sim, ev| {
+                    let Event::EnemyDamage {
+                        actor,
+                        attack_tag,
+                        element,
+                        ..
+                    } = ev
+                    else {
+                        return;
+                    };
+                    if sim.active != idx || *actor != idx {
+                        return;
+                    }
+                    if *attack_tag != tag::NORMAL && *attack_tag != tag::EXTRA {
+                        return;
+                    }
+                    if matches!(element, Element::Physical | Element::NoElement) {
+                        return;
+                    }
+                    if ext_d.get() >= 3 || !sim.mod_active(idx, "athousandblazingsuns-buff") {
+                        return;
+                    }
+                    if sim.mod_active(idx, "athousandblazingsuns-extend-icd") {
+                        return;
+                    }
+                    ext_d.set(ext_d.get() + 1);
+                    sim.add_status(idx, "athousandblazingsuns-extend-icd", 60, true);
+                    sim.extend_mod(idx, "athousandblazingsuns-buff", 2 * 60);
+                },
+            );
 
             let ts = tick_src.clone();
             fn schedule_ext(sim: &mut Sim, idx: usize, src: i32, ts: Rc<Cell<i32>>) {
@@ -252,18 +331,22 @@ pub fn init_weapon(
                 let ts2 = ts.clone();
                 sim.add_task(Box::new(move |s| schedule_ext(s, idx, src, ts2)), 18);
             }
-            sim.subscribe(EV_CHARACTER_SWAP, &format!("thousand-blazing-suns-{key_base}-swap"), move |sim, ev| {
-                let Event::CharacterSwap { prev, next } = ev else {
-                    return;
-                };
-                if *prev == idx && sim.mod_active(idx, "athousandblazingsuns-buff") {
-                    let src = sim.f;
-                    ts.set(src);
-                    schedule_ext(sim, idx, src, ts.clone());
-                } else if *next == idx {
-                    ts.set(-1);
-                }
-            });
+            sim.subscribe(
+                EV_CHARACTER_SWAP,
+                &format!("thousand-blazing-suns-{key_base}-swap"),
+                move |sim, ev| {
+                    let Event::CharacterSwap { prev, next } = ev else {
+                        return;
+                    };
+                    if *prev == idx && sim.mod_active(idx, "athousandblazingsuns-buff") {
+                        let src = sim.f;
+                        ts.set(src);
+                        schedule_ext(sim, idx, src, ts.clone());
+                    } else if *next == idx {
+                        ts.set(-1);
+                    }
+                },
+            );
         }
         // every other passive lives in one of the batch modules
         key => {
@@ -274,7 +357,15 @@ pub fn init_weapon(
                 || batch5::init(sim, idx, key, refine, params)
                 || batch6::init(sim, idx, key, refine, params)
                 || batch7::init(sim, idx, key, refine, params)
-                || batch8::init(sim, idx, key, refine, params);
+                || batch8::init(sim, idx, key, refine, params)
+                || batch9::init(sim, idx, key, refine, params)
+                || batch10::init(sim, idx, key, refine, params)
+                || batch11::init(sim, idx, key, refine, params)
+                || batch12::init(sim, idx, key, refine, params)
+                || batch13::init(sim, idx, key, refine, params)
+                || batch14::init(sim, idx, key, refine, params)
+                || batch15::init(sim, idx, key, refine, params)
+                || batch16::init(sim, idx, key, refine, params);
             let _ = owned;
         }
     }

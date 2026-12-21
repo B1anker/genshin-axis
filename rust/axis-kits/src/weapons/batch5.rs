@@ -1,9 +1,11 @@
 //! Weapon passives, batch 5.
 //!
-//! Weapons: astralvulturescrimsonplumage athousandfloatingdreams azurelight balladoftheboundlessblue beginnersprotector blackcliffagate blackclifflongsword blackcliffpole blackcliffslasher blackcliffwarbow calamityofeshu compoundbow dodocotales everlastingmoonglow ferrousshadow freedomsworn halberd hymnofthemaelstrom jadefallssplendor mappamare memoryofdust mitternachtswaltz oathsworneye portablepowersaw prospectorsshovel rainbowserpentsrainbow sacrificialjade sapwoodblade scionoftheblazingsun silverdawn snarehook twinnephrite wineandsong
+//! Weapons: elegyfortheend fluteofezpitzal fruitfulhook hereticsmoltenblade magicguide mailedflower mappamare memoryofdust newbough rainbowserpentsrainbow sacrificersstaff silverdawn skywardharp summitshaper theunforged urakumisugiri vortexvanquisher
+//!
+//! Shared family code (Go `engine/internal/weapons/common/<name>.go`): GoldenMajesty.
 //!
 //! `init` returns whether `key` belongs to this batch; stat-stick weapons without a
-//! passive (Go `common.NewNoEffect()`) are simply not listed here.
+//! passive (Go `common.NewNoEffect()`) have no entry.
 pub fn init(
     sim: &mut axis_core::sim::Sim,
     idx: usize,

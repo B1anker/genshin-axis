@@ -1,9 +1,9 @@
 //! Weapon passives, batch 6.
 //!
-//! Weapons: amosbow apprenticesnotes ashgravendrinkinghorn filletblade frostbearer gestofthemightywolf hakushinring hereticsmoltenblade ironsting katsuragikirinagamasa keyofkhajnisut lithicblade lithicspear magicguide mountainbracingbolt newbough prototypeamber rainslasher redhornstonethresher rightfulreward skywardpride songofbrokenpines splendoroftranquilwaters starcallerswatch tomeoftheeternalflow wanderingevenstar wastergreatsword whiteirongreatsword wintersheavyheart wolfsgravestone
+//! Weapons: halberd lightbearingmoonshard lostprayertothesacredwinds missivewindspear mistsplitterreforged mitternachtswaltz moonweaversdawn serenityscall splendoroftranquilwaters tamayurateinoohanashi thedockhandsassistant wolffang wolfsgravestone
 //!
 //! `init` returns whether `key` belongs to this batch; stat-stick weapons without a
-//! passive (Go `common.NewNoEffect()`) are simply not listed here.
+//! passive (Go `common.NewNoEffect()`) have no entry.
 pub fn init(
     sim: &mut axis_core::sim::Sim,
     idx: usize,

@@ -1,9 +1,9 @@
 //! Weapon passives, batch 7.
 //!
-//! Weapons: amenomakageuchi balladofthefjords bloodsoakedruins coolsteel darkironsword disasterandremorse emberwell fadingtwilight fruitoffulfillment hamayumi ibispiercer ironpoint kingssquire lightoffoliarincision lostprayertothesacredwinds moonweaversdawn nocturnescurtaincall prototyperancour reliquaryoftruth rust serenityscall silversword skyridergreatsword swordofnarzissenkreuz thealleyflash verdict whitelakefrostfeather whitetassel wolffang
+//! Weapons: ashgravendrinkinghorn crescentpike disasterandremorse dragonsbane fracturedhalo mountainbracingbolt portablepowersaw skyridersword staffofhoma staffofthescarletsands theflute theviridescenthunt vividnotions
 //!
 //! `init` returns whether `key` belongs to this batch; stat-stick weapons without a
-//! passive (Go `common.NewNoEffect()`) are simply not listed here.
+//! passive (Go `common.NewNoEffect()`) have no entry.
 pub fn init(
     sim: &mut axis_core::sim::Sim,
     idx: usize,
