@@ -21,7 +21,15 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar, compactName } from '@/components/common/GenshinMedia'
-import { isCritical, reactionPaths, type HitShape } from './timelineHits'
+import {
+  damageColors,
+  hitMetrics,
+  hitStyle,
+  reactionPaths,
+  timelineHitLabel,
+  type CritState,
+  type HitShape,
+} from './timelineHits'
 import { FrostSealFrame } from './FrostSealFrame'
 import { resolveHitEffects, hitsMatchingEffect, hitActionLabel } from './hitEffects'
 export { matchHitEffects, hitsMatchingEffect, type HitEffectMatch } from './hitEffects'
@@ -37,12 +45,13 @@ import {
   PixiRotationCanvas,
   computeDamageStack,
   createHoverBus,
+  useDarkClass,
 } from './PixiTimeline'
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
 import { auraText } from '@public/aura-log.ts'
 import { formatEffectDetail } from '@public/effect-labels.ts'
-import { hitSourceLabel, reactionRows } from '@public/bonuses.ts'
+import { reactionRows } from '@public/bonuses.ts'
 import { energyTracks } from '@public/energy.ts'
 import {
   actionTitle,
@@ -496,54 +505,206 @@ function buildRowMeta(
   })
 }
 
-const hitLegend: [HitShape, string, string][] = [
-  ['bar', '直伤', 'text-emerald-500'],
-  ['physical', '物理', 'text-slate-500 dark:text-slate-300'],
-  ['star', '星反应', 'text-cyan-600 dark:text-cyan-300'],
-  ['moon', '月反应', 'text-violet-500 dark:text-violet-300'],
-  ['dot', '剧变', 'text-red-400'],
-  ['swirl', '扩散', 'text-emerald-500'],
+type HitExample = [shape: HitShape, label: string, element: string, reaction?: string]
+
+const hitLegend: HitExample[] = [
+  ['bar', '直伤', 'hydro'],
+  ['physical', '物理', 'physical'],
+  ['star', '星反应', 'cryo'],
+  ['moon', '月反应', 'electro'],
+  ['dot', '剧变', 'pyro', 'overload'],
+  ['swirl', '扩散', 'anemo'],
+  ['bloom', '草原核', 'dendro', 'bloom'],
 ]
 
-function HitMark({ shape, critical = false }: { shape: HitShape; critical?: boolean }) {
+const reactionLegend: HitExample[] = [
+  ['star', '冰星超导', 'cryo'],
+  ['star', '雷星超导', 'electro'],
+  ['star', '风星扩散', 'anemo'],
+  ['moon', '月感电', 'electro'],
+  ['moon', '月绽放', 'dendro'],
+  ['moon', '月结晶', 'geo'],
+  ['dot', '超载', 'pyro', 'overload'],
+  ['dot', '超导', 'cryo', 'superconduct'],
+  ['dot', '感电', 'electro', 'electrocharged'],
+  ['dot', '燃烧', 'pyro', 'burning'],
+  ['dot', '碎冰', 'physical', 'shatter'],
+  ['swirl', '扩散', 'anemo'],
+  ['bloom', '绽放', 'dendro', 'bloom'],
+  ['hyperbloom', '超绽放', 'dendro', 'hyperbloom'],
+  ['burgeon', '烈绽放', 'dendro', 'burgeon'],
+]
+
+function HitGradient({ id, stops }: { id: string; stops: { offset: number; color: string }[] }) {
   return (
-    <svg viewBox="-9 -14 18 24" width="16" height="20" aria-hidden="true" fill="currentColor">
-      {critical && (
-        <rect x="-5" y="-13" width="10" height="3" rx="1.5" className="fill-[#d68b08] dark:fill-[#ffcf63]" />
+    <linearGradient id={id} x2="0" y2="1">
+      {stops.map(({ offset, color }) => (
+        <stop key={offset} offset={offset} stopColor={color} />
+      ))}
+    </linearGradient>
+  )
+}
+
+function HitMark({
+  shape,
+  element,
+  reaction,
+  state = true,
+  dark,
+}: {
+  shape: HitShape
+  element: string
+  reaction?: string
+  state?: CritState
+  dark: boolean
+}) {
+  const id = React.useId()
+  const { fill, edge, stroke, details } = hitStyle(shape, element, reaction, state, dark)
+  const { h, w } = hitMetrics(shape)
+  const scale = shape in reactionPaths ? `scale(${h / 16})` : undefined
+  const body = typeof fill === 'string' ? fill : `url(#${id})`
+  const slash = shape === 'physical' ? `M${-h * 0.16} ${(h - w) / 2} L${h * 0.16} ${(w - h) / 2}` : null
+  return (
+    <svg
+      viewBox="-9 -9 18 18"
+      width="18"
+      height="18"
+      className="shrink-0 overflow-visible"
+      aria-hidden="true"
+      fill={body}
+      stroke={stroke === 0 ? 'none' : typeof edge === 'string' ? edge : `url(#${id}-edge)`}
+      strokeWidth={stroke}
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      {(Array.isArray(fill) || Array.isArray(edge)) && (
+        <defs>
+          {Array.isArray(fill) && <HitGradient id={id} stops={fill} />}
+          {Array.isArray(edge) && <HitGradient id={id + '-edge'} stops={edge} />}
+        </defs>
       )}
       {shape === 'bar' ? (
-        <rect x="-3" y="-7" width="6" height="14" rx="2.5" />
+        <rect x={(stroke - w) / 2} y={(stroke - h) / 2} width={w - stroke} height={h - stroke} rx={(w - stroke) / 2} />
       ) : shape === 'physical' ? (
-        <rect x="-2.5" y="-7" width="5" height="14" rx="2" transform="rotate(24)" />
+        <>
+          <path d={slash} strokeWidth={w + stroke} />
+          <path d={slash} stroke={body} strokeWidth={w - stroke} />
+        </>
       ) : shape === 'dot' ? (
-        <circle r="5" />
+        <circle r={h / 2} />
       ) : (
-        <path d={reactionPaths[shape]} />
+        <path d={reactionPaths[shape]} transform={scale} vectorEffect="non-scaling-stroke" />
       )}
+      {details.map(({ path, color, width }) => (
+        <path key={path} d={path} transform={scale} fill="none" stroke={color} strokeWidth={width} />
+      ))}
     </svg>
   )
 }
 
-function TimelineLegend() {
+const critOptions = [
+  [false, '未暴击'],
+  [true, '暴击'],
+  ['neutral', '无单独判定'],
+] as const
+
+function CritExample({ state, dark }: { state: CritState; dark: boolean }) {
+  return (
+    <span className="inline-flex items-center">
+      {state === 'neutral' ? (
+        <>
+          <HitMark shape="dot" element="pyro" reaction="overload" state={state} dark={dark} />
+          <HitMark shape="bloom" element="dendro" reaction="bloom" state={state} dark={dark} />
+        </>
+      ) : (
+        <>
+          <HitMark shape="bar" element="cryo" state={state} dark={dark} />
+          <HitMark shape="star" element="cryo" state={state} dark={dark} />
+          <HitMark shape="moon" element="dendro" state={state} dark={dark} />
+        </>
+      )}
+    </span>
+  )
+}
+
+const TimelineLegend = React.memo(function TimelineLegend({
+  focus,
+  onFocusChange,
+}: {
+  focus: CritState | null
+  onFocusChange: (value: CritState | null) => void
+}) {
+  const dark = useDarkClass()
   return (
     <div
       aria-label="伤害类型与暴击标记"
       role="group"
-      className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t border-border/65 px-2 py-1.5 text-[11px] font-medium min-[540px]:gap-x-4 sm:text-xs lg:gap-x-6 xl:gap-x-8 xl:text-[13px]"
+      className="@container flex flex-wrap items-center justify-center gap-x-5 gap-y-1 border-t border-border/65 px-2 py-1 text-[11px] font-medium sm:text-xs xl:text-[13px]"
     >
-      {hitLegend.map(([shape, label, color]) => (
-        <span key={shape} className="inline-flex items-center gap-1 whitespace-nowrap">
-          <span className={color}>
-            <HitMark shape={shape} />
+      <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 @lg:gap-x-4 @5xl:gap-x-6">
+        {hitLegend.map(([shape, label, element, reaction]) => (
+          <span key={shape} className="inline-flex flex-col items-center gap-0.5 whitespace-nowrap @md:flex-row">
+            <HitMark shape={shape} element={element} reaction={reaction} dark={dark} />
+            {label}
           </span>
-          {label}
-        </span>
-      ))}
-      <span className="inline-flex items-center gap-1 whitespace-nowrap sm:border-l sm:border-border sm:pl-4 xl:pl-8">
-        <HitMark shape="bar" critical />
-        金线为暴击
-      </span>
+        ))}
+      </div>
+      <div className="inline-flex gap-0.5 rounded-lg bg-muted/60 p-0.5">
+        {critOptions.map(([state, label]) => {
+          const pressed = focus === state
+          return (
+            <HintTooltip key={label} content={pressed ? '再次点击显示全部命中' : `突出显示${label}的命中`}>
+              <button
+                type="button"
+                aria-pressed={pressed}
+                onClick={() => onFocusChange(pressed ? null : state)}
+                className="flex min-w-18 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1 whitespace-nowrap hover:bg-background/80 aria-pressed:bg-background aria-pressed:text-primary aria-pressed:shadow-sm aria-pressed:ring-1 aria-pressed:ring-primary/50 @md:flex-row @md:gap-1"
+              >
+                <CritExample state={state} dark={dark} />
+                {label}
+              </button>
+            </HintTooltip>
+          )
+        })}
+      </div>
     </div>
+  )
+})
+
+function DamageKey() {
+  const dark = useDarkClass()
+  return (
+    <>
+      <p>上排是直伤和物理伤害，下排是反应伤害。颜色表示伤害元素或反应类型。</p>
+      <div className="flex flex-wrap justify-between">
+        {Object.keys(damageColors).map((element) => (
+          <span key={element} className="inline-flex items-center">
+            <HitMark shape={element === 'physical' ? 'physical' : 'bar'} element={element} dark={dark} />
+            {elementNames[element]}
+          </span>
+        ))}
+      </div>
+      <div className="grid grid-cols-3 gap-y-1 rounded-md bg-muted/60 py-2 px-1.5">
+        {reactionLegend.map(([shape, label, element, reaction]) => (
+          <span key={label} className="inline-flex items-center gap-1">
+            <HitMark shape={shape} element={element} reaction={reaction} dark={dark} />
+            {label}
+          </span>
+        ))}
+      </div>
+      <div className="flex justify-around">
+        {critOptions.map(([state, label]) => (
+          <span key={label} className="flex flex-col items-center gap-0.5">
+            <CritExample state={state} dark={dark} />
+            {label}
+          </span>
+        ))}
+      </div>
+      <p>
+        未暴击用浅色填充，暴击用实色或渐变。无法暴击的伤害和多人共算的命中归入「无单独判定」。点击对应按钮可突出显示，再点一次还原。
+      </p>
+      <p>冰星扩散与冰星超导同色。绽放和丰穰之核都用种子表示。直伤中心的小点表示融化、蒸发、超激化或蔓激化。</p>
+    </>
   )
 }
 
@@ -567,6 +728,7 @@ export function TimelineView({
   const [span, setSpan] = useState(() => Math.min(defaultWindow, total))
   const [viewStart, setViewStart] = useState(0)
   const [hoverFollow, setHoverFollow] = useState(false)
+  const [critFocus, setCritFocus] = useState<CritState | null>(null)
   const [jumpInput, setJumpInput] = useState('')
   const [lens, setLens] = useState<LensMode>('buff')
   const [overviewKind, setOverviewKind] = useState('all')
@@ -661,6 +823,7 @@ export function TimelineView({
     setOverviewKind('all')
     setHitKind('all')
     setHitOnly(false)
+    setCritFocus(null)
     setCharacterFilters({})
     scrollOffsets.current.clear()
     setFocusedRowKey(null)
@@ -1595,23 +1758,16 @@ export function TimelineView({
                     </TooltipTrigger>
                     <TooltipContent side="top">命中图例与快捷操作</TooltipContent>
                   </Tooltip>
-                  <PopoverContent align="end" className="w-80 space-y-2.5 p-3.5 text-xs">
+                  <PopoverContent
+                    align="end"
+                    className="max-h-[var(--radix-popover-content-available-height)] w-80 max-w-[calc(100vw-1rem)] space-y-2.5 overflow-y-auto p-3.5 text-xs"
+                  >
                     <div className="font-semibold text-foreground">命中标记图例</div>
                     <div className="space-y-1.5 text-[11.5px] text-muted-foreground">
-                      <p>上排为元素直伤和物理伤害，下排为反应伤害。颜色表示伤害元素，同类标记越大，单次伤害越高。</p>
-                      <div className="flex items-center gap-1">
-                        <span className="text-cyan-600 dark:text-cyan-300">
-                          <HitMark shape="star" critical />
-                        </span>
-                        星反应暴击
-                        <span className="ml-3 text-violet-500 dark:text-violet-300">
-                          <HitMark shape="moon" critical />
-                        </span>
-                        月反应暴击
-                      </div>
-                      <p>顶部短金线表示该次命中暴击。共算反应按各参与角色分别判定，不显示整体暴击。</p>
-                      <p>旋涡表示普通扩散，星扩散使用四芒星。直伤白点表示融化、蒸发、超激化或蔓激化。</p>
-                      <p>标记旁的浅色短线表示多次命中重叠。悬停查看合计，放大时间轴或点击查看同帧各击。</p>
+                      <DamageKey />
+                      <p>
+                        浅色叠影表示多段命中。悬停查看段数和总伤害，点击露出的部分可选中对应命中。同帧有三段及以上时，点击叠影可查看该帧详情。
+                      </p>
                       {seals.length > 0 && (
                         <div className="flex items-center gap-2">
                           <svg viewBox="0 0 36 16" className="h-4 w-9 shrink-0" aria-hidden="true">
@@ -1803,12 +1959,16 @@ export function TimelineView({
                 projectedTone={projectedRow?.tone ?? ''}
                 highlightedOwnerIndex={highlightedOwnerIndex}
                 highlightedHits={highlightedHits}
+                critFocus={critFocus}
                 seals={seals}
                 sealSeries={available ? (trace.seal ?? null) : null}
                 hoverBus={hoverBus}
                 onViewportChange={updateViewport}
                 onInspectFrame={(frame, key) => (key ? inspectSeal(frame, key) : inspectFrame(frame))}
-                onSelectHit={(_, hit, viaHover) => selectHit(hit, viaHover)}
+                onSelectHit={(_, hit, via) => {
+                  selectHit(hit, via === 'hover')
+                  if (via === 'overflow') setFrameDialogOpen(true)
+                }}
                 onCenterFrame={() => setViewStart(clamp(Math.round(f - effectiveSpan / 2), 0, maxStart))}
               />
 
@@ -1835,7 +1995,7 @@ export function TimelineView({
                       key={`${frame}-${hi}`}
                       type="button"
                       aria-pressed={isCurrent && selectedHit === hi ? 'true' : undefined}
-                      aria-label={`${clock(frame)} ${h.shared ? '多人共算' : names[h.index]} ${hitSourceLabel(h, chars[h.index])} ${fmt(h.damage)}${isCritical(h) ? ' 暴击' : ''}`}
+                      aria-label={`${clock(frame)} ${h.shared ? '' : names[h.index] + ' '}${timelineHitLabel(h, chars[h.index])}`}
                       onClick={() => selectHit(h)}
                     />
                   ))
@@ -1843,7 +2003,7 @@ export function TimelineView({
               </div>
             </div>
 
-            {hitFrames.length > 0 && <TimelineLegend />}
+            {hitFrames.length > 0 && <TimelineLegend focus={critFocus} onFocusChange={setCritFocus} />}
 
             {/* Optional Pinned Tracks Strip (stays visible even when sub-track cabin is collapsed or lens changes) */}
             {pinnedRowsMeta.length > 0 && (
