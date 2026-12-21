@@ -1,0 +1,35 @@
+options iteration=1 duration=25 workers=2 swap_delay=12;
+target lvl=100 pyro=0.1 hydro=0.1 electro=0.1 cryo=0.1 dendro=0.1 anemo=0.1 geo=0.1 physical=0.1 freeze_resist=0 pos=0,1.5 radius=0.75;
+
+ororon char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+ororon add weapon="huntersbow" refine=1 lvl=70/70;
+ororon add set="scrolloftheheroofcindercity" count=4;
+ororon add stats hp=4780 cd=0.854 cr=0.641 er=0.5 atk%=0.5 atk=344 def=19 em=61 electro%=0.466;
+
+iansan char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+iansan add weapon="beginnersprotector" refine=1 lvl=70/70;
+iansan add set="noblesseoblige" count=4;
+iansan add stats hp=4780 cd=0.6 cr=0.5 er=0.8 atk%=0.9 atk=344 def=19 em=40;
+
+xingqiu char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+xingqiu add weapon="sacrificialsword" refine=5 lvl=90/90;
+xingqiu add set="emblemofseveredfate" count=4;
+xingqiu add stats hp=4780 cd=0.854 cr=0.641 er=0.5 atk%=0.5 atk=344 def=19 em=61 hydro%=0.466;
+
+bennett char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=100];
+bennett add weapon="skywardblade" refine=1 lvl=90/90;
+bennett add set="emblemofseveredfate" count=4;
+bennett add stats hp=4780 cd=0.854 cr=0.641 er=0.8 atk%=0.3 atk=344 def=19 em=61 pyro%=0.466;
+
+active xingqiu;
+while 1 {
+  if .xingqiu.skill.ready { xingqiu skill; }
+  if .xingqiu.burst.ready { xingqiu burst; }
+  if .ororon.skill.ready { ororon skill; }
+  if .ororon.burst.ready { ororon burst; }
+  if .iansan.skill.ready { iansan skill, charge; }
+  if .iansan.burst.ready { iansan burst; }
+  if .bennett.skill.ready { bennett skill; }
+  if .bennett.burst.ready { bennett burst; }
+  ororon attack:3;
+}

@@ -36,6 +36,12 @@ pub const EVENT_KINDS: &[&str] = &[
     "heal",
     "initialize",
     "sim_ended",
+    "nightsoul_burst",
+    "nightsoul_generate",
+    "nightsoul_consume",
+    "skill",
+    "reaction",
+    "tick",
     "lunar_charged",
     "lunar_bloom",
     "lunar_crystallize",
@@ -45,7 +51,6 @@ pub const EVENT_KINDS: &[&str] = &[
     "crystallize_pyro",
     "crystallize_cryo",
     "crystallize_electro",
-    "skill",
 ];
 
 pub const EV_ENEMY_HIT: usize = 0;
@@ -73,20 +78,25 @@ pub const EV_TARGET_DIED: usize = 21;
 pub const EV_HEAL: usize = 22;
 pub const EV_INITIALIZE: usize = 23;
 pub const EV_SIM_ENDED: usize = 24;
-pub const EV_LUNAR_CHARGED: usize = 25;
-pub const EV_LUNAR_BLOOM: usize = 26;
-pub const EV_LUNAR_CRYSTALLIZE: usize = 27;
-pub const EV_MOONDRIFT_HARMONY: usize = 28;
-pub const EV_CONSTRUCT_SPAWNED: usize = 29;
-pub const EV_CRYSTALLIZE_HYDRO: usize = 30;
-pub const EV_CRYSTALLIZE_PYRO: usize = 31;
-pub const EV_CRYSTALLIZE_CRYO: usize = 32;
-pub const EV_CRYSTALLIZE_ELECTRO: usize = 33;
-pub const EV_SKILL: usize = 34;
+pub const EV_NIGHTSOUL_BURST: usize = 25;
+pub const EV_NIGHTSOUL_GENERATE: usize = 26;
+pub const EV_NIGHTSOUL_CONSUME: usize = 27;
+pub const EV_SKILL: usize = 28;
+pub const EV_REACTION: usize = 29;
+pub const EV_TICK: usize = 30;
+pub const EV_LUNAR_CHARGED: usize = 31;
+pub const EV_LUNAR_BLOOM: usize = 32;
+pub const EV_LUNAR_CRYSTALLIZE: usize = 33;
+pub const EV_MOONDRIFT_HARMONY: usize = 34;
+pub const EV_CONSTRUCT_SPAWNED: usize = 35;
+pub const EV_CRYSTALLIZE_HYDRO: usize = 36;
+pub const EV_CRYSTALLIZE_PYRO: usize = 37;
+pub const EV_CRYSTALLIZE_CRYO: usize = 38;
+pub const EV_CRYSTALLIZE_ELECTRO: usize = 39;
 
 #[derive(Clone, Debug)]
 pub enum Event {
-    EnemyHit { enemy: usize, actor: usize, attack_tag: i32, element: Element, strike_type: StrikeType, source_frame: i32 },
+    EnemyHit { enemy: usize, actor: usize, attack_tag: i32, element: Element, strike_type: StrikeType, source_frame: i32, nightsoul: bool },
     EnemyDamage {
         enemy: usize,
         enemy_key: i32,
@@ -104,6 +114,7 @@ pub enum Event {
         amp_type: &'static str,
         catalyzed: bool,
         catalyzed_type: &'static str,
+        nightsoul: bool,
     },
     ElementApplied { enemy: usize, actor: usize, attack_tag: i32, element: Element, durability: f64 },
     AuraAdded { enemy: usize, key: usize },
@@ -128,6 +139,12 @@ pub enum Event {
     Heal { caller: usize, target: usize, message: String, amount: f64 },
     Initialize,
     SimEnded,
+    NightsoulBurst { enemy: usize },
+    NightsoulGenerate { char_idx: usize, amount: f64 },
+    NightsoulConsume { char_idx: usize, amount: f64 },
+    Skill { char_idx: usize },
+    Reaction { actor: usize, reaction: String, target_key: i32 },
+    Tick,
     LunarCharged { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
     LunarBloom { enemy: usize, actor: usize },
     LunarCrystallize { enemy: usize, enemy_key: i32, actor: usize, abil: String, source_frame: i32 },
@@ -137,7 +154,6 @@ pub enum Event {
     CrystallizePyro { enemy: usize, actor: usize },
     CrystallizeCryo { enemy: usize, actor: usize },
     CrystallizeElectro { enemy: usize, actor: usize },
-    Skill { char_idx: usize },
 }
 
 impl Event {
@@ -168,6 +184,12 @@ impl Event {
             Event::Heal { .. } => EV_HEAL,
             Event::Initialize => EV_INITIALIZE,
             Event::SimEnded => EV_SIM_ENDED,
+            Event::NightsoulBurst { .. } => EV_NIGHTSOUL_BURST,
+            Event::NightsoulGenerate { .. } => EV_NIGHTSOUL_GENERATE,
+            Event::NightsoulConsume { .. } => EV_NIGHTSOUL_CONSUME,
+            Event::Skill { .. } => EV_SKILL,
+            Event::Reaction { .. } => EV_REACTION,
+            Event::Tick => EV_TICK,
             Event::LunarCharged { .. } => EV_LUNAR_CHARGED,
             Event::LunarBloom { .. } => EV_LUNAR_BLOOM,
             Event::LunarCrystallize { .. } => EV_LUNAR_CRYSTALLIZE,
@@ -177,7 +199,6 @@ impl Event {
             Event::CrystallizePyro { .. } => EV_CRYSTALLIZE_PYRO,
             Event::CrystallizeCryo { .. } => EV_CRYSTALLIZE_CRYO,
             Event::CrystallizeElectro { .. } => EV_CRYSTALLIZE_ELECTRO,
-            Event::Skill { .. } => EV_SKILL,
         }
     }
 }
@@ -265,5 +286,8 @@ impl EventBus {
     }
     pub fn emit_hooks(&self, ev: usize) -> Vec<Hook> {
         self.hooks[ev].iter().filter_map(|s| s.1.clone()).collect()
+    }
+    pub fn has_hooks(&self, ev: usize) -> bool {
+        self.hooks[ev].iter().any(|s| s.1.is_some())
     }
 }

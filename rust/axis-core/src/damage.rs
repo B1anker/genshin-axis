@@ -37,7 +37,7 @@ impl Sim {
         };
         snap.trace_stats("base-stats", "base", &base_stats);
         // Evaluate active stat mods without holding a borrow across log writes.
-        let results: Vec<(String, i32, Option<Stats>, bool)> = {
+        let results: Vec<(String, i32, Option<Stats>, bool, Option<usize>)> = {
             let mods = &self.chars[idx].mods;
             let mut out = Vec::new();
             for m in mods.iter() {
@@ -46,13 +46,15 @@ impl Sim {
                 }
                 if let ModKind::Stat { amount, .. } = &m.kind {
                     let vals = amount(self, idx);
-                    out.push((m.key.clone(), m.exp(), vals, m.key == "engulfing-lightning"));
+                    out.push((m.key.clone(), m.exp(), vals, m.key == "engulfing-lightning", m.trace_owner));
                 }
             }
             out
         };
+        // Mirror Go SnapshotStats pruning expired StatMods in-place.
+        self.chars[idx].mods.retain(|m| !matches!(m.kind, ModKind::Stat { .. }) || m.active(f));
         let mut debug_pairs: Vec<(String, serde_json::Value)> = Vec::new();
-        for (key, exp, vals, is_engulf) in results {
+        for (key, exp, vals, is_engulf, owner) in results {
             if is_engulf && self.debug {
                 let er = (self.non_extra_stat(idx, ER) - 1.0).max(0.0);
                 let we = self.log_new("weapon", idx as i32, "engulfing lightning snapshot");
@@ -68,7 +70,7 @@ impl Sim {
             };
             debug_pairs.push((key.clone(), serde_json::json!(status)));
             if let Some(st) = &vals {
-                snap.trace_stats(&key, "snapshot", st);
+                snap.trace_stats_owned(&key, "snapshot", owner, st);
                 for k in 0..STAT_COUNT {
                     snap.stats[k] += st[k];
                 }
@@ -347,7 +349,7 @@ impl Sim {
         let pattern = ae.pattern.clone();
         let mut total = 0.0;
         let mut landed = false;
-        if !pattern.skip_player {
+        if !pattern.skip_player && pattern.hits_circle(self.player_pos, self.player_radius) {
             let self_ae = ae.clone();
             self.player_handle_attack(&self_ae);
         }
@@ -488,19 +490,19 @@ impl Sim {
         if tag::is_reaction(ae.info.attack_tag) && !tag::is_direct(ae.info.attack_tag) {
             return debug;
         }
-        let active: Vec<(String, i32, Option<Stats>)> = {
+        let active: Vec<(String, i32, Option<Stats>, Option<usize>)> = {
             let mods = &self.chars[actor].mods;
             let mut out = Vec::new();
             for m in mods.iter() {
                 if let ModKind::Attack(f) = &m.kind {
                     if m.active(self.f) {
-                        out.push((m.key.clone(), m.exp(), f(self, actor, &ae.info, enemy_key, enemy_is_enemy)));
+                        out.push((m.key.clone(), m.exp(), f(self, actor, &ae.info, enemy_key, enemy_is_enemy), m.trace_owner));
                     }
                 }
             }
             out
         };
-        for (key, exp, vals) in active {
+        for (key, exp, vals, owner) in active {
             let status = match &vals {
                 Some(st) => {
                     let mut v = vec!["status: added".to_string(), format!("expiry_frame: {exp}")];
@@ -525,6 +527,15 @@ impl Sim {
                         if amount.abs() > 1e-12 {
                             let mut src = TraceSource::base(&key, "attack", amount);
                             src.column = column;
+                            src.source = owner;
+                            if key == "mavuika-a4-buff" && column == DMG_P {
+                                if let Some(mav) = owner {
+                                    src.stacks = self.var(mav, "mav_burst_stacks");
+                                    src.rate = 0.002;
+                                    src.extra = if self.chars[mav].cons >= 4 { 0.1 } else { 0.0 };
+                                    src.factor = self.ivar(mav, "mav_a4_stacks") as f64 / 20.0;
+                                }
+                            }
                             list.push(src);
                         }
                     };
@@ -605,6 +616,7 @@ impl Sim {
         };
         let actor = ae.info.actor_index;
         if grp_mult > 0.0 {
+            let nightsoul = ae.info.is_nightsoul();
             self.emit(Event::EnemyHit {
                 enemy: e,
                 actor,
@@ -612,6 +624,7 @@ impl Sim {
                 element: ae.info.element,
                 strike_type: ae.info.strike_type,
                 source_frame: ae.source_frame,
+                nightsoul,
             });
             self.emit_enemy_hit_mut(e, ae);
             // Character-specific OnEnemyHit mutations (Raiden C2).
@@ -620,6 +633,15 @@ impl Sim {
                 k.on_enemy_hit(self, actor, &mut ae.info, e);
             }
             self.chars[actor].kit = kit;
+            // Team-wide OnEnemyHit mutations (e.g. Citlali C1, Xilonen C4).
+            let n = self.chars.len();
+            for ci in 0..n {
+                let mut kit = self.chars[ci].kit.take();
+                if let Some(k) = kit.as_mut() {
+                    k.on_team_enemy_hit(self, ci, actor, &mut ae.info, e);
+                }
+                self.chars[ci].kit = kit;
+            }
         }
         // TraceInitialFlat: capture attack-owned flat damage before mods/listeners.
         if ae.info.flat_dmg != 0.0 && ae.info.trace_flat.is_empty()
@@ -705,6 +727,7 @@ impl Sim {
         let amp_type = ae.info.amp_type;
         let catalyzed = ae.info.catalyzed;
         let catalyzed_type = ae.info.catalyzed_type;
+        let nightsoul = ae.info.is_nightsoul();
         let trace_queued = log_idx != crate::log::NO_LOG && self.tracing && !ae.reacted && ae.info.durability > 0.0 && ae.info.element != Element::Physical;
         let ae_for_task = ae.clone();
         self.add_task(
@@ -740,6 +763,7 @@ impl Sim {
                     amp_type,
                     catalyzed,
                     catalyzed_type,
+                    nightsoul,
                 });
                 let cb = AttackCB {
                     target_key: enemy_key,
@@ -1418,7 +1442,7 @@ impl Sim {
         if tag == icd_tag::NONE {
             return 1.0;
         }
-        let key = (char_idx, tag, group);
+        let key = if tag == icd_tag::BURNING_DAMAGE { (0, tag, group) } else { (char_idx, tag, group) };
         let f = self.f;
         let en = &mut self.enemies[e];
         let until = en.icd_tag_until.get(&key).copied();

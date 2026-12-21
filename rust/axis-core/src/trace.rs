@@ -10,7 +10,7 @@ pub struct PanelData {
     pub stats: [f64; STAT_COUNT],
     pub hp: f64,
     pub energy: f64,
-    pub reactions: [f64; 5],
+    pub reactions: [f64; 6],
 }
 
 #[derive(Clone, PartialEq)]
@@ -130,15 +130,11 @@ impl TraceRecorder {
                 rb(crate::combat::tag::DIRECT_LUNAR_CRYSTALLIZE),
                 rb(crate::combat::tag::REACTION_LUNAR_CHARGE),
                 rb(crate::combat::tag::REACTION_LUNAR_CRYSTALLIZE),
+                rb(crate::combat::tag::REACTION_STELLAR_SWIRL),
             ];
             let panel = PanelData { stats, hp: sim.current_hp(i), energy: ch.energy, reactions };
             let changed = match &self.last_player[i] {
-                Some(prev) => {
-                    prev.stats != panel.stats
-                        || prev.hp != panel.hp
-                        || prev.energy != panel.energy
-                        || prev.reactions != panel.reactions
-                }
+                Some(prev) => prev != &panel,
                 None => true,
             };
             if changed {
@@ -187,9 +183,26 @@ pub fn burst_at(sim: &Sim, idx: usize, frame: i32, ok: bool) -> BurstState {
     if left > 0 {
         b.until = frame + left;
     }
-    if ch.key == "flins" && sim.mod_active(idx, "thunderous-symphony") {
-        b.mode = "symphony";
-        b.need = 30.0;
+    match ch.key.as_str() {
+        "mavuika" => {
+            b.value = sim.var(idx, "mav_fs");
+            b.max = 200.0;
+            b.need = 100.0;
+            b.mode = "spirit";
+        }
+        "varesa" => {
+            if sim.mod_active(idx, "apex-drive") {
+                b.mode = "apex";
+                b.need = 30.0;
+            }
+        }
+        "flins" => {
+            if sim.mod_active(idx, "thunderous-symphony") {
+                b.mode = "symphony";
+                b.need = 30.0;
+            }
+        }
+        _ => {}
     }
     b
 }
