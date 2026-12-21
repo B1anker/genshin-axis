@@ -6,6 +6,9 @@ import { parseSample } from './sample.ts'
 import { effectWindows,sealMeter } from './effects.ts'
 import { energyReport } from './energy.ts'
 import { annotateHits } from './aura.ts'
+import { appliedEffects } from './hit-effects.ts'
+import { policyFeedback } from './policy-feedback.ts'
+import { policyRound } from './rotation-policy.ts'
 import { rotationFeedback } from './rotation-feedback.ts'
 import { timingVariants,shortlist,adaptiveVariants,shortlistAdaptive } from './optimizer.ts'
 import { recoveryLog } from './adaptive.ts'
@@ -71,7 +74,10 @@ function readTimeline(raw,team,details) {
     target_details:raw.target_details,
     character_details:raw.character_details
   },details ? team : undefined)
-  annotateHits(sample.hits,raw.replay)
+  // Reuse the matched damage rows without building the UI's per-hit formula trees.
+  annotateHits(sample.hits,raw.replay,details ? undefined : (hit,logs)=>{
+    hit.applied=appliedEffects(logs,hit,team)
+  })
   sample.version=raw.version
   sample.dps=raw.dps
   sample.totalDamage=raw.total_damage
@@ -80,10 +86,11 @@ function readTimeline(raw,team,details) {
   return sample
 }
 
-async function observe(runtime: SimulationRuntime, run: SimulationRunner, config: string, team: any[], seed: string) {
+async function observe(runtime: SimulationRuntime, run: SimulationRunner, config: string, team: any[], seed: string, driver: string) {
   const raw=await simulateWith(runtime,run,'replay',config,seed)
   const sample=readTimeline(raw,team,false)
-  return {...rotationFeedback(sample,team,raw.replay),traced:!!sample.energy && sample.hits.some(h=>h.aura)}
+  return {...rotationFeedback(sample,team,raw.replay),policy:policyFeedback(sample,team,raw.replay,driver),
+    traced:!!sample.energy && sample.hits.some(h=>h.aura)}
 }
 
 export async function searchWith(
@@ -114,7 +121,7 @@ export async function searchWith(
   const raw=plans(team,deep).filter(p=>input.driver ? p.driver===input.driver :
     !reserveGuard || p.driver!=='danica')
   // Equal scripts should never get a second shot at the top by chance.
-  const seen=new Set()
+  const seen=new Set<string>()
   function unique(p){
     if(seen.has(p.script))return false
     seen.add(p.script)
@@ -153,7 +160,9 @@ export async function searchWith(
       }
     }
     await Promise.all(batchRunners.map(worker))
-    successful.sort((a,b)=>b.dps-a.dps || Number(a.kind==='adaptive')-Number(b.kind==='adaptive') || a.script.localeCompare(b.script))
+    // Prefer the simpler original script if a conditional edit never fires.
+    const priority=p=>p.kind==='policy' ? 2 : p.kind==='adaptive' ? 1 : 0
+    successful.sort((a,b)=>b.dps-a.dps || priority(a)-priority(b) || a.script.localeCompare(b.script))
   }
   await evaluate('initial',deep?'首轮评估（全部队友顺序）':'首轮评估')
   if (!successful.length) throw Error('所有候选均未完成。'+(failed[0]?.error??''))
@@ -171,6 +180,7 @@ export async function searchWith(
   const beforeTiming=successful.length
   const leaders=[...Map.groupBy(successful,p=>p.driver).values()].map(group=>group[0])
   const budgets=new Map()
+  const observations=new Map()
   let traced=0
   emit('observe','逐帧诊断元素底与能量缺口',0,leaders.length)
   for(const [rank,parent] of leaders.entries()) {
@@ -179,7 +189,8 @@ export async function searchWith(
     diagnostics.push(diagnostic)
     let feedback
     try {
-      feedback=await observe(runtime,run,base+parent.script+'\n',team,diagnostic.seed)
+      feedback=await observe(runtime,run,base+parent.script+'\n',team,diagnostic.seed,parent.driver)
+      observations.set(parent.driver,feedback)
       diagnostic.traced=feedback.traced
       if (feedback.traced) traced++
     } catch(e) {
@@ -205,8 +216,16 @@ export async function searchWith(
     pool.push(...shortlistAdaptive(variants,budgets.get(driver)).filter(unique))
   }
   await evaluate('adaptive','动态补能与切人接球优化')
+  const beforePolicy=successful.length
+  const emptyIds=new Set<string>(team.filter((_,i)=>empty[i]).map(c=>c.id))
+  for (let round=0; round<2; round++) {
+    const candidates=policyRound(successful,team,observations,emptyIds,input.duration*60,deep,round,seen)
+    if (!candidates.length) break
+    pool.push(...candidates.filter(unique))
+    await evaluate(round?'combine':'policy',round?'组合入选策略':'优化起手、增益与站场时间')
+  }
   const refined=successful.length-initialCount
-  const [{adjust,...best},second]=successful
+  const [{adjust,edits,group,...best},second]=successful
   // This is a separate realization, not an average action timeline.
   emit('sample','生成入选手法逐帧时间轴',0,1)
   const config=base+best.script+'\n'
@@ -221,7 +240,8 @@ export async function searchWith(
   sample.effects.sort((a,b)=>a.start-b.start)
   const close=!!second && best.dps-second.dps < 2*Math.hypot(best.sd,second.sd)/Math.sqrt(input.iterations)
   const ranking=successful.map(({driver,title,order,dps,sd,kind})=>({driver,title,order,dps,sd,kind}))
-  const optimization={initialCount,firstSeed,diagnostics,reserveGuard,adaptive:successful.length-beforeAdaptive,
+  const optimization={initialCount,firstSeed,diagnostics,reserveGuard,adaptive:beforePolicy-beforeAdaptive,
+    policy:successful.length-beforePolicy,
     timed:successful.length-beforeTiming, traced,leaders:leaders.length,
     initial:{driver:initial.driver,title:initial.title,sd:initial.sd,
       characters:initial.characters.map(({id,actions,reactions})=>({id,actions,reactions}))}}

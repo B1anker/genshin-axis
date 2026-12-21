@@ -13,7 +13,7 @@ import { matchesReplay } from '../lib/replay.ts'
 import { createPanelCache, initialPanel } from '../lib/panel.ts'
 import { simulate } from '../lib/engine.ts'
 import { prepare } from '../lib/config.ts'
-import { hasBaselineEngineMismatch, isLastSimCompatible, makeBaselineSnapshot } from '../ui/src/entries/app.tsx'
+import { hasBaselineEngineMismatch, isLastSimCompatible, makeBaselineSnapshot, simulationVersion } from '../ui/src/entries/app.tsx'
 
 async function withServer(opts: Parameters<typeof createAppServer>[0], fn: (baseUrl: string) => Promise<void>) {
   const server = createAppServer(opts)
@@ -197,12 +197,13 @@ test('missing Axis fails cleanly and HTTP protection, limits and aborts hold', a
 
 test('stale builds and historical baselines are detected by the client', () => {
   const cached = {
-    version: 2,
+    version: simulationVersion,
     buildId: 'build-old-11111111',
     stateKey: '{"team":[]}',
     result: { buildId: 'build-old-11111111', engineId: 'axis', best: { dps: 100 } },
   }
   assert.equal(isLastSimCompatible(cached, '{"team":[]}', 'build-old-11111111'), true)
+  assert.equal(isLastSimCompatible({...cached,version:3}, cached.stateKey, cached.buildId), false)
   assert.equal(isLastSimCompatible(cached, '{"team":[]}', 'build-new-22222222'), false)
   assert.equal(isLastSimCompatible({ version: 2, stateKey: '{"team":[]}', result: {} }, '{"team":[]}', 'build-new-22222222'), false)
 

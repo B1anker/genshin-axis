@@ -47,7 +47,7 @@ export function shortlistAdaptive(variants: any[], budget: number){
 
 const sacrificial = new Set(['sacrificialsword','sacrificialgreatsword','sacrificialbow','sacrificialfragments'])
 // Avoid replaying the opener of stances, multi-step skills or fixed sequences.
-const reserved = new Set(['durin','odette','fischl','lauma','nilou','flins','zibai','tartaglia',
+export const reserved = new Set(['durin','odette','fischl','lauma','nilou','flins','zibai','tartaglia',
   'anastasya','mitya','vesna','danica','valeriy','lohen',
   'faruzan','xingqiu','yaemiko','skirk','mavuika','kinich','alhaitham','keqing','diluc',
   'clorinde','hutao','kamisatoayato','yoimiya','varesa','xilonen','sandrone'])
