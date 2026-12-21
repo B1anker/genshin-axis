@@ -153,7 +153,7 @@ impl GoRand {
         }
     }
     pub fn intn(&mut self, n: i32) -> i32 {
-        if n <= 1 {
+        if n <= 0 {
             return 0;
         }
         // Int31n path (n <= 2^31-1)

@@ -10,6 +10,7 @@ pub struct PanelData {
     pub stats: [f64; STAT_COUNT],
     pub hp: f64,
     pub energy: f64,
+    pub reactions: [f64; 5],
 }
 
 #[derive(Clone, PartialEq)]
@@ -118,10 +119,25 @@ impl TraceRecorder {
                 });
                 self.last_mods[i].insert(key, idx);
             }
-            let panel = PanelData { stats, hp: sim.current_hp(i), energy: ch.energy };
+            let rb = |t: i32| {
+                let mut ai = crate::combat::AttackInfo::new(i, "", t, Element::NoElement);
+                ai.trace_preview = true;
+                sim.react_bonus(i, &ai)
+            };
+            let reactions = [
+                rb(crate::combat::tag::DIRECT_LUNAR_CHARGED),
+                rb(crate::combat::tag::DIRECT_LUNAR_BLOOM),
+                rb(crate::combat::tag::DIRECT_LUNAR_CRYSTALLIZE),
+                rb(crate::combat::tag::REACTION_LUNAR_CHARGE),
+                rb(crate::combat::tag::REACTION_LUNAR_CRYSTALLIZE),
+            ];
+            let panel = PanelData { stats, hp: sim.current_hp(i), energy: ch.energy, reactions };
             let changed = match &self.last_player[i] {
                 Some(prev) => {
-                    prev.stats != panel.stats || prev.hp != panel.hp || prev.energy != panel.energy
+                    prev.stats != panel.stats
+                        || prev.hp != panel.hp
+                        || prev.energy != panel.energy
+                        || prev.reactions != panel.reactions
                 }
                 None => true,
             };
@@ -170,6 +186,10 @@ pub fn burst_at(sim: &Sim, idx: usize, frame: i32, ok: bool) -> BurstState {
     let left = sim.cooldown(idx, q);
     if left > 0 {
         b.until = frame + left;
+    }
+    if ch.key == "flins" && sim.mod_active(idx, "thunderous-symphony") {
+        b.mode = "symphony";
+        b.need = 30.0;
     }
     b
 }

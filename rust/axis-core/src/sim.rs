@@ -144,6 +144,15 @@ pub trait CharacterKit {
     fn action_stam(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<f64> {
         None
     }
+    fn action_ready(&self, _sim: &Sim, _idx: usize, _action: Action, _p: &HashMap<String, i32>) -> Option<(bool, Failure)> {
+        None
+    }
+    fn next_queue_item_is_valid(&self, _sim: &Sim, _idx: usize, _action: Action) -> Option<Result<(), String>> {
+        None
+    }
+    fn lunar_extra_hit_chance(&self, _sim: &Sim, _idx: usize, _reaction: &str) -> f64 {
+        0.0
+    }
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any;
     fn as_any(&self) -> &dyn std::any::Any;
 }
@@ -179,6 +188,7 @@ pub struct Char {
     pub normal_con: i32,
     pub skill_con: i32,
     pub burst_con: i32,
+    pub moonsign: i32,
     pub tags: HashMap<String, i32>,
     pub mods: Vec<Mod>,
     pub cooldowns: Vec<CooldownState>,
@@ -273,6 +283,7 @@ pub struct Enemy {
     pub ec_atk: Option<AttackInfo>,
     pub ec_snapshot: Option<Snapshot>,
     pub ec_tick_src: i32,
+    pub lc_atk_owner: usize,
     pub overload_gcd: i32,
     pub superconduct_gcd: i32,
     pub shatter_gcd: i32,
@@ -360,6 +371,25 @@ pub struct StatusEntry {
     pub expiry: i32,
 }
 
+pub const CONSTRUCT_LUNAR_CRYSTALLIZE: i32 = 100;
+
+#[derive(Clone, Debug)]
+pub struct Construct {
+    pub kind: i32,
+    pub pos: Point,
+    pub dir: Point,
+    pub expiry: i32,
+    pub src: i32,
+}
+
+#[derive(Clone, Debug)]
+pub struct Shield {
+    pub key: String,
+    pub hp: f64,
+    pub expiry: i32,
+    pub ele: Element,
+}
+
 pub struct Sim {
     pub cfg: Config,
     pub source: String,
@@ -368,8 +398,15 @@ pub struct Sim {
     pub rng: GoRand,
     pub debug: bool,
     pub flags: Flags,
+    pub custom_flags: HashMap<String, f64>,
     pub events: EventBus,
     pub statuses: HashMap<String, StatusEntry>,
+    pub constructs: Vec<Construct>,
+    pub shields: Vec<Shield>,
+    pub verdant_dew: i32,
+    pub moonridge_dew: i32,
+    pub partial_dew_count: i32,
+    pub verdant_dew_expiry_frame: i32,
     pub tasks: TaskQueue,
     pub chars: Vec<Char>,
     pub active: usize,
@@ -477,8 +514,15 @@ impl Sim {
             seed,
             debug,
             flags,
+            custom_flags: HashMap::new(),
             events: EventBus::new(),
             statuses: HashMap::new(),
+            constructs: Vec::new(),
+            shields: Vec::new(),
+            verdant_dew: 0,
+            moonridge_dew: 0,
+            partial_dew_count: 0,
+            verdant_dew_expiry_frame: -1,
             tasks: TaskQueue::new(),
             char_queues: (0..n).map(|_| TaskQueue::new()).collect(),
             chars,
@@ -611,6 +655,336 @@ impl Sim {
     // ---- events ----
     pub fn subscribe<F: FnMut(&mut Sim, &Event) + 'static>(&mut self, ev: usize, key: &str, f: F) {
         self.events.subscribe(ev, key, Rc::new(RefCell::new(f)));
+    }
+    pub fn unsubscribe(&mut self, ev: usize, key: &str) {
+        self.events.unsubscribe(ev, key);
+    }
+    pub fn subscribe_apply_attack<F: FnMut(&mut Sim, usize, &mut AttackEvent) + 'static>(&mut self, key: &str, f: F) {
+        self.events.subscribe_apply_attack(key, Rc::new(RefCell::new(f)));
+    }
+    pub fn unsubscribe_apply_attack(&mut self, key: &str) {
+        self.events.unsubscribe_apply_attack(key);
+    }
+    fn trace_hook_around<F: FnOnce(&mut Sim, &mut AttackEvent)>(&mut self, key: &str, stage: &'static str, ae: &mut AttackEvent, f: F) {
+        if !self.tracing {
+            f(self, ae);
+            return;
+        }
+        let st = ae.info.element.dmg_stat();
+        let b_flat = ae.info.flat_dmg;
+        let b_elev = ae.info.elevation;
+        let b_dmg = ae.snapshot.stats[DMG_P];
+        let b_ele = if st != NO_STAT { ae.snapshot.stats[st] } else { 0.0 };
+        let b_cr = ae.snapshot.stats[CR];
+        let b_cd = ae.snapshot.stats[CD];
+        let n_flat = ae.info.trace_flat.len();
+        let n_elev = ae.info.trace_elevation.len();
+        let n_bonus = ae.snapshot.trace_bonuses.len();
+        f(self, ae);
+        if n_flat == ae.info.trace_flat.len() {
+            let d = ae.info.flat_dmg - b_flat;
+            if d != 0.0 {
+                ae.info.trace_flat.push(TraceSource::base(key, stage, d));
+            }
+        }
+        if n_elev == ae.info.trace_elevation.len() {
+            let d = ae.info.elevation - b_elev;
+            if d.abs() > 1e-12 {
+                ae.info.trace_elevation.push(TraceSource::base(key, stage, d));
+            }
+        }
+        if n_bonus == ae.snapshot.trace_bonuses.len() {
+            let mut push_b = |col: usize, d: f64| {
+                if d.abs() > 1e-12 {
+                    let mut src = TraceSource::base(key, stage, d);
+                    src.column = col;
+                    ae.snapshot.trace_bonuses.push(src);
+                }
+            };
+            push_b(DMG_P, ae.snapshot.stats[DMG_P] - b_dmg);
+            if st != NO_STAT {
+                push_b(st, ae.snapshot.stats[st] - b_ele);
+            }
+            push_b(CR, ae.snapshot.stats[CR] - b_cr);
+            push_b(CD, ae.snapshot.stats[CD] - b_cd);
+        }
+    }
+    pub fn emit_apply_attack(&mut self, enemy: usize, ae: &mut AttackEvent) {
+        let hooks: Vec<(String, AttackHook)> = self
+            .events
+            .apply_attack_hooks
+            .iter()
+            .filter_map(|(k, h)| h.as_ref().map(|cb| (k.clone(), cb.clone())))
+            .collect();
+        for (k, h) in hooks {
+            self.trace_hook_around(&k, "apply", ae, |sim, ae| {
+                let mut cb = h.borrow_mut();
+                cb(sim, enemy, ae);
+            });
+        }
+    }
+    pub fn subscribe_special_contrib<F: FnMut(&mut Sim, usize, &mut AttackEvent) + 'static>(&mut self, key: &str, f: F) {
+        self.events.subscribe_special_contrib(key, Rc::new(RefCell::new(f)));
+    }
+    pub fn unsubscribe_special_contrib(&mut self, key: &str) {
+        self.events.unsubscribe_special_contrib(key);
+    }
+    pub fn emit_special_contrib(&mut self, enemy: usize, ae: &mut AttackEvent) {
+        let hooks: Vec<(String, AttackHook)> = self
+            .events
+            .special_contrib_hooks
+            .iter()
+            .filter_map(|(k, h)| h.as_ref().map(|cb| (k.clone(), cb.clone())))
+            .collect();
+        for (k, h) in hooks {
+            self.trace_hook_around(&k, "contrib", ae, |sim, ae| {
+                let mut cb = h.borrow_mut();
+                cb(sim, enemy, ae);
+            });
+        }
+    }
+    pub fn subscribe_enemy_hit<F: FnMut(&mut Sim, usize, &mut AttackEvent) + 'static>(&mut self, key: &str, f: F) {
+        self.events.subscribe_enemy_hit(key, Rc::new(RefCell::new(f)));
+    }
+    pub fn unsubscribe_enemy_hit(&mut self, key: &str) {
+        self.events.unsubscribe_enemy_hit(key);
+    }
+    pub fn emit_enemy_hit_mut(&mut self, enemy: usize, ae: &mut AttackEvent) {
+        let hooks: Vec<(String, AttackHook)> = self
+            .events
+            .enemy_hit_hooks
+            .iter()
+            .filter_map(|(k, h)| h.as_ref().map(|cb| (k.clone(), cb.clone())))
+            .collect();
+        for (k, h) in hooks {
+            self.trace_hook_around(&k, "hit", ae, |sim, ae| {
+                let mut cb = h.borrow_mut();
+                cb(sim, enemy, ae);
+            });
+        }
+    }
+
+    // ---- moonsign & verdant dew ----
+    pub fn get_moonsign_level(&self) -> i32 {
+        self.chars.iter().map(|c| c.moonsign).sum()
+    }
+    pub fn verdant_dew_tick(&mut self) {
+        const MAX_PARTIAL_DEW: i32 = 146;
+        if self.verdant_dew >= 3 || self.verdant_dew_expiry_frame < self.f {
+            return;
+        }
+        if self.verdant_dew_expiry_frame == self.f && self.debug {
+            self.log_new("element", -1, "verdant dew generation stopped");
+        }
+        self.partial_dew_count += 1;
+        if self.partial_dew_count >= MAX_PARTIAL_DEW {
+            self.add_verdant_dew();
+            self.partial_dew_count = 0;
+        }
+    }
+    pub fn on_lunar_bloom(&mut self) {
+        let end = self.f + 149;
+        self.add_task(Box::new(move |sim: &mut Sim| {
+            sim.verdant_dew_expiry_frame = end;
+        }), 1);
+    }
+    pub fn dew(&self) -> i32 {
+        self.verdant_dew + self.moonridge_dew
+    }
+    pub fn set_verdant_dew(&mut self, amt: i32) {
+        self.verdant_dew = amt.clamp(0, 3);
+    }
+    pub fn add_verdant_dew(&mut self) {
+        if self.verdant_dew >= 3 {
+            return;
+        }
+        self.verdant_dew += 1;
+        if self.debug {
+            let v = self.verdant_dew;
+            let eidx = self.log_new("element", -1, format!("verdant dew gained: {v}"));
+            self.log_w(eidx, "max", 3);
+        }
+    }
+    pub fn add_moonridge_dew(&mut self) {
+        if self.moonridge_dew >= 3 {
+            return;
+        }
+        self.moonridge_dew += 1;
+        if self.debug {
+            let v = self.moonridge_dew;
+            let eidx = self.log_new("element", -1, format!("moonridge dew gained: {v}"));
+            self.log_w(eidx, "max", 3);
+        }
+    }
+    pub fn consume_dew(&mut self, amt: i32) -> i32 {
+        let mut consumed = 0;
+        if self.verdant_dew > 0 {
+            let c = amt.min(self.verdant_dew);
+            self.verdant_dew -= c;
+            consumed += c;
+            if self.debug {
+                let v = self.verdant_dew;
+                let eidx = self.log_new("element", -1, format!("{c} verdant dew consumed: {v}"));
+                self.log_w(eidx, "max", 3);
+            }
+        }
+        if consumed == amt {
+            return consumed;
+        }
+        if self.moonridge_dew > 0 {
+            let c = (amt - consumed).min(self.moonridge_dew);
+            self.moonridge_dew -= c;
+            consumed += c;
+            if self.debug {
+                let v = self.moonridge_dew;
+                let eidx = self.log_new("element", -1, format!("{c} moonridge dew consumed: {v}"));
+                self.log_w(eidx, "max", 3);
+            }
+        }
+        consumed
+    }
+
+    // ---- global statuses ----
+    pub fn status_add(&mut self, key: &str, dur: i32) {
+        let expiry = if dur < 0 { -1 } else { self.f + dur };
+        self.statuses.insert(key.to_string(), StatusEntry { expiry });
+    }
+    pub fn status_duration(&self, key: &str) -> i32 {
+        match self.statuses.get(key) {
+            Some(s) if s.expiry == -1 => -1,
+            Some(s) if s.expiry > self.f => s.expiry - self.f,
+            _ => 0,
+        }
+    }
+    pub fn status_delete(&mut self, key: &str) {
+        self.statuses.remove(key);
+    }
+
+    // ---- constructs ----
+    pub fn new_no_limit_cons(&mut self, c: Construct) {
+        let kind = c.kind;
+        self.constructs.push(c);
+        self.emit(Event::ConstructSpawned { kind });
+    }
+    pub fn constructs_by_type(&self, kind: i32) -> Vec<Construct> {
+        let f = self.f;
+        self.constructs.iter().filter(|c| c.kind == kind && c.expiry > f).cloned().collect()
+    }
+    pub fn count_by_type(&self, kind: i32) -> i32 {
+        let f = self.f;
+        self.constructs.iter().filter(|c| c.kind == kind && c.expiry > f).count() as i32
+    }
+    pub fn tick_constructs(&mut self) {
+        let f = self.f;
+        self.constructs.retain(|c| c.expiry > f);
+    }
+
+    // ---- shields ----
+    pub fn add_shield(&mut self, key: &str, hp: f64, dur: i32, ele: Element) {
+        let expiry = self.f + dur;
+        if let Some(s) = self.shields.iter_mut().find(|s| s.key == key) {
+            s.hp = hp;
+            s.expiry = expiry;
+            s.ele = ele;
+        } else {
+            self.shields.push(Shield { key: key.to_string(), hp, expiry, ele });
+        }
+    }
+    pub fn player_is_shielded(&self) -> bool {
+        let f = self.f;
+        self.shields.iter().any(|s| s.expiry > f && s.hp > 0.0)
+    }
+    pub fn tick_shields(&mut self) {
+        let f = self.f;
+        self.shields.retain(|s| s.expiry > f && s.hp > 0.0);
+    }
+
+    // ---- heal ----
+    pub fn heal_all(&mut self, caller: usize, msg: &str, src: f64, bonus: f64) {
+        let n = self.chars.len();
+        for i in 0..n {
+            self.heal(caller, i, msg, src, bonus);
+        }
+    }
+
+    // ---- target queries ----
+    pub fn primary_target(&self) -> usize {
+        self.enemies.iter().position(|e| e.key == self.default_target_key && e.alive).unwrap_or(0)
+    }
+    pub fn enemies_within_area(&self, p: &AttackPattern) -> Vec<usize> {
+        let mut out = Vec::new();
+        for e in 0..self.enemies.len() {
+            if self.attack_will_land_enemy(e, p) {
+                out.push(e);
+            }
+        }
+        out
+    }
+    pub fn random_enemy_within_area(&mut self, p: &AttackPattern) -> Option<usize> {
+        let list = self.enemies_within_area(p);
+        if list.is_empty() {
+            return None;
+        }
+        let idx = self.rng.intn(list.len() as i32) as usize;
+        Some(list[idx])
+    }
+
+    // ---- infusions & enemy status/def mods ----
+    pub fn add_char_infusion(&mut self, idx: usize, key: &str, ele: Element, tags: Vec<i32>, dur: i32, hitlag: bool) {
+        let _ = hitlag;
+        let expiry = if dur < 0 { -1.0 } else { (self.f + dur) as f64 };
+        self.infusions[idx] = Some(Infusion { key: key.to_string(), ele, tags, expiry });
+    }
+    pub fn delete_char_infusion(&mut self, idx: usize, key: &str) {
+        if let Some(inf) = &self.infusions[idx] {
+            if inf.key == key {
+                self.infusions[idx] = None;
+            }
+        }
+    }
+    pub fn add_cooldown_mod(&mut self, idx: usize, key: &str, dur: i32, hitlag: bool, amount: CdFn) {
+        let expiry = if dur == -1 { -1 } else { self.f + dur };
+        self.upsert_mod(idx, key, dur, hitlag, expiry, ModKind::Cooldown(amount), "cd");
+    }
+    pub fn add_enemy_status(&mut self, e: usize, key: &str, dur: i32, hitlag: bool) {
+        let expiry = if dur < 0 { -1 } else { self.f + dur };
+        if let Some(m) = self.enemies[e].mods.iter_mut().find(|m| m.key == key) {
+            m.expiry = expiry;
+            m.extension = 0;
+            m.hitlag = hitlag;
+            m.kind = EnemyModKind::Status;
+        } else {
+            self.enemies[e].mods.push(EnemyMod {
+                key: key.to_string(),
+                hitlag,
+                expiry,
+                extension: 0,
+                event_idx: crate::log::NO_LOG,
+                kind: EnemyModKind::Status,
+            });
+        }
+    }
+    pub fn enemy_status_active(&self, e: usize, key: &str) -> bool {
+        let f = self.f;
+        self.enemies[e].mods.iter().any(|m| m.key == key && (m.exp() > f || m.exp() == -1))
+    }
+    pub fn add_enemy_def_mod(&mut self, e: usize, key: &str, value: f64, dur: i32, hitlag: bool) {
+        let expiry = if dur < 0 { -1 } else { self.f + dur };
+        if let Some(m) = self.enemies[e].mods.iter_mut().find(|m| m.key == key) {
+            m.expiry = expiry;
+            m.extension = 0;
+            m.hitlag = hitlag;
+            m.kind = EnemyModKind::Def { value };
+        } else {
+            self.enemies[e].mods.push(EnemyMod {
+                key: key.to_string(),
+                hitlag,
+                expiry,
+                extension: 0,
+                event_idx: crate::log::NO_LOG,
+                kind: EnemyModKind::Def { value },
+            });
+        }
     }
     pub fn emit(&mut self, ev: Event) {
         let ev_idx = ev.kind();
@@ -835,6 +1209,18 @@ impl Sim {
     }
     pub fn mod_duration(&self, idx: usize, key: &str) -> i32 {
         self.chars[idx].status_duration(key, self.f)
+    }
+    pub fn extend_status(&mut self, idx: usize, key: &str, ext: i32) -> bool {
+        let f = self.f;
+        for m in self.chars[idx].mods.iter_mut() {
+            if m.key == key && m.active(f) {
+                if m.expiry != -1 {
+                    m.extension += ext;
+                }
+                return true;
+            }
+        }
+        false
     }
 
     pub fn add_enemy_resist_mod(&mut self, e: usize, key: &str, ele: Element, value: f64, dur: i32, hitlag: bool) {
@@ -1194,6 +1580,11 @@ impl Sim {
 
     // ---- action readiness ----
     pub fn action_ready(&self, idx: usize, action: Action, params: &HashMap<String, i32>) -> (bool, Failure) {
+        if let Some(k) = &self.chars[idx].kit {
+            if let Some(res) = k.action_ready(self, idx, action, params) {
+                return res;
+            }
+        }
         match action {
             Action::Burst => {
                 if !self.flags.ignore_burst_energy && self.chars[idx].energy != self.chars[idx].energy_max {
@@ -1292,7 +1683,7 @@ impl Sim {
         if paused {
             return true;
         }
-        !(a.time_passed >= a.info.frames.get(next) as f64)
+        !(a.time_passed >= a.info.frames.get(self, next) as f64)
     }
     pub(crate) fn animation_tick(&mut self) {
         let mut finished = false;
@@ -1401,6 +1792,12 @@ impl Sim {
     }
 
     pub fn next_queue_item_valid(&self, _char_key: &str, action: Action) -> Result<(), String> {
+        let idx = self.active;
+        if let Some(k) = &self.chars[idx].kit {
+            if let Some(res) = k.next_queue_item_is_valid(self, idx, action) {
+                return res;
+            }
+        }
         if action == Action::Charge {
             let c = self.active_char();
             match c.weapon_class {
@@ -1418,10 +1815,16 @@ impl Sim {
     pub fn exec_action(&mut self, action: Action, char_key: &str, params: &HashMap<String, i32>) -> Result<(), String> {
         let idx = self.active;
         match action {
-            Action::Attack | Action::Skill | Action::Burst => {
+            Action::Attack | Action::Skill | Action::Burst | Action::Aim | Action::Jump => {
                 self.use_ability(action, params)?;
             }
             Action::Charge => {
+                let req = self.abil_stam_cost(idx, action, params);
+                self.stam = (self.stam - req).max(0.0);
+                self.last_stam_use = self.f;
+                self.use_ability(action, params)?;
+            }
+            Action::Dash => {
                 let req = self.abil_stam_cost(idx, action, params);
                 self.stam = (self.stam - req).max(0.0);
                 self.last_stam_use = self.f;
@@ -1455,7 +1858,15 @@ impl Sim {
             }
         }
         if action != Action::Swap && self.debug {
-            let eidx = self.log_new("action", idx as i32, format!("executed {}", action.name()));
+            let msg = if params.is_empty() {
+                format!("executed {}", action.name())
+            } else {
+                let mut pairs: Vec<(&String, &i32)> = params.iter().collect();
+                pairs.sort_by_key(|(k, _)| *k);
+                let ps = pairs.iter().map(|(k, v)| format!("{k}={v}")).collect::<Vec<_>>().join(" ");
+                format!("executed {} [{}]", action.name(), ps)
+            };
+            let eidx = self.log_new("action", idx as i32, msg);
             self.log_w(eidx, "action", action.name());
             self.log_w(eidx, "stam_post", self.stam);
             self.log_w(eidx, "swap_cd_post", self.swap_cd);
@@ -1529,6 +1940,7 @@ fn char_from_config(cc: &CharConfig) -> Char {
         normal_con: -1,
         skill_con: -1,
         burst_con: -1,
+        moonsign: 0,
         tags: HashMap::new(),
         mods: Vec::new(),
         cooldowns,
@@ -1576,6 +1988,7 @@ fn enemy_from_config(t: &TargetConfig, key: i32) -> Enemy {
         ec_atk: None,
         ec_snapshot: None,
         ec_tick_src: -1,
+        lc_atk_owner: 0,
         overload_gcd: -1,
         superconduct_gcd: -1,
         shatter_gcd: -1,
