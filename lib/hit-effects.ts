@@ -1,4 +1,5 @@
 import catalog from '../public/catalog.json' with {type:'json'}
+import {dmgLabelForKey} from '../public/effect-labels.ts'
 import {identify, statText} from './effects.ts'
 import {modifierName, talentLabel} from './modifier-names.ts'
 
@@ -63,7 +64,7 @@ function sourceFor(key, recipient, team) {
 }
 
 const baseStats = {base_atk:'基础攻击力',base_def:'基础防御力',base_hp:'基础生命值'}
-function values(lines: any[], element?: string, accept?: (stat: string) => boolean) {
+function values(lines: any[], element?: string, accept?: (stat: string) => boolean, key?: string) {
   const result = {}
   for (const line of lines.slice(2)) {
     if (typeof line !== 'string') continue
@@ -79,7 +80,7 @@ function values(lines: any[], element?: string, accept?: (stat: string) => boole
     } else if (!/^(cr|cd|em|er|atk%?|hp%?|def%?|dmg%)$/.test(stat)) continue
     if (!accept || accept(stat)) result[stat] = value
   }
-  return statText(result)
+  return statText(result, dmgLabelForKey(key ?? ''))
 }
 
 // ReactBonusMod names in the observer are the engine keys, including keys
@@ -246,7 +247,7 @@ export function appliedEffects(logs,hit,team) {
   function add(key: any, lines: any, group?: string) {
     if (typeof key !== 'string' || !Array.isArray(lines) || lines[0] !== 'status: added') return
     const detail = group === 'resist_mods' ? element && enemyModifier(lines,element) :
-      group === 'def_mods' ? enemyModifier(lines) : values(lines,element,accept)
+      group === 'def_mods' ? enemyModifier(lines) : values(lines,element,accept,key)
     if (!detail) return
     // AttackMods are personal for sets like Emblem. Other sets (e.g. Noblesse,
     // Deepwood) can belong to a different character, so resolve across the team.
@@ -287,7 +288,7 @@ export function hitEffects(sample,team) {
     for (let i = 0; i + 1 < pairs.length; i += 2) {
       const key = pairs[i], lines = pairs[i+1]
       if (typeof key !== 'string' || !Array.isArray(lines) || lines[0] !== 'status: added') continue
-      const detail = values(lines,logs.ele)
+      const detail = values(lines,logs.ele,undefined,key)
       if (!detail) continue
       const effect = sourceFor(key,recipient,team)
       if (!effect?.label) continue

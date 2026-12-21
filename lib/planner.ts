@@ -29,7 +29,7 @@ const lowPriorityQ = new Set(['zhongli', 'barbara', 'qiqi', 'kukishinobu', 'albe
   'kirara', 'layla', 'diona', 'xilonen', 'sayu','vodyanitsa'])
 // For these supports the main buff/heal comes from Q. Try Q alone in the
 // sustained policy and compare it against rotations that also generate energy.
-const burstSupports = new Set(['bennett', 'yunjin', 'gorou', 'mona', 'jean',
+const burstSupports = new Set(['yunjin', 'gorou', 'mona', 'jean',
   'charlotte', 'dori', 'xianyun', 'dahlia', 'rosaria', 'kujousara'])
 // Their skills must keep a particular sequence, form or recharge condition.
 const fixedCombos = new Set(['durin', 'odette', 'fischl', 'lauma', 'nilou', 'flins',
@@ -209,7 +209,7 @@ function techniqueNote(driver, mode) {
     case 'lohen': return '进入战技状态后穿插普攻，资源就绪再施放后续战技。'
   }
   if (driver.id === 'mavuika') {
-    return '战意不足 100 点或爆发仍在冷却时，先普攻再检查。' + bikeCombo(driver, mode).detail
+    return '爆发未就绪时优先用战技上车维持火附魔，夜魂将耗尽且无战技可续时提前切人循环。' + bikeCombo(driver, mode).detail
   }
   if (driver.id === 'skirk' && driver.technique === 'chargeCancel') {
     return '点按战技，普攻两次后开强化爆发。每两次普攻接闪避，首次尽量攒两枚裂隙再重击，蛇之狡谋不足时提前收取。无法闪避时补完五段普攻。'
@@ -344,7 +344,6 @@ function skills(c, mode, driver, weave) {
   }
   if (id === 'yaemiko') return lines(repeat(3, skill), !mode.lean && burstCombo(id,mode,
     lines('yaemiko burst;', repeat(3, skill))))
-  if (id === 'bennett' && !mode.fast && !mode.meltSetup && mode.skillFirst !== id) return lines(burst, skill)
   if (id === 'xiangling') return mode.skillFirst === id ? lines(weave && A(id), skill, burst) : lines(weave && A(id), burst, skill)
   if (id === 'kamisatoayaka') return lines('if .kamisatoayaka.dash.ready { kamisatoayaka dash; }', skill, burst)
   if (id === 'xiao') return lines(skill, skill, burst)
@@ -437,11 +436,23 @@ function onField(c, mode, prepared, weave) {
       return lines(Q(id,mode), A(id, fast ? 3 : 8), E(id), A(id, fast ? 3 : 5), charged(id, 1), A(id, (fast ? 2 : 5)+shift))
     case 'eula':
       return lines(start, A(id, 4), 'if .eula.skill.ready { eula skill[hold=1]; }', A(id, 5+shift))
-    case 'mavuika':
-      return lines(!prepared && block('if .mavuika.skill.ready',
-        'if .mavuika.fightingspirit < 100 { mavuika skill[hold=1]; } else { mavuika skill; }'),
-        repeat(5, lines(block('if .mavuika.burst.ready',
-          lines('mavuika burst;', align(id,mode,'chain'), bikeCombo(c, mode).body, 'break;')), A(id))))
+    case 'mavuika': {
+      const burstSeq = lines('mavuika burst;', align(id,mode,'chain'), bikeCombo(c, mode).body)
+      return lines(
+        'let onBike = 0;',
+        'if .mavuika.fightingspirit >= 100 && .mavuika.burst.cd > 0 && .mavuika.burst.cd <= 60 { wait(.mavuika.burst.cd); }',
+        block('if .mavuika.burst.ready', lines(burstSeq, 'onBike = 1;')) + ' else {\n' + indent(lines(
+          block('if .mavuika.skill.ready', 'mavuika skill[hold=1];\nonBike = 1;') +
+            ' else if .mavuika.onfield == 0 && .mavuika.nightsoul.points >= 12 && .mavuika.skill.cd > 60 && .mavuika.status.mavuika-skill-recast-cd == 0 && .mavuika.fightingspirit < 100 {\n' +
+            indent('mavuika skill[recast=1];\nonBike = 1;') + '\n}',
+          block('if onBike == 1', repeat(5, lines(
+            block('if .mavuika.burst.ready', lines(burstSeq, 'break;')),
+            'if .mavuika.nightsoul.points < 8 { break; }',
+            A(id)
+          )))
+        )) + '\n}'
+      )
+    }
     case 'bennett': case 'nahida': case 'sucrose':
       return lines(start, A(id, (fast ? 5 : 9)+2*shift), E(id), !fast && A(id, 5))
     default:
@@ -481,7 +492,6 @@ function candidate(team, driver, mode, permutation) {
   const guard = guardSetup(arrange(ordered,permutation,mode),mode)
   const supports = guard.order
   const melt = id === 'mavuika' && has('citlali')
-  const supportMode = melt && mode.sync ? {...mode,meltSetup:true} : mode
   // Casting Mavuika's E immediately after Citlali can consume the Cryo
   // aura meant for her burst. Set up the ring earlier in this team.
   const prepared = preCast.has(id) && (!mode.fast || melt)
@@ -490,18 +500,25 @@ function candidate(team, driver, mode, permutation) {
   // Fatal Rainscreen's 21 s cooldown starts ten frames after cast.
   const period = (has('xingqiu') ? 21 * 60 + 10 : 20 * 60) + (mode.periodDelta ?? 0)
   const body = lines(
-    mode.sync && 'let startFrame = f();',
+    mode.sync ? 'let startFrame = f();' : (id === 'mavuika' && 'let loopStart = f();'),
     guard.opening,
     prepared && (id==='mitya'?mityaHold:E(id)),
-    ...guard.allies.map(c => supportTurn(c, supportMode, skills(c, supportMode, false, weave))),
+    ...guard.allies.map(c => supportTurn(c, mode, skills(c, mode, false, weave))),
     guard.finish,
     align(id,mode,'entry'),
     onField(driver, mode, prepared, weave),
     extraSkill(mode),
     funnel && 'if .bennett.skill.ready { bennett skill; xiangling attack:2; }',
     mode.sync && has('yelan') && E('yelan'),
-    mode.sync && block('while f() - startFrame < ' + period, A(id)),
-    leaveTurn(mode.recovery,id)
+    mode.sync && block('while f() - startFrame < ' + period, id === 'mavuika'
+      ? lines(
+          'if onBike == 0 || .mavuika.onfield == 0 { break; }',
+          block('if .mavuika.nightsoul.points < 8',
+            'if .mavuika.skill.ready { mavuika skill[hold=1]; } else { break; }'),
+          A(id))
+      : A(id)),
+    leaveTurn(mode.recovery,id),
+    id === 'mavuika' && `if f() == ${mode.sync ? 'startFrame' : 'loopStart'} { wait(10); }`
   )
   const first = prepared && !guard.opening ? driver : supports[0]
   const reason = [guard.reason,mode.detail]
@@ -621,7 +638,11 @@ function specialCandidate(team, driver, permutation, options) {
   return {
     driver: id, title: special?.title ?? (odette ? '奥黛塔二段战技' : '菈乌玛消耗草露'),
     reason, order: guard.order.map(c => c.id),
-    script: lines(`active ${guard.opening ? 'danica' : setup[0].id};`, block('while 1', lines(guard.opening, ...setupActions, guard.finish, align(id,fast,'entry'), attacks, extraSkill(fast),leaveTurn(fast.recovery,id))))
+    script: lines(`active ${guard.opening ? 'danica' : setup[0].id};`, block('while 1', lines(
+      id === 'mavuika' && 'let loopStart = f();',
+      guard.opening, ...setupActions, guard.finish, align(id,fast,'entry'), attacks, extraSkill(fast), leaveTurn(fast.recovery,id),
+      id === 'mavuika' && 'if f() == loopStart { wait(10); }'
+    )))
   }
 }
 

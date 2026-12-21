@@ -11,6 +11,9 @@ export class Invalid extends Error {}
 function check(value,msg) {
   if (!value) throw new Invalid(msg)
 }
+export function isValidCharacterLevel(v: number) {
+  return Number.isInteger(v) && ((v >= 1 && v <= 90) || v === 95 || v === 100)
+}
 function range(v,min,max,name,integer=true) {
   check(Number.isFinite(v) && (!integer || Number.isInteger(v)) && v>=min && v<=max, name+'应在 '+min+' 到 '+max+' 之间')
   return v
@@ -25,7 +28,7 @@ function member(c) {
   check(Array.isArray(c.sets) && c.sets.length===2 && c.sets.every(id=>id==='' || catalog.sets.some(s=>s.id===id)),'套装无效')
   check(Array.isArray(c.talents) && c.talents.length===3,'请填写三个基础天赋等级')
   c.talents.forEach(v=>range(v,1,10,'基础天赋等级'))
-  range(c.level,1,100,'角色等级')
+  check(isValidCharacterLevel(c.level), '角色等级应为 1 到 90 的整数，或 95、100')
   range(c.cons,0,meta.id==='aloy'?0:6,'命座')
   range(c.weaponLevel,1,w.rarity<=2?70:90,'武器等级')
   range(c.refine,1,5,'精炼')

@@ -23,8 +23,15 @@ test('only accepted nonzero hit modifiers are shown, once per target', () => {
   logs.push({...logs[0],event:'calc'},{...logs[0],logs:{...logs[0].logs,damage:0}})
   assert.deepEqual(hitEffects({logs},team),[1,2].map(target => ({
     start:123,end:124,source:3,recipient:3,target,key:'emblem-4pc',
-    kind:'set',label:'绝缘之旗印 · 4件套',detail:'伤害加成 +42%'
+    kind:'set',label:'绝缘之旗印 · 4件套',detail:'元素爆发伤害加成 +42%'
   })))
+  const nobLogs = [{
+    frame:201,event:'damage',char_index:2,logs:{
+      target:1, damage:500, ele:'pyro',
+      pre_damage_mods:['nob-2pc',['status: added','expiry_frame: -1','dmg%: 0.2']]
+    }
+  }]
+  assert.equal(hitEffects({logs:nobLogs},team)[0].detail,'元素爆发伤害加成 +20%')
 })
 
 test('the same Pyronado hit records weapon, set and teammate bonuses independently', async () => {
@@ -34,7 +41,7 @@ test('the same Pyronado hit records weapon, set and teammate bonuses independent
   const catchBuff = rows.find(e=>e.key==='the-catch')
   assert.equal(catchBuff.kind,'weapon')
   assert.equal(catchBuff.source,3)
-  assert.equal(catchBuff.detail,'暴击率 +12% · 伤害加成 +32%')
+  assert.equal(catchBuff.detail,'暴击率 +12% · 元素爆发伤害加成 +32%')
   // The first swing lands before the eye's bonus. Verify a later swing
   // separately so a continuous status is not mistaken for hit evidence.
   const eye = rows.find(e=>e.key==='raiden-e' && e.recipient===3)
@@ -42,7 +49,7 @@ test('the same Pyronado hit records weapon, set and teammate bonuses independent
   const sameHit = rows.filter(e=>e.start===eye.start && e.recipient===3 && e.target===1)
   assert.ok(sameHit.some(e=>e.key==='the-catch' && e.source===3))
   assert.ok(sameHit.some(e=>e.key==='emblem-4pc' && e.source===3))
-  assert.ok(sameHit.some(e=>e.key==='raiden-e' && e.kind==='skill' && e.source===0 && e.detail==='伤害加成 +24%'))
+  assert.ok(sameHit.some(e=>e.key==='raiden-e' && e.kind==='skill' && e.source===0 && e.detail==='元素爆发伤害加成 +24%'))
   assert.ok(!rows.some(e=>e.key==='emblem-2pc'))
 })
 

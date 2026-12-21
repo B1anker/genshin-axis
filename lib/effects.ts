@@ -13,9 +13,9 @@ function signed(value,percent = false) {
   const n = +(value * (percent ? 100 : 1)).toFixed(2)
   return (n > 0 ? '+' : '') + n + (percent ? '%' : '')
 }
-export function statText(values) {
+export function statText(values, dmgLabel = stats['dmg%']) {
   return Object.entries(values).filter(([,v]) => Number.isFinite(v) && v !== 0)
-    .map(([k,v]) => (stats[k] ?? k) + ' ' + signed(v,k.endsWith('%') || ['er','cr','cd','heal'].includes(k))).join(' · ')
+    .map(([k,v]) => (k === 'dmg%' ? dmgLabel : stats[k] ?? k) + ' ' + signed(v,k.endsWith('%') || ['er','cr','cd','heal'].includes(k))).join(' · ')
 }
 
 // Only verified game states are eligible. Most status keys in a simulation
@@ -250,6 +250,34 @@ export function sealMeter(events,archon) {
   return Array.from(points,([frame,data])=>({frame,data}))
 }
 
+function favoniusParticleDetail(events, indexAfterProc, frame, charId) {
+  const sources = new Set([
+    `favonius-${charId}`,
+    `favonius-${charId.replace(/^(aether|lumine)/, 'traveler')}`,
+  ])
+  let count = 3
+  let elem = '无色'
+  for (let j = indexAfterProc; j < events.length && events[j].frame === frame; j++) {
+    const next = events[j]
+    if (next.event !== 'energy' || next.msg !== 'particle queued') continue
+    if (!sources.has(next.logs?.source)) continue
+    if (Number.isFinite(next.logs?.count) && next.logs.count > 0) {
+      count = next.logs.count
+    }
+    elem = elements[next.logs?.ele] ?? '无色'
+    break
+  }
+  const countText = Number(count.toFixed(2))
+  return `瞬时触发 · 产生 ${countText} 颗${elem}微粒`
+}
+
+function shieldDetail(logs) {
+  if (Number.isFinite(logs?.hp) && logs.hp > 0) {
+    return `护盾量 ${Math.round(logs.hp).toLocaleString('en-US')} · 保护当前场上角色`
+  }
+  return '保护当前场上角色'
+}
+
 // gcsim mutates the original "added" event's ended frame on refresh,
 // hitlag extension and early removal. The refreshed event is instantaneous.
 export function effectWindows(sample,team,durationFrames) {
@@ -292,7 +320,7 @@ export function effectWindows(sample,team,durationFrames) {
       const prev = shieldWindows.get(id)
       if (prev) prev.end = Math.min(prev.end,frame)
       if (cast && Number.isInteger(logs.expiry)) {
-        const info = {...identity('skill',label,source,'保护当前场上角色'),shield:true}
+        const info = {...identity('skill',label,source,shieldDetail(logs)),shield:true}
         shieldWindows.set(id,add(frame,logs.expiry,id+'-shield',info,null))
       } else shieldWindows.delete(id)
       continue
@@ -315,7 +343,9 @@ export function effectWindows(sample,team,durationFrames) {
     if (event === 'weapon' && recipient !== null && (msg === "sacrificial proc'd" || msg === "favonius proc'd")) {
       const id = team[index].weapon
       if (!id.startsWith(msg.split(' ')[0])) continue
-      const detail = id.startsWith('favonius') ? '瞬时触发 · 产生微粒' : '瞬时触发 · 重置战技冷却'
+      const detail = id.startsWith('favonius')
+        ? favoniusParticleDetail(events, i + 1, frame, team[index].id ?? '')
+        : '瞬时触发 · 重置战技冷却'
       add(frame,frame+1,id,identity('weapon',weapons.get(id),index,detail),index)
       continue
     }

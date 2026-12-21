@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Slider } from '@/components/ui/slider'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {
   Select,
@@ -45,6 +46,7 @@ import {
 import { EnergyPanelView } from './EnergyPanels'
 import { AuraLogView } from './AuraLogView'
 import { auraText } from '@public/aura-log.ts'
+import { formatEffectDetail } from '@public/effect-labels.ts'
 import { hitSourceLabel, reactionRows } from '@public/bonuses.ts'
 import { energyTracks } from '@public/energy.ts'
 import {
@@ -68,6 +70,29 @@ type LensMode = 'buff' | 'energy' | 'aura'
 type CabinMode = 'collapsed' | 'compact' | 'expanded'
 type SortMode = 'char' | 'time' | 'uptime'
 
+function HintTooltip({
+  content,
+  children,
+  side = 'top',
+  align = 'center',
+  contentClassName,
+}: {
+  content: React.ReactNode
+  children: React.ReactElement
+  side?: React.ComponentPropsWithoutRef<typeof TooltipContent>['side']
+  align?: React.ComponentPropsWithoutRef<typeof TooltipContent>['align']
+  contentClassName?: string
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{children}</TooltipTrigger>
+      <TooltipContent side={side} align={align} className={contentClassName}>
+        {content}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
 export function computeRowCoverage(
   spans: { start: number; end: number; instant: boolean }[],
   start: number,
@@ -88,6 +113,187 @@ export function computeRowCoverage(
   return { ratio, uptimePct, instantCount, hasGap, isAlwaysOn }
 }
 
+export function filterUnpinnedRows<T extends { rowKey: string }>(
+  rows: T[],
+  pinnedKeySet: ReadonlySet<string>
+): T[] {
+  if (pinnedKeySet.size === 0) return rows
+  return rows.filter(m => !pinnedKeySet.has(m.rowKey))
+}
+
+function formatRowUptime(meta: {
+  inViewport: boolean
+  cov: ReturnType<typeof computeRowCoverage>
+}) {
+  const text = !meta.inViewport
+    ? '—'
+    : meta.cov.instantCount > 0 && meta.cov.uptimePct === 0
+      ? `×${meta.cov.instantCount}`
+      : `${meta.cov.uptimePct}%`
+  const cls = !meta.inViewport
+    ? 'text-muted-foreground/60'
+    : meta.cov.instantCount > 0 && meta.cov.uptimePct === 0
+      ? 'bg-muted text-muted-foreground'
+      : meta.cov.uptimePct < 70
+        ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 font-semibold'
+        : meta.cov.hasGap
+          ? 'bg-accent text-accent-foreground'
+          : 'text-muted-foreground'
+  const tooltip = !meta.inViewport
+    ? '当前视口内未生效'
+    : meta.cov.instantCount > 0 && meta.cov.uptimePct === 0
+      ? `当前视口内触发 ${meta.cov.instantCount} 次`
+      : `当前视口内覆盖率 ${meta.cov.uptimePct}%${meta.cov.hasGap ? '（存在断档）' : ''}`
+  return { text, cls, tooltip }
+}
+
+function buildActiveIntervals(
+  activeSeries: { frame: number; data: number }[] | null | undefined,
+  groups: { index: number; start: number; end: number }[],
+  total: number
+) {
+  const raw = activeSeries?.length
+    ? activeSeries.map((pt, i) => ({
+        index: pt.data,
+        start: pt.frame,
+        end: activeSeries[i + 1]?.frame ?? total,
+      }))
+    : groups.map(g => ({ index: g.index, start: g.start, end: g.end }))
+  return raw.filter(iv => iv.end > iv.start).sort((a, b) => a.start - b.start)
+}
+
+export function describeRowScope(
+  row: { kind: string; source?: number | null; shield?: boolean; items?: any[] },
+  chars: { name: string }[],
+  activeIntervals: { index: number; start: number; end: number }[]
+): string {
+  if (row.kind === 'energy' || row.kind === 'aura') return ''
+  if (row.shield || row.items?.some((e: any) => e.shield)) return ''
+  const charItems = (row.items ?? []).filter(
+    (e: any) => e.recipient != null && Number.isFinite(e.start) && Number.isFinite(e.end) && e.end > e.start
+  )
+  if (!charItems.length) return ''
+  if (row.kind === 'weapon' && charItems.every((e: any) => e.end - e.start === 1)) return ''
+
+  let minStart = Infinity
+  let maxEnd = -Infinity
+  const recipientSet = new Set<number>()
+  const boundarySet = new Set<number>()
+  for (const item of charItems) {
+    if (item.start < minStart) minStart = item.start
+    if (item.end > maxEnd) maxEnd = item.end
+    recipientSet.add(item.recipient)
+    boundarySet.add(item.start)
+    boundarySet.add(item.end)
+  }
+  for (const iv of activeIntervals) {
+    if (iv.end <= minStart) continue
+    if (iv.start >= maxEnd) break
+    if (iv.start > minStart && iv.start < maxEnd) boundarySet.add(iv.start)
+    if (iv.end > minStart && iv.end < maxEnd) boundarySet.add(iv.end)
+  }
+  const boundaries = [...boundarySet].sort((a, b) => a - b)
+
+  let totalFrames = 0
+  let recipientSumFrames = 0
+  let fullTeamFrames = 0
+  let teammatesFrames = 0
+  let knownActiveFrames = 0
+  let onFieldOnlyFrames = 0
+  let hasOnFieldFrames = 0
+  let offFieldOnlyFrames = 0
+  let ivPtr = 0
+
+  for (let i = 0; i < boundaries.length - 1; i++) {
+    const a = boundaries[i]
+    const b = boundaries[i + 1]
+    const len = b - a
+    if (len <= 0) continue
+
+    const cur = new Set<number>()
+    for (const item of charItems) {
+      if (item.start <= a && item.end >= b) cur.add(item.recipient)
+    }
+    if (cur.size === 0) continue
+
+    while (ivPtr < activeIntervals.length && activeIntervals[ivPtr].end <= a) ivPtr++
+    const iv = activeIntervals[ivPtr]
+    const act = iv && iv.start <= a && iv.end >= b ? iv.index : null
+
+    totalFrames += len
+    recipientSumFrames += len * cur.size
+    if (chars.length > 1 && cur.size >= chars.length) fullTeamFrames += len
+    if (
+      row.source != null &&
+      chars.length > 2 &&
+      cur.size === chars.length - 1 &&
+      !cur.has(row.source)
+    ) {
+      teammatesFrames += len
+    }
+    if (act != null) {
+      knownActiveFrames += len
+      if (cur.size === 1 && cur.has(act)) onFieldOnlyFrames += len
+      if (cur.has(act)) hasOnFieldFrames += len
+      else offFieldOnlyFrames += len
+    }
+  }
+
+  if (totalFrames <= 0) return ''
+  const hasActiveInfo = knownActiveFrames > 0
+  const onOnlyRatio = hasActiveInfo ? onFieldOnlyFrames / knownActiveFrames : 0
+  const hasOnRatio = hasActiveInfo ? hasOnFieldFrames / knownActiveFrames : 0
+  const offOnlyRatio = hasActiveInfo ? offFieldOnlyFrames / knownActiveFrames : 0
+  const avgConcurrent = recipientSumFrames / totalFrames
+
+  if (fullTeamFrames / totalFrames >= 0.7) return '全队'
+  if (teammatesFrames / totalFrames >= 0.7) {
+    return hasActiveInfo && offOnlyRatio >= 0.85 ? '后台队友' : '其余队友'
+  }
+
+  const allRecipients = [...recipientSet].sort((a, b) => a - b)
+  if (allRecipients.length >= 2) {
+    if (hasActiveInfo && hasOnRatio >= 0.7 && (onOnlyRatio >= 0.45 || avgConcurrent <= 1.5)) {
+      return '前台角色'
+    }
+    if (hasActiveInfo && offOnlyRatio >= 0.85) {
+      return '后台角色'
+    }
+    const label = allRecipients
+      .map(idx => compactName(chars[idx]?.name ?? ''))
+      .filter(Boolean)
+      .join('、')
+    if (!label) return ''
+    if (hasActiveInfo && onOnlyRatio >= 0.99) return `前台 · ${label}`
+    if (hasActiveInfo && offOnlyRatio >= 0.99) return `后台 · ${label}`
+    return label
+  }
+
+  const only = allRecipients[0]
+  if (only === row.source) {
+    if (hasActiveInfo && onOnlyRatio >= 0.99) return '自身（前台）'
+    if (hasActiveInfo && offOnlyRatio >= 0.99) return '自身（后台）'
+    return '自身'
+  }
+  const recName = compactName(chars[only]?.name ?? '')
+  if (hasActiveInfo && onOnlyRatio >= 0.99) return recName ? `前台 · ${recName}` : '前台角色'
+  if (hasActiveInfo && offOnlyRatio >= 0.99) return recName ? `后台 · ${recName}` : '后台角色'
+  return recName
+}
+
+function renderScopeDetail(scope: string, detail: string) {
+  if (!scope && !detail) return null
+  return (
+    <div className="flex flex-wrap items-center gap-1.5 text-[11px] leading-snug text-slate-200">
+      {scope && (
+        <span className="inline-flex shrink-0 items-center rounded bg-white/14 px-1.5 py-0.5 text-[10px] font-medium leading-none text-sky-200">
+          {scope}
+        </span>
+      )}
+      {detail && <span>{detail}</span>}
+    </div>
+  )
+}
 // Pick the most relevant span to jump to (preferring viewport/nearest span and cycling on repeats)
 // instead of yanking the user back to the start of the fight.
 export function pickSpanJumpFrame(
@@ -247,6 +453,32 @@ const decisionsLabel = {
   cd: '能量已满，等 Q 冷却',
 }
 
+export function summarizeRowDetail(
+  row: any,
+  f: number,
+  isLedger: boolean,
+  energyEvents?: any[]
+): string {
+  const items = Array.isArray(row.items) ? row.items : []
+  if (isLedger) {
+    const first = items.find((e: any) => e.detail)
+    return first ? formatEffectDetail(first, energyEvents) : formatEffectDetail(row, energyEvents)
+  }
+  const active = items.filter((e: any) => e.detail && e.start <= f && f < e.end)
+  const source = active.length > 0 ? active : items.filter((e: any) => e.detail)
+  if (!source.length) return formatEffectDetail(row, energyEvents)
+  const seenKeys = new Set<string>()
+  const details: string[] = []
+  for (const e of source) {
+    const key = String(e.key ?? e.detail)
+    if (seenKeys.has(key)) continue
+    seenKeys.add(key)
+    const text = formatEffectDetail(e, energyEvents)
+    if (text && !details.includes(text)) details.push(text)
+  }
+  return details.join(' · ')
+}
+
 function buildRowMeta(
   rowList: any[],
   chars: any[],
@@ -254,7 +486,9 @@ function buildRowMeta(
   start: number,
   end: number,
   total: number,
-  isLedger: boolean
+  isLedger: boolean,
+  scopeByRowKey?: Map<string, string>,
+  energyEvents?: any[]
 ) {
   const shortLabels = rowList.map(row => {
     const ownerName = row.source != null ? (chars[row.source]?.name ?? '') : ''
@@ -289,8 +523,8 @@ function buildRowMeta(
     const isLit = row.items.some((e: any) => e.start <= f && f < e.end)
     const fullCov = computeRowCoverage(row.spans, 0, total)
     const cov = computeRowCoverage(row.spans, start, end)
-    const detail = row.items.find((e: any) => e.detail && e.start <= f && f < e.end)?.detail
-      ?? row.items.find((e: any) => e.detail)?.detail ?? row.detail ?? ''
+    const detail = summarizeRowDetail(row, f, isLedger, energyEvents)
+    const scope = !isLedger ? (scopeByRowKey?.get(rowKey) ?? '') : ''
     const isAlwaysOn = !isLedger && fullCov.isAlwaysOn
     const inViewport = cov.ratio > 0 || cov.instantCount > 0
     return {
@@ -298,6 +532,7 @@ function buildRowMeta(
       rowKey,
       title,
       label: strippedLabel,
+      scope,
       detail,
       kind: row.kind,
       kindBadge: kindBadges[row.kind] ?? '效',
@@ -610,10 +845,35 @@ export function TimelineView({
     return set
   }, [liveRows, total])
 
+  const activeIntervals = useMemo(
+    () => buildActiveIntervals(available ? trace.active : null, groups, total),
+    [available, trace.active, groups, total]
+  )
+
+  const scopeByRowKey = useMemo(() => {
+    const map = new Map<string, string>()
+    for (const row of liveRows) {
+      const rowKey = [row.kind, row.source, row.label].join('/')
+      map.set(rowKey, describeRowScope(row, chars, activeIntervals))
+    }
+    return map
+  }, [liveRows, chars, activeIntervals])
+
   // Build row metadata for all lenses so cross-lens pinning & projection work smoothly
   const buffRowsMeta = useMemo(
-    () => buildRowMeta(liveRows, chars, f, start, end, total, false),
-    [liveRows, chars, f, start, end, total]
+    () =>
+      buildRowMeta(
+        liveRows,
+        chars,
+        f,
+        start,
+        end,
+        total,
+        false,
+        scopeByRowKey,
+        sample.energy?.events
+      ),
+    [liveRows, chars, f, start, end, total, scopeByRowKey, sample.energy?.events]
   )
   const energyRowsMeta = useMemo(
     () => buildRowMeta(energyRows, chars, f, start, end, total, true),
@@ -658,14 +918,31 @@ export function TimelineView({
   const buffKindChoices = Object.entries({ all: '全部', ...typesMap }).filter(
     ([k]) => k === 'all' || k === buffKind || tabCounts[k]
   )
-  const filteredRows = useMemo(() =>
-    isLedgerLens || buffKind === 'all' ? scopedRows : scopedRows.filter(m => m.kind === buffKind),
+  const pinnedRowsMeta = useMemo(
+    () =>
+      pinnedKeys
+        .map(k => allMetaByKey.get(k))
+        .filter((m): m is NonNullable<typeof m> => Boolean(m)),
+    [pinnedKeys, allMetaByKey]
+  )
+
+  const pinnedKeySet = useMemo(
+    () => new Set(pinnedRowsMeta.map(m => m.rowKey)),
+    [pinnedRowsMeta]
+  )
+
+  const filteredRows = useMemo(
+    () =>
+      isLedgerLens || buffKind === 'all' ? scopedRows : scopedRows.filter(m => m.kind === buffKind),
     [scopedRows, isLedgerLens, buffKind]
   )
-  const alwaysRows = !isLedgerLens && !isHitView ? filteredRows.filter(m => m.isAlwaysOn && !pinnedKeys.includes(m.rowKey)) : []
+  const alwaysRows =
+    !isLedgerLens && !isHitView
+      ? filteredRows.filter(m => m.isAlwaysOn && !pinnedKeySet.has(m.rowKey))
+      : []
   const displayedFxRows = useMemo(() => {
-    const sorted = filteredRows.filter(m =>
-      !pinnedKeys.includes(m.rowKey) && (!hideAlways || isHitView || !m.isAlwaysOn)
+    const sorted = filterUnpinnedRows(filteredRows, pinnedKeySet).filter(
+      m => !hideAlways || isHitView || !m.isAlwaysOn
     )
     if (isHitView || sortMode === 'char') {
       sorted.sort((a, b) => {
@@ -683,15 +960,7 @@ export function TimelineView({
       sorted.sort((a, b) => (a.row.start ?? 0) - (b.row.start ?? 0))
     }
     return sorted
-  }, [filteredRows, pinnedKeys, hideAlways, isHitView, sortMode, isLedgerLens])
-
-  const pinnedRowsMeta = useMemo(
-    () =>
-      pinnedKeys
-        .map(k => allMetaByKey.get(k))
-        .filter((m): m is NonNullable<typeof m> => Boolean(m)),
-    [pinnedKeys, allMetaByKey]
-  )
+  }, [filteredRows, pinnedKeySet, hideAlways, isHitView, sortMode, isLedgerLens])
 
   // Keep right edge of Ruler / Master / Pinned aligned with sub-track scroll container's scrollbar gutter
   useLayoutEffect(() => {
@@ -786,7 +1055,7 @@ export function TimelineView({
   }
 
   function togglePin(rowKey: string) {
-    setHoveredRowKey(null)
+    setHoveredRowKey(prev => (prev === rowKey ? null : prev))
     setPinnedKeys(prev => {
       if (prev.includes(rowKey)) return prev.filter(k => k !== rowKey)
       return prev.length < MAX_PINNED_ROWS ? [...prev, rowKey] : prev
@@ -1010,27 +1279,52 @@ export function TimelineView({
       >
         <i aria-hidden="true" className={cn('mr-1 h-3.5 w-0.5 shrink-0 rounded-full',
           fxElementBorder[meta.tintKey], !active && !match && 'opacity-45')} />
-        <button
-          type="button"
-          aria-pressed={focused}
-          title={title + (summary ? '\n' + summary : '') + '\n单击锁定投影生效区间 · 双击跳至最近触发点'}
-          onClick={() => setFocusedRowKey(focused ? null : rowKey)}
-          onDoubleClick={() => jumpToRowSpan(meta)}
-          className="fx-name flex min-w-0 flex-1 cursor-pointer items-center gap-1 text-left text-[11.5px]"
+        <HintTooltip
+          side="top"
+          align="start"
+          contentClassName="max-w-[300px] space-y-1"
+          content={
+            <>
+              <div className="font-semibold text-white">{title}</div>
+              {renderScopeDetail(meta.scope, summary)}
+              {match && (
+                <div
+                  className={cn(
+                    'text-[11px] font-medium leading-snug',
+                    match.isSnapshot ? 'text-purple-300' : 'text-amber-300'
+                  )}
+                >
+                  本击生效{match.isSnapshot ? '（锁面板快照）' : ''}
+                  {match.detail ? `：${match.detail}` : ''}
+                </div>
+              )}
+              <div className="border-t border-white/12 pt-1 text-[10.5px] text-slate-300/85">
+                单击锁定投影生效区间 · 双击跳至最近触发点
+              </div>
+            </>
+          }
         >
-          <span className={cn('inline-flex size-4 shrink-0 items-center justify-center rounded text-[10px] font-semibold', fxElementTint[meta.tintKey])}>
-            {meta.kindBadge}
-          </span>
-          <span className={cn('min-w-0 truncate', meta.isLit || active || match ? 'font-semibold text-foreground' : 'text-muted-foreground')}>
-            {showValue && meta.kind === 'set' ? label.replace(/ (\d)件$/, '·$1') : label}
-          </span>
-          {match && ((!showValue && !narrowLabels) || match.isSnapshot) && (
-            <span className={cn('shrink-0 rounded px-1 py-0.5 text-[9.5px] font-semibold leading-none',
-              match.isSnapshot ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300' : 'bg-amber-500/15 text-amber-800 dark:text-amber-300')}>
-              {match.isSnapshot ? '快照' : '本击'}
+          <button
+            type="button"
+            aria-pressed={focused}
+            onClick={() => setFocusedRowKey(focused ? null : rowKey)}
+            onDoubleClick={() => jumpToRowSpan(meta)}
+            className="fx-name flex min-w-0 flex-1 cursor-pointer items-center gap-1 text-left text-[11.5px]"
+          >
+            <span className={cn('inline-flex size-4 shrink-0 items-center justify-center rounded text-[10px] font-semibold', fxElementTint[meta.tintKey])}>
+              {meta.kindBadge}
             </span>
-          )}
-        </button>
+            <span className={cn('min-w-0 truncate', meta.isLit || active || match ? 'font-semibold text-foreground' : 'text-muted-foreground')}>
+              {showValue && meta.kind === 'set' ? label.replace(/ (\d)件$/, '·$1') : label}
+            </span>
+            {match && ((!showValue && !narrowLabels) || match.isSnapshot) && (
+              <span className={cn('shrink-0 rounded px-1 py-0.5 text-[9.5px] font-semibold leading-none',
+                match.isSnapshot ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300' : 'bg-amber-500/15 text-amber-800 dark:text-amber-300')}>
+                {match.isSnapshot ? '快照' : '本击'}
+              </span>
+            )}
+          </button>
+        </HintTooltip>
         <div className="hidden shrink-0 items-center group-hover:flex group-focus-within:flex">
           <button type="button" aria-label={'定位 ' + label + ' 触发点'} title="定位最近的触发点，再次点击循环"
             onClick={() => jumpToRowSpan(meta)}
@@ -1111,7 +1405,8 @@ export function TimelineView({
   const winEndInt = Math.ceil(end)
 
   return (
-    <div className="rotation-view">
+    <TooltipProvider delayDuration={180}>
+      <div className="rotation-view">
       {/* Docked Dual-Pane Timeline Workspace */}
       <div ref={dockRef} className="timeline-dock">
         <div
@@ -1147,31 +1442,33 @@ export function TimelineView({
             </div>
 
             <div className="flex items-center gap-0.5 whitespace-nowrap">
-              <Button
-                variant="outline"
-                size="icon-xs"
-                aria-label="向左平移视口"
-                title="向左平移半屏"
-                disabled={start === 0}
-                onClick={() => pan(-1)}
-                className="size-7 bg-card"
-              >
-                <ChevronLeft className="size-3.5" />
-              </Button>
+              <HintTooltip content="向左平移半屏">
+                <Button
+                  variant="outline"
+                  size="icon-xs"
+                  aria-label="向左平移视口"
+                  disabled={start === 0}
+                  onClick={() => pan(-1)}
+                  className="size-7 bg-card"
+                >
+                  <ChevronLeft className="size-3.5" />
+                </Button>
+              </HintTooltip>
               <b className="min-w-[74px] text-center text-[11.5px] font-semibold tabular-nums text-foreground">
                 {Number((start / 60).toFixed(1))}–{Number((end / 60).toFixed(1))}s
               </b>
-              <Button
-                variant="outline"
-                size="icon-xs"
-                aria-label="向右平移视口"
-                title="向右平移半屏"
-                disabled={end >= total}
-                onClick={() => pan(1)}
-                className="size-7 bg-card"
-              >
-                <ChevronRight className="size-3.5" />
-              </Button>
+              <HintTooltip content="向右平移半屏">
+                <Button
+                  variant="outline"
+                  size="icon-xs"
+                  aria-label="向右平移视口"
+                  disabled={end >= total}
+                  onClick={() => pan(1)}
+                  className="size-7 bg-card"
+                >
+                  <ChevronRight className="size-3.5" />
+                </Button>
+              </HintTooltip>
             </div>
 
             <span className="hidden h-4 w-px bg-border sm:inline-block" />
@@ -1224,52 +1521,59 @@ export function TimelineView({
             {/* Quick actions + Hover Follow + Legend Popover */}
             <div className="flex flex-wrap items-center gap-1">
               {peakHit && (
-                <Button
-                  variant="ghost"
-                  size="xs"
-                  title={`跳至本场最高单次伤害 (${fmt(peakHit.damage)})`}
-                  onClick={() => selectHit(peakHit, false, true)}
-                  className="h-7 px-2 text-xs text-primary"
-                >
-                  <Crosshair className="size-3.5" />
-                  最高伤 {clock(peakHit.frame)}
-                </Button>
+                <HintTooltip content={`跳至本场最高单次伤害 (${fmt(peakHit.damage)})`}>
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    onClick={() => selectHit(peakHit, false, true)}
+                    className="h-7 px-2 text-xs text-primary"
+                  >
+                    <Crosshair className="size-3.5" />
+                    最高伤 {clock(peakHit.frame)}
+                  </Button>
+                </HintTooltip>
               )}
               {firstSkippedQ && (
-                <Button
-                  variant="ghost"
-                  size="xs"
-                  title={`跳至首次 Q 未就绪 (${chars[firstSkippedQ.index]?.name})`}
-                  onClick={() => jumpWithFilter(available ? 'energy' : 'all', firstSkippedQ.frame)}
-                  className="h-7 px-2 text-xs text-amber-700 dark:text-amber-400"
-                >
-                  首次漏Q {clock(firstSkippedQ.frame)}
-                </Button>
-              )}
-              <Button
-                variant={hoverFollow ? 'secondary' : 'outline'}
-                size="xs"
-                aria-pressed={hoverFollow}
-                title="开启后鼠标移动自动跟随帧；关闭时拖动平移、点击锁定帧"
-                onClick={toggleFollow}
-                className={cn('h-7 px-2 text-xs', !hoverFollow && 'bg-card')}
-              >
-                <MousePointer className="size-3" />
-                <span className="hidden sm:inline">{hoverFollow ? '悬停跟随' : '点击定位'}</span>
-              </Button>
-              <Popover>
-                <PopoverTrigger asChild>
+                <HintTooltip content={`跳至首次 Q 未就绪 (${chars[firstSkippedQ.index]?.name})`}>
                   <Button
-                    variant="outline"
+                    variant="ghost"
                     size="xs"
-                    aria-label="图例与操作说明"
-                    title="命中图例与快捷操作"
-                    className="h-7 bg-card px-2 text-xs text-muted-foreground hover:text-foreground"
+                    onClick={() => jumpWithFilter(available ? 'energy' : 'all', firstSkippedQ.frame)}
+                    className="h-7 px-2 text-xs text-amber-700 dark:text-amber-400"
                   >
-                    <HelpCircle className="size-3.5" />
-                    <span className="hidden lg:inline">图例</span>
+                    首次漏Q {clock(firstSkippedQ.frame)}
                   </Button>
-                </PopoverTrigger>
+                </HintTooltip>
+              )}
+              <HintTooltip content="开启后鼠标移动自动跟随帧；关闭时拖动平移、点击锁定帧">
+                <Button
+                  variant={hoverFollow ? 'secondary' : 'outline'}
+                  size="xs"
+                  aria-pressed={hoverFollow}
+                  onClick={toggleFollow}
+                  className={cn('h-7 px-2 text-xs', !hoverFollow && 'bg-card')}
+                >
+                  <MousePointer className="size-3" />
+                  <span className="hidden sm:inline">{hoverFollow ? '悬停跟随' : '点击定位'}</span>
+                </Button>
+              </HintTooltip>
+              <Popover>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant="outline"
+                        size="xs"
+                        aria-label="图例与操作说明"
+                        className="h-7 bg-card px-2 text-xs text-muted-foreground hover:text-foreground"
+                      >
+                        <HelpCircle className="size-3.5" />
+                        <span className="hidden lg:inline">图例</span>
+                      </Button>
+                    </PopoverTrigger>
+                  </TooltipTrigger>
+                  <TooltipContent side="top">命中图例与快捷操作</TooltipContent>
+                </Tooltip>
                 <PopoverContent align="end" className="w-80 space-y-2.5 p-3.5 text-xs">
                   <div className="font-semibold text-foreground">命中标记图例</div>
                   <div className="space-y-1.5 text-[11.5px] text-muted-foreground">
@@ -1390,22 +1694,38 @@ export function TimelineView({
                   {activeSeal && (
                     <FrostSealFrame label={selfSeal ? '慈爱自封中' : '冰封封存中'} />
                   )}
-                  <button
-                    type="button"
-                    aria-pressed={isSelectedChar}
-                    title={
-                      (activeSeal
-                        ? `${selfSeal ? '慈爱自封中' : '冰封封存中'}（${clock(activeSeal.start)} – ${clock(activeSeal.end)}${sealMeterAtF ? `，解封 ${sealMeterAtF.progress}/${sealMeterAtF.total}` : ''}）\n`
-                        : '') +
-                      `点击筛选 ${c.name} 相关轨道${isSelectedChar ? '（再次点击取消）' : ''}`
+                  <HintTooltip
+                    side="top"
+                    align="start"
+                    contentClassName="max-w-[280px] space-y-1"
+                    content={
+                      <>
+                        {activeSeal && (
+                          <div className="font-medium text-sky-200">
+                            {selfSeal ? '慈爱自封中' : '冰封封存中'}（{clock(activeSeal.start)} –{' '}
+                            {clock(activeSeal.end)}
+                            {sealMeterAtF
+                              ? `，解封 ${sealMeterAtF.progress}/${sealMeterAtF.total}`
+                              : ''}
+                            ）
+                          </div>
+                        )}
+                        <div className="text-[11px] text-slate-200">
+                          点击筛选 {c.name} 相关轨道{isSelectedChar ? '（再次点击取消）' : ''}
+                        </div>
+                      </>
                     }
-                    onClick={() => {
-                      const next = selectedCharFilter === i ? null : i
-                      setSelectedCharFilter(next)
-                      if (next != null && cabinMode === 'collapsed') setCabinMode('compact')
-                    }}
-                    className="rotation-member-label relative cursor-pointer"
                   >
+                    <button
+                      type="button"
+                      aria-pressed={isSelectedChar}
+                      onClick={() => {
+                        const next = selectedCharFilter === i ? null : i
+                        setSelectedCharFilter(next)
+                        if (next != null && cabinMode === 'collapsed') setCabinMode('compact')
+                      }}
+                      className="rotation-member-label relative z-10 cursor-pointer"
+                    >
                     <Avatar
                       char={c}
                       className={cn('rotation-face', activeSeal && 'rotation-face-sealed')}
@@ -1426,6 +1746,7 @@ export function TimelineView({
                     </div>
                     {activeSeal && <Snowflake aria-hidden="true" className="rotation-snow" strokeWidth={1.6} />}
                   </button>
+                  </HintTooltip>
                 </div>
               )
             })}
@@ -1523,10 +1844,10 @@ export function TimelineView({
                 span={effectiveSpan}
                 f={f}
                 rowHeight={pinnedHeight}
-                matchedRowKeys={matchedRowKeys}
                 hoverFollow={hoverFollow}
                 focusedRowKey={focusedRowKey}
                 hoveredRowKey={hoveredRowKey}
+                matchedRowKeys={matchedRowKeys}
                 hoverBus={hoverBus}
                 onHoverRowChange={setHoveredRowKey}
                 onViewportChange={updateViewport}
@@ -1619,16 +1940,17 @@ export function TimelineView({
                         className={cn('rounded-md px-2 py-0.5 text-[11.5px]', !isHitView ? 'bg-accent font-semibold text-accent-foreground' : 'text-muted-foreground hover:text-foreground')}>
                         总览
                       </button>
-                      <button type="button" aria-pressed={isHitView}
-                        title="查看此帧选中命中实际采用的增益，包括常驻与快照"
-                        onClick={() => showScope(true)}
-                        className={cn('rounded-md px-2 py-0.5 text-[11.5px] tabular-nums',
-                          isHitView ? 'bg-amber-500/15 font-semibold text-amber-800 dark:text-amber-300' : 'text-muted-foreground hover:text-foreground')}>
-                        本击 {matchedHitMap.size}
-                        {!isHitView && matchedHitMap.size > visibleMatches && (
-                          <span className="text-amber-800 dark:text-amber-300"> · 可见 {visibleMatches}</span>
-                        )}
-                      </button>
+                      <HintTooltip content="查看此帧选中命中实际采用的增益，包括常驻与快照">
+                        <button type="button" aria-pressed={isHitView}
+                          onClick={() => showScope(true)}
+                          className={cn('rounded-md px-2 py-0.5 text-[11.5px] tabular-nums',
+                            isHitView ? 'bg-amber-500/15 font-semibold text-amber-800 dark:text-amber-300' : 'text-muted-foreground hover:text-foreground')}>
+                          本击 {matchedHitMap.size}
+                          {!isHitView && matchedHitMap.size > visibleMatches && (
+                            <span className="text-amber-800 dark:text-amber-300"> · 可见 {visibleMatches}</span>
+                          )}
+                        </button>
+                      </HintTooltip>
                     </div>
                     <div role="group" aria-label="增益类型" className="inline-flex flex-wrap items-center">
                       {buffKindChoices.map(([k, label]) => (
@@ -1642,18 +1964,21 @@ export function TimelineView({
                         </button>
                       ))}
                     </div>
-                    {!isHitView && <button
-                      type="button"
-                      title="切换轨道排序方式：按角色分组 / 按覆盖率升序 / 按首次触发时间"
-                      onClick={() =>
-                        setSortMode(prev =>
-                          prev === 'char' ? 'uptime' : prev === 'uptime' ? 'time' : 'char'
-                        )
-                      }
-                      className="cursor-pointer rounded-md border border-border/80 bg-card px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      排序：{sortMode === 'char' ? '按角色' : sortMode === 'uptime' ? '覆盖率↑' : '按时间'}
-                    </button>}
+                    {!isHitView && (
+                      <HintTooltip content="切换轨道排序方式：按角色分组 / 按覆盖率升序 / 按首次触发时间">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSortMode(prev =>
+                              prev === 'char' ? 'uptime' : prev === 'uptime' ? 'time' : 'char'
+                            )
+                          }
+                          className="cursor-pointer rounded-md border border-border/80 bg-card px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                          排序：{sortMode === 'char' ? '按角色' : sortMode === 'uptime' ? '覆盖率↑' : '按时间'}
+                        </button>
+                      </HintTooltip>
+                    )}
 
                     {/* Always-On Toggle + Popover (zero extra vertical bar) */}
                     {alwaysRows.length > 0 && (
@@ -1707,36 +2032,45 @@ export function TimelineView({
                                     hoveredRowKey === meta.rowKey || focusedRowKey === meta.rowKey
                                   const isMatched = matchedHitMap.has(meta.rowKey)
                                   return (
-                                    <button
+                                    <HintTooltip
                                       key={meta.rowKey}
-                                      type="button"
-                                      title={[meta.title, matchedHitMap.get(meta.rowKey)?.detail || meta.detail].filter(Boolean).join(' · ')}
-                                      onMouseEnter={() => setHoveredRowKey(meta.rowKey)}
-                                      onMouseLeave={() => setHoveredRowKey(null)}
-                                      onClick={() =>
-                                        setFocusedRowKey(prev =>
-                                          prev === meta.rowKey ? null : meta.rowKey
-                                        )
+                                      contentClassName="max-w-[280px] space-y-0.5"
+                                      content={
+                                        <>
+                                          <div className="font-semibold text-white">{meta.title}</div>
+                                          {renderScopeDetail(meta.scope, matchedHitMap.get(meta.rowKey)?.detail || meta.detail)}
+                                        </>
                                       }
-                                      className={cn(
-                                        'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] transition-colors',
-                                        isActive
-                                          ? 'border-primary bg-accent font-medium text-accent-foreground'
-                                          : isMatched
-                                            ? 'border-amber-500/60 bg-amber-500/10 text-foreground'
-                                            : 'border-border bg-card text-foreground hover:border-primary/50'
-                                      )}
                                     >
-                                      <span
+                                      <button
+                                        type="button"
+                                        onMouseEnter={() => setHoveredRowKey(meta.rowKey)}
+                                        onMouseLeave={() => setHoveredRowKey(null)}
+                                        onClick={() =>
+                                          setFocusedRowKey(prev =>
+                                            prev === meta.rowKey ? null : meta.rowKey
+                                          )
+                                        }
                                         className={cn(
-                                          'inline-flex size-4 items-center justify-center rounded text-[9.5px] font-semibold',
-                                          fxElementTint[meta.tintKey]
+                                          'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] transition-colors',
+                                          isActive
+                                            ? 'border-primary bg-accent font-medium text-accent-foreground'
+                                            : isMatched
+                                              ? 'border-amber-500/60 bg-amber-500/10 text-foreground'
+                                              : 'border-border bg-card text-foreground hover:border-primary/50'
                                         )}
                                       >
-                                        {meta.kindBadge}
-                                      </span>
-                                      <span>{meta.label}</span>
-                                    </button>
+                                        <span
+                                          className={cn(
+                                            'inline-flex size-4 items-center justify-center rounded text-[9.5px] font-semibold',
+                                            fxElementTint[meta.tintKey]
+                                          )}
+                                        >
+                                          {meta.kindBadge}
+                                        </span>
+                                        <span>{meta.label}</span>
+                                      </button>
+                                    </HintTooltip>
                                   )
                                 })}
                               </div>
@@ -1905,11 +2239,13 @@ export function TimelineView({
                   </div>
                 )}
               </div>
-              <div role="separator" aria-orientation="horizontal" aria-label="拖拽调整附属轨道区高度"
-                title="上下拖拽调整附属轨道高度" onPointerDown={startCabinResize}
-                className="flex h-2.5 cursor-row-resize items-center justify-center border-t border-border/50 bg-muted/35 hover:bg-accent/60">
-                <span className="h-0.5 w-10 rounded-full bg-border" />
-              </div>
+              <HintTooltip content="上下拖拽调整附属轨道高度">
+                <div role="separator" aria-orientation="horizontal" aria-label="拖拽调整附属轨道区高度"
+                  onPointerDown={startCabinResize}
+                  className="flex h-2.5 cursor-row-resize items-center justify-center border-t border-border/50 bg-muted/35 hover:bg-accent/60">
+                  <span className="h-0.5 w-10 rounded-full bg-border" />
+                </div>
+              </HintTooltip>
             </div>
           )}
         </div>
@@ -2402,7 +2738,7 @@ export function TimelineView({
                                   )}
                                   {e.detail && (
                                     <span className="ml-1.5 font-normal text-muted-foreground">
-                                      {e.detail}
+                                      {formatEffectDetail(e, sample.energy?.events)}
                                     </span>
                                   )}
                                 </div>
@@ -2431,26 +2767,39 @@ export function TimelineView({
                             e.source != null ? chars[e.source]?.element ?? 'team' : 'team'
                           const tintKey = fxElementTint[tone] ? tone : 'team'
                           const isActive = hoveredRowKey === rowKey || focusedRowKey === rowKey
+                          const scope = scopeByRowKey.get(rowKey) ?? ''
                           return (
-                            <button
+                            <HintTooltip
                               key={i}
-                              type="button"
-                              title={e.detail ? `${e.label} · ${e.detail}` : e.label}
-                              onMouseEnter={() => setHoveredRowKey(rowKey)}
-                              onMouseLeave={() => setHoveredRowKey(null)}
-                              onClick={() =>
-                                setFocusedRowKey(prev => (prev === rowKey ? null : rowKey))
+                              contentClassName="max-w-[280px] space-y-0.5"
+                              content={
+                                <>
+                                  <div className="font-semibold text-white">{e.label}</div>
+                                  {renderScopeDetail(
+                                    scope,
+                                    formatEffectDetail(e, sample.energy?.events)
+                                  )}
+                                </>
                               }
-                              className={cn(
-                                'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[11.5px] transition-colors',
-                                fxElementTint[tintKey],
-                                isActive
-                                  ? 'border-primary font-semibold ring-1 ring-primary/40'
-                                  : 'border-transparent hover:border-primary/40'
-                              )}
                             >
-                              <span>{e.label}</span>
-                            </button>
+                              <button
+                                type="button"
+                                onMouseEnter={() => setHoveredRowKey(rowKey)}
+                                onMouseLeave={() => setHoveredRowKey(null)}
+                                onClick={() =>
+                                  setFocusedRowKey(prev => (prev === rowKey ? null : rowKey))
+                                }
+                                className={cn(
+                                  'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[11.5px] transition-colors',
+                                  fxElementTint[tintKey],
+                                  isActive
+                                    ? 'border-primary font-semibold ring-1 ring-primary/40'
+                                    : 'border-transparent hover:border-primary/40'
+                                )}
+                              >
+                                <span>{e.label}</span>
+                              </button>
+                            </HintTooltip>
                           )
                         })}
                       </div>
@@ -2572,7 +2921,8 @@ export function TimelineView({
         chars={chars}
         note={latestHits ? resistanceNotes(trace, latestHits[0].frame, latestHits) : ''}
       />
-    </div>
+      </div>
+    </TooltipProvider>
   )
 }
 

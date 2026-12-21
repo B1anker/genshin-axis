@@ -65,7 +65,7 @@ import '@/styles/lab.css'
 import '@/styles/rotation.css'
 
 const store = 'teyvat.v1.'
-const simulationVersion = 2
+const simulationVersion = 3
 const recordingName = '原片 · 六命冰神打桩'
 
 function readStore(key, fallback) {

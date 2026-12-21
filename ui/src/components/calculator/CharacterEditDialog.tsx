@@ -4,6 +4,8 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
+import { InputNumber } from '@/components/ui/input-number'
+import { ConstellationSlider } from '@/components/ui/constellation-slider'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -36,6 +38,7 @@ import { GearPickerDialog } from './GearPickerDialog'
 import { aggregate, build, mainOptions, recommendedSets, subOptions } from '@public/builds.ts'
 import { allowedSwitches, switches } from '@public/mechanics.ts'
 import { maxLevel, maxRefine, weaponInfo } from '@public/gear.ts'
+import { isValidCharacterLevel } from '../../../../lib/config.ts'
 import { useCatalogPart } from '@/lib/catalog'
 import { effectStage } from '@public/sets.ts'
 import { bonusText, combatSkills, effectiveInput } from '@public/talent-editor.ts'
@@ -118,13 +121,47 @@ export function toMemberBuild(slotEntry, baseMember, db) {
   }
 }
 
+function parseStrictInt(raw: string | number): number | null {
+  const s = String(raw ?? '').trim()
+  if (s === '') return null
+  const n = Number(s)
+  return Number.isInteger(n) ? n : null
+}
+
+function parseStrictFinite(raw: string | number): number | null {
+  const s = String(raw ?? '').trim()
+  if (s === '') return null
+  const n = Number(s)
+  return Number.isFinite(n) ? n : null
+}
+
 function validatePieces(pieces) {
-  const errors = new Map() // key: `${pieceIdx}-${subIdx}` -> msg
-  const pieceErrors = []
+  const mainErrors = new Map<number, string>()
+  const errors = new Map<string, string>() // key: `${pieceIdx}-${subIdx}` -> msg
+  const pieceErrors: string[] = []
   for (const [i, p] of pieces.entries()) {
+    const mainMax = mainOptions[i][p.main]
+    const mainVal = parseStrictFinite(p.value)
+    if (mainVal === null || mainVal < 0 || mainVal > mainMax) {
+      const msg = `${slotNames[i]}主词条应在 0 至 ${mainMax} 之间`
+      mainErrors.set(i, msg)
+      pieceErrors.push(msg)
+    }
     const used = new Set([p.main])
     for (const [j, [k, raw]] of p.subs.entries()) {
-      const v = Number(raw) || 0
+      const v = parseStrictFinite(raw)
+      if (v === null) {
+        const msg = `${slotNames[i]}副词条「${attr[k]}」请填写有效数值`
+        errors.set(`${i}-${j}`, msg)
+        pieceErrors.push(msg)
+        continue
+      }
+      if (v < 0) {
+        const msg = `${slotNames[i]}的「${attr[k]}」不能为负数`
+        errors.set(`${i}-${j}`, msg)
+        pieceErrors.push(msg)
+        continue
+      }
       if (!v) continue
       const cap = subCap(k)
       if (k === p.main) {
@@ -135,7 +172,7 @@ function validatePieces(pieces) {
         const msg = `${slotNames[i]}存在重复副词条「${attr[k]}」`
         errors.set(`${i}-${j}`, msg)
         pieceErrors.push(msg)
-      } else if (v < 0 || v > cap) {
+      } else if (v > cap) {
         const msg = `${slotNames[i]}的「${attr[k]}」超出上限（最大 ${cap}）`
         errors.set(`${i}-${j}`, msg)
         pieceErrors.push(msg)
@@ -144,7 +181,86 @@ function validatePieces(pieces) {
       }
     }
   }
-  return { errors, firstError: pieceErrors[0] ?? '' }
+  return { mainErrors, errors, firstError: pieceErrors[0] ?? '' }
+}
+
+export function validateSlotDraft(slotEntry, char, equipped) {
+  const { draft, setState } = slotEntry
+  const fields: {
+    level?: string
+    hp?: string
+    cons?: string
+    talents: (string | undefined)[]
+    weaponLevel?: string
+    refine?: string
+    setIdx: number
+  } = {
+    talents: [undefined, undefined, undefined],
+    setIdx: -1,
+  }
+  const allErrors: string[] = []
+
+  const lvl = parseStrictInt(draft.level)
+  if (lvl === null || !isValidCharacterLevel(lvl)) {
+    fields.level = '可填 1–90、95 或 100'
+    allErrors.push(`角色等级${fields.level}`)
+  }
+
+  const hp = parseStrictInt(draft.hp)
+  if (hp === null || hp < 1 || hp > 100) {
+    fields.hp = '应为 1 至 100 的整数'
+    allErrors.push(`初始生命 % ${fields.hp}`)
+  }
+
+  const consLimit = char.id === 'aloy' ? 0 : 6
+  const cons = parseStrictInt(draft.cons)
+  if (cons === null || cons < 0 || cons > consLimit) {
+    fields.cons = consLimit === 0 ? '该角色暂无命座' : '应为 0 至 6 的整数'
+    allErrors.push(`命座${fields.cons}`)
+  }
+
+  const skillLabels = ['普通攻击', '元素战技', '元素爆发']
+  for (let i = 0; i < 3; i++) {
+    const t = parseStrictInt(draft.talents[i])
+    if (t === null || t < 1 || t > 10) {
+      fields.talents[i] = '基础等级应为 1 至 10 的整数'
+      allErrors.push(`${skillLabels[i]}${fields.talents[i]}`)
+    }
+  }
+
+  const wMax = maxLevel(equipped)
+  const wl = parseStrictInt(draft.weaponLevel)
+  if (wl === null || wl < 1 || wl > wMax) {
+    fields.weaponLevel = `应为 1 至 ${wMax} 的整数`
+    allErrors.push(`武器等级${fields.weaponLevel}`)
+  }
+
+  const hasRefineMeta = equipped?.maxRefine != null || (equipped?.effects?.length ?? 0) > 0
+  const rLimit = hasRefineMeta ? maxRefine(equipped) : ((equipped?.rarity ?? 5) >= 3 ? 5 : 1)
+  if (rLimit > 1) {
+    const ref = parseStrictInt(draft.refine)
+    if (ref === null || ref < 1 || ref > rLimit) {
+      fields.refine = `应为 1 至 ${rLimit} 的整数`
+      allErrors.push(`精炼${fields.refine}`)
+    }
+  }
+
+  const selSets = setState.drafts[setState.mode] ?? []
+  const missingSet = selSets.indexOf('')
+  if (missingSet >= 0) {
+    fields.setIdx = missingSet
+    allErrors.push('请选择完整的圣遗物套装')
+  }
+
+  const piecesCheck = validatePieces(draft.pieces)
+  if (piecesCheck.firstError) allErrors.push(piecesCheck.firstError)
+
+  return {
+    fields,
+    pieceMainErrors: piecesCheck.mainErrors,
+    pieceSubErrors: piecesCheck.errors,
+    firstError: allErrors[0] ?? '',
+  }
 }
 
 export function CharacterEditDialog({
@@ -224,26 +340,29 @@ export function CharacterEditDialog({
 
   const hasUnsaved = dirtySlots.some(Boolean)
 
+  const slotValidations = useMemo(() => {
+    if (!slots.length || !teamMembers.length) return []
+    return slots.map((s, i) => {
+      const m = teamMembers[i]
+      if (!m) return { fields: { talents: [undefined, undefined, undefined], setIdx: -1 }, pieceMainErrors: new Map<number, string>(), pieceSubErrors: new Map<string, string>(), firstError: '' }
+      const mWeapons = db.weapons.filter(w => w.weaponType === m.weaponType)
+      const mWeapon = mWeapons.find(w => w.id === s.draft.weapon) ?? mWeapons[0]
+      const resolvedWeapon = i === slotIndex && weaponDetail.data && mWeapon?.id === weapon?.id
+        ? { ...mWeapon, ...weaponDetail.data }
+        : mWeapon
+      return validateSlotDraft(s, m, resolvedWeapon)
+    })
+  }, [slots, teamMembers, db.weapons, slotIndex, weaponDetail.data, weapon?.id])
+
+  const activeValidation = slotValidations[slotIndex]
+
   // Debounced live panel preview (retains previous panel while updating to prevent layout flash)
   const previewPayloadKey = useMemo(() => (parsedTeam ? JSON.stringify(parsedTeam) : ''), [parsedTeam])
 
   useEffect(() => {
-    if (!open || !parsedTeam || !activeSlot || !char || !state) return
-    const invalidTalent = activeSlot.draft.talents.some(v => {
-      const n = Number(v)
-      return !Number.isInteger(n) || n < 1 || n > 10
-    })
-    if (invalidTalent) {
-      setPreviewState(prev => ({
-        ...prev,
-        status: 'invalid',
-        error: '基础天赋等级可填 1 至 10。请在天赋栏核对加成后的等级。',
-      }))
-      return
-    }
-    const { firstError } = validatePieces(activeSlot.draft.pieces)
-    if (firstError) {
-      setPreviewState(prev => ({ ...prev, status: 'invalid', error: firstError }))
+    if (!open || !parsedTeam || !activeSlot || !char || !state || !activeValidation) return
+    if (activeValidation.firstError) {
+      setPreviewState(prev => ({ ...prev, status: 'invalid', error: activeValidation.firstError }))
       return
     }
     setPreviewState(prev => ({ ...prev, status: 'loading', error: '' }))
@@ -264,7 +383,7 @@ export function CharacterEditDialog({
       clearTimeout(timer)
       ctrl.abort()
     }
-  }, [open, previewPayloadKey, slotIndex, loadPanel])
+  }, [open, previewPayloadKey, slotIndex, loadPanel, activeValidation?.firstError])
 
   if (!char || !activeSlot || !equipped || !memberBuild) return null
 
@@ -321,7 +440,13 @@ export function CharacterEditDialog({
   }))
   const totals = aggregate(numericPieces)
   const metrics = buildMetrics(numericPieces)
-  const liveValidation = validatePieces(draft.pieces)
+  const liveValidation = activeValidation ?? {
+    fields: { talents: [undefined, undefined, undefined], setIdx: -1 },
+    pieceMainErrors: new Map<number, string>(),
+    pieceSubErrors: new Map<string, string>(),
+    firstError: '',
+  }
+  const activeConsInfo = validCons > 0 ? consList?.find(r => r.level === validCons) : null
   const quickRolls = extractSubstatRolls(numericPieces)
 
   function switchSetMode(next) {
@@ -406,32 +531,14 @@ export function CharacterEditDialog({
   }
 
   function commitAll(andRun) {
-    if (!formRef.current?.reportValidity()) return
-    // Validate every edited slot
+    // Validate every edited slot (including 1–90, 95, 100 level rule and bounds)
     for (let i = 0; i < slots.length; i++) {
-      const s = slots[i]
-      const selSets = s.setState.drafts[s.setState.mode] ?? []
-      const missingSet = selSets.indexOf('')
-      if (missingSet >= 0) {
-        setSlotIndex(i)
-        setSetInvalidIdx(missingSet)
-        return
-      }
-      const { firstError } = validatePieces(s.draft.pieces)
-      if (firstError) {
-        setSlotIndex(i)
-        setErrorMsg(`${teamMembers[i].name}：${firstError}`)
-        return
-      }
-      const badTalent = s.draft.talents.some(v => {
-        const n = Number(v)
-        return !Number.isInteger(n) || n < 1 || n > 10
-      })
-      if (badTalent) {
-        setSlotIndex(i)
-        setErrorMsg(`${teamMembers[i].name}：基础天赋等级应在 1 至 10 之间`)
-        return
-      }
+      const v = slotValidations[i]
+      if (!v?.firstError) continue
+      setSlotIndex(i)
+      if (v.fields.setIdx >= 0) setSetInvalidIdx(v.fields.setIdx)
+      setErrorMsg(`${teamMembers[i].name}：${v.firstError}`)
+      return
     }
     onApplyTeam(parsedTeam, andRun)
     setDiscardConfirm(false)
@@ -498,12 +605,17 @@ export function CharacterEditDialog({
                   >
                     <Avatar char={m} className="!size-5 text-[10px]" />
                     <span className="hidden sm:inline max-w-16 truncate">{compactName(m.name)}</span>
-                    {dirtySlots[idx] && (
+                    {slotValidations[idx]?.firstError ? (
+                      <span
+                        title={slotValidations[idx].firstError}
+                        className="size-1.5 rounded-full bg-destructive"
+                      />
+                    ) : dirtySlots[idx] ? (
                       <span
                         title="有未保存修改"
                         className="size-1.5 rounded-full bg-primary"
                       />
-                    )}
+                    ) : null}
                   </button>
                 )
               })}
@@ -533,10 +645,10 @@ export function CharacterEditDialog({
             )}
           </div>
 
-          <form ref={formRef} onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+          <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
             <DialogBody className="space-y-4 pt-4">
-              {/* Character level, HP, Constellation */}
-              <div className="grid grid-cols-3 items-end gap-3 lg:grid-cols-[1fr_1fr_0.75fr_2.2fr]">
+              {/* Character level, HP, Constellation Slider */}
+              <div className="grid grid-cols-2 items-start gap-3 lg:grid-cols-[135px_135px_1fr]">
                 <div className="space-y-1">
                   <Label htmlFor="ed-level">角色等级</Label>
                   <Input
@@ -544,10 +656,19 @@ export function CharacterEditDialog({
                     type="number"
                     min={1}
                     max={100}
-                    required
+                    aria-invalid={Boolean(liveValidation.fields.level) || undefined}
                     value={draft.level}
                     onChange={e => updateDraft(d => ({ ...d, level: e.target.value }))}
                   />
+                  {liveValidation.fields.level ? (
+                    <p className="text-[11px] leading-tight text-destructive">
+                      {liveValidation.fields.level}
+                    </p>
+                  ) : (
+                    <p className="text-[11px] leading-tight text-muted-foreground">
+                      1–90、95 或 100
+                    </p>
+                  )}
                 </div>
                 <div className="space-y-1">
                   <Label htmlFor="ed-hp">初始生命 %</Label>
@@ -556,84 +677,108 @@ export function CharacterEditDialog({
                     type="number"
                     min={1}
                     max={100}
-                    required
+                    aria-invalid={Boolean(liveValidation.fields.hp) || undefined}
                     value={draft.hp}
                     onChange={e => updateDraft(d => ({ ...d, hp: e.target.value }))}
                   />
-                </div>
-                <div className="space-y-1">
-                  <Label htmlFor="ed-cons">命座</Label>
-                  <Input
-                    id="ed-cons"
-                    type="number"
-                    min={0}
-                    max={consLimit}
-                    required
-                    value={draft.cons}
-                    onChange={e => updateDraft(d => ({ ...d, cons: e.target.value }))}
-                  />
+                  {liveValidation.fields.hp ? (
+                    <p className="text-[11px] leading-tight text-destructive">
+                      {liveValidation.fields.hp}
+                    </p>
+                  ) : (
+                    <p className="text-[11px] leading-tight text-muted-foreground">
+                      1–100%
+                    </p>
+                  )}
                 </div>
 
-                {charDetail.status}
-                {consList?.length > 0 && (
-                  <div
-                    role="group"
-                    aria-label="选择命座"
-                    className="col-span-3 flex items-center justify-between gap-1.5 lg:col-span-1"
-                  >
-                    {consList.map(r => {
-                      const active = r.level <= consNum
-                      const pressed = r.level === consNum
-                      return (
-                        <Tooltip key={r.level}>
-                          <TooltipTrigger asChild>
-                            <button
-                              type="button"
-                              aria-label={`${r.level} 命 ${r.name}`}
-                              aria-pressed={pressed}
-                              onClick={() =>
-                                updateDraft(d => ({
-                                  ...d,
-                                  cons: String(Number(d.cons) === r.level ? r.level - 1 : r.level),
-                                }))
-                              }
-                              className="group relative flex flex-1 cursor-pointer justify-center rounded-full p-0.5 transition-transform active:scale-95"
-                            >
-                              <img
-                                src={r.image}
-                                alt=""
-                                className={cn(
-                                  'size-8.5 rounded-full object-contain p-0.5 transition-all',
-                                  active || 'bg-[#a0adb9] opacity-65 group-hover:opacity-100',
-                                  active && 'bg-[var(--tone)] opacity-100',
-                                  pressed && 'ring-2 ring-[var(--bar)] ring-offset-2'
-                                )}
-                              />
-                              <span
-                                className={cn(
-                                  'absolute -bottom-1 right-[calc(50%-18px)] inline-flex size-4 items-center justify-center rounded-full text-[10px] font-semibold shadow-2xs ring-1 ring-border',
-                                  pressed
-                                    ? 'bg-[var(--tone)] text-white'
-                                    : 'bg-card text-muted-foreground'
-                                )}
-                              >
-                                {r.level}
-                              </span>
-                            </button>
-                          </TooltipTrigger>
-                          <TooltipContent side="top" className="max-w-xs space-y-1">
-                            <div className="font-semibold">
-                              {r.level} 命 · {r.name}
-                            </div>
-                            <p className="text-[11px] opacity-90 whitespace-pre-line">
-                              {r.description}
-                            </p>
-                          </TooltipContent>
-                        </Tooltip>
-                      )
-                    })}
-                  </div>
-                )}
+                <div className="col-span-2 lg:col-span-1">
+                  {charDetail.status}
+                  <ConstellationSlider
+                    key={char.id}
+                    aria-label="命座等级"
+                    value={validCons}
+                    max={consLimit}
+                    activeLabel={
+                      consLimit === 0
+                        ? '暂无命座'
+                        : validCons === 0
+                          ? '0 命'
+                          : activeConsInfo
+                            ? `${validCons} 命 · ${activeConsInfo.name}`
+                            : `${validCons} 命`
+                    }
+                    headerExtra={
+                      consList?.length > 0 ? (
+                        <div
+                          role="group"
+                          aria-label="选择命座"
+                          className="flex items-center gap-1"
+                        >
+                          {consList.map(r => {
+                            const active = r.level <= validCons
+                            const pressed = r.level === validCons
+                            return (
+                              <Tooltip key={r.level}>
+                                <TooltipTrigger asChild>
+                                  <button
+                                    type="button"
+                                    aria-label={`${r.level} 命 ${r.name}`}
+                                    aria-pressed={pressed}
+                                    onClick={() =>
+                                      updateDraft(d => ({
+                                        ...d,
+                                        cons: String(
+                                          Number(d.cons) === r.level ? r.level - 1 : r.level
+                                        ),
+                                      }))
+                                    }
+                                    className="group relative flex cursor-pointer justify-center rounded-full p-0.5 transition-transform active:scale-95"
+                                  >
+                                    <img
+                                      src={r.image}
+                                      alt=""
+                                      className={cn(
+                                        'size-6.5 rounded-full object-contain p-0.5 transition-all',
+                                        active || 'bg-[#a0adb9] opacity-60 group-hover:opacity-100',
+                                        active && 'bg-[var(--tone)] opacity-100',
+                                        pressed && 'ring-2 ring-[#6b5cf6] ring-offset-1'
+                                      )}
+                                    />
+                                    <span
+                                      className={cn(
+                                        'absolute -bottom-0.5 -right-0.5 inline-flex size-3.5 items-center justify-center rounded-full text-[9px] font-semibold shadow-2xs ring-1 ring-border',
+                                        pressed
+                                          ? 'bg-[#584cf2] text-white'
+                                          : 'bg-card text-muted-foreground'
+                                      )}
+                                    >
+                                      {r.level}
+                                    </span>
+                                  </button>
+                                </TooltipTrigger>
+                                <TooltipContent side="top" className="max-w-xs space-y-1">
+                                  <div className="font-semibold">
+                                    {r.level} 命 · {r.name}
+                                  </div>
+                                  <p className="text-[11px] opacity-90 whitespace-pre-line">
+                                    {r.description}
+                                  </p>
+                                </TooltipContent>
+                              </Tooltip>
+                            )
+                          })}
+                        </div>
+                      ) : null
+                    }
+                    onValueChange={v => updateDraft(d => ({ ...d, cons: String(v) }))}
+                  />
+                  {liveValidation.fields.cons && (
+                    <p className="mt-1 text-[11px] leading-tight text-destructive">
+                      {liveValidation.fields.cons}
+                    </p>
+                  )}
+                </div>
               </div>
 
               {/* Talents */}
@@ -662,22 +807,21 @@ export function CharacterEditDialog({
                       </label>
                       <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                         <span>基础</span>
-                        <Input
+                        <InputNumber
                           id={`ed-talent-${i}`}
                           aria-label={skillLabels[i]}
-                          type="number"
+                          aria-invalid={Boolean(liveValidation.fields.talents[i]) || undefined}
                           min={1}
                           max={10}
-                          required
                           value={draft.talents[i]}
-                          onChange={e =>
+                          onValueChange={nextVal =>
                             updateDraft(d => {
                               const next = [...d.talents]
-                              next[i] = e.target.value
+                              next[i] = nextVal
                               return { ...d, talents: next }
                             })
                           }
-                          className="h-8 w-14 text-center font-semibold"
+                          className="w-[104px]"
                         />
                         <div
                           className={cn(
@@ -693,7 +837,7 @@ export function CharacterEditDialog({
                           <b className="text-[13px] text-foreground">生效 Lv.{level ?? '—'}</b>
                         </div>
                       </div>
-                      {level === null && (
+                      {liveValidation.fields.talents[i] && (
                         <div className="mt-2 text-xs text-[#96461a]">
                           {corrected !== null ? (
                             <button
@@ -710,7 +854,7 @@ export function CharacterEditDialog({
                               生效 {draft.talents[i]} 级？改填基础 {corrected} 级
                             </button>
                           ) : (
-                            '基础等级可填 1 至 10'
+                            <span className="text-destructive">{liveValidation.fields.talents[i]}</span>
                           )}
                         </div>
                       )}
@@ -748,7 +892,7 @@ export function CharacterEditDialog({
               )}
 
               {/* Weapon selector + level + refinement */}
-              <div className="grid grid-cols-2 items-end gap-3 border-t border-border pt-4 md:grid-cols-[2fr_1fr_0.75fr]">
+              <div className="grid grid-cols-2 items-start gap-3 border-t border-border pt-4 md:grid-cols-[2fr_1fr_116px]">
                 <button
                   type="button"
                   aria-haspopup="dialog"
@@ -785,23 +929,38 @@ export function CharacterEditDialog({
                     type="number"
                     min={1}
                     max={wInfo.level}
-                    required
+                    aria-invalid={Boolean(liveValidation.fields.weaponLevel) || undefined}
                     value={draft.weaponLevel}
                     onChange={e => updateDraft(d => ({ ...d, weaponLevel: e.target.value }))}
                   />
+                  {liveValidation.fields.weaponLevel ? (
+                    <p className="text-[11px] leading-tight text-destructive">
+                      {liveValidation.fields.weaponLevel}
+                    </p>
+                  ) : (
+                    <p className="text-[11px] leading-tight text-muted-foreground">
+                      1–{wInfo.level}
+                    </p>
+                  )}
                 </div>
                 <div className="space-y-1">
                   <Label htmlFor="ed-refine">精炼</Label>
-                  <Input
+                  <InputNumber
                     id="ed-refine"
-                    type="number"
+                    aria-label="精炼"
+                    aria-invalid={Boolean(liveValidation.fields.refine) || undefined}
                     min={1}
                     max={rLimit}
                     disabled={rLimit === 1}
-                    required
                     value={rLimit === 1 ? '1' : draft.refine}
-                    onChange={e => updateDraft(d => ({ ...d, refine: e.target.value }))}
+                    onValueChange={nextVal => updateDraft(d => ({ ...d, refine: nextVal }))}
+                    className="h-9"
                   />
+                  {liveValidation.fields.refine && (
+                    <p className="text-[11px] leading-tight text-destructive">
+                      {liveValidation.fields.refine}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -1107,49 +1266,59 @@ export function CharacterEditDialog({
                           )}
                         </div>
 
-                        <div className="grid grid-cols-[minmax(0,1fr)_48px] gap-1 pb-1">
-                          <Select
-                            value={p.main}
-                            disabled={mains.length <= 1}
-                            onValueChange={v => handleMainChange(i, v)}
-                          >
-                            <SelectTrigger
-                              size="sm"
-                              aria-label={`${slotNames[i]}主词条类型`}
-                              className="h-8 gap-0.5 border-primary/30 bg-accent/60 px-1.5 text-[11.5px] font-semibold text-primary [&_svg]:size-3.5"
+                        <div className="space-y-0.5 pb-1">
+                          <div className="grid grid-cols-[minmax(0,1fr)_48px] gap-1">
+                            <Select
+                              value={p.main}
+                              disabled={mains.length <= 1}
+                              onValueChange={v => handleMainChange(i, v)}
                             >
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {mains.map(([k, label]) => (
-                                <SelectItem key={k} value={k}>
-                                  {label.replace(' %', '%')}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <Input
-                            type="number"
-                            aria-label={`${slotNames[i]}主词条数值`}
-                            min={0}
-                            max={mainOptions[i][p.main]}
-                            step="any"
-                            required
-                            value={p.value}
-                            onChange={e =>
-                              updateDraft(d => ({
-                                ...d,
-                                pieces: d.pieces.map((pc, idx) =>
-                                  idx === i ? { ...pc, value: e.target.value } : pc
-                                ),
-                              }))
-                            }
-                            className="h-8 border-primary/30 bg-accent/60 px-1 text-center text-xs font-semibold text-primary"
-                          />
+                              <SelectTrigger
+                                size="sm"
+                                aria-label={`${slotNames[i]}主词条类型`}
+                                className="h-8 gap-0.5 border-primary/30 bg-accent/60 px-1.5 text-[11.5px] font-semibold text-primary [&_svg]:size-3.5"
+                              >
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {mains.map(([k, label]) => (
+                                  <SelectItem key={k} value={k}>
+                                    {label.replace(' %', '%')}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <Input
+                              type="number"
+                              aria-label={`${slotNames[i]}主词条数值`}
+                              aria-invalid={Boolean(liveValidation.pieceMainErrors.get(i)) || undefined}
+                              min={0}
+                              max={mainOptions[i][p.main]}
+                              step="any"
+                              value={p.value}
+                              onChange={e =>
+                                updateDraft(d => ({
+                                  ...d,
+                                  pieces: d.pieces.map((pc, idx) =>
+                                    idx === i ? { ...pc, value: e.target.value } : pc
+                                  ),
+                                }))
+                              }
+                              className={cn(
+                                'h-8 border-primary/30 bg-accent/60 px-1 text-center text-xs font-semibold text-primary',
+                                liveValidation.pieceMainErrors.get(i) && 'border-destructive text-destructive'
+                              )}
+                            />
+                          </div>
+                          {liveValidation.pieceMainErrors.get(i) && (
+                            <div className="px-0.5 text-[10px] leading-tight text-destructive">
+                              {liveValidation.pieceMainErrors.get(i)}
+                            </div>
+                          )}
                         </div>
 
                         {p.subs.map(([sk, sv], j) => {
-                          const rowErr = liveValidation.errors.get(`${i}-${j}`)
+                          const rowErr = liveValidation.pieceSubErrors.get(`${i}-${j}`)
                           return (
                             <div key={j} className="space-y-0.5">
                               <div className="grid grid-cols-[minmax(0,1fr)_48px] gap-1">

@@ -1,20 +1,36 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import catalog from '../public/catalog.json' with { type: 'json' }
 import { build } from '../public/builds.ts'
 import { coverage } from '../public/mechanics.ts'
 import { initial, presets, startFlags } from '../public/settings.ts'
-import { prepare } from '../lib/config.ts'
-import { makeSlotDraft, toMemberBuild } from '../ui/src/components/calculator/CharacterEditDialog.tsx'
+import { isValidCharacterLevel, prepare } from '../lib/config.ts'
+import { makeSlotDraft, toMemberBuild, validateSlotDraft } from '../ui/src/components/calculator/CharacterEditDialog.tsx'
+import { validateBattleSettings } from '../ui/src/components/calculator/TeamDialogs.tsx'
+import { InputNumber } from '../ui/src/components/ui/input-number.tsx'
+import {
+  CS_BURST_SPARKS,
+  CS_MAX_GRADIENT,
+  ConstellationSlider,
+  constellationAccentColor,
+  constellationFillGradient,
+  constellationMotionEnergy,
+  shouldBurstIntoMax,
+} from '../ui/src/components/ui/constellation-slider.tsx'
 import { TeamCards } from '../ui/src/components/calculator/TeamCards.tsx'
 import {
   TimelineView,
   computeRowCoverage,
+  describeRowScope,
+  filterUnpinnedRows,
   hitsMatchingEffect,
   matchHitEffects,
   pickSpanJumpFrame,
+  summarizeRowDetail,
 } from '../ui/src/components/calculator/TimelineView.tsx'
 import {
   MIN_SPAN_FRAMES,
@@ -127,6 +143,13 @@ test('computeRowCoverage distinguishes always-on, gapped, low-uptime, and trigge
   assert.equal(lowUptime.isAlwaysOn, false)
   assert.equal(lowUptime.uptimePct, 50)
 
+  const sampleRows = [{ rowKey: 'a' }, { rowKey: 'b' }, { rowKey: 'c' }]
+  assert.equal(filterUnpinnedRows(sampleRows, new Set()), sampleRows)
+  assert.deepEqual(filterUnpinnedRows(sampleRows, new Set(['b'])), [
+    { rowKey: 'a' },
+    { rowKey: 'c' },
+  ])
+
   const triggerOnly = computeRowCoverage(
     [
       { start: 60, end: 61, instant: true },
@@ -138,6 +161,116 @@ test('computeRowCoverage distinguishes always-on, gapped, low-uptime, and trigge
   assert.equal(triggerOnly.isAlwaysOn, false)
   assert.equal(triggerOnly.instantCount, 2)
   assert.equal(triggerOnly.uptimePct, 0)
+})
+
+test('describeRowScope classifies full-team, on-field, off-field, teammates, self, and skips non-applicable rows', () => {
+  const active = [
+    { index: 0, start: 0, end: 300 },
+    { index: 1, start: 300, end: 600 },
+    { index: 2, start: 600, end: 900 },
+    { index: 3, start: 900, end: 1200 },
+  ]
+  // Full party (Noblesse 4pc)
+  assert.equal(
+    describeRowScope(
+      {
+        kind: 'set',
+        source: 2,
+        items: [0, 1, 2, 3].map(r => ({ recipient: r, start: 100, end: 820 })),
+      },
+      party,
+      active
+    ),
+    '全队'
+  )
+  // On-field rotating buff with brief swap residual (Bennett field)
+  assert.equal(
+    describeRowScope(
+      {
+        kind: 'skill',
+        source: 2,
+        items: [
+          { recipient: 0, start: 0, end: 330 },
+          { recipient: 1, start: 300, end: 630 },
+          { recipient: 2, start: 600, end: 930 },
+        ],
+      },
+      party,
+      active
+    ),
+    '前台角色'
+  )
+  // Off-field multi-character buff
+  assert.equal(
+    describeRowScope(
+      {
+        kind: 'skill',
+        source: 0,
+        items: [
+          { recipient: 1, start: 0, end: 300 },
+          { recipient: 2, start: 0, end: 300 },
+          { recipient: 2, start: 300, end: 600 },
+          { recipient: 3, start: 300, end: 600 },
+        ],
+      },
+      party,
+      active
+    ),
+    '后台角色'
+  )
+  // Teammates-only buff (all 3 except source)
+  assert.equal(
+    describeRowScope(
+      {
+        kind: 'skill',
+        source: 0,
+        items: [1, 2, 3].map(r => ({ recipient: r, start: 0, end: 600 })),
+      },
+      party,
+      active
+    ),
+    '其余队友'
+  )
+  assert.equal(
+    describeRowScope(
+      {
+        kind: 'skill',
+        source: 0,
+        items: [1, 2, 3].map(r => ({ recipient: r, start: 0, end: 300 })),
+      },
+      party,
+      active
+    ),
+    '后台队友'
+  )
+  // Self buffs: on-field, off-field, mixed
+  assert.equal(
+    describeRowScope({ kind: 'set', source: 0, items: [{ recipient: 0, start: 50, end: 250 }] }, party, active),
+    '自身（前台）'
+  )
+  assert.equal(
+    describeRowScope({ kind: 'set', source: 0, items: [{ recipient: 0, start: 400, end: 800 }] }, party, active),
+    '自身（后台）'
+  )
+  assert.equal(
+    describeRowScope({ kind: 'weapon', source: 0, items: [{ recipient: 0, start: 100, end: 500 }] }, party, active),
+    '自身'
+  )
+  // Specific teammate buff
+  const recName = party[1].name
+  assert.equal(
+    describeRowScope({ kind: 'weapon', source: 0, items: [{ recipient: 1, start: 320, end: 500 }] }, party, active),
+    `前台 · ${recName}`
+  )
+  assert.equal(
+    describeRowScope({ kind: 'weapon', source: 0, items: [{ recipient: 1, start: 100, end: 500 }] }, party, active),
+    recName
+  )
+  // Non-applicable: enemy debuff, shield, instant weapon proc, ledger rows
+  assert.equal(describeRowScope({ kind: 'skill', source: 1, items: [{ recipient: null, target: 1, start: 0, end: 600 }] }, party, active), '')
+  assert.equal(describeRowScope({ kind: 'skill', source: 1, shield: true, items: [{ recipient: 0, start: 0, end: 600 }] }, party, active), '')
+  assert.equal(describeRowScope({ kind: 'weapon', source: 1, items: [{ recipient: 1, start: 40, end: 41 }] }, party, active), '')
+  assert.equal(describeRowScope({ kind: 'energy', source: 1, items: [{ recipient: 1, start: 0, end: 600 }] }, party, active), '')
 })
 
 test('timeline renders full-width Scheme C layout with always-on bar, counts, and open active effects', () => {
@@ -175,6 +308,7 @@ test('timeline renders full-width Scheme C layout with always-on bar, counts, an
   assert.match(html, /实时面板/)
   assert.match(html, /全部<span[^>]*>2<\/span>/)
   assert.match(html, /雪鹄之梦/)
+  assert.ok(attributes(html, 'button.fx-name', 'title').every(v => v == null))
 })
 
 test('timeline drag pan and wheel zoom preserve cursor anchor and clamp within simulation bounds', () => {
@@ -449,4 +583,220 @@ test('editing another character after swapping teammates preserves valid unlocks
   cynoSlots[1].draft.cons = '6'
   savedCynoTeam = savedCynoTeam.map((m, i) => toMemberBuild(cynoSlots[i], m, catalog))
   assert.deepEqual(savedCynoTeam[0].unlocks, { revelation: false })
+})
+
+test('summarizeRowDetail combines multi-element shred details without duplicating decaying single-key buffs', () => {
+  const xilonenRow = {
+    items: [
+      { key: 'xilonen-e-shred-cryo', detail: '冰抗性 -33%', start: 90, end: 990 },
+      { key: 'xilonen-e-shred-pyro', detail: '火抗性 -33%', start: 90, end: 990 },
+    ],
+  }
+  assert.equal(summarizeRowDetail(xilonenRow, 300, false), '冰抗性 -33% · 火抗性 -33%')
+  assert.equal(summarizeRowDetail(xilonenRow, 1200, false), '冰抗性 -33% · 火抗性 -33%')
+
+  const citlaliRow = {
+    items: [
+      { key: 'citlali-a1-hydro', detail: '水抗性 -20%', start: 240, end: 960 },
+      { key: 'citlali-a1-pyro', detail: '火抗性 -20%', start: 240, end: 960 },
+    ],
+  }
+  assert.equal(summarizeRowDetail(citlaliRow, 472, false), '水抗性 -20% · 火抗性 -20%')
+  assert.equal(summarizeRowDetail(citlaliRow, 0, false), '水抗性 -20% · 火抗性 -20%')
+
+  const mavuikaA4Row = {
+    items: [
+      { key: 'mavuika-a4-buff', detail: '伤害加成 +40%', start: 400, end: 460 },
+      { key: 'mavuika-a4-buff', detail: '伤害加成 +38%', start: 460, end: 520 },
+      { key: 'mavuika-a4-buff', detail: '伤害加成 +36%', start: 520, end: 580 },
+    ],
+  }
+  assert.equal(summarizeRowDetail(mavuikaA4Row, 472, false), '伤害加成 +38%')
+  assert.equal(summarizeRowDetail(mavuikaA4Row, 0, false), '伤害加成 +40%')
+
+  assert.equal(summarizeRowDetail(xilonenRow, 300, true), '冰抗性 -33%')
+  assert.equal(summarizeRowDetail({ detail: '默认说明', items: [] }, 300, false), '默认说明')
+
+  // Upgrades legacy cached Favonius and Noblesse 2pc strings on the fly
+  const favRow = {
+    items: [{ key: 'favoniussword', source: 1, start: 43, end: 44, detail: '瞬时触发 · 产生微粒' }],
+  }
+  assert.equal(
+    summarizeRowDetail(favRow, 43, false, [
+      { type: 'particle', key: 'favonius-xilonen', source: 1, produced: 43, count: 3, element: 'none' },
+    ]),
+    '瞬时触发 · 产生 3 颗无色微粒'
+  )
+  assert.equal(summarizeRowDetail(favRow, 43, false), '瞬时触发 · 产生 3 颗无色微粒')
+
+  const nob2Row = {
+    items: [{ key: 'nob-2pc', detail: '伤害加成 +20%', start: 201, end: 202 }],
+  }
+  assert.equal(summarizeRowDetail(nob2Row, 201, false), '元素爆发伤害加成 +20%')
+})
+
+test('isValidCharacterLevel and prepare enforce 1-90, 95, 100', () => {
+  for (const lvl of [1, 20, 80, 90, 95, 100]) {
+    assert.equal(isValidCharacterLevel(lvl), true, `expected ${lvl} valid`)
+  }
+  for (const lvl of [0, -1, 91, 94, 96, 99, 101, 89.5, Number.NaN]) {
+    assert.equal(isValidCharacterLevel(lvl), false, `expected ${lvl} invalid`)
+  }
+  const state = initial(catalog, '火神融化')
+  state.team[0].level = 95
+  assert.match(prepare(state).base, /mavuika char lvl=95\/100/)
+  state.team[0].level = 100
+  assert.match(prepare(state).base, /mavuika char lvl=100\/100/)
+  state.team[0].level = 93
+  assert.throws(() => prepare(state), /角色等级应为 1 到 90 的整数，或 95、100/)
+})
+
+test('validateSlotDraft checks level, hp, cons, talents, weapon, refine and artifacts', () => {
+  const bennett = character('bennett')!
+  const skyward = catalog.weapons.find(w => w.id === 'skywardblade')!
+  const dull = catalog.weapons.find(w => w.id === 'dullblade')!
+  const baseBuild = build(bennett, catalog)
+  const validSlot = makeSlotDraft(baseBuild, bennett.id)
+  assert.equal(validateSlotDraft(validSlot, bennett, skyward).firstError, '')
+
+  const withDraft = (patch: Record<string, any>) => ({
+    ...validSlot,
+    draft: { ...validSlot.draft, ...patch },
+  })
+
+  // Level 1-90, 95, 100
+  assert.equal(validateSlotDraft(withDraft({ level: '95' }), bennett, skyward).firstError, '')
+  assert.equal(validateSlotDraft(withDraft({ level: '100' }), bennett, skyward).firstError, '')
+  assert.ok(validateSlotDraft(withDraft({ level: '93' }), bennett, skyward).fields.level)
+  assert.ok(validateSlotDraft(withDraft({ level: '105' }), bennett, skyward).fields.level)
+
+  // HP %
+  assert.ok(validateSlotDraft(withDraft({ hp: '0' }), bennett, skyward).fields.hp)
+  assert.ok(validateSlotDraft(withDraft({ hp: '101' }), bennett, skyward).fields.hp)
+
+  // Cons (standard + Aloy)
+  assert.ok(validateSlotDraft(withDraft({ cons: '7' }), bennett, skyward).fields.cons)
+  const aloy = character('aloy')!
+  const aloySlot = makeSlotDraft(build(aloy, catalog), aloy.id)
+  assert.ok(validateSlotDraft({ ...aloySlot, draft: { ...aloySlot.draft, cons: '1' } }, aloy, catalog.weapons.find(w => w.id === aloySlot.draft.weapon)!).fields.cons)
+
+  // Talents 1-10
+  assert.ok(validateSlotDraft(withDraft({ talents: ['0', '9', '9'] }), bennett, skyward).fields.talents[0])
+  assert.ok(validateSlotDraft(withDraft({ talents: ['9', '11', '9'] }), bennett, skyward).fields.talents[1])
+
+  // Weapon level (90 for 5-star, 70 for 1-2 star)
+  assert.ok(validateSlotDraft(withDraft({ weaponLevel: '91' }), bennett, skyward).fields.weaponLevel)
+  assert.ok(validateSlotDraft(withDraft({ weaponLevel: '71' }), bennett, dull).fields.weaponLevel)
+
+  // Refine 1-5
+  assert.ok(validateSlotDraft(withDraft({ refine: '6' }), bennett, skyward).fields.refine)
+  assert.ok(validateSlotDraft(withDraft({ refine: '0' }), bennett, skyward).fields.refine)
+
+  // Artifact main stat out of range & negative/NaN substat
+  const badMainPieces = structuredClone(validSlot.draft.pieces)
+  badMainPieces[0].value = 99999
+  assert.ok(validateSlotDraft(withDraft({ pieces: badMainPieces }), bennett, skyward).pieceMainErrors.has(0))
+
+  const badSubPieces = structuredClone(validSlot.draft.pieces)
+  badSubPieces[0].subs[0][1] = -5
+  assert.ok(validateSlotDraft(withDraft({ pieces: badSubPieces }), bennett, skyward).pieceSubErrors.has('0-0'))
+
+  const nanSubPieces = structuredClone(validSlot.draft.pieces)
+  nanSubPieces[0].subs[0][1] = ''
+  assert.ok(validateSlotDraft(withDraft({ pieces: nanSubPieces }), bennett, skyward).pieceSubErrors.has('0-0'))
+})
+
+test('validateBattleSettings checks duration, delay, particleDelay, enemyLvl, spacing and resistance', () => {
+  const baseForm = {
+    duration: '60',
+    delay: '12',
+    particleDelay: '100',
+    particles: '0',
+    enemyLvl: '100',
+    count: '2',
+    spacing: '1.5',
+    res: { pyro: '10', hydro: '10', electro: '10', cryo: '10', dendro: '10', anemo: '10', geo: '10', physical: '10' },
+  }
+  assert.equal(validateBattleSettings(baseForm).firstError, '')
+  assert.ok(validateBattleSettings({ ...baseForm, duration: '15' }).errors.duration)
+  assert.ok(validateBattleSettings({ ...baseForm, delay: '61' }).errors.delay)
+  assert.ok(validateBattleSettings({ ...baseForm, particleDelay: '0' }).errors.particleDelay)
+  assert.ok(validateBattleSettings({ ...baseForm, enemyLvl: '201' }).errors.enemyLvl)
+  assert.ok(validateBattleSettings({ ...baseForm, spacing: '1.2' }).errors.spacing)
+  assert.ok(validateBattleSettings({ ...baseForm, count: '1', spacing: '1.0' }).errors.spacing === undefined)
+  assert.ok(validateBattleSettings({ ...baseForm, res: { ...baseForm.res, pyro: '301' } }).resErrors.pyro)
+  assert.ok(validateBattleSettings({ ...baseForm, res: { ...baseForm.res, cryo: '-101' } }).resErrors.cryo)
+})
+
+test('InputNumber and ConstellationSlider render expected controls and starry track', () => {
+  const numHtml = renderToStaticMarkup(
+    createElement(InputNumber, {
+      id: 'test-talent',
+      'aria-label': '元素战技',
+      min: 1,
+      max: 10,
+      value: '10',
+      onValueChange: () => {},
+    })
+  )
+  assert.match(numHtml, /减少元素战技/)
+  assert.match(numHtml, /增加元素战技/)
+  assert.match(numHtml, /disabled=""/)
+
+  // Pure helper contracts matching canvas-agent's ThinkingEffortSlider
+  assert.ok(constellationFillGradient(0, 6).includes('hsl(208 100% 62%)'))
+  assert.notEqual(constellationFillGradient(2, 6), constellationFillGradient(0, 6))
+  assert.equal(constellationFillGradient(6, 6), CS_MAX_GRADIENT)
+  assert.equal(constellationAccentColor(6, 6), '#8b5cf6')
+  assert.equal(constellationAccentColor(3, 6), '#2563eb')
+  assert.equal(constellationMotionEnergy(0), 1)
+  assert.equal(constellationMotionEnergy(0.5), 1.45)
+  assert.equal(constellationMotionEnergy(1), 1.9)
+  assert.equal(shouldBurstIntoMax(5, 6, 6), true)
+  assert.equal(shouldBurstIntoMax(6, 6, 6), false)
+  assert.equal(shouldBurstIntoMax(6, 5, 6), false)
+  assert.equal(CS_BURST_SPARKS.length, 16)
+  assert.ok(Math.min(...CS_BURST_SPARKS.map(s => s.x)) < 0 && Math.max(...CS_BURST_SPARKS.map(s => s.x)) > 0)
+  assert.ok(Math.min(...CS_BURST_SPARKS.map(s => s.y)) < 0 && Math.max(...CS_BURST_SPARKS.map(s => s.y)) > 0)
+
+  const midHtml = renderToStaticMarkup(
+    createElement(ConstellationSlider, {
+      'aria-label': '命座等级',
+      value: 3,
+      max: 6,
+      onValueChange: () => {},
+    })
+  )
+  assert.match(midHtml, /type="range"/)
+  assert.match(midHtml, /cs-slider-fill/)
+  assert.match(midHtml, /cs-slider-thumb/)
+  assert.match(midHtml, /cs-slider-stars-a/)
+  assert.match(midHtml, /cs-slider-stars-b/)
+  assert.match(midHtml, /cs-slider-stars-c/)
+  assert.match(midHtml, /cs-slider-stop-pill/)
+  assert.match(midHtml, /data-max-tier="false"/)
+  assert.match(midHtml, /--cs-slider-energy:1\.45/)
+  assert.doesNotMatch(midHtml, /cs-slider-burst/)
+
+  const maxHtml = renderToStaticMarkup(
+    createElement(ConstellationSlider, {
+      'aria-label': '命座等级',
+      value: 6,
+      max: 6,
+      onValueChange: () => {},
+    })
+  )
+  assert.match(maxHtml, /data-max-tier="true"/)
+  assert.match(maxHtml, /--cs-slider-energy:1\.9/)
+  assert.match(maxHtml, /#a855f7/)
+  // Initial render on C6 must stay quiet (burst only fires on climb)
+  assert.doesNotMatch(maxHtml, /cs-slider-burst/)
+
+  const css = readFileSync(resolve(import.meta.dir, '../ui/src/styles/shadcn.css'), 'utf8')
+  assert.match(css, /\.cs-slider-fill/)
+  assert.match(css, /@keyframes cs-slider-star-drift/)
+  assert.match(css, /@keyframes cs-slider-star-drift-b/)
+  assert.match(css, /@keyframes cs-slider-star-drift-c/)
+  assert.match(css, /@keyframes cs-slider-burst-spark/)
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
 })
