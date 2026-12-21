@@ -35,7 +35,10 @@ export function transformFunctionTable(bytes: Uint8Array, table: number, count: 
     view.setUint32(at, next, true)
     return decode ? next : value
   }
-  let pc = 0, offset = 0, entry = 0, name = 0
+  let pc = 0,
+    offset = 0,
+    entry = 0,
+    name = 0
   let nextRow = table + count * 8 + 4
   for (let i = 0; i < count; i++) {
     const at = table + 8 * i
@@ -56,7 +59,7 @@ export function transformFunctionTable(bytes: Uint8Array, table: number, count: 
 export function assemble(core: Uint8Array, parts: Uint8Array[], formulas?: typeof formulaData) {
   const header = new DataView(core.buffer, core.byteOffset, core.byteLength)
   const base = core.subarray(16)
-  const patches: { at: number, remove: number, code: Uint8Array }[] = []
+  const patches: { at: number; remove: number; code: Uint8Array }[] = []
   let delta = 0
   for (const part of parts) {
     const data = new DataView(part.buffer, part.byteOffset, part.byteLength)
@@ -68,7 +71,7 @@ export function assemble(core: Uint8Array, parts: Uint8Array[], formulas?: typeo
       else if (kind === 'weapon') formulas.weapons[id] = value
       else throw Error('未识别的伤害数据')
     }
-    for (let p = start; p < part.length;) {
+    for (let p = start; p < part.length; ) {
       const at = data.getUint32(p, true)
       const remove = data.getUint32(p + 4, true)
       const length = data.getUint32(p + 8, true)
@@ -80,7 +83,8 @@ export function assemble(core: Uint8Array, parts: Uint8Array[], formulas?: typeo
     }
   }
   const result = new Uint8Array(base.length + delta)
-  let src = 0, dest = 0
+  let src = 0,
+    dest = 0
   for (const { at, remove, code } of patches.sort((a, b) => a.at - b.at)) {
     if (at < src) throw Error('WASM 分片重叠')
     result.set(base.subarray(src, at), dest)
@@ -96,11 +100,13 @@ export function assemble(core: Uint8Array, parts: Uint8Array[], formulas?: typeo
 }
 
 export async function compileTeam(runtime: WasmRuntime, input: any, formulas: typeof formulaData) {
-  const [core, ...pieces] = await Promise.all(['core', ...teamParts(input)].map(async key => {
-    if (!/^[a-z0-9-]+$/.test(key)) throw Error('无效的 WASM 分片名称')
-    const res = await fetch('/axis-parts/' + runtime.buildId + '/' + key + '.bin')
-    if (!res.ok) throw Error('无法加载 ' + key + '，请刷新后重试')
-    return new Uint8Array(await res.arrayBuffer())
-  }))
+  const [core, ...pieces] = await Promise.all(
+    ['core', ...teamParts(input)].map(async (key) => {
+      if (!/^[a-z0-9-]+$/.test(key)) throw Error('无效的 WASM 分片名称')
+      const res = await fetch('/axis-parts/' + runtime.buildId + '/' + key + '.bin')
+      if (!res.ok) throw Error('无法加载 ' + key + '，请刷新后重试')
+      return new Uint8Array(await res.arrayBuffer())
+    }),
+  )
   return WebAssembly.compile(assemble(core, pieces, formulas))
 }

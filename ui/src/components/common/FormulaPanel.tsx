@@ -16,9 +16,9 @@ const states = {
 
 const shortFmt = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
 const coeffFmt = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 4 })
-const amount = n => (Number.isFinite(n) ? shortFmt.format(n) : '—')
-const display = n => (Number.isFinite(n) ? number(n) : '—')
-const pct = n => number(n * 100) + '%'
+const amount = (n) => (Number.isFinite(n) ? shortFmt.format(n) : '—')
+const display = (n) => (Number.isFinite(n) ? number(n) : '—')
+const pct = (n) => number(n * 100) + '%'
 const attributes = {
   hp: '生命上限',
   atk: '攻击力',
@@ -27,30 +27,19 @@ const attributes = {
   heal: '累计治疗量',
 }
 const signed = (n, isPercent) => (n > 0 ? '+' : '') + (isPercent ? pct(n) : number(n))
-const factorText = ({ op, operand }) =>
-  op + (op === '×' ? coeffFmt : shortFmt).format(operand.value)
+const factorText = ({ op, operand }) => op + (op === '×' ? coeffFmt : shortFmt).format(operand.value)
 
 function sourceMath(f) {
   if (!f) return ''
   const count =
-    f.stacks == null
-      ? ''
-      : (f.unit === '精炼' ? '精' + number(f.stacks) : number(f.stacks) + ' 战意') + ' × '
+    f.stacks == null ? '' : (f.unit === '精炼' ? '精' + number(f.stacks) : number(f.stacks) + ' 战意') + ' × '
   const rate = pct(f.rate)
   if (f.stat) return `${number(f.value)} ${attributes[f.stat]} × ${count}${rate}`
   const sum = count + rate + (f.extra ? ' + ' + pct(f.extra) : '')
   return f.factor === 1 ? sum : `(${sum}) × ${number(f.factor)}`
 }
 
-export function FormulaPreviewLine({
-  hit,
-  names,
-  onDetail,
-}: {
-  hit: any
-  names: any
-  onDetail?: () => void
-}) {
+export function FormulaPreviewLine({ hit, names, onDetail }: { hit: any; names: any; onDetail?: () => void }) {
   const r: any = useMemo(() => damageFormula(hit, names), [hit, names])
   const compact = r.stages
     .reduce((v, s) => (s.op === '+' ? '(' + v + ' ' + factorText(s) + ')' : v + ' ' + factorText(s)), '')
@@ -105,7 +94,7 @@ function InlineExpr({ term, stageIndex, activeRef, onHoverRef, onLeaveRef }) {
       onMouseLeave={onLeaveRef}
       className={cn(
         'rounded px-0.5 transition-colors',
-        linked && 'bg-[#ffedba] text-[#763b00] shadow-[inset_0_-2px_#d48d33]'
+        linked && 'bg-[#ffedba] text-[#763b00] shadow-[inset_0_-2px_#d48d33]',
       )}
     >
       {term.text}
@@ -117,16 +106,10 @@ function TokenNodes({ term, stageIndex, activeRef, onSelectRef, onHoverRef, onLe
   if (term.parts) {
     return (
       <>
-        {term.op === '+' && (
-          <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">(</i>
-        )}
+        {term.op === '+' && <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">(</i>}
         {term.parts.map((p, idx) => (
           <React.Fragment key={idx}>
-            {idx > 0 && (
-              <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">
-                {term.op}
-              </i>
-            )}
+            {idx > 0 && <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">{term.op}</i>}
             <TokenNodes
               term={p}
               stageIndex={stageIndex}
@@ -137,9 +120,7 @@ function TokenNodes({ term, stageIndex, activeRef, onSelectRef, onHoverRef, onLe
             />
           </React.Fragment>
         ))}
-        {term.op === '+' && (
-          <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">)</i>
-        )}
+        {term.op === '+' && <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">)</i>}
       </>
     )
   }
@@ -164,9 +145,7 @@ function TokenNodes({ term, stageIndex, activeRef, onSelectRef, onHoverRef, onLe
         'cursor-pointer rounded-md px-1.5 py-0.5 text-left leading-snug transition-colors',
         'hover:bg-[#ffedba] hover:text-[#763b00] hover:shadow-[inset_0_-2px_#d48d33]',
         'focus-visible:outline-none focus-visible:bg-[#ffedba] focus-visible:text-[#763b00]',
-        linked
-          ? 'bg-[#ffedba] text-[#763b00] shadow-[inset_0_-2px_#d48d33]'
-          : 'text-[#1b3e54]'
+        linked ? 'bg-[#ffedba] text-[#763b00] shadow-[inset_0_-2px_#d48d33]' : 'text-[#1b3e54]',
       )}
     >
       <span className={cn('block text-[11px] font-medium', linked ? 'text-inherit' : 'text-[#507082]')}>
@@ -203,9 +182,7 @@ function StepBlock({ step, stageIndex, activeRef, onHoverRef, onLeaveRef }) {
               <span className="flex-1 min-w-[160px]">
                 {item.who}
                 {item.formula && (
-                  <small className="mt-0.5 block text-[11px] text-[#526d7e]">
-                    {sourceMath(item.formula)}
-                  </small>
+                  <small className="mt-0.5 block text-[11px] text-[#526d7e]">{sourceMath(item.formula)}</small>
                 )}
               </span>
               <b className="ml-auto rounded px-1 transition-colors group-hover:bg-[#ffedba] group-hover:text-[#763b00]">
@@ -234,7 +211,7 @@ function StepBlock({ step, stageIndex, activeRef, onHoverRef, onLeaveRef }) {
         onMouseLeave={onLeaveRef}
         className={cn(
           'border-t border-[#e3ebee] px-3 py-2 text-xs transition-colors',
-          linked && 'bg-[#fffaec] shadow-[inset_3px_0_#de982d]'
+          linked && 'bg-[#fffaec] shadow-[inset_3px_0_#de982d]',
         )}
       >
         <CollapsibleTrigger className="flex w-full cursor-pointer items-center gap-1.5 text-left">
@@ -269,7 +246,7 @@ function StepBlock({ step, stageIndex, activeRef, onHoverRef, onLeaveRef }) {
       onBlur={onLeaveRef}
       className={cn(
         'border-t border-[#e3ebee] px-3 py-2 text-xs transition-colors focus-visible:outline-none',
-        linked && 'bg-[#fffaec] shadow-[inset_3px_0_#de982d]'
+        linked && 'bg-[#fffaec] shadow-[inset_3px_0_#de982d]',
       )}
     >
       {header}
@@ -281,8 +258,12 @@ function StepBlock({ step, stageIndex, activeRef, onHoverRef, onLeaveRef }) {
 export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
   const r: any = useMemo(() => damageFormula(hit, names), [hit, names])
   const defaultStage = useMemo(
-    () => Math.max(0, r.stages.findIndex(s => s.steps.some(t => t.items || t.lines.length > 1 || t.details))),
-    [r]
+    () =>
+      Math.max(
+        0,
+        r.stages.findIndex((s) => s.steps.some((t) => t.items || t.lines.length > 1 || t.details)),
+      ),
+    [r],
   )
   const [selectedStage, setSelectedStage] = useState(defaultStage)
   const [activeRef, setActiveRef] = useState(null)
@@ -290,8 +271,8 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
   const [rawOpen, setRawOpen] = useState(false)
   const textareaRef = useRef(null)
 
-  const peak = Math.max(...r.stages.map(s => Math.abs(s.after))) || 1
-  const added = r.stages.findIndex(s => s.op === '+')
+  const peak = Math.max(...r.stages.map((s) => Math.abs(s.after))) || 1
+  const added = r.stages.findIndex((s) => s.op === '+')
   const equal = r.status === 'match' || r.status === 'partial'
   const delta = equal && Math.abs(r.delta) < 1e-7 ? 0 : r.delta
   const issue = r.status === 'partial' || r.status === 'missing' || r.status === 'mismatch'
@@ -327,19 +308,14 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
     <section
       className={cn(
         'rounded-xl border border-border/80 bg-white p-4 text-[13px] leading-relaxed text-[#213a4e]',
-        issue && 'border-[#f0cfb5]'
+        issue && 'border-[#f0cfb5]',
       )}
     >
       <div className="flex flex-wrap items-center gap-2.5">
         <b className="text-[15px] font-semibold">伤害公式 · {r.title}</b>
         <Badge variant={issue ? 'warning' : 'default'}>{states[r.status]}</Badge>
         {r.raw && (
-          <Button
-            variant="outline"
-            size="xs"
-            onClick={handleCopy}
-            className="ml-auto text-primary"
-          >
+          <Button variant="outline" size="xs" onClick={handleCopy} className="ml-auto text-primary">
             {copyState === 'copied' ? (
               <>
                 <Check className="size-3.5" />
@@ -390,17 +366,13 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
                   onMouseEnter={() => setSelectedStage(i)}
                   className={cn(
                     'flex max-w-full flex-wrap items-center gap-0.5 rounded-lg px-1 py-0.5 transition-colors',
-                    current && 'bg-[#dceeea]'
+                    current && 'bg-[#dceeea]',
                   )}
                 >
                   {i === 0 && added > 0 && (
                     <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">(</i>
                   )}
-                  {op && (
-                    <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">
-                      {op}
-                    </i>
-                  )}
+                  {op && <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">{op}</i>}
                   <TokenNodes
                     term={operand}
                     stageIndex={i}
@@ -409,9 +381,7 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
                     onHoverRef={handleHoverRef}
                     onLeaveRef={handleLeaveRef}
                   />
-                  {i === added && (
-                    <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">)</i>
-                  )}
+                  {i === added && <i className="mt-3 mx-0.5 not-italic text-[15px] font-medium text-[#546d7d]">)</i>}
                 </div>
               )
             })}
@@ -438,13 +408,11 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
                       'grid w-full cursor-pointer grid-cols-[1fr_auto_auto] items-baseline gap-x-2 gap-y-1 rounded-lg border px-2.5 py-2 text-left text-xs transition-all',
                       selected
                         ? 'border-[#81bdb4] bg-[#edf9f6] text-[#086e67]'
-                        : 'border-transparent bg-transparent text-[#29465a] hover:bg-muted/70'
+                        : 'border-transparent bg-transparent text-[#29465a] hover:bg-muted/70',
                     )}
                   >
                     <span className="font-medium">{label}</span>
-                    <span className="font-medium text-[#4f697a]">
-                      {op ? factorText({ op, operand }) : ''}
-                    </span>
+                    <span className="font-medium text-[#4f697a]">{op ? factorText({ op, operand }) : ''}</span>
                     <b title={number(after)} className="text-[13px] font-semibold">
                       {amount(after)}
                     </b>
@@ -452,13 +420,13 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
                       aria-hidden="true"
                       className={cn(
                         'col-span-full h-1.5 w-full overflow-hidden rounded-full',
-                        selected ? 'bg-[#d6ece8]' : 'bg-[#eaf0f2]'
+                        selected ? 'bg-[#d6ece8]' : 'bg-[#eaf0f2]',
                       )}
                     >
                       <span
                         className={cn(
                           'block h-full rounded-full transition-all',
-                          isLast || selected ? 'bg-[#11847c]' : 'bg-[#7c9eb1]'
+                          isLast || selected ? 'bg-[#11847c]' : 'bg-[#7c9eb1]',
                         )}
                         style={{ width: `${width}%` }}
                       />
@@ -533,7 +501,7 @@ export function FormulaPanel({ hit, names }: { hit: any; names: any }) {
                 readOnly
                 spellCheck={false}
                 value={r.raw}
-                onClick={e => e.currentTarget.select()}
+                onClick={(e) => e.currentTarget.select()}
               />
               <div>图中数字已简写，复算与复制使用未舍入的数值。可直接粘贴到表格。</div>
             </CollapsibleContent>

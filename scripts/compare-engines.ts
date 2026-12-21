@@ -24,10 +24,20 @@ const observerHashes = {
 
 export const sha256Text = (text: string) => createHash('sha256').update(text).digest('hex')
 export function parsePartyFromConfig(config: string) {
-  const map = new Map<string, { id: string; weapon?: string; sets: string[]; cons?: number; level?: number; element?: string; name?: string }>()
+  const map = new Map<
+    string,
+    { id: string; weapon?: string; sets: string[]; cons?: number; level?: number; element?: string; name?: string }
+  >()
   for (const [, id, lvlStr, consStr] of config.matchAll(/^([a-z0-9]+) char lvl=(\d+)\/\d+ cons=(\d+)/gm)) {
-    const meta = catalog.characters.find(c => c.id === id)
-    map.set(id, { id, sets: [], cons: Number(consStr), level: Number(lvlStr), element: meta?.element, name: meta?.name ?? id })
+    const meta = catalog.characters.find((c) => c.id === id)
+    map.set(id, {
+      id,
+      sets: [],
+      cons: Number(consStr),
+      level: Number(lvlStr),
+      element: meta?.element,
+      name: meta?.name ?? id,
+    })
   }
   for (const [, id, kind, gear] of config.matchAll(/^([a-z0-9]+) add (weapon|set)="([a-z0-9]+)"/gm)) {
     const row = map.get(id)
@@ -69,13 +79,18 @@ export function loadCases(dir = frozenDir) {
     const g = standard.get(id)
     const name = row['队伍']
     const originalRoute = row['原路由'] === '标准' ? 'standard' : 'kqm'
-    if (!k || !name || (g ? (g.team !== name || originalRoute !== 'standard') : row['原路由'] !== 'KQM'))
+    if (!k || !name || (g ? g.team !== name || originalRoute !== 'standard' : row['原路由'] !== 'KQM'))
       throw Error(`冻结队伍与参考记录不符 ${id}`)
     const config = readFileSync(join(dir, 'inputs', id + '.txt'), 'utf8')
     const sha256 = sha256Text(config)
     if (sha256 !== k['输入SHA256']) throw Error(`输入哈希不匹配 ${id}`)
     return {
-      id, name, originalRoute, config, sha256, team: parsePartyFromConfig(config),
+      id,
+      name,
+      originalRoute,
+      config,
+      sha256,
+      team: parsePartyFromConfig(config),
       standard: g ? baseline(g.mean, g.sd, g.hits) : null,
       kqm: baseline(k['参考均值'], k['参考标准差'], k['参考命中']),
     }
@@ -126,8 +141,7 @@ async function replayAt(path: string, config: string, seed: number, archived = f
     const args = archived ? [String(seed)] : ['replay', String(seed)]
     await exec(resolve(path), args, { cwd: dir, timeout: 45000, windowsHide: true })
     const trace = JSON.parse(await readFile(join(dir, 'trace.json'), 'utf8'))
-    if ((!archived && trace.seed !== String(seed)) || !trace.logs?.length)
-      throw Error('回放记录缺失或种子不符')
+    if ((!archived && trace.seed !== String(seed)) || !trace.logs?.length) throw Error('回放记录缺失或种子不符')
     return trace
   } finally {
     await rm(dir, { recursive: true, force: true })
@@ -139,7 +153,7 @@ export function runObserverSeed(axisPath: string, config: string, seed = 1) {
 }
 
 function contextAround(events: any[], frame: number, radius = 4) {
-  let pivot = events.findIndex(e => e.frame >= frame)
+  let pivot = events.findIndex((e) => e.frame >= frame)
   if (pivot < 0) pivot = events.length
   return {
     before: events.slice(Math.max(0, pivot - radius), pivot),
@@ -164,9 +178,7 @@ function normalizeCooldownType(actionName: string): string {
 }
 
 function readBurstStateEnteringFrame(trace: any, charIndex: number, checkFrame: number): any | null {
-  const sameFrameDecision = (trace.decisions ?? []).find(
-    (d: any) => d.index === charIndex && d.frame === checkFrame
-  )
+  const sameFrameDecision = (trace.decisions ?? []).find((d: any) => d.index === charIndex && d.frame === checkFrame)
   if (sameFrameDecision) return sameFrameDecision
 
   const series = trace.bursts?.[charIndex]
@@ -191,7 +203,7 @@ export function inspectActionResources(
   trace: any,
   charIndex: number,
   actionName: string,
-  checkFrame: number
+  checkFrame: number,
 ): ActionResourceSnapshot {
   const cdType = normalizeCooldownType(actionName)
   const burstSnap = readBurstStateEnteringFrame(trace, charIndex, checkFrame)
@@ -208,12 +220,11 @@ export function inspectActionResources(
   let cdLeft = 0
   let charges = 1
   if (cdEvt) {
-    const queueHead = cdEvt.logs?.cooldown_queue
-      ? Number(String(cdEvt.logs.cooldown_queue).split(',')[0]) || 0
-      : 0
+    const queueHead = cdEvt.logs?.cooldown_queue ? Number(String(cdEvt.logs.cooldown_queue).split(',')[0]) || 0 : 0
     const rawDur = typeof cdEvt.logs?.expiry === 'number' ? cdEvt.logs.expiry : queueHead
     const expiryFrame = rawDur > 0 ? cdEvt.frame + rawDur : 0
-    charges = typeof cdEvt.logs?.charges_remain === 'number' ? cdEvt.logs.charges_remain : expiryFrame > checkFrame ? 0 : 1
+    charges =
+      typeof cdEvt.logs?.charges_remain === 'number' ? cdEvt.logs.charges_remain : expiryFrame > checkFrame ? 0 : 1
     if (charges === 0 && expiryFrame > 0 && expiryFrame <= checkFrame) charges = 1
     cdLeft = charges > 0 ? 0 : Math.max(0, expiryFrame - checkFrame)
   }
@@ -258,19 +269,18 @@ function timeline(trace: any, team: any[]) {
   const events: any[] = []
   let action = 0
   let hit = 0
-  for (const {event, frame, char_index: index, logs, msg} of trace.logs) {
+  for (const { event, frame, char_index: index, logs, msg } of trace.logs) {
     if (!logs) continue
     if (event === 'energy') {
-      events.push({kind: event, frame, index, ability: msg, logs})
+      events.push({ kind: event, frame, index, ability: msg, logs })
     } else if (Number.isInteger(index) && index >= 0) {
-      if (event === 'action' && logs.action)
-        events.push({kind: event, ...sample.actions[action++]})
+      if (event === 'action' && logs.action) events.push({ kind: event, ...sample.actions[action++] })
       if (event === 'damage' && logs.target > 0 && !('damage_pre_shield' in logs) && Number.isFinite(logs.damage))
-        events.push({kind: event, ...sample.hits[hit++]})
+        events.push({ kind: event, ...sample.hits[hit++] })
     }
   }
   if (action !== sample.actions.length || hit !== sample.hits.length) throw Error('回放事件数量不匹配')
-  return {events, actionCount: action, hitCount: hit}
+  return { events, actionCount: action, hitCount: hit }
 }
 
 function actionDifference(left: any, right: any, a: any, b: any, frame: number) {
@@ -278,11 +288,15 @@ function actionDifference(left: any, right: any, a: any, b: any, frame: number) 
   const checksFor = (index: number, action: string) => {
     const reference = inspectActionResources(left, index, action, frame)
     const candidate = inspectActionResources(right, index, action, frame)
-    const cause = reference.energyOk !== candidate.energyOk ? 'energy'
-      : (reference.cdLeft > 0) !== (candidate.cdLeft > 0) ? 'cooldown'
-      : (reference.charges > 0) !== (candidate.charges > 0) ? 'charges'
-      : undefined
-    return {index, action, reference, candidate, cause}
+    const cause =
+      reference.energyOk !== candidate.energyOk
+        ? 'energy'
+        : reference.cdLeft > 0 !== candidate.cdLeft > 0
+          ? 'cooldown'
+          : reference.charges > 0 !== candidate.charges > 0
+            ? 'charges'
+            : undefined
+    return { index, action, reference, candidate, cause }
   }
   let checks = checksFor(primary.index, primary.action)
   const sameMove = a && b && a.index === b.index && a.action === b.action
@@ -300,30 +314,61 @@ function actionDifference(left: any, right: any, a: any, b: any, frame: number) 
   const cause = checks.cause ?? (sameMove ? 'action_lock' : 'action_order')
   return {
     stage: checks.cause ? 'resource_cd' : sameMove ? 'action_lock' : 'action',
-    checks: {...checks, cause, castFrame: {reference: a?.frame, candidate: b?.frame}},
+    checks: { ...checks, cause, castFrame: { reference: a?.frame, candidate: b?.frame } },
   }
 }
 
 function hitDifference(a: any, b: any) {
   if (a.frame !== b.frame) return 'hit_frame'
-  if (a.index !== b.index || a.target !== b.target || a.ability !== b.ability || a.tag !== b.tag || a.element !== b.element)
+  if (
+    a.index !== b.index ||
+    a.target !== b.target ||
+    a.ability !== b.ability ||
+    a.tag !== b.tag ||
+    a.element !== b.element
+  )
     return 'hit_order'
   if (!isDeepStrictEqual(a.aura, b.aura)) return 'aura'
   if (a.reaction !== b.reaction || (a.trigger != null && b.trigger != null && a.trigger !== b.trigger))
     return 'reaction'
-  const different = (x: any, y: any, fields: string[]) =>
-    fields.some(k => !isDeepStrictEqual(x?.[k], y?.[k]))
-  const modifiers = ['def_mod','ignore_def','res','res_mod','elevation_bonus','damage_grp_mult',
-    'bonus_dmg','ele_per','amp_mult_total','react_bonus','base_dmg_bonus','react_base_dmg_bonus',
-    'em','reaction_mods','base_damage_mods','reaction_flat_mods']
+  const different = (x: any, y: any, fields: string[]) => fields.some((k) => !isDeepStrictEqual(x?.[k], y?.[k]))
+  const modifiers = [
+    'def_mod',
+    'ignore_def',
+    'res',
+    'res_mod',
+    'elevation_bonus',
+    'damage_grp_mult',
+    'bonus_dmg',
+    'ele_per',
+    'amp_mult_total',
+    'react_bonus',
+    'base_dmg_bonus',
+    'react_base_dmg_bonus',
+    'em',
+    'reaction_mods',
+    'base_damage_mods',
+    'reaction_flat_mods',
+  ]
   if (different(a.calc, b.calc, modifiers)) return 'modifiers'
   if (a.shared || b.shared) {
-    const first = a.contributors, second = b.contributors
+    const first = a.contributors,
+      second = b.contributors
     if (!first || !second || first.length !== second.length) return 'reaction'
     for (const [i, x] of first.entries()) {
       const y = second[i]
-      if (different(x, y, ['index','mult'])) return 'reaction'
-      if (different(x, y, ['em','react_bonus','base_damage_bonus','elevation','flat_dmg','reaction_mods','base_damage_mods']))
+      if (different(x, y, ['index', 'mult'])) return 'reaction'
+      if (
+        different(x, y, [
+          'em',
+          'react_bonus',
+          'base_damage_bonus',
+          'elevation',
+          'flat_dmg',
+          'reaction_mods',
+          'base_damage_mods',
+        ])
+      )
         return 'modifiers'
       if (x.crit !== y.crit || x.cr !== y.cr) return 'crit'
       if (x.cd !== y.cd) return 'crit_dmg'
@@ -340,13 +385,14 @@ function hitDifference(a: any, b: any) {
 }
 
 function firstActionDifference(reference: any, candidate: any, left: any[], right: any[]) {
-  const before = left.filter(e => e.kind === 'action')
-  const after = right.filter(e => e.kind === 'action')
+  const before = left.filter((e) => e.kind === 'action')
+  const after = right.filter((e) => e.kind === 'action')
   for (let i = 0; i < Math.max(before.length, after.length); i++) {
-    const a = before[i], b = after[i]
+    const a = before[i],
+      b = after[i]
     if (isDeepStrictEqual(a, b)) continue
     const frame = Math.min(a?.frame ?? Infinity, b?.frame ?? Infinity)
-    return {frame, ...actionDifference(reference, candidate, a, b, frame)}
+    return { frame, ...actionDifference(reference, candidate, a, b, frame) }
   }
   return null
 }
@@ -356,12 +402,15 @@ export function findFirstDivergence(reference: any, candidate: any, team: any[])
   const right = timeline(candidate, team)
   const actor = (i: number) => team[i]?.id ?? String(i)
   const counts = {
-    referenceActionCount: left.actionCount, candidateActionCount: right.actionCount,
-    referenceHitCount: left.hitCount, candidateHitCount: right.hitCount,
+    referenceActionCount: left.actionCount,
+    candidateActionCount: right.actionCount,
+    referenceHitCount: left.hitCount,
+    candidateHitCount: right.hitCount,
     firstActionDivergence: firstActionDifference(reference, candidate, left.events, right.events),
   }
   for (let i = 0; i < Math.max(left.events.length, right.events.length); i++) {
-    const a = left.events[i], b = right.events[i]
+    const a = left.events[i],
+      b = right.events[i]
     const frame = Math.min(a?.frame ?? Infinity, b?.frame ?? Infinity)
     const primary = a?.frame === frame ? a : b
     let stage: string, checks
@@ -382,17 +431,22 @@ export function findFirstDivergence(reference: any, candidate: any, team: any[])
       if (!stage) continue
     }
     return {
-      matched: false, ...counts,
+      matched: false,
+      ...counts,
       firstDivergence: {
-        frame, stage, actor: primary.index < 0 ? primary.logs?.source : actor(primary.index),
-        ability: primary.action ?? primary.ability, checks,
-        reference: a ?? null, candidate: b ?? null,
+        frame,
+        stage,
+        actor: primary.index < 0 ? primary.logs?.source : actor(primary.index),
+        ability: primary.action ?? primary.ability,
+        checks,
+        reference: a ?? null,
+        candidate: b ?? null,
         referenceContext: contextAround(left.events, frame),
         candidateContext: contextAround(right.events, frame),
       },
     }
   }
-  return {matched: true, ...counts, firstDivergence: null}
+  return { matched: true, ...counts, firstDivergence: null }
 }
 
 function checkedObserver(path: string | undefined, kind: keyof typeof observerHashes) {
@@ -402,7 +456,7 @@ function checkedObserver(path: string | undefined, kind: keyof typeof observerHa
   return digest
 }
 
-function delta(baseline: {mean: number; sd: number}, current: {mean: number; sd: number}) {
+function delta(baseline: { mean: number; sd: number }, current: { mean: number; sd: number }) {
   return {
     dps: current.mean - baseline.mean,
     percent: (current.mean / baseline.mean - 1) * 100,
@@ -410,31 +464,35 @@ function delta(baseline: {mean: number; sd: number}, current: {mean: number; sd:
   }
 }
 
-export async function compareAll(options: {
-  outDir?: string
-  onlyCases?: string[]
-  traceCases?: string[]
-  traceSeed?: number
-  standardObserver?: string
-  kqmObserver?: string
-} = {}) {
-  const {runner, version, buildId} = verifyRuntime()
+export async function compareAll(
+  options: {
+    outDir?: string
+    onlyCases?: string[]
+    traceCases?: string[]
+    traceSeed?: number
+    standardObserver?: string
+    kqmObserver?: string
+  } = {},
+) {
+  const { runner, version, buildId } = verifyRuntime()
   const artifacts = {
     axis: buildId,
     standardObserver: checkedObserver(options.standardObserver, 'standard'),
     kqmObserver: checkedObserver(options.kqmObserver, 'kqm'),
   }
   const all = loadCases()
-  const cases = all.filter(c => !options.onlyCases || options.onlyCases.includes(c.id))
+  const cases = all.filter((c) => !options.onlyCases || options.onlyCases.includes(c.id))
   const traceSeed = options.traceSeed ?? 1
-  if (!Number.isSafeInteger(traceSeed) || traceSeed < 1 || traceSeed > 160)
-    throw Error('回放种子须为 1 至 160 的整数')
-  if (!cases.length || options.onlyCases?.some(id => !cases.some(c => c.id === id)) ||
-      options.traceCases?.some(id => !cases.some(c => c.id === id)))
+  if (!Number.isSafeInteger(traceSeed) || traceSeed < 1 || traceSeed > 160) throw Error('回放种子须为 1 至 160 的整数')
+  if (
+    !cases.length ||
+    options.onlyCases?.some((id) => !cases.some((c) => c.id === id)) ||
+    options.traceCases?.some((id) => !cases.some((c) => c.id === id))
+  )
     throw Error('请使用已选范围内的两位队伍编号')
 
-  async function compare(item: typeof cases[number]) {
-    const {id, name, originalRoute, sha256, config, standard, kqm, team} = item
+  async function compare(item: (typeof cases)[number]) {
+    const { id, name, originalRoute, sha256, config, standard, kqm, team } = item
     const axis = await runBatchEngine(runner, config, 1)
     if (axis.ok === false) throw Error(`${id} ${axis.error}`)
     if (axis.n !== 160 || axis.seconds !== 60 || !Number.isFinite(axis.mean) || !Number.isFinite(axis.sd))
@@ -448,20 +506,27 @@ export async function compareAll(options: {
           throw Error(`${id} 旧版回放命中数与冻结记录不符`)
         return archived
       }
-      const g = standard && await read(options.standardObserver, standard.hits)
+      const g = standard && (await read(options.standardObserver, standard.hits))
       const k = await read(options.kqmObserver, kqm.hits)
       const hits = parseSample(current).hits
-      if (!hits.length || !current.decisions?.length || !current.bursts?.length || hits.some(h => !h.calc))
+      if (!hits.length || !current.decisions?.length || !current.bursts?.length || hits.some((h) => !h.calc))
         throw Error(`${id} 回放缺少命中、计算项或爆发决策数据`)
       return {
-        seed: traceSeed, hits: hits.length,
+        seed: traceSeed,
+        hits: hits.length,
         standardToKqm: g && k ? findFirstDivergence(g, k, team) : null,
         standardToAxis: g ? findFirstDivergence(g, current, team) : null,
         kqmToAxis: k ? findFirstDivergence(k, current, team) : null,
       }
     }
     return {
-      id, name, originalRoute, sha256, standard, kqm, axis,
+      id,
+      name,
+      originalRoute,
+      sha256,
+      standard,
+      kqm,
+      axis,
       standardToKqm: standard && delta(standard, kqm),
       standardToAxis: standard && delta(standard, axis),
       kqmToAxis: delta(kqm, axis),
@@ -470,32 +535,71 @@ export async function compareAll(options: {
   }
 
   const results: Awaited<ReturnType<typeof compare>>[] = []
-  for (let i = 0; i < cases.length; i += 3) results.push(...await Promise.all(cases.slice(i, i+3).map(compare)))
-  const report = {generatedAt: new Date().toISOString(), version, artifacts, cases: results}
+  for (let i = 0; i < cases.length; i += 3) results.push(...(await Promise.all(cases.slice(i, i + 3).map(compare))))
+  const report = { generatedAt: new Date().toISOString(), version, artifacts, cases: results }
   if (options.outDir) {
-    await mkdir(options.outDir, {recursive: true})
+    await mkdir(options.outDir, { recursive: true })
     await writeFile(join(options.outDir, 'comparison.json'), JSON.stringify(report, null, 2) + '\n')
-    const rows = results.map(r => [r.id, r.name, r.originalRoute, r.standard?.mean, r.kqm.mean, r.axis.mean,
-      r.standard?.sd, r.kqm.sd, r.axis.sd, r.standardToAxis?.percent, r.kqmToAxis.percent,
-      r.replay?.seed, r.replay?.hits, r.replay?.standardToAxis?.firstDivergence?.frame,
-      r.replay?.kqmToAxis?.firstDivergence?.frame].join('\t'))
-    const header = ['编号','队伍','原路由','标准均值','K均值','Axis均值','标准差G','标准差K','标准差Axis',
-      '相对标准变化(%)','相对K变化(%)','回放种子','Axis命中','标准至Axis首差帧','K至Axis首差帧']
+    const rows = results.map((r) =>
+      [
+        r.id,
+        r.name,
+        r.originalRoute,
+        r.standard?.mean,
+        r.kqm.mean,
+        r.axis.mean,
+        r.standard?.sd,
+        r.kqm.sd,
+        r.axis.sd,
+        r.standardToAxis?.percent,
+        r.kqmToAxis.percent,
+        r.replay?.seed,
+        r.replay?.hits,
+        r.replay?.standardToAxis?.firstDivergence?.frame,
+        r.replay?.kqmToAxis?.firstDivergence?.frame,
+      ].join('\t'),
+    )
+    const header = [
+      '编号',
+      '队伍',
+      '原路由',
+      '标准均值',
+      'K均值',
+      'Axis均值',
+      '标准差G',
+      '标准差K',
+      '标准差Axis',
+      '相对标准变化(%)',
+      '相对K变化(%)',
+      '回放种子',
+      'Axis命中',
+      '标准至Axis首差帧',
+      'K至Axis首差帧',
+    ]
     await writeFile(join(options.outDir, 'summary.tsv'), [header.join('\t'), ...rows].join('\n') + '\n')
   }
   return report
 }
 
 if (import.meta.main) {
-  const {values: args} = parseArgs({options: {
-    out: {type: 'string'}, cases: {type: 'string'}, 'trace-cases': {type: 'string'}, 'trace-seed': {type: 'string'},
-    'standard-observer': {type: 'string'}, 'kqm-observer': {type: 'string'},
-  }})
-  const outDir = args.out ?? await mkdtemp(join(tmpdir(), 'axis-compare-'))
+  const { values: args } = parseArgs({
+    options: {
+      out: { type: 'string' },
+      cases: { type: 'string' },
+      'trace-cases': { type: 'string' },
+      'trace-seed': { type: 'string' },
+      'standard-observer': { type: 'string' },
+      'kqm-observer': { type: 'string' },
+    },
+  })
+  const outDir = args.out ?? (await mkdtemp(join(tmpdir(), 'axis-compare-')))
   const report = await compareAll({
-    outDir, onlyCases: args.cases?.split(','), traceCases: args['trace-cases']?.split(','),
+    outDir,
+    onlyCases: args.cases?.split(','),
+    traceCases: args['trace-cases']?.split(','),
     traceSeed: Number(args['trace-seed'] ?? 1),
-    standardObserver: args['standard-observer'], kqmObserver: args['kqm-observer'],
+    standardObserver: args['standard-observer'],
+    kqmObserver: args['kqm-observer'],
   })
   for (const r of report.cases) {
     const g = r.standard?.mean.toFixed(2) ?? '—'

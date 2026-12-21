@@ -17,12 +17,9 @@ energy every interval=30,60 amount=60;
 `
 
 test('Illuga Tap & Hold E apply EM + DEF scaling (fixing Case 19 seed-1 F190 0-damage bug)', () => {
-
   const trace19 = play(case19)
   const sample19 = parseSample(trace19)
-  const f190 = sample19.hits.find(
-    (h: any) => h.frame === 190 && h.ability === 'Dawnbearing Songbird (Tap)'
-  )
+  const f190 = sample19.hits.find((h: any) => h.frame === 190 && h.ability === 'Dawnbearing Songbird (Tap)')
   assert.ok(f190, 'Expected Case 19 seed-1 F190 Dawnbearing Songbird (Tap)')
   near(f190.damage, 5498.786, 0.05)
 
@@ -58,7 +55,6 @@ wait(60);
 })
 
 test('Linnea C2 buffs Hydro/Geo after non-Geo/Hydro slot 0, C3 boosts Skill level, C6 grants 18 Field Catalog stacks on E, and Q ticks heal active only', () => {
-
   // Slot 0 is Bennett (Pyro) at 50% HP; slots 1..3 are Linnea (C6 Geo), Columbina (Hydro), Zibai (Geo) at 50% HP.
   const cfg = `${baseHeader}
 bennett char lvl=90/90 cons=0 talent=9,9,9 +params=[start_hp%=50];
@@ -90,14 +86,12 @@ wait(260);
 
   // 1. C6 c1OnSkill: first C1 consumption log after E must start from 18 stacks (leaving 16 after consuming 2 at C6), not 6!
   const c1Logs = trace.logs.filter(
-    (e: any) =>
-      e.event === 'pre_damage_mods' &&
-      typeof e.logs?.['Field Catalog stacks left'] === 'number'
+    (e: any) => e.event === 'pre_damage_mods' && typeof e.logs?.['Field Catalog stacks left'] === 'number',
   )
   assert.ok(c1Logs.length > 0, 'Expected Linnea C1 Field Catalog consumption logs')
   assert.ok(
     c1Logs[0].logs['Field Catalog stacks left'] >= 16,
-    `Expected C6 E cast to start at 18 stacks (>=16 left on first hit), got ${c1Logs[0].logs['Field Catalog stacks left']}`
+    `Expected C6 E cast to start at 18 stacks (>=16 left on first hit), got ${c1Logs[0].logs['Field Catalog stacks left']}`,
   )
 
   // 2. C2 CRIT DMG (+0.40) must reach Zibai (slot 3) despite Bennett (Pyro) occupying slot 0!
@@ -105,25 +99,20 @@ wait(260);
     (e: any) =>
       e.event === 'damage' &&
       e.char_index === 3 &&
-      JSON.stringify(e.logs?.status_mods ?? e.logs ?? {}).includes('linnea-c2')
+      JSON.stringify(e.logs?.status_mods ?? e.logs ?? {}).includes('linnea-c2'),
   )
   const c2StatusEvt = trace.logs.find(
-    (e: any) =>
-      e.char_index === 3 &&
-      JSON.stringify(e.logs ?? {}).includes('linnea-c2')
+    (e: any) => e.char_index === 3 && JSON.stringify(e.logs ?? {}).includes('linnea-c2'),
   )
   assert.ok(zibaiModEvt || c2StatusEvt, 'Expected Zibai (slot 3) to receive linnea-c2 after Pyro slot 0')
 
   // 3. Q Initial heal heals all 4 slots (0..3), whereas Q Tick heal only heals the active character!
   const initialHeals = trace.logs.filter(
     (e: any) =>
-      e.event === 'heal' &&
-      JSON.stringify(e).includes('Memo: Survival Guide in Extreme Conditions (Initial)')
+      e.event === 'heal' && JSON.stringify(e).includes('Memo: Survival Guide in Extreme Conditions (Initial)'),
   )
   const tickHeals = trace.logs.filter(
-    (e: any) =>
-      e.event === 'heal' &&
-      JSON.stringify(e).includes('Memo: Survival Guide in Extreme Conditions (Tick)')
+    (e: any) => e.event === 'heal' && JSON.stringify(e).includes('Memo: Survival Guide in Extreme Conditions (Tick)'),
   )
   assert.equal(new Set(initialHeals.map((e: any) => e.char_index)).size, 4)
   assert.ok(tickHeals.length >= 2)
@@ -152,7 +141,7 @@ test('Lunar-Crystallize multi-character contributions reconcile cleanly without 
 
   // Total damage in sample equals exact sum of damage events (no contributor element events leaked as hits)
   const rawDamageEvents = trace.logs.filter(
-    (e: any) => e.event === 'damage' && !('damage_pre_shield' in (e.logs ?? {})) && (e.logs?.target ?? 0) > 0
+    (e: any) => e.event === 'damage' && !('damage_pre_shield' in (e.logs ?? {})) && (e.logs?.target ?? 0) > 0,
   )
   assert.equal(sample.hits.length, rawDamageEvents.length)
   const sumHits = sample.hits.reduce((acc: number, h: any) => acc + h.damage, 0)

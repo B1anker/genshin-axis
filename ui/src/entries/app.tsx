@@ -30,17 +30,14 @@ import { Badge } from '@/components/ui/badge'
 import { Switch } from '@/components/ui/switch'
 import { Alert } from '@/components/ui/alert'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { TeamCards } from '@/components/calculator/TeamCards'
 import { ElementIcon } from '@/components/calculator/PartyArt'
 import {
-  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu'
 import { ReportView, DpsAreaChart } from '@/components/calculator/ReportView'
@@ -115,10 +112,13 @@ export function isLastSimCompatible(cached: any, expectedStateKey: string, expec
   if (!cached || cached.version !== simulationVersion || cached.stateKey !== expectedStateKey || !cached.result) {
     return false
   }
-  return !!expectedBuildId &&
+  return (
+    !!expectedBuildId &&
     cached.result.buildId === expectedBuildId &&
     (cached.buildId ?? expectedBuildId) === expectedBuildId &&
-    (cached.engineId ?? 'axis') === 'axis' && cached.result.engineId === 'axis'
+    (cached.engineId ?? 'axis') === 'axis' &&
+    cached.result.engineId === 'axis'
+  )
 }
 
 export function hasBaselineEngineMismatch(baseline: any, result: any): boolean {
@@ -167,7 +167,7 @@ async function fetchSimulationStream(targetState, signal, onProgress) {
   let finalResult = null
   let streamError = null
 
-  const processChunk = rawEvent => {
+  const processChunk = (rawEvent) => {
     const lines = rawEvent.split('\n')
     let eventName = 'message'
     const dataLines = []
@@ -200,9 +200,9 @@ async function fetchSimulationStream(targetState, signal, onProgress) {
 }
 
 function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
-  const [client] = useState(() => wasm
-    ? createWasmClient(runtime.wasm)
-    : { panel: fetchPanel, simulate: fetchSimulationStream })
+  const [client] = useState(() =>
+    wasm ? createWasmClient(runtime.wasm) : { panel: fetchPanel, simulate: fetchSimulationStream },
+  )
   const switchUrl = new URL(location.href)
   if (wasm) switchUrl.searchParams.delete('engine')
   else switchUrl.searchParams.set('engine', 'wasm')
@@ -227,7 +227,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
   // Undo / Redo & Toast
   const [undoStack, setUndoStack] = useState([])
   const [redoStack, setRedoStack] = useState([])
-  const [toast, setToast] = useState(null) // { text, canUndo }
+  const [, setToast] = useState(null) // { text, canUndo }
   const toastTimerRef = useRef(null)
 
   // Panels state
@@ -249,9 +249,9 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
   const [panelSlot, setPanelSlot] = useState(null)
 
   const simCtrlRef = useRef(null)
-  const findChar = useCallback(id => db.characters.find(c => c.id === id), [db.characters])
-  const members = useMemo(() => state.team.map(c => findChar(c.id)), [state.team, findChar])
-  const partyLabel = useMemo(() => members.map(c => c.name).join(' / '), [members])
+  const findChar = useCallback((id) => db.characters.find((c) => c.id === id), [db.characters])
+  const members = useMemo(() => state.team.map((c) => findChar(c.id)), [state.team, findChar])
+  const partyLabel = useMemo(() => members.map((c) => c.name).join(' / '), [members])
   const stateKey = useMemo(() => JSON.stringify(state), [state])
   const panelKey = useMemo(() => JSON.stringify(state.team), [state.team])
   const stateRef = useRef(state)
@@ -265,11 +265,9 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
 
   const presetName = useMemo(() => {
     if (isRecording) return recordingName
-    const names = Object.keys(presets).filter(
-      k => presets[k].join() === state.team.map(c => c.id).join()
-    )
+    const names = Object.keys(presets).filter((k) => presets[k].join() === state.team.map((c) => c.id).join())
     if (names.length < 2) return names[0] ?? ''
-    return names[+state.team[0].pieces.slice(2).every(p => p.main === 'em')]
+    return names[+state.team[0].pieces.slice(2).every((p) => p.main === 'em')]
   }, [state.team, isRecording])
 
   const conditionsKey = useMemo(() => {
@@ -277,10 +275,10 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     return JSON.stringify([
       level,
       count,
-      count > 1 ? state.enemy.spacing ?? 1.5 : null,
+      count > 1 ? (state.enemy.spacing ?? 1.5) : null,
       particles,
       immune,
-      Object.keys(elementNames).map(k => res[k]),
+      Object.keys(elementNames).map((k) => res[k]),
       state.duration,
       startFlags(state),
       state.delay,
@@ -310,7 +308,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
   }
 
   function saveRosterEntries(entries) {
-    setRoster(prev => {
+    setRoster((prev) => {
       const next = { ...prev }
       const now = Date.now()
       for (const { id, build: b, source } of entries) {
@@ -326,33 +324,41 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
   useEffect(() => {
     if (!panelsRequested) return
     const ctrl = new AbortController()
-    setPanelsState(prev => ({ ...prev, status: 'loading', error: '' }))
-    client.panel(stateRef.current, ctrl.signal)
-      .then(data => {
+    setPanelsState((prev) => ({ ...prev, status: 'loading', error: '' }))
+    client
+      .panel(stateRef.current, ctrl.signal)
+      .then((data) => {
         if (!ctrl.signal.aborted) {
           setPanelsState({ status: 'ready', panels: data.characters, error: '' })
         }
       })
-      .catch(e => {
+      .catch((e) => {
         if (!ctrl.signal.aborted) {
           setPanelSlot(null)
-          setPanelsState(prev => ({ ...prev, status: 'error', error: e.message }))
+          setPanelsState((prev) => ({ ...prev, status: 'error', error: e.message }))
         }
       })
     return () => ctrl.abort()
   }, [client, panelsRequested, panelKey, panelRefreshNonce])
 
   const runSimulation = useCallback(
-    async targetState => {
+    async (targetState) => {
       simCtrlRef.current?.abort()
       const ctrl = (simCtrlRef.current = new AbortController())
       setSimStatus('running')
       setSimError('')
-      setSimProgress({ stage: 'start', label: wasm ? '准备浏览器 WASM 引擎…' : '准备模拟环境…', done: 0, total: 1, bestDps: null, elapsedMs: 0 })
-      const targetMembers = targetState.team.map(c => findChar(c.id))
+      setSimProgress({
+        stage: 'start',
+        label: wasm ? '准备浏览器 WASM 引擎…' : '准备模拟环境…',
+        done: 0,
+        total: 1,
+        bestDps: null,
+        elapsedMs: 0,
+      })
+      const targetMembers = targetState.team.map((c) => findChar(c.id))
       const key = JSON.stringify(targetState)
       try {
-        const data = await client.simulate(targetState, ctrl.signal, ev => {
+        const data = await client.simulate(targetState, ctrl.signal, (ev) => {
           if (ctrl.signal.aborted) return
           // Cancel during download must not restart a cold worker for a panel.
           if (wasm && ev.stage === 'initial' && ev.done === 0) setPanelsRequested(true)
@@ -371,9 +377,11 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               engineId: data.engineId ?? activeEngineId,
               stateKey: key,
               result: data,
-            })
+            }),
           )
-        } catch { /* sessionStorage quota is non-critical */ }
+        } catch {
+          /* sessionStorage quota is non-critical */
+        }
       } catch (e) {
         if (!ctrl.signal.aborted) {
           setSimStatus('error')
@@ -384,7 +392,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
         if (simCtrlRef.current === ctrl) simCtrlRef.current = null
       }
     },
-    [client, wasm, findChar, activeBuildId, activeEngineId]
+    [client, wasm, findChar, activeBuildId, activeEngineId],
   )
 
   function cancelSimulation() {
@@ -417,7 +425,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     simCtrlRef.current = null
     setSimProgress(null)
     if (recordHistory) {
-      setUndoStack(prev => [...prev.slice(-19), state])
+      setUndoStack((prev) => [...prev.slice(-19), state])
       setRedoStack([])
     }
     setState(nextState)
@@ -443,25 +451,26 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
   const handleUndo = useCallback(() => {
     if (!undoStack.length) return
     const prevState = undoStack[undoStack.length - 1]
-    setUndoStack(s => s.slice(0, -1))
-    setRedoStack(s => [...s.slice(-19), state])
+    setUndoStack((s) => s.slice(0, -1))
+    setRedoStack((s) => [...s.slice(-19), state])
     commitChange(prevState, false, '已撤销上一步修改', false)
   }, [undoStack, state])
 
   const handleRedo = useCallback(() => {
     if (!redoStack.length) return
     const nextState = redoStack[redoStack.length - 1]
-    setRedoStack(s => s.slice(0, -1))
-    setUndoStack(s => [...s.slice(-19), state])
+    setRedoStack((s) => s.slice(0, -1))
+    setUndoStack((s) => [...s.slice(-19), state])
     commitChange(nextState, false, '已重做修改', false)
   }, [redoStack, state])
 
   // Global Ctrl/Cmd+Z & Ctrl/Cmd+Shift+Z keyboard shortcuts
   useEffect(() => {
-    const onKey = e => {
+    const onKey = (e) => {
       if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z') return
       const tag = document.activeElement?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement as HTMLElement | null)?.isContentEditable) return
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement as HTMLElement | null)?.isContentEditable)
+        return
       if (editSlot !== null || settingsOpen || importOpen || saveOpen || archiveOpen) return
       e.preventDefault()
       if (e.shiftKey) handleRedo()
@@ -483,7 +492,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     commitChange(
       { ...state, team: nextTeam, driver: nextDriver, ...(nextEmptyById ? { emptyById: nextEmptyById } : {}) },
       andRun,
-      label || (prev.id !== buildCopy.id ? `已将第 ${slotIndex + 1} 位更换为 ${findChar(buildCopy.id)?.name}` : '')
+      label || (prev.id !== buildCopy.id ? `已将第 ${slotIndex + 1} 位更换为 ${findChar(buildCopy.id)?.name}` : ''),
     )
   }
 
@@ -501,7 +510,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
 
   // Team mechanics tags
   const mechanicsInfo = useMemo(() => {
-    const team = state.team.map(c => ({
+    const team = state.team.map((c) => ({
       ...findChar(c.id),
       unlocks: c.unlocks,
       cons: c.cons,
@@ -510,10 +519,10 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     const info = coverage(team, best)
     info.labels.push('Genshin Axis')
     const limits = []
-    const has = id => team.some(c => c.id === id)
+    const has = (id) => team.some((c) => c.id === id)
     if (has('anastasya')) limits.push('冰神封存、裁灭可用期和荣勋转移可在时间轴查看')
     if (has('danica')) limits.push('达妮卡强化普攻已对照实机打桩，命中停顿和特殊战技帧数仍为估算值')
-    if (state.enemy.count > 1 && info.reactions.some(r => r.key === 'stellar-swirl')) {
+    if (state.enemy.count > 1 && info.reactions.some((r) => r.key === 'stellar-swirl')) {
       limits.push('按约 6 米的合并半径模拟风旋。可在战斗设置调整目标间距')
     }
     if (limits.length) info.warnings.push(limits.join('。') + '。')
@@ -524,7 +533,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
   const zerosCount = starts.filter(Boolean).length
   const zeroChecked = zerosCount === 4
   const zeroIndeterminate = zerosCount > 0 && zerosCount < 4
-  const techSupports = state.team.filter(c => techniques[c.id])
+  const techSupports = state.team.filter((c) => techniques[c.id])
 
   const postSimNotices = useMemo(() => {
     if (simStatus !== 'idle' || !result || isStale) return []
@@ -532,14 +541,12 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     if (result.failed.length) {
       msgs.push(
         `${result.failed.length} 个候选执行失败，未计入排名。${result.failed
-          .map(x => `${findChar(x.driver)?.name ?? x.driver} · ${x.title} ${x.error}`)
-          .join(' / ')}`
+          .map((x) => `${findChar(x.driver)?.name ?? x.driver} · ${x.title} ${x.error}`)
+          .join(' / ')}`,
       )
     }
     if (result.best.incomplete.length) {
-      msgs.push(
-        `${result.best.incomplete.map(id => findChar(id)?.name || id).join('、')}的部分机制尚未实现。`
-      )
+      msgs.push(`${result.best.incomplete.map((id) => findChar(id)?.name || id).join('、')}的部分机制尚未实现。`)
     }
     if (baseline && baseline.conditions && baseline.conditions !== conditionsKey) {
       msgs.push('两组的战斗条件或排轴设置不同，也会影响 DPS 差异。')
@@ -551,37 +558,29 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
     return msgs
   }, [simStatus, result, isStale, baseline, conditionsKey, findChar])
 
-  const progressPct = simProgress?.total
-    ? Math.min(100, Math.round((100 * simProgress.done) / simProgress.total))
-    : 0
+  const progressPct = simProgress?.total ? Math.min(100, Math.round((100 * simProgress.done) / simProgress.total)) : 0
 
   return (
     <TooltipProvider>
       <div className="lab-page">
         <div className="lab-mast">
           <header className="lab-header">
-            <h1><img src="/yuanzhou-dark.svg" alt="原轴" width="1178" height="632" /></h1>
+            <h1>
+              <img src="/yuanzhou-dark.svg" alt="原轴" width="1178" height="632" />
+            </h1>
             <Select
               value={presetName || '__custom__'}
-              onValueChange={val => {
+              onValueChange={(val) => {
                 if (val === '__custom__') return
                 if (val === recordingName) {
                   commitChange(structuredClone(recording), true, `已载入「${recordingName}」`)
                   return
                 }
                 const next = initial(db, val)
-                commitChange(
-                  { ...state, team: next.team, emptyById: {}, driver: '' },
-                  true,
-                  `已切换示例「${val}」`
-                )
+                commitChange({ ...state, team: next.team, emptyById: {}, driver: '' }, true, `已切换示例「${val}」`)
               }}
             >
-              <SelectTrigger
-                size="sm"
-                aria-label="切换示例队伍"
-                className="lab-preset"
-              >
+              <SelectTrigger size="sm" aria-label="切换示例队伍" className="lab-preset">
                 <ElementIcon element={members[0].element} />
                 <SelectValue data-slot="select-value" placeholder="自定义队伍" />
               </SelectTrigger>
@@ -592,7 +591,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                   </SelectItem>
                 )}
                 <SelectItem value={recordingName}>{recordingName}</SelectItem>
-                {Object.keys(presets).map(k => (
+                {Object.keys(presets).map((k) => (
                   <SelectItem key={k} value={k}>
                     {k}
                   </SelectItem>
@@ -600,37 +599,74 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               </SelectContent>
             </Select>
             <nav aria-label="原轴工具">
-              <button type="button" aria-label="角色库" title="导入 / 角色库"
-                onClick={() => { setImportTab('roster'); setImportOpen(true) }}>
-                <UserRound /><span>角色库</span>
+              <button
+                type="button"
+                aria-label="角色库"
+                title="导入 / 角色库"
+                onClick={() => {
+                  setImportTab('roster')
+                  setImportOpen(true)
+                }}
+              >
+                <UserRound />
+                <span>角色库</span>
               </button>
-              <button type="button" aria-label="我的队伍" title="我的队伍"
-                onClick={() => setArchiveOpen(true)}>
-                <Layers /><span>我的队伍</span>
+              <button type="button" aria-label="我的队伍" title="我的队伍" onClick={() => setArchiveOpen(true)}>
+                <Layers />
+                <span>我的队伍</span>
               </button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button type="button" aria-label="原轴设置" title="原轴设置"><Settings /></button>
+                  <button type="button" aria-label="原轴设置" title="原轴设置">
+                    <Settings />
+                  </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
-                  <DropdownMenuItem onSelect={() => setSaveOpen(true)}><Save />保存队伍</DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => { setImportTab('import'); setImportOpen(true) }}>
-                    <Upload />导入配装
+                  <DropdownMenuItem onSelect={() => setSaveOpen(true)}>
+                    <Save />
+                    保存队伍
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onSelect={() => {
+                      setImportTab('import')
+                      setImportOpen(true)
+                    }}
+                  >
+                    <Upload />
+                    导入配装
                   </DropdownMenuItem>
                   <DropdownMenuItem disabled={!undoStack.length} onSelect={handleUndo}>
-                    <RotateCcw />撤销
+                    <RotateCcw />
+                    撤销
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   {runtime.wasm && runtime.mode === 'native' && (
                     <DropdownMenuItem asChild>
-                      <a href={switchUrl.href}><Cpu />{wasm ? '切换到原生引擎' : '切换到浏览器 WASM'}</a>
+                      <a href={switchUrl.href}>
+                        <Cpu />
+                        {wasm ? '切换到原生引擎' : '切换到浏览器 WASM'}
+                      </a>
                     </DropdownMenuItem>
                   )}
-                  <DropdownMenuItem asChild><a href="/video.html"><BookOpen />实机核验</a></DropdownMenuItem>
-                  <DropdownMenuItem asChild><a href="/recording.html"><Film />木桩原片</a></DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => setHelpOpen(true)}><HelpCircle />计算说明</DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <a href="/video.html">
+                      <BookOpen />
+                      实机核验
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <a href="/recording.html">
+                      <Film />
+                      木桩原片
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => setHelpOpen(true)}>
+                    <HelpCircle />
+                    计算说明
+                  </DropdownMenuItem>
                   <DropdownMenuItem onSelect={toggleTheme}>
-                    {dark ? <Sun /> : <Moon />}{dark ? '切换浅色主题' : '切换深色主题'}
+                    {dark ? <Sun /> : <Moon />}
+                    {dark ? '切换浅色主题' : '切换深色主题'}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -641,14 +677,19 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           <section className="lab-details" aria-labelledby="party-title">
             <div className="lab-team-tools flex flex-wrap items-center gap-3 mb-3">
               <h2 id="party-title">队伍配置</h2>
-              {wasm && <Badge variant="muted"><Cpu />{runtime.wasm.split ? 'WASM 分片试验' : '浏览器 WASM'}</Badge>}
+              {wasm && (
+                <Badge variant="muted">
+                  <Cpu />
+                  {runtime.wasm.split ? 'WASM 分片试验' : '浏览器 WASM'}
+                </Badge>
+              )}
               {/* Team-wide standard tier preset */}
               <div className="w-[155px] sm:w-[175px]">
                 <Select
                   value=""
-                  onValueChange={tierId => {
+                  onValueChange={(tierId) => {
                     if (!tierId) return
-                    const tier = teamTierPresets.find(t => t.id === tierId)
+                    const tier = teamTierPresets.find((t) => t.id === tierId)
                     const nextTeam = applyTeamTier(state.team, tierId, db)
                     commitChange({ ...state, team: nextTeam }, false, `已应用「${tier?.label}」`)
                   }}
@@ -658,7 +699,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                     <SelectValue>统一练度档位</SelectValue>
                   </SelectTrigger>
                   <SelectContent>
-                    {teamTierPresets.map(t => (
+                    {teamTierPresets.map((t) => (
                       <SelectItem key={t.id} value={t.id}>
                         {t.label}
                       </SelectItem>
@@ -675,7 +716,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                   aria-label="全队零能量开局"
                   checked={zeroChecked}
                   indeterminate={zeroIndeterminate}
-                  onCheckedChange={checked => {
+                  onCheckedChange={(checked) => {
                     commitChange({ ...state, empty: checked, emptyById: {} }, true)
                   }}
                 />
@@ -706,11 +747,17 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               members={members}
               starts={starts}
               panelsState={panelsState}
-              onEdit={slot => { setPanelsRequested(true); setEditSlot(slot) }}
+              onEdit={(slot) => {
+                setPanelsRequested(true)
+                setEditSlot(slot)
+              }}
               onSwap={setSwapSlot}
               onMove={moveSlot}
-              onPanel={slot => { setPanelsRequested(true); setPanelSlot(slot) }}
-              onRetry={() => setPanelRefreshNonce(n => n + 1)}
+              onPanel={(slot) => {
+                setPanelsRequested(true)
+                setPanelSlot(slot)
+              }}
+              onRetry={() => setPanelRefreshNonce((n) => n + 1)}
             />
 
             {/* Team Mechanics */}
@@ -750,7 +797,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
             {/* Techniques */}
             {techSupports.length > 0 && (
               <Card className="mt-3 px-4 py-3 space-y-2.5">
-                {techSupports.map(c => {
+                {techSupports.map((c) => {
                   const name = findChar(c.id).name
                   const other = state.driver && state.driver !== c.id
                   const description =
@@ -765,9 +812,9 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                       <div className="w-56">
                         <Select
                           value={c.technique ?? 'standard'}
-                          onValueChange={val => {
-                            const nextTeam = state.team.map(item =>
-                              item.id === c.id ? { ...item, technique: val } : item
+                          onValueChange={(val) => {
+                            const nextTeam = state.team.map((item) =>
+                              item.id === c.id ? { ...item, technique: val } : item,
                             )
                             const nextDriver = val !== 'standard' ? c.id : state.driver
                             commitChange({ ...state, team: nextTeam, driver: nextDriver }, true)
@@ -794,33 +841,59 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                 })}
               </Card>
             )}
-
           </section>
           <div className="lab-command">
-            <button type="button" className="lab-conditions" onClick={() => setSettingsOpen(true)}
-              title={`战斗设置 · Lv.${state.enemy.level} · ${state.enemy.count} 个目标`}>
-              <span><Settings />战斗设置</span>
-              <span><Target />{['', '单体', '双目标', '三目标'][state.enemy.count]}
-                {state.enemy.count > 1 && ` · ${state.enemy.spacing ?? 1.5} 米`}</span>
-              <span><Clock />{state.duration} 秒
+            <button
+              type="button"
+              className="lab-conditions"
+              onClick={() => setSettingsOpen(true)}
+              title={`战斗设置 · Lv.${state.enemy.level} · ${state.enemy.count} 个目标`}
+            >
+              <span>
+                <Settings />
+                战斗设置
+              </span>
+              <span>
+                <Target />
+                {['', '单体', '双目标', '三目标'][state.enemy.count]}
+                {state.enemy.count > 1 && ` · ${state.enemy.spacing ?? 1.5} 米`}
+              </span>
+              <span>
+                <Clock />
+                {state.duration} 秒
                 {state.polestarMs && state.polestarMs !== 4000 && enablesStellarConduct(state.team)
-                  ? ` · 辉域 ${state.polestarMs} 毫秒` : ''}</span>
-              <span><Repeat />{state.iterations} 次</span>
-              <span><Wand2 />{state.driver ? `${findChar(state.driver).name}站场` : state.deep ? '深度排轴' : '自动排轴'}</span>
+                  ? ` · 辉域 ${state.polestarMs} 毫秒`
+                  : ''}
+              </span>
+              <span>
+                <Repeat />
+                {state.iterations} 次
+              </span>
+              <span>
+                <Wand2 />
+                {state.driver ? `${findChar(state.driver).name}站场` : state.deep ? '深度排轴' : '自动排轴'}
+              </span>
             </button>
-            <button type="button" className="lab-dps" disabled={!result}
-              title="查看伤害贡献与对照" onClick={() => setReportTab('overview')}>
+            <button
+              type="button"
+              className="lab-dps"
+              disabled={!result}
+              title="查看伤害贡献与对照"
+              onClick={() => setReportTab('overview')}
+            >
               <span>{isStale ? '上次' : '队伍平均'} DPS</span>
               <strong>{result ? fmt(result.best.dps) : '—'}</strong>
               {result && <DpsAreaChart best={result.best} compact />}
             </button>
             {simStatus === 'running' ? (
               <button type="button" className="lab-start" onClick={cancelSimulation}>
-                <Square />取消模拟
+                <Square />
+                取消模拟
               </button>
             ) : (
               <button type="button" className="lab-start" onClick={() => runSimulation(state)}>
-                <Play />{isStale ? '重新模拟' : '开始模拟'}
+                <Play />
+                {isStale ? '重新模拟' : '开始模拟'}
               </button>
             )}
           </div>
@@ -851,9 +924,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                     <Badge className="ml-auto">当前最高 {fmt(simProgress.bestDps)} DPS</Badge>
                   )}
                   {simProgress?.elapsedMs != null && (
-                    <span className="text-xs text-muted-foreground">
-                      {(simProgress.elapsedMs / 1000).toFixed(1)}s
-                    </span>
+                    <span className="text-xs text-muted-foreground">{(simProgress.elapsedMs / 1000).toFixed(1)}s</span>
                   )}
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
@@ -891,7 +962,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
                 chars={resultMembers}
                 baseline={baseline}
                 onToggleBaseline={() => {
-                  setBaseline(prev => {
+                  setBaseline((prev) => {
                     const next = prev
                       ? null
                       : makeBaselineSnapshot(result, resultMembers, partyLabel, conditionsKey, findChar)
@@ -932,11 +1003,12 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           onOpenChange={setSaveOpen}
           defaultName={presetName || partyLabel}
           result={!isStale ? result : null}
-          existingNames={savedList.map(x => x.name)}
+          existingNames={savedList.map((x) => x.name)}
           onSave={(name, mode) => {
-            const snap = !isStale && result
-              ? makeBaselineSnapshot(result, resultMembers, partyLabel, conditionsKey, findChar)
-              : null
+            const snap =
+              !isStale && result
+                ? makeBaselineSnapshot(result, resultMembers, partyLabel, conditionsKey, findChar)
+                : null
             const entry = {
               name,
               state,
@@ -946,9 +1018,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
               savedAt: Date.now(),
             }
             const next =
-              mode === 'overwrite'
-                ? savedList.map(x => (x.name === name ? entry : x))
-                : [entry, ...savedList]
+              mode === 'overwrite' ? savedList.map((x) => (x.name === name ? entry : x)) : [entry, ...savedList]
             if (persist('saved', next)) {
               setSavedList(next)
               setSaveOpen(false)
@@ -961,9 +1031,12 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           open={archiveOpen}
           onOpenChange={setArchiveOpen}
           list={savedList}
-          onSaveCurrent={() => { setArchiveOpen(false); setSaveOpen(true) }}
-          onLoad={loadedState => commitChange(loadedState, true, '已载入存档队伍')}
-          onDelete={idx => {
+          onSaveCurrent={() => {
+            setArchiveOpen(false)
+            setSaveOpen(true)
+          }}
+          onLoad={(loadedState) => commitChange(loadedState, true, '已载入存档队伍')}
+          onDelete={(idx) => {
             const next = savedList.filter((_, i) => i !== idx)
             if (persist('saved', next)) setSavedList(next)
           }}
@@ -971,13 +1044,13 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
             const next = savedList.map((item, i) => (i === idx ? { ...item, name: nextName } : item))
             if (persist('saved', next)) setSavedList(next)
           }}
-          onPinBaseline={item => {
+          onPinBaseline={(item) => {
             const next = item.summary ?? { names: item.name, dps: item.dps }
             setBaseline(next)
             persist('baseline', next)
             showToast(`已将「${item.name}」设为对照组`, false)
           }}
-          onImportArchives={entries => {
+          onImportArchives={(entries) => {
             const next = [...entries, ...savedList]
             if (persist('saved', next)) setSavedList(next)
           }}
@@ -990,12 +1063,12 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
           db={db}
           team={state.team}
           roster={roster}
-          onSaveRoster={entries => {
+          onSaveRoster={(entries) => {
             saveRosterEntries(entries)
             showToast(`已保存 ${entries.length} 名角色至我的角色库`, false)
           }}
-          onDeleteRosterChar={id => {
-            setRoster(prev => {
+          onDeleteRosterChar={(id) => {
+            setRoster((prev) => {
               const next = { ...prev }
               delete next[id]
               persist('roster', next)
@@ -1035,17 +1108,17 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
 
         <CharacterPickerDialog
           open={swapSlot !== null}
-          onOpenChange={isOpen => !isOpen && setSwapSlot(null)}
+          onOpenChange={(isOpen) => !isOpen && setSwapSlot(null)}
           team={state.team}
           slotIndex={swapSlot ?? 0}
           db={db}
           roster={roster}
-          onPick={nextBuild => replaceMember(swapSlot, nextBuild, false)}
+          onPick={(nextBuild) => replaceMember(swapSlot, nextBuild, false)}
         />
 
         <CharacterEditDialog
           open={editSlot !== null}
-          onOpenChange={isOpen => !isOpen && setEditSlot(null)}
+          onOpenChange={(isOpen) => !isOpen && setEditSlot(null)}
           initialSlot={editSlot ?? 0}
           loadPanel={client.panel}
           state={state}
@@ -1054,7 +1127,7 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
             // Auto-save edited characters to local roster for future swaps
             const changedEntries = nextTeam
               .filter((b, idx) => JSON.stringify(b) !== JSON.stringify(state.team[idx]))
-              .map(b => ({ id: b.id, build: b, source: '自定义配装' }))
+              .map((b) => ({ id: b.id, build: b, source: '自定义配装' }))
             if (changedEntries.length) saveRosterEntries(changedEntries)
             commitChange({ ...state, team: nextTeam }, andRun, '已更新角色配装')
           }}
@@ -1062,12 +1135,12 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
 
         <PanelDetailDialog
           open={panelSlot !== null}
-          onOpenChange={isOpen => !isOpen && setPanelSlot(null)}
+          onOpenChange={(isOpen) => !isOpen && setPanelSlot(null)}
           initialIndex={panelSlot}
           team={state.team}
           panels={panelsState.panels}
           db={db}
-          onEditMember={idx => setEditSlot(idx)}
+          onEditMember={(idx) => setEditSlot(idx)}
         />
       </div>
     </TooltipProvider>
@@ -1076,39 +1149,45 @@ function CalculatorApp({ db, recording, videoTeam, runtime, wasm }) {
 
 async function boot() {
   const [db, recording, runtime] = await Promise.all([
-    fetch('/catalog.json?calculator').then(r => r.json()),
-    fetch('/recording-team.json').then(r => r.json()),
-    fetch('/runtime.json').then(r => r.json()).catch(() => null),
+    fetch('/catalog.json?calculator').then((r) => r.json()),
+    fetch('/recording-team.json').then((r) => r.json()),
+    fetch('/runtime.json')
+      .then((r) => r.json())
+      .catch(() => null),
   ])
   const wasm = runtime?.mode === 'wasm' || new URLSearchParams(location.search).get('engine') === 'wasm'
   if (!runtime || runtime.error || (wasm && !runtime.wasm)) {
-    document.getElementById('root').textContent = runtime?.error || (wasm
-      ? 'WASM 引擎不可用，请运行 bun run build:wasm 并刷新页面。'
-      : '无法读取引擎版本，请检查本地服务并刷新页面。')
+    document.getElementById('root').textContent =
+      runtime?.error ||
+      (wasm
+        ? 'WASM 引擎不可用，请运行 bun run build:wasm 并刷新页面。'
+        : '无法读取引擎版本，请检查本地服务并刷新页面。')
     return
   }
   let videoTeam = null
   const videoId = new URLSearchParams(location.search).get('video')
   if (videoId && /^(ice|danica|swirl)$/.test(videoId)) {
     try {
-      const txt = await fetch(`/video-${videoId}.txt`).then(r => (r.ok ? r.text() : ''))
+      const txt = await fetch(`/video-${videoId}.txt`).then((r) => (r.ok ? r.text() : ''))
       if (txt) {
         const parsed = parseImport(txt, db)
         if (parsed.characters.length === 4) {
           const base = initial(db)
           videoTeam = {
             ...base,
-            team: parsed.characters.map(c => c.build),
+            team: parsed.characters.map((c) => c.build),
             duration: parsed.options?.duration ?? base.duration,
             empty: parsed.options?.empty ?? base.empty,
             enemy: { ...base.enemy, level: parsed.options?.enemyLevel ?? base.enemy.level },
           }
         }
       }
-    } catch { /* fallback to default */ }
+    } catch {
+      /* fallback to default */
+    }
   }
   createRoot(document.getElementById('root')).render(
-    <CalculatorApp db={db} recording={recording} videoTeam={videoTeam} runtime={runtime} wasm={wasm} />
+    <CalculatorApp db={db} recording={recording} videoTeam={videoTeam} runtime={runtime} wasm={wasm} />,
   )
 }
 

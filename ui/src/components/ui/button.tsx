@@ -14,18 +14,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          'bg-primary text-primary-foreground shadow-xs hover:bg-[#066d66] active:bg-[#055e58]',
-        destructive:
-          'bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90',
+        default: 'bg-primary text-primary-foreground shadow-xs hover:bg-[#066d66] active:bg-[#055e58]',
+        destructive: 'bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90',
         outline:
           'border border-border bg-card text-foreground shadow-2xs hover:bg-accent/70 hover:text-accent-foreground hover:border-primary/35',
-        secondary:
-          'bg-secondary text-secondary-foreground hover:bg-[#e1ecef] hover:text-foreground',
-        ghost:
-          'text-foreground/80 hover:bg-accent/80 hover:text-accent-foreground',
-        link:
-          'text-primary underline-offset-4 hover:underline active:scale-100',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-[#e1ecef] hover:text-foreground',
+        ghost: 'text-foreground/80 hover:bg-accent/80 hover:text-accent-foreground',
+        link: 'text-primary underline-offset-4 hover:underline active:scale-100',
       },
       size: {
         default: 'h-9 px-4 py-2',
@@ -41,7 +36,7 @@ const buttonVariants = cva(
       variant: 'default',
       size: 'default',
     },
-  }
+  },
 )
 
 export interface ButtonProps
@@ -62,7 +57,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       />
     )
-  }
+  },
 )
 Button.displayName = 'Button'
 

@@ -25,7 +25,7 @@ async function runPool<T>(items: T[], concurrency: number, fn: (item: T) => Prom
         const next = queue.shift()!
         await fn(next)
       }
-    })
+    }),
   )
 }
 
@@ -39,11 +39,11 @@ test('all 255 catalog weapons and 57 artifact sets execute cleanly in Axis comba
   // 1. Batch all 255 weapons grouped by weaponType (up to 4 per team)
   const weaponTasks: { label: string; state: any }[] = []
   for (const [wType, carrierIds] of Object.entries(carriersByType)) {
-    const weaponsOfType = catalog.weapons.filter(w => w.weaponType === wType)
+    const weaponsOfType = catalog.weapons.filter((w) => w.weaponType === wType)
     for (let i = 0; i < weaponsOfType.length; i += 4) {
       const slice = weaponsOfType.slice(i, i + 4)
       const team = carrierIds.map((cid, slot) => {
-        const charMeta = catalog.characters.find(c => c.id === cid)!
+        const charMeta = catalog.characters.find((c) => c.id === cid)!
         const b = build(charMeta, catalog)
         const w = slice[slot % slice.length]
         b.weapon = w.id
@@ -52,15 +52,15 @@ test('all 255 catalog weapons and 57 artifact sets execute cleanly in Axis comba
         return b
       })
       weaponTasks.push({
-        label: slice.map(w => w.id).join(','),
+        label: slice.map((w) => w.id).join(','),
         state: { ...baseTemplate, team },
       })
     }
   }
 
   // 2. Batch all 57 artifact sets (4 sets per 4-member team, testing 4-piece bonus)
-  const setHolders = ['raidenshogun', 'xingqiu', 'xiangling', 'bennett'].map(id =>
-    catalog.characters.find(c => c.id === id)!
+  const setHolders = ['raidenshogun', 'xingqiu', 'xiangling', 'bennett'].map(
+    (id) => catalog.characters.find((c) => c.id === id)!,
   )
   const setTasks: { label: string; state: any }[] = []
   for (let i = 0; i < catalog.sets.length; i += 4) {
@@ -72,7 +72,7 @@ test('all 255 catalog weapons and 57 artifact sets execute cleanly in Axis comba
       return b
     })
     setTasks.push({
-      label: slice.map(s => s.id).join(','),
+      label: slice.map((s) => s.id).join(','),
       state: { ...baseTemplate, team },
     })
   }
@@ -88,7 +88,7 @@ test('all 255 catalog weapons and 57 artifact sets execute cleanly in Axis comba
     const out = await simulate(base + script, false, undefined, false, 1, rt)
     assert.ok(
       Number.isFinite(out?.statistics?.dps?.mean) && out.statistics.dps.mean > 0,
-      `Axis failed or produced 0 DPS on gear batch [${label}]`
+      `Axis failed or produced 0 DPS on gear batch [${label}]`,
     )
   })
 }, 60000)

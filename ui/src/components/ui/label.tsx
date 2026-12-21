@@ -11,7 +11,7 @@ const Label = React.forwardRef<
     data-slot="label"
     className={cn(
       'text-xs font-medium leading-none text-foreground/80 select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-60',
-      className
+      className,
     )}
     {...props}
   />

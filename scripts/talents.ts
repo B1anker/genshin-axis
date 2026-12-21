@@ -1,16 +1,16 @@
 // Generate only numeric declarations. Registration and combat logic live in
 // separate hand-written files. Level columns are zero-based Yatta params.
 import assert from 'node:assert/strict'
-import {readFileSync, writeFileSync} from 'node:fs'
-import character from '../data/characters/beidou.json' with {type:'json'}
+import { readFileSync, writeFileSync } from 'node:fs'
+import character from '../data/characters/beidou.json' with { type: 'json' }
 
 const output = new URL('../engine/internal/characters/beidou/talents_gen.go', import.meta.url)
 
 function column(id: number, index: number) {
-  const skill = character.skills.find(s => s.skillId === id)
+  const skill = character.skills.find((s) => s.skillId === id)
   assert.equal(skill?.levels.length, 15)
-  const values = skill.levels.map(({level, params}, i) => {
-    assert.equal(level, i+1)
+  const values = skill.levels.map(({ level, params }, i) => {
+    assert.equal(level, i + 1)
     const n = params[index]
     assert.ok(Number.isFinite(n) && n >= 0)
     if (n === 0) return 0
@@ -31,7 +31,7 @@ package beidou
 
 var (
 	attack = [][]float64{
-${[0,1,2,3,4].map(i => '\t\t'+normal(i)+',').join('\n')}
+${[0, 1, 2, 3, 4].map((i) => '\t\t' + normal(i) + ',').join('\n')}
 	}
 	shieldPer  = []float64${skill(0)}
 	shieldBase = []float64${skill(1)}
@@ -45,6 +45,6 @@ ${[0,1,2,3,4].map(i => '\t\t'+normal(i)+',').join('\n')}
 
 if (import.meta.main) {
   const source = beidouTalents()
-  if (process.argv.includes('--check')) assert.equal(readFileSync(output,'utf8'), source)
+  if (process.argv.includes('--check')) assert.equal(readFileSync(output, 'utf8'), source)
   else writeFileSync(output, source)
 }

@@ -5,13 +5,7 @@ import { useCatalogPart } from '@/lib/catalog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { GearImage, RarityStars, SlotIcon } from '@/components/common/GenshinMedia'
 import { matchingGear, maxRefine, orderedGear, weaponInfo } from '@public/gear.ts'
 
@@ -36,7 +30,7 @@ export function GearPickerDialog({
 
   const all = useMemo(
     () => orderedGear(items ?? [], selected, excluded, recommended),
-    [items, excluded, selected, recommended]
+    [items, excluded, selected, recommended],
   )
 
   const filters = useMemo(
@@ -51,7 +45,7 @@ export function GearPickerDialog({
           ]
         : []),
     ],
-    [isWeapons]
+    [isWeapons],
   )
 
   const [query, setQuery] = useState('')
@@ -72,26 +66,23 @@ export function GearPickerDialog({
     return () => clearTimeout(timer)
   }, [open, selected, initialRefine])
 
-  const search = useCatalogPart(partsPath, open && query.trim() ? 'search-' + (isWeapons ? items[0].weaponType : 'sets') : '')
+  const search = useCatalogPart(
+    partsPath,
+    open && query.trim() ? 'search-' + (isWeapons ? items[0].weaponType : 'sets') : '',
+  )
   const shown = useMemo(
-    () => !open || search.status ? [] : matchingGear(all, query, starFilter, search.data),
-    [open, all, query, starFilter, search.status, search.data]
+    () => (!open || search.status ? [] : matchingGear(all, query, starFilter, search.data)),
+    [open, all, query, starFilter, search.status, search.data],
   )
 
   const currentItem = useMemo(() => {
-    const match = shown.find(x => x.id === (currentId ?? selected))
+    const match = shown.find((x) => x.id === (currentId ?? selected))
     return match ?? shown[0] ?? null
   }, [shown, currentId, selected])
   const detail = useCatalogPart(partsPath, currentItem ? (isWeapons ? 'weapon-' : 'set-') + currentItem.id : '')
 
-  const refineOf = item =>
-    !item
-      ? 1
-      : item.id === refineState.id
-        ? refineState.rank
-        : item.id === selected
-          ? initialRefine || 1
-          : 1
+  const refineOf = (item) =>
+    !item ? 1 : item.id === refineState.id ? refineState.rank : item.id === selected ? initialRefine || 1 : 1
   const refine = refineOf(currentItem)
 
   useEffect(() => {
@@ -118,7 +109,8 @@ export function GearPickerDialog({
         <DialogHeader className="flex-wrap gap-y-1">
           <DialogTitle>选择{kind}</DialogTitle>
           <Badge variant="secondary">
-            {!isWeapons && characterName && `${characterName} · `}{scope}
+            {!isWeapons && characterName && `${characterName} · `}
+            {scope}
           </Badge>
         </DialogHeader>
 
@@ -131,12 +123,10 @@ export function GearPickerDialog({
                 type="search"
                 autoComplete="off"
                 aria-label={`搜索${kind}`}
-                placeholder={
-                  isWeapons ? '搜索武器、副属性或特效' : '搜索套装名称或效果，如精通、充能'
-                }
+                placeholder={isWeapons ? '搜索武器、副属性或特效' : '搜索套装名称或效果，如精通、充能'}
                 value={query}
-                onChange={e => setQuery(e.target.value)}
-                onKeyDown={e => {
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => {
                   if (e.nativeEvent.isComposing) return
                   if (e.key === 'Enter' && shown.length === 1) confirmSelection(shown[0])
                   if (e.key === 'ArrowDown') gridRef.current?.querySelector('button')?.focus()
@@ -156,9 +146,7 @@ export function GearPickerDialog({
                     onClick={() => setStarFilter(id)}
                     className={cn(
                       'cursor-pointer rounded-lg px-3 py-1 text-xs font-medium transition-colors',
-                      active
-                        ? 'bg-[#e0f3f0] text-[#016a60] font-semibold'
-                        : 'text-[#4c6475] hover:bg-muted'
+                      active ? 'bg-[#e0f3f0] text-[#016a60] font-semibold' : 'text-[#4c6475] hover:bg-muted',
                     )}
                   >
                     {label}
@@ -180,12 +168,12 @@ export function GearPickerDialog({
               {search.status ? (
                 <div className="col-span-full text-xs">{search.status}</div>
               ) : shown.length ? (
-                shown.map(item => {
+                shown.map((item) => {
                   const pressed = currentItem?.id === item.id
                   const suggested = recommended.includes(item.id)
-                  const summary = item.summary ?? (isWeapons
-                    ? weaponInfo(item).stat
-                    : item.bonuses.find(b => b.count === 2)?.description)
+                  const summary =
+                    item.summary ??
+                    (isWeapons ? weaponInfo(item).stat : item.bonuses.find((b) => b.count === 2)?.description)
                   return (
                     <button
                       key={item.id}
@@ -201,24 +189,23 @@ export function GearPickerDialog({
                         pressed
                           ? 'border-primary bg-[#ebf8f6] text-[#065c56] shadow-[0_0_0_1px_var(--primary)]'
                           : 'border-[#e2e8eb] bg-white hover:border-[#9ac6bf] hover:bg-[#f8fbfa]',
-                        'active:scale-[0.98]'
+                        'active:scale-[0.98]',
                       )}
                     >
                       <div className={cn('relative w-full', !isWeapons && 'grid [&_img]:min-h-0')}>
-                        <GearImage
-                          item={item}
-                          className="!h-[76px] !w-full !aspect-auto rounded-lg p-1.5"
-                        />
+                        <GearImage item={item} className="!h-[76px] !w-full !aspect-auto rounded-lg p-1.5" />
                         {suggested && (
                           <span className="absolute top-1 left-1 rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
                             推荐
                           </span>
                         )}
                         {item.id === selected && (
-                          <span className={cn(
-                            'absolute left-1 rounded-md bg-[#283846]/80 px-1.5 py-0.5 text-[10px] text-white',
-                            suggested ? 'bottom-1' : 'top-1'
-                          )}>
+                          <span
+                            className={cn(
+                              'absolute left-1 rounded-md bg-[#283846]/80 px-1.5 py-0.5 text-[10px] text-white',
+                              suggested ? 'bottom-1' : 'top-1',
+                            )}
+                          >
                             已装备
                           </span>
                         )}
@@ -228,9 +215,7 @@ export function GearPickerDialog({
                           </span>
                         )}
                       </div>
-                      <strong className="w-full truncate text-xs font-semibold leading-tight">
-                        {item.name}
-                      </strong>
+                      <strong className="w-full truncate text-xs font-semibold leading-tight">{item.name}</strong>
                       <small className="w-full truncate text-[11px] font-normal text-[#607180]">
                         {summary || '无副属性'}
                       </small>
@@ -253,13 +238,15 @@ export function GearPickerDialog({
             aria-live="polite"
             className="overflow-y-auto border-t border-border bg-[#f6f8f8] p-4 md:border-t-0 md:border-l md:p-5 thin-scrollbar"
           >
-            {detail.status ? detail.status : currentItem ? (
+            {detail.status ? (
+              detail.status
+            ) : currentItem ? (
               <GearDetailPreview
                 item={detail.data ? { ...currentItem, ...detail.data } : currentItem}
                 isWeapons={isWeapons}
                 refine={refine}
                 count={count}
-                onRefineChange={r => currentItem && setRefineState({ id: currentItem.id, rank: r })}
+                onRefineChange={(r) => currentItem && setRefineState({ id: currentItem.id, rank: r })}
               />
             ) : (
               <p className="py-12 text-center text-xs text-muted-foreground">没有可预览的装备</p>
@@ -296,9 +283,7 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
             <small className="text-xs text-muted-foreground">
               {item.weaponTypeName} · Lv.{level}
             </small>
-            <h2 className="my-0.5 text-base font-semibold leading-snug text-foreground">
-              {item.name}
-            </h2>
+            <h2 className="my-0.5 text-base font-semibold leading-snug text-foreground">{item.name}</h2>
             <RarityStars item={item} className="text-sm" />
           </div>
         </div>
@@ -331,9 +316,7 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
                   onClick={() => onRefineChange(r)}
                   className={cn(
                     'w-7 cursor-pointer rounded-md py-1 text-center font-medium transition-colors',
-                    pressed
-                      ? 'bg-primary text-white'
-                      : 'bg-[#e8edef] text-foreground hover:bg-[#d8e2e5]'
+                    pressed ? 'bg-primary text-white' : 'bg-[#e8edef] text-foreground hover:bg-[#d8e2e5]',
                   )}
                 >
                   {r}
@@ -366,15 +349,13 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
         <GearImage item={item} className="!w-20 rounded-xl" />
         <div className="min-w-0">
           <small className="text-xs text-muted-foreground">圣遗物套装</small>
-          <h2 className="my-0.5 text-base font-semibold leading-snug text-foreground">
-            {item.name}
-          </h2>
+          <h2 className="my-0.5 text-base font-semibold leading-snug text-foreground">{item.name}</h2>
           <RarityStars item={item} className="text-sm" />
         </div>
       </div>
 
       <div className="space-y-4">
-        {item.bonuses.map(b => {
+        {item.bonuses.map((b) => {
           const unused = b.count > count
           return (
             <section key={b.count}>
@@ -382,7 +363,12 @@ function GearDetailPreview({ item, isWeapons, refine, count, onRefineChange }) {
                 {b.count} 件套
                 {unused && <small className="ml-2 font-normal">当前组合未启用</small>}
               </h3>
-              <p className={cn('mt-1 whitespace-pre-line text-xs leading-7', unused ? 'text-muted-foreground' : 'text-[#435a6b]')}>
+              <p
+                className={cn(
+                  'mt-1 whitespace-pre-line text-xs leading-7',
+                  unused ? 'text-muted-foreground' : 'text-[#435a6b]',
+                )}
+              >
                 {b.description}
               </p>
             </section>

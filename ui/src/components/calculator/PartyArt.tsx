@@ -33,13 +33,7 @@ const ELEMENT_ICONS: Record<string, { viewBox: string; d: string }> = {
   },
 }
 
-export function ElementIcon({
-  element,
-  className = '',
-}: {
-  element?: string
-  className?: string
-}) {
+export function ElementIcon({ element, className = '' }: { element?: string; className?: string }) {
   if (!element || !Object.hasOwn(ELEMENT_ICONS, element)) return null
   const icon = ELEMENT_ICONS[element]
   return (

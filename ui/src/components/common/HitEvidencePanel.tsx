@@ -42,9 +42,7 @@ function buildBuffPills(mods: any[] | undefined, names: string[], totals: any): 
     const label = String(m.label ?? '')
     const detail = String(m.detail ?? '')
     const actor = m.source != null ? (names[m.source] ?? '') : ''
-    const title = [[typeLabels[kind], actor, label].filter(Boolean).join(' · '), detail]
-      .filter(Boolean)
-      .join(' ')
+    const title = [[typeLabels[kind], actor, label].filter(Boolean).join(' · '), detail].filter(Boolean).join(' ')
 
     if (m.key?.startsWith('base-dmg-')) {
       const compactVal = detail.replace(/^基础伤害加成\s*/, '')
@@ -78,9 +76,9 @@ function buildBuffPills(mods: any[] | undefined, names: string[], totals: any): 
       key: 'base-dmg-grouped',
       kind: 'team',
       label: '基础伤害加成',
-      detail: baseEntries.map(e => e.text).join(' · '),
+      detail: baseEntries.map((e) => e.text).join(' · '),
       count: 1,
-      title: baseEntries.map(e => e.title).join('\n'),
+      title: baseEntries.map((e) => e.title).join('\n'),
     })
   }
   result.push(...otherMap.values())
@@ -92,7 +90,7 @@ export function countHitBuffs(hit: any): number {
   if (hit?.shared) {
     return (hit.contributors ?? []).reduce(
       (sum: number, p: any) => sum + buildBuffPills(p?.applied, names, p).length,
-      0
+      0,
     )
   }
   return buildBuffPills(hit?.applied ?? hit?.bonuses, names, hit?.calc).length
@@ -114,7 +112,7 @@ function BuffPills({
   if (!pills.length) return null
   return (
     <div className="flex flex-wrap gap-1.5">
-      {pills.map(p => {
+      {pills.map((p) => {
         const showActor =
           p.key !== 'base-dmg-grouped' &&
           p.source != null &&
@@ -127,7 +125,7 @@ function BuffPills({
             className={cn(
               `fx-${p.kind}`,
               'inline-flex max-w-full items-center gap-1 rounded-full border border-[color-mix(in_srgb,var(--fx)_24%,transparent)] bg-[color-mix(in_srgb,var(--fx)_9%,transparent)] leading-tight',
-              compact ? 'px-2 py-0.5 text-[10.5px]' : 'px-2.5 py-1 text-[11px]'
+              compact ? 'px-2 py-0.5 text-[10.5px]' : 'px-2.5 py-1 text-[11px]',
             )}
           >
             <i className="size-1.5 shrink-0 rounded-full bg-[var(--fx)]" />
@@ -135,9 +133,7 @@ function BuffPills({
               {showActor && p.source != null ? `${names[p.source]} · ` : ''}
               {p.label}
             </span>
-            {p.detail && (
-              <b className="shrink-0 font-semibold tabular-nums text-foreground">{p.detail}</b>
-            )}
+            {p.detail && <b className="shrink-0 font-semibold tabular-nums text-foreground">{p.detail}</b>}
             {p.count > 1 && (
               <span className="shrink-0 rounded bg-background/80 px-1 text-[10px] font-semibold tabular-nums text-[var(--fx)]">
                 ×{p.count}
@@ -165,29 +161,22 @@ export function HitEvidencePanel({
 
   const pills = useMemo(
     () => (hit.shared ? [] : buildBuffPills(hit.applied ?? hit.bonuses, names, c)),
-    [hit.shared, hit.applied, hit.bonuses, names, c]
+    [hit.shared, hit.applied, hit.bonuses, names, c],
   )
 
   const presentKinds = useMemo(() => {
-    const set = new Set(pills.map(p => p.kind))
-    return kindOrder.filter(k => set.has(k))
+    const set = new Set(pills.map((p) => p.kind))
+    return kindOrder.filter((k) => set.has(k))
   }, [pills])
 
   const contributors = hit.shared ? (hit.contributors ?? []) : []
-  const totalWeight =
-    contributors.reduce((sum: number, p: any) => sum + (Number(p?.mult) || 0), 0) || 1
+  const totalWeight = contributors.reduce((sum: number, p: any) => sum + (Number(p?.mult) || 0), 0) || 1
 
   const snapshotItems = useMemo(() => {
     if (!c) return [] as Array<{ label: string; value: string }>
     const items: Array<{ label: string; value: string }> = []
     if (c.talent && Number.isFinite(c.total_scaling)) {
-      const statLabel = c.use_def
-        ? '防御力'
-        : c.use_hp
-          ? '生命上限'
-          : c.use_em
-            ? '精通基数'
-            : '攻击力'
+      const statLabel = c.use_def ? '防御力' : c.use_hp ? '生命上限' : c.use_em ? '精通基数' : '攻击力'
       items.push({ label: statLabel, value: numeric.format(c.total_scaling) })
     }
     if (Number.isFinite(c.em)) {
@@ -249,7 +238,7 @@ export function HitEvidencePanel({
               'inline-flex items-center rounded-md px-2 py-0.5',
               auraChanged
                 ? 'border border-primary/25 bg-primary/5 text-foreground'
-                : 'bg-muted/60 text-muted-foreground'
+                : 'bg-muted/60 text-muted-foreground',
             )}
           >
             元素底：
@@ -269,7 +258,7 @@ export function HitEvidencePanel({
               'inline-flex items-center rounded-md px-2 py-0.5 tabular-nums',
               aura.applied
                 ? 'border border-teal-500/25 bg-teal-500/10 text-teal-800 dark:text-teal-200'
-                : 'bg-muted/60 text-muted-foreground'
+                : 'bg-muted/60 text-muted-foreground',
             )}
           >
             {aura.applied ? `附着 ${numeric.format(aura.applied / 25)}U` : '未附着（冷却）'}
@@ -299,9 +288,7 @@ export function HitEvidencePanel({
       {hit.shared ? (
         <div className="space-y-2 border-t border-border/60 pt-2.5">
           {!contributors.length ? (
-            <p className="text-xs text-muted-foreground">
-              这次反应按多人的贡献结算，日志不足以核实各自的数值。
-            </p>
+            <p className="text-xs text-muted-foreground">这次反应按多人的贡献结算，日志不足以核实各自的数值。</p>
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
@@ -333,14 +320,9 @@ export function HitEvidencePanel({
                     >
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
-                          <i
-                            className="size-2 shrink-0 rounded-full"
-                            style={{ backgroundColor: color }}
-                          />
+                          <i className="size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />
                           {names[p.index]}
-                          {p.level ? (
-                            <span className="font-normal text-muted-foreground">Lv.{p.level}</span>
-                          ) : null}
+                          {p.level ? <span className="font-normal text-muted-foreground">Lv.{p.level}</span> : null}
                         </span>
                         <span className="rounded bg-background/80 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-foreground">
                           权重 {Number.isFinite(p.mult) ? percent(p.mult) : '—'}
@@ -361,13 +343,7 @@ export function HitEvidencePanel({
                         </span>
                       </div>
                       {contribPills.length > 0 && (
-                        <BuffPills
-                          pills={contribPills}
-                          names={names}
-                          ownerIndex={p.index}
-                          hideOwner
-                          compact
-                        />
+                        <BuffPills pills={contribPills} names={names} ownerIndex={p.index} hideOwner compact />
                       )}
                     </div>
                   )
@@ -382,14 +358,12 @@ export function HitEvidencePanel({
             <span className="font-medium text-foreground">
               生效增益
               {pills.length > 0 && (
-                <span className="ml-1 font-normal tabular-nums text-muted-foreground">
-                  ({pills.length})
-                </span>
+                <span className="ml-1 font-normal tabular-nums text-muted-foreground">({pills.length})</span>
               )}
             </span>
             {presentKinds.length > 0 && (
               <div className="flex flex-wrap items-center gap-2.5 text-muted-foreground">
-                {presentKinds.map(k => (
+                {presentKinds.map((k) => (
                   <span key={k} className={cn(`fx-${k}`, 'inline-flex items-center gap-1')}>
                     <i className="size-1.5 rounded-full bg-[var(--fx)]" />
                     {typeLabels[k]}
@@ -413,7 +387,7 @@ export function HitEvidencePanel({
         ) : (
           snapshotItems.length > 0 && (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg bg-muted/45 px-2.5 py-1.5 text-[11px]">
-              {snapshotItems.map(item => (
+              {snapshotItems.map((item) => (
                 <span key={item.label} className="inline-flex items-baseline gap-1.5">
                   <span className="text-muted-foreground">{item.label}</span>
                   <b className="font-semibold tabular-nums text-foreground">{item.value}</b>
@@ -427,13 +401,11 @@ export function HitEvidencePanel({
           <div>
             <button
               type="button"
-              onClick={() => setShowRaw(v => !v)}
+              onClick={() => setShowRaw((v) => !v)}
               aria-expanded={showRaw}
               className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-primary"
             >
-              <ChevronDown
-                className={cn('size-3.5 transition-transform duration-150', showRaw && 'rotate-180')}
-              />
+              <ChevronDown className={cn('size-3.5 transition-transform duration-150', showRaw && 'rotate-180')} />
               原始引擎参数 ({mathRows.length})
             </button>
             {showRaw && (

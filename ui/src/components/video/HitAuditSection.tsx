@@ -5,21 +5,8 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Alert } from '@/components/ui/alert'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { abilityName } from '@public/ability-names.ts'
 import { auraText } from '@public/aura-log.ts'
@@ -27,13 +14,13 @@ import { selectAuditRows } from '@public/video-audit.ts'
 import { fmt, reactions } from '@public/ui.ts'
 
 const numberFmt = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
-const amount = n => (Number.isFinite(n) ? fmt(n) : '—')
+const amount = (n) => (Number.isFinite(n) ? fmt(n) : '—')
 const rate = (v, base) => (Number.isFinite(v) && base > 0 ? (v / base - 1) * 100 : null)
-const difference = r => (r.status === 'matched' ? rate(r.compared, r.damage) : null)
+const difference = (r) => (r.status === 'matched' ? rate(r.compared, r.damage) : null)
 const signed = (n, places) => (Number.isFinite(n) ? (n > 0 ? '+' : '') + n.toFixed(places) : '—')
-const percent = n => (Number.isFinite(n) ? signed(n, 2) + '%' : '—')
-const shift = n => (Number.isFinite(n) ? signed(n, 3) + ' s' : '—')
-const seconds = t => (Number.isFinite(t) ? t.toFixed(2) + ' s' : '—')
+const percent = (n) => (Number.isFinite(n) ? signed(n, 2) + '%' : '—')
+const shift = (n) => (Number.isFinite(n) ? signed(n, 3) + ' s' : '—')
+const seconds = (t) => (Number.isFinite(t) ? t.toFixed(2) + ' s' : '—')
 
 function skillLabel({ id, ability, t }) {
   if (id === 'anastasya' && ability === 'Unknown' && t === 99.9) {
@@ -44,14 +31,13 @@ function skillLabel({ id, ability, t }) {
   return (/^Normal \d/.test(ability) ? '普攻 · ' : '') + title
 }
 
-const skillKey = r => r.id + '/' + (r.ability ?? '')
-const evidence = r => (r.crit == null || !['mark', 'tier'].includes(r.source) ? 'unknown' : r.source)
+const skillKey = (r) => r.id + '/' + (r.ability ?? '')
+const evidence = (r) => (r.crit == null || !['mark', 'tier'].includes(r.source) ? 'unknown' : r.source)
 const sourceText = { mark: '原片标注', tier: '档位推断', unknown: '未确认' }
 const statusText = { missing: '仅原片', extra: '仅模拟', matched: '已匹配' }
-const uncertain = r => r.status !== 'matched' || Math.abs(difference(r)) >= 5
-const isCommon = r =>
-  r.common ?? (r.status === 'matched' && Number.isFinite(r.before) && Number.isFinite(r.compared))
-const warnCls = n => (Math.abs(n) >= 5 ? 'text-[#b14917] font-semibold' : '')
+const uncertain = (r) => r.status !== 'matched' || Math.abs(difference(r)) >= 5
+const isCommon = (r) => r.common ?? (r.status === 'matched' && Number.isFinite(r.before) && Number.isFinite(r.compared))
+const warnCls = (n) => (Math.abs(n) >= 5 ? 'text-[#b14917] font-semibold' : '')
 
 const modifiersMap = {
   'tom-2pc': '千岩牢固 · 两件套',
@@ -104,7 +90,7 @@ function AuditShotRow({ row: r, people }) {
   const why = r.status === 'extra' ? '原片未配对，模拟保留自然判暴' : evidenceNotes[src]
 
   const c = r.calc ?? {}
-  const pctFmt = v => numberFmt.format(v * 100) + '%'
+  const pctFmt = (v) => numberFmt.format(v * 100) + '%'
   const mathItems = []
   const addMath = (label, v, fmtFn = numberFmt.format) => {
     if (Number.isFinite(v)) mathItems.push([label, fmtFn(v)])
@@ -118,16 +104,15 @@ function AuditShotRow({ row: r, people }) {
   addMath('反应加成', c.react_bonus, pctFmt)
   addMath('精通加成', c.em_bonus, pctFmt)
   addMath('目标抗性', c.res, pctFmt)
-  addMath('抗性区系数', c.res_mod, v => '×' + Number(v.toFixed(4)))
+  addMath('抗性区系数', c.res_mod, (v) => '×' + Number(v.toFixed(4)))
   addMath('无视防御', c.ignore_def, pctFmt)
-  addMath('防御区系数', c.def_mod, v => '×' + Number(v.toFixed(4)))
+  addMath('防御区系数', c.def_mod, (v) => '×' + Number(v.toFixed(4)))
   addMath('极星辉域层数', r.stacks)
-  const reaction =
-    reactions[r.reaction] ?? r.reaction ?? (/Stellar[ -]Conduct/.test(r.ability) ? '星超导' : '')
+  const reaction = reactions[r.reaction] ?? r.reaction ?? (/Stellar[ -]Conduct/.test(r.ability) ? '星超导' : '')
   if (reaction) mathItems.push(['关联反应', reaction])
   if (Array.isArray(r.aura)) mathItems.push(['命中前元素底', auraText(r.aura)])
   if (Array.isArray(r.triggers)) {
-    mathItems.push(['本击触发', r.triggers.map(x => reactions[x] ?? x).join('、') || '无'])
+    mathItems.push(['本击触发', r.triggers.map((x) => reactions[x] ?? x).join('、') || '无'])
   }
 
   const framesList = [
@@ -141,53 +126,44 @@ function AuditShotRow({ row: r, people }) {
     <Collapsible
       open={open}
       onOpenChange={setOpen}
-      className={cn(
-        'border-t border-[#edf1f2]',
-        uncertain(r) && 'bg-[#fff9f2] shadow-[inset_3px_0_#e6ac65]'
-      )}
+      className={cn('border-t border-[#edf1f2]', uncertain(r) && 'bg-[#fff9f2] shadow-[inset_3px_0_#e6ac65]')}
     >
       <CollapsibleTrigger
         className={cn(
           'grid w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-right text-[13px] transition-colors hover:bg-[#097a740a]',
           'grid-cols-[58px_minmax(150px,2.2fr)_repeat(6,minmax(0,1fr))_14px]',
-          open && 'bg-[#097a740a]'
+          open && 'bg-[#097a740a]',
         )}
       >
         <span className="text-left text-muted-foreground">
           {seconds(when)}
-          {r.status !== 'matched' && (
-            <small className="block text-[11px] text-[#b14917]">{statusText[r.status]}</small>
-          )}
+          {r.status !== 'matched' && <small className="block text-[11px] text-[#b14917]">{statusText[r.status]}</small>}
         </span>
         <span className="flex min-w-0 items-center gap-2 text-left font-semibold">
           {charMeta && <Avatar char={charMeta} className="!size-7" />}
           <span className="min-w-0 truncate">
             {charName}
-            <small className="block truncate text-xs font-normal text-muted-foreground">
-              {skillLabel(r)}
-            </small>
+            <small className="block truncate text-xs font-normal text-muted-foreground">{skillLabel(r)}</small>
           </span>
         </span>
         <span className="text-muted-foreground text-xs">
-          {r.status === 'extra'
-            ? '自然判暴'
-            : src === 'unknown'
-              ? '未确认'
-              : (
-                  <>
-                    {r.crit ? '暴击' : '未暴击'}
-                    <small className="block text-[11px]">{sourceText[src]}</small>
-                  </>
-                )}
+          {r.status === 'extra' ? (
+            '自然判暴'
+          ) : src === 'unknown' ? (
+            '未确认'
+          ) : (
+            <>
+              {r.crit ? '暴击' : '未暴击'}
+              <small className="block text-[11px]">{sourceText[src]}</small>
+            </>
+          )}
         </span>
         <span>{extra ? '—' : amount(r.damage)}</span>
         <span>{amount(r.before)}</span>
         <b>{r.status === 'missing' ? '—' : amount(r.compared)}</b>
         <strong className={warnCls(err)}>{percent(err)}</strong>
         <span className="text-xs text-muted-foreground whitespace-nowrap">{shift(r.offset)}</span>
-        <ChevronRight
-          className={cn('size-3.5 text-muted-foreground transition-transform', open && 'rotate-90')}
-        />
+        <ChevronRight className={cn('size-3.5 text-muted-foreground transition-transform', open && 'rotate-90')} />
       </CollapsibleTrigger>
 
       <CollapsibleContent className="bg-[#f6f9fa] px-5 py-3 text-xs leading-relaxed">
@@ -209,12 +185,8 @@ function AuditShotRow({ row: r, people }) {
             ))}
           </div>
         )}
-        {r.mods?.length > 0 && (
-          <div>模拟增益　{r.mods.map(m => modifiersMap[m] ?? m).join('、')}</div>
-        )}
-        {r.ability && r.ability !== 'Unknown' && (
-          <div className="text-muted-foreground">技能记录　{skillLabel(r)}</div>
-        )}
+        {r.mods?.length > 0 && <div>模拟增益　{r.mods.map((m) => modifiersMap[m] ?? m).join('、')}</div>}
+        {r.ability && r.ability !== 'Unknown' && <div className="text-muted-foreground">技能记录　{skillLabel(r)}</div>}
       </CollapsibleContent>
     </Collapsible>
   )
@@ -230,8 +202,8 @@ export function HitAuditSection({ data, people, extraStages }) {
   const rows = data?.rows ?? []
 
   const idOptions = useMemo(
-    () => [...new Set(rows.map(r => r.id))].map(id => [id, people.get(id)?.name ?? id]),
-    [rows, people]
+    () => [...new Set(rows.map((r) => r.id))].map((id) => [id, people.get(id)?.name ?? id]),
+    [rows, people],
   )
   const abilityOptions = useMemo(() => {
     const map = new Map()
@@ -246,7 +218,7 @@ export function HitAuditSection({ data, people, extraStages }) {
   }, [rows, idFilter, people])
   const categoryOptions = useMemo(
     () => [...new Set<string>(rows.filter((r: any) => r.category).map((r: any) => String(r.category)))],
-    [rows]
+    [rows],
   )
 
   const selected = useMemo(
@@ -258,45 +230,33 @@ export function HitAuditSection({ data, people, extraStages }) {
         category: categoryFilter,
         state: stateFilter,
       }),
-    [rows, idFilter, abilityFilter, sourceFilter, categoryFilter, stateFilter]
+    [rows, idFilter, abilityFilter, sourceFilter, categoryFilter, stateFilter],
   )
 
   if (data === 'loading') {
-    return (
-      <Card className="p-6 text-center text-sm text-primary">正在读取原片逐击核验…</Card>
-    )
+    return <Card className="p-6 text-center text-sm text-primary">正在读取原片逐击核验…</Card>
   }
 
   if (data?.id !== 'ice' || !rows.length) {
-    return (
-      <Alert variant="warning">
-        原片逐击数据暂不可用。下方旧版手法实验仍可单独查看。
-      </Alert>
-    )
+    return <Alert variant="warning">原片逐击数据暂不可用。下方旧版手法实验仍可单独查看。</Alert>
   }
 
-  const {
-    beforeTotal,
-    comparedTotal,
-    matchedTotal,
-    matchedCount,
-    observedCount,
-    expectedHits,
-    extraCount,
-  } = data
+  const { beforeTotal, comparedTotal, matchedTotal, matchedCount, observedCount, expectedHits, extraCount } = data
   const comparedCount = data.comparedCount ?? rows.filter(isCommon).length
   const max = Math.max(1, beforeTotal, comparedTotal, matchedTotal)
   const delta = rate(comparedTotal, matchedTotal)
   const absolute = Number.isFinite(data.wape)
   const entries = Object.entries<any>(data.byId ?? {}).sort((a, b) => b[1].actual - a[1].actual)
 
-  const errors = selected.map(difference).filter(Number.isFinite).map(Math.abs).sort((a, b) => a - b)
+  const errors = selected
+    .map(difference)
+    .filter(Number.isFinite)
+    .map(Math.abs)
+    .sort((a, b) => a - b)
   const mid = errors.length / 2
-  const median = errors.length
-    ? ((errors[Math.floor(mid)] + errors[Math.ceil(mid) - 1]) / 2).toFixed(2) + '%'
-    : '—'
+  const median = errors.length ? ((errors[Math.floor(mid)] + errors[Math.ceil(mid) - 1]) / 2).toFixed(2) + '%' : '—'
 
-  const srcCount = src => rows.filter(r => r.status !== 'extra' && evidence(r) === src).length
+  const srcCount = (src) => rows.filter((r) => r.status !== 'extra' && evidence(r) === src).length
   const latestStage = data.stages?.at(-1)
   const obsDiff = data.total - data.observedTotal
 
@@ -307,9 +267,7 @@ export function HitAuditSection({ data, people, extraStages }) {
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-[17px] font-semibold">原片逐击核验</h2>
-              <span className="ml-auto text-xs text-muted-foreground">
-                同手法 · {amount(comparedCount)} 跳可比
-              </span>
+              <span className="ml-auto text-xs text-muted-foreground">同手法 · {amount(comparedCount)} 跳可比</span>
             </div>
 
             <div className="flex flex-wrap gap-x-7 gap-y-2">
@@ -320,17 +278,13 @@ export function HitAuditSection({ data, people, extraStages }) {
                     {data.wape.toFixed(2)}%
                   </strong>
                   {Number.isFinite(data.beforeWape) && (
-                    <small className="ml-2 text-xs text-muted-foreground">
-                      修正前 {data.beforeWape.toFixed(2)}%
-                    </small>
+                    <small className="ml-2 text-xs text-muted-foreground">修正前 {data.beforeWape.toFixed(2)}%</small>
                   )}
                 </div>
               )}
               <div>
                 <span className="block text-xs text-muted-foreground">修正后总伤偏差</span>
-                <strong className={cn('text-2xl font-bold text-primary', warnCls(delta))}>
-                  {percent(delta)}
-                </strong>
+                <strong className={cn('text-2xl font-bold text-primary', warnCls(delta))}>{percent(delta)}</strong>
               </div>
             </div>
 
@@ -339,20 +293,13 @@ export function HitAuditSection({ data, people, extraStages }) {
               ['修正前', beforeTotal, 'old'],
               ['修正后', comparedTotal, 'now'],
             ].map(([label, value, kind]) => (
-              <div
-                key={label}
-                className="grid grid-cols-[46px_1fr_84px_64px] items-center gap-2.5 text-right"
-              >
+              <div key={label} className="grid grid-cols-[46px_1fr_84px_64px] items-center gap-2.5 text-right">
                 <span className="text-left">{label}</span>
                 <div className="h-2.5 overflow-hidden rounded-full bg-[#f0f3f5]">
                   <i
                     className={cn(
                       'block h-full rounded-full',
-                      kind === 'real'
-                        ? 'bg-[#415d7c]'
-                        : kind === 'old'
-                          ? 'bg-[#aebcc8]'
-                          : 'bg-primary'
+                      kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-primary',
                     )}
                     style={{ width: `${(100 * (value ?? 0)) / max}%` }}
                   />
@@ -366,17 +313,14 @@ export function HitAuditSection({ data, people, extraStages }) {
 
             <p className="text-xs text-muted-foreground">
               只比较同判暴且修正前后都能配对的命中。
-              {absolute &&
-                '逐击绝对误差为各击伤害差的绝对值之和除以可比原片总伤。总伤偏差会抵消正负差值。'}
+              {absolute && '逐击绝对误差为各击伤害差的绝对值之和除以可比原片总伤。总伤偏差会抵消正负差值。'}
             </p>
           </div>
 
           <div className="border-t border-border pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
             <div className="flex items-center">
               <h2 className="text-[17px] font-semibold">全程命中与总伤</h2>
-              <span className="ml-auto text-xs text-muted-foreground">
-                {data.duration} 秒 · 含未匹配命中
-              </span>
+              <span className="ml-auto text-xs text-muted-foreground">{data.duration} 秒 · 含未匹配命中</span>
             </div>
             <div className="mt-2 grid grid-cols-[1.3fr_.85fr_.5fr_1fr_1fr] gap-2 py-1.5 text-right text-xs text-muted-foreground">
               <span className="text-left">角色</span>
@@ -407,15 +351,16 @@ export function HitAuditSection({ data, people, extraStages }) {
                 )
               })}
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">
-              按判暴复跑，未配对的模拟命中保留自然判暴。
-            </p>
+            <p className="mt-2 text-xs text-muted-foreground">按判暴复跑，未配对的模拟命中保留自然判暴。</p>
           </div>
         </div>
 
         <div className="flex flex-wrap gap-x-6 gap-y-1 rounded-xl bg-[#eef7f5] px-3.5 py-2.5 text-xs">
           <span>
-            原片已录 <b className="ml-1 text-primary">{observedCount} / {expectedHits}</b>
+            原片已录{' '}
+            <b className="ml-1 text-primary">
+              {observedCount} / {expectedHits}
+            </b>
           </span>
           <span>
             已匹配 <b className="ml-1 text-primary">{matchedCount}</b>
@@ -433,9 +378,7 @@ export function HitAuditSection({ data, people, extraStages }) {
         </p>
 
         {data.bursts?.length > 0 && (
-          <AuditStageCollapsible
-            title={`冰神${data.bursts.length === 6 ? '六次' : ''} Q · 面板复核`}
-          >
+          <AuditStageCollapsible title={`冰神${data.bursts.length === 6 ? '六次' : ''} Q · 面板复核`}>
             <p className="text-muted-foreground">
               箭头从模拟值指向原片读数。极星辉域层数由增伤栏推算。图标和面板可能分帧刷新。代入原片面板独立复核，只用于排查差异，不改动复跑结果。
             </p>
@@ -492,7 +435,7 @@ export function HitAuditSection({ data, people, extraStages }) {
 
         {data.fieldReadings?.length > 0 && (
           <AuditStageCollapsible
-            title={`极星辉域 · ${data.fieldReadings.filter(p => p.observed === p.simulated).length} / ${data.fieldReadings.length} 个周期层数相同`}
+            title={`极星辉域 · ${data.fieldReadings.filter((p) => p.observed === p.simulated).length} / ${data.fieldReadings.length} 个周期层数相同`}
           >
             <p className="text-muted-foreground">
               按第几次刷新配对。原片为 30 帧/秒，模拟为 60
@@ -515,9 +458,7 @@ export function HitAuditSection({ data, people, extraStages }) {
                   <span>{s.statFrame ?? '—'}</span>
                   <span>{s.frame ?? '—'}</span>
                   <b>{s.observed}</b>
-                  <b className={s.observed === s.simulated ? '' : 'text-[#b14917]'}>
-                    {s.simulated ?? '—'}
-                  </b>
+                  <b className={s.observed === s.simulated ? '' : 'text-[#b14917]'}>{s.simulated ?? '—'}</b>
                 </div>
               ))}
             </div>
@@ -588,15 +529,14 @@ export function HitAuditSection({ data, people, extraStages }) {
         <div className="flex flex-wrap items-center gap-2 px-5 pb-3">
           <h2 className="text-[17px] font-semibold">逐击明细</h2>
           <span className="text-xs text-muted-foreground">
-            判暴依据　已标注 {srcCount('mark')} 跳 · 档位推断 {srcCount('tier')} 跳 · 未知{' '}
-            {srcCount('unknown')} 跳
+            判暴依据　已标注 {srcCount('mark')} 跳 · 档位推断 {srcCount('tier')} 跳 · 未知 {srcCount('unknown')} 跳
           </span>
         </div>
 
         <div className="grid grid-cols-2 gap-2 px-5 pb-3 md:grid-cols-[.95fr_1.8fr_1fr_1.2fr_1.28fr_max-content]">
           <Select
             value={idFilter}
-            onValueChange={v => {
+            onValueChange={(v) => {
               setIdFilter(v)
               setAbilityFilter('')
             }}
@@ -648,7 +588,7 @@ export function HitAuditSection({ data, people, extraStages }) {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="">全部归因</SelectItem>
-              {categoryOptions.map(c => (
+              {categoryOptions.map((c) => (
                 <SelectItem key={c} value={c}>
                   {c}
                 </SelectItem>

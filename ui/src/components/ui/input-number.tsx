@@ -42,7 +42,7 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
       decrementLabel,
       incrementLabel,
     },
-    ref
+    ref,
   ) => {
     const trimmed = String(value ?? '').trim()
     const parsed = trimmed === '' ? Number.NaN : Number(trimmed)
@@ -70,7 +70,7 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
           'focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-1',
           disabled && 'cursor-not-allowed bg-muted opacity-55',
           ariaInvalid && 'border-destructive focus-within:ring-destructive/30',
-          className
+          className,
         )}
       >
         <button
@@ -82,7 +82,7 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
           className={cn(
             'flex h-full w-7 shrink-0 cursor-pointer items-center justify-center border-r border-border/70 text-muted-foreground transition-colors',
             'hover:bg-accent hover:text-foreground active:bg-accent/80',
-            'disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground'
+            'disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground',
           )}
         >
           <Minus className="size-3.5" />
@@ -98,12 +98,12 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
           aria-label={ariaLabel}
           aria-invalid={ariaInvalid || undefined}
           value={value}
-          onChange={e => onValueChange(e.target.value)}
+          onChange={(e) => onValueChange(e.target.value)}
           className={cn(
             'h-full w-full min-w-0 flex-1 bg-transparent px-1 text-center text-sm font-semibold text-foreground tabular-nums focus:outline-none',
             '[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
             'disabled:cursor-not-allowed',
-            inputClassName
+            inputClassName,
           )}
         />
         <button
@@ -115,13 +115,13 @@ export const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
           className={cn(
             'flex h-full w-7 shrink-0 cursor-pointer items-center justify-center border-l border-border/70 text-muted-foreground transition-colors',
             'hover:bg-accent hover:text-foreground active:bg-accent/80',
-            'disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground'
+            'disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground',
           )}
         >
           <Plus className="size-3.5" />
         </button>
       </div>
     )
-  }
+  },
 )
 InputNumber.displayName = 'InputNumber'

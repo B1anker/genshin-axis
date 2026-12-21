@@ -15,8 +15,8 @@ export const rollValues = {
 }
 
 export const flatStats = new Set(['hp', 'atk', 'def', 'em'])
-export const subCap = key => (key === 'hp' ? 2000 : flatStats.has(key) ? 150 : 50)
-export const roundStat = (key, val) => +(Math.max(0, Number(val) || 0)).toFixed(flatStats.has(key) ? 1 : 2)
+export const subCap = (key) => (key === 'hp' ? 2000 : flatStats.has(key) ? 150 : 50)
+export const roundStat = (key, val) => +Math.max(0, Number(val) || 0).toFixed(flatStats.has(key) ? 1 : 2)
 
 export const quickMainKeys = ['hp', 'atk', 'hp%', 'atk%', 'def%', 'em', 'er', 'cr', 'cd', 'heal']
 
@@ -89,7 +89,7 @@ export function packStatsIntoPieces(mains: string[], targetSubTotals: Record<str
 
   for (const [key, total] of entries) {
     const cap = subCap(key)
-    const eligible = pieces.filter(p => p.main !== key && p.subs.length < 4)
+    const eligible = pieces.filter((p) => p.main !== key && p.subs.length < 4)
     if (!eligible.length) {
       warnings.push(`副词条槽位已满，未能分配 ${key}`)
       continue
@@ -153,9 +153,9 @@ export function suggestedRollsForChar(charMeta, mains, targetRolls = 24, db) {
   const sample = defaultBuild(charMeta, db)
   const baseRolls = extractSubstatRolls(sample.pieces)
   const effective = ['cr', 'cd', 'er', 'em', 'atk%', 'hp%', 'def%']
-  const weighted = effective.map(k => [k, baseRolls[k] || 0]).filter(([, n]) => n > 0)
+  const weighted = effective.map((k) => [k, baseRolls[k] || 0]).filter(([, n]) => n > 0)
   const sum = weighted.reduce((acc, [, n]) => acc + n, 0) || 1
-  const out = Object.fromEntries(subOptions.map(k => [k, 0]))
+  const out = Object.fromEntries(subOptions.map((k) => [k, 0]))
   let assigned = 0
   for (const [k, n] of weighted) {
     const scaled = Math.max(0, Math.round((n / sum) * targetRolls))
@@ -169,7 +169,7 @@ export function suggestedRollsForChar(charMeta, mains, targetRolls = 24, db) {
   }
   // Respect non-conflicting capacity per stat
   for (const k of subOptions) {
-    const eligibleCount = mains.filter(m => m !== k).length
+    const eligibleCount = mains.filter((m) => m !== k).length
     const maxRolls = Math.floor((eligibleCount * subCap(k)) / rollValues[k])
     if (out[k] > maxRolls) out[k] = maxRolls
   }
@@ -184,12 +184,12 @@ export const teamTierPresets = [
 ]
 
 export function applyTeamTier(team, tierId, db) {
-  const tier = teamTierPresets.find(t => t.id === tierId)
+  const tier = teamTierPresets.find((t) => t.id === tierId)
   if (!tier) return team
-  return team.map(member => {
-    const charMeta = db.characters.find(c => c.id === member.id)
+  return team.map((member) => {
+    const charMeta = db.characters.find((c) => c.id === member.id)
     if (!charMeta) return member
-    const mains = member.pieces.map(p => p.main)
+    const mains = member.pieces.map((p) => p.main)
     const rolls = suggestedRollsForChar(charMeta, mains, tier.rolls, db)
     const { pieces } = packSubstatRolls(mains, rolls)
     return {

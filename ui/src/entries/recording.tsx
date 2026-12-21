@@ -9,13 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { AuditHeader } from '@/components/common/AuditHeader'
 import { filterRows, rowsCsv, probeCsv, cohortCsv, timingCsv, timingHitCsv } from '@public/recording.ts'
@@ -30,28 +24,18 @@ const statusText = {
   beforeOnly: '仅修前额外',
 }
 const finite = Number.isFinite
-const number = n => (finite(n) ? fmt(n) : '—')
+const number = (n) => (finite(n) ? fmt(n) : '—')
 const seconds = (n, digits = 2) => (finite(n) ? n.toFixed(digits) + ' 秒' : '—')
-const percent = n =>
-  !finite(n) ? '—' : (n > 0 ? '+' : '') + n.toFixed(n && Math.abs(n) < 0.005 ? 4 : 2) + '%'
+const percent = (n) => (!finite(n) ? '—' : (n > 0 ? '+' : '') + n.toFixed(n && Math.abs(n) < 0.005 ? 4 : 2) + '%')
 const relative = (value, base) => (finite(value) && base > 0 ? ((value - base) * 100) / base : null)
 const subtract = (a, b) => (finite(a) && finite(b) ? +(a - b).toFixed(4) : null)
-const signed = n =>
-  finite(n)
-    ? (n > 0 ? '+' : '') + (n || 0).toLocaleString('en-US', { maximumFractionDigits: 4 })
-    : '—'
-const critText = r =>
-  r.observed == null
-    ? '无原片'
-    : r.crit == null
-      ? '未判断'
-      : r.crit
-        ? '推断暴击'
-        : '推断未暴击'
-const simCrit = r => (r?.simCrit == null ? '' : r.simCrit ? '暴击' : '未暴击')
-const warnCls = n => (finite(n) && Math.abs(n) >= 5 ? 'text-[#b4441f] font-semibold' : '')
-const elementName = r => elementNames[r.element] ?? r.element
-const reactionName = r => reactions[r.reaction] ?? r.reaction
+const signed = (n) =>
+  finite(n) ? (n > 0 ? '+' : '') + (n || 0).toLocaleString('en-US', { maximumFractionDigits: 4 }) : '—'
+const critText = (r) => (r.observed == null ? '无原片' : r.crit == null ? '未判断' : r.crit ? '推断暴击' : '推断未暴击')
+const simCrit = (r) => (r?.simCrit == null ? '' : r.simCrit ? '暴击' : '未暴击')
+const warnCls = (n) => (finite(n) && Math.abs(n) >= 5 ? 'text-[#b4441f] font-semibold' : '')
+const elementName = (r) => elementNames[r.element] ?? r.element
+const reactionName = (r) => reactions[r.reaction] ?? r.reaction
 const byTime = (a, b) => (a.t ?? a.simT ?? a.before?.simT) - (b.t ?? b.simT ?? b.before?.simT)
 
 const hitValue = (r, basis) => (basis === 'c6' ? r?.c6Mean : basis === 'avg' ? r?.avg : r?.compared)
@@ -131,8 +115,7 @@ function HitDetailLine({ s, observed, label }) {
       )}
       {finite(s.avg) && (
         <span>
-          配对 {number(s.avgCount)} 场 · 自然均值{' '}
-          <b className="text-foreground">{number(s.avg)}</b>
+          配对 {number(s.avgCount)} 场 · 自然均值 <b className="text-foreground">{number(s.avg)}</b>
           {finite(s.critMean) ? ` · 其中 ${s.crits} 次暴击，均值 ${number(s.critMean)}` : ''}
         </span>
       )}
@@ -187,16 +170,14 @@ function HitEntryRow({ row: r, basis, hasBefore }) {
           className={cn(
             'group grid w-full cursor-pointer items-center gap-x-2.5 gap-y-2 px-2 py-2.5 text-left text-[13px] transition-colors',
             'grid-cols-4 md:grid-cols-[6.5em_minmax(0,1fr)_repeat(4,10%)_9.5em] md:text-right',
-            open ? 'bg-[#f4f9f9]' : 'hover:bg-[#f4f9f9]'
+            open ? 'bg-[#f4f9f9]' : 'hover:bg-[#f4f9f9]',
           )}
         >
           <span className="col-span-2 text-left text-xs text-muted-foreground md:col-span-1">
             {r.t == null ? '模拟 ' + seconds(r.simT ?? r.before?.simT) : seconds(r.t)}
           </span>
           <span className="col-span-4 row-start-1 text-left md:col-span-1 md:row-start-auto">
-            <b className={cn('transition-colors', open ? 'text-primary' : 'group-hover:text-primary')}>
-              {r.name}
-            </b>{' '}
+            <b className={cn('transition-colors', open ? 'text-primary' : 'group-hover:text-primary')}>{r.name}</b>{' '}
             <small className="inline text-xs text-muted-foreground md:block">{detail}</small>
           </span>
           <b className="text-left md:text-right">
@@ -228,9 +209,7 @@ function HitEntryRow({ row: r, basis, hasBefore }) {
           <span
             className={cn(
               'text-left md:text-right',
-              status === 'matched'
-                ? warnCls(hitRate(r, effectiveBasis))
-                : 'font-semibold text-[#b4441f]'
+              status === 'matched' ? warnCls(hitRate(r, effectiveBasis)) : 'font-semibold text-[#b4441f]',
             )}
           >
             <span className="block text-[11px] font-normal text-muted-foreground md:hidden">
@@ -240,9 +219,7 @@ function HitEntryRow({ row: r, basis, hasBefore }) {
           </span>
           <span className="col-span-2 row-start-2 flex items-center justify-end gap-1.5 text-xs text-muted-foreground md:col-span-1 md:row-start-auto">
             <span>{averageMode && r.observed != null ? '配对 ' + counts + ' 场' : critText(r)}</span>
-            <ChevronRight
-              className={cn('size-3.5 shrink-0 transition-transform duration-150', open && 'rotate-90')}
-            />
+            <ChevronRight className={cn('size-3.5 shrink-0 transition-transform duration-150', open && 'rotate-90')} />
           </span>
         </button>
       </CollapsibleTrigger>
@@ -254,8 +231,7 @@ function HitEntryRow({ row: r, basis, hasBefore }) {
                 '无对应原片记录'
               ) : (
                 <>
-                  原片日志 <b className="text-foreground">{seconds(r.pts, 3)}</b> · 帧{' '}
-                  {number(r.videoFrame)}
+                  原片日志 <b className="text-foreground">{seconds(r.pts, 3)}</b> · 帧 {number(r.videoFrame)}
                   {r.logRow ? ' · 第 ' + number(r.logRow) + ' 行' : ''}
                 </>
               )}
@@ -290,8 +266,8 @@ function HitEntryRow({ row: r, basis, hasBefore }) {
           {r.fieldOnly != null && r.layers !== r.videoLayers && (
             <div className="border-t border-border/70 pt-1.5">
               {r.crit == null ? '按自然单场' : '按推断暴击档'}，仅换原片层数　
-              {number(r.compared)} × {(1.4 + 0.05 * r.videoLayers).toFixed(2)} ÷{' '}
-              {r.field.toFixed(2)} ≈ <b className="text-foreground">{number(r.fieldOnly)}</b>
+              {number(r.compared)} × {(1.4 + 0.05 * r.videoLayers).toFixed(2)} ÷ {r.field.toFixed(2)} ≈{' '}
+              <b className="text-foreground">{number(r.fieldOnly)}</b>
               （未计入统计）
             </div>
           )}
@@ -334,25 +310,32 @@ function TimingReview({ base, data }) {
         <div className="grid gap-3 md:grid-cols-2">
           <div className="rounded-xl bg-muted p-3">
             <h3 className="mb-1 font-semibold text-primary">10.68 秒 · 刷新赶在追击前</h3>
-            录像第 513 帧升到 6 层，第 516 帧才跳伤害。原轴先命中（第 {original.read[0].frame} 帧），
-            再刷新（第 {original.pulses[2][0]} 帧），只吃到 4 层。用图标测得的 {timing.period / 1000} 秒周期校时，
-            第 {trial.pulses[2][0]} 帧结算 5 次冰雷附着和天赋的 1 层，追击系数从 1.60 变为 1.70。
+            录像第 513 帧升到 6 层，第 516 帧才跳伤害。原轴先命中（第 {original.read[0].frame} 帧）， 再刷新（第{' '}
+            {original.pulses[2][0]} 帧），只吃到 4 层。用图标测得的 {timing.period / 1000} 秒周期校时， 第{' '}
+            {trial.pulses[2][0]} 帧结算 5 次冰雷附着和天赋的 1 层，追击系数从 1.60 变为 1.70。
           </div>
           <div className="rounded-xl bg-muted p-3">
             <h3 className="mb-1 font-semibold text-primary">50.19–51.51 秒 · 解封起点晚了</h3>
-            录像第 1449 帧战技打断普攻第五段，第 1456 帧冰框消失。原轴漏了起手，少算 30 点解封进度。
-            补上后解封从模拟第 {original.unseal[0]} 帧提前到第 {motion.unseal[0]} 帧，
-            8 秒增益随之从 {seconds(original.tailEnd / 60)} 提前到 {seconds(motion.tailEnd / 60)} 结束。
+            录像第 1449 帧战技打断普攻第五段，第 1456 帧冰框消失。原轴漏了起手，少算 30 点解封进度。 补上后解封从模拟第{' '}
+            {original.unseal[0]} 帧提前到第 {motion.unseal[0]} 帧， 8 秒增益随之从 {seconds(original.tailEnd / 60)}{' '}
+            提前到 {seconds(motion.tailEnd / 60)} 结束。
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="校时对照手法">
-          {[false, true].map(add => (
-            <Button key={String(add)} size="sm" aria-pressed={add === withCancel}
-              variant={add === withCancel ? 'default' : 'outline'} onClick={() => setWithCancel(add)}>
+          {[false, true].map((add) => (
+            <Button
+              key={String(add)}
+              size="sm"
+              aria-pressed={add === withCancel}
+              variant={add === withCancel ? 'default' : 'outline'}
+              onClick={() => setWithCancel(add)}
+            >
               {add ? '校时 · 补第五段起手' : '校时 · 原 95 步'}
             </Button>
           ))}
-          <span className="text-muted-foreground">仅切换本区。保留原配装和 95 个输入时间，校时参数仅用于这段录像。</span>
+          <span className="text-muted-foreground">
+            仅切换本区。保留原配装和 95 个输入时间，校时参数仅用于这段录像。
+          </span>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-live="polite">
           {[
@@ -373,40 +356,59 @@ function TimingReview({ base, data }) {
               逐击按暴击档复算，整场保留随机判暴。帧号均从 0 算起。
             </caption>
             <thead className="bg-muted text-xs text-muted-foreground">
-              <tr>{['战报时间', '录像帧', '原片', '原轴暴击档', '校时暴击档', '差值', '校时层数'].map(label =>
-                <th className="px-2 py-2" key={label} scope="col">{label}</th>)}</tr>
+              <tr>
+                {['战报时间', '录像帧', '原片', '原轴暴击档', '校时暴击档', '差值', '校时层数'].map((label) => (
+                  <th className="px-2 py-2" key={label} scope="col">
+                    {label}
+                  </th>
+                ))}
+              </tr>
             </thead>
             <tbody>
-              {trial.read.filter(h => h.t === 10.68 || (h.t >= 49.92 && h.t <= 51.51)).map(h => {
-                const initial = original.read.find(hit => hit.ordinal === h.ordinal)
-                const delta = Math.round(h.critical) - h.observed
-                return (
-                  <tr key={h.ordinal} className="border-b border-border">
-                    <th className="px-2 py-1.5 font-medium" scope="row">{seconds(h.t)}</th>
-                    <td className="px-2">{h.videoFrame}</td>
-                    <td className="px-2">{number(h.observed)}</td>
-                    <td className="px-2 text-muted-foreground">{number(initial.critical)}</td>
-                    <td className="px-2 font-semibold">{number(h.critical)}</td>
-                    <td className={cn('px-2', Math.abs(delta) > h.observed * .01 ? 'font-semibold text-[#b4441f]' : 'text-primary')}>
-                      {signed(delta)}
-                    </td>
-                    <td className="px-2">{h.layers ?? '普通冰伤'}</td>
-                  </tr>
-                )
-              })}
+              {trial.read
+                .filter((h) => h.t === 10.68 || (h.t >= 49.92 && h.t <= 51.51))
+                .map((h) => {
+                  const initial = original.read.find((hit) => hit.ordinal === h.ordinal)
+                  const delta = Math.round(h.critical) - h.observed
+                  return (
+                    <tr key={h.ordinal} className="border-b border-border">
+                      <th className="px-2 py-1.5 font-medium" scope="row">
+                        {seconds(h.t)}
+                      </th>
+                      <td className="px-2">{h.videoFrame}</td>
+                      <td className="px-2">{number(h.observed)}</td>
+                      <td className="px-2 text-muted-foreground">{number(initial.critical)}</td>
+                      <td className="px-2 font-semibold">{number(h.critical)}</td>
+                      <td
+                        className={cn(
+                          'px-2',
+                          Math.abs(delta) > h.observed * 0.01 ? 'font-semibold text-[#b4441f]' : 'text-primary',
+                        )}
+                      >
+                        {signed(delta)}
+                      </td>
+                      <td className="px-2">{h.layers ?? '普通冰伤'}</td>
+                    </tr>
+                  )
+                })}
             </tbody>
           </table>
         </div>
         <p>
           <b className="text-[#b4441f]">49.92 秒仍有偏差。</b>
-          将解封判定再提前 4 个模拟帧，这一击会变成 {number(early.read.find(h => h.t === 49.92).critical)}。
+          将解封判定再提前 4 个模拟帧，这一击会变成 {number(early.read.find((h) => h.t === 49.92).critical)}。
           但第三轮解封会更早，和录像偏差更大，未采用。
         </p>
         <p className="text-muted-foreground">
-          按每击双暴计算的期望为 {number(trial.expectedMean)} DPS，三次六命追击全暴的 {trial.critical.count} 场平均为 {number(trial.critical.mean)} DPS。
-          校时后，{trial.count} 次共同命中的加权绝对误差为 {trial.wape.toFixed(2)}%（沿用先前推断的暴击档，其余按种子 1）。
-          共 {trial.completeCount}/{trial.samples.length} 场放出全部大招。
-          {attempt && <>第 {blocked.seed} 场在第 {attempt.frame} 帧仅有 {attempt.value.toFixed(2)}/{attempt.need} 能量，少开一次大招，仍计入均值。</>}
+          按每击双暴计算的期望为 {number(trial.expectedMean)} DPS，三次六命追击全暴的 {trial.critical.count} 场平均为{' '}
+          {number(trial.critical.mean)} DPS。 校时后，{trial.count} 次共同命中的加权绝对误差为 {trial.wape.toFixed(2)}
+          %（沿用先前推断的暴击档，其余按种子 1）。 共 {trial.completeCount}/{trial.samples.length} 场放出全部大招。
+          {attempt && (
+            <>
+              第 {blocked.seed} 场在第 {attempt.frame} 帧仅有 {attempt.value.toFixed(2)}/{attempt.need}{' '}
+              能量，少开一次大招，仍计入均值。
+            </>
+          )}
         </p>
         <CollapsibleBlock title="查看原片逐帧证据与增益变化">
           <p>
@@ -416,8 +418,19 @@ function TimingReview({ base, data }) {
           </p>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {evidenceImages.map(([name, label]) => (
-              <a key={name} href={`/recording-${name}.jpg`} target="_blank" rel="noreferrer" className="text-primary hover:underline">
-                <img className="mb-1 w-full rounded-lg border" src={`/recording-${name}.jpg`} alt={label} loading="lazy" />
+              <a
+                key={name}
+                href={`/recording-${name}.jpg`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-primary hover:underline"
+              >
+                <img
+                  className="mb-1 w-full rounded-lg border"
+                  src={`/recording-${name}.jpg`}
+                  alt={label}
+                  loading="lazy"
+                />
                 {label} ↗
               </a>
             ))}
@@ -492,11 +505,11 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
             calibration: base.calibration,
           }
         : base,
-    [hasScenarios, currentScenario, base]
+    [hasScenarios, currentScenario, base],
   )
   const scenarioName = currentScenario?.name ?? ''
 
-  const handleSelectScenario = idx => {
+  const handleSelectScenario = (idx) => {
     setScenarioIdx(idx)
     setPerson('')
     setDifference('all')
@@ -534,41 +547,34 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
 
   const peak = Math.max(reported, mean, before?.mean ?? 0, 1)
   const meanDelta = relative(mean, reported)
-  const pairedRows = useMemo(() => rows.filter(r => r.status === 'matched'), [rows])
-  const inferredRows = useMemo(() => pairedRows.filter(r => r.crit != null), [pairedRows])
-  const observedCount = useMemo(() => rows.filter(r => r.observed != null).length, [rows])
+  const pairedRows = useMemo(() => rows.filter((r) => r.status === 'matched'), [rows])
+  const inferredRows = useMemo(() => pairedRows.filter((r) => r.crit != null), [pairedRows])
+  const observedCount = useMemo(() => rows.filter((r) => r.observed != null).length, [rows])
   const beforePaired = useMemo(
-    () => rows.filter(r => r.observed != null && finite(r.before?.compared)).length,
-    [rows]
+    () => rows.filter((r) => r.observed != null && finite(r.before?.compared)).length,
+    [rows],
   )
-  const extraCount = useMemo(() => rows.filter(r => r.status === 'extra').length, [rows])
-  const beforeExtra = useMemo(
-    () => rows.filter(r => r.observed == null && finite(r.before?.compared)).length,
-    [rows]
-  )
+  const extraCount = useMemo(() => rows.filter((r) => r.status === 'extra').length, [rows])
+  const beforeExtra = useMemo(() => rows.filter((r) => r.observed == null && finite(r.before?.compared)).length, [rows])
 
-  const keyRows = useMemo(() => rows.filter(r => r.videoLayers != null), [rows])
+  const keyRows = useMemo(() => rows.filter((r) => r.videoLayers != null), [rows])
   const { findingRows, fieldSample } = useMemo(() => {
     const largest = [...keyRows].sort((a, b) => b.observed - a.observed)
-    const unresolved = largest.find(r => r.crit == null)
-    const picked = unresolved ? [unresolved, ...largest.filter(r => r !== unresolved)] : largest
-    const changed = (r, s) =>
-      r.crit != null && s?.field > 0 && s.layers != null && s.layers !== r.videoLayers
+    const unresolved = largest.find((r) => r.crit == null)
+    const picked = unresolved ? [unresolved, ...largest.filter((r) => r !== unresolved)] : largest
+    const changed = (r, s) => r.crit != null && s?.field > 0 && s.layers != null && s.layers !== r.videoLayers
     return {
       findingRows: picked.slice(0, 4).sort(byTime),
-      fieldSample: largest.find(r => changed(r, r.before) || changed(r, r)),
+      fieldSample: largest.find((r) => changed(r, r.before) || changed(r, r)),
     }
   }, [keyRows])
 
   const evidenceHtml = useMemo(() => evidence(data), [data])
   const crossHtml = useMemo(() => (cross ? crossReport(base, cross) : ''), [base, cross])
-  const gapHtml = useMemo(
-    () => (checks ? gapReport(checks, base.legacy ?? base) : ''),
-    [checks, base]
-  )
+  const gapHtml = useMemo(() => (checks ? gapReport(checks, base.legacy ?? base) : ''), [checks, base])
 
   const minimumNum = Number.parseFloat(minimumText) || 0
-  const hasAvg = useMemo(() => rows.some(r => finite(r.avg)), [rows])
+  const hasAvg = useMemo(() => rows.some((r) => finite(r.avg)), [rows])
   const selectedRows = useMemo(
     () =>
       filterRows(rows, {
@@ -578,7 +584,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
         sort,
         basis,
       }),
-    [rows, person, difference, minimumNum, sort, basis]
+    [rows, person, difference, minimumNum, sort, basis],
   )
 
   const resultCounts = useMemo(() => {
@@ -593,8 +599,8 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
   }, [selectedRows, basis])
 
   const doubleMissSamples = useMemo(
-    () => (data.samples ?? []).filter(s => s.c6 === '111' && s.iceBursts === '00'),
-    [data.samples]
+    () => (data.samples ?? []).filter((s) => s.c6 === '111' && s.iceBursts === '00'),
+    [data.samples],
   )
   const doubleMissMean = doubleMissSamples.length
     ? doubleMissSamples.reduce((n, s) => n + s.dps, 0) / doubleMissSamples.length
@@ -602,8 +608,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
 
   const fieldSampleInfo = useMemo(() => {
     if (!fieldSample) return null
-    const changed = (r, s) =>
-      r.crit != null && s?.field > 0 && s.layers != null && s.layers !== r.videoLayers
+    const changed = (r, s) => r.crit != null && s?.field > 0 && s.layers != null && s.layers !== r.videoLayers
     const s = changed(fieldSample, fieldSample.before) ? fieldSample.before : fieldSample
     const label = s === fieldSample.before ? '修前' : both ? '修后' : '模拟'
     const target = 1.4 + 0.05 * fieldSample.videoLayers
@@ -638,7 +643,11 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <h1 className="text-[22px] font-semibold">木桩原片核验</h1>
           <nav className="ml-auto flex flex-wrap items-center gap-2">
-            {timing && <Button variant="outline" size="sm" asChild><a href="#timing">逐帧复核</a></Button>}
+            {timing && (
+              <Button variant="outline" size="sm" asChild>
+                <a href="#timing">逐帧复核</a>
+              </Button>
+            )}
             <Button variant="outline" size="sm" asChild>
               <a href="/recording-equipment.md" download>
                 <Download className="size-3.5" />
@@ -652,10 +661,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               </a>
             </Button>
             <Button variant="outline" size="sm" asChild>
-              <a
-                href={`/recording-${currentScenario?.key ?? 'team'}.txt`}
-                download
-              >
+              <a href={`/recording-${currentScenario?.key ?? 'team'}.txt`} download>
                 <Download className="size-3.5" />
                 {currentScenario ? `${currentScenario.name}配置` : '复跑配置'}
               </a>
@@ -683,7 +689,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                       'grid cursor-pointer gap-1 rounded-xl border px-4 py-3 text-left transition-all duration-150 active:scale-[0.99]',
                       pressed
                         ? 'border-primary bg-[#e7f5f3] text-[#086e68] ring-1 ring-primary shadow-2xs'
-                        : 'border-border bg-white hover:border-primary/50 hover:bg-muted/30'
+                        : 'border-border bg-white hover:border-primary/50 hover:bg-muted/30',
                     )}
                   >
                     <span className="flex flex-wrap items-baseline gap-1.5 text-[15px] font-semibold">
@@ -721,9 +727,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                   variant="outline"
                   size="sm"
                   className="ml-auto"
-                  onClick={() =>
-                    downloadCsv(cohortCsv(data), `${scenarioName || 'recording'}-三击全暴场次`)
-                  }
+                  onClick={() => downloadCsv(cohortCsv(data), `${scenarioName || 'recording'}-三击全暴场次`)}
                 >
                   <Download className="size-3.5" />
                   导出这 {data.critical.count} 场
@@ -732,9 +736,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               <div className="grid grid-cols-2 gap-3 rounded-xl bg-[#eef8f6] px-4 py-3 text-[13px] text-[#456963] md:grid-cols-4">
                 <div>
                   组内平均 DPS
-                  <strong className="block text-lg leading-snug text-[#056e68]">
-                    {number(data.critical.mean)}
-                  </strong>
+                  <strong className="block text-lg leading-snug text-[#056e68]">{number(data.critical.mean)}</strong>
                 </div>
                 <div>
                   较原片 {number(reported)}
@@ -788,14 +790,14 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                   { label: '原片读数', val: reported, type: 'video' },
                   ...(before ? [{ label: '修前自然均值', val: before.mean, type: 'previous' }] : []),
                   { label: afterLabel + '自然均值', val: mean, type: 'natural' },
-                ].map(item => {
+                ].map((item) => {
                   const diff = relative(item.val, reported)
                   return (
                     <div
                       key={item.label}
                       className={cn(
                         'grid grid-cols-[6.2em_1fr_5em_5em] items-center gap-2 text-right text-[13px]',
-                        item.type === 'natural' && 'font-semibold text-primary'
+                        item.type === 'natural' && 'font-semibold text-primary',
                       )}
                     >
                       <span className="text-left">{item.label}</span>
@@ -807,15 +809,13 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                               ? 'bg-primary'
                               : item.type === 'previous'
                                 ? 'bg-[#9cb1c1]'
-                                : 'bg-[#455f7e]'
+                                : 'bg-[#455f7e]',
                           )}
                           style={{ width: `${(100 * item.val) / peak}%` }}
                         />
                       </span>
                       <b>{number(item.val)}</b>
-                      <span className={warnCls(diff)}>
-                        {item.type === 'video' ? '基准' : percent(diff)}
-                      </span>
+                      <span className={warnCls(diff)}>{item.type === 'video' ? '基准' : percent(diff)}</span>
                     </div>
                   )
                 })}
@@ -829,8 +829,8 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               </div>
               <div className="space-y-0.5 text-xs text-muted-foreground">
                 <p>
-                  {afterLabel} {iterations} 场中有{' '}
-                  {(data.samples ?? []).filter(s => s.dps >= reported).length} 场达到或超过原片 DPS。
+                  {afterLabel} {iterations} 场中有 {(data.samples ?? []).filter((s) => s.dps >= reported).length}{' '}
+                  场达到或超过原片 DPS。
                 </p>
                 <p>
                   原片总伤约 {number(total)} · 最高单击 {number(maxHit)}
@@ -845,7 +845,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               <div
                 className={cn(
                   'hidden items-center gap-2.5 border-b border-border pb-1.5 text-right text-xs text-muted-foreground md:grid',
-                  both ? 'grid-cols-[minmax(0,1fr)_repeat(3,6em)]' : 'grid-cols-[minmax(0,1fr)_repeat(2,6em)]'
+                  both ? 'grid-cols-[minmax(0,1fr)_repeat(3,6em)]' : 'grid-cols-[minmax(0,1fr)_repeat(2,6em)]',
                 )}
               >
                 <span className="text-left">配装</span>
@@ -854,8 +854,8 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                 <span>{afterLabel || '自然'}均值</span>
               </div>
               <div className="divide-y divide-border">
-                {actors.map(a => {
-                  const prev = before?.actors?.find(b => b.id === a.id)
+                {actors.map((a) => {
+                  const prev = before?.actors?.find((b) => b.id === a.id)
                   const diff = relative(a.meanDamage, a.observed)
                   const charObj =
                     a.id === 'reaction'
@@ -872,7 +872,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                         'grid grid-cols-3 items-start gap-2 py-2 text-left text-[13px] md:items-center md:text-right',
                         both
                           ? 'md:grid-cols-[minmax(0,1fr)_repeat(3,6em)]'
-                          : 'md:grid-cols-[minmax(0,1fr)_repeat(2,6em)]'
+                          : 'md:grid-cols-[minmax(0,1fr)_repeat(2,6em)]',
                       )}
                     >
                       <div className="col-span-3 flex items-center gap-2 text-left md:col-span-1">
@@ -897,9 +897,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                       </div>
                       {both && (
                         <div>
-                          <span className="block text-[11px] text-muted-foreground md:hidden">
-                            修前均值
-                          </span>
+                          <span className="block text-[11px] text-muted-foreground md:hidden">修前均值</span>
                           {number(prev?.meanDamage)}
                         </div>
                       )}
@@ -929,8 +927,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                 </div>
               )}
               <div className="text-[#68528f]">
-                {afterLabel}{' '}
-                <b className="mx-1 text-base text-[#5a4282]">{number(data.matchedDps)}</b>{' '}
+                {afterLabel} <b className="mx-1 text-base text-[#5a4282]">{number(data.matchedDps)}</b>{' '}
                 {percent(relative(data.matchedDps, reported))}
               </div>
             </div>
@@ -943,11 +940,9 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
             </p>
             <p>
               <b className="text-foreground">逐击对照</b>　原片 {observedCount} 跳。
-              {before
-                ? `修前配对 ${beforePaired}，缺失 ${observedCount - beforePaired}，额外 ${beforeExtra}。`
-                : ''}
-              {afterLabel}配对 {pairedRows.length}，缺失 {observedCount - pairedRows.length}，额外{' '}
-              {extraCount}。其中 {inferredRows.length} 跳可推断是否暴击，
+              {before ? `修前配对 ${beforePaired}，缺失 ${observedCount - beforePaired}，额外 ${beforeExtra}。` : ''}
+              {afterLabel}配对 {pairedRows.length}，缺失 {observedCount - pairedRows.length}，额外 {extraCount}。其中{' '}
+              {inferredRows.length} 跳可推断是否暴击，
               {pairedRows.length - inferredRows.length} 跳未判断。
             </p>
             {data.metrics && (
@@ -962,14 +957,9 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                 </span>
                 <span>
                   其中固定暴击档位 {number(data.metrics.inferredCount)} 跳　
-                  {finite(data.metrics.beforeInferredWape)
-                    ? data.metrics.beforeInferredWape.toFixed(2) + '%'
-                    : '—'}{' '}
-                  →{' '}
+                  {finite(data.metrics.beforeInferredWape) ? data.metrics.beforeInferredWape.toFixed(2) + '%' : '—'} →{' '}
                   <b className="text-foreground">
-                    {finite(data.metrics.inferredWape)
-                      ? data.metrics.inferredWape.toFixed(2) + '%'
-                      : '—'}
+                    {finite(data.metrics.inferredWape) ? data.metrics.inferredWape.toFixed(2) + '%' : '—'}
                   </b>
                 </span>
                 <small className="w-full text-muted-foreground">
@@ -978,8 +968,8 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               </div>
             )}
             <p>
-              <b className="text-foreground">大招次数</b>　{afterLabel} {data.completeCount} /{' '}
-              {iterations} 场与录像一致，这些场次平均 {number(data.completeMean)} DPS。自然均值保留所有场次。
+              <b className="text-foreground">大招次数</b>　{afterLabel} {data.completeCount} / {iterations}{' '}
+              场与录像一致，这些场次平均 {number(data.completeMean)} DPS。自然均值保留所有场次。
             </p>
             {Boolean(notes?.length) && (
               <CollapsibleBlock title="核验说明与限制">
@@ -1015,7 +1005,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-              {findingRows.map(r => (
+              {findingRows.map((r) => (
                 <article
                   key={r.ordinal ?? `${r.t}-${r.name}`}
                   className="rounded-xl bg-muted p-3 text-[13px] leading-relaxed"
@@ -1027,12 +1017,10 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                     原片 <strong className="text-xl">{number(r.observed)}</strong>
                   </div>
                   <div>
-                    {both ? `修前 ${number(r.before?.compared)} → 修后` : '模拟'}{' '}
-                    <b>{number(r.compared)}</b>
+                    {both ? `修前 ${number(r.before?.compared)} → 修后` : '模拟'} <b>{number(r.compared)}</b>
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    辉域　原片 {number(r.videoLayers)} 层 · 模拟{' '}
-                    {both ? `${number(r.before?.layers)} → ` : ''}
+                    辉域　原片 {number(r.videoLayers)} 层 · 模拟 {both ? `${number(r.before?.layers)} → ` : ''}
                     {number(r.layers)} 层
                   </div>
                   <small className="text-xs font-medium text-primary">
@@ -1044,33 +1032,24 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               ))}
             </div>
 
-            {evidenceHtml && (
-              <div
-                className="recording-html"
-                dangerouslySetInnerHTML={{ __html: evidenceHtml }}
-              />
-            )}
+            {evidenceHtml && <div className="recording-html" dangerouslySetInnerHTML={{ __html: evidenceHtml }} />}
 
             {fieldSampleInfo && (
               <CollapsibleBlock title="如何检查极星辉域层数的影响？">
                 <p className="text-muted-foreground">
-                  {seconds(fieldSampleInfo.sample.t)}这次命中，原片图标为{' '}
-                  {fieldSampleInfo.sample.videoLayers} 层，{fieldSampleInfo.label}为{' '}
-                  {fieldSampleInfo.s.layers} 层。保持推断的暴击档，只替换辉域倍率，
+                  {seconds(fieldSampleInfo.sample.t)}这次命中，原片图标为 {fieldSampleInfo.sample.videoLayers} 层，
+                  {fieldSampleInfo.label}为 {fieldSampleInfo.s.layers} 层。保持推断的暴击档，只替换辉域倍率，
                   {number(fieldSampleInfo.s.compared)} × {fieldSampleInfo.target.toFixed(2)} ÷{' '}
                   {fieldSampleInfo.s.field.toFixed(2)} ≈ {number(fieldSampleInfo.estimate)}
                   ，与原片 {number(fieldSampleInfo.sample.observed)} 相差约{' '}
-                  {number(Math.abs(fieldSampleInfo.estimate - fieldSampleInfo.sample.observed))}{' '}
-                  点。试算不计入 DPS。
+                  {number(Math.abs(fieldSampleInfo.estimate - fieldSampleInfo.sample.observed))} 点。试算不计入 DPS。
                 </p>
               </CollapsibleBlock>
             )}
 
             <CollapsibleBlock title="查看第二轮的冻结与攻击力变化">
               <div className="space-y-2.5 text-muted-foreground">
-                <p>
-                  画面先后出现冻结、星超导与潮湿、再次冻结。仅凭这些标记，无法还原同帧冰、雷、水的附着顺序。
-                </p>
+                <p>画面先后出现冻结、星超导与潮湿、再次冻结。仅凭这些标记，无法还原同帧冰、雷、水的附着顺序。</p>
                 <img
                   src="/recording-reactions.jpg"
                   alt="原片局部，左为冻结，中间显示星超导与潮湿，右为再次冻结"
@@ -1085,8 +1064,8 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                   <span>第 1,699 帧 · 冻结</span>
                 </div>
                 <p>
-                  从第 1,690 帧到第 1,707 帧，冰神面板攻击从 5,002.65 降至 4,792.02，再到
-                  4,786.03，暴伤从 320.04% 降到 273.24%。面板刷新有延迟，增益失效帧仍有不确定性。
+                  从第 1,690 帧到第 1,707 帧，冰神面板攻击从 5,002.65 降至 4,792.02，再到 4,786.03，暴伤从 320.04% 降到
+                  273.24%。面板刷新有延迟，增益失效帧仍有不确定性。
                 </p>
               </div>
             </CollapsibleBlock>
@@ -1097,10 +1076,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
         {crossHtml && (
           <Card id="cross" aria-label="交叉验证">
             <CardContent className="pt-4">
-              <div
-                className="recording-html"
-                dangerouslySetInnerHTML={{ __html: crossHtml }}
-              />
+              <div className="recording-html" dangerouslySetInnerHTML={{ __html: crossHtml }} />
             </CardContent>
           </Card>
         )}
@@ -1109,25 +1085,15 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
         {gapHtml && (
           <Card id="gaps">
             <CardContent className="pt-3">
-              <CollapsibleBlock
-                title="历史实验　交叉验证前的 5 次漏击、2 次额外命中与辉域中断"
-                className="pt-0"
-              >
+              <CollapsibleBlock title="历史实验　交叉验证前的 5 次漏击、2 次额外命中与辉域中断" className="pt-0">
                 <div className="space-y-3">
-                  <div
-                    id="gap-results"
-                    className="recording-html"
-                    dangerouslySetInnerHTML={{ __html: gapHtml }}
-                  />
+                  <div id="gap-results" className="recording-html" dangerouslySetInnerHTML={{ __html: gapHtml }} />
                   <div>
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() =>
-                        downloadCsv(
-                          probeCsv((base.legacy ?? base).rows, checks),
-                          '原片与独立实验逐击对照'
-                        )
+                        downloadCsv(probeCsv((base.legacy ?? base).rows, checks), '原片与独立实验逐击对照')
                       }
                     >
                       <Download className="size-3.5" />
@@ -1146,19 +1112,14 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                         loading="lazy"
                         className="block max-w-full rounded-lg border border-border"
                       />
-                      <p>
-                        第 1,802、1,803、1,806、1,807、1,825、1,842 帧。星形图标先从 4 变 5，面板随后变为
-                        33%。
-                      </p>
+                      <p>第 1,802、1,803、1,806、1,807、1,825、1,842 帧。星形图标先从 4 变 5，面板随后变为 33%。</p>
                       <img
                         src="/recording-clock.jpg"
                         alt="六帧辉域图标与增伤面板"
                         loading="lazy"
                         className="block max-w-full rounded-lg border border-border"
                       />
-                      <p>
-                        53.40 秒冰命中有 1 单位附着。54.24 秒仅有一次雷伤，反应栏出现两条星超导。
-                      </p>
+                      <p>53.40 秒冰命中有 1 单位附着。54.24 秒仅有一次雷伤，反应栏出现两条星超导。</p>
                       <img
                         src="/recording-element-log.jpg"
                         alt="原片冰附着和星超导记录"
@@ -1191,17 +1152,10 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                 </p>
                 <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2 lg:grid-cols-3">
                   {actions.map((a, idx) => (
-                    <div
-                      key={idx}
-                      className="border-t border-border py-1.5 text-[13px]"
-                    >
-                      <span className="inline-block min-w-[68px] font-medium text-primary">
-                        {seconds(a.t)}
-                      </span>
+                    <div key={idx} className="border-t border-border py-1.5 text-[13px]">
+                      <span className="inline-block min-w-[68px] font-medium text-primary">{seconds(a.t)}</span>
                       <b>{a.name}</b> {a.action}{' '}
-                      <span className="text-xs text-muted-foreground">
-                        原片帧 {number(a.videoFrame)}
-                      </span>
+                      <span className="text-xs text-muted-foreground">原片帧 {number(a.videoFrame)}</span>
                       <small className="block pl-[68px] text-xs text-muted-foreground">
                         模拟 {seconds(a.simTime)} · {a.source}
                       </small>
@@ -1220,16 +1174,12 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               逐击对照
             </CardTitle>
             {hasAvg && (
-              <div
-                role="group"
-                aria-label="逐击对照口径"
-                className="inline-flex rounded-lg bg-muted p-0.5"
-              >
+              <div role="group" aria-label="逐击对照口径" className="inline-flex rounded-lg bg-muted p-0.5">
                 {[
                   { id: 'tier', label: '同档诊断' },
                   { id: 'avg', label: '逐击自然均值' },
                   { id: 'c6', label: '三击全暴组' },
-                ].map(item => {
+                ].map((item) => {
                   const pressed = basis === item.id
                   return (
                     <button
@@ -1241,7 +1191,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                         'cursor-pointer rounded-md px-3 py-1 text-xs transition-all duration-150',
                         pressed
                           ? 'bg-white font-semibold text-primary shadow-xs'
-                          : 'text-muted-foreground hover:text-foreground'
+                          : 'text-muted-foreground hover:text-foreground',
                       )}
                     >
                       {item.label}
@@ -1255,12 +1205,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               size="sm"
               className="ml-auto"
               disabled={!selectedRows.length}
-              onClick={() =>
-                downloadCsv(
-                  rowsCsv(selectedRows, scenarioName),
-                  `原片逐击对照-${scenarioName}`
-                )
-              }
+              onClick={() => downloadCsv(rowsCsv(selectedRows, scenarioName), `原片逐击对照-${scenarioName}`)}
             >
               <Download className="size-3.5" />
               导出筛选结果 CSV
@@ -1284,7 +1229,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="">全部来源</SelectItem>
-                    {actors.map(a => (
+                    {actors.map((a) => (
                       <SelectItem key={a.id} value={a.id}>
                         {a.name}
                       </SelectItem>
@@ -1335,7 +1280,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                   min="0"
                   placeholder="不限"
                   value={minimumText}
-                  onChange={e => setMinimumText(e.target.value)}
+                  onChange={(e) => setMinimumText(e.target.value)}
                 />
               </div>
 
@@ -1370,8 +1315,8 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
               </b>
               <span>
                 {both ? '修后' : ''}配对 {resultCounts.matched}
-                {averageMode ? '' : `（未判断暴击 ${resultCounts.unresolved}）`} · 缺失{' '}
-                {resultCounts.missing} · 模拟额外 {resultCounts.extra}
+                {averageMode ? '' : `（未判断暴击 ${resultCounts.unresolved}）`} · 缺失 {resultCounts.missing} ·
+                模拟额外 {resultCounts.extra}
                 {resultCounts.beforeOnly ? ` · 仅修前额外 ${resultCounts.beforeOnly}` : ''}
               </span>
             </div>
@@ -1398,9 +1343,7 @@ function RecordingApp({ base, cross, checks, catalog, timing }) {
                 ))}
               </div>
             ) : (
-              <p className="py-8 text-center text-sm text-muted-foreground">
-                没有符合条件的命中，可重置筛选。
-              </p>
+              <p className="py-8 text-center text-sm text-muted-foreground">没有符合条件的命中，可重置筛选。</p>
             )}
           </CardContent>
         </Card>
@@ -1428,13 +1371,21 @@ function RecordingRoot() {
 
   useEffect(() => {
     fetch('/recording.json')
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error('核验数据不可用'))))
-      .then(async base => {
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('核验数据不可用'))))
+      .then(async (base) => {
         const [cross, checks, catalog, timing] = await Promise.all([
-          fetch('/recording-cross.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
-          fetch('/recording-checks.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
-          fetch('/catalog.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
-          fetch('/recording-timing.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
+          fetch('/recording-cross.json')
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null),
+          fetch('/recording-checks.json')
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null),
+          fetch('/catalog.json')
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null),
+          fetch('/recording-timing.json')
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null),
         ])
         setState({ status: 'ready', base, cross, checks, catalog, timing })
       })
@@ -1451,9 +1402,7 @@ function RecordingRoot() {
   if (state.status === 'error') {
     return (
       <div className="mx-auto w-[min(1152px,93%)] py-10">
-        <Alert variant="warning">
-          无法读取本地核验数据，请确认报告已生成后刷新。
-        </Alert>
+        <Alert variant="warning">无法读取本地核验数据，请确认报告已生成后刷新。</Alert>
       </div>
     )
   }

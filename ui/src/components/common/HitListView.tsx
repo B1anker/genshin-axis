@@ -6,13 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { abilityName } from '@public/ability-names.ts'
 import { auraText } from '@public/aura-log.ts'
 import { bonusHtml } from '@public/bonuses.ts'
@@ -22,10 +16,10 @@ import { HitEvidencePanel, countHitBuffs } from './HitEvidencePanel'
 
 const numeric = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
 const attackTypes = ['', '普攻', '重击', '下落攻击', '战技', '长按战技', '爆发', '圣遗物', '武器']
-const secondsAt = hit => Number((hit.frame / 60).toFixed(2))
-const percent = n => numeric.format(n * 100) + '%'
-const factor = n => '×' + Number(n.toFixed(4))
-const reactionName = r => reactions[r] || (r ? '其他反应' : '—')
+const secondsAt = (hit) => Number((hit.frame / 60).toFixed(2))
+const percent = (n) => numeric.format(n * 100) + '%'
+const factor = (n) => '×' + Number(n.toFixed(4))
+const reactionName = (r) => reactions[r] || (r ? '其他反应' : '—')
 
 export function HitDetailRow({
   hit,
@@ -48,8 +42,7 @@ export function HitDetailRow({
   const element = elementNames[hit.element] || '其他'
   const type = attackTypes[hit.tag]
   const title = reactions[hit.ability] || abilityName(charId, hit.ability, hit.tag)
-  const ability =
-    type && !title.startsWith(type) && title !== '元素' + type ? `${type} · ${title}` : title
+  const ability = type && !title.startsWith(type) && title !== '元素' + type ? `${type} · ${title}` : title
 
   const previewMarkup = useMemo(() => (hovered && !open ? bonusHtml(hit, names) : ''), [hovered, open, hit, names])
   const buffCount = useMemo(() => countHitBuffs(hit), [hit])
@@ -105,19 +98,15 @@ export function HitDetailRow({
   }, [open, hit, names, c])
 
   return (
-    <Collapsible
-      open={open}
-      onOpenChange={setOpen}
-      className="relative border-b border-[#e7edf1] transition-colors"
-    >
+    <Collapsible open={open} onOpenChange={setOpen} className="relative border-b border-[#e7edf1] transition-colors">
       <CollapsibleTrigger
-        onMouseEnter={e => {
+        onMouseEnter={(e) => {
           const rect = e.currentTarget.getBoundingClientRect()
           setFlipUp(rect.bottom > window.innerHeight - 260)
           setHovered(true)
         }}
         onMouseLeave={() => setHovered(false)}
-        onFocus={e => {
+        onFocus={(e) => {
           if (e.target.matches(':focus-visible')) {
             const rect = e.currentTarget.getBoundingClientRect()
             setFlipUp(rect.bottom > window.innerHeight - 260)
@@ -129,7 +118,7 @@ export function HitDetailRow({
           'grid w-full cursor-pointer items-center gap-2.5 px-3 py-3 text-left text-[13px] transition-colors',
           'grid-cols-[64px_minmax(0,1fr)_36px_auto_18px] md:grid-cols-[72px_84px_minmax(0,1fr)_36px_72px_110px_18px]',
           'hover:bg-[#f1f9f8]',
-          open && 'bg-[#f1f9f8]'
+          open && 'bg-[#f1f9f8]',
         )}
       >
         <time className="text-xs text-[#526c7e]">{time}</time>
@@ -148,7 +137,7 @@ export function HitDetailRow({
         <ChevronDown
           className={cn(
             'size-4 justify-self-center text-muted-foreground transition-transform duration-150',
-            open && 'rotate-180 text-primary'
+            open && 'rotate-180 text-primary',
           )}
         />
       </CollapsibleTrigger>
@@ -158,7 +147,7 @@ export function HitDetailRow({
           role="tooltip"
           className={cn(
             'pointer-events-none absolute right-4 z-40 max-h-60 w-[min(430px,92vw)] overflow-hidden rounded-xl border border-border bg-card p-3 shadow-xl animate-in fade-in-0 zoom-in-95 duration-150',
-            flipUp ? 'bottom-full mb-1' : 'top-full mt-1'
+            flipUp ? 'bottom-full mb-1' : 'top-full mt-1',
           )}
         >
           <FormulaPreviewLine hit={hit} names={names} />
@@ -169,14 +158,10 @@ export function HitDetailRow({
       <CollapsibleContent className="space-y-3 bg-[#f8fbfc] px-3 py-3">
         {onJumpToFrame && (
           <div className="flex justify-end">
-            <Button
-              variant="outline"
-              size="xs"
-              onClick={() => onJumpToFrame(hit.frame, hit)}
-              className="text-primary"
-            >
+            <Button variant="outline" size="xs" onClick={() => onJumpToFrame(hit.frame, hit)} className="text-primary">
               <Crosshair className="size-3.5" />
-              {hit.damage > 0 ? '在输出时间轴定位' : '零伤害，仅定位帧'} ({secondsAt(hit).toFixed(2)}s · 第 {hit.frame} 帧)
+              {hit.damage > 0 ? '在输出时间轴定位' : '零伤害，仅定位帧'} ({secondsAt(hit).toFixed(2)}s · 第 {hit.frame}{' '}
+              帧)
             </Button>
           </div>
         )}
@@ -186,9 +171,7 @@ export function HitDetailRow({
           <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1.5 px-1 text-xs font-medium text-primary hover:underline [&[data-state=open]>svg]:rotate-180">
             <ChevronDown className="size-3.5 transition-transform duration-150" />
             命中时的增益、属性与元素附着
-            {buffCount > 0 && (
-              <span className="font-normal text-muted-foreground">· {buffCount} 项增益</span>
-            )}
+            {buffCount > 0 && <span className="font-normal text-muted-foreground">· {buffCount} 项增益</span>}
           </CollapsibleTrigger>
           <CollapsibleContent>
             <HitEvidencePanel hit={hit} names={names} mathRows={mathRows} />
@@ -214,20 +197,23 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
   const hits = sample?.hits ?? []
 
   const reactionOptions = useMemo(() => {
-    const ids = [...new Set(hits.map(h => h.reaction).filter(Boolean))]
-    return ids.map(id => [id, reactionName(id)])
+    const ids = [...new Set(hits.map((h) => h.reaction).filter(Boolean))]
+    return ids.map((id) => [id, reactionName(id)])
   }, [hits])
 
   const targetOptions = useMemo(
-    () => [...new Set<number>(hits.map((h: any) => h.target).filter((t: any): t is number => t != null))].sort((a, b) => a - b),
-    [hits]
+    () =>
+      [...new Set<number>(hits.map((h: any) => h.target).filter((t: any): t is number => t != null))].sort(
+        (a, b) => a - b,
+      ),
+    [hits],
   )
 
   const filtered = useMemo(() => {
     const lo = fromStr === '' ? 0 : Number(fromStr) || 0
     const hi = toStr === '' ? Infinity : Number(toStr)
     const q = skillQuery.trim().toLowerCase()
-    const list = hits.filter(h => {
+    const list = hits.filter((h) => {
       if (!includeZero && !(h.damage > 0)) return false
       if (actor && h.index !== Number(actor)) return false
       if (reaction && (h.reaction || 'none') !== reaction) return false
@@ -287,7 +273,10 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
               type="search"
               placeholder="如 坠日斩、超绽放、裁灭…"
               value={skillQuery}
-              onChange={e => { setSkillQuery(e.target.value); setLimit(60) }}
+              onChange={(e) => {
+                setSkillQuery(e.target.value)
+                setLimit(60)
+              }}
               className="h-9 pl-8 text-xs"
             />
           </div>
@@ -295,7 +284,13 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
 
         <div className="space-y-1">
           <Label>伤害归属</Label>
-          <Select value={actor} onValueChange={v => { setActor(v); setLimit(60) }}>
+          <Select
+            value={actor}
+            onValueChange={(v) => {
+              setActor(v)
+              setLimit(60)
+            }}
+          >
             <SelectTrigger aria-label="伤害归属">
               <SelectValue placeholder="全部角色" />
             </SelectTrigger>
@@ -312,7 +307,13 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
 
         <div className="space-y-1">
           <Label>伤害反应</Label>
-          <Select value={reaction} onValueChange={v => { setReaction(v); setLimit(60) }}>
+          <Select
+            value={reaction}
+            onValueChange={(v) => {
+              setReaction(v)
+              setLimit(60)
+            }}
+          >
             <SelectTrigger aria-label="伤害反应">
               <SelectValue placeholder="全部反应" />
             </SelectTrigger>
@@ -330,7 +331,13 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
 
         <div className="space-y-1">
           <Label>暴击筛选</Label>
-          <Select value={critFilter} onValueChange={v => { setCritFilter(v); setLimit(60) }}>
+          <Select
+            value={critFilter}
+            onValueChange={(v) => {
+              setCritFilter(v)
+              setLimit(60)
+            }}
+          >
             <SelectTrigger aria-label="暴击筛选">
               <SelectValue placeholder="全部命中" />
             </SelectTrigger>
@@ -344,7 +351,13 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
 
         <div className="space-y-1">
           <Label>排序方式</Label>
-          <Select value={sortBy} onValueChange={v => { setSortBy(v); setLimit(60) }}>
+          <Select
+            value={sortBy}
+            onValueChange={(v) => {
+              setSortBy(v)
+              setLimit(60)
+            }}
+          >
             <SelectTrigger aria-label="排序方式">
               <ArrowDownWideNarrow className="size-3.5 text-primary shrink-0" />
               <SelectValue />
@@ -359,13 +372,19 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
         {targetOptions.length > 1 && (
           <div className="space-y-1">
             <Label>目标</Label>
-            <Select value={targetFilter} onValueChange={v => { setTargetFilter(v); setLimit(60) }}>
+            <Select
+              value={targetFilter}
+              onValueChange={(v) => {
+                setTargetFilter(v)
+                setLimit(60)
+              }}
+            >
               <SelectTrigger aria-label="按目标筛选">
                 <SelectValue placeholder="全部目标" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="">全部目标</SelectItem>
-                {targetOptions.map(t => (
+                {targetOptions.map((t) => (
                   <SelectItem key={t} value={String(t)}>
                     目标 {t}
                   </SelectItem>
@@ -384,7 +403,10 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
             step="any"
             placeholder="0"
             value={fromStr}
-            onChange={e => { setFromStr(e.target.value); setLimit(60) }}
+            onChange={(e) => {
+              setFromStr(e.target.value)
+              setLimit(60)
+            }}
           />
         </div>
 
@@ -397,7 +419,10 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
             step="any"
             placeholder="不限"
             value={toStr}
-            onChange={e => { setToStr(e.target.value); setLimit(60) }}
+            onChange={(e) => {
+              setToStr(e.target.value)
+              setLimit(60)
+            }}
           />
         </div>
 
@@ -405,7 +430,10 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
           <Checkbox
             aria-label="含零伤害"
             checked={includeZero}
-            onCheckedChange={v => { setIncludeZero(Boolean(v)); setLimit(60) }}
+            onCheckedChange={(v) => {
+              setIncludeZero(Boolean(v))
+              setLimit(60)
+            }}
           />
           含零伤害
         </label>
@@ -448,11 +476,7 @@ export function HitListView({ sample, names, chars, onJumpToFrame }) {
       </div>
 
       {filtered.length > limit && (
-        <Button
-          variant="outline"
-          className="w-full text-primary"
-          onClick={() => setLimit(n => n + 60)}
-        >
+        <Button variant="outline" className="w-full text-primary" onClick={() => setLimit((n) => n + 60)}>
           展开更多 · 还剩 {filtered.length - limit} 条
         </Button>
       )}

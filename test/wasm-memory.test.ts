@@ -11,11 +11,36 @@ import { transformFunctionTable } from '../ui/src/engine/wasm-parts.ts'
 function moduleWith(...segments: number[][]) {
   const data = [segments.length, ...segments.flat()]
   return Buffer.from([
-    0, 97, 115, 109, 1, 0, 0, 0,
-    5, 3, 1, 0, 1, // one fresh page
-    7, 5, 1, 1, 109, 2, 0, // export memory as m
-    11, data.length, ...data,
-    0, 5, 4, 110, 97, 109, 101, // trailing name section
+    0,
+    97,
+    115,
+    109,
+    1,
+    0,
+    0,
+    0,
+    5,
+    3,
+    1,
+    0,
+    1, // one fresh page
+    7,
+    5,
+    1,
+    1,
+    109,
+    2,
+    0, // export memory as m
+    11,
+    data.length,
+    ...data,
+    0,
+    5,
+    4,
+    110,
+    97,
+    109,
+    101, // trailing name section
   ])
 }
 

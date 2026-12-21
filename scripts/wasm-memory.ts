@@ -16,7 +16,8 @@ export function functionTable(bytes: Buffer, dataStart: number) {
 // A single contiguous image compresses better and keeps static arrays intact.
 export function compactMemory(bytes: Buffer): Buffer {
   if (bytes.subarray(0, 8).toString('hex') !== '0061736d01000000') throw Error('无效的 WASM 文件')
-  let p = 8, end = bytes.length
+  let p = 8,
+    end = bytes.length
   function read(signed = false) {
     let value = 0
     for (let shift = 0; shift <= 28 && p < end; shift += 7) {
@@ -24,17 +25,20 @@ export function compactMemory(bytes: Buffer): Buffer {
       if (shift === 28 && b > 7) break
       value |= (b & 127) << shift
       if (!(b & 128)) {
-        if (signed && (b & 64)) break
+        if (signed && b & 64) break
         return value
       }
     }
     throw Error('无效的 WASM 长度或内存地址')
   }
 
-  let memory = 0, start = 0, tail = 0
-  const segments: { addr: number, src: number, size: number }[] = []
+  let memory = 0,
+    start = 0,
+    tail = 0
+  const segments: { addr: number; src: number; size: number }[] = []
   while (p < bytes.length) {
-    const at = p, id = bytes[p++]
+    const at = p,
+      id = bytes[p++]
     end = bytes.length
     const length = read()
     end = p + length
@@ -74,7 +78,8 @@ export function compactMemory(bytes: Buffer): Buffer {
   }
   if (!segments.length) throw Error('缺少 Go 内存数据')
   segments.sort((a, b) => a.addr - b.addr)
-  const base = segments[0].addr, last = segments.at(-1)!
+  const base = segments[0].addr,
+    last = segments.at(-1)!
   const size = last.addr + last.size - base
   // Bound allocation if a future linker uses very sparse memory layouts.
   if (size > Math.max(bytes.length, 65536)) throw Error('Go 初始内存过于稀疏')

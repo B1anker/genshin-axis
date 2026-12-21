@@ -4,23 +4,9 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { elementNames, fmt } from '@public/ui.ts'
 import { aliases, recentCharacters } from '@public/roster.ts'
@@ -43,7 +29,7 @@ export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existi
   }, [open, defaultName])
 
   const trimmed = name.trim() || defaultName
-  const duplicateIndex = existingNames.findIndex(n => n === trimmed)
+  const duplicateIndex = existingNames.findIndex((n) => n === trimmed)
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -67,7 +53,7 @@ export function SaveTeamDialog({ open, onOpenChange, defaultName, result, existi
                 maxLength={42}
                 required
                 value={name}
-                onChange={e => setName(e.target.value)}
+                onChange={(e) => setName(e.target.value)}
               />
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">
@@ -127,12 +113,7 @@ export function ArchiveDialog({
     const q = query.trim().toLowerCase()
     return list
       .map((item, idx) => ({ item, idx }))
-      .filter(
-        ({ item }) =>
-          !q ||
-          item.name?.toLowerCase().includes(q) ||
-          item.names?.toLowerCase().includes(q)
-      )
+      .filter(({ item }) => !q || item.name?.toLowerCase().includes(q) || item.names?.toLowerCase().includes(q))
   }, [list, query])
 
   function handleExportAll() {
@@ -152,7 +133,7 @@ export function ArchiveDialog({
         const parsed = JSON.parse(String(reader.result ?? ''))
         const entries = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.saved) ? parsed.saved : null
         if (!entries) throw new Error('无效的存档备份文件')
-        const valid = entries.filter(e => e?.name && Array.isArray(e?.state?.team) && e.state.team.length === 4)
+        const valid = entries.filter((e) => e?.name && Array.isArray(e?.state?.team) && e.state.team.length === 4)
         if (!valid.length) throw new Error('备份文件中没有有效队伍')
         onImportArchives?.(valid)
         setImportMsg(`已导入 ${valid.length} 支队伍存档。`)
@@ -168,7 +149,9 @@ export function ArchiveDialog({
       <DialogContent className="w-[min(94vw,640px)]">
         <DialogHeader>
           <DialogTitle>我的队伍 ({list.length})</DialogTitle>
-          <Button size="sm" onClick={onSaveCurrent}>保存当前队伍</Button>
+          <Button size="sm" onClick={onSaveCurrent}>
+            保存当前队伍
+          </Button>
         </DialogHeader>
         <DialogBody className="space-y-3 pt-4">
           {list.length > 0 && (
@@ -176,7 +159,7 @@ export function ArchiveDialog({
               type="search"
               placeholder="搜索存档名称或队员…"
               value={query}
-              onChange={e => setQuery(e.target.value)}
+              onChange={(e) => setQuery(e.target.value)}
               className="h-8"
             />
           )}
@@ -188,7 +171,7 @@ export function ArchiveDialog({
                   <div className="min-w-0 flex-1">
                     {editingIdx === idx ? (
                       <form
-                        onSubmit={e => {
+                        onSubmit={(e) => {
                           e.preventDefault()
                           const nextName = editName.trim()
                           if (nextName) onRename?.(idx, nextName)
@@ -200,7 +183,7 @@ export function ArchiveDialog({
                           value={editName}
                           maxLength={42}
                           autoFocus
-                          onChange={e => setEditName(e.target.value)}
+                          onChange={(e) => setEditName(e.target.value)}
                           className="h-7 text-xs"
                         />
                         <Button type="submit" size="xs">
@@ -211,15 +194,11 @@ export function ArchiveDialog({
                       <div className="flex flex-wrap items-center gap-1.5 font-semibold text-sm text-foreground break-words">
                         <span>{item.name}</span>
                         {item.dps ? (
-                          <span className="text-xs font-medium text-primary">
-                            · {fmt(item.dps)} DPS
-                          </span>
+                          <span className="text-xs font-medium text-primary">· {fmt(item.dps)} DPS</span>
                         ) : null}
                       </div>
                     )}
-                    <div className="mt-0.5 text-xs text-muted-foreground truncate">
-                      {item.names}
-                    </div>
+                    <div className="mt-0.5 text-xs text-muted-foreground truncate">{item.names}</div>
                   </div>
                   <div className="flex items-center gap-1">
                     {item.dps && onPinBaseline && (
@@ -301,7 +280,7 @@ export function ArchiveDialog({
               type="file"
               accept=".json,application/json"
               className="hidden"
-              onChange={e => {
+              onChange={(e) => {
                 handleImportFile(e.target.files?.[0])
                 e.target.value = ''
               }}
@@ -325,9 +304,6 @@ export function ArchiveDialog({
 }
 
 export function HelpDialog({ open, onOpenChange, db }) {
-  const listNames = (ids, items) =>
-    ids.map(id => items.find(c => c.id === id)?.name ?? id).join('、')
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[min(94vw,640px)]">
@@ -338,15 +314,16 @@ export function HelpDialog({ open, onOpenChange, db }) {
           <section>
             <h3 className="text-[15px] font-semibold text-foreground mb-1">怎样找到新角色</h3>
             <p>
-              点击角色卡下方的「换人」，再选「新角色」，也可以搜索「冰神」找到安娜丝塔夏。
-              当前全站使用 Genshin Axis。可在「手法对比」查看引擎版本和导出配置。
+              点击角色卡下方的「换人」，再选「新角色」，也可以搜索「冰神」找到安娜丝塔夏。 当前全站使用 Genshin
+              Axis。可在「手法对比」查看引擎版本和导出配置。
             </p>
           </section>
           <section>
             <h3 className="text-[15px] font-semibold text-foreground mb-1">如何找到站场角色</h3>
             <p>
               自动模式比较站场人选，按逐击记录调整挂元素、接球、技能顺序和切人时机。其他队友开局无法提供队伍护盾时，优先让达妮卡上盾。想让她站场输出，可在战斗设置中指定。
-              Q 需要就绪才能施放，等待也占战斗时间。深度优化还会比较队友顺序、连段和技能取舍。所有候选沿用当前配装，按整场平均
+              Q
+              需要就绪才能施放，等待也占战斗时间。深度优化还会比较队友顺序、连段和技能取舍。所有候选沿用当前配装，按整场平均
               DPS 排名。
             </p>
           </section>
@@ -381,15 +358,16 @@ export function HelpDialog({ open, onOpenChange, db }) {
           <section>
             <h3 className="text-[15px] font-semibold text-foreground mb-1">怎样判断谁打出了融化</h3>
             <p>
-              选择「火神融化」，在「元素底与反应」中按目标查看。冰底上挂火，玛薇卡触发融化的基础倍率为
-              2 倍。火底上挂冰，茜特菈莉触发的基础倍率为 1.5
+              选择「火神融化」，在「元素底与反应」中按目标查看。冰底上挂火，玛薇卡触发融化的基础倍率为 2
+              倍。火底上挂冰，茜特菈莉触发的基础倍率为 1.5
               倍。反应后可能残留旧元素，也可能清空。逐击记录按结算顺序显示，时间轴色条显示帧末状态。附着冷却中的攻击仍能造成伤害。
             </p>
           </section>
           <section>
             <h3 className="text-[15px] font-semibold text-foreground mb-1">如何比较手法</h3>
             <p>
-              先在「战斗设置」指定站场人，模拟后点击队伍平均 DPS 设为对照，再到「队伍配置」中切换手法。选择进阶会指定对应角色站场，切回常规时保留站场人。玛薇卡的双玛头按引擎能执行的重击、闪避和终结劈近似，计入冲刺碰撞。丝柯克可选「2A
+              先在「战斗设置」指定站场人，模拟后点击队伍平均 DPS
+              设为对照，再到「队伍配置」中切换手法。选择进阶会指定对应角色站场，切回常规时保留站场人。玛薇卡的双玛头按引擎能执行的重击、闪避和终结劈近似，计入冲刺碰撞。丝柯克可选「2A
               闪与重击收裂隙」或「5A 闪接 3A 重闪」。A、重、闪分别表示普攻、重击和闪避。
             </p>
           </section>
@@ -433,15 +411,7 @@ const weaponTypeLabels = {
 }
 const moonsignIds = new Set(['flins', 'ineffa', 'aino', 'lauma', 'columbina', 'jahoda', 'illuga', 'zibai', 'linnea'])
 
-export function CharacterPickerDialog({
-  open,
-  onOpenChange,
-  team,
-  slotIndex,
-  db,
-  roster = {},
-  onPick,
-}) {
+export function CharacterPickerDialog({ open, onOpenChange, team, slotIndex, db, roster = {}, onPick }) {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('')
   const [weaponFilter, setWeaponFilter] = useState('')
@@ -462,12 +432,9 @@ export function CharacterPickerDialog({
     }
   }, [open, slotIndex])
 
-  const groupOf = id => (/^(aether|lumine)/.test(id) ? 'traveler' : id)
+  const groupOf = (id) => (/^(aether|lumine)/.test(id) ? 'traveler' : id)
   const currentId = team[slotIndex]?.id
-  const used = useMemo(
-    () => team.map((b, j) => (j === slotIndex ? '' : groupOf(b.id))),
-    [team, slotIndex]
-  )
+  const used = useMemo(() => team.map((b, j) => (j === slotIndex ? '' : groupOf(b.id))), [team, slotIndex])
 
   const rosterCount = Object.keys(roster).length
   const filterTabs = useMemo(
@@ -478,12 +445,12 @@ export function CharacterPickerDialog({
         recent: '新角色',
         ...elementNames,
       }).filter(([k]) => k !== 'physical'),
-    [rosterCount]
+    [rosterCount],
   )
 
   const list = useMemo(() => {
     const q = query.toLowerCase().replace(/\s+/g, '')
-    const items = db.characters.filter(c => {
+    const items = db.characters.filter((c) => {
       if (filter === 'recent') {
         if (!recentCharacters.includes(c.id)) return false
       } else if (filter === 'roster') {
@@ -496,11 +463,7 @@ export function CharacterPickerDialog({
       if (mechFilter === 'moonsign' && !moonsignIds.has(c.id)) return false
       if (mechFilter === 'hexerei' && !switches(c.id).hexerei) return false
       if (mechFilter === 'stellar' && !enablesStellarConduct([c]) && !enablesStellarSwirl([c])) return false
-      return (
-        c.name.replaceAll(' ', '').includes(q) ||
-        c.id.includes(q) ||
-        aliases[c.id]?.includes(q)
-      )
+      return c.name.replaceAll(' ', '').includes(q) || c.id.includes(q) || aliases[c.id]?.includes(q)
     })
     if (filter === 'recent') {
       items.sort((a, b) => recentCharacters.indexOf(a.id) - recentCharacters.indexOf(b.id))
@@ -534,11 +497,11 @@ export function CharacterPickerDialog({
               placeholder="搜索角色名、英文名或别称（如冰神）"
               aria-label="搜索角色名、英文名或别称"
               value={query}
-              onChange={e => setQuery(e.target.value)}
-              onKeyDown={e => {
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
                 if (e.nativeEvent.isComposing) return
                 if (e.key === 'Enter') {
-                  const avail = list.filter(c => !used.includes(groupOf(c.id)))
+                  const avail = list.filter((c) => !used.includes(groupOf(c.id)))
                   if (avail.length === 1) chooseChar(avail[0])
                 }
                 if (e.key === 'ArrowDown') {
@@ -550,7 +513,7 @@ export function CharacterPickerDialog({
             />
             {rosterCount > 0 && (
               <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground select-none whitespace-nowrap">
-                <Checkbox checked={preferRoster} onCheckedChange={v => setPreferRoster(Boolean(v))} />
+                <Checkbox checked={preferRoster} onCheckedChange={(v) => setPreferRoster(Boolean(v))} />
                 优先用角色库配装
               </label>
             )}
@@ -569,7 +532,7 @@ export function CharacterPickerDialog({
                     'cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition-all duration-150',
                     active
                       ? 'bg-[var(--tone,var(--primary))] text-white shadow-xs'
-                      : 'bg-muted text-[var(--tone,var(--foreground))] hover:bg-accent'
+                      : 'bg-muted text-[var(--tone,var(--foreground))] hover:bg-accent',
                   )}
                 >
                   {n}
@@ -625,7 +588,7 @@ export function CharacterPickerDialog({
             className="grid h-[min(420px,48dvh)] grid-cols-4 content-start gap-2 overflow-y-auto pr-1 sm:grid-cols-6 thin-scrollbar"
           >
             {list.length ? (
-              list.map(c => {
+              list.map((c) => {
                 const disabled = used.includes(groupOf(c.id))
                 const isCurrent = currentId === c.id
                 const hasSaved = Boolean(roster[c.id])
@@ -641,7 +604,7 @@ export function CharacterPickerDialog({
                       disabled
                         ? 'cursor-not-allowed opacity-40'
                         : 'cursor-pointer hover:border-primary/30 hover:bg-accent/50 active:scale-[0.97]',
-                      isCurrent && 'border-primary/40 bg-accent font-medium text-primary'
+                      isCurrent && 'border-primary/40 bg-accent font-medium text-primary',
                     )}
                   >
                     {hasSaved && (
@@ -658,9 +621,7 @@ export function CharacterPickerDialog({
                 )
               })
             ) : (
-              <p className="col-span-full py-12 text-center text-sm text-muted-foreground">
-                未找到角色
-              </p>
+              <p className="col-span-full py-12 text-center text-sm text-muted-foreground">未找到角色</p>
             )}
           </div>
         </DialogBody>
@@ -735,11 +696,8 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
     const e = state.enemy
     const starts = startFlags(state)
     const startMode = starts.every(Boolean) ? 'empty' : starts.some(Boolean) ? 'mixed' : 'full'
-    const matchedEnemy = db.enemies.find(
-      m => m.id === e.preset && keys.every(k => m.res[k] === e.res[k])
-    )
-    const enemyPreset =
-      matchedEnemy?.id ?? (keys.every(k => e.res[k] === 10) ? 'default' : 'custom')
+    const matchedEnemy = db.enemies.find((m) => m.id === e.preset && keys.every((k) => m.res[k] === e.res[k]))
+    const enemyPreset = matchedEnemy?.id ?? (keys.every((k) => e.res[k] === 10) ? 'default' : 'custom')
 
     setForm({
       driver: state.driver ?? '',
@@ -749,14 +707,14 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
       delay: String(state.delay ?? 12),
       particleDelay: String(state.particleDelay ?? 100),
       energyMode: startMode,
-      starts: starts.map(f => (f ? 'empty' : 'full')),
+      starts: starts.map((f) => (f ? 'empty' : 'full')),
       particles: String(e.particles ?? 0),
       enemyPreset,
       count: String(e.count ?? 1),
       enemyLvl: String(e.level ?? 100),
       freeze: e.immune ? 'n' : 'y',
       spacing: String(e.spacing ?? 1.5),
-      res: Object.fromEntries(keys.map(k => [k, String(e.res[k] ?? 10)])),
+      res: Object.fromEntries(keys.map((k) => [k, String(e.res[k] ?? 10)])),
     })
     setSubmitError('')
   }, [open, state, db.enemies])
@@ -764,18 +722,18 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
   if (!form) return null
 
   const validation = validateBattleSettings(form)
-  const teamMembers = state.team.map(b => db.characters.find(c => c.id === b.id))
+  const teamMembers = state.team.map((b) => db.characters.find((c) => c.id === b.id))
 
   function handleEnemyPreset(val) {
     if (val === 'custom') {
-      setForm(f => ({ ...f, enemyPreset: 'custom' }))
+      setForm((f) => ({ ...f, enemyPreset: 'custom' }))
       return
     }
-    const m = db.enemies.find(x => x.id === val)
-    setForm(f => ({
+    const m = db.enemies.find((x) => x.id === val)
+    setForm((f) => ({
       ...f,
       enemyPreset: val,
-      res: Object.fromEntries(keys.map(k => [k, String(m?.res[k] ?? 10)])),
+      res: Object.fromEntries(keys.map((k) => [k, String(m?.res[k] ?? 10)])),
     }))
   }
 
@@ -785,9 +743,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
       return
     }
     setSubmitError('')
-    const flags = form.starts.map((v, i) =>
-      (form.energyMode === 'mixed' ? v : form.energyMode) === 'empty'
-    )
+    const flags = form.starts.map((v) => (form.energyMode === 'mixed' ? v : form.energyMode) === 'empty')
     const countNum = Number(form.count)
     onApply(
       {
@@ -806,10 +762,10 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
           immune: form.freeze === 'n',
           particles: Number(form.particles),
           preset: form.enemyPreset,
-          res: Object.fromEntries(keys.map(k => [k, Number(form.res[k])])),
+          res: Object.fromEntries(keys.map((k) => [k, Number(form.res[k])])),
         },
       },
-      andRun
+      andRun,
     )
     onOpenChange(false)
   }
@@ -830,16 +786,13 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label>站场策略</Label>
-                <Select
-                  value={form.driver}
-                  onValueChange={v => setForm(f => ({ ...f, driver: v }))}
-                >
+                <Select value={form.driver} onValueChange={(v) => setForm((f) => ({ ...f, driver: v }))}>
                   <SelectTrigger aria-label="站场策略">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="">自动选择站场角色</SelectItem>
-                    {teamMembers.map(c => (
+                    {teamMembers.map((c) => (
                       <SelectItem key={c.id} value={c.id}>
                         {c.name}
                       </SelectItem>
@@ -850,10 +803,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
 
               <div className="space-y-1.5">
                 <Label>每套手法模拟次数</Label>
-                <Select
-                  value={form.iterations}
-                  onValueChange={v => setForm(f => ({ ...f, iterations: v }))}
-                >
+                <Select value={form.iterations} onValueChange={(v) => setForm((f) => ({ ...f, iterations: v }))}>
                   <SelectTrigger aria-label="每套手法模拟次数">
                     <SelectValue />
                   </SelectTrigger>
@@ -867,10 +817,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
 
               <div className="space-y-1.5">
                 <Label>搜索范围</Label>
-                <Select
-                  value={form.depth}
-                  onValueChange={v => setForm(f => ({ ...f, depth: v }))}
-                >
+                <Select value={form.depth} onValueChange={(v) => setForm((f) => ({ ...f, depth: v }))}>
                   <SelectTrigger aria-label="搜索范围">
                     <SelectValue />
                   </SelectTrigger>
@@ -884,7 +831,9 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
               <p className="text-xs leading-relaxed text-muted-foreground sm:col-span-2">
                 两种模式都保留当前配装和充能效率，按元素附着、反应归属和 Q
                 就绪时机调整手法。深度优化还会比较队友顺序、连段长短和技能取舍。
-                {teamMembers.some(c => c.id === 'danica') && !form.driver && '其他队友开局无法提供队伍护盾时，优先让达妮卡上盾。指定达妮卡站场可改用清扫者手法。'}
+                {teamMembers.some((c) => c.id === 'danica') &&
+                  !form.driver &&
+                  '其他队友开局无法提供队伍护盾时，优先让达妮卡上盾。指定达妮卡站场可改用清扫者手法。'}
               </p>
 
               <div className="space-y-1.5">
@@ -896,15 +845,13 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   max={120}
                   aria-invalid={Boolean(validation.errors.duration) || undefined}
                   value={form.duration}
-                  onChange={e => {
+                  onChange={(e) => {
                     setSubmitError('')
-                    setForm(f => ({ ...f, duration: e.target.value }))
+                    setForm((f) => ({ ...f, duration: e.target.value }))
                   }}
                 />
                 {validation.errors.duration && (
-                  <p className="text-[11px] leading-tight text-destructive">
-                    {validation.errors.duration}
-                  </p>
+                  <p className="text-[11px] leading-tight text-destructive">{validation.errors.duration}</p>
                 )}
               </div>
 
@@ -917,15 +864,13 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   max={60}
                   aria-invalid={Boolean(validation.errors.delay) || undefined}
                   value={form.delay}
-                  onChange={e => {
+                  onChange={(e) => {
                     setSubmitError('')
-                    setForm(f => ({ ...f, delay: e.target.value }))
+                    setForm((f) => ({ ...f, delay: e.target.value }))
                   }}
                 />
                 {validation.errors.delay && (
-                  <p className="text-[11px] leading-tight text-destructive">
-                    {validation.errors.delay}
-                  </p>
+                  <p className="text-[11px] leading-tight text-destructive">{validation.errors.delay}</p>
                 )}
               </div>
 
@@ -938,24 +883,19 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   max={180}
                   aria-invalid={Boolean(validation.errors.particleDelay) || undefined}
                   value={form.particleDelay}
-                  onChange={e => {
+                  onChange={(e) => {
                     setSubmitError('')
-                    setForm(f => ({ ...f, particleDelay: e.target.value }))
+                    setForm((f) => ({ ...f, particleDelay: e.target.value }))
                   }}
                 />
                 {validation.errors.particleDelay && (
-                  <p className="text-[11px] leading-tight text-destructive">
-                    {validation.errors.particleDelay}
-                  </p>
+                  <p className="text-[11px] leading-tight text-destructive">{validation.errors.particleDelay}</p>
                 )}
               </div>
 
               <div className="space-y-1.5">
                 <Label>起始能量</Label>
-                <Select
-                  value={form.energyMode}
-                  onValueChange={v => setForm(f => ({ ...f, energyMode: v }))}
-                >
+                <Select value={form.energyMode} onValueChange={(v) => setForm((f) => ({ ...f, energyMode: v }))}>
                   <SelectTrigger aria-label="起始能量">
                     <SelectValue />
                   </SelectTrigger>
@@ -976,15 +916,13 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   max={5000000}
                   aria-invalid={Boolean(validation.errors.particles) || undefined}
                   value={form.particles}
-                  onChange={e => {
+                  onChange={(e) => {
                     setSubmitError('')
-                    setForm(f => ({ ...f, particles: e.target.value }))
+                    setForm((f) => ({ ...f, particles: e.target.value }))
                   }}
                 />
                 {validation.errors.particles && (
-                  <p className="text-[11px] leading-tight text-destructive">
-                    {validation.errors.particles}
-                  </p>
+                  <p className="text-[11px] leading-tight text-destructive">{validation.errors.particles}</p>
                 )}
               </div>
             </div>
@@ -995,16 +933,12 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                   <div key={c.id} className="space-y-1.5">
                     <Label>
                       {c.name}
-                      {c.id === 'mavuika'
-                        ? ' · 战意'
-                        : c.id === 'skirk'
-                          ? ' · 蛇之狡谋'
-                          : ''}
+                      {c.id === 'mavuika' ? ' · 战意' : c.id === 'skirk' ? ' · 蛇之狡谋' : ''}
                     </Label>
                     <Select
                       value={form.starts[i]}
-                      onValueChange={v =>
-                        setForm(f => {
+                      onValueChange={(v) =>
+                        setForm((f) => {
                           const next = [...f.starts]
                           next[i] = v
                           return { ...f, starts: next }
@@ -1026,11 +960,10 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
 
             <div className="space-y-1 text-xs leading-relaxed text-muted-foreground">
               <p>
-                微粒默认飞行 100 帧，按 60 帧每秒估算。影响采用角色飞行时间的技能、西风和双雷共鸣。接球时按前后台和当时的充能效率结算。敌人掉球与部分技能有独立延迟。
+                微粒默认飞行 100 帧，按 60
+                帧每秒估算。影响采用角色飞行时间的技能、西风和双雷共鸣。接球时按前后台和当时的充能效率结算。敌人掉球与部分技能有独立延迟。
               </p>
-              <p>
-                玛薇卡使用战意，丝柯克使用蛇之狡谋。技能、装备直接回能按来源结算，不再乘受益者的充能效率。
-              </p>
+              <p>玛薇卡使用战意，丝柯克使用蛇之狡谋。技能、装备直接回能按来源结算，不再乘受益者的充能效率。</p>
             </div>
 
             <div className="border-t border-border pt-3">
@@ -1045,7 +978,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                     <SelectContent>
                       <SelectItem value="custom">自定义</SelectItem>
                       <SelectItem value="default">标准训练靶</SelectItem>
-                      {db.enemies.map(m => (
+                      {db.enemies.map((m) => (
                         <SelectItem key={m.id} value={m.id}>
                           {m.name}
                         </SelectItem>
@@ -1056,10 +989,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
 
                 <div className="space-y-1.5">
                   <Label>目标数量</Label>
-                  <Select
-                    value={form.count}
-                    onValueChange={v => setForm(f => ({ ...f, count: v }))}
-                  >
+                  <Select value={form.count} onValueChange={(v) => setForm((f) => ({ ...f, count: v }))}>
                     <SelectTrigger aria-label="目标数量">
                       <SelectValue />
                     </SelectTrigger>
@@ -1080,24 +1010,19 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                     max={200}
                     aria-invalid={Boolean(validation.errors.enemyLvl) || undefined}
                     value={form.enemyLvl}
-                    onChange={e => {
+                    onChange={(e) => {
                       setSubmitError('')
-                      setForm(f => ({ ...f, enemyLvl: e.target.value }))
+                      setForm((f) => ({ ...f, enemyLvl: e.target.value }))
                     }}
                   />
                   {validation.errors.enemyLvl && (
-                    <p className="text-[11px] leading-tight text-destructive">
-                      {validation.errors.enemyLvl}
-                    </p>
+                    <p className="text-[11px] leading-tight text-destructive">{validation.errors.enemyLvl}</p>
                   )}
                 </div>
 
                 <div className="space-y-1.5">
                   <Label>冻结</Label>
-                  <Select
-                    value={form.freeze}
-                    onValueChange={v => setForm(f => ({ ...f, freeze: v }))}
-                  >
+                  <Select value={form.freeze} onValueChange={(v) => setForm((f) => ({ ...f, freeze: v }))}>
                     <SelectTrigger aria-label="冻结">
                       <SelectValue />
                     </SelectTrigger>
@@ -1121,15 +1046,13 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                       step="any"
                       aria-invalid={Boolean(validation.errors.spacing) || undefined}
                       value={form.spacing}
-                      onChange={e => {
+                      onChange={(e) => {
                         setSubmitError('')
-                        setForm(f => ({ ...f, spacing: e.target.value }))
+                        setForm((f) => ({ ...f, spacing: e.target.value }))
                       }}
                     />
                     {validation.errors.spacing && (
-                      <p className="text-[11px] leading-tight text-destructive">
-                        {validation.errors.spacing}
-                      </p>
+                      <p className="text-[11px] leading-tight text-destructive">{validation.errors.spacing}</p>
                     )}
                   </div>
                   <p className="text-xs leading-relaxed text-muted-foreground">
@@ -1139,7 +1062,7 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
               )}
 
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {keys.map(k => (
+                {keys.map((k) => (
                   <div key={k} className="space-y-1">
                     <Label htmlFor={`bs-res-${k}`}>{elementNames[k]}抗性 %</Label>
                     <Input
@@ -1150,9 +1073,9 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                       step="any"
                       aria-invalid={Boolean(validation.resErrors[k]) || undefined}
                       value={form.res[k]}
-                      onChange={e => {
+                      onChange={(e) => {
                         setSubmitError('')
-                        setForm(f => ({
+                        setForm((f) => ({
                           ...f,
                           enemyPreset: 'custom',
                           res: { ...f.res, [k]: e.target.value },
@@ -1160,23 +1083,18 @@ export function BattleSettingsDialog({ open, onOpenChange, state, db, onApply })
                       }}
                     />
                     {validation.resErrors[k] && (
-                      <p className="text-[11px] leading-tight text-destructive">
-                        {validation.resErrors[k]}
-                      </p>
+                      <p className="text-[11px] leading-tight text-destructive">{validation.resErrors[k]}</p>
                     )}
                   </div>
                 ))}
               </div>
 
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                模板只填入基础抗性。目标原地不动，不主动攻击，防御区由敌我等级和减防等效果决定。掉球间隔填
-                0 可关闭敌人掉球。多目标统计合计伤害。
+                模板只填入基础抗性。目标原地不动，不主动攻击，防御区由敌我等级和减防等效果决定。掉球间隔填 0
+                可关闭敌人掉球。多目标统计合计伤害。
               </p>
               {(submitError || validation.firstError) && (
-                <p
-                  role="alert"
-                  className="mt-3 text-xs font-medium text-destructive"
-                >
+                <p role="alert" className="mt-3 text-xs font-medium text-destructive">
                   {submitError || validation.firstError}
                 </p>
               )}

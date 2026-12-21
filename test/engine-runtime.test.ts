@@ -13,27 +13,32 @@ import { matchesReplay } from '../lib/replay.ts'
 import { createPanelCache, initialPanel } from '../lib/panel.ts'
 import { simulate } from '../lib/engine.ts'
 import { prepare } from '../lib/config.ts'
-import { hasBaselineEngineMismatch, isLastSimCompatible, makeBaselineSnapshot, simulationVersion } from '../ui/src/entries/app.tsx'
+import {
+  hasBaselineEngineMismatch,
+  isLastSimCompatible,
+  makeBaselineSnapshot,
+  simulationVersion,
+} from '../ui/src/entries/app.tsx'
 
 async function withServer(opts: Parameters<typeof createAppServer>[0], fn: (baseUrl: string) => Promise<void>) {
   const server = createAppServer(opts)
-  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
   const port = (server.address() as any).port
   try {
     await fn(`http://127.0.0.1:${port}`)
   } finally {
-    await new Promise<void>(resolve => server.close(() => resolve()))
+    await new Promise<void>((resolve) => server.close(() => resolve()))
   }
 }
 
 test('one verified Axis build serves JSON and SSE across gear and party swaps', async () => {
-  const engineRoot = relative(process.cwd(),engineDir())
+  const engineRoot = relative(process.cwd(), engineDir())
   const verified = verifyRuntime({ engineRoot })
   assert.equal(verified.mode, 'native')
   assert.equal(verified.engineId, 'axis')
   assert.ok(verified.buildId.length === 64)
 
-  await withServer({ engineRoot }, async baseUrl => {
+  await withServer({ engineRoot }, async (baseUrl) => {
     const rtRes = await fetch(`${baseUrl}/runtime.json`)
     assert.equal(rtRes.status, 200)
     const rtJson: any = await rtRes.json()
@@ -106,9 +111,7 @@ test('one verified Axis build serves JSON and SSE across gear and party swaps', 
       const rawText = await sseRes.text()
       assert.match(rawText, /event: progress/)
       assert.match(rawText, /event: done/)
-      const doneBlock = rawText
-        .split('\n\n')
-        .find(b => b.startsWith('event: done\n'))!
+      const doneBlock = rawText.split('\n\n').find((b) => b.startsWith('event: done\n'))!
       const payload = JSON.parse(doneBlock.replace(/^event: done\ndata: /, ''))
       assert.equal(payload.engineId, 'axis')
       assert.equal(payload.buildId, verified.buildId)
@@ -121,13 +124,13 @@ test('one verified Axis build serves JSON and SSE across gear and party swaps', 
 test('missing Axis fails cleanly and HTTP protection, limits and aborts hold', async () => {
   const noRunnerRoot = mkdtempSync(join(tmpdir(), 'axis-missing-'))
   try {
-    assert.throws(() => verifyRuntime({engineRoot:noRunnerRoot}), /Axis 引擎校验失败/)
-    await withServer({ engineRoot: noRunnerRoot }, async baseUrl => {
+    assert.throws(() => verifyRuntime({ engineRoot: noRunnerRoot }), /Axis 引擎校验失败/)
+    await withServer({ engineRoot: noRunnerRoot }, async (baseUrl) => {
       for (const stamp of [null, '{invalid stamp']) {
         if (stamp) writeFileSync(join(noRunnerRoot, 'build.json'), stamp)
         const info = await fetch(`${baseUrl}/runtime.json`)
         assert.equal(info.status, 503)
-        const message = (await info.json() as any).error
+        const message = ((await info.json()) as any).error
         assert.match(message, /Axis 引擎校验失败/)
         assert.ok(!message.includes(noRunnerRoot))
       }
@@ -141,9 +144,9 @@ test('missing Axis fails cleanly and HTTP protection, limits and aborts hold', a
       assert.match(body.error, /Axis 引擎校验失败/)
     })
   } finally {
-    rmSync(noRunnerRoot, {recursive:true,force:true})
+    rmSync(noRunnerRoot, { recursive: true, force: true })
   }
-  await withServer({}, async baseUrl => {
+  await withServer({}, async (baseUrl) => {
     const state = { ...initial(catalog, '雷神国家队'), duration: 30, iterations: 8, driver: 'raidenshogun' }
     // Host/Origin protection & 413 body limit
     const badOrigin = await fetch(`${baseUrl}/runtime.json`, { headers: { Origin: 'http://evil.example' } })
@@ -172,7 +175,7 @@ test('missing Axis fails cleanly and HTTP protection, limits and aborts hold', a
       signal: ctrl2.signal,
     }).catch(() => null)
 
-    await new Promise(r => setTimeout(r, 80))
+    await new Promise((r) => setTimeout(r, 80))
     const p3 = await fetch(`${baseUrl}/simulate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -183,7 +186,7 @@ test('missing Axis fails cleanly and HTTP protection, limits and aborts hold', a
     ctrl1.abort()
     ctrl2.abort()
     await Promise.all([p1, p2])
-    await new Promise(r => setTimeout(r, 80))
+    await new Promise((r) => setTimeout(r, 80))
 
     // Slot released cleanly after abort
     const afterAbort = await fetch(`${baseUrl}/panel`, {
@@ -203,14 +206,20 @@ test('stale builds and historical baselines are detected by the client', () => {
     result: { buildId: 'build-old-11111111', engineId: 'axis', best: { dps: 100 } },
   }
   assert.equal(isLastSimCompatible(cached, '{"team":[]}', 'build-old-11111111'), true)
-  assert.equal(isLastSimCompatible({...cached,version:3}, cached.stateKey, cached.buildId), false)
+  assert.equal(isLastSimCompatible({ ...cached, version: 3 }, cached.stateKey, cached.buildId), false)
   assert.equal(isLastSimCompatible(cached, '{"team":[]}', 'build-new-22222222'), false)
-  assert.equal(isLastSimCompatible({ version: 2, stateKey: '{"team":[]}', result: {} }, '{"team":[]}', 'build-new-22222222'), false)
+  assert.equal(
+    isLastSimCompatible({ version: 2, stateKey: '{"team":[]}', result: {} }, '{"team":[]}', 'build-new-22222222'),
+    false,
+  )
 
   assert.equal(isLastSimCompatible(cached, cached.stateKey), false)
-  assert.equal(isLastSimCompatible({...cached, engineId:'kqm'}, cached.stateKey, cached.buildId), false)
-  for (const change of [{engineId:'standard'}, {buildId:'different'}, {buildId:undefined}]) {
-    assert.equal(isLastSimCompatible({...cached, result:{...cached.result,...change}}, cached.stateKey, cached.buildId), false)
+  assert.equal(isLastSimCompatible({ ...cached, engineId: 'kqm' }, cached.stateKey, cached.buildId), false)
+  for (const change of [{ engineId: 'standard' }, { buildId: 'different' }, { buildId: undefined }]) {
+    assert.equal(
+      isLastSimCompatible({ ...cached, result: { ...cached.result, ...change } }, cached.stateKey, cached.buildId),
+      false,
+    )
   }
 
   const snap = makeBaselineSnapshot(
@@ -233,38 +242,55 @@ test('stale builds and historical baselines are detected by the client', () => {
     [{ id: 'wriothesley', name: '莱欧斯利' }],
     '莱欧斯利',
     'cond-1',
-    () => ({ name: '莱欧斯利' })
+    () => ({ name: '莱欧斯利' }),
   )
   assert.equal(snap.engineId, 'axis')
   assert.equal(snap.buildId, 'abcd1234abcd1234')
-  assert.equal(hasBaselineEngineMismatch(snap, { engineId: 'axis', buildId: 'abcd1234abcd1234', engine: 'renamed label' }), false)
-  assert.equal(hasBaselineEngineMismatch(snap, { engineId: 'axis', buildId: 'ffff0000ffff0000', engine: snap.engine }), true)
-  assert.equal(hasBaselineEngineMismatch(snap, { engineId: 'standard', buildId: 'abcd1234abcd1234', engine: 'gcsim' }), true)
+  assert.equal(
+    hasBaselineEngineMismatch(snap, { engineId: 'axis', buildId: 'abcd1234abcd1234', engine: 'renamed label' }),
+    false,
+  )
+  assert.equal(
+    hasBaselineEngineMismatch(snap, { engineId: 'axis', buildId: 'ffff0000ffff0000', engine: snap.engine }),
+    true,
+  )
+  assert.equal(
+    hasBaselineEngineMismatch(snap, { engineId: 'standard', buildId: 'abcd1234abcd1234', engine: 'gcsim' }),
+    true,
+  )
   // Legacy localStorage baseline without engineId still compares engine string
   assert.equal(hasBaselineEngineMismatch({ engine: 'gcsim v2.52.1 · 本地充能修正' }, { engine: 'Genshin Axis' }), true)
 
   assert.equal(abilityName('wriothesley', 'Normal 1', 1), '第 1 段')
 
   // Replay verification rejects even a single frame/damage mismatch
-  const orig = { logs: [{ frame: 10, event: 'damage', char_index: 0, msg: 'hit', logs: { abil: 'Normal 0', damage: 1000, crit: true } }] }
-  const badReplay = { logs: [{ frame: 10, event: 'damage', char_index: 0, msg: 'hit', logs: { abil: 'Normal 0', damage: 1001, crit: true } }] }
+  const orig = {
+    logs: [
+      { frame: 10, event: 'damage', char_index: 0, msg: 'hit', logs: { abil: 'Normal 0', damage: 1000, crit: true } },
+    ],
+  }
+  const badReplay = {
+    logs: [
+      { frame: 10, event: 'damage', char_index: 0, msg: 'hit', logs: { abil: 'Normal 0', damage: 1001, crit: true } },
+    ],
+  }
   assert.equal(matchesReplay(orig, orig), true)
   assert.equal(matchesReplay(orig, badReplay), false)
 })
 
 test('relative engine root, maximum decimal seed and replay use the same native version', async () => {
-  const opts = {engineRoot:relative(process.cwd(),engineDir())}
+  const opts = { engineRoot: relative(process.cwd(), engineDir()) }
   const state = initial(catalog, '雷神国家队')
-  const panel = await initialPanel(state,undefined,opts)
+  const panel = await initialPanel(state, undefined, opts)
   const runtime = verifyRuntime(opts)
-  assert.equal(panel.buildId,runtime.buildId)
+  assert.equal(panel.buildId, runtime.buildId)
   const cfg = prepare(state).base + 'active raidenshogun; raidenshogun skill; wait(90);\n'
   const seed = '18446744073709551615'
-  const replay = await simulate(cfg,true,undefined,true,seed,runtime)
-  assert.equal(replay.seed,seed)
-  assert.equal(replay.version,panel.version)
-  assert.ok(matchesReplay(await simulate(cfg,true,undefined,false,seed,runtime),replay))
-  await assert.rejects(simulate(cfg,true,undefined,false,Number(seed),runtime), /十进制/)
+  const replay = await simulate(cfg, true, undefined, true, seed, runtime)
+  assert.equal(replay.seed, seed)
+  assert.equal(replay.version, panel.version)
+  assert.ok(matchesReplay(await simulate(cfg, true, undefined, false, seed, runtime), replay))
+  await assert.rejects(simulate(cfg, true, undefined, false, Number(seed), runtime), /十进制/)
 })
 
 test('shared panels isolate cancellation, discard abandoned work and retry errors', async () => {
@@ -273,34 +299,35 @@ test('shared panels isolate cancellation, discard abandoned work and retry error
   const jobs = []
   const cached = createPanelCache({}, (_, signal) => {
     const deferred = Promise.withResolvers<typeof panel>()
-    jobs.push({...deferred, signal})
+    jobs.push({ ...deferred, signal })
     return deferred.promise
   })
-  await assert.rejects(cached(state, AbortSignal.abort()), {name:'AbortError'})
-  const a = new AbortController(), b = new AbortController()
+  await assert.rejects(cached(state, AbortSignal.abort()), { name: 'AbortError' })
+  const a = new AbortController(),
+    b = new AbortController()
   const first = cached(state, a.signal)
   const second = cached(state, b.signal)
   assert.equal(jobs.length, 1)
   a.abort()
-  await assert.rejects(first, {name:'AbortError'})
+  await assert.rejects(first, { name: 'AbortError' })
   assert.equal(jobs[0].signal.aborted, false)
   b.abort()
-  await assert.rejects(second, {name:'AbortError'})
+  await assert.rejects(second, { name: 'AbortError' })
   assert.equal(jobs[0].signal.aborted, true)
 
   const retry = cached(state)
-  jobs[0].resolve({...panel, active:'obsolete'})
+  jobs[0].resolve({ ...panel, active: 'obsolete' })
   await Bun.sleep(0)
   const follower = cached(state)
   assert.equal(jobs.length, 2)
   jobs[1].reject(Error('failed'))
-  await Promise.all([retry, follower].map(p => assert.rejects(p, /failed/)))
+  await Promise.all([retry, follower].map((p) => assert.rejects(p, /failed/)))
 
   const c = new AbortController()
   const third = cached(state, c.signal)
   const fourth = cached(state)
   c.abort()
-  await assert.rejects(third, {name:'AbortError'})
+  await assert.rejects(third, { name: 'AbortError' })
   assert.equal(jobs[2].signal.aborted, false)
   jobs[2].resolve(panel)
   assert.equal(await fourth, panel)

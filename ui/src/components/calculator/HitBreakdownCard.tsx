@@ -50,7 +50,13 @@ function stageTooltip(stage: any, idx: number, hit: any) {
   return lines.join('\n')
 }
 
-export function FrameHitPicker({ hits, selectedHit, chars, names, onSelectHit }: {
+export function FrameHitPicker({
+  hits,
+  selectedHit,
+  chars,
+  names,
+  onSelectHit,
+}: {
   hits: any[]
   selectedHit: number
   chars: any[]
@@ -58,14 +64,16 @@ export function FrameHitPicker({ hits, selectedHit, chars, names, onSelectHit }:
   onSelectHit: (h: any) => void
 }) {
   const hit = hits[selectedHit] ?? hits[0]
-  const mixedActors = hits.some(h => h.index !== hit.index)
-  const mixedTargets = hits.some(h => h.target !== hit.target)
-  const mixedReactions = hits.some(h => h.reaction !== hit.reaction)
+  const mixedActors = hits.some((h) => h.index !== hit.index)
+  const mixedTargets = hits.some((h) => h.target !== hit.target)
+  const mixedReactions = hits.some((h) => h.reaction !== hit.reaction)
   return (
-    <div role="group" aria-label="同帧命中" className="flex min-w-0 max-w-full items-center gap-1 overflow-x-auto overflow-y-hidden rounded-lg bg-muted/75 p-0.5 thin-scrollbar">
-      <span className="shrink-0 px-1.5 text-[10.5px] text-muted-foreground">
-        同帧 {hits.length} 击
-      </span>
+    <div
+      role="group"
+      aria-label="同帧命中"
+      className="flex min-w-0 max-w-full items-center gap-1 overflow-x-auto overflow-y-hidden rounded-lg bg-muted/75 p-0.5 thin-scrollbar"
+    >
+      <span className="shrink-0 px-1.5 text-[10.5px] text-muted-foreground">同帧 {hits.length} 击</span>
       {hits.map((h, hi) => {
         const active = hi === selectedHit
         const actor = h.shared ? '多人共算' : names[h.index]
@@ -81,7 +89,7 @@ export function FrameHitPicker({ hits, selectedHit, chars, names, onSelectHit }:
               'cursor-pointer whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors',
               active
                 ? 'bg-primary text-primary-foreground shadow-xs'
-                : 'text-muted-foreground hover:bg-card hover:text-foreground'
+                : 'text-muted-foreground hover:bg-card hover:text-foreground',
             )}
           >
             {hi + 1} · {mixedActors && actor + ' · '}
@@ -132,7 +140,6 @@ export function HitBreakdownCard({
   const actorName = hit.shared ? '多人共算' : names[hit.index]
   const sourceTitle = hitTitle(hit, chars[hit.index])
 
-
   return (
     <div className="text-xs">
       {/* Merged hit readout + navigation + multi-hit switcher */}
@@ -168,12 +175,17 @@ export function HitBreakdownCard({
           title={isPrevious && onSelectHit ? '定位到上一击' : '查看代入公式与复算差值'}
           className="shrink-0 cursor-pointer rounded-md bg-accent px-2 py-0.5 text-[11.5px] font-semibold tabular-nums text-accent-foreground transition-colors hover:brightness-95"
         >
-          {isPrevious && (onSelectHit ? '回看上一击 · ' : '上一击 · ')}{clock(frame)} · {frame} 帧
+          {isPrevious && (onSelectHit ? '回看上一击 · ' : '上一击 · ')}
+          {clock(frame)} · {frame} 帧
         </button>
 
         <div className={cn('flex min-w-0 items-center gap-1.5', hitElement)}>
           {stellar ? (
-            <Sparkle aria-hidden="true" className="size-3.5 shrink-0 text-[var(--tone,var(--primary))]" fill="currentColor" />
+            <Sparkle
+              aria-hidden="true"
+              className="size-3.5 shrink-0 text-[var(--tone,var(--primary))]"
+              fill="currentColor"
+            />
           ) : hitElement ? (
             <ElementIcon element={hitElement} className="size-3.5 shrink-0" />
           ) : null}
@@ -203,7 +215,7 @@ export function HitBreakdownCard({
             title="点击查看完整代入公式与复算差值"
             className={cn(
               hitElement,
-              'cursor-pointer font-serif text-lg font-bold italic leading-none tabular-nums text-[var(--tone,var(--primary))] hover:underline'
+              'cursor-pointer font-serif text-lg font-bold italic leading-none tabular-nums text-[var(--tone,var(--primary))] hover:underline',
             )}
           >
             {fmt(hit.damage)}
@@ -231,7 +243,7 @@ export function HitBreakdownCard({
             role="button"
             tabIndex={0}
             onClick={onDetail}
-            onKeyDown={e => {
+            onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault()
                 onDetail()

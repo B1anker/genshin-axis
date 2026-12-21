@@ -10,7 +10,10 @@ import {
 } from '../ui/src/components/calculator/hitEffects.ts'
 import { HitBreakdownCard } from '../ui/src/components/calculator/HitBreakdownCard.tsx'
 
-const chars = [{ id: 'anastasya', name: '安娜丝塔夏' }, { id: 'odette', name: '奥黛塔' }]
+const chars = [
+  { id: 'anastasya', name: '安娜丝塔夏' },
+  { id: 'odette', name: '奥黛塔' },
+]
 const attack = { key: 'silverdawn-atkp', source: 0, kind: 'weapon', label: '银昼', detail: '攻击力 +40%' }
 const crit = { ...attack, key: 'silverdawn-cd', detail: '暴击伤害 +40%' }
 const silver = {
@@ -26,13 +29,24 @@ const silver = {
   },
 }
 const damage = {
-  frame: 786, index: 0, target: 1, element: 'cryo', tag: 36, reaction: 'stellar-conduct',
+  frame: 786,
+  index: 0,
+  target: 1,
+  element: 'cryo',
+  tag: 36,
+  reaction: 'stellar-conduct',
 }
 const first = {
-  ...damage, ability: 'The Evernight Yields to Dawn (Stellar-Conduct)', damage: 177743, applied: [attack],
+  ...damage,
+  ability: 'The Evernight Yields to Dawn (Stellar-Conduct)',
+  damage: 177743,
+  applied: [attack],
 }
 const second = {
-  ...damage, ability: 'Normal 0 (Stellar-Conduct)', damage: 110872, applied: [attack, crit],
+  ...damage,
+  ability: 'Normal 0 (Stellar-Conduct)',
+  damage: 110872,
+  applied: [attack, crit],
 }
 
 test('same-frame hits keep different modifiers on one weapon track without duplicating the track', () => {
@@ -78,16 +92,23 @@ test('shared hits include contributors, normalize set names and deduplicate repe
     rowKey: 'set/1/炉火融炼之心 4件',
     kind: 'set',
     row: {
-      source: 1, label: '奥黛塔 · 炉火融炼之心 4件',
+      source: 1,
+      label: '奥黛塔 · 炉火融炼之心 4件',
       items: [{ key: 'furnace-4pc-atk', start: 100, end: 786 }],
     },
   }
   const bonus = {
-    source: 1, key: 'furnace-4pc-react', kind: 'set', label: '炉火融炼之心 · 4件套', detail: '星反应增伤 +50%',
+    source: 1,
+    key: 'furnace-4pc-react',
+    kind: 'set',
+    label: '炉火融炼之心 · 4件套',
+    detail: '星反应增伤 +50%',
   }
   const talent = { source: 0, kind: 'skill', label: '星反应天赋', detail: '基础伤害加成 +14%' }
   const hit = {
-    frame: 786, shared: true, applied: [attack],
+    frame: 786,
+    shared: true,
+    applied: [attack],
     contributors: [{ applied: [bonus, talent] }, { applied: [bonus, talent, { ...talent, source: 1 }] }],
   }
   const rows = [silver, set]
@@ -95,7 +116,10 @@ test('shared hits include contributors, normalize set names and deduplicate repe
   assert.equal(matched.size, 2)
   assert.deepEqual(matched.get(set.rowKey)?.details, [bonus.detail])
   assert.equal(matched.get(set.rowKey)?.isSnapshot, true)
-  assert.deepEqual(unmatched.map(mod => mod.source), [0, 1])
+  assert.deepEqual(
+    unmatched.map((mod) => mod.source),
+    [0, 1],
+  )
   assert.equal(hitsMatchingEffect([{ frame: 786, data: [hit] }], 760, 810, set, chars, rows)?.has(hit), true)
 })
 
@@ -104,10 +128,18 @@ test('switching hits names their actual attacks and identifies the previous hit 
   assert.equal(hitActionLabel(second, chars[0]), '普攻第一段')
   assert.equal(hitActionLabel({ ability: 'Normal 1', tag: 1 }, { id: 'wriothesley' }), '普攻第一段')
   assert.equal(hitActionLabel({ ability: 'hyperbloom', tag: 29, reaction: 'hyperbloom' }), '超绽放')
-  const html = renderToStaticMarkup(createElement(HitBreakdownCard, {
-    hit: second, hits: [first, second], selectedHit: 1, chars, names: chars.map(c => c.name),
-    isPrevious: true, onSelectHit() {}, onDetail() {},
-  }))
+  const html = renderToStaticMarkup(
+    createElement(HitBreakdownCard, {
+      hit: second,
+      hits: [first, second],
+      selectedHit: 1,
+      chars,
+      names: chars.map((c) => c.name),
+      isPrevious: true,
+      onSelectHit() {},
+      onDetail() {},
+    }),
+  )
   assert.match(html, /回看上一击 · 13.10s · 786 帧/)
   assert.match(html, /1 · 永夜将明 177,743/)
   assert.match(html, /2 · 普攻第一段 110,872/)

@@ -13,7 +13,7 @@ const CollapsibleTrigger = React.forwardRef<
     data-slot="collapsible-trigger"
     className={cn(
       'cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-      className
+      className,
     )}
     {...props}
   />

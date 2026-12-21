@@ -73,7 +73,7 @@ export function dmgLabelForKey(key: string): string | undefined {
 
 export function formatEffectDetail(
   item: { key?: string; detail?: string; source?: number | null; start?: number },
-  energyEvents?: any[]
+  energyEvents?: any[],
 ): string {
   const detail = item.detail ?? ''
   if (detail === '瞬时触发 · 产生微粒') {
@@ -81,15 +81,14 @@ export function formatEffectDetail(
     let elem = '无色'
     if (Array.isArray(energyEvents)) {
       const candidates = energyEvents.filter(
-        e =>
+        (e) =>
           e?.type === 'particle' &&
           typeof e.key === 'string' &&
           e.key.startsWith('favonius-') &&
-          (item.source == null || e.source === item.source)
+          (item.source == null || e.source === item.source),
       )
       const matched =
-        (item.start != null ? candidates.find(e => e.produced === item.start) : undefined) ??
-        candidates[0]
+        (item.start != null ? candidates.find((e) => e.produced === item.start) : undefined) ?? candidates[0]
       if (matched) {
         if (Number.isFinite(matched.count) && matched.count > 0) count = matched.count
         elem = elemLabels[matched.element] ?? '无色'

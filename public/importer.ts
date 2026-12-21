@@ -4,7 +4,10 @@ import { switches } from './mechanics.ts'
 import { aliases } from './roster.ts'
 import { flatStats, packStatsIntoPieces, roundStat, subCap } from './quick-build.ts'
 
-const norm = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, '')
+const norm = (s) =>
+  String(s ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\u4e00-\u9fff]/g, '')
 
 const goodStatMap = {
   hp: 'hp',
@@ -60,8 +63,20 @@ const enkaSlotIndex = {
 }
 
 const travelerDepotElement = {
-  502: 'pyro', 503: 'hydro', 504: 'anemo', 505: 'cryo', 506: 'geo', 507: 'electro', 508: 'dendro',
-  702: 'pyro', 703: 'hydro', 704: 'anemo', 705: 'cryo', 706: 'geo', 707: 'electro', 708: 'dendro',
+  502: 'pyro',
+  503: 'hydro',
+  504: 'anemo',
+  505: 'cryo',
+  506: 'geo',
+  507: 'electro',
+  508: 'dendro',
+  702: 'pyro',
+  703: 'hydro',
+  704: 'anemo',
+  705: 'cryo',
+  706: 'geo',
+  707: 'electro',
+  708: 'dendro',
 }
 
 // 5-star Lv0 -> Lv20 main stat curves; 4-star scales cleanly from standard Genshin tables.
@@ -121,7 +136,7 @@ function buildLookup(db) {
   }
   // Map GOOD traveler keys like TravelerAnemo -> aetheranemo by default
   for (const el of ['anemo', 'geo', 'electro', 'dendro', 'hydro', 'pyro', 'cryo']) {
-    const boy = db.characters.find(c => c.id === 'aether' + el)
+    const boy = db.characters.find((c) => c.id === 'aether' + el)
     if (boy) charByKey.set('traveler' + el, boy)
   }
 
@@ -159,7 +174,10 @@ function normalizePiece(rawPiece, slotIndex, warnings) {
   const allowed = mainOptions[slotIndex]
   const defaultMain = Object.keys(allowed)[0]
   if (!rawPiece) {
-    const padSubs = subOptions.filter(k => k !== defaultMain).slice(0, 4).map(k => [k, 0])
+    const padSubs = subOptions
+      .filter((k) => k !== defaultMain)
+      .slice(0, 4)
+      .map((k) => [k, 0])
     return { main: defaultMain, value: 0, subs: padSubs }
   }
   let main = rawPiece.main
@@ -198,23 +216,25 @@ function finalizeMember(charMeta, raw, db, warnings) {
   let weapon = raw.weapon
   if (!weapon || weapon.weaponType !== charMeta.weaponType) {
     if (raw.weaponLabel) warnings.push(`未收录或不匹配的武器「${raw.weaponLabel}」，已回退为默认武器`)
-    weapon = db.weapons.find(w => w.id === fallback.weapon)
+    weapon = db.weapons.find((w) => w.id === fallback.weapon)
   }
   const maxWLevel = weapon.rarity <= 2 ? 70 : 90
   const maxRef = maxRefine(weapon)
   const level = Math.max(1, Math.min(100, Math.round(Number(raw.level) || 90)))
   const consLimit = charMeta.id === 'aloy' ? 0 : 6
   const cons = Math.max(0, Math.min(consLimit, Math.round(Number(raw.cons) || 0)))
-  const talents = (raw.talents ?? [9, 9, 9]).slice(0, 3).map(v => Math.max(1, Math.min(10, Math.round(Number(v) || 1))))
+  const talents = (raw.talents ?? [9, 9, 9])
+    .slice(0, 3)
+    .map((v) => Math.max(1, Math.min(10, Math.round(Number(v) || 1))))
   while (talents.length < 3) talents.push(1)
   const weaponLevel = Math.max(1, Math.min(maxWLevel, Math.round(Number(raw.weaponLevel) || maxWLevel)))
   const refine = Math.max(1, Math.min(maxRef, Math.round(Number(raw.refine) || 1)))
   const sw = switches(charMeta.id)
-  const unlocks = Object.keys(sw).length ? Object.fromEntries(Object.keys(sw).map(k => [k, true])) : undefined
+  const unlocks = Object.keys(sw).length ? Object.fromEntries(Object.keys(sw).map((k) => [k, true])) : undefined
   if (unlocks) {
     warnings.push(`未包含「${Object.values(sw).join(' / ')}」状态，默认按开启处理`)
   }
-  const pieces = [0, 1, 2, 3, 4].map(i => normalizePiece(raw.pieces?.[i], i, warnings))
+  const pieces = [0, 1, 2, 3, 4].map((i) => normalizePiece(raw.pieces?.[i], i, warnings))
   const buildObj = {
     id: charMeta.id,
     level,
@@ -251,10 +271,11 @@ function parseGood(data, db, lookup) {
   }
 
   const charEntries = Array.isArray(data.characters) ? data.characters : []
-  const locKeys = new Set(charEntries.map(c => norm(c.key)))
+  const locKeys = new Set(charEntries.map((c) => norm(c.key)))
   // Support partial GOOD exports containing only equipped weapons/artifacts
   for (const k of [...weaponsByLoc.keys(), ...artsByLoc.keys()]) {
-    if (!locKeys.has(k)) charEntries.push({ key: k, level: 90, constellation: 0, talent: { auto: 9, skill: 9, burst: 9 } })
+    if (!locKeys.has(k))
+      charEntries.push({ key: k, level: 90, constellation: 0, talent: { auto: 9, skill: 9, burst: 9 } })
   }
 
   const characters = []
@@ -288,10 +309,10 @@ function parseGood(data, db, lookup) {
       pieces[slot] = {
         main: mainKey,
         value: goodMainStatValue(mainKey, a.rarity ?? 5, a.level ?? 20),
-        subs: (a.substats ?? []).map(s => [goodStatMap[s.key], s.value]),
+        subs: (a.substats ?? []).map((s) => [goodStatMap[s.key], s.value]),
       }
     }
-    const missingCount = pieces.filter(p => !p).length
+    const missingCount = pieces.filter((p) => !p).length
     if (missingCount > 0 && missingCount < 5) warnings.push(`仅装备了 ${5 - missingCount} 件圣遗物，空缺部位按 0 填充`)
     if (missingCount === 5) warnings.push('未发现已装备圣遗物，词条按 0 填充')
 
@@ -311,8 +332,8 @@ function parseGood(data, db, lookup) {
           pieces,
         },
         db,
-        warnings
-      )
+        warnings,
+      ),
     )
   }
 
@@ -326,11 +347,7 @@ function parseGood(data, db, lookup) {
 }
 
 function parseEnka(data, db, lookup) {
-  const list = Array.isArray(data.avatarInfoList)
-    ? data.avatarInfoList
-    : data.avatarId
-      ? [data]
-      : []
+  const list = Array.isArray(data.avatarInfoList) ? data.avatarInfoList : data.avatarId ? [data] : []
   if (!list.length) {
     throw new Error('Enka 数据中未找到公开的角色展柜（avatarInfoList）。请确认游戏内已开启「显示角色详情」。')
   }
@@ -356,13 +373,13 @@ function parseEnka(data, db, lookup) {
     }
     const cons = (av.talentIdList ?? []).length
     const skillMap = av.skillLevelMap ?? {}
-    const talents = ['normal', 'skill', 'burst'].map(kind => {
-      const sk = charMeta.skills?.find(s => s.kind === kind)
+    const talents = ['normal', 'skill', 'burst'].map((kind) => {
+      const sk = charMeta.skills?.find((s) => s.kind === kind)
       const val = sk?.skillId != null ? skillMap[String(sk.skillId)] : null
       return val != null ? Number(val) : 9
     })
 
-    const wEquip = (av.equipList ?? []).find(e => e.flat?.itemType === 'ITEM_WEAPON' || e.weapon)
+    const wEquip = (av.equipList ?? []).find((e) => e.flat?.itemType === 'ITEM_WEAPON' || e.weapon)
     const weapon = wEquip ? lookup.weaponByYatta.get(String(wEquip.itemId)) : null
     const wLevel = Number(wEquip?.weapon?.level) || 90
     const wAsc = wEquip?.weapon?.promoteLevel != null ? Number(wEquip.weapon.promoteLevel) : null
@@ -384,13 +401,13 @@ function parseEnka(data, db, lookup) {
       else if (setIdMatch) warnings.push(`未收录圣遗物套装 ID ${setIdMatch[1]}`)
       const mainKey = enkaStatMap[eq.flat?.reliquaryMainstat?.mainPropId]
       const mainVal = Number(eq.flat?.reliquaryMainstat?.statValue) || 0
-      const subs = (eq.flat?.reliquarySubstats ?? []).map(s => [
+      const subs = (eq.flat?.reliquarySubstats ?? []).map((s) => [
         enkaStatMap[s.appendPropId],
         Number(s.statValue) || 0,
       ])
       pieces[slot] = { main: mainKey, value: mainVal, subs }
     }
-    const missingCount = pieces.filter(p => !p).length
+    const missingCount = pieces.filter((p) => !p).length
     if (missingCount > 0 && missingCount < 5) warnings.push(`仅装备了 ${5 - missingCount} 件圣遗物，空缺部位按 0 填充`)
 
     characters.push(
@@ -408,8 +425,8 @@ function parseEnka(data, db, lookup) {
           pieces,
         },
         db,
-        warnings
-      )
+        warnings,
+      ),
     )
   }
 
@@ -418,9 +435,7 @@ function parseEnka(data, db, lookup) {
     label: 'Enka.Network 展柜',
     characters,
     skipped,
-    globalWarnings: [
-      'Enka 返回的圣遗物副词条已按游戏面板四舍五入，累加后可能与游戏内面板存在约 ±0.3% 微小差异。',
-    ],
+    globalWarnings: ['Enka 返回的圣遗物副词条已按游戏面板四舍五入，累加后可能与游戏内面板存在约 ±0.3% 微小差异。'],
   }
 }
 
@@ -438,14 +453,14 @@ function splitAggregateToPieces(stats, charElement, warnings) {
 
   // Goblet: check elemental/physical bonus first, otherwise pick largest fitting main
   const elemKeys = ['pyro%', 'hydro%', 'cryo%', 'electro%', 'anemo%', 'geo%', 'dendro%', 'phys%']
-  const activeElem = elemKeys.find(k => (remain[k] ?? 0) > 1)
+  const activeElem = elemKeys.find((k) => (remain[k] ?? 0) > 1)
   if (activeElem) {
     mains[3] = activeElem
     mainVals[3] = Math.min(mainOptions[3][activeElem], remain[activeElem])
     remain[activeElem] = Math.max(0, remain[activeElem] - mainVals[3])
   } else {
     const gobletPick = ['atk%', 'hp%', 'def%', 'em'].sort(
-      (a, b) => (remain[b] ?? 0) / mainOptions[3][b] - (remain[a] ?? 0) / mainOptions[3][a]
+      (a, b) => (remain[b] ?? 0) / mainOptions[3][b] - (remain[a] ?? 0) / mainOptions[3][a],
     )[0]
     mains[3] = gobletPick
     mainVals[3] = Math.min(mainOptions[3][gobletPick], remain[gobletPick] ?? 0)
@@ -457,7 +472,7 @@ function splitAggregateToPieces(stats, charElement, warnings) {
     (remain.heal ?? 0) > 1
       ? 'heal'
       : ['cr', 'cd', 'em', 'atk%', 'hp%', 'def%'].sort(
-          (a, b) => (remain[b] ?? 0) / mainOptions[4][b] - (remain[a] ?? 0) / mainOptions[4][a]
+          (a, b) => (remain[b] ?? 0) / mainOptions[4][b] - (remain[a] ?? 0) / mainOptions[4][a],
         )[0]
   mains[4] = circletPick
   mainVals[4] = Math.min(mainOptions[4][circletPick], remain[circletPick] ?? 0)
@@ -465,7 +480,7 @@ function splitAggregateToPieces(stats, charElement, warnings) {
 
   // Sands
   const sandsPick = ['er', 'em', 'atk%', 'hp%', 'def%'].sort(
-    (a, b) => (remain[b] ?? 0) / mainOptions[2][b] - (remain[a] ?? 0) / mainOptions[2][a]
+    (a, b) => (remain[b] ?? 0) / mainOptions[2][b] - (remain[a] ?? 0) / mainOptions[2][a],
   )[0]
   mains[2] = sandsPick
   mainVals[2] = Math.min(mainOptions[2][sandsPick], remain[sandsPick] ?? 0)
@@ -483,9 +498,19 @@ function splitAggregateToPieces(stats, charElement, warnings) {
 
 function parseGcsim(text, db, lookup) {
   const byChar = new Map()
-  const ensure = id => {
+  const ensure = (id) => {
     if (!byChar.has(id)) {
-      byChar.set(id, { id, level: 90, cons: 0, talents: [9, 9, 9], weapon: '', weaponLevel: 90, refine: 1, setCounts: {}, stats: {} })
+      byChar.set(id, {
+        id,
+        level: 90,
+        cons: 0,
+        talents: [9, 9, 9],
+        weapon: '',
+        weaponLevel: 90,
+        refine: 1,
+        setCounts: {},
+        stats: {},
+      })
     }
     return byChar.get(id)
   }
@@ -575,8 +600,8 @@ function parseGcsim(text, db, lookup) {
           pieces,
         },
         db,
-        warnings
-      )
+        warnings,
+      ),
     )
   }
 

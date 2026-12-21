@@ -3,14 +3,7 @@ import { Pencil } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useCatalogPart } from '@/lib/catalog'
 import { Button } from '@/components/ui/button'
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Avatar, GearImage, compactName } from '@/components/common/GenshinMedia'
 import { coverage } from '@public/mechanics.ts'
 import { bonusText, combatSkills } from '@public/talent-editor.ts'
@@ -36,26 +29,17 @@ const names = {
   'atkspd%': '攻击速度加成',
   'phys%': '物理伤害加成',
 }
-const damageKeys = ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro'].map(e => e + '%')
+const damageKeys = ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro'].map((e) => e + '%')
 for (const key of damageKeys) names[key] = elementNames[key.slice(0, -1)] + '元素伤害加成'
 
-const isRate = k => k.endsWith('%') || ['er', 'cr', 'cd', 'heal'].includes(k)
-const percent = v => (v * 100).toFixed(1) + '%'
+const isRate = (k) => k.endsWith('%') || ['er', 'cr', 'cd', 'heal'].includes(k)
+const percent = (v) => (v * 100).toFixed(1) + '%'
 const show = (k, v) => (isRate(k) ? percent(v) : fmt(v))
 const signed = (k, v) =>
-  (v > 0 ? '+' : '') +
-  (isRate(k) ? Number((v * 100).toFixed(2)) + '%' : Number(v.toFixed(2)).toLocaleString('en-US'))
-const fullName = k => (k === 'hp' ? '生命值上限' : names[k])
+  (v > 0 ? '+' : '') + (isRate(k) ? Number((v * 100).toFixed(2)) + '%' : Number(v.toFixed(2)).toLocaleString('en-US'))
+const fullName = (k) => (k === 'hp' ? '生命值上限' : names[k])
 
-export function PanelDetailDialog({
-  open,
-  onOpenChange,
-  initialIndex,
-  team,
-  panels,
-  db,
-  onEditMember,
-}) {
+export function PanelDetailDialog({ open, onOpenChange, initialIndex, team, panels, db, onEditMember }) {
   const [selected, setIndex] = useState<number>()
   const index = selected ?? initialIndex ?? 0
   const detail = useCatalogPart(db.partsPath, open && team?.[index] && panels?.length ? 'char-' + team[index].id : '')
@@ -66,32 +50,29 @@ export function PanelDetailDialog({
 
   if (!team?.length || !panels?.length) return null
 
-  const members = team.map(b => ({ ...db.characters.find(c => c.id === b.id), ...b }))
+  const members = team.map((b) => ({ ...db.characters.find((c) => c.id === b.id), ...b }))
   const c = members[index]
   const p = panels[index]
   if (!c || !p) return null
 
   const s = p.stats
   const mainKeys = ['hp', 'atk', 'def', 'em', 'cr', 'cd', 'er', 'heal']
-  const weapon = db.weapons.find(w => w.id === c.weapon)
-  const sets = [...new Set(c.sets.filter(Boolean))].map(id => db.sets.find(x => x.id === id))
+  const weapon = db.weapons.find((w) => w.id === c.weapon)
+  const sets = [...new Set(c.sets.filter(Boolean))].map((id) => db.sets.find((x) => x.id === id))
   const bonuses = talentBonuses(members, index)
   const skills = combatSkills(detail.data ?? c)
   const warnings = coverage(members).warnings
   const dmgKey = c.element + '%'
-  const dmgFields = [dmgKey, ...damageKeys.filter(k => k !== dmgKey), 'phys%', 'dmg%', 'atkspd%']
+  const dmgFields = [dmgKey, ...damageKeys.filter((k) => k !== dmgKey), 'phys%', 'dmg%', 'atkspd%']
   const talentTypes = ['普通攻击', '元素战技', '元素爆发']
 
-  const renderFields = keys => (
+  const renderFields = (keys) => (
     <dl className="mt-1.5 grid grid-cols-1 gap-x-7 text-[13px] sm:grid-cols-2">
-      {keys.map(k => {
+      {keys.map((k) => {
         const base = s['base_' + k]
         const bonus = s[k] - base
         return (
-          <div
-            key={k}
-            className="flex min-h-9 flex-wrap items-center gap-x-2 border-b border-border py-1.5"
-          >
+          <div key={k} className="flex min-h-9 flex-wrap items-center gap-x-2 border-b border-border py-1.5">
             <dt className="text-[#4f6476]">{fullName(k)}</dt>
             <dd className="ml-auto text-right text-sm font-semibold">
               {show(k, s[k])}
@@ -132,7 +113,7 @@ export function PanelDetailDialog({
                     'flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-xs transition-all sm:flex-row sm:text-[13px]',
                     pressed
                       ? 'bg-[color-mix(in_srgb,var(--pastel),white_28%)] font-semibold text-[var(--tone)] shadow-2xs'
-                      : 'text-foreground/80 hover:bg-muted'
+                      : 'text-foreground/80 hover:bg-muted',
                   )}
                 >
                   <Avatar char={m} />
@@ -151,7 +132,7 @@ export function PanelDetailDialog({
               {weapon?.name} Lv.{c.weaponLevel} · 精炼 {c.refine}
             </span>
             {sets.length ? (
-              sets.map(set => (
+              sets.map((set) => (
                 <span key={set.id} className="flex items-center gap-1.5">
                   <GearImage item={set} className="!w-6.5 rounded-md" />
                   {set.name} ×{c.sets[0] === c.sets[1] ? 4 : 2}
@@ -199,9 +180,7 @@ export function PanelDetailDialog({
             ))}
           </div>
 
-          <p className="text-xs text-muted-foreground">
-            天赋等级含命座与队友加成。技能倍率在出招时结算。
-          </p>
+          <p className="text-xs text-muted-foreground">天赋等级含命座与队友加成。技能倍率在出招时结算。</p>
 
           <div>
             <h3 className="text-[15px] font-semibold mb-1">伤害与攻速加成</h3>

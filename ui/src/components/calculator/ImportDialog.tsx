@@ -7,27 +7,14 @@ import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Alert } from '@/components/ui/alert'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { parseImport } from '@public/importer.ts'
 import { buildMetrics } from '@public/quick-build.ts'
 
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024
-const travelerGroup = id => (/^(aether|lumine)/.test(id) ? 'traveler' : id)
+const travelerGroup = (id) => (/^(aether|lumine)/.test(id) ? 'traveler' : id)
 
 export function ImportDialog({
   open,
@@ -60,9 +47,9 @@ export function ImportDialog({
     }
   }, [open, initialTab])
 
-  const findChar = id => db.characters.find(c => c.id === id)
-  const findWeapon = id => db.weapons.find(w => w.id === id)
-  const findSet = id => db.sets.find(s => s.id === id)
+  const findChar = (id) => db.characters.find((c) => c.id === id)
+  const findWeapon = (id) => db.weapons.find((w) => w.id === id)
+  const findSet = (id) => db.sets.find((s) => s.id === id)
 
   function runParse(content) {
     setParseError('')
@@ -72,7 +59,7 @@ export function ImportDialog({
         throw new Error('未在文件中找到本目录收录的角色。')
       }
       setParsed(res)
-      setSelectedIds(res.characters.map(c => c.id))
+      setSelectedIds(res.characters.map((c) => c.id))
     } catch (e) {
       setParsed(null)
       setSelectedIds([])
@@ -118,38 +105,39 @@ export function ImportDialog({
   }
 
   const chosenEntries = useMemo(
-    () => (parsed?.characters ?? []).filter(c => selectedIds.includes(c.id)),
-    [parsed, selectedIds]
+    () => (parsed?.characters ?? []).filter((c) => selectedIds.includes(c.id)),
+    [parsed, selectedIds],
   )
 
   const canLoadAsTeam = useMemo(() => {
     if (chosenEntries.length !== 4) return false
-    const groups = new Set(chosenEntries.map(c => travelerGroup(c.id)))
+    const groups = new Set(chosenEntries.map((c) => travelerGroup(c.id)))
     return groups.size === 4
   }, [chosenEntries])
 
   const teamMatchedCount = useMemo(
-    () => chosenEntries.filter(c => team.some(m => m.id === c.id)).length,
-    [chosenEntries, team]
+    () => chosenEntries.filter((c) => team.some((m) => m.id === c.id)).length,
+    [chosenEntries, team],
   )
 
   function toggleSelect(id) {
-    setSelectedIds(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]))
+    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
   }
 
   function handleImportAction(mode) {
     if (!chosenEntries.length) return
     const sourceLabel = parsed.label
-    onSaveRoster(
-      chosenEntries.map(e => ({ id: e.id, build: e.build, source: sourceLabel }))
-    )
+    onSaveRoster(chosenEntries.map((e) => ({ id: e.id, build: e.build, source: sourceLabel })))
     if (mode === 'team' && canLoadAsTeam) {
-      onApplyToTeam(chosenEntries.map(e => e.build), parsed.options)
+      onApplyToTeam(
+        chosenEntries.map((e) => e.build),
+        parsed.options,
+      )
       onOpenChange(false)
     } else if (mode === 'sync' && teamMatchedCount > 0) {
-      const map = new Map<string, any>(chosenEntries.map(e => [e.id, e.build]))
+      const map = new Map<string, any>(chosenEntries.map((e) => [e.id, e.build]))
       onApplyToTeam(
-        team.map(m => (map.has(m.id) ? { ...map.get(m.id), ...(m.technique ? { technique: m.technique } : {}) } : m))
+        team.map((m) => (map.has(m.id) ? { ...map.get(m.id), ...(m.technique ? { technique: m.technique } : {}) } : m)),
       )
       onOpenChange(false)
     } else {
@@ -161,8 +149,8 @@ export function ImportDialog({
     const q = rosterQuery.trim().toLowerCase()
     return Object.entries((roster ?? {}) as Record<string, any>)
       .map(([id, entry]) => ({ id, ...entry, char: findChar(id) }))
-      .filter(e => e.char)
-      .filter(e => !q || e.char.name.toLowerCase().includes(q) || e.id.includes(q))
+      .filter((e) => e.char)
+      .filter((e) => !q || e.char.name.toLowerCase().includes(q) || e.id.includes(q))
       .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
   }, [roster, rosterQuery, db.characters])
 
@@ -199,19 +187,19 @@ export function ImportDialog({
             <TabsContent value="import" className="m-0 space-y-4">
               {/* Dropzone & file upload */}
               <div
-                onDragOver={e => {
+                onDragOver={(e) => {
                   e.preventDefault()
                   setDragOver(true)
                 }}
                 onDragLeave={() => setDragOver(false)}
-                onDrop={e => {
+                onDrop={(e) => {
                   e.preventDefault()
                   setDragOver(false)
                   handleFile(e.dataTransfer.files?.[0])
                 }}
                 className={cn(
                   'rounded-xl border-2 border-dashed p-4 transition-colors',
-                  dragOver ? 'border-primary bg-accent/50' : 'border-border bg-muted/40'
+                  dragOver ? 'border-primary bg-accent/50' : 'border-border bg-muted/40',
                 )}
               >
                 <div className="flex flex-wrap items-center gap-3">
@@ -228,7 +216,7 @@ export function ImportDialog({
                     type="file"
                     accept=".json,.txt,application/json,text/plain"
                     className="hidden"
-                    onChange={e => {
+                    onChange={(e) => {
                       handleFile(e.target.files?.[0])
                       e.target.value = ''
                     }}
@@ -244,7 +232,7 @@ export function ImportDialog({
                     rows={3}
                     placeholder="粘贴 GOOD JSON、Enka.Network 展柜 JSON 或 gcsim 配置文本…"
                     value={rawText}
-                    onChange={e => setRawText(e.target.value)}
+                    onChange={(e) => setRawText(e.target.value)}
                     className="min-h-[72px] flex-1"
                   />
                 </div>
@@ -282,13 +270,18 @@ export function ImportDialog({
                 <div className="flex flex-wrap items-center gap-2">
                   <Input
                     value={uid}
-                    onChange={e => setUid(e.target.value.replace(/[^\d]/g, '').slice(0, 10))}
-                    onKeyDown={e => e.key === 'Enter' && handleFetchEnka()}
+                    onChange={(e) => setUid(e.target.value.replace(/[^\d]/g, '').slice(0, 10))}
+                    onKeyDown={(e) => e.key === 'Enter' && handleFetchEnka()}
                     placeholder="输入 9–10 位数字 UID"
                     aria-label="原神 UID"
                     className="h-8 w-48"
                   />
-                  <Button size="sm" variant="outline" disabled={fetchingUid || uid.length < 9} onClick={handleFetchEnka}>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={fetchingUid || uid.length < 9}
+                    onClick={handleFetchEnka}
+                  >
                     {fetchingUid ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
                     {fetchingUid ? '拉取中…' : '拉取展柜'}
                   </Button>
@@ -309,9 +302,7 @@ export function ImportDialog({
                 <div className="space-y-3 rounded-xl border border-border bg-card p-3.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge>{parsed.label}</Badge>
-                    <strong className="text-sm">
-                      识别到 {parsed.characters.length} 名角色
-                    </strong>
+                    <strong className="text-sm">识别到 {parsed.characters.length} 名角色</strong>
                     {parsed.skipped.length > 0 && (
                       <span className="text-xs text-muted-foreground">
                         （跳过未收录：{parsed.skipped.slice(0, 5).join('、')}
@@ -321,7 +312,7 @@ export function ImportDialog({
                     <div className="ml-auto flex items-center gap-2 text-xs">
                       <button
                         type="button"
-                        onClick={() => setSelectedIds(parsed.characters.map(c => c.id))}
+                        onClick={() => setSelectedIds(parsed.characters.map((c) => c.id))}
                         className="text-primary hover:underline"
                       >
                         全选
@@ -343,7 +334,7 @@ export function ImportDialog({
                   ))}
 
                   <div className="max-h-64 divide-y divide-border overflow-y-auto rounded-lg border border-border thin-scrollbar">
-                    {parsed.characters.map(entry => {
+                    {parsed.characters.map((entry) => {
                       const c = findChar(entry.id)
                       const checked = selectedIds.includes(entry.id)
                       const metrics = buildMetrics(entry.build.pieces)
@@ -352,14 +343,10 @@ export function ImportDialog({
                           key={entry.id}
                           className={cn(
                             'flex cursor-pointer items-start gap-3 px-3 py-2.5 text-xs transition-colors hover:bg-muted/50',
-                            checked && 'bg-accent/35'
+                            checked && 'bg-accent/35',
                           )}
                         >
-                          <Checkbox
-                            checked={checked}
-                            onCheckedChange={() => toggleSelect(entry.id)}
-                            className="mt-1"
-                          />
+                          <Checkbox checked={checked} onCheckedChange={() => toggleSelect(entry.id)} className="mt-1" />
                           <Avatar char={c} className="size-9" />
                           <div className="min-w-0 flex-1 space-y-0.5">
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
@@ -370,9 +357,7 @@ export function ImportDialog({
                               <span className="text-foreground/85">
                                 {entry.weaponName} 精{entry.build.refine}
                               </span>
-                              <span className="text-primary font-medium">
-                                {setLabel(entry.build.sets)}
-                              </span>
+                              <span className="text-primary font-medium">{setLabel(entry.build.sets)}</span>
                               <span className="ml-auto text-muted-foreground">
                                 副词条 {metrics.subCv}分 · ~{metrics.totalRolls}词条
                               </span>
@@ -400,11 +385,7 @@ export function ImportDialog({
                       存入角色库 ({chosenEntries.length})
                     </Button>
                     {teamMatchedCount > 0 && (
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        onClick={() => handleImportAction('sync')}
-                      >
+                      <Button size="sm" variant="secondary" onClick={() => handleImportAction('sync')}>
                         更新当前队伍中 {teamMatchedCount} 名匹配角色
                       </Button>
                     )}
@@ -424,7 +405,7 @@ export function ImportDialog({
                   type="search"
                   placeholder="搜索我的角色库…"
                   value={rosterQuery}
-                  onChange={e => setRosterQuery(e.target.value)}
+                  onChange={(e) => setRosterQuery(e.target.value)}
                   className="h-8 max-w-xs"
                 />
                 <span className="text-xs text-muted-foreground">
@@ -444,10 +425,10 @@ export function ImportDialog({
 
               {rosterEntries.length ? (
                 <div className="max-h-[400px] divide-y divide-border overflow-y-auto rounded-xl border border-border bg-card thin-scrollbar">
-                  {rosterEntries.map(entry => {
+                  {rosterEntries.map((entry) => {
                     const w = findWeapon(entry.build.weapon)
                     const metrics = buildMetrics(entry.build.pieces)
-                    const inTeamIdx = team.findIndex(m => m.id === entry.id)
+                    const inTeamIdx = team.findIndex((m) => m.id === entry.id)
                     return (
                       <div key={entry.id} className="flex flex-wrap items-center gap-3 px-3 py-2.5 text-xs">
                         <Avatar char={entry.char} className="size-9" />
@@ -457,9 +438,7 @@ export function ImportDialog({
                             <Badge variant="muted" className="text-[10px]">
                               {entry.source || '自定义'}
                             </Badge>
-                            {inTeamIdx >= 0 && (
-                              <Badge className="text-[10px]">当前 {inTeamIdx + 1} 号位</Badge>
-                            )}
+                            {inTeamIdx >= 0 && <Badge className="text-[10px]">当前 {inTeamIdx + 1} 号位</Badge>}
                           </div>
                           <div className="flex flex-wrap gap-x-2.5 text-muted-foreground">
                             <span>
@@ -487,7 +466,7 @@ export function ImportDialog({
                           ) : (
                             <Select
                               value=""
-                              onValueChange={slotStr => {
+                              onValueChange={(slotStr) => {
                                 if (!slotStr) return
                                 onAssignSlot(Number(slotStr), entry.build)
                                 onOpenChange(false)

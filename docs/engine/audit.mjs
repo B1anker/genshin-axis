@@ -40,7 +40,7 @@ export function summary(t) {
       // Keep separate full audits for the queue and its production frame.
       if (receiptsOnly) {
         if (msg === 'particle queued') continue
-        const {produced, ...receipt} = logs
+        const {produced: _produced, ...receipt} = logs
         energy.push([...who,msg,stable(receipt)])
       } else energy.push([...who,msg,stable(logs)])
     }

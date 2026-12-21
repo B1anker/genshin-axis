@@ -18,7 +18,8 @@ async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Mod
     const response = await fetch('/axis-' + runtime.buildId + '.wasm')
     if (!response.ok) throw Error('请重新构建 WASM 并刷新页面')
     const [module, snapshot] = await Promise.all([
-      WebAssembly.compileStreaming(response), import('../../../lib/formula-data.ts'),
+      WebAssembly.compileStreaming(response),
+      import('../../../lib/formula-data.ts'),
     ])
     Object.assign(formulas, snapshot.default)
     return module
@@ -29,7 +30,7 @@ async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Mod
   // Go registers axisRun synchronously and keeps its event loop alive.
   go.run(instance).then(
     () => postMessage({ fatal: 'WASM 引擎已退出' }),
-    err => postMessage({ fatal: err.message }),
+    (err) => postMessage({ fatal: err.message }),
   )
   const info = JSON.parse(axisRun('version'))
   if (info.version !== runtime.version || JSON.stringify(info.capabilities) !== JSON.stringify(capabilities)) {
@@ -40,7 +41,7 @@ async function load(runtime: WasmRuntime, input: any, compiled?: WebAssembly.Mod
 
 const run: SimulationRunner = async (mode, config, seed) => {
   // Let panel previews be processed between candidates of a long search.
-  if (mode !== 'panel') await new Promise(resolve => setTimeout(resolve, 0))
+  if (mode !== 'panel') await new Promise((resolve) => setTimeout(resolve, 0))
   const raw = JSON.parse(axisRun(mode, config, seed == null ? '' : String(seed)))
   if (raw.error) throw Error(raw.error)
   return raw
@@ -87,12 +88,14 @@ async function search(runtime: WasmRuntime, module: WebAssembly.Module, input: a
         let helper: Worker
         try {
           helper = new Worker(self.location.href, { type: 'module' })
-        } catch { break }
+        } catch {
+          break
+        }
         helpers.push(helper)
         runners.push(batchRunner(helper, runtime, module))
       }
     }
-    return await searchWith(runtime, run, input, undefined, progress => postMessage({ id, progress }), runners)
+    return await searchWith(runtime, run, input, undefined, (progress) => postMessage({ id, progress }), runners)
   } finally {
     for (const worker of helpers) worker.terminate()
   }
@@ -108,9 +111,12 @@ self.onmessage = async ({ data: { id, runtime, job, input, module } }) => {
     return
   }
   try {
-    const result = job === 'batch' ? await run('batch', input.config, input.seed)
-      : job === 'panel' ? await initialPanelWith(runtime, run, input)
-      : await search(runtime, compiled, input, id)
+    const result =
+      job === 'batch'
+        ? await run('batch', input.config, input.seed)
+        : job === 'panel'
+          ? await initialPanelWith(runtime, run, input)
+          : await search(runtime, compiled, input, id)
     postMessage({ id, result })
   } catch (err) {
     postMessage({ id, error: err.message })

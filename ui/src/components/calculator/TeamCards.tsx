@@ -20,11 +20,9 @@ function MemberPortraitImg({ char }) {
   )
 }
 
-export function TeamCards({
-  db, state, members, starts, panelsState, onEdit, onSwap, onMove, onPanel, onRetry,
-}) {
+export function TeamCards({ db, state, members, starts, panelsState, onEdit, onSwap, onMove, onPanel, onRetry }) {
   const [dragIdx, setDragIdx] = useState<number | null>(null)
-  const findSet = id => db.sets.find(s => s.id === id)
+  const findSet = (id) => db.sets.find((s) => s.id === id)
 
   function setSummaryText(sets) {
     const [a, b] = (sets ?? []).filter(Boolean)
@@ -45,7 +43,7 @@ export function TeamCards({
     >
       {state.team.map((b, i) => {
         const c = members[i]
-        const w = db.weapons.find(x => x.id === b.weapon)
+        const w = db.weapons.find((x) => x.id === b.weapon)
         const panel = panelsState.panels?.[i]
         const setInfo = setSummaryText(b.sets)
         const isDriver = state.driver === b.id
@@ -55,7 +53,7 @@ export function TeamCards({
             key={`${b.id}-${i}`}
             draggable
             onDragStart={() => setDragIdx(i)}
-            onDragOver={e => e.preventDefault()}
+            onDragOver={(e) => e.preventDefault()}
             onDrop={() => {
               if (dragIdx != null && dragIdx !== i) onMove(dragIdx, i)
               setDragIdx(null)
@@ -64,7 +62,7 @@ export function TeamCards({
             className={cn(
               c.element,
               'overflow-hidden transition-opacity',
-              dragIdx === i && 'opacity-60 ring-2 ring-primary/40'
+              dragIdx === i && 'opacity-60 ring-2 ring-primary/40',
             )}
           >
             <button
@@ -82,16 +80,8 @@ export function TeamCards({
                   <span>
                     {elementNames[c.element]} Lv.{b.level} · {b.cons}命
                   </span>
-                  {isDriver && (
-                    <span className="rounded bg-[var(--tone)] px-1 text-[9px] text-white">
-                      站场
-                    </span>
-                  )}
-                  {isZero && (
-                    <span className="rounded bg-[#b64429] px-1 text-[9px] text-white">
-                      零能
-                    </span>
-                  )}
+                  {isDriver && <span className="rounded bg-[var(--tone)] px-1 text-[9px] text-white">站场</span>}
+                  {isZero && <span className="rounded bg-[#b64429] px-1 text-[9px] text-white">零能</span>}
                 </span>
                 <strong className="max-w-full truncate leading-snug tracking-wide text-foreground" title={c.name}>
                   {compactName(c.name)}
@@ -108,9 +98,7 @@ export function TeamCards({
                   title={`${setInfo.text} · 天赋 ${b.talents.join('/')}`}
                   className="flex max-w-full items-center gap-1 text-[10.5px] text-muted-foreground"
                 >
-                  {setInfo.icons[0] && (
-                    <GearImage item={setInfo.icons[0]} className="!w-[16px] rounded-sm" />
-                  )}
+                  {setInfo.icons[0] && <GearImage item={setInfo.icons[0]} className="!w-[16px] rounded-sm" />}
                   <span className="truncate">{setInfo.text}</span>
                   <span className="shrink-0 opacity-80">· {b.talents.join('/')}</span>
                 </span>
@@ -133,7 +121,7 @@ export function TeamCards({
                 'lab-stats block w-full px-3 sm:px-3.5 py-2.5 text-left text-xs transition-colors',
                 panelsState.status === 'loading' && !panel
                   ? 'cursor-wait'
-                  : 'cursor-pointer hover:bg-[color-mix(in_srgb,var(--pastel),transparent_78%)]'
+                  : 'cursor-pointer hover:bg-[color-mix(in_srgb,var(--pastel),transparent_78%)]',
               )}
             >
               {panelsState.status === 'idle' ? (
@@ -144,12 +132,8 @@ export function TeamCards({
                 <span className="text-muted-foreground">正在读取初始面板…</span>
               ) : panelsState.status === 'error' && !panel ? (
                 <>
-                  <span className="block font-medium text-destructive">
-                    初始面板读取失败 · 重试
-                  </span>
-                  <span className="mt-1 block text-muted-foreground">
-                    {panelsState.error}
-                  </span>
+                  <span className="block font-medium text-destructive">初始面板读取失败 · 重试</span>
+                  <span className="mt-1 block text-muted-foreground">{panelsState.error}</span>
                 </>
               ) : panel ? (
                 <>

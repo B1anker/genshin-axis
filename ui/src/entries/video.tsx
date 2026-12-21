@@ -8,13 +8,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Alert } from '@/components/ui/alert'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Avatar } from '@/components/common/GenshinMedia'
 import { HitAuditSection } from '@/components/video/HitAuditSection'
 import { IceComparisonSection } from '@/components/video/IceComparisonSection'
@@ -42,16 +36,16 @@ const keyLabels = {
   unseal4: '裁灭 3',
 }
 const statusLabels = { missing: '缺失', 'timing-mismatch': '错位', 'unknown-crit': '判暴不明' }
-const skillTitle = h => abilityName(h.id, h.ability, h.tag)
+const skillTitle = (h) => abilityName(h.id, h.ability, h.tag)
 const whoName = (people, id) => (people.get(id)?.name ?? id).replace(' (冰元素)', '（冰）')
-const sign = x => (x > 0 ? '+' : '')
-const percent = x => (x == null ? '—' : sign(x) + x.toFixed(2) + '%')
-const statPct = v => (v * 100).toFixed(1) + '%'
-const warnCls = x => (Math.abs(x) >= 5 ? 'text-[#b14917] font-semibold' : '')
-const isBig = h => h.status !== 'matched' || Math.abs(h.errorPct) >= 5
-const seconds = t => t.toFixed(2) + ' s'
-const shownDmg = h => (h.status === 'matched' ? fmt(h.compared) : statusLabels[h.status] ?? '—')
-const verdictText = h => (h.shared ? '共享' : h.crit == null ? '未知' : h.crit ? '暴击' : '未暴击')
+const sign = (x) => (x > 0 ? '+' : '')
+const percent = (x) => (x == null ? '—' : sign(x) + x.toFixed(2) + '%')
+const statPct = (v) => (v * 100).toFixed(1) + '%'
+const warnCls = (x) => (Math.abs(x) >= 5 ? 'text-[#b14917] font-semibold' : '')
+const isBig = (h) => h.status !== 'matched' || Math.abs(h.errorPct) >= 5
+const seconds = (t) => t.toFixed(2) + ' s'
+const shownDmg = (h) => (h.status === 'matched' ? fmt(h.compared) : (statusLabels[h.status] ?? '—'))
+const verdictText = (h) => (h.shared ? '共享' : h.crit == null ? '未知' : h.crit ? '暴击' : '未暴击')
 
 function ActionTurnsList({
   trace,
@@ -71,9 +65,7 @@ function ActionTurnsList({
   const list = useMemo(() => trace.actions.filter(accept), [trace.actions, accept])
   useEffect(() => {
     if (showCount) {
-      onCountText?.(
-        `${teamId === 'ice' ? '固定轴 · ' : ''}修正后 · 种子 ${trace.seed} · ${list.length} 个动作`
-      )
+      onCountText?.(`${teamId === 'ice' ? '固定轴 · ' : ''}修正后 · 种子 ${trace.seed} · ${list.length} 个动作`)
     }
   }, [showCount, teamId, trace.seed, list.length, onCountText])
 
@@ -102,7 +94,7 @@ function ActionTurnsList({
                 key={idx}
                 className={cn(
                   c?.element,
-                  'grid grid-cols-1 gap-2 px-5 py-3 text-[13px] md:grid-cols-[145px_1fr] md:items-start'
+                  'grid grid-cols-1 gap-2 px-5 py-3 text-[13px] md:grid-cols-[145px_1fr] md:items-start',
                 )}
               >
                 <strong className="flex items-center gap-2 pt-1 text-[var(--tone)]">
@@ -117,12 +109,10 @@ function ActionTurnsList({
                         'rounded-lg px-2.5 py-1.5 text-xs',
                         a.action === 'burst'
                           ? 'bg-[var(--pastel)] font-semibold text-[var(--tone)]'
-                          : 'bg-muted text-foreground'
+                          : 'bg-muted text-foreground',
                       )}
                     >
-                      <small className="block text-[11px] font-normal text-muted-foreground">
-                        {seconds(a.t)}
-                      </small>
+                      <small className="block text-[11px] font-normal text-muted-foreground">{seconds(a.t)}</small>
                       {keyLabels[a.action] ?? a.action.replace('unseal', '裁灭 ')}
                     </span>
                   ))}
@@ -143,9 +133,7 @@ function InitialPanelsGrid({ trace, source, people, gear }) {
     <div className="space-y-3 px-5 py-3">
       <p className="text-xs text-muted-foreground">
         模拟第 0 帧 · 天赋含命座加成。装备按视频面板总词条还原。
-        {source.warmupFrames
-          ? `本场打桩前有 ${source.warmupFrames} 帧准备时间（60 帧/秒）。`
-          : ''}
+        {source.warmupFrames ? `本场打桩前有 ${source.warmupFrames} 帧准备时间（60 帧/秒）。` : ''}
       </p>
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         {Object.entries<any>(trace.initial).map(([id, p]) => {
@@ -166,13 +154,7 @@ function InitialPanelsGrid({ trace, source, people, gear }) {
             初始能量: fmt(p.energy),
           }
           return (
-            <div
-              key={id}
-              className={cn(
-                c.element,
-                'overflow-hidden rounded-xl border border-border bg-white pb-2'
-              )}
-            >
+            <div key={id} className={cn(c.element, 'overflow-hidden rounded-xl border border-border bg-white pb-2')}>
               <strong className="mb-1.5 flex items-center gap-2 bg-[color-mix(in_srgb,var(--pastel),white_42%)] px-3.5 py-2.5 text-sm">
                 <Avatar char={c} />
                 {whoName(people, id)}
@@ -193,13 +175,8 @@ function InitialPanelsGrid({ trace, source, people, gear }) {
                     [w, b.weapon, `${b.weaponLevel} 级 精${b.refine}`],
                     [s, b.set, '4 件'],
                   ].map(([g, gid, label], idx) => (
-                    <div
-                      key={idx}
-                      className="flex flex-wrap items-center gap-1.5 px-3.5 py-0.5 text-[13px]"
-                    >
-                      {g?.image && (
-                        <img alt="" src={g.image} className="size-7 object-contain" />
-                      )}
+                    <div key={idx} className="flex flex-wrap items-center gap-1.5 px-3.5 py-0.5 text-[13px]">
+                      {g?.image && <img alt="" src={g.image} className="size-7 object-contain" />}
                       <b className="text-foreground">{g?.name ?? gid}</b>
                       <span className="ml-auto text-xs text-muted-foreground">{label}</span>
                     </div>
@@ -207,10 +184,7 @@ function InitialPanelsGrid({ trace, source, people, gear }) {
                 </div>
               )}
               {Object.entries(values).map(([label, v]) => (
-                <div
-                  key={label}
-                  className="flex items-center px-3.5 py-1 text-[13px] text-muted-foreground"
-                >
+                <div key={label} className="flex items-center px-3.5 py-1 text-[13px] text-muted-foreground">
                   <span>{label}</span>
                   <b className="ml-auto text-foreground">{v}</b>
                 </div>
@@ -241,16 +215,13 @@ function ShotDetailRow({ hit: h, oldHit, fps, people }) {
     <Collapsible
       open={open}
       onOpenChange={setOpen}
-      className={cn(
-        'border-t border-[#edf1f2]',
-        isBig(h) && 'bg-[#fff9f2] shadow-[inset_3px_0_#e6ac65]'
-      )}
+      className={cn('border-t border-[#edf1f2]', isBig(h) && 'bg-[#fff9f2] shadow-[inset_3px_0_#e6ac65]')}
     >
       <CollapsibleTrigger
         className={cn(
           'grid w-full cursor-pointer items-center gap-2.5 px-5 py-2.5 text-right text-[13px] transition-colors hover:bg-[#097a740a]',
           'grid-cols-[58px_minmax(160px,2.2fr)_repeat(6,minmax(0,1fr))_14px]',
-          open && 'bg-[#097a740a]'
+          open && 'bg-[#097a740a]',
         )}
       >
         <span className="text-left text-muted-foreground">{seconds(h.t)}</span>
@@ -258,9 +229,7 @@ function ShotDetailRow({ hit: h, oldHit, fps, people }) {
           {c && <Avatar char={c} className="!size-7" />}
           <span className="min-w-0 truncate">
             {whoName(people, h.id)}
-            <small className="block truncate text-xs font-normal text-muted-foreground">
-              {skillTitle(h)}
-            </small>
+            <small className="block truncate text-xs font-normal text-muted-foreground">{skillTitle(h)}</small>
           </span>
         </span>
         <span className="text-xs text-muted-foreground">{verdictText(h)}</span>
@@ -269,9 +238,7 @@ function ShotDetailRow({ hit: h, oldHit, fps, people }) {
         <b>{shownDmg(h)}</b>
         <strong className={warnCls(h.errorPct)}>{percent(h.errorPct)}</strong>
         <span className="text-xs text-muted-foreground">{delta}</span>
-        <ChevronRight
-          className={cn('size-3.5 text-muted-foreground transition-transform', open && 'rotate-90')}
-        />
+        <ChevronRight className={cn('size-3.5 text-muted-foreground transition-transform', open && 'rotate-90')} />
       </CollapsibleTrigger>
       <CollapsibleContent className="px-5 pb-3 pt-1 text-xs text-muted-foreground break-words">
         {extra} · 视频第 {h.ordinal} 次 · {skillTitle(h)}
@@ -284,11 +251,11 @@ function ShotDetailRow({ hit: h, oldHit, fps, people }) {
 function VideoApp({ results, catalog }) {
   const people = useMemo(
     () => new Map<string, any>(catalog.characters.map((c: any) => [c.id, c])),
-    [catalog.characters]
+    [catalog.characters],
   )
   const gear = useMemo(
-    () => new Map([...catalog.weapons, ...catalog.sets].map(g => [g.id, g])),
-    [catalog.weapons, catalog.sets]
+    () => new Map([...catalog.weapons, ...catalog.sets].map((g) => [g.id, g])),
+    [catalog.weapons, catalog.sets],
   )
 
   const parseHash = () => {
@@ -297,7 +264,7 @@ function VideoApp({ results, catalog }) {
       return { teamId: 'ice', view: 'energy', adaptive: h === 'ice-adaptive' }
     }
     return {
-      teamId: results.cases.find(c => c.id === h)?.id ?? results.cases[0].id,
+      teamId: results.cases.find((c) => c.id === h)?.id ?? results.cases[0].id,
       view: 'hits',
       adaptive: false,
     }
@@ -326,7 +293,7 @@ function VideoApp({ results, catalog }) {
     return () => window.removeEventListener('hashchange', onHash)
   }, [results])
 
-  const team = results.cases.find(c => c.id === route.teamId) ?? results.cases[0]
+  const team = results.cases.find((c) => c.id === route.teamId) ?? results.cases[0]
   const isIce = team.id === 'ice'
 
   // Lazy load ice validation JSONs
@@ -335,21 +302,21 @@ function VideoApp({ results, catalog }) {
     if (auditData == null) {
       setAuditData('loading')
       fetch('/video-audit.json')
-        .then(r => (r.ok ? r.json() : Promise.reject()))
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then(setAuditData)
         .catch(() => setAuditData('error'))
     }
     if (iceEnergy == null) {
       setIceEnergy('loading')
       fetch('/video-energy.json')
-        .then(r => (r.ok ? r.json() : Promise.reject()))
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then(setIceEnergy)
         .catch(() => setIceEnergy('error'))
     }
     if (icePolicy == null) {
       setIcePolicy('loading')
       fetch('/video-policy.json')
-        .then(r => (r.ok ? r.json() : Promise.reject()))
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then(setIcePolicy)
         .catch(() => setIcePolicy('error'))
     }
@@ -376,21 +343,17 @@ function VideoApp({ results, catalog }) {
       ['修正前', a.meanDps, a.errorPct, 'old'],
       ['修正后', b.meanDps, b.errorPct, 'now'],
     ]
-    const ids = Object.keys(b.characters).sort(
-      (x, y) => b.characters[y].damage - b.characters[x].damage
-    )
+    const ids = Object.keys(b.characters).sort((x, y) => b.characters[y].damage - b.characters[x].damage)
     const ceiling = Math.max(
       1,
       ...(Object.values(team.actual) as number[]),
-      ...ids.map(id => b.characters[id].damage)
+      ...ids.map((id) => b.characters[id].damage),
     )
     return (
       <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[42fr_58fr]">
         <Card className="p-5 space-y-2.5 text-[13px]">
           <div className="flex items-center">
-            <h2 className="text-[17px] font-semibold">
-              {isIce ? '固定轴 · ' : ''}全队 DPS
-            </h2>
+            <h2 className="text-[17px] font-semibold">{isIce ? '固定轴 · ' : ''}全队 DPS</h2>
             <span className="ml-auto text-xs text-muted-foreground">
               {duration} 秒 · 每版 {results.count} 次模拟
             </span>
@@ -400,16 +363,13 @@ function VideoApp({ results, catalog }) {
             <span className={warnCls(b.errorPct)}>较实测 {percent(b.errorPct)}</span>
           </div>
           {bars.map(([label, v, err, kind]) => (
-            <div
-              key={label}
-              className="grid min-h-8 grid-cols-[54px_1fr_65px_64px] items-center gap-2.5 text-right"
-            >
+            <div key={label} className="grid min-h-8 grid-cols-[54px_1fr_65px_64px] items-center gap-2.5 text-right">
               <span className="text-left">{label}</span>
               <div className="h-2 overflow-hidden rounded-full bg-[#f0f3f5]">
                 <i
                   className={cn(
                     'block h-full rounded-full',
-                    kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-primary'
+                    kind === 'real' ? 'bg-[#415d7c]' : kind === 'old' ? 'bg-[#aebcc8]' : 'bg-primary',
                   )}
                   style={{ width: `${(100 * v) / max}%` }}
                 />
@@ -427,9 +387,7 @@ function VideoApp({ results, catalog }) {
 
         <Card className="p-5 space-y-2 text-[13px]">
           <div className="flex items-center">
-            <h2 className="text-[17px] font-semibold">
-              {isIce ? '固定轴 · ' : ''}个人总伤
-            </h2>
+            <h2 className="text-[17px] font-semibold">{isIce ? '固定轴 · ' : ''}个人总伤</h2>
             <span className="ml-auto text-xs text-muted-foreground">Q 次数为模拟均值</span>
           </div>
           <div className="grid grid-cols-[minmax(120px,1.45fr)_1fr_1fr_.8fr_1fr] items-center gap-2.5 py-1 text-right text-xs text-muted-foreground">
@@ -440,7 +398,7 @@ function VideoApp({ results, catalog }) {
             <span>Q 前 → 后</span>
           </div>
           <div className="divide-y divide-muted">
-            {ids.map(id => {
+            {ids.map((id) => {
               const observed = team.actual[id]
               const now = b.characters[id]
               const old = a.characters[id]
@@ -466,10 +424,7 @@ function VideoApp({ results, catalog }) {
                   <div>
                     {fmt(now.damage)}
                     <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#f0f3f5]">
-                      <i
-                        className="block h-full bg-primary"
-                        style={{ width: `${(100 * now.damage) / ceiling}%` }}
-                      />
+                      <i className="block h-full bg-primary" style={{ width: `${(100 * now.damage) / ceiling}%` }} />
                     </div>
                   </div>
                   <span className={warnCls(now.errorPct)}>{percent(now.errorPct)}</span>
@@ -483,8 +438,8 @@ function VideoApp({ results, catalog }) {
         </Card>
 
         {ids
-          .filter(id => b.characters[id].bursts?.length > 1)
-          .map(id => (
+          .filter((id) => b.characters[id].bursts?.length > 1)
+          .map((id) => (
             <Card
               key={id}
               className="col-span-full flex flex-wrap gap-x-5 gap-y-1.5 px-4 py-2.5 text-[13px] text-muted-foreground"
@@ -492,8 +447,7 @@ function VideoApp({ results, catalog }) {
               <b className="text-foreground">{whoName(people, id)}开 Q 次数与全队 DPS</b>
               {b.characters[id].bursts.map((g, i) => (
                 <span key={i}>
-                  {g.n} 次　<strong className="text-primary">{fmt(g.meanDps)}</strong>（{g.count}{' '}
-                  组）
+                  {g.n} 次　<strong className="text-primary">{fmt(g.meanDps)}</strong>（{g.count} 组）
                 </span>
               ))}
             </Card>
@@ -513,9 +467,7 @@ function VideoApp({ results, catalog }) {
     })
     errors.sort((a, b) => a - b)
     const mid = errors.length / 2
-    const median = errors.length
-      ? (errors[Math.floor(mid)] + errors[Math.ceil(mid) - 1]) / 2
-      : null
+    const median = errors.length ? (errors[Math.floor(mid)] + errors[Math.ceil(mid) - 1]) / 2 : null
     return {
       rows: out,
       total: t.hits.length,
@@ -525,14 +477,7 @@ function VideoApp({ results, catalog }) {
 
   const baselineContent = (
     <div className="space-y-4">
-      {isIce && (
-        <IceComparisonSection
-          team={team}
-          batch={results}
-          energy={iceEnergy}
-          policy={icePolicy}
-        />
-      )}
+      {isIce && <IceComparisonSection team={team} batch={results} energy={iceEnergy} policy={icePolicy} />}
 
       {isIce ? (
         <Collapsible>
@@ -554,11 +499,11 @@ function VideoApp({ results, catalog }) {
       <Card ref={replayRef} className="overflow-hidden">
         <Tabs
           value={route.view}
-          onValueChange={tab => {
+          onValueChange={(tab) => {
             if (tab === 'energy' || route.view === 'energy') {
               history.replaceState(null, '', tab === 'energy' ? '#ice-energy' : '#ice')
             }
-            setRoute(r => ({ ...r, view: tab }))
+            setRoute((r) => ({ ...r, view: tab }))
           }}
           className="gap-0"
         >
@@ -580,7 +525,7 @@ function VideoApp({ results, catalog }) {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="">全部角色</SelectItem>
-                    {Object.keys(team.video.characters).map(id => (
+                    {Object.keys(team.video.characters).map((id) => (
                       <SelectItem key={id} value={id}>
                         {whoName(people, id)}
                       </SelectItem>
@@ -593,7 +538,7 @@ function VideoApp({ results, catalog }) {
                   <Checkbox
                     aria-label="仅看误差 ≥ 5% 或未匹配"
                     checked={outliers}
-                    onCheckedChange={v => setOutliers(Boolean(v))}
+                    onCheckedChange={(v) => setOutliers(Boolean(v))}
                   />
                   仅看误差 ≥ 5% 或未匹配
                 </label>
@@ -607,9 +552,8 @@ function VideoApp({ results, catalog }) {
           <TabsContent value="hits" className="pb-3">
             <div className="space-y-1.5 px-5 py-3 text-xs text-muted-foreground">
               <p>
-                按同角色、技能和序号比对，冰神 Q 按前后 2
-                秒内唯一命中匹配。仅按已标注的暴击状态换算非共享单击，整队 DPS 保留原始结果。帧差按{' '}
-                {team.fps} 帧/秒换算，正数表示较晚，偏移超过 {results.maxOffset}{' '}
+                按同角色、技能和序号比对，冰神 Q 按前后 2 秒内唯一命中匹配。仅按已标注的暴击状态换算非共享单击，整队 DPS
+                保留原始结果。帧差按 {team.fps} 帧/秒换算，正数表示较晚，偏移超过 {results.maxOffset}{' '}
                 秒标记错位。展开可看原始值。
               </p>
               {isIce && (
@@ -637,13 +581,7 @@ function VideoApp({ results, catalog }) {
                 </div>
                 {filteredHits.rows.length ? (
                   filteredHits.rows.map(({ h, oldHit }, i) => (
-                    <ShotDetailRow
-                      key={i}
-                      hit={h}
-                      oldHit={oldHit}
-                      fps={team.fps}
-                      people={people}
-                    />
+                    <ShotDetailRow key={i} hit={h} oldHit={oldHit} fps={team.fps} people={people} />
                   ))
                 ) : (
                   <p className="py-10 text-center text-sm text-muted-foreground">没有符合当前条件的标注</p>
@@ -655,7 +593,7 @@ function VideoApp({ results, catalog }) {
           <TabsContent value="actions" className="pb-3">
             <ActionTurnsList
               trace={team.video.trace}
-              accept={a => !person || a.id === person}
+              accept={(a) => !person || a.id === person}
               teamId={team.id}
               people={people}
               showCount={route.view === 'actions'}
@@ -664,21 +602,12 @@ function VideoApp({ results, catalog }) {
           </TabsContent>
 
           <TabsContent value="initial" className="pb-3">
-            <InitialPanelsGrid
-              trace={team.video.trace}
-              source={team}
-              people={people}
-              gear={gear}
-            />
+            <InitialPanelsGrid trace={team.video.trace} source={team} people={people} gear={gear} />
           </TabsContent>
 
           {isIce && (
             <TabsContent value="energy">
-              <VideoEnergySection
-                data={energyData}
-                people={people}
-                initialAdaptive={route.adaptive}
-              />
+              <VideoEnergySection data={energyData} people={people} initialAdaptive={route.adaptive} />
             </TabsContent>
           )}
         </Tabs>
@@ -692,12 +621,7 @@ function VideoApp({ results, catalog }) {
         <AuditCollapsible
           title="原片配装与开场面板"
           content={
-            <InitialPanelsGrid
-              trace={auditData.rotation}
-              source={auditData.rotation}
-              people={people}
-              gear={gear}
-            />
+            <InitialPanelsGrid trace={auditData.rotation} source={auditData.rotation} people={people} gear={gear} />
           }
         />
         <AuditCollapsible
@@ -705,8 +629,7 @@ function VideoApp({ results, catalog }) {
           content={
             <>
               <p className="text-xs text-muted-foreground">
-                按原片推定按键。种子 {auditData.seed}{' '}
-                用于复现相同开大次数。能量、冷却与动作锁由引擎判定。
+                按原片推定按键。种子 {auditData.seed} 用于复现相同开大次数。能量、冷却与动作锁由引擎判定。
               </p>
               <ActionTurnsList
                 trace={auditData.rotation}
@@ -740,10 +663,7 @@ function VideoApp({ results, catalog }) {
               <a href={`/?video=${encodeURIComponent(team.id)}`}>在计算器中载入此队</a>
             </Button>
             <Button variant="outline" size="sm" asChild>
-              <a
-                download
-                href={isIce ? '/video-audit.json' : `/video-${encodeURIComponent(team.id)}.txt`}
-              >
+              <a download href={isIce ? '/video-audit.json' : `/video-${encodeURIComponent(team.id)}.txt`}>
                 <Download className="size-4" />
                 {isIce ? '下载逐击数据' : '下载配置'}
               </a>
@@ -759,7 +679,7 @@ function VideoApp({ results, catalog }) {
 
         {/* Team switcher */}
         <div className="grid grid-cols-3 gap-2 sm:gap-3" aria-label="切换实测队伍">
-          {results.cases.map(c => {
+          {results.cases.map((c) => {
             const pressed = c.id === team.id
             return (
               <button
@@ -773,17 +693,13 @@ function VideoApp({ results, catalog }) {
                   'flex cursor-pointer flex-col items-center justify-between gap-2 rounded-2xl border px-3 py-3 font-semibold transition-all duration-150 sm:flex-row sm:px-4 active:scale-[0.99]',
                   pressed
                     ? 'border-primary bg-[#e7f6f3] text-[#066d66] shadow-2xs'
-                    : 'border-border bg-white hover:border-[#84bcb6] hover:bg-muted/30'
+                    : 'border-border bg-white hover:border-[#84bcb6] hover:bg-muted/30',
                 )}
               >
                 <span className="text-xs sm:text-sm">{titles[c.id] ?? c.id}</span>
                 <span className="flex pl-2">
-                  {Object.keys(c.video.characters).map(id => (
-                    <Avatar
-                      key={id}
-                      char={people.get(id)}
-                      className="-ml-2 !size-7 sm:!size-9 border-2 border-white"
-                    />
+                  {Object.keys(c.video.characters).map((id) => (
+                    <Avatar key={id} char={people.get(id)} className="-ml-2 !size-7 sm:!size-9 border-2 border-white" />
                   ))}
                 </span>
               </button>
@@ -793,29 +709,18 @@ function VideoApp({ results, catalog }) {
 
         {isIce ? (
           <>
-            <HitAuditSection
-              data={auditData}
-              people={people}
-              extraStages={extraAuditStages}
-            />
+            <HitAuditSection data={auditData} people={people} extraStages={extraAuditStages} />
             <Collapsible open={legacyOpen} onOpenChange={setLegacyOpen} className="pt-2">
               <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1.5 py-1.5 text-[13px] font-medium text-primary hover:underline">
-                <ChevronDown
-                  className={cn('size-4 transition-transform', legacyOpen && 'rotate-180')}
-                />
+                <ChevronDown className={cn('size-4 transition-transform', legacyOpen && 'rotate-180')} />
                 手法优化实验（旧版基线）
               </CollapsibleTrigger>
               <CollapsibleContent className="mt-2 space-y-4">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <span>
-                    以下实验沿用旧引擎和旧版录像读数。多场平均 DPS
-                    只用于比较手法，命中时间和伤害以上方原片标注为准。
+                    以下实验沿用旧引擎和旧版录像读数。多场平均 DPS 只用于比较手法，命中时间和伤害以上方原片标注为准。
                   </span>
-                  <a
-                    href="/video-ice.txt"
-                    download
-                    className="ml-auto whitespace-nowrap text-primary hover:underline"
-                  >
+                  <a href="/video-ice.txt" download className="ml-auto whitespace-nowrap text-primary hover:underline">
                     下载固定轴
                   </a>
                 </div>
@@ -856,26 +761,20 @@ function VideoRoot() {
 
   useEffect(() => {
     Promise.all([
-      fetch('/video-results.json').then(r => (r.ok ? r.json() : Promise.reject())),
-      fetch('/catalog.json').then(r => (r.ok ? r.json() : Promise.reject())),
+      fetch('/video-results.json').then((r) => (r.ok ? r.json() : Promise.reject())),
+      fetch('/catalog.json').then((r) => (r.ok ? r.json() : Promise.reject())),
     ])
       .then(([results, catalog]) => setLoaded({ status: 'ready', results, catalog }))
       .catch(() => setLoaded({ status: 'error', results: null, catalog: null }))
   }, [])
 
   if (loaded.status === 'loading') {
-    return (
-      <div className="mx-auto w-[min(1152px,93%)] py-16 text-center text-sm text-primary">
-        正在读取实测数据…
-      </div>
-    )
+    return <div className="mx-auto w-[min(1152px,93%)] py-16 text-center text-sm text-primary">正在读取实测数据…</div>
   }
   if (loaded.status === 'error') {
     return (
       <div className="mx-auto w-[min(1152px,93%)] py-10">
-        <Alert variant="warning">
-          核验数据加载失败，请先运行 bun run validate:video 再刷新。
-        </Alert>
+        <Alert variant="warning">核验数据加载失败，请先运行 bun run validate:video 再刷新。</Alert>
       </div>
     )
   }

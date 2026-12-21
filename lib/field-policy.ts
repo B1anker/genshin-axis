@@ -39,9 +39,24 @@ const inactive: Record<string, string> = {
 // entering a form that blocks swaps. Tartaglia's entry can itself prime
 // Hydro, so its cooldown cost is left for the simulator to evaluate.
 const keepSkill = new Set([
-  'alhaitham','chasca','clorinde','flins','hutao','ifa','kamisatoayato','kinich',
-  'lohen','mualani','skirk','varka','vesna','wanderer','wriothesley','yoimiya',
-  'yumemizukimizuki','zibai',
+  'alhaitham',
+  'chasca',
+  'clorinde',
+  'flins',
+  'hutao',
+  'ifa',
+  'kamisatoayato',
+  'kinich',
+  'lohen',
+  'mualani',
+  'skirk',
+  'varka',
+  'vesna',
+  'wanderer',
+  'wriothesley',
+  'yoimiya',
+  'yumemizukimizuki',
+  'zibai',
 ])
 
 export function canPrecastSkill(id: string): boolean {
@@ -55,7 +70,7 @@ export interface FieldPolicy {
 }
 
 export function hasFieldRule(id: string) {
-  return Object.hasOwn(stance,id) || Object.hasOwn(inactive,id)
+  return Object.hasOwn(stance, id) || Object.hasOwn(inactive, id)
 }
 
 export function fieldStop(id: string, policy?: FieldPolicy): string {

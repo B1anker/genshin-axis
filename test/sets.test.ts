@@ -1,90 +1,94 @@
 import { test } from 'bun:test'
 import assert from 'node:assert/strict'
-import {effectStage, setDraft} from '../public/sets.ts'
-import {initial} from '../public/settings.ts'
-import catalog from '../public/catalog.json' with {type:'json'}
-import {initialPanel} from '../lib/panel.ts'
-import {prepare} from '../lib/config.ts'
-import {simulate} from '../lib/engine.ts'
-import {parseSample} from '../lib/sample.ts'
-import {verifyRuntime as verify} from '../lib/axis.ts'
+import { effectStage, setDraft } from '../public/sets.ts'
+import { initial } from '../public/settings.ts'
+import catalog from '../public/catalog.json' with { type: 'json' }
+import { initialPanel } from '../lib/panel.ts'
+import { prepare } from '../lib/config.ts'
+import { simulate } from '../lib/engine.ts'
+import { parseSample } from '../lib/sample.ts'
+import { verifyRuntime as verify } from '../lib/axis.ts'
 
 const emblem = 'emblemofseveredfate'
 const noble = 'noblesseoblige'
-const set = id => catalog.sets.find(s => s.id === id)
+const set = (id) => catalog.sets.find((s) => s.id === id)
 
 test('legacy pairs map to a single selection for four pieces, and preserve other bonuses', () => {
-  for (const [pair,mode,visible] of [
-    [[emblem,emblem], 'four', [emblem]],
-    [[emblem,noble], 'mixed', [emblem,noble]],
-    [[emblem,''], 'two', [emblem]],
-    [['',emblem], 'two', [emblem]],
-    [['',''], 'none', []]
+  for (const [pair, mode, visible] of [
+    [[emblem, emblem], 'four', [emblem]],
+    [[emblem, noble], 'mixed', [emblem, noble]],
+    [[emblem, ''], 'two', [emblem]],
+    [['', emblem], 'two', [emblem]],
+    [['', ''], 'none', []],
   ] as [string[], string, string[]][]) {
     const draft = setDraft(pair)
-    assert.equal(draft.mode,mode)
-    assert.deepEqual(draft.selected,visible)
-    assert.deepEqual(draft.read().filter(Boolean),pair.filter(Boolean))
+    assert.equal(draft.mode, mode)
+    assert.deepEqual(draft.selected, visible)
+    assert.deepEqual(draft.read().filter(Boolean), pair.filter(Boolean))
   }
 })
 
 test('switching modes preserves separate unfinished drafts without changing the saved team', () => {
-  const saved = [emblem,emblem]
+  const saved = [emblem, emblem]
   const draft = setDraft(saved)
   draft.switchTo('mixed')
-  assert.deepEqual(draft.selected,[emblem,''])
-  assert.equal(draft.choose(1,emblem),false)
-  assert.ok(draft.choose(1,noble))
-  assert.equal(draft.choose(0,noble),false)
-  assert.deepEqual(draft.read(),[emblem,noble])
+  assert.deepEqual(draft.selected, [emblem, ''])
+  assert.equal(draft.choose(1, emblem), false)
+  assert.ok(draft.choose(1, noble))
+  assert.equal(draft.choose(0, noble), false)
+  assert.deepEqual(draft.read(), [emblem, noble])
   draft.switchTo('none')
-  assert.deepEqual(draft.read(),['',''])
+  assert.deepEqual(draft.read(), ['', ''])
   draft.switchTo('four')
-  draft.choose(0,'instructor')
-  assert.deepEqual(draft.read(),['instructor','instructor'])
+  draft.choose(0, 'instructor')
+  assert.deepEqual(draft.read(), ['instructor', 'instructor'])
   draft.switchTo('mixed')
-  assert.deepEqual(draft.read(),[emblem,noble])
+  assert.deepEqual(draft.read(), [emblem, noble])
   draft.switchTo('two')
-  assert.deepEqual(draft.read(),[emblem,''])
-  assert.deepEqual(saved,[emblem,emblem])
+  assert.deepEqual(draft.read(), [emblem, ''])
+  assert.deepEqual(saved, [emblem, emblem])
 })
 
 test('unimplemented wearer resistance bonuses are not marked as simulated', () => {
-  for (const [id,count] of [['lavawalker',2],['thundersoother',2],['defenderswill',4]]) {
-    assert.equal(effectStage(set(id),count,[]),'暂未模拟')
+  for (const [id, count] of [
+    ['lavawalker', 2],
+    ['thundersoother', 2],
+    ['defenderswill', 4],
+  ]) {
+    assert.equal(effectStage(set(id), count, []), '暂未模拟')
   }
-  assert.equal(effectStage(set('lavawalker'),4,[]),'战斗结算')
+  assert.equal(effectStage(set('lavawalker'), 4, []), '战斗结算')
 })
 
 test('real panel and Raincutter damage distinguish four-piece, two pairs, single pair and no set', async () => {
   verify()
-  const cfg = initial(catalog,'雷神国家队')
+  const cfg = initial(catalog, '雷神国家队')
   const draft = setDraft(cfg.team[1].sets)
   async function measure() {
     cfg.team[1].sets = draft.read()
-    const {base} = prepare(cfg)
-    const {characters} = await initialPanel(cfg)
-    const {stats,sources} = characters[1]
-    const {hits} = parseSample(await simulate(base+'active xingqiu;\nxingqiu burst, attack:3;\n',true))
-    const burst = hits.find(h=>h.ability==='Guhua Sword: Raincutter')
-    return {er:stats.er, bonus:burst.calc.bonus_dmg,sources}
+    const { base } = prepare(cfg)
+    const { characters } = await initialPanel(cfg)
+    const { stats, sources } = characters[1]
+    const { hits } = parseSample(await simulate(base + 'active xingqiu;\nxingqiu burst, attack:3;\n', true))
+    const burst = hits.find((h) => h.ability === 'Guhua Sword: Raincutter')
+    return { er: stats.er, bonus: burst.calc.bonus_dmg, sources }
   }
   const four = await measure()
-  assert.equal(effectStage(set(emblem),2,four.sources),'已计入面板')
-  assert.equal(effectStage(set(emblem),4,four.sources),'战斗结算')
+  assert.equal(effectStage(set(emblem), 2, four.sources), '已计入面板')
+  assert.equal(effectStage(set(emblem), 4, four.sources), '战斗结算')
   draft.switchTo('mixed')
-  draft.choose(1,noble)
+  draft.choose(1, noble)
   const mixed = await measure()
-  assert.equal(effectStage(set(noble),2,mixed.sources),'战斗结算')
+  assert.equal(effectStage(set(noble), 2, mixed.sources), '战斗结算')
   draft.switchTo('two')
   const two = await measure()
   draft.switchTo('none')
   const none = await measure()
-  const near = (a,b) => assert.ok(Math.abs(a-b) < 1e-6)
-  near(two.er-none.er,0.2)
-  near(four.er,two.er)
-  near(mixed.er,two.er)
-  near(four.bonus-none.bonus,Math.min(0.75,0.25*four.er))
-  near(mixed.bonus-none.bonus,0.2)
-  near(two.bonus,none.bonus)
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6)
+  near(two.er - none.er, 0.2)
+  near(four.er, two.er)
+  near(mixed.er, two.er)
+  near(four.bonus - none.bonus, Math.min(0.75, 0.25 * four.er))
+  near(mixed.bonus - none.bonus, 0.2)
+  near(two.bonus, none.bonus)
 })
