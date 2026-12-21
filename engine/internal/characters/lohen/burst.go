@@ -11,7 +11,9 @@ import (
 
 var (
 	burstFrames   []int
-	burstHitmarks = []int{101, 101 + 21, 101 + 21 + 6, 101 + 21 + 6 + 9, 101 + 21 + 6 + 9 + 25}
+	// Official talent data specifies 6 hits (x6). Upstream KQMSim only had 5 hitmarks;
+	// insert the missing flurry hit before the final strike to preserve start/end timing.
+	burstHitmarks = []int{101, 101 + 21, 101 + 21 + 6, 101 + 21 + 6 + 9, 101 + 21 + 6 + 9 + 9, 101 + 21 + 6 + 9 + 25}
 )
 
 func init() {

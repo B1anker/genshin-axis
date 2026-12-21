@@ -166,6 +166,10 @@ func (c *char) skillPierce() action.Info {
 	// causing the extension to fail
 	c.c6ExtendOnSkill()
 
+	c.skillsUsed++
+	c.Core.Log.NewEventBuildMsg(glog.LogCharacterEvent, c.Index(), fmt.Sprintf("Joy consumed (%v)", c.joy))
+	c.joy = 0
+
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Etched Into Bone and Soul",
