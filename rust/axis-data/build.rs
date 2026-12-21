@@ -28,7 +28,7 @@ fn emit_array(out: &mut String, name: &str, v: &serde_json::Value) {
             out.push_str("];\n");
         }
         1 => {
-            let _ = write!(out, "pub const {name}: &[&[f64]] = &[\n");
+            let _ = writeln!(out, "pub const {name}: &[&[f64]] = &[");
             for row in v.as_array().unwrap() {
                 out.push_str("  &[");
                 for x in row.as_array().unwrap() {
@@ -39,7 +39,7 @@ fn emit_array(out: &mut String, name: &str, v: &serde_json::Value) {
             out.push_str("];\n");
         }
         2 => {
-            let _ = write!(out, "pub const {name}: &[&[&[f64]]] = &[\n");
+            let _ = writeln!(out, "pub const {name}: &[&[&[f64]]] = &[");
             for row in v.as_array().unwrap() {
                 out.push_str("  &[\n");
                 for sub in row.as_array().unwrap() {
@@ -89,7 +89,7 @@ fn main() {
     out.push_str("pub mod chars_data {\nuse crate::{CharData, Promo, PromoAdd};\nuse crate::curves;\n");
     let chars = catalog["characters"].as_object().unwrap();
     for (i, (key, c)) in chars.iter().enumerate() {
-        let _ = write!(out, "pub const C{i}: CharData = CharData {{ key: {key:?}, rarity: {}, element: {:?}, weapon_class: {:?}, body: {:?}, region: {:?}, base_hp: {:?}, base_atk: {:?}, base_def: {:?}, em: {:?}, hp_curve: curves::{}, atk_curve: curves::{}, def_curve: curves::{}, promo: &[\n",
+        let _ = writeln!(out, "pub const C{i}: CharData = CharData {{ key: {key:?}, rarity: {}, element: {:?}, weapon_class: {:?}, body: {:?}, region: {:?}, base_hp: {:?}, base_atk: {:?}, base_def: {:?}, em: {:?}, hp_curve: curves::{}, atk_curve: curves::{}, def_curve: curves::{}, promo: &[",
             c["rarity"].as_i64().unwrap_or(4), c["element"].as_str().unwrap(), c["weapon_class"].as_str().unwrap(), c["body"].as_str().unwrap(), c["region"].as_str().unwrap(),
             f(&c["base_hp"]), f(&c["base_atk"]), f(&c["base_def"]), f(&c["em"]),
             curve_name(c["hp_curve"].as_str().unwrap()), curve_name(c["atk_curve"].as_str().unwrap()), curve_name(c["def_curve"].as_str().unwrap()));
@@ -112,7 +112,7 @@ fn main() {
     out.push_str("pub mod weapons_data {\nuse crate::{WeaponData, WeaponProp, Promo, PromoAdd};\nuse crate::curves;\n");
     let weapons = catalog["weapons"].as_object().unwrap();
     for (i, (key, w)) in weapons.iter().enumerate() {
-        let _ = write!(out, "pub const W{i}: WeaponData = WeaponData {{ key: {key:?}, class: {:?}, rarity: {}, props: &[\n",
+        let _ = writeln!(out, "pub const W{i}: WeaponData = WeaponData {{ key: {key:?}, class: {:?}, rarity: {}, props: &[\n",
             w["class"].as_str().unwrap(), w["rarity"].as_i64().unwrap_or(0));
         for p in w["props"].as_array().unwrap() {
             let _ = writeln!(out, "  WeaponProp {{ prop: {:?}, value: {:?}, curve: curves::{} }},", p["prop"].as_str().unwrap(), f(&p["value"]), curve_name(p["curve"].as_str().unwrap()));
@@ -145,7 +145,7 @@ fn main() {
         ("set_aliases", "SET_ALIASES"),
     ] {
         let aliases = catalog[field].as_object().unwrap();
-        let _ = write!(out, "pub const {const_name}: &[(&str, &str)] = &[\n");
+        let _ = writeln!(out, "pub const {const_name}: &[(&str, &str)] = &[");
         // binary_search requires a sorted table; json objects iterate in key order
         let mut names: Vec<&str> = aliases.keys().map(|k| k.as_str()).collect();
         names.sort_unstable();

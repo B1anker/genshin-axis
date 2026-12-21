@@ -1,4 +1,4 @@
-#![allow(non_upper_case_globals, dead_code, unused_imports)]
+#![allow(non_upper_case_globals, dead_code, unused_imports, clippy::approx_constant)]
 //! Static tables for characters, weapons and kits.
 //!
 //! `data/catalog.json` is dumped from the Go engine by `go run ./tools/rustcatalog`
