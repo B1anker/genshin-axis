@@ -23,14 +23,21 @@ function sourceHash() {
       if (['target', 'dist'].includes(entry.name)) continue
       const full = join(d, entry.name)
       if (entry.isDirectory()) walk(full)
-      else if (/\.(rs|toml|json)$/.test(entry.name) && !full.includes('axis-data/data/') && !full.endsWith('Cargo.lock')) {
+      else if (
+        /\.(rs|toml|json)$/.test(entry.name) &&
+        !full.includes('axis-data/data/') &&
+        !full.endsWith('Cargo.lock')
+      ) {
         files.push(full)
       }
     }
   }
   walk(rustDir)
   for (const file of files.sort()) {
-    hash.update(file.slice(rustDir.length + 1)).update('\0').update(hashFile(file))
+    hash
+      .update(file.slice(rustDir.length + 1))
+      .update('\0')
+      .update(hashFile(file))
   }
   return hash.digest('hex')
 }
@@ -43,13 +50,21 @@ const exe = process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust'
 const built = join(rustDir, 'target', 'release', exe)
 const target = join(dir, exe)
 copyFileSync(built, target)
-const stamp = { version, platform: process.platform, arch: process.arch, source: sourceHash(), binary: hashFile(target) }
+const stamp = {
+  version,
+  platform: process.platform,
+  arch: process.arch,
+  source: sourceHash(),
+  binary: hashFile(target),
+}
 writeFileSync(join(dir, 'rust-build.json'), JSON.stringify(stamp) + '\n')
 console.log('Axis Rust prototype', stamp.binary, statSync(target).size, 'bytes')
 
 let wasmTarget = false
 try {
-  wasmTarget = execFileSync('rustup', ['target', 'list', '--installed'], { encoding: 'utf8' }).includes('wasm32-unknown-unknown')
+  wasmTarget = execFileSync('rustup', ['target', 'list', '--installed'], { encoding: 'utf8' }).includes(
+    'wasm32-unknown-unknown',
+  )
 } catch {}
 if (!wasmTarget) {
   console.log('wasm32-unknown-unknown not installed; skipped axis-rust.wasm')

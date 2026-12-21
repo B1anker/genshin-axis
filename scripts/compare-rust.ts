@@ -55,7 +55,12 @@ function compare(label: string, a: any, b: any, path = '') {
   if (a !== b) throw new Mismatch(`${path}: ${JSON.stringify(a)} != ${JSON.stringify(b)}`)
 }
 
-async function run(bin: string, mode: string, seed?: number, outputFile = mode === 'replay' ? 'trace.json' : 'out.json') {
+async function run(
+  bin: string,
+  mode: string,
+  seed?: number,
+  outputFile = mode === 'replay' ? 'trace.json' : 'out.json',
+) {
   const dir = await mkdtemp(join(tmpdir(), 'axis-rust-diff-'))
   try {
     await writeFile(join(dir, 'team.txt'), config)
@@ -112,7 +117,13 @@ function energyRows(trace: any) {
 
 function damageRows(trace: any) {
   return (trace.logs ?? [])
-    .filter((e: any) => e.event === 'damage' && e.logs?.target > 0 && !('damage_pre_shield' in e.logs) && Number.isFinite(e.logs.damage))
+    .filter(
+      (e: any) =>
+        e.event === 'damage' &&
+        e.logs?.target > 0 &&
+        !('damage_pre_shield' in e.logs) &&
+        Number.isFinite(e.logs.damage),
+    )
     .map((e: any) => ({
       frame: e.frame,
       source_frame: e.logs.source_frame,
@@ -159,7 +170,19 @@ for (const seed of seeds) {
   try {
     const go = await run(goBin, 'replay', seed)
     const ru = await run(rustPath, 'replay', seed)
-    for (const key of ['frames', 'initial_character', 'character_details', 'target_details', 'active', 'auras', 'enemies', 'decisions', 'statMods', 'total_damage', 'dps']) {
+    for (const key of [
+      'frames',
+      'initial_character',
+      'character_details',
+      'target_details',
+      'active',
+      'auras',
+      'enemies',
+      'decisions',
+      'statMods',
+      'total_damage',
+      'dps',
+    ]) {
       compare('replay', go[key], ru[key], `replay[${seed}].${key}`)
     }
     for (const key of ['players', 'bursts']) {
@@ -186,7 +209,9 @@ for (const seed of seeds) {
     // Energy and cooldown log streams (particle, recovery, drain, CD transitions).
     compare('logs', energyRows(go), energyRows(ru), `replay[${seed}].energyLogs`)
     compare('logs', cooldownRows(go), cooldownRows(ru), `replay[${seed}].cooldownLogs`)
-    console.log(`PASS replay seed ${seed}: ${gh.length} hits, total ${ru.total_damage.toFixed(6)}, sample/formula/energy OK`)
+    console.log(
+      `PASS replay seed ${seed}: ${gh.length} hits, total ${ru.total_damage.toFixed(6)}, sample/formula/energy OK`,
+    )
   } catch (e: any) {
     maxFailures.push(`replay ${seed}: ${e.message}`)
     console.log(`FAIL replay seed ${seed}: ${e.message}`)

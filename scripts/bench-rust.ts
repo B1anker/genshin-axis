@@ -1,6 +1,15 @@
 // Phase 0 measurements: native batch/replay wall time and WASM sizes/speed.
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { brotliCompressSync, constants } from 'node:zlib'
@@ -11,7 +20,8 @@ const input = join(root, 'docs/engine/inputs/01.txt')
 const dir = engineDir()
 const rust = join(dir, process.platform === 'win32' ? 'axis-rust.exe' : 'axis-rust')
 const go = axisExecutable()
-for (const bin of [go, rust]) if (!existsSync(bin)) throw Error(`missing ${bin}; run bun run build:engine and bun run build:rust`)
+for (const bin of [go, rust])
+  if (!existsSync(bin)) throw Error(`missing ${bin}; run bun run build:engine and bun run build:rust`)
 
 function median(values: number[]) {
   const s = [...values].sort((a, b) => a - b)
@@ -47,7 +57,11 @@ function nodeBench(kind: string, mode: string) {
     })
     return JSON.parse(out.trim().split('\n').pop()!)
   } catch (e: any) {
-    return { error: String(e.stderr || e.message).trim().slice(0, 200) }
+    return {
+      error: String(e.stderr || e.message)
+        .trim()
+        .slice(0, 200),
+    }
   }
 }
 
