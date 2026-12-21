@@ -81,3 +81,16 @@ for (const name of reactionFixtures) {
     120_000,
   )
 }
+
+const nodKraiFixtures = ['batch1', 'batch2', 'batch3']
+
+for (const name of nodKraiFixtures) {
+  test.skipIf(!existsSync(rust))(
+    `Rust Nod-Krai fixture ${name} matches Go replay logs, sample, formula and energy`,
+    () => {
+      const out = compare(['--input', `rust/fixtures/nodkrai-${name}.txt`, '--seeds', '1', '--skip-batch'])
+      if (!out.includes('sample/formula/energy OK')) throw Error(out)
+    },
+    120_000,
+  )
+}

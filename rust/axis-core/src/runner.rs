@@ -21,6 +21,8 @@ enum Phase {
 
 impl Sim {
     pub fn core_tick(&mut self) {
+        self.tick_constructs();
+        self.tick_shields();
         for e in 0..self.enemies.len() {
             self.enemy_tick(e);
         }
@@ -139,6 +141,7 @@ impl Sim {
             self.swap_cd -= 1;
         }
         self.animation_tick();
+        self.verdant_dew_tick();
         for i in 0..self.chars.len() {
             if self.chars[i].frozen_frames > 0 {
                 self.chars[i].frozen_frames -= 1;
@@ -454,6 +457,9 @@ impl Sim {
             };
         }
         match path[0].as_str() {
+            "dew" => Ok(self.dew() as f64),
+            "verdant-dew" => Ok(self.verdant_dew as f64),
+            "moonridge-dew" => Ok(self.moonridge_dew as f64),
             "stam" => Ok(self.stam),
             "state" => Ok(self.anim_state as i32 as f64),
             "previous-action" => Ok(self.last_action.kind.index() as f64),

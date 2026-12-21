@@ -205,11 +205,12 @@ impl CharacterKit for FreminetKit {
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
         self
     }
-    fn action_ready_override(
+    fn action_ready(
         &self,
         sim: &Sim,
         idx: usize,
         action: Action,
+        _params: &HashMap<String, i32>,
     ) -> Option<(bool, Failure)> {
         if action == Action::Skill && sim.mod_active(idx, PERS) {
             Some((true, Failure::NoFailure))

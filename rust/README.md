@@ -109,18 +109,19 @@ the 3x gate needs an optimization pass before switching engines.
 
 ## Parity and known limits
 
-- Registered kits: 10 prototype character kits (`raidenshogun`, `xingqiu`, `bennett`,
-  `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`, `charlotte`, `freminet`),
-  plus Xianyun's C0 burst-only support, and 10 weapons (4 with
+- Registered kits: 19 prototype character kits (`raidenshogun`, `xingqiu`, `bennett`,
+  `xiangling`, `kaeya`, `sucrose`, `ningguang`, `collei`, `charlotte`, `freminet`,
+  `aino`, `columbina`, `flins`, `illuga`, `ineffa`, `jahoda`, `lauma`, `linnea`, `zibai`),
+  plus Xianyun's C0 burst-only support, and 11 weapons (4 with
   passives: `engulfinglightning`, `sacrificialsword`, `skywardblade`,
-  `thecatch`; 6 passive-less placeholders: `dullblade`, `apprenticesnotes`,
-  `huntersbow`, `magicguide`, `ravenbow`, `wastergreatsword`), and 2 sets (`emblemofseveredfate`,
+  `thecatch`; 7 passive-less placeholders: `dullblade`, `apprenticesnotes`,
+  `huntersbow`, `magicguide`, `ravenbow`, `wastergreatsword`, `beginnersprotector`), and 2 sets (`emblemofseveredfate`,
   `noblesseoblige`). Other inputs fail to parse or report an unknown kit.
 - Reactions implemented: vaporize, melt, overload, superconduct,
   electro-charged, freeze/shatter, swirl (including absorbed elements),
   crystallize, bloom/hyperbloom/burgeon (including dendro cores and self-damage),
-  burning, and quicken/aggravate/spread. Lunar and stellar reactions are not
-  ported.
+  burning, quicken/aggravate/spread, and lunar-charged, lunar-bloom and
+  lunar-crystallize. Stellar reactions are not ported.
 - Replay emits the UI log streams used by `parseSample`/formula:
   `action`, `damage`, `calc`, `snapshot`, `character`, `status`, `energy`,
   `cooldown`, `element` and `weapon`. `damage`/`calc`/`snapshot`/`status`
@@ -135,8 +136,8 @@ the 3x gate needs an optimization pass before switching engines.
   ICD map, and A1/A4 rely on events/tags because some reaction-specific Go
   events are absent. Cons > 0 paths for the prototype teams are mostly written
   but only cons 0 is covered.
-- Plunges for characters other than Charlotte and Freminet, dash/aim/walk
-  actions, random substats, energy/hurt settings and
+- Plunges for characters other than Charlotte and Freminet, some movement and
+  aimed actions, random substats, energy/hurt settings and
   target `type=` are unsupported. Batch runs seeds sequentially (no worker pool
   or sharding); the WASM artifact is loaded through the raw ABI in `axis-wasm`
   and has no JS loader/worker replacement in `ui/` yet.

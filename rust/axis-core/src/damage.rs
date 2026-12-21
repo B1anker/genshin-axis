@@ -121,6 +121,7 @@ impl Sim {
             trace_reactions: Vec::new(),
             attack_sequence: 0,
             attack_id: 0,
+            special_reaction: None,
         };
         match snapshot_delay {
             d if d < 0 => self.queue_dmg(ae, dmg_delay),
@@ -161,6 +162,7 @@ impl Sim {
             trace_reactions: Vec::new(),
             attack_sequence: 0,
             attack_id: 0,
+            special_reaction: None,
         };
         self.queue_dmg(ae, dmg_delay);
     }
@@ -335,7 +337,18 @@ impl Sim {
             attack_tag: ae.info.attack_tag,
             durability: ae.info.durability,
         });
-        ae.attack_sequence = self.next_attack_sequence();
+        if ae.attack_sequence == 0 {
+            ae.attack_sequence = self.next_attack_sequence();
+        }
+        if ae.info.flat_dmg != 0.0
+            && ae.info.trace_flat.is_empty()
+            && (!tag::is_reaction(ae.info.attack_tag) || tag::is_direct(ae.info.attack_tag))
+        {
+            let mut src = TraceSource::base("skill-flat", "skill", ae.info.flat_dmg);
+            src.source = Some(ae.info.actor_index);
+            ae.info.trace_flat.push(src);
+        }
+        self.emit_apply_attack(0, &mut ae);
         let pattern = ae.pattern.clone();
         let mut total = 0.0;
         let mut landed = false;
@@ -605,6 +618,7 @@ impl Sim {
                 strike_type: ae.info.strike_type,
                 source_frame: ae.source_frame,
             });
+            self.emit_enemy_hit_mut(e, ae);
             // Character-specific OnEnemyHit mutations (Raiden C2).
             let mut kit = self.chars[actor].kit.take();
             if let Some(k) = kit.as_mut() {
@@ -639,8 +653,14 @@ impl Sim {
             for (k, v) in &ae.snapshot.logs {
                 self.log_write(evt, k, v.clone());
             }
-            if self.tracing {
+            if self.tracing || ae.special_reaction.is_some() {
                 self.log_w(evt, "attack_sequence", ae.attack_sequence);
+                if let Some(r) = ae.special_reaction {
+                    self.log_w(evt, "trigger", r.trigger as i64);
+                    self.log_w(evt, "credit", r.credit as i64);
+                }
+            }
+            if self.tracing {
                 self.log_w(evt, "snapshot_frame", ae.snapshot.source_frame);
                 self.log_w(evt, "attempted_dur", ae.info.durability);
             }
@@ -956,6 +976,7 @@ impl Sim {
                 trace_reactions: Vec::new(),
                 attack_sequence: 0,
                 attack_id: 0,
+                special_reaction: None,
             };
             self.write_trace_sources(l, &src_ae, st);
         }
@@ -974,9 +995,17 @@ impl Sim {
             stats_total_atk(&ae.snapshot.stats)
         };
         let mut damage = info.mult * a * (1.0 + info.base_dmg_bonus);
+        let mult = match info.attack_tag {
+            tag::DIRECT_LUNAR_CHARGED => 3.0,
+            tag::DIRECT_LUNAR_CRYSTALLIZE => 1.6,
+            _ => 1.0,
+        };
+        damage *= mult;
+        let base = damage;
         let em = ae.snapshot.stats[EM];
         let em_bonus = (6.0 * em) / (2000.0 + em);
         let react_bonus = self.react_bonus(ae.info.actor_index, &ae.info);
+        let preampdmg = damage;
         damage *= 1.0 + em_bonus + react_bonus;
         damage += ae.info.flat_dmg;
         let mut defadj = self.enemy_def_adj(e);
@@ -1009,6 +1038,7 @@ impl Sim {
         if ae.snapshot.stats[CR] > 1.0 {
             ae.snapshot.stats[CR] = 1.0;
         }
+        let precritdmg = damage;
         let is_crit = if ae.info.hit_weak_point {
             true
         } else {
@@ -1022,9 +1052,14 @@ impl Sim {
             let info = ae.info.clone();
             let target_key = self.enemies[e].key;
             let target_lvl = self.enemies[e].level;
+            let cr = snap.stats[CR];
+            let cd = snap.stats[CD];
+            let avg = (1.0 - cr) * precritdmg + cr * precritdmg * (1.0 + cd);
             let l = calc_idx;
             let w = |sim: &mut Sim, k: &str, v: serde_json::Value| sim.log_w(l, k, v);
-            w(self, "reaction_coefficient", serde_json::json!(1.0));
+            w(self, "reaction_coefficient", serde_json::json!(mult));
+            w(self, "polestar_stacks", serde_json::Value::Null);
+            w(self, "reaction_mods", serde_json::json!(self.react_bonus_sources(info.actor_index, &info)));
             w(self, "src_frame", serde_json::json!(ae.source_frame));
             w(self, "damage_grp_mult", serde_json::json!(grp_mult));
             w(self, "damage", serde_json::json!(damage));
@@ -1046,7 +1081,7 @@ impl Sim {
             w(self, "total_scaling", serde_json::json!(a));
             w(self, "catalyzed", serde_json::json!(info.catalyzed));
             w(self, "flat_dmg", serde_json::json!(info.flat_dmg));
-            w(self, "base_dmg", serde_json::json!(damage));
+            w(self, "base_dmg", serde_json::json!(base));
             w(self, "ele", serde_json::json!(info.element.dmg_stat()));
             w(self, "ele_per", serde_json::json!(0.0));
             w(self, "bonus_dmg", serde_json::json!(0.0));
@@ -1058,18 +1093,257 @@ impl Sim {
             w(self, "res", serde_json::json!(res));
             w(self, "res_mod", serde_json::json!(resmod));
             w(self, "elevation_bonus", serde_json::json!(info.elevation));
-            w(self, "cr", serde_json::json!(snap.stats[CR]));
-            w(self, "cd", serde_json::json!(snap.stats[CD]));
+            w(self, "cr", serde_json::json!(cr));
+            w(self, "cd", serde_json::json!(cd));
+            w(self, "pre_crit_dmg", serde_json::json!(precritdmg));
+            w(self, "dmg_if_crit", serde_json::json!(precritdmg * (1.0 + cd)));
+            w(self, "avg_crit_dmg", serde_json::json!(avg));
             w(self, "is_crit", serde_json::json!(is_crit));
+            w(self, "pre_amp_dmg", serde_json::json!(preampdmg));
             w(self, "reaction_type", serde_json::json!(info.amp_type));
             w(self, "melt_vape", serde_json::json!(false));
             w(self, "react_mult", serde_json::json!(0));
             w(self, "em_bonus", serde_json::json!(em_bonus));
             w(self, "react_bonus", serde_json::json!(react_bonus));
             w(self, "amp_mult_total", serde_json::json!(0));
+            w(self, "react_base_dmg_bonus", serde_json::json!(info.base_dmg_bonus));
+            w(self, "base_damage_mods", serde_json::json!(info.trace_base_mods));
+            let base_inputs: Vec<serde_json::Value> = info
+                .trace_base_inputs
+                .iter()
+                .map(|x| match x {
+                    Some(v) => v.to_value(),
+                    None => serde_json::Value::Null,
+                })
+                .collect();
+            w(self, "base_damage_inputs", serde_json::Value::Array(base_inputs));
             w(self, "target", serde_json::json!(target_key));
+            let st = info.element.dmg_stat();
+            let src_ae = AttackEvent {
+                info: info.clone(),
+                pattern: AttackPattern::single_target(0),
+                snapshot: snap.clone(),
+                source_frame: ae.source_frame,
+                callbacks: Vec::new(),
+                reacted: ae.reacted,
+                trace_reactions: Vec::new(),
+                attack_sequence: 0,
+                attack_id: 0,
+                special_reaction: None,
+            };
+            self.write_trace_sources(l, &src_ae, st);
         }
         (damage, is_crit)
+    }
+
+    // ---- special reaction attacks (Lunar-Charged, Lunar-Crystallize) ----
+    pub fn queue_special_reaction_attack(
+        &mut self,
+        r: SpecialReaction,
+        ai: AttackInfo,
+        snapshot_delay: i32,
+        dmg_delay: i32,
+        callbacks: Vec<AttackCallback>,
+    ) {
+        let do_snap = move |sim: &mut Sim| {
+            let mut snaps: [Snapshot; 4] = [Snapshot::empty(), Snapshot::empty(), Snapshot::empty(), Snapshot::empty()];
+            let n = sim.chars.len().min(4);
+            for i in 0..n {
+                if r.contributors[i] {
+                    let mut part = ai.clone();
+                    part.actor_index = i;
+                    snaps[i] = sim.make_snapshot(i, &mut part);
+                }
+            }
+            sim.queue_special_reaction_attack_with_snap(r, ai, snaps, dmg_delay - snapshot_delay, callbacks);
+        };
+        if snapshot_delay > 0 {
+            self.add_task(Box::new(do_snap), snapshot_delay);
+        } else {
+            do_snap(self);
+        }
+    }
+
+    pub fn queue_special_reaction_attack_with_snap(
+        &mut self,
+        r: SpecialReaction,
+        ai: AttackInfo,
+        snaps: [Snapshot; 4],
+        dmg_delay: i32,
+        callbacks: Vec<AttackCallback>,
+    ) {
+        if dmg_delay > 0 {
+            self.add_task(
+                Box::new(move |sim: &mut Sim| {
+                    sim.apply_special_reaction_attack_with_snap(r, ai, snaps, callbacks);
+                }),
+                dmg_delay,
+            );
+        } else {
+            self.apply_special_reaction_attack_with_snap(r, ai, snaps, callbacks);
+        }
+    }
+
+    fn apply_special_reaction_attack_with_snap(
+        &mut self,
+        r: SpecialReaction,
+        ai: AttackInfo,
+        snaps: [Snapshot; 4],
+        callbacks: Vec<AttackCallback>,
+    ) {
+        if r.target >= self.enemies.len() || !self.enemies[r.target].alive {
+            return;
+        }
+        let target_key = self.enemies[r.target].key;
+        let pattern = AttackPattern::single_target(target_key);
+        let seq = self.next_attack_sequence();
+        struct Contrib {
+            atk: AttackEvent,
+            damage: f64,
+            crit: bool,
+            level: i32,
+            base: f64,
+            coeff: f64,
+            em_bonus: f64,
+            react_bonus: f64,
+            sources: serde_json::Map<String, serde_json::Value>,
+        }
+        let mut parts: Vec<Contrib> = Vec::with_capacity(4);
+        let n = self.chars.len().min(4);
+        for i in 0..n {
+            if !r.contributors[i] {
+                continue;
+            }
+            let mut atk = AttackEvent {
+                info: ai.clone(),
+                pattern: pattern.clone(),
+                snapshot: snaps[i].clone(),
+                source_frame: snaps[i].source_frame,
+                callbacks: Vec::new(),
+                reacted: false,
+                trace_reactions: Vec::new(),
+                attack_sequence: seq,
+                attack_id: 0,
+                special_reaction: Some(r),
+            };
+            atk.info.actor_index = i;
+            self.emit_special_contrib(r.target, &mut atk);
+            let lvl = self.chars[i].level;
+            let em = atk.snapshot.stats[EM];
+            let coeff = match atk.info.attack_tag {
+                tag::REACTION_LUNAR_CHARGE => 3.0,
+                tag::REACTION_LUNAR_CRYSTALLIZE => 1.6,
+                _ => 1.0,
+            };
+            let base = crate::reaction::reaction_lvl_base(lvl);
+            let em_bonus = (6.0 * em) / (2000.0 + em);
+            let react_bonus = self.react_bonus(i, &atk.info);
+            let sources = if self.debug {
+                self.react_bonus_sources(i, &atk.info)
+            } else {
+                serde_json::Map::new()
+            };
+            let mut damage = (coeff * (1.0 + em_bonus + react_bonus) * base * (1.0 + atk.info.base_dmg_bonus) + atk.info.flat_dmg)
+                * (1.0 + atk.info.elevation)
+                * ai.mult;
+            let crit = self.rng.float64() <= atk.snapshot.stats[CR];
+            if crit {
+                damage *= 1.0 + atk.snapshot.stats[CD];
+            }
+            parts.push(Contrib { atk, damage, crit, level: lvl, base, coeff, em_bonus, react_bonus, sources });
+        }
+        if parts.is_empty() {
+            return;
+        }
+        parts.sort_by(|a, b| b.damage.total_cmp(&a.damage));
+        let weights = [0.6, 0.3, 0.05, 0.05];
+        let mut aggregate = AttackEvent {
+            info: ai.clone(),
+            pattern,
+            snapshot: Snapshot::empty(),
+            source_frame: self.f,
+            callbacks,
+            reacted: false,
+            trace_reactions: Vec::new(),
+            attack_sequence: seq,
+            attack_id: 0,
+            special_reaction: Some(r),
+        };
+        aggregate.snapshot.source_frame = parts[0].atk.source_frame;
+        aggregate.info.actor_index = r.credit;
+        aggregate.info.mult = 0.0;
+        aggregate.info.flat_dmg = 0.0;
+        aggregate.info.elevation = 0.0;
+        if parts[0].crit {
+            aggregate.snapshot.stats[CR] = 1.0;
+        }
+        for (idx, part) in parts.iter().enumerate() {
+            aggregate.info.flat_dmg += part.damage * weights[idx];
+            if self.debug {
+                let rank = idx + 1;
+                let eidx = self.log_new(
+                    "element",
+                    part.atk.info.actor_index as i32,
+                    format!("{} contributor {}", part.atk.info.abil, rank),
+                );
+                self.log_w(eidx, "attack_sequence", seq);
+                self.log_w(eidx, "trigger", r.trigger as i64);
+                self.log_w(eidx, "credit", r.credit as i64);
+                self.log_w(eidx, "target", target_key);
+                self.log_w(eidx, "snapshot_frame", part.atk.source_frame);
+                self.log_w(eidx, "contrib_map", serde_json::json!(r.contributors));
+                self.log_w(eidx, "damage", part.damage);
+                self.log_w(eidx, "crit", part.crit);
+                self.log_w(eidx, "mult", weights[idx]);
+                self.log_w(eidx, "special_multiplier", ai.mult);
+                self.log_w(eidx, "cr", part.atk.snapshot.stats[CR]);
+                self.log_w(eidx, "cd", part.atk.snapshot.stats[CD]);
+                self.log_w(eidx, "em", part.atk.snapshot.stats[EM]);
+                self.log_w(eidx, "reaction_mods", serde_json::Value::Object(part.sources.clone()));
+                self.log_w(eidx, "char_lvl", part.level);
+                self.log_w(eidx, "reaction_base", part.base);
+                self.log_w(eidx, "reaction_coefficient", part.coeff);
+                self.log_w(eidx, "em_bonus", part.em_bonus);
+                self.log_w(eidx, "base_damage_bonus", part.atk.info.base_dmg_bonus);
+                self.log_w(eidx, "react_bonus", part.react_bonus);
+                self.log_w(eidx, "flat_dmg", part.atk.info.flat_dmg);
+                self.log_w(eidx, "elevation", part.atk.info.elevation);
+                if self.tracing {
+                    self.log_w(eidx, "base_damage_mods", serde_json::json!(part.atk.info.trace_base_mods));
+                    let base_inputs: Vec<serde_json::Value> = part
+                        .atk
+                        .info
+                        .trace_base_inputs
+                        .iter()
+                        .map(|x| match x {
+                            Some(v) => v.to_value(),
+                            None => serde_json::Value::Null,
+                        })
+                        .collect();
+                    self.log_w(eidx, "base_damage_inputs", serde_json::Value::Array(base_inputs));
+                    if !part.atk.info.trace_elevation.is_empty() {
+                        let v: Vec<_> = part.atk.info.trace_elevation.iter().map(|s| s.to_value()).collect();
+                        self.log_w(eidx, "elevation_sources", serde_json::json!(v));
+                    }
+                    let mut cr_s = Vec::new();
+                    let mut cd_s = Vec::new();
+                    for row in &part.atk.snapshot.trace_bonuses {
+                        if row.column == CR {
+                            cr_s.push(row.to_value());
+                        } else if row.column == CD {
+                            cd_s.push(row.to_value());
+                        }
+                    }
+                    if !cr_s.is_empty() {
+                        self.log_w(eidx, "cr_sources", serde_json::json!(cr_s));
+                    }
+                    if !cd_s.is_empty() {
+                        self.log_w(eidx, "cd_sources", serde_json::json!(cd_s));
+                    }
+                }
+            }
+        }
+        self.apply_attack(aggregate);
     }
 
     fn log_enemy_mods(&mut self, log_idx: usize, e: usize, ele: Element) {

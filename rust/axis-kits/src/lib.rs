@@ -1,10 +1,18 @@
+pub mod aino;
 pub mod api;
 pub mod bennett;
 pub mod collei;
 pub mod charlotte;
 pub mod common;
 pub mod freminet;
+pub mod columbina;
+pub mod flins;
+pub mod illuga;
+pub mod ineffa;
+pub mod jahoda;
 pub mod kaeya;
+pub mod lauma;
+pub mod linnea;
 pub mod ningguang;
 pub mod raiden;
 pub mod sets;
@@ -13,6 +21,7 @@ pub mod weapons;
 pub mod xiangling;
 pub mod xingqiu;
 pub mod xianyun;
+pub mod zibai;
 
 use axis_core::sim::Sim;
 use axis_core::trace::TraceRecorder;
@@ -121,6 +130,96 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].normal_con = -1;
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(collei::ColleiKit));
+            }
+            "aino" => {
+                sim.chars[i].energy_max = 50.0;
+                sim.chars[i].normal_hit_num = 3;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].moonsign = 1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(aino::AinoKit));
+            }
+            "illuga" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].moonsign = 1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(illuga::IllugaKit));
+            }
+            "ineffa" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].moonsign = 1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(ineffa::IneffaKit));
+            }
+            "flins" => {
+                sim.chars[i].energy_max = 80.0;
+                sim.chars[i].normal_hit_num = 5;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].moonsign = 1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(flins::FlinsKit));
+            }
+            "jahoda" => {
+                sim.chars[i].energy_max = 70.0;
+                sim.chars[i].normal_hit_num = 3;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].moonsign = 1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(jahoda::JahodaKit));
+            }
+            "linnea" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 3;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].moonsign = 1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(linnea::LinneaKit));
+            }
+            "columbina" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 3;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].moonsign = 1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(columbina::ColumbinaKit));
+            }
+            "lauma" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 3;
+                sim.chars[i].skill_con = 5;
+                sim.chars[i].burst_con = 3;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].moonsign = 1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(lauma::LaumaKit));
+            }
+            "zibai" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].normal_con = -1;
+                sim.chars[i].moonsign = 1;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(zibai::ZibaiKit));
             }
             other => return Err(format!("invalid character: {other}")),
         }
