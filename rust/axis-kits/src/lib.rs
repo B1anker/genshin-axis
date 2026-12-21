@@ -1,4 +1,9 @@
 pub mod aino;
+pub mod arlecchino;
+pub mod clorinde;
+pub mod sigewinne;
+pub mod wriothesley;
+pub mod escoffier;
 pub mod api;
 pub mod bennett;
 pub mod chasca;
@@ -9,6 +14,7 @@ pub mod chevreuse;
 pub mod common;
 pub mod freminet;
 pub mod furina;
+pub mod emilie;
 pub mod gaming;
 pub mod columbina;
 pub mod flins;
@@ -176,6 +182,56 @@ pub fn build_sim(cfg: Config, source: String, seed: i64, debug: bool, tracing: b
                 sim.chars[i].burst_con = 5;
                 sim.chars[i].particle_delay = 100;
                 sim.chars[i].kit = Some(Box::new(neuvillette::NeuvilletteKit));
+            }
+            "emilie" => {
+                sim.chars[i].energy_max = 50.0;
+                sim.chars[i].normal_hit_num = 4;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(emilie::EmilieKit));
+            }
+            "escoffier" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 3;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(escoffier::EscoffierKit));
+            }
+            "wriothesley" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 5;
+                sim.chars[i].normal_con = 3;
+                sim.chars[i].skill_con = -1;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(wriothesley::WriothesleyKit));
+            }
+            "sigewinne" => {
+                sim.chars[i].energy_max = 70.0;
+                sim.chars[i].normal_hit_num = 3;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(sigewinne::SigewinneKit));
+            }
+            "clorinde" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 5;
+                sim.chars[i].skill_con = 3;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(clorinde::ClorindeKit));
+            }
+            "arlecchino" => {
+                sim.chars[i].energy_max = 60.0;
+                sim.chars[i].normal_hit_num = 6;
+                sim.chars[i].normal_con = 3;
+                sim.chars[i].skill_con = -1;
+                sim.chars[i].burst_con = 5;
+                sim.chars[i].particle_delay = 100;
+                sim.chars[i].kit = Some(Box::new(arlecchino::ArlecchinoKit));
             }
             "lynette" => {
                 sim.chars[i].energy_max = 70.0;

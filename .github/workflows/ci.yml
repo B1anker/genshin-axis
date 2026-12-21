@@ -40,6 +40,8 @@ jobs:
           bun run build:rust
           cargo build --manifest-path rust/Cargo.toml -p axis-kits --example plunge_oracle
           (cd engine && go test -c -o "$RUNNER_TEMP/axis-plunge-oracle" ./cmd/axis)
+      - name: Compare Stellar-Conduct field behavior
+        run: scripts/compare-stellar.sh
       - name: Typecheck
         run: bun run typecheck
       - name: Lint

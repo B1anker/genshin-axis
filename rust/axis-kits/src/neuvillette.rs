@@ -26,7 +26,7 @@ const FRAMES: [[i32; FRAMES_LEN]; 3] = {
     f[2][CHARGE] = 51;
     f
 };
-fn add_drop(s: &mut Sim, idx: usize, pos: Point) {
+pub(crate) fn add_drop_kind(s: &mut Sim, idx: usize, pos: Point, kind: i32) {
     let g = Gadget {
         key: 0,
         owner: idx,
@@ -41,7 +41,7 @@ fn add_drop(s: &mut Sim, idx: usize, pos: Point) {
         snapshot: Snapshot::empty(),
         guoba_flame_range: 0.0,
         callbacks: Vec::new(),
-        kind: DROP,
+        kind,
         core_actor: idx,
         core_src: s.f,
         char_src: s.f,
@@ -56,7 +56,7 @@ fn add_drop(s: &mut Sim, idx: usize, pos: Point) {
 fn drop_near(s: &mut Sim, idx: usize, offset: Point, min: f64, max: f64) {
     let center = calc_offset_point(s.player_pos, offset, s.player_dir);
     let pos = s.calc_random_point_from_center(center, min, max);
-    add_drop(s, idx, pos);
+    add_drop_kind(s, idx, pos, DROP);
 }
 fn droplets(s: &Sim, c6: bool) -> Vec<usize> {
     let fan = s.pat_circle_fan_on_player(None, 14.0, 80.0);
@@ -67,7 +67,7 @@ fn droplets(s: &Sim, c6: bool) -> Vec<usize> {
         .enumerate()
         .filter(|(_, g)| {
             g.alive
-                && g.kind == DROP
+                && (g.kind == DROP || g.kind == 6)
                 && if c6 {
                     circle.shape.point_in_shape(g.pos)
                 } else {
@@ -210,9 +210,10 @@ fn wave(s: &mut Sim, idx: usize) {
     ai.icd_tag = icd_tag::EXTRA_ATTACK;
     ai.strike_type = StrikeType::Pierce;
     ai.durability = 25.0;
-    ai.flat_dmg = t::CHARGEJUDGEMENT[char_talent(s, idx, 0)]
-        * s.char_max_hp(idx)
-        * [1.0, 1.1, 1.25, 1.6][stacks(s, idx) as usize];
+    ai.flat_dmg = if s.chars[idx].ascension >= 1 {
+        t::CHARGEJUDGEMENT[char_talent(s, idx, 0)] * s.char_max_hp(idx)
+            * [1.0, 1.1, 1.25, 1.6][stacks(s, idx) as usize]
+    } else { s.var(idx, "neuv-charge-flat") };
     let pat = s.pat_box_on_player(None, 3.5, 15.0);
     s.queue_attack(
         ai,
@@ -652,6 +653,8 @@ impl CharacterKit for NeuvilletteKit {
                     idx,
                     Box::new(move |s| {
                         let n = find_drops(s, idx);
+                        let flat = t::CHARGEJUDGEMENT[char_talent(s, idx, 0)] * s.char_max_hp(idx);
+                        s.set_var(idx, "neuv-charge-flat", flat);
                         let legal = 209 - [0, 57, 111, 209][n];
                         let src = s.f + legal;
                         s.set_var(idx, "neuv-legal", legal as f64);

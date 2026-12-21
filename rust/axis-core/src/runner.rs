@@ -68,6 +68,9 @@ impl Sim {
         }
         if expired {
             self.gadgets[g].alive = false;
+            if kind == 7 && !self.gadgets.iter().any(|other| other.alive && other.kind==7) {
+                self.custom_flags.insert("polestar-field-recorded".into(),0.0);
+            }
             if kind == 1 {
                 let actor = self.gadgets[g].core_actor;
                 let pos = self.gadgets[g].pos;
@@ -434,6 +437,8 @@ impl Sim {
                 "hp" => Ok(self.current_hp(idx)),
                 "hpmax" => Ok(self.char_max_hp(idx)),
                 "hpratio" => Ok(ch.hp_ratio),
+                "bol" => Ok(ch.hp_debt),
+                "bolratio" => Ok(ch.hp_debt / self.char_max_hp(idx)),
                 "normal" => Ok((ch.normal_counter + 1) as f64),
                 "onfield" => Ok(if self.active == idx { 1.0 } else { 0.0 }),
                 "status" | "mods" => {

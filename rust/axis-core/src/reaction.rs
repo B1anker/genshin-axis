@@ -663,6 +663,11 @@ impl Sim {
         ae.info.durability -= consumed;
         if ae.info.durability < 0.0 { ae.info.durability = 0.0; }
         ae.reacted = true;
+        if self.custom_flags.contains_key(crate::stellar::STELLAR_CONDUCT_ENABLE_KEY) {
+            ae.trace_reactions.push("stellar-conduct".to_string());
+            self.stellar_conduct(e, ae);
+            return true;
+        }
         ae.trace_reactions.push("superconduct".to_string());
         let key = self.enemies[e].key;
         let actor = ae.info.actor_index;
@@ -689,6 +694,11 @@ impl Sim {
         self.reduce_element(e, Element::Frozen, ae.info.durability, 1.0);
         ae.info.durability = 0.0;
         ae.reacted = true;
+        if self.custom_flags.contains_key(crate::stellar::STELLAR_CONDUCT_ENABLE_KEY) {
+            ae.trace_reactions.push("stellar-conduct".to_string());
+            self.stellar_conduct(e, ae);
+            return false;
+        }
         ae.trace_reactions.push("superconduct".to_string());
         let key = self.enemies[e].key;
         let actor = ae.info.actor_index;

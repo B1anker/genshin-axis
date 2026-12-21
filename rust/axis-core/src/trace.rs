@@ -10,7 +10,9 @@ pub struct PanelData {
     pub stats: [f64; STAT_COUNT],
     pub hp: f64,
     pub energy: f64,
-    pub reactions: [f64; 6],
+    pub reactions: [f64; 7],
+    pub polestar_stacks: Option<i32>,
+    pub polestar_coefficient: f64,
 }
 
 #[derive(Clone, PartialEq)]
@@ -131,8 +133,12 @@ impl TraceRecorder {
                 rb(crate::combat::tag::REACTION_LUNAR_CHARGE),
                 rb(crate::combat::tag::REACTION_LUNAR_CRYSTALLIZE),
                 rb(crate::combat::tag::REACTION_STELLAR_SWIRL),
+                rb(crate::combat::tag::DIRECT_STELLAR_CONDUCT),
             ];
-            let panel = PanelData { stats, hp: sim.current_hp(i), energy: ch.energy, reactions };
+            let count = ch.tags.get("polestar-field-stacks").copied().unwrap_or(0).clamp(0, 12);
+            let polestar_stacks = if sim.mod_active(i, crate::stellar::POLESTAR_FIELD) { Some(count) } else { None };
+            let polestar_coefficient = crate::stellar::STELLAR_MULT[count as usize];
+            let panel = PanelData { stats, hp: sim.current_hp(i), energy: ch.energy, reactions, polestar_stacks, polestar_coefficient };
             let changed = match &self.last_player[i] {
                 Some(prev) => prev != &panel,
                 None => true,

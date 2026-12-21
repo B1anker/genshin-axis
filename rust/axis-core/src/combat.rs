@@ -150,6 +150,7 @@ pub mod icd_tag {
     pub const FURINA_CHEVALMARIN: u32 = 42;
     pub const FURINA_USHER: u32 = 43;
     pub const NEUVILLETTE_C6: u32 = 44;
+    pub const EMILIE_LUMIDOUCE: u32 = 45;
 }
 
 pub mod icd_group {
@@ -177,7 +178,13 @@ pub mod icd_group {
     pub const NAVIA_BURST: usize = 21;
     pub const LYNEY_EXTRA: usize = 22;
     pub const FURINA_SALON: usize = 23;
-    pub const COUNT: usize = 24;
+    pub const EMILIE_LUMIDOUCE: usize = 24;
+    pub const ARLECCHINO_ART: usize = 25;
+    pub const CLORINDE_ART: usize = 26;
+    pub const SIGEWINNE: usize = 27;
+    pub const SIGEWINNE_BURST: usize = 28;
+    pub const ESCOFFIER_SKILL: usize = 29;
+    pub const COUNT: usize = 27;
 }
 
 pub fn icd_reset_timer(group: usize) -> i32 {
@@ -193,6 +200,12 @@ pub fn icd_reset_timer(group: usize) -> i32 {
         icd_group::NAVIA_BURST => 720,
         icd_group::LYNEY_EXTRA => 60,
         icd_group::FURINA_SALON => 1800,
+        icd_group::EMILIE_LUMIDOUCE => 120,
+        icd_group::ARLECCHINO_ART => 600,
+        icd_group::CLORINDE_ART => 60,
+        icd_group::SIGEWINNE => 120,
+        icd_group::SIGEWINNE_BURST => 114,
+        icd_group::ESCOFFIER_SKILL => 90,
         icd_group::CHASCA_BURST => 90,
         icd_group::CHASCA_SHADOWHUNT => 90,
         icd_group::CHASCA_SHINING => 90,
@@ -220,7 +233,7 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
             let i = if (val as usize) < SEQ.len() { val as usize } else { SEQ.len() - 1 };
             SEQ[i]
         }
-        icd_group::POLE_EXTRA_ATTACK | icd_group::BURNING | icd_group::LYNEY_EXTRA => {
+        icd_group::POLE_EXTRA_ATTACK | icd_group::BURNING | icd_group::LYNEY_EXTRA | icd_group::EMILIE_LUMIDOUCE | icd_group::CLORINDE_ART | icd_group::SIGEWINNE | icd_group::SIGEWINNE_BURST | icd_group::ESCOFFIER_SKILL => {
             if val == 0 { 1.0 } else { 0.0 }
         }
         icd_group::CHASCA_BURST | icd_group::CHASCA_SHINING => {
@@ -251,6 +264,7 @@ pub fn ele_application_seq(group: usize, val: i32) -> f64 {
         icd_group::CHARLOTTE_KAMERA => {
             if val == 0 || val == 4 { 1.0 } else { 0.0 }
         }
+        icd_group::ARLECCHINO_ART => if matches!(val, 0 | 3 | 6) { 1.0 } else { 0.0 },
         icd_group::CHEVREUSE_BURST_MINES => {
             if val == 0 || val == 3 { 1.0 } else { 0.0 }
         }

@@ -138,6 +138,17 @@ impl Sim {
                         self.add_stat_mod(idx, "hydro-res-hpp", -1, false, HPP, false, amount, None);
                     }
                 }
+                Element::Cryo => {
+                    for idx in 0..self.chars.len() {
+                        let amount: AttackFn = Box::new(|sim, _, _, enemy_key, is_enemy| {
+                            if !is_enemy { return None; }
+                            let e = sim.enemies.iter().find(|e| e.key == enemy_key)?;
+                            if e.aura_dura(mod_key::CRYO) < ZERO_DUR && e.aura_dura(mod_key::FROZEN) < ZERO_DUR { return None; }
+                            let mut m = new_stats(); m[CR] = 0.15; Some(m)
+                        });
+                        self.add_attack_mod(idx, "cryo-res", -1, false, amount);
+                    }
+                }
                 Element::Electro => {
                     for (ev, key) in [
                         (crate::events::EV_OVERLOAD, "electro-res-ol"),
@@ -307,6 +318,7 @@ impl Sim {
     }
 
     pub fn setup_misc(&mut self) {
+        self.setup_stellar_conduct();
         use crate::combat::tag;
         use crate::events::{Event, EV_ENEMY_DAMAGE};
         use axis_gcsl::attr::Element;

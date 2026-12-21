@@ -1027,6 +1027,11 @@ impl Sim {
         let mult = match info.attack_tag {
             tag::DIRECT_LUNAR_CHARGED => 3.0,
             tag::DIRECT_LUNAR_CRYSTALLIZE => 1.6,
+            tag::DIRECT_STELLAR_CONDUCT => {
+                let idx = info.actor_index;
+                let count = if self.mod_active(idx, crate::stellar::POLESTAR_FIELD) { self.chars[idx].tags.get("polestar-field-stacks").copied().unwrap_or(0) } else { 0 };
+                crate::stellar::STELLAR_MULT[count.clamp(0, 12) as usize]
+            }
             _ => 1.0,
         };
         damage *= mult;
@@ -1087,7 +1092,8 @@ impl Sim {
             let l = calc_idx;
             let w = |sim: &mut Sim, k: &str, v: serde_json::Value| sim.log_w(l, k, v);
             w(self, "reaction_coefficient", serde_json::json!(mult));
-            w(self, "polestar_stacks", serde_json::Value::Null);
+            let stacks = if info.attack_tag == tag::DIRECT_STELLAR_CONDUCT { Some(if self.mod_active(info.actor_index, crate::stellar::POLESTAR_FIELD) { self.chars[info.actor_index].tags.get("polestar-field-stacks").copied().unwrap_or(0) } else { 0 }) } else { None };
+            w(self, "polestar_stacks", serde_json::json!(stacks));
             w(self, "reaction_mods", serde_json::json!(self.react_bonus_sources(info.actor_index, &info)));
             w(self, "src_frame", serde_json::json!(ae.source_frame));
             w(self, "damage_grp_mult", serde_json::json!(grp_mult));

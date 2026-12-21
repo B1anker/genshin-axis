@@ -29,6 +29,7 @@ SOURCES = {
             "navia", "neuvillette", "sethos", "sigewinne", "wriothesley",
         )
     },
+    "escoffier": "engine/internal/characters/escoffier/zz_escoffier.dm.go",
     "chasca": "engine/internal/characters/chasca/zz_chasca.dm.go",
     "citlali": "engine/internal/characters/citlali/zz_citlali.dm.go",
     "iansan": "engine/internal/characters/iansan/zz_iansan.dm.go",

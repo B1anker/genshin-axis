@@ -11,6 +11,7 @@ pub mod runner;
 pub mod setup;
 pub mod sim;
 pub mod stats;
+pub mod stellar;
 pub mod trace;
 
 pub use sim::Sim;

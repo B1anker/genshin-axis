@@ -141,6 +141,7 @@ pub trait CharacterKit {
         action: Action,
         params: &HashMap<String, i32>,
     ) -> Result<ActionInfo, String>;
+    fn reset_normal_counter(&self, _vars: &mut HashMap<String, f64>) {}
     fn condition(&mut self, _sim: &Sim, _idx: usize, _fields: &[String]) -> Option<Result<f64, String>> {
         None
     }
@@ -162,6 +163,8 @@ pub trait CharacterKit {
     fn lunar_extra_hit_chance(&self, _sim: &Sim, _idx: usize, _reaction: &str) -> f64 {
         0.0
     }
+    fn can_receive_heal(&self, _idx: usize, _caller: usize, _message: &str) -> bool { true }
+    fn intercept_heal(&mut self, _sim: &mut Sim, _idx: usize, _caller: usize, _message: &str, _amount: f64) -> bool { false }
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any;
     fn as_any(&self) -> &dyn std::any::Any;
 }
@@ -1866,6 +1869,7 @@ impl Sim {
         self.swap_cd = self.swap_icd;
         for c in self.chars.iter_mut() {
             c.normal_counter = 0;
+            if let Some(kit) = c.kit.as_ref() {kit.reset_normal_counter(&mut c.kit_vars);}
         }
         self.emit(Event::CharacterSwap { prev, next: to });
     }
@@ -1962,7 +1966,7 @@ impl Sim {
                 self.last_stam_use = self.f;
                 self.use_ability(action, params)?;
             }
-            Action::Jump if matches!(self.chars[idx].key.as_str(), "charlotte" | "freminet" | "lynette" | "gaming" | "navia" | "furina" | "xianyun") => {
+            Action::Jump if matches!(self.chars[idx].key.as_str(), "charlotte" | "freminet" | "lynette" | "gaming" | "navia" | "furina" | "emilie" | "arlecchino" | "escoffier" | "wriothesley" | "xianyun") => {
                 let boosted = self.mod_active(idx, "xianyun-airborne-buff");
                 let (low, high) = match self.chars[idx].weapon_class {
                     WeaponClass::Sword | WeaponClass::Spear => (5, 9),
@@ -2025,7 +2029,9 @@ impl Sim {
                 {
                     continue;
                 }
-                self.chars[i].normal_counter = 0;
+                let c = &mut self.chars[i];
+                c.normal_counter = 0;
+                if let Some(kit) = c.kit.as_ref() {kit.reset_normal_counter(&mut c.kit_vars);}
             }
         }
         if action != Action::Swap && self.debug {
@@ -2210,6 +2216,17 @@ impl Sim {
             ("chevreuse", "xingqiu-n0") => 12,
             ("gaming", "xingqiu-n0" | "yelan-n0") => 18,
             ("navia", "xingqiu-n0" | "yelan-n0") => 19,
+            ("escoffier", "xingqiu-n0") => 11,
+            ("wriothesley", "xingqiu-n0") => 12,
+            ("wriothesley", "yelan-n0") => 4,
+            ("sigewinne", "xingqiu-n0") => 13,
+            ("sigewinne", "yelan-n0") => 5,
+            ("clorinde", "xingqiu-n0") => if self.mod_active(idx, "clorinde-night-watch") { 10 } else { 14 },
+            ("clorinde", "yelan-n0") => if self.mod_active(idx, "clorinde-night-watch") { 5 } else { 4 },
+            ("arlecchino", "xingqiu-n0") => 15,
+            ("arlecchino", "yelan-n0") => 7,
+            ("emilie", "xingqiu-n0") => 15,
+            ("emilie", "yelan-n0") => 6,
             ("furina", "xingqiu-n0") => 13,
             ("lyney", "xingqiu-n0") => 12,
             ("lyney", "yelan-n0") => 5,
@@ -2307,7 +2324,7 @@ impl Sim {
         self.default_target_key
     }
     pub fn add_gadget(&mut self, mut g: Gadget) -> i32 {
-        if g.kind == 2 || g.kind == 5 {
+        if g.kind == 2 || g.kind == 5 || g.kind == 6 {
             let limit = if g.kind == 2 { 3 } else { 12 };
             let shards: Vec<usize> = self.gadgets.iter().enumerate()
                 .filter(|(_, existing)| existing.alive && existing.kind == g.kind)
@@ -2336,13 +2353,24 @@ impl Sim {
         let heal_bonus = self.heal_bonus(target);
         let b = 1.0 + heal_bonus + bonus;
         let heal_amt = src * b;
+        if !self.chars[target].kit.as_ref().map(|k| k.can_receive_heal(target, caller, message)).unwrap_or(true) {
+            self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: 0.0, overheal: 0.0 });
+            return;
+        }
+        let mut kit = self.chars[target].kit.take();
+        let intercepted = kit.as_mut().map(|k| k.intercept_heal(self, target, caller, message, heal_amt)).unwrap_or(false);
+        self.chars[target].kit = kit;
+        if intercepted {
+            self.emit(Event::Heal { caller, target, requested_target, message: message.to_string(), amount: 0.0, overheal: 0.0 });
+            return;
+        }
         let debt = self.chars[target].hp_debt;
         let mut heal = heal_amt - debt;
         if heal < 0.0 {
             heal = 0.0;
         }
         if heal_amt != 0.0 {
-            self.chars[target].hp_debt = (self.chars[target].hp_debt - heal_amt).clamp(0.0, max_hp * 2.0);
+            self.modify_hp_debt(target, -heal_amt);
         }
         let new_hp = self.chars[target].hp_ratio.mul_add(max_hp, heal);
         let overheal = (self.current_hp(target) + heal - max_hp).max(0.0);
@@ -2355,6 +2383,12 @@ impl Sim {
         let new_hp = self.chars[target].hp_ratio.mul_add(max_hp, -amount);
         self.chars[target].hp_ratio = (new_hp / max_hp).clamp(0.0, 1.0);
         self.emit(Event::HpDrain { target, ability: ability.to_owned(), amount });
+    }
+    pub fn modify_hp_debt(&mut self, target: usize, amount: f64) {
+        if amount == 0.0 { return; }
+        let previous = self.chars[target].hp_debt;
+        self.chars[target].hp_debt = (previous + amount).clamp(0.0, self.char_max_hp(target) * 2.0);
+        self.emit(Event::HpDebt { target, change: previous - self.chars[target].hp_debt });
     }
     pub fn heal_party(&mut self, caller: usize, message: &str, src: f64, bonus: f64) {
         self.heal_all(caller, message, src, bonus);
